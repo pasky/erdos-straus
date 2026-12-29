@@ -1,8 +1,8 @@
-# SMALL — the last factor two and a sharp cubic threshold
+# SMALL — every way to pay a last two at the complementary label
 
 ## §0
 
-Result: For Type II debt two at `n=4Gdλ−1`, if `n>λ³−λ−1` then **an actual ES completion retaining the denominator `p(n+1)/4` exists iff `λ|d`**. Equality admits exactly one additional pattern; it pays at a neighboring level. At general debt, sufficiently short λ allows an exact formula for the best drop retaining n (§3).
+Result: At Type II debt two with `n=4Gdλ−1`, **every actual ES completion retaining `p(n+1)/4` is classified** by an integer descent in the supplied factors (§4). It is unique if it exists and then replaces x by `x−⌊d/λ⌋`. Above `n=λ³−λ−1` this is possible iff `λ|d`; equality has one further pattern. At general debt, sufficiently short λ allows an exact formula for the best drop retaining n (§3).
 
 Label: PROVED (elementary; §5 examples also relative to Dirichlet and [CHARGE](../z129/CHARGE.md) §3).
 
@@ -17,7 +17,7 @@ STATUS delta: none
 |Screen|Where|
 |---|---|
 |F1 odd squares|At n the launch needs `(p/n)=−1` by reciprocity; impossible at a coprime odd square.|
-|F2 numerator eight|The first drop uses `4=2²` and `4C=n+1`. In §4 the factor 4 in `L=4l` is forced. No even-multiplier condition or assertion at 131,241.|
+|F2 numerator eight|The first drop uses `4=2²` and `4C=n+1`. They give *integer* steps on both orientations of (10). No even-multiplier condition or assertion at 131,241.|
 |F3 composites|Prime p is used to identify all completions of the fixed denominator. No prediction of Type II at 4545.|
 |F4 restricted|The output is unrestricted Type II; no claim of supply on ★, López or `II₁` at 409,2521,3361.|
 
@@ -34,7 +34,7 @@ Use positive integers throughout, except for explicitly signed variables. Assume
 
     R=Gd²h²,    n=(p+4R)/k,    C=(n+1)/4=Gdλ.
 
-Indeed `k≡−p mod 4Gd`, so `n≡−1 mod 4Gd`. Also `p∤n` and `(p,C)=1` when `C<p`; we will not require the latter inequality. Directly
+Indeed `k≡−p mod 4Gd`, so `n≡−1 mod 4Gd`. Also `p∤n` since `p∤Gdh`. No assumption `C<p` is needed. Directly
 
     kλ=V+d h²,       nV=pλ+d h²,       (h,V)=(h,λ)=1.              (2)
 
@@ -124,39 +124,68 @@ In the second position of (5), `h²=16G λ² t² y² w`, so `λ=1` by coprimalit
 
 **Global consequence, without a size restriction.** On a Type II global minimizer with `h>1`, `λ|d` forces h odd, and if `4λ|d` then `gcd(h,G s(d/λ))=1`. For example at `λ=1` even h always drops by at least two; an odd prime debt dividing G pays in full when `4|d`. In the opposite direction, if `λ∤d` and `C>λ³ h¹⁶`, there is no strict drop at this n at all. The minimum used in that last sentence is not over different labels.
 
-## 4. Sharp threshold for debt two
+## 4. Debt two: complete classification, no size cutoff
 
-**Theorem.** In (1)–(2) take `h=2`, so λ is odd. At `n≥λ³−λ−1` the denominator `pC` has an actual ES completion iff
+**Theorem.** In (1)–(2) let `h=2`, so λ is odd. Put `J=(d,λ)`, `a=⌊d/λ⌋`. There is an actual ES completion at `pC` iff `a≥1` and
 
-1. `λ|d`, or
-2. `n=λ³−λ−1`, `λ=4G B₀+1`, `d=B₀(λ+1)` for an integer `B₀≥1`.
+    d/λ < a+1/4,      4Gd² − a n = a (λ/J)².                         (9)
 
-In case 1 we have `k′=k−4d/λ, x′=x−d/λ` by (4)–(5). In case 2 the new direct level is `k−4B₀` and the new x is `x−B₀`: indeed `4Gd²=B₀(n+λ²)`, so `R′=B₀ λ²`, with `w=B₀, y=λ, z=G(λ+1)` in (3). This is a genuine change of the level, not a CHARGE lock failure at x.
+If so it is unique as an unordered triple. It replaces x by `x−a` and k by `k−4a`, retaining `pC`. Equivalently, when `a≥1`, put `b=G J²` and form the single sequence
 
-**Necessity.** Suppose `λ∤d`, so `λ≥3`. Use the proof of §2 at `A=4,B=λ` **without** its cutoff. Here `L` is a multiple of 4. The zero cases give no hit by §3. Negative L is impossible since `s y w≤4/3`. If `E<0`, the nonzero case gives `C≤4λ³/27+λ/3<(λ³−λ)/4` for `λ≥3`, and the zero case is impossible as before. Thus `E>0,L=4l>0`.
+    (X,m)=(J,0);         m ← m+aX,    X ← X+4b m                     (10)
 
-Rescale the positive case by putting
+using the new m in the second update. Then `(λ,d−aλ)` must be a term (including the initial one), and every such term works. There is no need to factor a new shift in these tests.
 
-    W=w E l,  K=λ−4W,   a=K F−4w l²,   b=K d−w E²,   X=w E² a.
+**The elementary descent.** For positive integers U,D,G consider
 
-Then `K,a,b>0`, `ab=λ W`, `λ|b` (λ odd), `λ|4X+K²`, and
+    X(X−U m)=U m²/D + U/(4G),       X>0, m≥0                          (11)
 
-    K² C = λ W + 4W² + X + 4W³λ/X.                                 (9)
+in integers. If `m>0`, put `X′=X−U m>0`, `m′=m−D X′`. Then
 
-Since `a≤W`, `X≤W³`. If `K≥3` then `λ≤4X+K²≤(13/9)X K²`, giving
+    X m′=m X′−D U/(4G).
 
-    C ≤ λ²/18 + λ³/576 + (13/9) λ³/16 < (λ³−λ)/4.
+If `m′≤−1`, we have `U m<X<D U/(4G)`, so `D>4G m`. Now `X X′<U(m+1)/(4G)≤U m/2<X`, impossible. Thus `0≤m′<m`, and substitution shows (11) is preserved. The process ends at `m=0, X²=U/(4G)`. Each update is unimodular, so the final X is the original gcd. In particular with D even there is **no** solution starting with m odd.
 
-Otherwise `K=1` since it is odd. Now `X≥(λ−1)/4=W`, so
+**Why there are two orientations.** Given (3) at `t=1`, form the signed integers
 
-    X+4W³λ/X ≤ W+4W²λ
+    A=(4Gd²−w y²)/n,   B=(4w z²−G λ²)/n,   E=(4d z−λ y)/n.
 
-with equality only at `X=W`, by `X≤W³<4W²λ`. Hence `C≤W λ(λ+1)=(λ³−λ)/4`, and equality is necessary. It forces `a=l/E`, `b=w E² λ`, `F=λ l/E`, `d=w E²(λ+1)`. Taking `B₀=w E²` gives exactly case 2. ∎
+Indeed `E` is integral by (2),(3), `A=Gd E/z=w y E/λ` and `B=Gλ E/y=w z E/d`. Thus `zA,yB` are integers, and `(yz,n)=1` makes A,B integral. We have `AB=G w E²`. They have the same strict sign: `E=0` is impossible by the squarefree argument of §2 (no size condition in that case). Moreover
+
+    w y² B=G λ² A,       w z² A=G d² B.                              (12)
+
+If **negative**, put `α=−A, β=−B`, `m=λ−4βd`. Then `4w z²=G λ m+β`. Since `β<Gλ²/n<Gλ`, m cannot be negative, and it is odd. By (12),
+
+    4β d²=α λ m+αβ/G.
+
+Substituting `λ=m+4βd` gives (11) with `X=d, U=α, D=4β`. This is impossible by the odd-m conclusion. Thus even a completion far above the old x (which we did not bound in the search) cannot help.
+
+If **positive**, put `m=d−Aλ`. Then `w y²=4Gd m+A`. Since `A<4G d²/n<4Gd`, we have `m≥0`. By (12),
+
+    A λ²=4 B d m+AB/G.
+
+Substituting `d=m+Aλ` gives (11) with `X=λ, U=4B, D=A`. Thus `m<λ/(4B)`, `A=a`, and descent ends at the gcd J with `J²=B/G`. Reversing the steps gives exactly (10). Finally `w y²=G λ² A/B=a(λ/J)²` gives (9).
+
+**Sufficiency and uniqueness.** A term of (10) satisfies (11) by reversing the descent; hence the inequality and identity in (9) by the same substitutions. Conversely take (9). With `m=d−aλ`, the identity says `4Gd m+a=a(λ/J)²`. We need `aJ|d` to reverse (4) with `y=λ/J, w=a`. To see this without any coprimality shortcuts, the identity gives (11) with `X=λ, U=4G J², D=a`, so descent gives (10) and `aJ|m` throughout. Thus `z=Gd J/a` is integral, `y z w=C`, and `R′=a(λ/J)²` gives `n|p+4R′`. Multiplication by z gives (3). In (4) this is `x′=x−a`. Every completion yields the same A, hence the same `w y²=R′` and ratio `y/z=R′/C`. In the splitting of `n/(pC)` in §1 this fixes both denominators up to order. ∎
+
+**Cubic corollary.** Except at the initial term (`λ|d`), a payment requires
+
+    n ≤ (λ/J)³−λ/J−1 ≤ λ³−λ−1.                                    (13)
+
+Indeed divide both X and m in (10) by J. Put `L=λ/J`, `M=m/J`, `c=G a J²`. After one or more updates `M≥a`, `L≥4c+1`, and `4G J² M≤L−1`, with equality only on the first update. Hence
+
+    n+1=4G J² L(M+aL)≤L[(L−1)+(L−1)L]=L³−L.
+
+Consequently at `n=λ³−λ−1` a noninitial payment occurs exactly for `λ=4G a+1`, `d=a(λ+1)` (then `J=1`). This is a genuine level change at the very edge of the range where divisibility `λ|d` alone would decide payment. The derivation of (13) here replaces the direct inequality proof at `5ef6433e8`.
 
 ## 5. Genuine small locks on both sides of the cutoff
 
-For unbounded squarefree G divisible by 210 take `λ=4G+1, B₀=1, d=λ+1`. Then `n=λ³−λ−1≡−1 mod 840`. Take arbitrarily large primes `p≡1 mod 840`, `p≡−4λ² mod n` by CRT and Dirichlet. This gives (1) at `k=(p+16Gd²)/n`, `u=2d`: (2) holds with `V=(pλ+4d)/n` odd, so the exact debt is two. The inequalities in CHARGE §3 (2) hold for all sufficiently large p at each fixed G, since `x/k=O_G(1)` and R is fixed. Thus x has **no completion**, yet `x−1` pays retaining `pC`.
+For unbounded squarefree G divisible by 210 take `λ=4G+1, a=1, d=λ+1`. Then `n=λ³−λ−1≡−1 mod 840`. Take arbitrarily large primes `p≡1 mod 840`, `p≡−4λ² mod n` by CRT and Dirichlet. This gives (1) at `k=(p+16Gd²)/n`, `u=2d`: (2) holds with `V=(pλ+4d)/n` odd, so the exact debt is two. The inequalities in CHARGE §3 (2) hold for all sufficiently large p at each fixed G, since `x/k=O_G(1)` and R is fixed. Thus x has **no completion**, yet `x−1` pays retaining `pC`.
 
 Conversely take `G=1, λ=5, d` any multiple of 42 prime to 5 with `d≥42`. Again `n≡−1 mod 840`; prescribe `pλ≡−4d mod n`, `p≡1 mod 840`, and additionally `p≡−1 mod r` for a fresh prime `r≡3 mod 4` not dividing `840n`. The same lock applies for arbitrarily large primes, yet **neither** x nor `pC` admits any completion by §4. These examples are soluble elsewhere (`r|p+1` gives ★). They do not address a global optimizer.
 
-**Remaining gap.** The factor-two exit is automatic at the squarefree `λ=1` end, not at arbitrary small locks. Already the common case `G=d=1`, `n|p+16`, has `λ=(n+1)/4` far beyond the short-λ range. Nor is there a reason here for the global minimum to have a Type II representative with `λ|d`, or to be even. In particular the cubic criterion does not turn the large debts of HEIR into an ES argument.
+**Every depth can occur.** Alternatively fix one squarefree `210|G` and `a=J=1`. For any term of (10) put `λ=X, d=m+λ`. Then λ is odd, `(d,λ)=1`, `a=⌊d/λ⌋=1`, `n≡−1 mod 840`. Exactly as above, prescribe `p≡−4λ² mod n`, `p≡1 mod 840`. This gives the same unrestricted lock and unique `x−1` exit at every fixed depth, with arbitrarily large p depending on that depth.
+
+**All divisors of `p+16`.** For a hard prime p and **every** divisor `n≡3 mod 4` of `p+16`, an ES solution retaining `p(n+1)/4` exists exactly when `n≡7 mod 8`. Indeed `k=(p+16)/n` is direct, `G=1,u=2`. For `n≡7 mod 8` the direct x is even so the lift already pays. For `n≡3 mod 8`, x is odd, `d=1`, and `λ=(n+1)/4>1` (3 does not divide `p+16`). Thus (9) precludes **any** completion there. This is about the indicated static denominators only; compare [REMDESC](../z116/REMDESC.md) §§1,11, which tests different moves and additional levels. In particular if a counterexample exists then either `p+16` has no prime factor `3 mod 4`, or all its prime factors are `1,3 mod 8` (a product `3·5≡7` would pay).
+
+**Remaining gap.** Debt two pays at the squarefree `λ=1` end but cannot be paid at this label for any `d<λ`. No reason here forces the global minimum to be even, to occur on Type II or to meet (9). Nor does the descent turn HEIR's large debts into an ES argument.
