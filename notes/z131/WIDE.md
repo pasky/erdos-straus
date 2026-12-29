@@ -10,6 +10,10 @@ Result (§§4–6): At least `p^.05 exp(−10⁶ w(log w)²)` **distinct** final
 
 Label: PROVED relative also to [DENSE](DENSE.md) §§1–3 `265005188`, [COUNT](COUNT.md) §§1–3 `1aff9c7d1`, [FLIP](FLIP.md) §3.1 `5adf09fca`, [COVER](COVER.md) §§1–3 `34d59edc1`, [COSINE](COSINE.md) §4 `51ae2e9cb`, [CHARGE](../z129/CHARGE.md) §3 `a0563abc2` including their applicable inputs (in particular PNT, GRH prime-character bounds, reciprocity, Erdős–Turán, Cauchy–Davenport and Hensel lifting). The adaptations to the new progressions and tiny split primes are here.
 
+Result (§§7–9): A second marked estimate forces **all** prime factors of a label to split, at the appropriate profile cost. In particular at almost every distinct c supplied in (4), a further exact Type II credit transfer is possible with a negative label and overshoot `exp(O(w(log w)²))`.
+
+Label: PROVED relative also to the same Hughes and CORREL inputs (including CORREL §6's high moment device), the lower fundamental lemma of sieve theory in dimension one and the bounded differences inequality. The new marked all-split criterion is not quoted from Hughes.
+
 Scope: Not polynomial moduli, unmarked two-shift cancellation, a third strict drop or ES. No estimate on an arbitrary subset of a progression beyond charging **all** the exceptional elements to that subset. Unrestricted minimum at each selected level, not over levels.
 
 Review: none.
@@ -197,3 +201,104 @@ Choose one pair `(s,c)` for each such b. For a fixed c and g, n divides `c²+4pg
     ∑_{c≤2X} τ(c²+4pg)² ≪ X L^{C_*}
 
 for some absolute constant, uniformly here. Only squarefreeness, `g=p^{o(1)}` and the root bounds there are used, not the lower cutoff on primes of g. Thus any set E of c supports at most `L^{O(1)} (|E| X)^{1/2}` of the chosen b by Cauchy, summing over `2^{⌈10w⌉}` coefficients. Since `|Ω|≥ X exp(−170000 w(log w)²)`, the bound (4) follows. ∎
+
+## 7. A second determinant variant: a distinguished large signed prime
+
+Write `λ(r)=(−p/r)` on odd primes r. At the parameters of §2 the following variant of (2) holds:
+
+* `M,N′≥x^{1/(2w²)}` instead of `x^{1/6}`;
+* replace `χ(a)` by `ξ(a)=∏_{r|a} ξ(r)` with arbitrary `|ξ(r)|≤1`;
+* β is supported on primes in an interval and one class modulo `d≤U⁴`, and there equals `λ(k)k^{−σ+iτ}`, `0≤σ≤1, |τ|≤x⁵`.
+
+In particular the small bands may be restricted to split primes, with the **cancellation** coming from a different prime.
+
+**Proof.** In §§2.1–2.2, `k>Z` automatically since `log x/(2w²)>l^.95`. As in Hughes p. 31 use random independent unimodular coefficients of mean `ξ(r)` to reduce the coprime part of (8.1) to the same bounds on the endpoints (8.3). The root box error in Lemma 35 now has power saving `x^{−1/(200w²)}`. The logarithm of the total absolute path mass is `o(l/w²)` by the explicit bound in §2.2, and the same is true of the number of boundary pieces in log, log of derivative bounds and log joint modulus. Use cube side `x^{−1/(2000w²)}`; the new error `≪x^{−1/(3000w²)}` after summation is still negligible against `U^{−1900R}`. The slope-interval count and all other minor-arc estimates persist.
+
+In §2.3 use the following changes to (8.13), adapting CORREL §6. For fixed H and the normalized band sum there,
+
+    meas{t∈[−x²,x²]: |B_λ(t)|>U^{−H}} ≤ exp(o(l/w²)),                 (7)
+
+where the subscript here denotes arc frequency as in Hughes. Indeed take `j=⌊log(x²)/log(4Y)⌋` with Y the band product scale. The mean-value bound for its j-th power and Markov give
+
+    ≪ x² U^{2Hj} (j!)^K (exp(O(K))/Y)^j.
+
+Each ordered product has at most `(j!)^K` representations (match primes in each band); individual coefficients before raising to j are `≪exp(O(K))/Y`. Since `log Y≫l^.05`, `log Y≤l^.07`, `j≪l^.95`, the displayed bound is as claimed. But for the large prime sum, in `|t|≤x²` the normalized `N_β(t)` of (8.13) now satisfies
+
+    |N_β(t)| ≤ (N′)^{−1/4} l^{O(1)} ≤ exp(−l/(10w²)).
+
+Project the residue condition by characters mod d on units; the projected λ twist, including the rational-arc character mod q, stays nonprincipal at p since `4dq<p`. Use CORREL §2.2's GRH prime estimate up to height `2x⁵` and partial summation for the real power. This also applies to the conjugate copy. In the central frequency box of §2.3, the integral of `|Q₁(t)|²` over t from (8.13) is `≪_A U^{−A}/s₀` for any fixed A: on the set (7) use the large-prime saving, `B_λ≪1` and `|M_α^{(s₀)}|≪1/s₀`, and outside it use (8.14) with `U^{−2H}` for H sufficiently large. The other copy has the same bound on the corresponding translated interval. Cauchy in t and the unchanged tail treatment give the claim. ∎
+
+## 8. Labels splitting at every prime
+
+Here use again `p^.049≤X≤p^.051`, `n_s=4bs−1` on `X<b<2X`, with Y reserved for an output scale below. Use **all** integer `1≤s≤J′`. There are two ranges:
+
+* (i) `J′=L^σ`, `0<σ<1` fixed. Use the fixed partition and prime range 𝓜 of §5, now allowing any fixed positive block widths `h_i` summing to `1−η`, with `0<η≤.001`. Prescribe exactly `⌊ρ_i h_i w⌋` distinct factors of n in each block, with fixed `.5≤ρ_i≤1`. Put
+
+      a = η+∑ h_i (1−ρ_i+ρ_i log ρ_i+ρ_i log 2).
+
+* (ii) `J′=exp(A w(log w)²)` for any fixed `A>0`. No profile prescribed.
+
+**All-split theorem.** In (i) the exceptional proportion is at most `L^{−σ+a+o(1)}`; in (ii) it is `≪(J′)^{−δ/2}` for an absolute `δ>0` fixed below. Except on this set, b has at least `J′ L^{−a−o(1)}` distinct multipliers in (i) and `(J′)^{1/2}` in (ii) with **every prime of `n_s` split for `−p`**, and satisfying the profile in (i). In particular `χ(n_s)=−1`. This is a fixed-p assertion, not a simultaneous limit over σ. The `ρ_i log 2` really is charged.
+
+### 8.1. The weights
+
+Use K and the bands of §1 at X, and put `Z₀=X^{1/w²}`. Let `z=J′` in (i) and `z=(J′)^δ` in (ii), with δ small enough for the positive dimension-one lower fundamental lemma at level `(J′)^{1/2}` and cutoff `(J′)^δ`. Require n to have no primes through z; call this factor `I(n)`. Impose the following tests above z:
+
+1. In each band exactly one prime occurs, to exponent one, split for `−p`.
+2. In (i), outside the bands in 𝓜 impose the counts of (i) **less the number of bands assigned to each block**, all hits split. If a band crosses a block boundary, require its one prime in the subinterval of larger reciprocal mass and assign it to that block. For large p no band crosses two boundaries, and all are in 𝓜. Require no other prime `≤Z₀` above z. In (ii) require no prime in `(z,Z₀]` outside the bands.
+3. Multiply the indicator by the number of unordered pairs of **distinct** prime divisors in `Q=(X^.18,X^.19]`. This number is bounded by an absolute constant.
+
+Call the product of these three tests M(n) (zero on failure). Put
+
+    W₀(n)=I(n) M(n),      R₀(n)=∏_{r|n prime, r>Z₀}(1+λ(r)),
+    W₁(n)=W₀(n) R₀(n),    E(n)=W₁(n)−W₀(n).
+
+Then `W₁≥0`, and `W₁>0` gives all desired conclusions. We first prove the **signed** estimate for distinct s,u:
+
+    ∑_{X<b<2X} E(n_s) E(n_u) ≪ X U^{−20}.                             (8)
+
+It is crucial that `R₀` has constant term 1 on **every** rough cofactor; using only its support indicator would not have this property.
+
+### 8.2. Extracting one prime and leaving the other cofactor free
+
+Uniformly for `s≤J′` and any fixed integer `j≥1`, `∑_b τ(n_s)^j≪_j X L^{C_j}` for some fixed `C_j`. Indeed `τ^j≤τ_{2^j}` by the divisor convolution inequality on prime powers (a tuple of j exponents from `[0,e]` determines a nested chain of e binary patterns by thresholds, hence a weak composition of e into `2^j` parts). In the ordered factorizations omit a largest factor; the remaining product d is `≤(8XJ′)^{1−1/2^j}<X`. Multiples require one class modulo d or are impossible. Sum `O(X/d)` over the remaining factors by the harmonic series. The same bounds hold with one more fixed τ power as needed.
+
+On integers n with no squared prime above `Z₀` we have
+
+    R₀(n)−1 = ∑_{k|n prime, k>Z₀} λ(k) C(n/k),
+    C(t) = ∑_{d|t squarefree, P⁻(d)>Z₀} λ(d)/(1+ω(d)),
+
+where 1 is included and λ is extended multiplicatively. Each nonempty subset of the large primes gets one share per possible distinguished prime k. Using this expansion on the s side costs negligible error in (8) even if kept on the rare squares: their count for fixed s is `≪ XJ′/Z₀` by counting all numbers through `8XJ′`; both sides of the expansion are bounded by `O(τ(n)^2)`. Use Cauchy and the preceding moments. We may also truncate `C(t)` and the factor `R₀(n_u)−1` at absolute value `U^5` (zero above it). Indeed either truncation requires `τ(n_s)` or `τ(n_u)` above `U⁵/2`; the same moment bounds with e.g. 40 extra powers give `O(X U^{−30})` error by Cauchy. These truncations depend only on the indicated cofactors once the band primes at `n_u` have been removed.
+
+Now set `mk=u n_s`, `mk+(u−s)=s n_u=ah` as in §3. Choose the distinguished prime k, of size `>Z₀`, and split k into one class modulo `4su` at a time and inside or outside Q. The α coefficient on m contains `C(m/u)` and all `I M` tests for `n_s`: for the Q-pair count add the number of Q-primes of `m/u` if k is in Q, to count the pairs containing k. Repetition of k would be one of the already treated large squares. In particular some Q-prime divides `m/u` whenever this coefficient is used. The large-prime coefficient is `λ(k)` with those interval and progression restrictions, up to the Perron factor of §3. On the other side take the product ξ of the split and allowed-subinterval indicators on band primes of a. Require `s|h`, no band prime in `h/s`, and put all other `I M` tests and the truncated `R₀−1` on `h/s`. Every tested prime of a exceeds the multipliers, and the bands are below `Z₀`; so this factorization is exact. The two coefficients on m and h cost `O(U^{10})` together. The dyads satisfy `x≍Xsu`, one side at least `X^.18/2` and the other at least `Z₀/2`, giving §7's length hypotheses. Use §3's Perron separation (the sharp-cut error may now be multiplied by `O(U^{10})`) and §7. This proves (8).
+
+### 8.3. Unsigned availability, keeping the small sieve
+
+Let `m₀` be the model expectation of M for one integer under independent divisibility with the prime-square law on the bands. In (i) it is `L^{−a+o(1)}`. Indeed the no-hit product through `Z₀` above z gives `L^{−1+o(1)}`; the selected split primes in each block have reciprocal mass `(h_i/2+o(1))w` by GRH and Mertens since the lower endpoint is `L²⁰` and `K=o(w)`. Use the elementary symmetric sums for `⌊ρ_i h_i w⌋−O(K)` distinct choices, with negligible collision cost by the lower cutoff. Stirling gives the stated exponent. Each separate band contributes a factor bounded above and below by positive constants after the no-hit product by the same prime estimate (including the larger half at a boundary). The Q-pair mean is asymptotic to `log(.19/.18)²/2`. In (ii), the corresponding mean is `L^{−1+o(1)}` since `log z=L^{o(1)}` and only the bands and Q are selected.
+
+For uniform b put `I_s=I(n_s)`, `M_s=M(n_s)`. We have
+
+    𝔼(∑_{s≤J′} I_s(M_s−m₀))²
+        ≪ J′ m₀ + (J′)² m₀² (1+log J′)/z + (J′)² U^{−20}.            (9)
+
+Here are details on the relative error, useful when `m₀` tends to zero. First transfer each expanded moment, including the I factors, to the joint uniform-digit model as in §3. Divisibility is impossible if a tested prime divides its multiplier. Otherwise in the joint model the two classes may coincide for a prime dividing `s−u`. The subset-inversion tail bound still applies: take the union of **hit primes** in the two lists, of expected size `≤3w` and independent across primes, counting a shared hit only once. If using positions (label, prime) for inversion, the number H of successful positions is at most twice that union size T. For example `binom(H,r)≤2^r binom(T+r,r)` alone is not useful for small T; instead bound the inversion error by `O(3^H)1_{H≥r}≤O(9^T)1_{T≥r/2}`. A summable majorant on both the integer interval and the model is obtained directly from the truncated error bound `O((1+3^r)binom(H,r))` by
+
+    binom(H,r) ≤ ∑_{j=⌈r/2⌉}^r 3^j binom(T,j).
+
+Indeed each selected prime can appear in three nonempty patterns. The expectations of the latter binomials are `≤(3w)^j/j!` in the model and transfer termwise, since the union condition at a prime is at most two classes. This saves `U^{−20}` for `r=⌈w^{3/2}⌉`. Squares in the bands are negligible as in §3. The four possible Q-primes now cost at most `X^.76` terms instead of `X^.38`; the Q-counts are bounded on the interval and the expanded pair products have bounded model expectation independently of the smaller primes. All rounding errors are still power-small.
+
+In this model the I factors are independent of all the M factors. Compare the latter first away from the exceptional primes `r>z` dividing `su(s−u)`. At each ordinary prime the joint hit classes are disjoint. Relative to the independent copies, the no-hit ratio is `1+O(1/r²)` and a single-hit ratio `1+O(1/r)`. Deleted double hits have independent probability `1/r²`. To see that the aggregate error is **relative to `m₀²`**, conditional on the specified counts in a block the probability of selecting any prime r is `O(1/r)`: its weight is at most `1/(r−1)` and the chosen order is O(w) against mass `≫w`, by the same symmetric-sum and collision estimate used to evaluate the mean. This holds also on a band (order one, mass `≫1`), with zero probability on forbidden primes. Thus deleted double hits cost relatively `O(∑_{r>z}r^{−2})`; the ratios for at most `O(w)` selected primes change by `O(w/z)` uniformly, or `O(1/z)` in mean by the marginal estimate. At exceptional primes there are `O(log J′)` locations; they lie below the bands, and for (i) below 𝓜, for (ii) below the bands and all forbidden. Thus only no-hit probabilities occur there, costing relative `O((1+log J′)/z)` in the one- and two-label means. The Q factors have bounded nonvanishing means and comparison error `O(∑_{r∈Q}r^{−2})` by expanding the pair counts, since all Q-primes exceed `J′`. This proves the off-diagonal bound. For the diagonal use bounded M and the one-label estimate. This proves (9).
+
+For the remaining quantity `∑ I_s` we need a lower bound. In (ii) it is `≫J′/log J′` for **each** b: sift `s≤J′` to exclude one class at each odd prime through z not dividing b. Counts at squarefree moduli have error at most 1; the dimension-one lower fundamental lemma at the chosen level and Mertens give the claim. The same argument applies in (i) through `(J′)^δ`. In (i) fix the digits of b there. Under independent uniform digits at the remaining primes up to `z=J′`, each surviving s has probability `≫_δ 1` to persist by Mertens. Changing one digit at r changes the count by at most `2(J′/r+1)`. The sum of their squares is `O((J′)^{2−δ})`, so the bounded differences inequality proves `∑ I_s ≫ J′/log J′` except with probability `≪exp(−c(J′)^δ/(log J′)²)`. This transfers with power-small error by the entire period, `exp(O(J′))=X^{o(1)}` since `σ<1`.
+
+### 8.4. Combining the estimates
+
+For the diagonal in (8), `𝔼 E(n_s)²≤m₀ L^{o(1)}`. In fact, off mass saving every fixed log power, `ω_{>Z₀}(n_s)=o(w)` uniformly in the per-s bound: use the `⌊w/√(log w)⌋` smallest of at least four times that many distinct large factors. Their product is below `X^.3`, so the union bound of CORREL §5 applies, with `O(log w)` reciprocal mass on `(Z₀,X^.3]`. On the exceptional set use Cauchy and §8.2's divisor moments. Elsewhere `R₀≤L^{o(1)}`, and the first moment of `W₀` is `O(m₀)` by §8.3.
+
+Now (8) and this diagonal bound majorize `𝔼(∑ E(n_s))²` by `J′ m₀ L^{o(1)}+(J′)² U^{−20}`. Apply Chebyshev here and in (9) at a small fixed multiple of `J′ m₀/log J′`. Outside the stated exceptional proportion, `∑ W₁(n_s)≫J′ m₀/log J′`. To pass to a count of **distinct** multipliers one must control large `R₀`, especially in (ii). In (i) remove the preceding large-factor exception for all s, still negligible, so each weight is `≤L^{o(1)}`. In (ii) the number of large factors need not be `o(w)` on the sparse set under consideration. There discard all b with some `τ(n_s)>(J′)^{1/4}` at cost `O((J′)^{−2})` by §8.2's 16th moment and a union bound. The remaining weights are `≪(J′)^{1/4}`, proving the weaker stated count in (ii). ∎
+
+## 9. Paying the second output into a further lift
+
+At each sufficiently large p, all but an `o(1)` fraction of the **distinct** c given by §4 in the chosen class admit at least `exp(w(log w)²)` distinct multipliers j, `1≤j≤exp(A w(log w)²)`, with `(4cj−1|p)=−1` and such that a Type II lift at the complementary label `N=4cj−1` gives exact credit `cj` and unrestricted minimum debt `d<2cj` at its direct level. Here A is absolute. The guarantee `d/c<2j` **need not be a decrease**.
+
+Indeed take `A>4·10⁶/δ` fixed and apply §8(ii) with input scale Y of §4. The number of exceptions is negligible by (4). Since every prime of N splits, lift the roots to N and take `0<d<N/2` satisfying `d²≡−4p mod N`. Use `G=1, u=cj d, k=(p+4u²)/N`; the same identity and lock as in §§5–6 apply since `j=p^{o(1)}`. If `d=1` minimality is automatic. This forces a compatible bit **after** the two strict drops despite the concentration; controlling the root relative to c rather than N is a separate issue. ∎
