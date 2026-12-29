@@ -18,7 +18,7 @@ Entries are dated snapshots, including their open lists and GRH labels; see z84,
 * + `FAN.md` §§1–3: force one ready drop with arbitrary prescribed incoming credit ≤p^.005, even paying the whole previous price over a smaller subpower range. But a debt absorbed as that incoming credit first **rises**.
 * − **Assessment:** no second strict drop forced. Later tests can require multiple signs; even a successful HEIR run leaves debt p^(.05+o(1)). ES open.
 * → Force the first favorable sign on actual arrivals after a decrease (z129 `BIT.md` §3), then sustain sign supply and shrink to payment (FRONTIER §7).
-* R: Five independent Opus 5.5 specialist reports in `data/z130/xreview/`, scopes in notes; HEIR launch count corrected. Director checked small FAN arithmetic only. Export review pending.
+* R: Five independent Opus 5.5 specialist reports in `data/z130/xreview/`, scopes in notes; HEIR launch count corrected. Director checked small FAN arithmetic. Opus export audit of `7573b453a` ACCEPT (`data/z130/xreview/REVIEW_EXPORT_OPUS.md`, `2ecda42b2`), including independent replay of FAN §4. Internal only.
 
 ### z129 (2026-12-29 UTC): unrestricted debt minima and sharp local lifting — 7 Astra lanes + director
 `+` In `notes/z129/`, PROVED rel. each §0 unless noted, no priority claims. `RELAY.md` §§4–7: in prime probability the least modulus coprime to p missing a locally liftable sorted-denominator triple is (log p)^{3/2+o(1)}; least missed height of admissible exact valuation columns away from p is (log p)^{3+o(1)}. Both even for Type II alone; simultaneous interval bounds in STATUS §1D.
