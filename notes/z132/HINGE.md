@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: For **almost every** prime `p≡1 mod 4` there is a direct Type II transfer from a power-sized **unrestricted minimum** y to one that both credits y and retains the actual denominator `pC` of the old minimizing triple. Indeed `≫log p` parameter pairs in §3 work. This occurs at **equality** in [EIGHTH](EIGHTH.md) §5's necessary bound `hk′≤v` (outside its power exceptions). Below equality there is only one further algebraic form outside power exceptions, also attained at genuine minima on progressions.
+Result: For **almost every** prime `p≡1 mod 4` there is a direct Type II transfer from a power-sized **unrestricted minimum** y to one that both credits y and retains the actual denominator `pC` of the old minimizing triple. Indeed `≫log p` parameter pairs in §3 work. This occurs at **equality** in [EIGHTH](EIGHTH.md) §5's necessary bound `hk′≤v` (outside its power exceptions). Below equality there is only one further algebraic form outside power exceptions, also attained at genuine minima on progressions. A second construction (§5) gives **two power-factor drops ending in payment** at almost every such prime. The displayed final lift keeps the **entire** preceding credit and its second denominator; both unpaid minima are unique.
 
-Label: §§1–2 and §4 PROVED elementary, §1 relative to EIGHTH §5 at `aaa59e166` (divisor bound, CRT and Rankin), §4 progression supply relative to Dirichlet and CRT. §3 PROVED relative to Bombieri–Vinogradov, Brun–Titchmarsh, PNT, partial summation, Cauchy–Schwarz, elementary divisor and squarefree counts and CRT. The almost-all construction does **not** rely on the exclusions or analytic inputs of EIGHTH. No GRH or prime-values hypothesis.
+Label: §§1–2 and §4 PROVED elementary, §1 relative to EIGHTH §5 at `aaa59e166` (divisor bound, CRT and Rankin), §4 progression supply relative to Dirichlet and CRT. §3 PROVED relative to Bombieri–Vinogradov, Brun–Titchmarsh, PNT, partial summation, Cauchy–Schwarz, elementary divisor and squarefree counts and CRT. §5 PROVED relative to §3's standard inputs plus [CHARGE](../z129/CHARGE.md) §3 (elementary lock), Mertens and the fixed-AP PNT. Neither almost-all construction relies on the exclusions or analytic inputs of EIGHTH. No GRH or prime-values hypothesis.
 
 Scope: Positive transfer on a distribution family, **not** at every prescribed prime. Counts of parameter pairs, not of distinct starting minima. Partial credit is essential to these examples. No ES exceptional-set improvement or priority claim. In the positive result the old minimum is manufactured from data giving a classical two-divisor payment already. No descent from arbitrary states.
 
@@ -119,3 +119,52 @@ Fix `N₀` a multiple of 840, a prime `G>5` not dividing `N₀`, and a prime `k�
     p=4G k′ d−v ≡1 mod N₀
 
 run over primes with positive integer d. There are infinitely many, indeed a positive lower relative density: `(v,4Gk′)=1`, `−v≡1 mod 4` and `(N₀,4Gk′)=4`. Then `k=v+d y²<p` eventually by `k′>4G`; `(v,y)=1`. The old triple is unpaid and y is its unrestricted minimum by §2. Here `N=v−k′=4G`, `Y=4G N`, `R′=G|C²` and the new lift at `x′=G(d k′−1)` has `F=G,u=1`, credit G and uses the same `pC=pGd` (quotient d). In contrast to §3 this lift does not credit y. These inputs already have the displayed elementary payment. ∎
+
+## 5. Two power drops to one with no credit released
+
+**Theorem.** For almost all primes `p≡1 mod 4` there is a chain of three Type II lifts attaining unrestricted minima, of the form
+
+    (credit, minimum debt)     (1, 2rc) → (rt, 2r) → (rt, 1),     2c|t.      (9)
+
+Both factors exceed `p^.002` for large p. The first two minimizing lifts are unique; the last is a specified payment, not a claim about all minimizers there. Not only does each credit contain the previous debt, but `1|rt|rt`, and the last denominator triple retains the middle triple's second denominator `prt`. There is no claim of retaining a denominator on the first arrow, or of paying the whole middle **price** `2r²t`. The factors in (9) are supplied jointly using the elementary ★ solution itself. This is not a proof for an arbitrary starting prime.
+
+**Arithmetic.** In `P<p≤2P` take odd squarefree `r≡1 mod 4` in the y-range of (6), q prime in the m-range of (6), and a prime `P^.006<c≤P^.008`. Require
+
+    v=r+2q,        p=8rtq−v,        2c|t.                               (10)
+
+The middle lift in (1) uses `G=r,d=t,y=2r,h=1`, `k=v+4r²t`, `x=rtv`; `(2r,v)=1`. Thus the third denominator `pv/(4r)` is nonintegral. The lock of §2 applies, since `q≫r`, `k<p`, and all three parameters there are below `p^.06`. In fact §2 gives uniqueness whenever `y>1` in its hypotheses: at equality `Y F V²=Gv² y²` gives `F=G b²`, `bV=v` by squarefreeness, thus `ab=d`. But `(d,v)=1` by primality and `p=(4Gv−Y)d−v`, forcing `b=1`.
+
+At `k′=v` take `x′=2rtq, F=t,u=r`, gcd r, quotient one, credit rt. This is §1 equality with `R′=tr²`. The payment is exactly
+
+    4/p = 1/(2rtq) + 1/(prt) + 1/(2pqt).
+
+Finally take a **fixed** prime `λ≡3 mod 8` and suppose
+
+    W=2rc,    λ|p+4W²,    (W,(λ+1)/4)=1.                              (11)
+
+At `k₀=(p+4W²)/λ`, a direct level, `x₀=(p+k₀)/4` is coprime to W since `λ x₀=p(λ+1)/4+W²` and `λ∤W`. By CHARGE §3 (2) with `g=1,U=W,D=1`, `F=1,u=W` uniquely attains the unrestricted minimum W: `x₀/k₀=O_λ(1)` and `W≪P^.012` leave both inequalities strict. This proves (9) given the parameters.
+
+**Supply for fixed λ.** Fix a reduced class of p modulo `4λ` with `p≡1 mod 4`, `(−p/λ)=1`. In the preceding ranges take r coprime to `λ(λ+1)/4` (which is odd), and for each r take c in **one** reduced class modulo λ satisfying (11). The target on q is exactly
+
+    q≡−(p+r)/2 mod 8rc,      2q | p+r.                                (12)
+
+In fact `p+r+2q=8rtq` must be a multiple of `16rcq` when `2c|t`. Thus the modulus on q is **8rc**: the conjunction with `q|p+r` suffices since `q∤16rc`. We may fix p modulo `16λ` to specify the 2-adic digit. Since `p+r≡2 mod 4`, the class of q is odd and prime to r. It is a unit unless `c|p+r`, in which case there is no hit. For a fixed r,c,q the test on p is
+
+    p≡−r−2q mod 16rc,       p≡−r mod q,                               (13)
+
+compatible with our fixed class or not, and reduced (r,c,q pairwise coprime and `c∤r+2q` required; discard tests with `c|r+2q` since p is a unit). The last discard is automatic in the unit model.
+
+Use the §3 unit model conditional on the fixed class modulo `16λ` and reveal p modulo all r,c. For each q at most one r satisfies the second test, but several c can be counted. Write B for the count of triples `(r,c,q)`. Its conditional expectation is
+
+    S=∑_{r,c} ∑_{q≡−(p+r)/2 (8rc)} 1/(q−1)
+     = log(.04/.03) ∑_{r,c: c∤p+r} 1/φ(8rc) + o(1).                   (14)
+
+Indeed q is independent of the revealed digits; this uses BV exactly as in §3, uniformly since `8rc≪P^.012` at `q>P^.03`. Each modulus 8rc occurs once because `r<c`. The unrestricted main term (without `c∤p+r`) is a constant `μ_λ(P)≍_λ log P`, by Mertens for c in the prescribed fixed prime classes and positive density of the allowed r by squarefree counting. The expected omitted mass is `O_λ(P^−.006 log P)` since each c is independent of r and p is uniform on the units at c. Thus `E(S−μ_λ(P))²=o(1)` as even the maximal omission is `O_λ(log P)`.
+
+For clarity, conditional variance is bounded by the sum of conditional second moments of the individual q-contributions (conditional independence). The diagonal terms average to `E S`; the distinct-c terms use a **common** r. For each fixed r,q the probability of compatible tests at c and c′ is at most
+
+    1 / [φ(r)(q−1)(c−1)(c′−1)]
+
+by CRT, independent of the fixed class. Summing this bound costs `O((log P)·1·1²)` by the same reciprocal sums. Hence the model variance is `O_λ(log P)`. As in §3 BV transfers both moments to actual primes, now with pair moduli at most `16λ P^.104` and multiplicities at most `τ(modulus)^6`; use the identical weighted error proof with a larger fixed log power. This proves supply outside a relative `o_λ(1)` in each fixed split class.
+
+Apply this last result to any finite list of distinct λ, covering all but a proportion `2^{−#list}` of the primes `1 mod 4` up to `o(1)` by CRT and the fixed-AP PNT. Take the limsup before enlarging the list. This proves the theorem without any uniformity in λ. ∎
