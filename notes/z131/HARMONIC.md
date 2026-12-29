@@ -4,7 +4,7 @@
 
 Result: At every sufficiently large hard prime the two-drop supply can retain `≥X L^{κ−.0003}` **distinct (terminal debt, correction) pairs**, `κ>.005` as in COSINE §5. In a thinning of its incidence problem only collisions of **different** corrections, necessarily with disjoint large prime supports of the labels, remain to force a third drop. The key estimate is a summable `g^{−4/3}` bound for three short divisors in one common unit class (§2).
 
-Label: PROVED relative to [COSINE](COSINE.md) §§1–3,5 at `daab2c924` and the inputs there, in particular [CORREL](CORREL.md) §§1,5,6 (also `48288297a`), Hughes arXiv:2612.15815v1 **as adapted there**, and Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; both unrefereed), Mertens, CRT and elementary estimates. §2 does not use any of the analytic inputs. The third drop in §4 is CONDITIONAL on (6) below as well. No effective onset.
+Label: PROVED relative to [COSINE](COSINE.md) §§1–3,5 at `daab2c924` and the inputs there, in particular [CORREL](CORREL.md) §§1,5,6 (also `48288297a`), Hughes arXiv:2612.15815v1 **as adapted there**, and Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; both unrefereed), Mertens, CRT and elementary estimates. §2 does not use any of the analytic inputs. The third drop in §4 is CONDITIONAL on (6) below as well. §5 separately verifies (6) with an exceptional count, PROVED relative to Mertens and elementary CRT/profile estimates. No effective onset.
 
 Scope: At fixed p; the debt minimizes over both types, all lifts and all credits at each **selected** level, not over levels. We do not obtain inverse-log density of the debts alone or an ES conclusion. Not an estimate on every collision in the unthinned population of COSINE §5.
 
@@ -21,7 +21,7 @@ STATUS delta: none.
 |F3 composites|Primality in gcd and character projections. No prediction at 4545.|
 |F4 restricted|Not even an integral solution, let alone ★, López or II₁ at 409,2521,3361.|
 
-All sampling, even near squares, fixes p. The large counts are of unpaid minima. In the collision estimate the residue class is tied to the divisor, but we need only **upper** bounds; the final tied-divisor payment remains open.
+All sampling in §§1–4, even near squares, fixes p. §5 averages p to price the congruence cost only. The large counts are of unpaid minima. In the collision estimate the residue class is tied to the divisor, but we need only **upper** bounds; the final tied-divisor payment remains open.
 
 ## 1. Statement
 
@@ -112,3 +112,38 @@ For example a sufficient remaining estimate, for **some** such choice of the rep
 Indeed COSINE §5 gives a set of `O(X L^−.163)` exceptions to the next whole-debt strict transfer. By Cauchy–Schwarz the represented mass on these exceptions is at most their size plus `O(X L^{κ−.0015})`, smaller than §1's lower bound. This uses the same exponents as its (8), but only on the indicated thinned set and **different** corrections. Under (6) we would therefore get the third move, not debt one.
 
 I have no estimate (6). In particular the disjointness of the large prime supports is not a CRT saving on c: a single unrestricted label already exceeds the length of V, and when the corrections differ the divisors are of *different* integers. For a common correction the short-divisor cost (5) exploited three equal residues **after** fixing Q. Distinct corrections cannot use that common large part. No bound here allows summing the remaining corrections by harmonic weight on the exceptional set.
+
+## 5. Calibration with p averaged: even shared label factors fit
+
+On any interval of length `T=P^.11` in `[P,2P]`, except for `O(T/(log P)^{1.07})` primes p, (6) holds even counting **all ordered pairs with different g** in COSINE §5's unthinned μ at c. This is an absolute exceptional count, simultaneous for all its eligible joint profiles. It is not a chain record: see [SIGN](../z129/SIGN.md) §5 for much longer chains with p varying. The point is to test the numerical budget of (6) on the actual congruences, including shared factors, rather than a model of independent endpoints.
+
+**Proof.** Here use `X=P^.05, L=log P, w=log L` for bounds up to constants. Freeze all profile blocks at the interval's left endpoint: each of the fixed finite number of endpoints moves by at most `P^{−.89+o(1)}` across this interval, hence changes at most one prime. Allow `O(1)` changes to all counts, costing `o(1)` in log exponents by continuity. There are only `L^{o(1)}` profiles, as the partition is fixed and counts are `O(w)`. Enlarge b, c to `X<b≤3X, 0<c≤3X` and s to `L^σ/3≤s≤2L^σ`. Use COSINE §§2–3 notation, in particular `t=.599, τ=1−10⁻⁷, ℓ=log 2, d=D_t(v), I=∑h_i D(z_i)`. All correction sizes are `≤G=exp(2w L^.599)`.
+
+Fix both triples, ignoring conditions involving p for the moment, and put `a=(n₁,n₂)`. Necessarily `a|g₁−g₂`, so `a≤G`. For each c the two congruences on p have at most one class modulo `N=n₁ n₂/a`, contributing at most
+
+    ≪ T/N ≍ T a/(X² L^{2σ})                                         (7)
+
+integers. Use (7) for a fixed **exact** gcd before enlarging the b-count to all `a|n₁,n₂`.
+
+* A gcd containing a prime `>L²⁰/2` contributes `≪T X L^−15` in total. Indeed for fixed `g₁≠g₂` and a, each b has `O(X/(a g_i))` choices from `g_i|b_i, a|4b_i s_i−1` (coprimality is necessary). Summing s and c as well costs `≪T X/(a g₁ g₂)`. The sum of `1/a` over such divisors of `|g₁−g₂|` is `≪L^−19`: in the Euler product there are `O(log G)=O(L^.7)` large primes, each costing `O(L^−20)` for nontrivial powers, and the smaller primes together cost `O(w)` by Mertens. Sum over the g's with `∑1/g≪L`.
+* Otherwise a is coprime to all profile primes and `∑1/a≪w`. At this a even the crude bound `L` on the correction count per b suffices for two discards. If some `r∈M` divides `n_i` and `F_j=b_j²+4p` (either j), then `c²≡g_i b_j² mod r`, at most two classes per r. There are `O(L)` possible r per pair. If `r∈M` outside N divides both F's, then `b₁≡±b₂ mod r` costs `O(1/r)` beyond `O((X/a)²)` choices, and the p class costs another `O(1/r)` in (7), since `N r≤P^{.10+o(1)}`. Thus the two discards cost `≪T X L^−15` by `∑_{r≥L²⁰/2} r^−2≪L^−20` and (7).
+
+For fixed a with only small prime factors and the two multipliers, count each b in its class from `a|n` (if possible), imposing the b and n profiles. The cost per b is
+
+    ≤ (X/a) L^{−d−D_τ(ρ)+o(1)}.
+
+Indeed the `M′` b-hits and M n-hits are disjoint at each prime, of respective total masses `tw+o(w), τw+o(w)`. Each b allows at most `L^{vℓ+o(1)}` corrections. Now fix these data and c. In (7) retain the two F profiles and require that no M-prime divides p. This multiplies the bound by at most
+
+    L^{−2I−τ+o(1)}.
+
+To check this, omit primes of N (no F-hits left there). In each block the F-hit lists are disjoint by the discards, and each listed prime specifies a nonzero p class. At unlisted primes exclude the union of the three classes `0,−b₁²/4,−b₂²/4`. Its mass over M is `3τw+o(w)` unless `b₁=b₂`, in which case both F-hit lists would be empty, impossible since the selected F profile requires W positive. Otherwise overlaps and omissions at factors of `b₁b₂(b₁²−b₂²)N` cost `o(1)` harmonic mass.
+
+Both profile bounds use the same CRT calculation as COSINE (2): upper Bonferroni to an even order `10⁴ w+O(1)` for the unlisted hits gives the exponential of minus the union mass up to `exp(o(w))` (next term bounded by `(4w)^j/j!` at the omitted order j). The list sums cost the corresponding harmonic masses to the listed counts divided by factorials; apply Stirling. All lists, moduli and residues beyond the initial progression cost `P^{o(1)}` since each uses `O(w)` primes `≤exp(L^τ)`. Thus termwise rounding errors are negligible relative to the estimates: the progression lengths are `≫P^{.05−o(1)}` for b and `≫P^{.01−o(1)}` for p.
+
+Multiplying and summing gives total at most
+
+    T X L^{−τ+2(vℓ−d−I−D_τ(ρ))+o(1)} + O(T X L^−15).
+
+Here `vℓ−d−I−D_τ(ρ) = κ + e + (v−ρ)ℓ + .002 < κ+.043` by COSINE §§2–3 (`e≤.01933+o(1)` and its rounding rule). Markov at `X L^{2κ+.16}` and the profile count give the stated exceptions. ∎
+
+Thus the gcd weight costs only `L^{o(1)}` **in this average**. At a single p, (7) has a rounding error of one per compatible pair and c, not a fraction of order `1/N`. The large-prime disjointness of §4 does not remedy that error.
