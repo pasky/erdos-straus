@@ -4,11 +4,11 @@
 
 Result: The two unpaid parts of a mixed edge are coprime, have opposite signs absent a boundary ★, and give the sharp price test `H < B(p) q₀` below. At soluble hard primes the **globally** cheapest edge can attain equality with no payment on its entire component; even the first J edges can be separate singletons, with no payment on either least restart from **any divisor using any private prime** of the four endpoint inventories.
 
-Label: PROVED (elementary and quadratic reciprocity for §§1–2; the construction also uses fixed-AP PNT, Bombieri–Vinogradov, the fixed-dimensional fundamental lemma and upper-bound sieve, Mertens, the divisor bound and quadratic ideal factorization and units).
+Label: PROVED (§§1–2, elementary and quadratic reciprocity). Theorem: internal proof subject to cross-review of the repair and sieve bookkeeping, relative to fixed-AP PNT, Bombieri–Vinogradov, the fixed-dimensional fundamental lemma and upper-bound sieve, Mertens, the divisor bound and quadratic ideal factorization and units.
 
 Scope: A sufficient step and an obstruction to a selection rule for ordinary ES. The minimum is over [WILD](../z124/WILD.md) edges, **not** all ES trials, charges, negative seeds or windings. The construction varies p only to disprove a method. No proof or disproof of ordinary ES, no eventual ES claim or priority claim.
 
-Review: none
+Review: Opus A `b83f83e56:data/z126/xreview/REVIEW_MIX_OPUS.md` on `3e886e40e`, ACCEPT-WITH-FIXES with a HOLD on assertions 3 and 5. The old (18) was false, as at `p=409,j=7` (§8). Repaired below using the **other** necessary divisibility and a separate count for growing n. Recheck owed; A did not audit the full §§7–10 sieve and counting arguments.
 
 Triage: BARRIER-SCOPED / METHOD-CX
 
@@ -60,7 +60,7 @@ Put `P₂=(p²−1)/4`, let `q₀` be the least nonresidue and define
 
     B(p)=min(q₀², min_{χ(l)=+1, l prime} l^(1+2 ord_l(P₂))).
 
-**Proposition.** Every edge (2) with `H<B(p) q₀` pays ES. In particular one may use `7 q₀` on all hard classes and `11 q₀` on `p≡1 (840)`. More precisely put
+**Proposition.** An edge (2) with `H<B(p) q₀` gives ES: either `p+1` already supplies a boundary ★, or the edge itself pays by (6) in one of the two orientations. In particular one may use `7 q₀` on all hard classes and `11 q₀` on `p≡1 (840)`. More precisely put
 
     α=H/gcd(H,X_k²),     β=H/gcd(H,X_c²).
 
@@ -80,7 +80,7 @@ At l write `h=ord_l H`, `a=ord_l X_k`, `b=ord_l Y_k`, `m=ord_l P₂`. Since `k X
 
 A negative prime factor of `P₂` would have to be `l≡3 (4)` dividing `p+1`. Then `p=(4C−1)u−1` with `C=(l+1)/4, u=(p+1)/l` is ★. Otherwise every factor removed in (5) is positive in χ. If both debts exceed one, the negative debt costs at least `q₀` in H. In the positive debt, a positive prime l costs at least `l^(1+2 ord_l(P₂))` in H by (5); if all its primes are negative there must be at least two occurrences and it costs at least `q₀²`. These costs multiply by coprimality. Thus (5) proves the test. The displayed absolute cutoffs use `q₀≥11`, `ord₂(P₂)≥2`, and `3,5|P₂` in the hard classes, also `7|P₂` in class 1. ∎
 
-The point of the price is that even a large common piece of the two failed slots has a **known exact** cost, not one paid independently in both directions. The construction below attains the cutoff with two different single primes left unpaid. Sharpness throughout means failure of the *incident-slot* guarantee at equality. It does not refute ES at equality or require that `p+1` itself be sterile.
+The point of the price is that even a large common piece of the two failed slots has a **known exact** cost, not one paid independently in both directions. The construction below attains the cutoff with two different single primes left unpaid. Sharpness means that both raw debts and even the entire component can be unpaid at equality. It does not refute ES at equality, or require that `p+1` itself be sterile.
 
 ## 3. What fails at the global minimum
 
@@ -113,7 +113,7 @@ Take U sufficiently large after K, and J distinct primes `U<s_i<2U` with
 
     s_i≡r mod 4,    s_i≡1 mod r,    4r s_i≡−1 mod k_i,     c_i=(4r s_i+1)/k_i.
 
-Use fixed-AP PNT. Fix `B_*` sufficiently large in terms of `J,L,r` **before** K. We may take the part of `S_k,S_c` supported on primes `≤B_*` to be exactly 3,2 respectively. Indeed at each odd prime through `B_*` other than 3,r first choose k a unit not −1, then choose s a unit avoiding `4r s+1≡−k`; at 3 the latter avoidance is automatic, at r neither label is −1. The 2-parts follow from the choices modulo 16. Extra finite choices below can be made before ordering the `s_i`; relabel together afterwards. Thus `c_i≡7 mod 16`, `c_i≡−1/4 mod r`; `k_i<c_i<U`. We will impose
+Use fixed-AP PNT. Fix `B_*` sufficiently large in terms of `J,L,r` **before** K. We may take the part of `S_k,S_c` supported on primes `≤B_*` to be exactly 3,2 respectively. Indeed at each odd prime through `B_*` other than 3,r first choose k a unit not −1, then choose s a unit avoiding `4r s+1≡−k`; at 3 the latter avoidance is automatic, at r neither label is −1. The 2-parts follow from the choices modulo 16. Extra finite choices below can be made before ordering the `s_i`; relabel together afterwards. Thus `c_i≡7 mod 16`, `c_i≡−1/4 mod r`; `k_i<c_i<U` since `4rU/(2K)<c_i<(8rU+1)/K` and we take `K>9r, U>K²/r`. We will impose
 
     p≡1 mod 8,      p≡1/4 mod r,      p≡−k_i mod s_i.              (8)
 
@@ -130,7 +130,7 @@ For assertion 4 also take both labels in (9) through `0≤h<3L`, covering the fi
 
 Indeed every possible form in (9) is a nonconstant affine function of s except k. For the second condition fix a progression for s by taking any one admissible prime and preserving one digit beyond all the valuations through `B_*` of all these nonconstant positive forms (clear the fixed denominator k). Include `s mod r` in these choices, so the list is fixed. For the first condition, after fixing `s_j`, the residues to avoid modulo `s_j` are `0,k_j,c_j`; among primes `s_i` in the interval this costs boundedly many choices per nonconstant form, by size and nonzero slope. The constant k is distinct from the other k's and much smaller than the c's. The same count over pairs of indices in the independent PNT lists excludes a vanishing fraction of tuples. The assertions at the label's own s and at the r list follow by size. This also ensures distinct endpoints across i.
 
-We take p a unit square at every prime through a cutoff `T₀>L r max s_i` except the s's. Increase `T₀` arbitrarily to include all prime factors of the fixed labels, their successors, the fixed coefficients and pairwise nonzero resultants of the numerators in (1), and all small primes needed in §7. Here “unit square” means modulo that prime. At primes `≤B_*` other than r we take p sufficiently close to 1, in particular `1 mod 840` away from r, with valuations deep enough to give `B(p)=r` by §2 (take `B_*≥max(7,r)`). The primes s are exactly the first J nonresidues. For any edge of price at most `L r max s_i`, (5) forces some `s_i|H`. Hence one endpoint is k modulo `4s`, the other c modulo `4s` by (2),(8). Both are the least lifts. Every other lift raises H by at least `s k`, more than the entire cutoff for K large. This proves assertion 1 once the progression is realized; the splits and debts follow from the exclusive assignments in (8).
+We take p a unit square at every prime through a cutoff `T₀>L r max s_i` except the s's. Increase `T₀` arbitrarily to include all prime factors of the fixed labels, their successors, the fixed coefficients and pairwise nonzero resultants of the numerators in (1), and all small primes needed in §7. Here “unit square” means modulo that prime. At primes `≤B_*` other than r we take p sufficiently close to 1, in particular `1 mod 840` away from r, with valuations deep enough to give `B(p)=r` by §2 (take `B_*≥max(7,r)`). The primes s are exactly the first J nonresidues. For any edge of price at most `L r max s_i`, (5) forces some `s_i|H`. This applies even to paid edges (`α=1` or `β=1`), using `χ(H)=−1` directly, with no restriction on `p+1`. Hence one endpoint is k modulo `4s`, the other c modulo `4s` by (2),(8). Both are the least lifts. Every other lift raises H by at least `s k`, more than the entire cutoff for K large. This proves assertion 1 once the progression is realized; the splits and debts follow from the exclusive assignments in (8).
 
 ## 5. Payment and extra-edge exclusions using the whole remaining factors
 
@@ -237,9 +237,9 @@ with A,B,N fixed positive integers. Here are two tests needed below; they follow
 
   For large p, `v,v′≥0`. Zero gives `4B|N` or `4N|B` respectively. When both are positive, multiplication gives `(N+v l)(B+v′ l)=NB(l+1)²`. Thus v,v′ are bounded and for large p this is an identity; comparison of roots gives `v=N,v′=B`. In particular `N|B(l+1), B|N(l+1)`, requiring
 
-      N|B(A+B),     B|N(A+N)                                       (18)
+      N|B(A+Bp),     B|N(A+N)                                      (18)
 
-  by multiplying by A.
+  by multiplying by A and substituting `A l=B p+N`. **Correction (Opus A, F1):** `N|B(A+B)` in the original pin does not follow. At `p=409, j=7, n=1, m=104, u=2, l=119`, the first row of §9 has `(A,B,N)=(7,2,15)`. Here `S_l=30, D=225, D′=4` give `4D+p=11l`, but `15∤18`. We neither assume `p≡1 mod N` nor attempt to impose it in the construction.
 * At `Y_l`, use `Y_l=dab`, `a≥b`, `a+b=e l`. Then
 
       v=(4db²+1)/l,   4deb=p+v,   4db(Bve−A b)=Bv²−Nv+A.           (19)
@@ -269,11 +269,15 @@ These follow by substitution; on the second row `j|n+u` by (20). Always `n≍P/m
 
 Otherwise `u m` divides the source inventory squared and `4u m≡−1 mod j`, a hit at j: in X use the p slot, in Y divide by `Y_j≡1/4 mod j` to get an opposite ratio. Again, no primality of m is needed. The impossibility of this **same pair** will discard several otherwise unsieved identities.
 
-**One more fixed exclusion.** On the first row, if n stays bounded, then `n|m₀ S_j` with `m₀=s,r` at `j=k,c`, respectively, by roughness. For all such n require
+**Fixed exclusions (including the F1 repair).** On the first row, if `n<z`, then `n|m₀ S_j` with `m₀=s,r` at `j=k,c`, respectively, by (10) and roughness. For every divisor n of this fixed integer require, whenever `1≤u<Lj`, `(u,j)=1`, `up≡−n mod j`,
 
-    n+j u ∤ n²(j²−1)     whenever u satisfies (20) and `up≡−n mod j`.  (22)
+    n+j u ∤ n²(j²−1),       u ∤ n²(j+1).                             (22)
 
-This can be imposed in §5 before the sieve. For each `n|m₀ S_j` each divisor of `n²(j²−1)` allows only one u, hence at most one unit class for p, since `up≡−n mod j` is necessary from `X_j=mn`. There are `j^o(1)` forbidden classes as before: even at k with `s≫k` the extra prime in `m₀` multiplies the divisor bounds by at most 2 or 3. No new exclusions are needed for n growing with P.
+The congruence is necessary from `4mn=p+j` and `4um=jl−1`. The first exclusion is for the independent identity in §9.3. The second is new and uses the **second** condition in (18) for §9.1. For each n, each divisor of `n²(j²−1)` gives at most one forbidden u in the first test, and each divisor of `n²(j+1)` gives one in the second. Every u tested forbids at most one unit class of p **modulo j**. In total the cost at j is at most
+
+    τ(m₀ S_j) τ(m₀² S_j²) (τ(j²−1)+τ(j+1)) = j^o(1).
+
+Even when `m₀=s≫k`, the extra prime multiplies the first two divisor bounds by at most 2 and 3. Thus §5 imposes both tests before the sieve by the same union bound, without any further pins modulo `N=n+ju`, regardless of its factors. In the example at 409 the new test excludes `u=2|1²(7+1)`.
 
 We show that the extra bad inputs cost `O(P^(1−ε))` even counting integers, for some `ε>0`, **after** the fixed pins, roughness, (21), and the central discard in §7. This is negligible in (14). Use dyadic intervals `m≍M₁` with `M₁≫P^η`. No primality distribution estimate is needed for m. Set `γ=min(δ/8,η/8)` with δ from the central discard. We may assume
 
@@ -289,13 +293,21 @@ For `m≤P^.99` fix m and u, hence l. A hit fixes p in `P^o(1)` possible classes
 
 has `vv′≪P^.01`; the coefficient of l in the difference is `O(P^.02)` and `l≫P^.99`, so it is an identity. Hence `v=N,v′=B`, and both (18) and the original divisibilities `N|B(l+1), B|N(l+1)` hold.
 
-On row one, `4B|N` contradicts (21), and `4N|B` is impossible. The first of (18) forces `N|u²(j²−1)` so n is bounded, and also `N|n²(j²−1)` by multiplying by `j²`, contrary to (22).
+On both rows `4B|N` would give `u|n`, contradicting (21). On row one `4N|B` is impossible, and on row two it requires `4h|u`, so n is bounded in that case.
 
-On row two `4B|N` also contradicts (21). When both v's are positive and `n≥z`, use `h|u(l+1)` to get
+**Growing cofactor, both rows.** For `z≤n≪P^.01` with both v's positive, multiply `N|B(l+1)` by j and use (20):
 
-    h | u(4u m+j+1).
+    N | u(4u m+j+1),    N=n+ju on row one, N=h on row two.
 
-For fixed n,u this costs `O(P/n²+1)` choices of m, since `h≍n` for large n and u is bounded. Summing from z to `O(P^.01)` saves a power. In the remaining cases n is bounded: if `n<z`, it divides `m₀ S_j` with `m₀=r,s` at `j=k,c`; if `4h|u` it is bounded directly and has the same divisibility for large P.
+For fixed n,u, this restricts m to at most `gcd(N,4u²)≤4u²` classes modulo `N≍_j n`, and `m≪_j P/n`. The sum of `O_{j,L}(P/n²+1)` over this range is `O_{j,L}(P/z+P^.01)`. Each m fixes p from the source formula. This saves a power without replacing p by 1 anywhere.
+
+**Bounded cofactor, row one.** For `n<z` use `B|N(A+N)` in (18). It gives
+
+    u | (n+ju)(jn+n+ju),     hence     u | n²(j+1).
+
+This contradicts the second exclusion of (22). This completes the row-one static test.
+
+**Bounded cofactor, row two.** For `n<z` we have `n|m₀ S_j` with `m₀=r,s` at `j=k,c`; this includes the case `4h|u` for large P.
 
 For positive v's let `g=(u,h)`, `U=u/g`, `V=n/g`, `H=h/g`. Then
 
@@ -350,7 +362,7 @@ which saves a power. For the other range of (23) fix b, n and the smaller variab
 
     4u d a b = (jn+u)l − (n+ju).
 
-If a is to be recovered then `l|(n+ju)²+4u² d b²`; if d is to be recovered then `l|u b−a(n+ju)` by `l|4da²+1`. In the latter case equality would give `(4da²+1)/l=(jn+u)/(n+ju)`, so `N|A+B`, excluded exactly as in §9.1 by (22). Thus in either case l, then p, have only divisor-many choices.
+If a is to be recovered then `l|(n+ju)²+4u² d b²`; if d is to be recovered then `l|u b−a(n+ju)` by `l|4da²+1`. In the latter case equality would give `(4da²+1)/l=(jn+u)/(n+ju)`, so `N|A+B` **from this exact equality, not (18)**. Subtracting `jN` gives `N|u(j²−1)`, hence n is bounded in terms of j,L and `n<z` for large P. Multiplying by j gives `N|n(j²−1)`, contrary to the first exclusion of (22). Thus in either case l, then p, have only divisor-many choices.
 
 ### 9.4. The other Y slot (row two)
 
