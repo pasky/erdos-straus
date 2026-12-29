@@ -6,7 +6,9 @@ Result: At each sufficiently large hard prime, for any fixed `γ>4 log 2−2=.77
 
 Label: CONDITIONAL on the [z131 THREE](../z131/THREE.md) §0 inputs, including [INTERSECT](../z131/INTERSECT.md) (1),(9) and [SIDESTEP](../z131/SIDESTEP.md) (4): proof internals of Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815v1) as adapted in the cited notes, Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Mertens, Stirling, prime and character estimates, CRT, elementary moments and the sieve and spacing inputs there. Use the corrected pins specified in THREE §2, including [MESH](../z131/MESH.md), [MANY](../z131/MANY.md), [REACH](../z131/REACH.md), [COVER](../z131/COVER.md) and [CHARGE](../z129/CHARGE.md) §3. Also [HARMONIC](../z131/HARMONIC.md) `282c544aa` §2 (elementary). The deterministic ledger in §§4–6 is proved given the specified estimates. The fourth move is conditional **also** on the supply and collision hypotheses there, neither proved here. No effective onset; as in MESH even `w^.98=o(w/log w)` is a purely asymptotic comparison at these constants.
 
-Result (§7): At fixed p one can discard **all** collisions with different corrections at parents linked by any affine relation of height `≤X^{10^−12}`, at a power-saving cost. In particular every retained c has many **distinct** choices of z, with no such affine relations even between them. Label: PROVED for the simultaneous sparsity estimate, relative only to the classical van der Corput second-derivative test and differencing, Erdős–Turán, PNT, and the divisor bound. Its application to the three moves is conditional as above. No large-height or generic-collision estimate.
+Result (§7): At fixed p one can discard **all** collisions with different corrections at parents linked by any affine relation of height `≤X^{10^−12}`, at a power-saving cost. In particular every retained c has many **distinct** choices of z, with no such affine relations even between them. Label: PROVED for the simultaneous sparsity estimate, relative only to the classical van der Corput second-derivative test and differencing, Erdős–Turán, PNT, and the divisor bound. Its application to the three moves is conditional as above.
+
+Result (§8): For different corrections at shared z the power saving extends to **any one** affine relation of small slope height, with unrestricted integer shift, uniformly including shifts of order X. Thus also any menu of `X^{10^−24}` such relations at once. Label: PROVED relative additionally to the classical Weil bound for complete additive character sums of rational functions over prime fields. No bound of the required size on summing all shifts.
 
 Scope: Minimize over both types, all lifts and all credits at each selected level. Each displayed transfer pays the preceding debt in full while decreasing the minimum. No descent of a minimum over levels, arbitrary-state transfer, debt one, or ES. No independence principle at a hidden giant prime. Even the improved distinct-debt guarantee is **not** an inverse log density.
 
@@ -239,3 +241,92 @@ Indeed except where `r s` shares a factor with `n(bn+h)`, the floor coefficient 
 The mean square of the average of `U_r` over this prime band is `O(X^{−β+o(1)})` by PNT, the diagonal being bounded by the reciprocal number of primes. Any success of (14) has this average at least `1/3`. Thus at fixed u, e,f and coefficients the count on a dyad is `≤X^{1−β+o(1)}`. The six integer coefficients cost `O(X^{6κ})`, u costs `O(X^{4κ})`, and e,f and dyad counts together cost `X^{o(1)}`. Since `10κ<β/2`, this proves the lemma. ∎
 
 This controls a thin part of (10), not generic pairs: in particular the proof has paid by cardinality for the affine coefficients. At denominator height T a Dirichlet approximation only gives a relation with error `O(X L/T)`, so the short-height and small-error conditions here are not automatic.
+
+## 8. Uniformity at arbitrary shifts
+
+Here the two triples (11) have **the same z**, but `e≠f`. Keep the same size convention `E_*=X^{o(1)}`. In this section only put
+
+    β=10^−22,   κ=10^−24,   ν=10^−20,   ρ=10^−12.
+
+**Theorem.** For any `1≤a,b≤X^κ` and **any integer h**, the total number of ordered pairs in (11) with shared z, different corrections, and
+
+    a n′−b n=h                                                        (15)
+
+is `O(X^{1−β/2})`, uniformly, including the sum over all e,f. In particular the different-correction part of (10) supported on any one menu of `≤X^κ` such relations is `O(X^{1−β/3})` after the weighting of §§4–5 (log powers are harmless). The menu can be chosen **after** seeing the population. For example all coincidences at any `X^κ` prescribed differences `c′−c` can be removed at a power saving, since these differences give at most `L² X^κ` relations in (15) with `a,b≤L`, by the formula in §7. This is a uniform large-shift estimate, not the sum over an entire Farey fan.
+
+The extra work is to absorb the shift in the floor offset, and then to handle a modular inverse with potentially large denominator in the phase. The powers are deliberately very small to give an elementary prime-power argument without a squarefree restriction on h.
+
+### 8.1. Absorbing the shift
+
+By symmetry take `h≥0`. If `h=0`, `(n,n′)≥n/a` must divide `4p(e−f)`, impossible by size and primality. Otherwise `h≤8X^{1+κ}L<p`. Fix e,f. Put `d=(n,h)`, `u=n/d`, `v=h/d`, so `(u,v)=1` and `a n′=d(bu+v)`. Define
+
+    q=(z²+4pe)/n,    q′=(z²+4pf)/n′,    T=a q−b q′.
+
+Then `d(u T−v q′)=4p a(e−f)`. In particular `d|4a(e−f)` since `d<p`. Fix d, with `X^{o(1)}` choices by the divisor bound and `d≤X^{κ+o(1)}`. Write
+
+    C=4p a(e−f)/d,        W(u)=(4p a/d) [e/u−b f/(bu+v)].
+
+Thus `T≡C/u mod v` and
+
+    T = W(u) + v a z²/[d u(bu+v)].                                  (16)
+
+Let `t₀=C/u mod v` be a least residue (zero for `v=1`). Then
+
+    T=t₀+v(⌊W(u)/v−t₀/v⌋+k),       |k|≤X^{κ+o(1)},                 (17)
+
+since the last summand of (16) divided by v is `d z²/(nn′)≤4d L²`. **There is no factor v in the number of offsets.** For fixed k,u the positive z is determined. It remains to sieve for the square in (16).
+
+Let `r,s∈(X^β,2 X^β]` be distinct primes not dividing `a b h d`, and write `D=rs`. For each such D observe
+
+    F_D(u)= W(u)/(v D) − C inv_v(D) inv_v(u)/v     mod 1.            (18)
+
+The inverse term is interpreted as zero at `v=1`. For fixed k the residue of (17) is
+
+    T≡v (⌊D F_D(u)⌋+k) mod D.                                      (19)
+
+Indeed take `r₀=t₀/v mod D` by modular division; then `(v r₀−t₀)/D` is integral and congruent to `−C inv_v(D) inv_v(u)` modulo v. Insert the integer shift `r₀` inside the floor in (17) to obtain (19).
+
+### 8.2. A complete bound for a differenced inverse
+
+Here is the bound used for the inverse in (18). Let `m=21`, `J=⌊X^ρ⌋`, choose positive integer shifts `h_i≤J` for `1≤i≤m`, and put `s_I=D∑_{i∈I}h_i` for each subset I, including `s_∅=0`. Let
+
+    R(y)=∑_I (−1)^|I| /(y+s_I),     P₀=∏_{I≠∅} s_I²,    B₀=2^{m+1}.
+
+All denominators must be units; repeats among the nonzero shifts are allowed. For any integers ξ and l, with `e_v(t)=exp(2π i t/v)` on residues,
+
+    |v⁻¹ ∑_{y mod v}^* e_v(ξ R(y)+l y)|
+        ≤ C_m^{ω(v)} v^{−1/(3B₀)} gcd(v,ξ P₀)^{1/B₀}.              (20)
+
+**Proof.** By CRT take each prime power `λ^j` exactly dividing v, multiplying ξ,l by the same local unit. For `j=1` and `λ∤ξP₀` the term at zero is a genuine simple pole distinct from all others. The rational function is not of Artin–Schreier form (a pole of `g^λ−g` has order divisible by λ); the classical rational-function Weil bound gives `O_m(λ^−1/2)` after normalization, allowing the at most `2^m` extra excluded points. When `λ|ξP₀` the trivial bound suffices at `j=1`.
+
+For `j≥2`, average by translations `λ^{⌈j/2⌉} t` with t running modulo `λ^{⌊j/2⌋}`. These preserve all unit restrictions; the first Taylor term is exact mod `λ^j` by expansion of the unit inverses. Thus only classes with
+
+    (ξ R′(y)+l) ∏_I (y+s_I)² ≡ 0 mod λ^{⌊j/2⌋}
+
+can contribute. The left side is an integral polynomial of degree `≤B₀` with constant term `−ξP₀`. If the constant term has valuation `b₀<j₀=⌊j/2⌋`, the roots occupy at most `B₀` residue classes modulo `λ^r₀` where `r₀=⌈(j₀−b₀)/B₀⌉`. Otherwise choose `B₀+1` roots distinct at that precision, interpolate the polynomial at them and evaluate at 0. Every Lagrange denominator has valuation at most `B₀(r₀−1)<j₀−b₀`; each summand would have valuation greater than `b₀`. Thus the root fraction is at most `B₀ λ^{−(j₀−b₀)/B₀}`. For `b₀≥j₀` use the trivial bound. Since `⌊j/2⌋≥j/3` and the truncated valuation at j suffices, multiplying proves (20). ∎
+
+### 8.3. The progression estimate
+
+Restrict n to a dyad of §7.2 and to the size range for `n′=(bn+h)/a`, not its integrality; these give an interval for u. In any class `u=l mod D` restrict to `(u,v)=1`. We claim the **absolute** discrepancy (count minus expected length times the number of eligible points) of (18) on this set is `O(X^{1−ν})` for every arc. In particular this need not be a relative saving on short pieces. Use Erdős–Turán through integer frequencies `1≤i≤X^ν` (the trivial count is `O(X L)`; in fact `O(X L/D+1)=O(X)` in the class).
+
+**Small v, `v≤X^.001`.** Split the progression further modulo v, so the inverse phase is constant. On the n-dyad we have `u=X^{1+O(κ)+o(1)}`, `v/(bu)≤X^{−.998}`. As `e≠f`, the 20th derivative of `e/u−f/(u+v/b)` has fixed sign and magnitude asymptotic to `20! |e−f|/u^{21}` with bounded ratio of extreme magnitudes. In the progression index (step `D v`) the 20th derivative of `i W(u)/(v D)` therefore has magnitude between `X^−1.01` and `X^−.97`: use the factor `4p a i (Dv)^{19}/d` and `p=X^{20}`. Apply 18 differences at shifts through `⌊X^.02⌋` as in §7.2; the second derivative has magnitude between `X^−1.01` and `X^−.61`. The same normalized saving `O(X^{−.02/2^18})` holds with normalization `M=10 X L/(d D v)≥X^.99`, an upper bound on the number of terms even if the interval is shorter (use this M in all Cauchy and second derivative bounds). Summing over the v classes leaves `O(X^{1−6·10^−8})` for each frequency.
+
+**Large v, `v>X^.001`.** Now difference the *whole* sum `m=21` times in the index of the progression `u=l+D j` with positive shifts up to J of §8.2. Insert the coprimality test as zeros, so all `u+s_I` must be units for a differenced term to survive. On the common interval the m-fold difference of the real phase `i W(u)/(v D)` is `O(X^−1.9)` by integration: the mth derivative in u costs
+
+    ≪ i p a ( e/u^{22} + b^{22} f/(bu+v)^{22} )/(d v D),
+
+and the differencing factor is at most `(D J)^{21}`. Here `u≥X/(d L)`, and `bu+v≥u`. Thus this phase may be omitted at negligible absolute cost. The remaining term is, up to conjugation, the inverse in (20) with `ξ=i C inv_v(D)`. Since `v<p` and `C=4p a(e−f)/d` with integer `C/p`,
+
+    gcd(v,ξ)≤ X^{ν+κ+o(1)},     |P₀|≤(21 D J)^{B₀}≤X^{.000005}.
+
+It follows from (20) that **every** normalized complete Fourier coefficient is `O(X^{−7·10^−11})`: use `(.001/3−.000005)/2^22>7·10^−11`, `C_m^{ω(v)}=X^{o(1)}`. Replacing y by `l+D j` preserves this bound since `(v,D)=1`. By completion the sum on any common interval is therefore `≪(X L+v log(2v)) X^{−7·10^−11}≪X^{1−6·10^−11}` (whole periods and the harmonic bound for the incomplete Fourier coefficients). The Cauchy recurrence of §7.2, now with upper normalization `10X`, gives `O(X^{1−ρ/2^21})` for the original sum. In particular `ρ/2^21>4·10^−19>ν`. This proves the claimed discrepancy in both ranges after the logarithmic frequency sum. The two uses of differencing are different: at large v, 21 tiny shifts **remove** the real term before completing the inverse; at small v one keeps a nontrivial second derivative instead.
+
+### 8.4. Completing the count
+
+Sieve for the square
+
+    (v z)² = v d u(bu+v) [T−W(u)]/a                                  (21)
+
+at primes from §8.1, including zero residues. These primes exclude only `O_β(1)` divisors of `a b h d`. In (21) the term with W simplifies to `4p v [e(bu+v)−b f u]`, so the expression on the right can be tested at each prime regardless of the integrality of n′. Repeat §7.3's centered square test on all u in the interval with `(u,v)=1`. For each pair r,s the classes with `gcd(u(bu+v),D)>1` contain at most `O(X L X^−β+1)` points. On the other classes the coefficient of T is invertible. Formula (19) and the discrepancy in §8.3 replace T by uniform residues mod D at total cost `O(D² X^{1−ν})` for the sum: D arcs for each of D progression classes. This is `O(X^{1−β})`. Hence the sum of the squared average of the centered tests is `≤X^{1−β+o(1)}`, including the diagonal by PNT. Each successful u contributes at least `1/9`. As in §7 the number of dyads, correction choices and d values is `X^{o(1)}`; the offsets k cost `X^{κ+o(1)}`. This proves the theorem. ∎
+
+In contrast to §7 we can fix any large shift in advance without weakening to a bound growing with its magnitude. But the loss for the **number** of shifts tested is still linear. Even if `a=b=1`, summing over `O(X L)` shifts is worse than just bounding the number of labels at fixed z,e by the divisor bound. This uniform estimate alone does not give (10).
