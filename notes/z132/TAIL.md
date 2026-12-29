@@ -2,17 +2,22 @@
 
 ## §0
 
-Result: At each sufficiently large hard prime, for any fixed `γ>4 log 2−2=.772588…`, the conditional three-drop construction admits `≥X exp(−L^γ)` **distinct** last minimum debts z with squarefree correcting coefficient `1<e<exp(L^γ)`. The label has a giant prime. On a weighted family the cost of repeats of any **one** correction can be bounded independently of its magnitude (§§3–5). For a hypothetical cheaper two-drop supply this leaves just the **different**-correction collision test (10) for a fourth strict move (§6).
+Result: At each sufficiently large hard prime, for any fixed `γ>4 log 2−2=.772588…`, a **modified** conditional three-drop construction admits `≥X exp(−L^γ)` **distinct** last minimum debts z with squarefree correcting coefficient `1<e<exp(L^γ)`. The label `n=4cj−1` has a prime factor `Q=X^{1−o(1)}`. With THREE's original first two moves the threshold here is `γ>4ℓ−2+.008=.780588…`; the smaller constant uses §2's smaller bank. In both cases §3 changes the third move to `S=L^{ℓ−δ}`, columns through `exp(L^t)`, `X L^{−δ/2}<z<2X L^{−δ/2}`, not THREE's displayed parameters. On a weighted family the cost of repeats of any **one** correction can be bounded independently of its magnitude (§§3–5). For a hypothetical cheaper two-drop supply this leaves just the **different**-correction collision test (10) for a fourth strict move (§6).
 
-Label: CONDITIONAL on the [z131 THREE](../z131/THREE.md) §0 inputs, including [INTERSECT](../z131/INTERSECT.md) (1),(9) and [SIDESTEP](../z131/SIDESTEP.md) (4): proof internals of Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815v1) as adapted in the cited notes, Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Mertens, Stirling, prime and character estimates, CRT, elementary moments and the sieve and spacing inputs there. Use the corrected pins specified in THREE §2, including [MESH](../z131/MESH.md), [MANY](../z131/MANY.md), [REACH](../z131/REACH.md), [COVER](../z131/COVER.md) and [CHARGE](../z129/CHARGE.md) §3. Also [HARMONIC](../z131/HARMONIC.md) `282c544aa` §2 (elementary). The deterministic ledger in §§4–6 is proved given the specified estimates. The fourth move is conditional **also** on the supply and collision hypotheses there, neither proved here. No effective onset; as in MESH even `w^.98=o(w/log w)` is a purely asymptotic comparison at these constants.
+Label: CONDITIONAL on the [z131 THREE](../z131/THREE.md) §0 inputs, including [INTERSECT](../z131/INTERSECT.md) (1),(9) and [SIDESTEP](../z131/SIDESTEP.md) (4): proof internals of Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815v1) as adapted in the cited notes, Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Mertens, Stirling, prime and character estimates, CRT, elementary moments and the sieve and spacing inputs there. Use the corrected pins specified in THREE §2, including [MESH](../z131/MESH.md), [MANY](../z131/MANY.md), [REACH](../z131/REACH.md), [COVER](../z131/COVER.md) and [CHARGE](../z129/CHARGE.md) §3. Also [HARMONIC](../z131/HARMONIC.md) `282c544aa` §2 (elementary). These conclusions also assume the proof adaptations sketched here: §2 (MESH/MANY at smaller bank constant α), §3 (SIDESTEP §§1–3,7 and COVER §§1–2 at the new S, nonempty shortened-column subsets, all-m arc and pair bound instead of (SM)), and §6 (9) (a fresh application at scale Y). They are not direct citations at these parameters. Full independent review of the adaptations remains owed. Given those estimates, §§4–5 and the Cauchy–Schwarz step in §6 are deterministic. The fourth move is conditional **also** on the cheaper supply and collision hypotheses there, neither proved here. No effective onset; as in MESH even `w^.98=o(w/log w)` is a purely asymptotic comparison at these constants.
 
-Result (§7): At fixed p one can discard **all** collisions with different corrections at parents linked by any affine relation of height `≤X^{10^−12}`, at a power-saving cost. In particular every retained c has many **distinct** choices of z, with no such affine relations even between them. Label: PROVED for the simultaneous sparsity estimate, relative only to the classical van der Corput second-derivative test and differencing, Erdős–Turán, PNT, and the divisor bound. Its application to the three moves is conditional as above.
+Result (§7): At fixed p one can discard **all** collisions (common z, `e≠f`) at parents linked by any relation as in §7 of height `≤X^{10^−12}`, at a power-saving cost. Label: PROVED for the simultaneous sparsity estimate, relative only to the classical van der Corput second-derivative test and differencing, Erdős–Turán, PNT, the divisor bound, CRT and elementary root counting. CONDITIONAL as in §3, each retained `(c,g)` separately has `≥L^{A(v)−δ−o(1)}` distinct z, with no second relation of (12) between them at height `≤X^{10^−11}`. This is a per-parent assertion, not a further global count.
 
-Result (§8): For different corrections at shared z the power saving extends to **any one** affine relation of small slope height, with unrestricted integer shift, uniformly including shifts of order X. Thus also any menu of `X^{10^−24}` such relations at once. Label: PROVED relative additionally to the classical Weil bound for complete additive character sums of rational functions over prime fields. No bound of the required size on summing all shifts.
+Result (§8): For different corrections at shared z the power saving extends to **any one** relation `a n′−b n=h` with `1≤a,b≤X^{10^−24}` and arbitrary integer h, hence also any menu of `≤X^{10^−24+o(1)}` such relations. Label: PROVED unconditionally relative to the classical inputs of §7 (including van der Corput, Erdős–Turán and PNT), the Weil–Bombieri bound (Bombieri 1966, form in §8.2) and elementary prime-power Taylor expansion and Lagrange interpolation. Its application to the weighted family of §§4–5 and (10) is conditional as above. No §8 estimate for larger slope heights, mixed signs or generic pairs: even a Dirichlet menu taking all `a,b≤X^κ` and shifts through `O(X L/X^κ)` costs `X^{1+κ+o(1)}` relations against an `X^{β/2}` saving. Neither lemma changes the §1 counts, (3), or the §6 threshold; (10) stays open.
 
 Scope: Minimize over both types, all lifts and all credits at each selected level. Each displayed transfer pays the preceding debt in full while decreasing the minimum. No descent of a minimum over levels, arbitrary-state transfer, debt one, or ES. No independence principle at a hidden giant prime. Even the improved distinct-debt guarantee is **not** an inverse log density.
 
-Review: none.
+Review: Independent internal cross-lab Opus reviews, all ACCEPT-WITH-FIXES. Links resolve on integration.
+
+* At `65863a2cc`, [A](../../data/z132/xreview/REVIEW_TAIL_OPUS.md) `42b9dab27` and [B](../../data/z132/xreview/REVIEW_TAIL_OPUSB.md) `8571be369` checked §§1–6's weights, entropy, class counts, Cauchy step, numerics and upstream interfaces. A also replayed 400 lifts and 19,966 gcd cases, checked MANY's α-sensitive steps as a sketch and COVER in outline. B checked the common quotas and pair-bound interface but not the smaller-bank proof. Neither independently rederived the modified analytic and spacing arguments, (9), CHARGE, Hughes or the determinant inputs.
+* At `a45b7ba70`, [C](../../data/z132/xreview/REVIEW_TAIL_OPUSC.md) `18f5118be` and [D](../../data/z132/xreview/REVIEW_TAIL_OPUSD.md) `79a369881` checked §7 and its application line by line, taking §§1–6 as inputs. C replayed 717 toy pairs; D checked 2,000 elimination identities and 415,308 resultant cases.
+* At `130bcbeec`, [E](../../data/z132/xreview/REVIEW_TAIL_OPUSE.md) `c5e2f44fc` and [F](../../data/z132/xreview/REVIEW_TAIL_OPUSF.md) `73386fa2f` checked §8 including the shift, complete sums, discrepancy margins and square sieve, not a re-review of §§1–7 or the conditional supply. E replayed 1,441,555 toy pairs and 228 prime-power tests, F 1,438 toy pairs and 454 prime-power tests. Classical bounds taken as inputs.
+* No independent re-audit of these fixes, asymptotic-scale test or priority check. For the separate conditional supply see [HUB](HUB.md) `74171cbb2` §§0,6.
 
 Triage: NULL for STATUS (conditional pointwise partial transfer).
 
@@ -63,7 +68,7 @@ where one may use any of the following rows:
 
 In particular there are `≥X L^{−θ−B−o(1)}` distinct `(z,e)`. We use the class `P Q≡−1 mod e` to obtain (3) **without** a fixed log-power loss for the repeated P's at a fixed giant. Dividing by the number of possible e gives `≥X exp(−L^γ)` distinct z whenever `γ>t`. The division is crude; §6 isolates the remaining problem.
 
-**At the actual THREE supply.** The profiled input holds at `θ=.3904` with the parameters of THREE. For example `t=.7813`, `δ=.0001` and the last row give `≥X L^−.971` distinct `(z,e)`. At `t=1` this becomes `≥X L^−.862`. By taking a smaller fixed launch bank parameter one gets the profiled input at any fixed `θ>2ℓ−1` in range (§2). Choosing `2θ<t<min(γ,1)` gives the claim of §0. None of these uses the hypothetical cheaper supply of §6.
+**At the actual THREE supply.** With the parameters of THREE the conditional profiled input has `θ=2ℓ−1+.004=.390294…≤.3904`. Thus the modified third step here permits any `γ>2θ=.780588722…`, by choosing `2θ<t<min(γ,1)` and then δ as above. For example, rounding θ up to `.3904`, `t=.7813`, `δ=.0001` and the last row give `≥X L^−.971` distinct `(z,e)`. At `t=1` this becomes `≥X L^−.862`. By taking a smaller fixed launch bank parameter one gets the profiled input at any fixed `θ>2ℓ−1` in range (§2). Choosing `2θ<t<min(γ,1)` gives the claim of §0. None of these uses the hypothetical cheaper supply of §6.
 
 ## 2. First two moves and the inverse bound at c
 
@@ -103,9 +108,9 @@ Use the first `d′′=min(vw,⌊.9 w⌋)` columns, all **nonempty** subsets, so
 
     X L^{−I−D_t(v)−A(v)+δ+o(1)} + O(X L^−7),                         (6)
 
-each c has at least `L^{A(v)−δ−o(1)}` different pairs `(j,e)` satisfying (2) with an available z. Include the whole zero-column cell as exceptions by (5).
+each c has at least `L^{A(v)−δ−o(1)}` different pairs `(j,e)` satisfying (2) with an available z. When `A(v)≤δ`, (6) may include the whole cell as exceptional by (5); any retained c still needs at least one pair, sufficient for §4. In particular include the whole zero-column cell as exceptions.
 
-**Details of the adaptation.** In SIDESTEP §§1–3 take `S=L^{ℓ−δ}` rather than `L^.68`, use its `m=⌊w⌋` exact medium primes (including the upper-subinterval requirement) and one in each band, with all other hits forbidden through `Z=X^{1/w²}`. Keep the **full** medium set for the label primes, not the shortened column set. In that notation put `a₀=L^{−ℓ}R`. The two bounds (3) there hold with right side `π S a₀ L^{o(1)}+O(L^−20)`. Indeed:
+**Details of the adaptation.** We give the changes of parameters and masks, not a full rederivation of SIDESTEP or COVER. In SIDESTEP §§1–3 take `S=L^{ℓ−δ}` rather than `L^.68`, use its `m=⌊w⌋` exact medium primes (including the upper-subinterval requirement) and one in each band, with all other hits forbidden through `Z=X^{1/w²}`. Keep the **full** medium set for the label primes, not the shortened column set. In that notation put `a₀=L^{−ℓ}R`. The two bounds (3) there hold with right side `π S a₀ L^{o(1)}+O(L^−20)`. Indeed:
 
 * Conditioned on the register, distinct subset products have nonsquare product; the one- and two-split means in its (2) on the labels are unchanged. Only the cell mass and number of columns change. The shortened list is a function of the full c register. The same subset inversion, independent-register replacement and `O(1/S)` relative no-hit comparison apply: `S<L`, the lower column cutoff exceeds `L^{10⁸}`, and distinct multipliers have difference `<S`. The same-label diagonal is bounded by `π L^{o(1)}(a₀+a₀²)+O(L^−30)`, hence no extra R. Its §3 lower bound `∑ I_j≫S/log S` off mass `O(L^−30)` applies as `S=L^{ℓ−δ}<L` and the full small-prime period is `X^{o(1)}`.
 * For distinct multipliers the proof in SIDESTEP §§6–7 gives `|𝔼 1_Φ E_j E_{j′}|≪L^−100`, using INTERSECT (9) and SIDESTEP (4), **before** weakening to (SM). In particular there is no `.07` loss here. The register still observes c and `F_g` at at most three marks, and the shortened column rule and exclusion of the empty subset only change the bounded functions `α_m(C), ξ_a(C,W)`. Neither the allowed rough β nor the function of the second cofactor changes. In that proof `|j−j′|≤L`, `4jj′≤4L²`, `x≍Xjj′∈[p^.049,p^.051]`, and the short-variable dyads still obey the two bounds in SIDESTEP §5 by the same upper-subinterval test. `R²≤L²`, so the `L^{30}` allowance in its §7 still suffices.
@@ -140,7 +145,7 @@ by minimizing at `t 2^{1−r}` without the cap and using `.9ℓ(r−1)>1−2^{1�
 
 ## 5. The prime and the unit class at fixed `(z,e)`
 
-In (2) we have `P Q≡−1 mod e`, equivalently the cofactor `(z²+4pe)/n≡−z² mod e` when `(z,e)=1` (the forward implication is always valid). In particular P is in **one unit class** modulo e for a given Q. This is stronger than knowing just that P divides `z²+4pe`.
+In (2), `e|c` gives `P Q≡−1 mod e` directly, hence `(z²+4pe)/n≡−z² mod e` without any assumption on `(z,e)`. In particular P is in **one unit class** modulo e for a given Q. This is stronger than knowing just that P divides `z²+4pe`.
 
 First remove all n for which `n+1` has more than `⌊w/√(log w)⌋` distinct prime factors through L. The number through `8XL` is `O_A(X L^−A)` for every fixed A by the unordered-list bound in REACH §2. For each n charge at most L choices of j, `L^{o(1)}` of g, L of e (from at most `.9w` columns per `(c,g)`), and the previous maximum individual mass. On the remainder each n leaves at most `L^{o(1)}` choices of j by the exponent-vector count there, and j determines c.
 
@@ -158,7 +163,7 @@ At z in `(Y,2Y)` one more strict transfer with credit `zj′` is available excep
 
     |E| ≤ Y L^{−1/2+δ′+o(1)}                                       (9)
 
-for any fixed `0<δ′<.001`. Apply §3 afresh at `t=1`, `S′=L^{ℓ−δ′}`, target `(Y L^{−δ′/2},2Y L^{−δ′/2})`, without an incoming F-test. The same prime set with `g=1` suffices. Use `Z=X^{1/w²}` **unchanged** and the same bands and medium range: `x≍Y j′ j′′` still lies in the prescribed determinant box, and the CRT and period comparisons lose only fixed log powers against `Y=p^{.05−o(1)}`. The spacing comparison uses `8Y L^{−2δ′/3}<Y L^{−δ′/2}`. Sum (6) with `I=0` and `D_1(v)+A(v)≥.5`, including the two elementary tails. No c or e enters this application.
+for any fixed `0<δ′<.001`. This is a conditional analytic adaptation, not part of the deterministic estimate. Apply §3 afresh at `t=1`, `S′=L^{ℓ−δ′}`, target `(Y L^{−δ′/2},2Y L^{−δ′/2})`, without an incoming F-test. The same prime set with `g=1` suffices. Use `Z=X^{1/w²}` **unchanged** and the same bands and medium range: `x≍Y j′ j′′` still lies in the prescribed determinant box, and the CRT and period comparisons lose only fixed log powers against `Y=p^{.05−o(1)}`. The spacing comparison uses `8Y L^{−2δ′/3}<Y L^{−δ′/2}`. Sum (6) with `I=0` and `D_1(v)+A(v)≥.5`, including the two elementary tails. No c or e enters this application.
 
 Thinning by a common scalar if necessary, take total mass `M=X L^{−θ+o(1)}` in §§4–5. Write `R_e(z)` for the weight there and `R(z)=∑_e R_e(z)`. Suppose `θ+B<.5`. **For some such extension and weighting at each p**, a sufficient remaining estimate, for some fixed `ε>0`, is
 
@@ -166,7 +171,7 @@ Thinning by a common scalar if necessary, take total mass `M=X L^{−θ+o(1)}` i
 
 Indeed `∑_{z,e} R_e(z)²≤M L^{B+o(1)}` by (3). Choose `δ′<min(.5−θ−B,ε)`. Then `(∑_{z∈E}R(z))²≤|E|∑_z R(z)²=o(M²)` by (9)–(10). This proves the fourth strict whole-debt move conditionally. For different e and f at common z, the corresponding labels have `gcd(n,n′)|e−f` by subtraction, hence disjoint giant primes. No diagonal or shared-giant hypothesis remains.
 
-For example at `t=1`, `δ=.0001`, the condition `θ+B<.5` holds for `θ≤.145` unprofiled or `θ≤.215` profiled (row `r=1.8`), by substitution. The thresholds at vanishing δ from these rows exceed `.14564` and `.21544`, respectively. In particular `.1433` would suffice even **without** the quotas, if it were the cost of (1). The actual `.3904` supply does not fit this diagonal test. At the cheaper thresholds (10) allows nearly `L^.5` over `M²/X` in the exponent; this comparison does not account for the slight narrowing `Y/X=L^{−δ/2}`. There is no proof of (10) here. One label exceeds the terminal interval; two disjoint giant factors do not justify multiplying two interval probabilities, and the arbitrary CRT law of [COLLIDE](../z131/COLLIDE.md) §3 is not a law on the actual interval.
+For example at `t=1`, `δ=.0001`, the condition `θ+B<.5` holds for `θ≤.145` unprofiled or `θ≤.215` profiled (row `r=1.8`), by substitution. The thresholds at vanishing δ from these rows exceed `.14564` and `.21544`, respectively. There is **no unconditional supply (1) at those costs**. The MESH/MANY guarantee used in §2 costs `θ=2ℓ−1+2α>.386`, even for arbitrarily small fixed α. Reducing the bank does not bring that guarantee below `.2155`; the displayed profiled diagonal test fails even before (10). [HUB](HUB.md) `74171cbb2` §6 would give the profiled input at `θ=.134` **conditional on its open (5)**, a growing-order distinct-shift signed moment, and its other inputs. HUB's §1 `.13` first-drop count alone does not give (1), and its §5 second drops do not supply this fixed-list, profiled handoff. Even using HUB §6 would still require our third-step inputs and (10). At the cheaper thresholds (10) allows nearly `L^.5` over `M²/X` in the exponent; this comparison does not account for the slight narrowing `Y/X=L^{−δ/2}`. There is no proof of (10) here. One label exceeds the terminal interval; two disjoint giant factors do not justify multiplying two interval probabilities, and the arbitrary CRT law of [COLLIDE](../z131/COLLIDE.md) §3 is not a law on the actual interval.
 
 ## 7. A power saving for different corrections at affinely related parents
 
@@ -189,7 +194,7 @@ with `1≤a,b,A,B≤H` and `|h|,|c₀|≤H`, except that for `h=0` we exclude fr
 
     a₀ j n′−b₀ j′ n = 4 j j′ h₀−a₀ j+b₀ j′.
 
-The multipliers are `≤L`, so all three coefficients fit. Each n leaves at most L choices of c. Thus we may remove **every c incident to such a different-correction collision**, losing `O(X^{1−β/3})` parents, and the same order of input b after (4). This includes any two parents in an interval of length `X^{κ/10}` or with a short rational ratio. The same removal can enforce the following stronger per-parent conclusion: *all distinct triples* `(j,e,z)` at any one remaining c, using the ranges and congruence of (2), have **distinct z with no second relation of (12)** between them. Indeed use `a₀=b₀=1,h₀=0`. If `j≠j′` then `h=j′−j≠0`; if `j=j′`, the case excluded for `h=0` is the identical triple.
+The multipliers are `≤L`, so all three coefficients fit. Each n leaves at most L choices of c. Thus we may remove **every c incident to such a different-correction collision**, losing `O(X^{1−β/3})` parents, hence `O(X^{1−β/4})` input b after multiplying by `L^{3+o(1)}` using (4) and the g count. This includes any two parents in an interval of length `X^{κ/10}` or with a short rational ratio. The same removal can enforce the following stronger per-parent conclusion: *all distinct triples* `(j,e,z)` at any one remaining c, using the ranges and congruence of (2), have **distinct z with no second relation of (12)** between them. Indeed use `a₀=b₀=1,h₀=0`. If `j≠j′` then `h=j′−j≠0`; if `j=j′`, the case excluded for `h=0` is the identical triple.
 
 Hence at each surviving `(c,g)` the number of distinct z from §3 is `≥L^{A(v)−δ−o(1)}`, not merely that many pairs. For example `t=1, θ=.3904, δ=.0001` gives at least `L^.173` such z, since (7) and `Δ≤I` force `v>.25` by `D₁(.25)>.40`. In general `v>.18t` since `D₁(.18)>.51`; one may choose δ small compared with t. The removal also preserves all the mass conclusions in §§4–5. It is not necessary to know which z will fail the next move to make this deletion.
 
@@ -224,7 +229,7 @@ To see this, take `k=20` when `B² e≠A² f`, and `k=19` otherwise. On the dyad
 
     |W^{(k)}(x)| = 4p a k! |B² e/x^{k+1} − A² f/(x+h/b)^{k+1}|.
 
-In the unequal case the difference of the integer coefficients has magnitude at least one, so the expression in absolute values is asymptotic in magnitude to `|B²e−A²f|/x^{21}`, uniformly (the relative shift is `O(H/N)`). In the equal case it is asymptotic in magnitude to `20 B² e |h|/(b x^{21})` by the mean value theorem. The derivative has fixed sign and its maximum and minimum magnitudes have bounded ratio. Because `p=X^{20}`, for any integer `1≤i≤X^{10^−8}`, the phase `i W(l+d m)/d` has kth derivative of magnitude between `X^−1.01` and `X^−.99` on the progression-index interval, retaining that ratio bound. Indeed the additional factor is `i d^{k−1}`, and the coefficient factors before it are between `H^−1` and `O(H³ E_*)` up to fixed constants and the dyad powers of L.
+In the unequal case the difference of the integer coefficients has magnitude at least one, so the expression in absolute values is asymptotic in magnitude to `|B²e−A²f|/x^{21}`, uniformly (the relative shift is `O(H/N)`). In the equal case it is asymptotic in magnitude to `20 B² e |h|/(b x^{21})` by the mean value theorem. The derivative has fixed sign and its maximum and minimum magnitudes have bounded ratio. Because `p=X^{20}`, for any integer `1≤i≤X^{10^−8}`, the phase `i W(l+d m)/d` has kth derivative of magnitude between `X^−1.01` and `X^−.99` on the progression-index interval, retaining that ratio bound. Indeed the additional factor is `i d^{k−1}`, and the coefficient factors before it are between `H^−1` and `O(H⁴ E_*)` up to fixed constants and the dyad powers of L (in the equal case use `a B² e |h|/b≤H⁴ E_*`).
 
 Here are explicit differencing margins. The progression length `M=N/d+O(1)` is at least `X^.99`. Difference `k−2≤18` times using positive shifts up to `J=⌊X^.02⌋`, keeping the common subinterval. By integration the resulting second derivatives have fixed sign, bounded ratio and magnitude between `X^−1.01` and `X^−.63`. The classical second-derivative bound `O(M√λ+1/√λ)` for magnitude comparable to λ is `O(M X^−.30)`. At each preceding stage the squared sum normalized by `M²` is `O(1/J)` plus O of the maximum normalized differenced sum, by van der Corput's inequality. All lengths are `M−O(18J)`. Thus the original normalized exponential sums are `O(X^{−.02/2^18})`, and Erdős–Turán with the indicated frequency cutoff proves the discrepancy assertion.
 
@@ -248,13 +253,17 @@ Here the two triples (11) have **the same z**, but `e≠f`. Keep the same size c
 
     β=10^−22,   κ=10^−24,   ν=10^−20,   ρ=10^−12.
 
-**Theorem.** For any `1≤a,b≤X^κ` and **any integer h**, the total number of ordered pairs in (11) with shared z, different corrections, and
+**Theorem.** For any positive integer coefficients `1≤a,b≤X^κ` and **any integer h**, the total number of ordered pairs in (11) with shared z, different corrections, and
 
     a n′−b n=h                                                        (15)
 
-is `O(X^{1−β/2})`, uniformly, including the sum over all e,f. In particular the different-correction part of (10) supported on any one menu of `≤X^κ` such relations is `O(X^{1−β/3})` after the weighting of §§4–5 (log powers are harmless). The menu can be chosen **after** seeing the population. For example all coincidences at any `X^κ` prescribed differences `c′−c` can be removed at a power saving, since these differences give at most `L² X^κ` relations in (15) with `a,b≤L`, by the formula in §7. This is a uniform large-shift estimate, not the sum over an entire Farey fan.
+is `O(X^{1−β/2})`, uniformly, including the sum over all e,f. This does not treat `a n′+b n=h` with positive coefficients.
+
+**Conditional application.** Expand (10) into pairs of weighted quadruples `(c,g,j,e)` and `(c′,g′,j′,f)` with the same z and `e≠f`. Keep only pairs whose labels satisfy some relation in a menu of `≤X^{κ+o(1)}` relations (15). This restricted sum is `O(X^{1−β/3})`: at each `(n,e,z)` there are `L^{o(1)}` quadruples after §5's j deletion and the g count, each of mass `≤L^{B+o(1)}` by §4, and `κ<β/2−β/3`. The menu can be chosen **after** seeing the population. For example any `X^κ` prescribed differences `c′−c` give at most `L² X^κ` such relations with `a,b≤L`, by the formula in §7. Removing their incident parents costs `O(X^{1−β/3})` parents since n leaves at most L choices of c, hence `O(X^{1−β/4})` input b by (4). This is a uniform large-shift estimate, not the sum over an entire Farey fan.
 
 The extra work is to absorb the shift in the floor offset, and then to handle a modular inverse with potentially large denominator in the phase. The powers are deliberately very small to give an elementary prime-power argument without a squarefree restriction on h.
+
+**Notation local to §8.** `d,u,v` are a gcd and its two quotients; `T,k` a cofactor combination and its offset; `D` the two-prime sieve modulus; `C` the integer in §8.1, not the implied constant `C_m` of (20); `m=21` the large-v difference order; M in §8.3 an upper length, not the §6 mass. The prime-power exponent j in §8.2 is unrelated to the progression index in §8.3 or to the multiplier of (2).
 
 ### 8.1. Absorbing the shift
 
@@ -272,7 +281,7 @@ Thus `T≡C/u mod v` and
 
 Let `t₀=C/u mod v` be a least residue (zero for `v=1`). Then
 
-    T=t₀+v(⌊W(u)/v−t₀/v⌋+k),       |k|≤X^{κ+o(1)},                 (17)
+    T=t₀+v(⌊W(u)/v−t₀/v⌋+k),       1≤k≤4d L²+1≤X^{κ+o(1)},                 (17)
 
 since the last summand of (16) divided by v is `d z²/(nn′)≤4d L²`. **There is no factor v in the number of offsets.** For fixed k,u the positive z is determined. It remains to sieve for the square in (16).
 
@@ -284,24 +293,24 @@ The inverse term is interpreted as zero at `v=1`. For fixed k the residue of (17
 
     T≡v (⌊D F_D(u)⌋+k) mod D.                                      (19)
 
-Indeed take `r₀=t₀/v mod D` by modular division; then `(v r₀−t₀)/D` is integral and congruent to `−C inv_v(D) inv_v(u)` modulo v. Insert the integer shift `r₀` inside the floor in (17) to obtain (19).
+Indeed take `ϱ=t₀/v mod D` by modular division; then `(v ϱ−t₀)/D` is integral and congruent to `−C inv_v(D) inv_v(u)` modulo v. Insert the integer shift `ϱ` inside the floor in (17) to obtain (19).
 
 ### 8.2. A complete bound for a differenced inverse
 
-Here is the bound used for the inverse in (18). Let `m=21`, `J=⌊X^ρ⌋`, choose positive integer shifts `h_i≤J` for `1≤i≤m`, and put `s_I=D∑_{i∈I}h_i` for each subset I, including `s_∅=0`. Let
+Here is the bound used for the inverse in (18). Let `m=21`, `J_ℓ=⌊X^ρ⌋`, choose positive integer shifts `h_t≤J_ℓ` for `1≤t≤m`, and put `s_I=D∑_{t∈I}h_t` for each subset I, including `s_∅=0`. Let
 
     R(y)=∑_I (−1)^|I| /(y+s_I),     P₀=∏_{I≠∅} s_I²,    B₀=2^{m+1}.
 
-All denominators must be units; repeats among the nonzero shifts are allowed. For any integers ξ and l, with `e_v(t)=exp(2π i t/v)` on residues,
+All denominators must be units; repeats among the nonzero shifts are allowed. For any integers ξ and σ, with `e_v(t)=exp(2π i t/v)` on residues,
 
-    |v⁻¹ ∑_{y mod v}^* e_v(ξ R(y)+l y)|
+    |v⁻¹ ∑_{y mod v}^* e_v(ξ R(y)+σ y)|
         ≤ C_m^{ω(v)} v^{−1/(3B₀)} gcd(v,ξ P₀)^{1/B₀}.              (20)
 
-**Proof.** By CRT take each prime power `λ^j` exactly dividing v, multiplying ξ,l by the same local unit. For `j=1` and `λ∤ξP₀` the term at zero is a genuine simple pole distinct from all others. The rational function is not of Artin–Schreier form (a pole of `g^λ−g` has order divisible by λ); the classical rational-function Weil bound gives `O_m(λ^−1/2)` after normalization, allowing the at most `2^m` extra excluded points. When `λ|ξP₀` the trivial bound suffices at `j=1`.
+**Proof.** By CRT take each prime power `λ^j` exactly dividing v, multiplying ξ,σ by the same local unit. For `j=1` and `λ∤ξP₀` the term at zero is a genuine simple pole distinct from all others. The rational function is not of Artin–Schreier form (a pole of `g^λ−g` has order divisible by λ). Use the Weil–Bombieri bound for a nontrivial additive character on the affine line over `𝔽_λ` (Bombieri, *On exponential sums in finite fields*, 1966): for this nonexceptional rational phase the complete sum off the poles is `O_m(√λ)` since there are at most `2^m` finite poles of order one and at most one pole of order one at infinity, even after collecting repeats. This gives `O_m(λ^−1/2)` after normalization, allowing the at most `2^m` extra excluded points. When `λ|ξP₀` the trivial bound suffices at `j=1`.
 
 For `j≥2`, average by translations `λ^{⌈j/2⌉} t` with t running modulo `λ^{⌊j/2⌋}`. These preserve all unit restrictions; the first Taylor term is exact mod `λ^j` by expansion of the unit inverses. Thus only classes with
 
-    (ξ R′(y)+l) ∏_I (y+s_I)² ≡ 0 mod λ^{⌊j/2⌋}
+    (ξ R′(y)+σ) ∏_I (y+s_I)² ≡ 0 mod λ^{⌊j/2⌋}
 
 can contribute. The left side is an integral polynomial of degree `≤B₀` with constant term `−ξP₀`. If the constant term has valuation `b₀<j₀=⌊j/2⌋`, the roots occupy at most `B₀` residue classes modulo `λ^r₀` where `r₀=⌈(j₀−b₀)/B₀⌉`. Otherwise choose `B₀+1` roots distinct at that precision, interpolate the polynomial at them and evaluate at 0. Every Lagrange denominator has valuation at most `B₀(r₀−1)<j₀−b₀`; each summand would have valuation greater than `b₀`. Thus the root fraction is at most `B₀ λ^{−(j₀−b₀)/B₀}`. For `b₀≥j₀` use the trivial bound. Since `⌊j/2⌋≥j/3` and the truncated valuation at j suffices, multiplying proves (20). ∎
 
@@ -309,17 +318,23 @@ can contribute. The left side is an integral polynomial of degree `≤B₀` with
 
 Restrict n to a dyad of §7.2 and to the size range for `n′=(bn+h)/a`, not its integrality; these give an interval for u. In any class `u=l mod D` restrict to `(u,v)=1`. We claim the **absolute** discrepancy (count minus expected length times the number of eligible points) of (18) on this set is `O(X^{1−ν})` for every arc. In particular this need not be a relative saving on short pieces. Use Erdős–Turán through integer frequencies `1≤i≤X^ν` (the trivial count is `O(X L)`; in fact `O(X L/D+1)=O(X)` in the class).
 
-**Small v, `v≤X^.001`.** Split the progression further modulo v, so the inverse phase is constant. On the n-dyad we have `u=X^{1+O(κ)+o(1)}`, `v/(bu)≤X^{−.998}`. As `e≠f`, the 20th derivative of `e/u−f/(u+v/b)` has fixed sign and magnitude asymptotic to `20! |e−f|/u^{21}` with bounded ratio of extreme magnitudes. In the progression index (step `D v`) the 20th derivative of `i W(u)/(v D)` therefore has magnitude between `X^−1.01` and `X^−.97`: use the factor `4p a i (Dv)^{19}/d` and `p=X^{20}`. Apply 18 differences at shifts through `⌊X^.02⌋` as in §7.2; the second derivative has magnitude between `X^−1.01` and `X^−.61`. The same normalized saving `O(X^{−.02/2^18})` holds with normalization `M=10 X L/(d D v)≥X^.99`, an upper bound on the number of terms even if the interval is shorter (use this M in all Cauchy and second derivative bounds). Summing over the v classes leaves `O(X^{1−6·10^−8})` for each frequency.
+We use the following iterated van der Corput inequality for a 1-bounded sequence on an interval of length **at most** M and `1≤J≤M`. With S its sum and `S_{h₁,…,h_q}` the q-fold multiplicatively differenced sum on the common interval (complex conjugation on alternate vertices),
 
-**Large v, `v>X^.001`.** Now difference the *whole* sum `m=21` times in the index of the progression `u=l+D j` with positive shifts up to J of §8.2. Insert the coprimality test as zeros, so all `u+s_I` must be units for a differenced term to survive. On the common interval the m-fold difference of the real phase `i W(u)/(v D)` is `O(X^−1.9)` by integration: the mth derivative in u costs
+    (|S|/M)^{2^q} ≪_q 1/J + max_{1≤h₁,…,h_q≤J} |S_{h₁,…,h_q}|/M.
+
+Pad by zeros. At a single step Cauchy applied to the J translates costs `O(1/J)` on the diagonal and the maximum normalized differenced sum off it. Iterate with the same upper length, using `J≥1`.
+
+**Small v, `v≤X^.001`.** Split the progression further modulo v into at most `φ(v)` progressions of step `D v`, so the inverse phase is constant. On the n-dyad we have `u=X^{1+O(κ)+o(1)}`, `v/(bu)≤X^{−.998}`. As `e≠f`, the 20th derivative of `e/u−f/(u+v/b)` has fixed sign and magnitude asymptotic to `20! |e−f|/u^{21}` with bounded ratio of extreme magnitudes. In the progression index (step `D v`) the 20th derivative of `i W(u)/(v D)` therefore has magnitude between `X^−1.01` and `X^−.97`: use the factor `4p a i (Dv)^{19}/d` and `p=X^{20}`. Apply 18 differences at shifts through `J_s=⌊X^.02⌋` as in §7.2; the second derivative has magnitude between `X^−1.01` and `X^−.61`. The same normalized saving `O(X^{−.02/2^18})` holds with normalization `M=10 X L/(d D v)≥X^.99`, an upper bound on the number of terms even if the interval is shorter (use this M in all Cauchy and second derivative bounds). Summing over the v classes leaves `O(X^{1−6·10^−8})` for each frequency.
+
+**Large v, `v>X^.001`.** Now difference the *whole* sum `m=21` times in the index of the progression `u=l+D j` with positive shifts up to `J_ℓ` of §8.2. Insert the coprimality test as zeros, so all `u+s_I` must be units for a differenced term to survive. On the common interval the m-fold difference of the real phase `i W(u)/(v D)` is `O(X^−1.9)` by integration: the mth derivative in u costs
 
     ≪ i p a ( e/u^{22} + b^{22} f/(bu+v)^{22} )/(d v D),
 
-and the differencing factor is at most `(D J)^{21}`. Here `u≥X/(d L)`, and `bu+v≥u`. Thus this phase may be omitted at negligible absolute cost. The remaining term is, up to conjugation, the inverse in (20) with `ξ=i C inv_v(D)`. Since `v<p` and `C=4p a(e−f)/d` with integer `C/p`,
+and the differencing factor is at most `(D J_ℓ)^{21}`. Here `u≥X/(d L)`, and `bu+v≥u`. Thus this phase may be omitted at negligible absolute cost. The remaining term is, up to conjugation, the inverse in (20) with `ξ=i C inv_v(D)`. Since `v<p` and `C=4p a(e−f)/d` with integer `C/p`,
 
-    gcd(v,ξ)≤ X^{ν+κ+o(1)},     |P₀|≤(21 D J)^{B₀}≤X^{.000005}.
+    gcd(v,ξ)≤ X^{ν+κ+o(1)},     |P₀|≤(21 D J_ℓ)^{B₀}≤X^{.000005}.
 
-It follows from (20) that **every** normalized complete Fourier coefficient is `O(X^{−7·10^−11})`: use `(.001/3−.000005)/2^22>7·10^−11`, `C_m^{ω(v)}=X^{o(1)}`. Replacing y by `l+D j` preserves this bound since `(v,D)=1`. By completion the sum on any common interval is therefore `≪(X L+v log(2v)) X^{−7·10^−11}≪X^{1−6·10^−11}` (whole periods and the harmonic bound for the incomplete Fourier coefficients). The Cauchy recurrence of §7.2, now with upper normalization `10X`, gives `O(X^{1−ρ/2^21})` for the original sum. In particular `ρ/2^21>4·10^−19>ν`. This proves the claimed discrepancy in both ranges after the logarithmic frequency sum. The two uses of differencing are different: at large v, 21 tiny shifts **remove** the real term before completing the inverse; at small v one keeps a nontrivial second derivative instead.
+It follows from (20) that **every** normalized complete Fourier coefficient is `O(X^{−7·10^−11})`: use `(.001/3−.000005)/2^22>7·10^−11`, `C_m^{ω(v)}=X^{o(1)}`. Replacing y by `l+D j` preserves this bound since `(v,D)=1`. By completion the sum on any common interval is therefore `≪(X L+v log(2v)) X^{−7·10^−11}≪X^{1−6·10^−11}` (whole periods and the harmonic bound for the incomplete Fourier coefficients). The displayed van der Corput inequality with `M=10X`, `J=J_ℓ`, `q=21`, gives `O(X^{1−ρ/2^21})` for the original sum. In particular `ρ/2^21>4·10^−19>ν`. This proves the claimed discrepancy in both ranges after the logarithmic frequency sum. The two uses of differencing are different: at large v, 21 tiny shifts **remove** the real term before completing the inverse; at small v one keeps a nontrivial second derivative instead.
 
 ### 8.4. Completing the count
 
