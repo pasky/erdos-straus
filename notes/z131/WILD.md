@@ -6,7 +6,9 @@ Result: Uniformly for primes `p≡1 (4)` and odd prime quadratic nonresidues q a
 
     λ(p) ≤ (36/π² + o(1)) log q log log q.
 
-Label: **PROVED** relative to the gluing, metrical, small-k lattice and sieve inputs below, including ABH, Barkan–Hickerson, Mertens, quadratic reciprocity, the lower linear sieve, rational-function Weil at prime moduli and the divisor bound. No GRH, pointwise Zaremba or result on primes in varying progressions needed.
+Label (§§1–4): **PROVED** relative to the gluing, metrical, small-k lattice and sieve inputs below, including ABH, Barkan–Hickerson, Mertens, quadratic reciprocity, the lower linear sieve, rational-function Weil at prime moduli and the divisor bound. No GRH, pointwise Zaremba or result on primes in varying progressions needed.
+
+Extension (§5): **PROVED** coefficient `34.4/π²+o(1)` without GRH if `q≥(log p)^19`, also for arbitrary q relative to Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deduction here not formalized). Uses also [z128 WILD](../z128/WILD.md) §§1–5, including its short-list concentration lemma (Weil–Estermann, rational-function Weil, metrical estimates, Erdős–Turán and cited inputs), screening and explicit formula under GRH in that case.
 
 Scope: Negative continued fraction length only. Repository improvement in the arbitrary-q coefficient from `41.25` ([z93 GLUE §11](../z93/GLUE.md)), also below `39.954` in both ranges of [z128 WILD](../z128/WILD.md), in units of `1/π²`. No improvement to the p-only records of GLUE §9, no change of order, no uniform length bound, external priority or effective onset claimed. In particular no ES or eventual ES conclusion.
 
@@ -14,7 +16,7 @@ Review: none (cross-review owed).
 
 Triage: RECORD (repository q-coefficient only).
 
-STATUS delta: Replace only the arbitrary-q upper coefficient in §1B by `36/π²+o(1)` unconditionally (PROVED rel. §0, `notes/z131/WILD.md` §§1–4).
+STATUS delta: Replace only the arbitrary-q upper coefficient in §1B by `36/π²+o(1)` unconditionally, `34.4/π²+o(1)` without GRH for `q≥(log p)^19` and for arbitrary q relative to Dirichlet GRH (PROVED rel. §0, `notes/z131/WILD.md` §§1–5).
 
 |Screen|Check|
 |---|---|
@@ -123,3 +125,34 @@ Put `X′=[−p/Y]_X`, `Y′=[−p/X]_Y`. Inversion preserves HJ length, so (4) 
     1+(6/π²+ε)(W(X)+W(Y)) ≤ ((6/π²+ε)(1+2b)+o(1)) W(q).
 
 Taking ε small gives the contradiction. Let δ decrease to zero after the limsup. ∎
+
+## 5. Using a second short list
+
+We apply exactly the same pooling on the long modulus in [z128 WILD §§3–5](../z128/WILD.md), taking the short modulus estimate from its §2 unchanged. This improves the coefficient to `34.4/π²+o(1)` in the two regimes of §0. In particular at `q=p^{t+o(1)}`, t fixed positive, the new q-bound beats GLUE (11) for `t<21/(8√e·34.4)`; at `q=(log p)^{t+o(1)}` relative to GRH it beats GLUE (12) for `t<21/34.4`. These compare the upper bounds, not actual λ.
+
+Use the following parameters in place of (5) there:
+
+    U=⌊q^2.3115⌋,      V=⌊q^2.3655⌋,       q^.0543<r<q^.0544 prime,
+    X=q u,              Y=r v,               U/2<u≤U,    V/2<v≤V.
+
+Suppose `λ(p)/W(q)` exceeds `34.4/π²` by a fixed positive margin. We may assume `p≥q^(34.4/6)` by the metrical bound at p. By the mixed-prefix argument as in §3, all growing prefixes through `q^2.5` have negligible negative proportion, and negative primes through `q^1.2` have reciprocal mass `o(1)`.
+
+For clarity we describe the two separation tests and account for every size change. Given **any** fixed positive accuracy and any prescribed positive-density subset of the v-interval, one can take r of positive sign so that, except for at most that fraction of the subset, `r∤v`, `q∤v` and
+
+    c≡(p/q) l mod Y,  c l≠0  ⇒  |c l|>S=q^.1085.                          (9)
+
+Indeed `2S²<v`, `S<q`, `√S<r`, so a violating pair modulo v has a unique reduced slope `A/B`, and if the violation persists at Y then `p B≡q A mod r`. Use the z128 §3 screening argument: slopes with subset weight exceeding a sufficiently small fixed τ are bounded in number, and one may require `(qAB/r)=−1` on all of them since each qAB has odd valuation at q, so no odd subproduct is a square. Under GRH this leaves a set of primes of positive reciprocal mass by the explicit formula as there. Alternatively if `q≥(log p)^19`, just exclude the divisors of the nonzero `p B−q A` for these slopes, losing `O_τ(q^(1/19−.0543))`. Remove negative primes by the preceding reciprocal sum. For the other slopes the total weight passing the congruence is ≤`2τ` off `O_τ(1)` primes, by summing products of distinct weights over the prime divisors of the nonzero cross determinants as in z128. This proves (9). It gives the hypothesis of z128 (1) with exponent `.00002` since `Y/U≪q^.1084` and `Y≤q^2.4199`. In particular `Y^.955≤U≤Y` for large q, as `.955·2.4199=2.3110045`.
+
+For every such positive-sign r, select `≫U` values u giving squarefree X, `(X,r)=1`, `χ(u)=1`, `φ(X)/X≫1` and
+
+    c≡(p/r) l mod X,  c l≠0  ⇒  |c l|>q^.95.                             (10)
+
+Require factors `R,z′|u` prime in the bands `q^(.473±.000002)` and `(q^.50,q^.51)` respectively, and take `z=R z′` in z128 §4. Thus `q^.97<z<q^.99` and `qz>2q^1.90`. If a violating slope `A/B` already occurs modulo qz, it is unique there and `(rAB/q)=−1`. Choose a further prime D in `(q^.51,q^.52)` with `(rAB/D)=−1` and `χ(D)=1` by the same GRH rule, or in the unconditional range just exclude divisors of `p B−r A` as in z128 §5 and require `χ(D)=1`. In either case `p B≢r A mod D` and `D>q^.475`, excluding (10) violations at all multiples of qzD. Without a slope take any such-size D of positive sign. Counting multiples as in §3, with `zD≤q^1.51`, gives the asserted supply uniformly in r.
+
+Apply §2 to X with list variable v and `g=p/r`. More explicitly, its scale parameter is now `Q=q^.946` (the q of §2 need not be prime), its list length is V, and its δ is `2.3655/.946−2.5=.0005/.946`. The proof only needs `QV/3≤X≤2QV`, not `Q|X`: replace `H≪Q^(1+τ)` and `J=2Q^(1+τ)` by the same bounds with any necessary constant factors. The R-band fits because `.946·δ/100=.000005`. The separation (10) gives (3) with room. As in z128 §1 we may use the half interval and require `(v,F)=1` for the product F of primes through any large **fixed** B: subtract the counts (6) at the endpoints and apply inclusion-exclusion over divisors d of F coprime to X, using cutoff `V/d` or `V/(2d)` and multiplier `g/d`. These fixed rescalings change the bounds for H and J only by constants and cost at most fixed factors in separation. Take the smoothing tolerance in (6) sufficiently small after fixing F. Thus the leading coefficient in the unit-list mean remains `6/π²` in the limsup, while the unit fraction relative to this sieved v-interval is at least `φ(X)/X−o(1)`.
+
+Consequently for any fixed ε>0 and every positive-sign r choice there are at least `c₀ U |V₀|` coprime pairs satisfying the first length bound of §4, with `V₀` this sieved v-interval and `c₀>0` independent of B,r. Now choose r by (9) on `V₀` with loss below `c₀/8`. For the concentration lemma z128 §2 use accuracy below `min(ε,c₀/8)` and exponent `.00002`. Choose B (before choosing r) sufficiently large that removing nonsquarefree v and those with prime reciprocal sum above half the lemma's κ costs fewer than `c₀|V₀|/8` rows, possible by the `O(V/B)` tail bounds and Mertens as in z128 §4. Discard negative v at negligible cost. At each remaining Y apply that lemma with list length U, multiplier `p/q`: it loses fewer than `c₀ U/8` coprime u. Thus both bounds hold on one pair with opposite signs. The join in §4 has coefficient at most
+
+    (6/π²+ε)(3.3115+2.4199)+o(1),    6·5.7314=34.3884<34.4.
+
+Taking ε small gives the contradiction. ∎
