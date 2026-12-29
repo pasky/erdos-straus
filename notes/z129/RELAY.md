@@ -2,7 +2,9 @@
 
 ## §0
 
-Parameters: Fix `0<α<3`, `0<η<(3−α)/4`. In any H consecutive positive integers, `H≥H₀(α,η)`, the exception bounds below are **absolute counts** of primes in the indicated class, not proportions among the primes present. Write `E=O_{α,η}(H exp(−(log H)^((3−α)/4−η)))`. Constants and onset are ineffective here. No priority claim.
+Result: At almost all primes the first missed modulus for locally liftable triples of sorted ES denominators has log exponent 3/2, and the first missed height for mixed exact valuations and unit parts has log exponent 3, even requiring Type II.
+
+Parameters: Fix `0<α<3`, `0<η<(3−α)/4`. In any H consecutive positive integers, `H≥H₀(α,η)`, the exception bounds below are **absolute counts** of primes in the indicated class, not proportions among the primes present. Write `E=O_{α,η}(H exp(−(log H)^((3−α)/4−η)))`. In §§4–7 the class is **all odd primes**; E indicates the same bound, not identical exceptional sets. Constants and onset are ineffective here. External priority unchecked; no priority claim.
 
 Result (§§1–3): Off E exceptions at primes `p≡1 (4)` the direct debt graph contains every arrow `D→h` on `[1,(log H)^α]`: at some direct level k an **exhibited minimizer** has the entire incoming D in its actual gcd and the outgoing h as **unrestricted minimum**. On consecutive table arrows the previous credit can be released (§1).
 
@@ -18,9 +20,13 @@ Result (§5): Off E exceptions among **all odd primes**, every locally admissibl
 
 Label (§5): PROVED rel. BV, BT, Mertens and the divisor bound for supply; Elsholtz–Tao Thm 1.1 and PNT for sharpness. Independent of CHARGE, ineffective, no priority claim. §§4 and 5 are companion tests; neither alone gives the other. The mixed and full versions below go further.
 
-Result (§6, same supply inputs): One may prescribe both the valuations of §4 and the stripped unit parts to t digits at each marked l, at height cost `l^{max(1,e+2t)}` for maximum valuation e. Only the normalized local equation is needed in addition to the valuation rule.
+Result (§6): Off E exceptions, one may prescribe both the valuations of §4 and the stripped unit parts to `t_l` digits at each marked prime l, through total height `(log H)^α` with factor `l^{max(1,e_l+2t_l)}` for maximum valuation `e_l`. Only the normalized local equation is needed in addition to the valuation rule. This includes §4 at depth zero and §5 at valuation zero.
 
-Result (§7, same supply inputs, sharpness as §5): **All locally liftable triples modulo all `M≤(log H)^{α/2}` coprime to p**, including nonunits and zero coordinates, occur in sorted Type II solutions off the same absolute interval exception bound. Least missed modulus `(log p)^{3/2+o(1)}` in prime probability, unchanged allowing both types.
+Label (§6): PROVED rel. BV, BT, Mertens, divisor bound and §§2–3 moment/transfer; sharpness by Elsholtz–Tao Thm 1.1 (prime average), Markov and PNT via §5. Ineffective; no CHARGE or SCARCITY input.
+
+Result (§7): **All locally liftable triples modulo all `M≤(log H)^{α/2}` coprime to p**, including nonunits and zero coordinates, occur in sorted Type II solutions off E exceptions. Least missed modulus `(log p)^{3/2+o(1)}` in prime probability, unchanged allowing both types.
+
+Label (§7): PROVED rel. §6's multiple-choice version for supply (BV, BT, Mertens, divisor bound, §§2–3 moment/transfer) and §5 for sharpness (Elsholtz–Tao Thm 1.1, Markov and PNT). Ineffective; no CHARGE or SCARCITY input.
 
 Review: Cross-lab Opus (ACCEPT-WITH-FIXES at the listed pins; later wording, compact-state correction and other deltas not thereby audited). No numerical test of asymptotic ranges or independent verification of external inputs or priority.
 
@@ -28,11 +34,14 @@ Review: Cross-lab Opus (ACCEPT-WITH-FIXES at the listed pins; later wording, com
 * §4 at `f684a1d91`: [C](../../data/z129/xreview/REVIEW_RELAY_OPUSC.md) `c258fb857`, [D](../../data/z129/xreview/REVIEW_RELAY_OPUSD.md) `88d94a4a3`, [E](../../data/z129/xreview/REVIEW_RELAY_OPUSE.md) `1e96bb712` checked valuation arithmetic, local counts, sorting, disjointness and sharpness by hand. D rechecked §§2–3 as used here, including weighted BV, four-s moment and transfer; C and E spot-checked that machinery. C checked ET Thm 1.1 against the PDF, D and E used quoted inputs. None reaudited SCARCITY's second-moment input, the graph lock or adaptive continuation. Toy checks: C 37,260 local configurations and 398/400 bounded constructions (two search misses); D 497 triples and 195 constructions; E admissibility at 428 primes through 3,000, plus bounded searches near 10⁵. No numerical onset: C saw `F₂=3–6` at six primes in `(10⁵,2·10⁵]`, not an asymptotic test. These pins predate §§5–7.
 * §5 at `adb193adb`: [F](../../data/z129/xreview/REVIEW_RELAY_OPUSF.md) `34d142977` and [G](../../data/z129/xreview/REVIEW_RELAY_OPUSG.md) `924ae4811` checked the unit construction, singular lifts, conditional mean, disjointness, period, order and sharpness by hand. F checked the §§2–3 interface changes, G spot-checked the analytic error and exponent bookkeeping; neither reaudited the whole core or §4 beyond the interface. Toy checks: F 19 general and 186 singular hits (five order failures **outside** the size regime); G 3,246 CRT instances including 2,686 singular. Neither reviewed §§6–7.
 
-Triage: RECORD (§4, merge into §1D repeated factors; §5 unit record subsumed by the local result); HEADLINE candidate (§§6–7, cross-review owed); NULL for STATUS (graph alone).
+* §§6–7 at `397dfcfb6`: [H](../../data/z129/xreview/REVIEW_RELAY_OPUSH.md) `b5afe5374`, [I](../../data/z129/xreview/REVIEW_RELAY_OPUSI.md) `8a8bf8368`, [J](../../data/z129/xreview/REVIEW_RELAY_OPUSJ.md) `e19a0ac39`, [K](../../data/z129/xreview/REVIEW_RELAY_OPUSK.md) `1b0d5a295` checked the local algebra, singular lifts, mass and disjointness across alternatives, liftability criterion, extension cost and sharpness. I and K also checked §§4–5; H and J used the relevant interfaces. I checked §§2–3 as used, H the exponent bookkeeping, J spot-checked that engine and K checked its ranges and multiplicities; J confirmed ET's statement against the local text. No re-audit of CHARGE, adaptive continuation or SCARCITY. Earlier B fixes requested again by I and K were applied at `d6e13cdad`.
+* Toy coverage at that pin: H 2,865 consistency and 3,025 sufficiency trials (latter without squarefreeness), 12,960 constructive local lifts and 8,148 non-all-zero K counts; I reports 3,000 single-prime trials including forced singular cases (its first-run subtotals account for 1,418 of 1,500), 108 lift-set comparisons and K checks; J 56,007 general and 60,000 B-owner trials, 28 lift-set comparisons and 6,925 K checks; K 6,422 mixed and 1,147 unit trials and 114 mixed / 18 residue-set comparisons. Details and limits in the reports, not tests of the asymptotics.
 
-STATUS delta: proposed §1D, in probability over primes in `(X,2X]`, sorted slots, unchanged requiring Type II:
-* Full lifting: least modulus coprime to p missing a locally liftable triple `(log p)^{3/2+o(1)}`; same exponent for units alone (`notes/z129/RELAY.md` §§5–7).
-* Exact valuations: least missed admissible height on finite sets of primes excluding p is `(log p)^{3+o(1)}` (multiply each marked prime to `max(1,column maximum)`). PROVED rel. §0 inputs incl. BV, BT, Mertens, ET and SCARCITY; ineffective (`notes/z129/RELAY.md` §4). All heights through `(log H)^α`, fixed `0<α<3`, off E exceptions per H consecutive integers; the dyadic upper bound uses ET plus SCARCITY, not that exceptional rate.
+Triage: RECORD (§§4–7 combined, merge into §1D local statistics); NULL for STATUS (graph alone).
+
+STATUS delta: proposed §1D, `notes/z129/RELAY.md` §§4–7. PROVED rel. §0 inputs incl. BV, BT, Mertens and ET, plus SCARCITY for §4 sharpness; Opus-reviewed, ineffective. In probability over primes in `(X,2X]`, sorted slots, unchanged requiring Type II:
+* The least modulus coprime to p missing a triple lifted from nonzero integral l-adic solutions at every prime l of the modulus is `(log p)^{3/2+o(1)}`, also for units alone.
+* The least missed exact valuation height away from p is `(log p)^{3+o(1)}` (multiply marked primes to `max(1,column maximum)`; maximum attained at least twice, exactly twice at 2). The mixed rule §6 yields both supplies through `(log H)^{α/2}` and `(log H)^α` respectively off E exceptions per H consecutive integers, not pointwise; upper sides only off `o(π(X))` exceptions on dyads.
 
 |Screen|Where|
 |---|---|
@@ -43,7 +52,7 @@ STATUS delta: proposed §1D, in probability over primes in `(X,2X]`, sorted slot
 
 **Comparison.** For ES existence alone, throughout the note E is weaker than the known `O(H exp(−c(log H)^{3/4}))` interval bound ([internal m/n note](../../paper/es-mn-short-note.tex), [STATUS §1A](../../STATUS.md) for prior results). Here s supplies a third harmonic variable beside a and G, versus the two logarithms and exponent `(2−α)/3−η` for the different Type I gcd problem of LIULIFT §6. CHARGE §§2,4 are pointwise, GRH-relative, jointly chosen pairs; this graph is unconditional, online, and only almost everywhere.
 
-**Screen.** F1–F4 include §4: use the `h=1` identity with numerator 4 and variable parameters at all odd primes, with Type II required only for supply. This uses growing periods and actual divisibility. It solves the tied test for the last arrow only off the exceptional set. Sampling p in an interval (not averaging labels at the given p) is essential. There is no near-square guarantee, no reflection or inference from a generated subgroup. No power-count of solutions.
+**Screen.** F1–F4 include §§4–7: use the `h=1` identity with numerator 4 and variable parameters at all odd primes, with Type II required only for supply. This uses growing periods and actual divisibility. It solves the tied test for the last arrow only off the exceptional set. Sampling p in an interval (not averaging labels at the given p) is essential. There is no near-square guarantee, no reflection or inference from a generated subgroup. No power-count of solutions.
 
 ## 1. Statement and arithmetic
 
@@ -193,7 +202,7 @@ For sharpness on a dyad use §4's solution-count bound from Elsholtz–Tao and a
 
 ## 6. Mixed local data: exact valuations and unit parts
 
-Use §4's S, ownership factors `A,D,B,J`, product P of the marked primes and sorted denominators `x,y,z`. At each `l∈S` take a depth `t_l≥0` (possibly different at different primes). In addition to the exact valuations, prescribe the three unit parts after removing these powers of l, modulo `l^{t_l}`. Equivalently, writing `T=∏ l^{t_l}`, prescribe the unit residues
+**Notation in §§6–7.** Use §4's S, ownership factors `A,D,B,J`, product P of the marked primes and sorted denominators `x,y,z` from (5). `J_mom` denotes the moment index. `C=(pj+d)/m` is the cofactor. Here T is the depth modulus, not §1's type or §2's multiplicity `T(q)`; `X,Y₁,Z₁` are unit coordinates, not dyad or size bounds. In §7 M is the target modulus, not §2's forbidden product. At each `l∈S` take a depth `t_l≥0` (possibly different at different primes). In addition to the exact valuations, prescribe the three unit parts after removing these powers of l, modulo `l^{t_l}`. Equivalently, writing `T=∏ l^{t_l}`, prescribe the unit residues
 
     X=x/(A D B),     Y₁=y/(p A D J),     Z₁=z/(p A B J)  mod T.
 
@@ -201,21 +210,27 @@ Indeed the extra factors removed are known units at the relevant prime. Besides 
 
     4 A D B J = p J/X + B/Y₁ + D/Z₁    mod T.                         (8)
 
-**Theorem.** With the same interval exceptions as §4 all such prescriptions with
+**Local criterion.** The §4 valuation rule together with (8) is necessary and sufficient for nonzero integral l-adic lifts at every marked prime. Necessity follows by multiplying the equation by `p A D B J`. At positive depth, choose a slot of maximum valuation: the coefficient of its unit reciprocal in (8) is a unit. Extend the other two unit parts arbitrarily, then solve for this slot; (8) ensures the solution has the prescribed unit residue. At depth zero with two strict top entries, the third term and left side vanish modulo l, so any other top unit works. With three equal entries l is odd: choose the first two inverse terms to sum to a residue different from the left side (use 1 and 1 if it vanishes, 1 and −1 otherwise), then solve for the third.
 
-    ∏ l^{max(1,e_l+2t_l)} ≤ U^α
+**Theorem.** In any H consecutive positive integers, for all odd primes outside an exceptional set obeying the bound in §4, every prescription satisfying the §4 valuation rule at each marked prime and (8) modulo T at the given p, of mixed height
 
-are realized by Type II. This log exponent is sharp already on the subfamilies §§4–5. Here and below a unit specification is vacuous at depth 0.
+    ∏ l^{max(1,e_l+2t_l)} ≤ U^α,
 
-**A version for several allowed extensions.** The proof will also apply for any fixed C to a list of `≤U^C` requests with `P,A D B J,T≤U^C` separately. For each request allow a list of K distinct solutions of (8), rather than one, with `1≤K≤U^C` fixed in advance for that request and
+is realized by Type II. The least mixed height of a locally admissible prescription missed by sorted solutions is `(log p)^{3+o(1)}` in prime probability, for Type II or both types: the upper side follows from the unit misses at prime moduli l in §5, of mixed height `l²`. A unit specification is vacuous at depth 0.
+
+**A version for several allowed extensions.** The proof also applies for any fixed `C₁>0` to a list of `≤U^{C₁}` requests with `P,A D B J,T≤U^{C₁}` separately. For each request allow a list of K distinct solutions of (8), rather than one, with `1≤K≤U^{C₁}` fixed in advance for that request and
 
     A D B J T² / K ≤ U^α.                                              (9)
 
-The K choices may be a fixed function of p modulo T, and the request may be inactive at any digits where K are unavailable. The supply is one triple in the list per active request. The list of requests is fixed before sampling p; no simultaneous guarantee over all functions is intended. Constants can now depend on C. To deduce the theorem, take `K=1`; the prescriptions at the stated height are polynomial in U in number, specifying `P,A,D,B,J,T` and three unit parts. Any change of normalization by p depends only on p modulo T. For the proof it suffices to treat the mean **per** unit triple, then prove disjointness at a given r even across these K alternatives.
+The K choices and the active/inactive flag may be fixed functions of p modulo T; take the request inactive wherever K choices are unavailable. The supply is one triple in the list per active request. The list of requests is fixed before sampling p; no simultaneous guarantee over all functions is intended. Constants can now depend on `C₁`. To deduce the theorem take `K=1`: the height bound implies (9) since `A D B J=∏l^{e_l}`. Charging absence at a prime with `e_l=t_l=0` is a height convention; the proof just needs P and the list size polynomially bounded in U, as they are here by counting `P,A,D,B,J,T` and three unit parts. Any change of normalization by p depends only on p modulo T. For the proof it suffices to treat the mean **per** unit triple, then prove disjointness at a given r even across these K alternatives.
 
 ### 6.1 Local choices at positive depth
 
-Use (5) with `G=A g`, `d=D a`, `s=n s₀` as specified below. Require a,g,s₀ pairwise coprime, prime to `6P`, g squarefree, in the §4 ranges for a,g,s. Fix the small digits, requiring p a unit modulo P; at unit digits (8) and each request are read before any private event. Write locally
+Use (5) with `G=A g`, `d=D a`, `s=n s₀`. For each request list the indices **before sampling p**:
+
+    (κ, (i_l), (w_l), a, g, s₀, r),     1≤κ≤K,     n=∏_{t_l>0}l^{i_l}.
+
+Use the §4 ranges for a,g,s₀,r (the s range there applies to s₀), with a,g,s₀ pairwise coprime, prime to `6P`, g squarefree. At each prime of positive depth list `0≤i_l≤t_l`; if `i_l>0` also list `w_l mod l^{ord_l(B)+t_l+i_l}` of exact valuation `i_l`. There are polynomially many extra choices in U since `n|T` and the w moduli have product dividing `B T²`. As small tests require p a unit modulo P and the request active; read alternative κ from the fixed function of p modulo T. Test all index-dependent conditions below against that alternative, including the values of `i_l` and the w-lifts. Inactive digits give zero summands. Write locally
 
     c=C/B,   v=j/J,      g_* = X Y₁/(a² Z₁),    c_* = a Z₁/Y₁,   v_* = a Z₁/X.
 
@@ -224,29 +239,29 @@ Prescribing `g,c,v` to be these units gives exactly X,Y₁,Z₁, since `X=g a c`
     m_* = 4A D J Y₁−1 = 4 A g_* d J v_*−1,
     m_* B c_* = p J v_* + d     mod l^t,                              (10)
 
-by (8), where `t=t_l>0`. Write `b=ord_l(B)`, `f=ord_l(J)` and `i=min(t,ord_l(m_*))`, defined on the residue class. Set `n=∏_{t_l>0}l^i`. We always impose
+by (8), where `t=t_l>0`. Write `b=ord_l(B)`, `f=ord_l(J)` and require `i=i_l=min(t,ord_l(m_*))`, defined on the residue class. We always impose
 
     p+4Gd²≡0 mod s₀,      m=s r≡−1 mod b₀,     b₀=4Gd,
 
-and finally test `p+4Gd²≡0 mod r`. Note `(n,b₀)=1` by (10). The remaining local prescriptions are as follows.
+and finally test `p+4Gd²≡0 mod r`. Since `m_*=4A D J Y₁−1`, any `l|n` is prime to `2 A D J`, hence also to `b₀=4A g D a` by `(ga,P)=1`. In particular `(n,b₀)=1` and 2 is always regular. The remaining local prescriptions are as follows.
 
 * **Regular, i=0.** Fix `g≡g_* mod l^t`. If `b=0`, prescribe `j≡J v_* mod l^{f+t}`. Then m is a unit at l, and (10) ensures `C≡B c_* mod l^t`. If `b>0` then `f=0`; prescribe instead
 
       j≡−(d+B c_*)/(p−4Gd B c_*) mod l^{b+t}.
 
   The denominator is a unit. By (10) this agrees with `J v_* mod l^t`, and enforces `p j+d≡m B c_* mod l^{b+t}`. Thus the desired units and exact valuations hold also in this case. In either case these prescriptions on j fix one unit lift of r from the base class mod `b₀` to modulus `b₀ l^{b+f+t}`: j varies with slope s, a unit, and m is a unit.
-* **Singular, i>0.** Here `l∤2 A D J`, so `f=0`, but b need not vanish. Use every w modulo `l^{b+t+i}` lifting `m_* mod l^t` with exact valuation i. There are `l^{b+i}` choices if `i<t`, and `(1−1/l)l^{b+i}` if `i=t`. Prescribe
+* **Singular, i>0.** Here `l∤2 A D J`, so `f=0`, but b need not vanish. Keep every `w=w_l` modulo `l^{b+t+i}` lifting `m_* mod l^t` with exact valuation i. Even if `i=t`, imposing this exact valuation is sufficient for our lower bound. There are `l^{b+i}` choices if `i<t`, and `(1−1/l)l^{b+i}` if `i=t`. Prescribe
 
       4 A g d (d−w B c_*) ≡ −(1+w)p   mod l^{b+t+i},
       (s/l^i) r ≡ w/l^i                  mod l^{b+t}.                  (11)
 
-  Both specify one unit class, the first for g, the second for r. The chosen representative for `c_*` is immaterial because `l^{b+i}|wB`. The g-class agrees with `g_* mod l^t` by (10). Now `m≡w mod l^{b+t+i}` so j has the required unit digits. The first congruence gives
+  Both specify one unit class, the first for g, the second for r. The chosen representative for `c_*` is immaterial because `l^{b+i}|wB`. The g-class agrees with `g_* mod l^t` since `d−m_* B c_*≡−pJv_*` by (10), and `4A g_* d J v_*=1+m_*` there. Now `m≡w mod l^{b+t+i}` so j has the required unit digits. The first congruence gives
 
       p+4Gd² ≡ m (4Gd B c_*−p) mod l^{b+t+i}.
 
   In particular the missing small divisibility at `l^i∥n` has already been imposed. After the private event, k is integral. Dividing by m locally loses exactly i digits and gives `k≡4Gd B c_*−p mod l^{b+t}`. Since `4Gd` is a unit this recovers `C≡B c_* mod l^{b+t}` as required. Even simultaneous singularity of k causes no problem.
 
-At depth zero keep precisely the §4 local tests at those primes, with `s=n s₀` still a unit there. In particular at 3 the special restriction of §4 is only for a depth-zero marked prime; it must **not** additionally be imposed on (10) or (11). The reassembled (5) has the claimed valuations and units. The same size bounds give sorted order, since all fixed powers of U are `Z^{o(1)}`.
+At depth zero keep precisely the §4 local tests at those primes: `s=n s₀` is a unit there and `r>Z`, so m is also a unit. In particular at 3 the special restriction of §4 is only for a depth-zero marked prime; it must **not** additionally be imposed on (10) or (11). The reassembled (5) has the claimed valuations and units. The same size bounds give sorted order, since all fixed powers of U are `Z^{o(1)}`.
 
 ### 6.2 Mean and transfer
 
@@ -264,26 +279,39 @@ It combines freely with the `s₀` test and the depth-zero restrictions. The num
 
 All extra multiplicities at fixed g,a,s₀ (w tuples and class lifts) cost only a polynomial in U in the BV error. The four-s moment of §2 uses just `s₀|p+4A g D² a²`; `s₀≤Z^.002`, prime to `2 A D a`. At fixed q the product `g a` is fixed. This proves (12) exactly as in §§2,4, including uniformity for polynomial-size auxiliary data.
 
-At r a success gives g and a as in §4, then s as `s<4Gd`, then `m,j`. With p fixed modulo `P B J T²` the normalized unit triple at T is determined as well: at a positive-depth prime we need only read `C=(p j+d)/m` modulo `l^{b+t}`, losing at most t digits, and m has valuation exactly i. This conclusion applies **before** enforcing the private digit at r: the tested congruences give these local quotients at the marked primes. Hence the K alternatives are disjoint at r; w is determined by m, and n by the triple. The small test is periodic in p of period dividing `s₀ P B J T²` (or its product with T if needed for a choice function). The centered moment and transfer of §3 apply with the upper and lower means in (12) multiplied by K, by (9), and all list sizes polynomial in U. This proves both versions. ∎
+**Disjointness at a private prime.** Fix the small digits. At r the digit of a success determines `4Gd²<r`, hence the squarefree part g of `Gd²/(AD²)=g a²` and then a. Conversely, for a given pair g,a at most one index at this r can pass the small tests:
+
+1. `sr≡−1 mod 4Gd` and `s<4Gd` determine s, hence `m=sr` and `j=(m+1)/(4Gd)`. Since `s₀` is prime to P, n is the entire part of s on positive-depth primes. This fixes every i and `s₀=s/n`; at a singular prime (11) fixes `w≡m mod l^{b+t+i}`.
+2. At every positive-depth prime the small tests alone give an integral local quotient `C=(p j+d)/m`: in the singular case `l^i|p+4Gd²` and `4Gd j≡1 mod l^i` give `l^i|p j+d`. Division by m loses exactly `i≤t` digits, so p modulo `l^{b+2t}` suffices to read C modulo `l^{b+t}`. This determines `c=C/B` modulo `l^t`; `v=j/J` is also known. Therefore `g a c,g a v,g c v` determine the normalized triple **before** enforcing the private event. Since the K alternatives are distinct, this fixes κ.
+
+Thus the successful events at r are disjoint across the whole list for one request. The small test has period dividing `s₀ P B J T²` in p, including the choice function modulo T. Conditional on the small digits the private tests are independent across distinct primes r. At active unit digits use both bounds (12) multiplied by K, and at other digits only the upper bound. By (9), `L³ K/(A D B J T²)≥U^{(3−α)/4}`, so §3's moment and interval transfer apply with the same power slack η; the extra choices and the union of requests cost only powers of U. This proves both versions. ∎
 
 ## 7. Full local triples modulo M
 
 A triple modulo `M≥1`, `(M,p)=1`, is **locally liftable** if at each `l^u∥M` it is the reduction modulo `l^u` of some `x,y,z∈ℤ_l∖{0}` with `4/p=1/x+1/y+1/z`. There is no ordering at these local places; the target specifies the residues of the first, second and third sorted slots respectively. The zero residue in a slot does not require the lift itself to be zero. A solution of just the cleared equation modulo M need not qualify: `(0,3,3)` modulo 9 for `p≠3` is impossible by the maximum valuation rule.
 
+**Explicit criterion (proved below).** At `l^u∥M`, any triple with at least two zero residues lifts, and none with just one does. With no zeros take any nonzero integer representatives `ρ₁,ρ₂,ρ₃`; write e for their maximum valuation. Require the §4 maximum rule and
+
+    ord_l(4/p−Σ 1/ρ_i) ≥ u−2e.
+
+This is independent of representatives, since replacing a lift by a congruent one changes its reciprocal by a number of valuation at least `u−2e`.
+
+For Type II or for both types, the least missed modulus is the least positive M prime to p with a locally liftable triple unattained in the specified sorted solutions. Such an M exists: solutions are finite, while the liftable unit triples at prime moduli are unbounded in number by §5 (solve for the third unit over `ℤ_l`).
+
 **Theorem.** For any `0<α<3`, `0<η<(3−α)/4`, in any H consecutive positive integers, apart from
 
     O_{α,η}(H exp(−(log H)^((3−α)/4−η)))
 
-prime inputs, **every** locally liftable triple modulo **every** `M≤(log H)^{α/2}` prime to p occurs in sorted positive Type II solutions. In particular at primes in probability the least missed modulus is `(log p)^{3/2+o(1)}`; the same holds allowing both types. The last statement concerns log exponents, not an asymptotic constant.
+odd prime inputs, **every** locally liftable triple modulo **every** `M≤(log H)^{α/2}` prime to p occurs in sorted positive Type II solutions. In particular at primes in probability the least missed modulus is `(log p)^{3/2+o(1)}`; the same holds allowing both types. The last statement concerns log exponents, not an asymptotic constant.
 
-**Proof.** For fixed M and three residues choose the columns of §6 as follows at each `l^u∥M`. A nonzero residue forces its valuation below u. A single zero is impossible because the maximum must be repeated. With no zeros take the indicated valuations, of maximum e and minimum γ, requiring the §4 rule. With exactly two zeros assign valuation `e=u` to those two, γ to the remaining slot as indicated. If all three are zero, take all three valuations u at an odd prime; at 2 give the first two valuation `u+1` and the last u. These latter all-zero cases need no digits; their cost `l^e` is at most `l^{2u}`. Write `S` for the primes of M, and form `A,D,B,J,P` as before. The case `M=1` is covered by §4.
+**Proof.** For fixed M and three residues choose the columns of §6 as follows at each `l^u∥M`. A nonzero residue forces its valuation below u. A single zero is impossible because the maximum must be repeated. With no zeros take the indicated valuations, of maximum e and minimum γ, requiring the §4 rule. With exactly two zeros assign valuation `e=u` to those two, γ to the remaining slot as indicated. If all three are zero, take all three valuations u at an odd prime; at 2 give the first two valuation `u+1` and the last u. These latter all-zero cases need no digits; their cost `l^e` is at most `l^{2u}` since `u≥1` implies `u+1≤2u`. Write `S` for the primes of M, and form `A,D,B,J,P` as before. The case `M=1` is covered by §4.
 
 In every other case, pick one slot of maximum valuation to solve for. The two slots of maximum valuation require unit precision `t′=u−e`, and the third requires `t=u−γ≥t′`. If all three valuations coincide then `t=t′` and the pairing is arbitrary. Convert the known parts to the normalization of (8), using p modulo `l^t`. In (8) the coefficient of the inverse at either maximum slot is a unit: the coefficient factors are `p J,B,D`, and the nontrivial pair factor, if present, only multiplies the **opposite** slot's reciprocal. Thus:
 
-* When `t′>0` impose (8) modulo `l^{t′}` on the known digits. This is necessary by local liftability. The **other** maximum slot has `l^{t−t′}` extensions to precision t; for each, (8) uniquely gives a unit at the solved slot with the required lower digits.
+* When `t′>0` impose (8) modulo `l^{t′}` on the known digits. Since the scaling factor `p A D B J` has valuation e, this is precisely the criterion above: `t′−e=u−2e`. The **other** maximum slot has `l^{t−t′}` extensions to precision t; for each, (8) uniquely gives a unit at the solved slot, reducing to the prescribed value modulo `l^{t′}` by uniqueness there. When `t=t′` all digits are already given and this is just a test.
 * When `t′=0<t` there are two zero slots, `e>γ`. The term on the right of (8) at the third slot and the left side are divisible by l. Every choice of the other maximum unit gives a unit at the solved slot. This gives `φ(l^t)` extensions.
 
-These tests together with §4's rule also suffice locally: for two equal maxima with a strict difference, extend the free units arbitrarily and solve (8) to full l-adic precision, retaining the already unit solved value modulo l. For three equal maxima the same works when t is positive. For the all-zero case with three equal positive valuations at an odd prime, choose the first two inverse terms to be 1 modulo l; their sum is a unit, so the third term can be solved for. At 2 our all-zero choice has two strict top entries and the corresponding free-unit construction applies. Consequently allowing zero lifts in the cleared l-adic equation would give the same targets, since a zero lift forces at least two zero slots.
+Each extension therefore lifts by the §6 local criterion. In particular two zero slots lift for **every** residue of the third slot at every prime, using exact valuation u for the zeros when the third slot is nonzero. All-zero residues lift by the indicated depth-zero choices, with exact valuations `(u+1,u+1,u)` at 2. Allowing zero lifts in the cleared l-adic equation would give the same targets, since a zero lift forces at least two zero slots.
 
 Use §6 with depth t at this prime and the indicated list of extensions. At all-zero primes take `t=0` and one trivial choice. CRT gives K equal to the product of the local choice counts, determined by the prescribed residues and M; deactivate the request if any test fails. The allowed list depends only on p modulo T. For a non-all-zero column the factor in `A D B J T²/K` is at most
 
