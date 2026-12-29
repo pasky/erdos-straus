@@ -6,9 +6,15 @@ Result: At the two marks of [CORNERS §4](../z125/CORNERS.md), all unreduced inv
 
 Label: PROVED (elementary §§1–2,5 and the transfer rules; the inverse packet facts use [OFFAXIS](../z124/OFFAXIS.md) §1). CERTIFIED: finite method counterexamples and controls §§3–6, author Python plus independent implementations as below.
 
+Result R2: The start `(p+3)/4` reaches the tie `N=p+1` independently found in [TRACE §§7–8](TRACE.md). §7.3 interprets classical Type II congruences, including 753001. At **every** large hard p, §8 constructs `M` with `4M−p=dR`: all odd prime factors of M occur together on a consecutive pair of X's on each of the tie and `N=2` walks; the factor 2 comes only from the sums. The walks add no information to the sufficient Frobenius, order and compatibility tests. The prescribed opposite residues mod d are a CRT choice; the point is coexistence with the narrow window and rough R. The test on R is **unpaid**, and §11 excludes completing this frozen profile at almost all p. In §12 at most one `ℓ≥p^.84` can divide `3p+2`; the many approximations do not decide whether it exists.
+
+Label R2: PROVED §7 elementary transfers and infinitude of paying hard p (Dirichlet, no ERH). The separate positive lower density of eligible ℓ for fixed h in §7.3 is a sketch relative to §11. PROVED §§8–12 relative to Dedekind ERH as reported Lean-checked, unrefereed, [z99](../z99/LIT_UPDATE.md) §1, [z113](../z113/LIT.md) §3; classical abelian class field theory, Hecke L-functions and their GRH explicit formula, effective Chebotarev under ERH, GRH prime ideal theorem, Brun–Titchmarsh, Mertens, PNT and the linear sieve. CERTIFIED §7 finite controls (coverage below). R2 not formally checked.
+
 Scope: Prescribed primes, not an all-prime supply of paying factors. The slot graph contains all inverse packets but not all rational ES packets. The successful extraction drops the old denominator, not just its partners. No proof of ES or of eventual ES.
 
-Review: Opus 5.5 [A](../../data/z126/xreview/REVIEW_UNROLL_OPUS.md) `3013c020c` and [B](../../data/z126/xreview/REVIEW_UNROLL_OPUSB.md) `f44dc20c0` on `dd5873b88`, both ACCEPT-WITH-FIXES; A F1–6, B R1–5 addressed. Both checked the proofs and replayed the author engine, with A covering the inventory equivalence and norm argument, B concentrating on §§5–6. Independent Python (A) and C/Python (B) reimplementations checked the 753001 walks, cut and nonpayment, the 2521 obstruction and 20521 lifting controls. B also enumerated all triples at 753001, checked the direct trace test and sampled the lifting dichotomy on 308 walks at 20521; see their §1 for coverage. No independent review of these edits, upstream proofs or priority.
+Review: Opus 5.5 [A](../../data/z126/xreview/REVIEW_UNROLL_OPUS.md) `3013c020c` and [B](../../data/z126/xreview/REVIEW_UNROLL_OPUSB.md) `f44dc20c0` on `dd5873b88`, both ACCEPT-WITH-FIXES; A F1–6, B R1–5 addressed. Both checked the proofs and replayed the author engine, with A covering the inventory equivalence and norm argument, B concentrating on §§5–6. Independent Python (A) and C/Python (B) reimplementations checked the 753001 walks, cut and nonpayment, the 2521 obstruction and 20521 lifting controls. B also enumerated all triples at 753001, checked the direct trace test and sampled the lifting dichotomy on 308 walks at 20521; see their §1 for coverage. No independent review of these edits, upstream proofs or priority. R1 fixes `efe487c08`.
+
+Review R2: Opus 5.5 [C](../../data/z126/xreview/REVIEW_UNROLL_OPUSC.md) `a286fe666`, [D](../../data/z126/xreview/REVIEW_UNROLL_OPUSD.md) `8a89121d6` and [E](../../data/z126/xreview/REVIEW_UNROLL_OPUSE.md) `ec92934af` on `fdc4e0cea`, all ACCEPT-WITH-FIXES. C checked §§7–8, §11, the analytic structure and exponents, and overlap with [TRACE](TRACE.md) `047a33e53` (merged `f8db4ff92`). D checked §§8–10 line by line including (16), its Hecke twist and the sieve/deletion estimates, §§7,11 as used, and §12 arithmetic. E checked §7 and the §§9–11 interfaces and §12 band costs at sketch level. C/E ran the author script and independently checked the 107 walks, cut and nonpayment by (5) at 2521 (E also listed all nine triples); C/D/E independently checked the 159 transfers and the 753001 key. Direct-trace computation at 2521 author only (also `Y+Z=2` forces `Y=Z=1` and `X=p/2`, impossible). D ran `small()` and sampled both parities, the tie and joint CRT; see each §1 for coverage. No fresh audit of the analytic inputs, constants, ERH verification, these revisions or external priority. C F1–6, D F1–6, E R1–5 addressed; for E R5 the parity follows directly from (3), as in §7.2.
 
 Triage: METHOD-CX / BARRIER-SCOPED
 
@@ -20,6 +26,8 @@ STATUS delta: none
 |F2 numerator eight|The paid tests use `p+e` or `pe+1` divisible by `4AB`, without the extra 2. At 20521 the Type II multiplier is 3. No eight-transport at 241; 131 outside the prime class.|
 |F3 composite zeros|The p-unit split and prime power of p on the two residual factors use primality. No claim for 4545.|
 |F4 restricted|The whole Type I and Type II tests are used. At 2521 even the zero of the López Type A line does not bar these exits. No reliance on ★ or II₁, the latter false at 3361 where general II holds. No global, symmetric or specified-center minimum is assumed.|
+
+**R2 screens.** F1 uses actual primes `ℓ` with `(p/ℓ)=−1`; impossible at squares. F2 the transfer uses `4M−p` and the slot interpretations (4), not `8M−p`; in §8 a completed II with letters `A,2B` would have odd g and odd `(A+2B)/(4M−p)`, so its three denominators cannot all be halved. No transport to 241. F3 the field and the split-prime choices use p prime; not a composite conclusion. F4 the particular unpaid congruence uses a Type II subfamily with an even ratio letter and odd g, not claimed everywhere even at primes. No error estimate below the polylogarithmic scale of full solutions is proposed.
 
 **Screen and prior work.** One p, no average, rate claim or inference from a generated subgroup. The arithmetic distinction is between paying **at** a term and moving actual factors **from** it. [HSUPPLY](../z113/HSUPPLY.md) §§1,2,5,6 gives the slot equations, height obstructions, an actual switch at 929 and a modular cut on a **different**, shifted rectangle graph at 66529. Here we use its modular-cut idea but on all integral slots below (including odd N), with a simultaneous check of rational denominator retention, and study availability of the prime factors after leaving the cut. In particular a slot label N need not be the direct trace of a Type II solution; [MINWIND §7](../z115/MINWIND.md) explicitly distinguishes the two. The moving class at the new denominator is still tested exactly. No near-square shortcut, local-to-global, signed or relaxation-to-integral inference is made; §§3,4,6 are adverse and positive controls, not evidence for a new universal cover.
 
@@ -180,3 +188,218 @@ The new 29 now pays **both** branches of (8): `A,B=1,29` with `e=15,g=326` on I 
 ```
 
 **Remaining gap.** Factor extraction changes the question because a modular obstruction to *equality* of two walks does not prohibit a common factor. The sharp test I would try next is to start with the always-available `N=2` and allow all re-entry as in §3, then use a **single common index** to fund two coprime ratio letters in (8) from the neighboring gcd, allowing 2 separately. At odd primes outside `N−1` this needs actual phase compatibility: for a modulus D, the good indices are the simultaneous zeros of the two consecutive residues of (3), a completely decidable set modulo its period, not the group generated by the two roots. It is not known here that the resulting short list of obtainable `AB` intersects either moving class in (8), even with unrestricted pooling after re-entry. At 2521 the single inverse orbit fails the weaker pooling test; §5 controls all powers but only at the indicated primes, and gives none at `N=2`. The proposed test is a way to look for an obstruction or transfer, not a conjectured universal rule.
+
+## 7. Round two: a second universal start, a tie and a way of sharing factors
+
+Hereafter p is a hard prime, i.e. in the six classes `1,121,169,289,361,529 mod 840` of `STATUS.md`. Write `D=p+1` in §§7–12, and use **independent indices** on different walks. [TRACE §§7–8](TRACE.md) independently found the same tie (9) and the schedule of §7.1. Here we connect the tie to a second start by §3's moves and schedule factors jointly with the norm walk. TRACE's P is our D, and its λ is `z²` below, **not** our norm unit λ. The d in §§8,12 is a prescribed modulus, not §5's order or (5)'s divisor. Besides the norm start `N=2` of §1, use
+
+    t=(p+3)/4,   X=t,  (a,b,h)=(1,2,1),  N=2t².
+
+**Actual re-entry.** The denominator `p(1+p)/4` from interpretation I (the sum with `T/N=1`) is shared with
+
+    X=D/2,       (a,b,h)=(1,D,1),         N=D.                        (9)
+
+Thus the second component always contains a walk with two equal adjacent terms `X_0=X_1=D/2`. This is a genuine change of real field: their radicands `N(N−1)` have different parity of valuation at p (`2t²−1≡1/8 mod p`). Another universal re-entry uses `S/N=2` and `(a,b,h)=(9,2,1)` at `X=(p+11)/4`; this is legal since `3|X`. At 753001 the latter X already pays (5), `d=3X`, since `11|1+3p`. Thus the isolated `N=2` walk of §3 cannot meet this second component there.
+
+**An explicit escape at 2521 (CERTIFIED, author and C/E; direct-trace computation author only; replay command §6).** The `N=2` component at this prime also consists of just its single walk `(2173,3445,2)`, with no (5) or direct-trace payment. Same full cut as §3, last separating modulus 1189. But the following pairs of adjacent terms have 159 as a common divisor, and 318 divides each adjacent sum:
+
+|walk `(X_0,X_1,N)`|first index of the exhibited pair|
+|---|---:|
+|`(2173,3445,2)`|54|
+|`(631,795691,796322)`|30|
+|`(1261,1261,2522)`|26|
+
+The letters `2,159=3·53` give (8) II at `e=23,g=2,t=7` (`p+23=4·2·318`). The ordinary congruence, not the fact of common divisibility, pays. This is a test of transporting the factors across the cut, not evidence that these walks were needed to find this solution. The second component here even has the easy direct route through the ray `S/N=2` with `(a,b,h)=(29,2,1)` at 638.
+
+### 7.1. On the tie there is no odd phase ambiguity for one class of primes
+
+This is the common argument of [TRACE §§7–8](TRACE.md), (9), (10), (12). TRACE also proves uniqueness up to shifts and reversal at `N=p+1`, excludes payment at every X there, and gives a wider schedule including nonsplit primes with the same `v₂(q−(pD/q))`. We need only the split case. Put `z=√D+√p, C_i=(z^i+z^(−i))/2`. At (9) one has
+
+    X_i=√D C_{i−1} C_i/2,         X_i+X_{i+1}=D C_i².               (10)
+
+Indeed `C_{i−1}+C_{i+1}=2√D C_i`, `C_i²+C_{i−1}²=2√D C_i C_{i−1}−p` give the sum and (3), with the two required initial values. For odd i, `C_i/√D` is integral by expansion.
+
+Take any finite set of primes with
+
+    ℓ≡3 mod 4,    (p/ℓ)=(D/ℓ)=−1.                                (11)
+
+Then **arbitrary powers** of all of them divide one adjacent gcd on (9). In fact `z²` has `(ℓ−1)/2` power `−1 mod ℓ`: both square roots change sign by Frobenius. The same `−1` holds mod `ℓ^b` at the odd exponent `ℓ^(b−1)(ℓ−1)/2` by the binomial theorem in the ring with the roots adjoined. Take any common odd multiple. This makes `C_i=0 mod ℓ^b` by (10)'s definition, giving the assertion. These congruences can equivalently be read in an unramified extension at ℓ. In particular there is no assumption excluding exceptional lifting at ℓ.
+
+### 7.2. Common factors with the other start
+
+Choose `π=v+u√2` of norm `−p` as in §1. We can take `|u|,|v|≪√p` by multiplying by a power of `λ=3+2√2` to put the positive real value in `[√p,λ√p)`, with `u>0`. Use `π_j=v_j+u_j√2=π λ^j`. For every integer j, `π_j>0>π̄_j`, so `u_j>0` and `|v_j|<√2u_j`. Indexing from this start (not necessarily a minimum), the norm walk at `2j` has `X_{2j}=u_j(2u_j−v_j)`; take the next neighbor `X_{2j+1}=u_j(2u_j+v_j)`. These are the exchanges of §1: the next u is `3u_j+2v_j`, and `v_{j+1}=4u_j+3v_j`. Their sum is `4u_j²`.
+
+Further require `ℓ≡3 mod 8`, `ℓ∤2upD` and that λ have order `ℓ+1` in the norm-one group of `𝔽_{ℓ²}/𝔽_ℓ`. For `c²=−p` in `𝔽_ℓ`, the element `α=π/c` is in this group. Thus `ℓ|u_j` exactly when `λ^j α=±1`, one class mod `(ℓ+1)/2`. Its parity is determined by whether α is a square in the norm-one group, since `4∥ℓ+1`. The two c choices agree. This square test is also whether
+
+    2(v+c)/c = 2+α+α^(−1)                                          (12)
+
+is square in `𝔽_ℓ`. The right side is nonzero since `ℓ∤u`. One direction uses the trace of a square root of α; for the other divide `1+α` by a square root of the displayed element.
+
+Consequently if **the parities agree** and the odd integers `(ℓ+1)/4` are pairwise coprime, then the product H of the primes divides both terms of one adjacent pair on **each** walk, by CRT on the norm walk and (11) on the tie. Moreover `(2H)²` divides the sum of the exhibited adjacent pair on each walk, on the tie by (10) at odd i. Every X on both walks is odd: both N's are even so (3) gives `X_{i+1}≡X_{i−1} mod 2`, and the two initial terms are odd in each case. We assert no higher-power transfer on the norm walk. These conditions suffice without any assertion that the components are disjoint or connected.
+
+### 7.3. Completing a transfer with one odd prime
+
+There is a useful sufficient test on a single prime ℓ satisfying (11), `ℓ≡3 mod 8`, λ of order `ℓ+1`. Only in this paragraph allow also `ℓ|u` in §7.2: then the index j=0 suffices, and we need not use (12). Take h odd and `h≡3 mod 8`. Suppose
+
+    ℓ | hp+2,       ℓ≡−2 mod h.
+
+Put `e=(ℓ+2)/h`. Then `e≡7 mod 8` and `ℓ|p+e` since `ℓ∤h`. Thus `8ℓ|p+e`, and (8) II works with `A=ℓ,B=2,g=(p+e)/(8ℓ),t=h`. Both walks supply `2ℓ` on adjacent sums. Conversely this is exactly the divisibility test for those letters and quotient h; its truth is **not** implied by visibility. One convenient case is `h=b²+2`, b odd, `ℓ>h`: then (11) follows from the two displayed tests and `ℓ≡3 mod 8`. Indeed `(h/ℓ)=−(−2/h)=−1` by reciprocity, while `p≡−2/h` and `D≡b²/h` modulo ℓ.
+
+At `753001` take `h=3, ℓ=19`: `3p+2=19·118895`, and λ has order 20 mod 19 (λ has full 2-part and `λ⁴=577+408√2` is not 1). The shift is 7, with `g=4954`. So both universal starts supply a paying letter that the two CORNERS walks together lack. In the indexing of §3 the norm walk has `19|gcd(X_{−2},X_{−1})`, and the tie has the pair at index 9 by (11). For fixed `(h,ℓ)` the payment is exactly the classical Type II congruence `p≡−e mod 4AB`, `e|A+B`, with `A=ℓ,B=2`. It does not use visibility. Here this is `p≡145 mod 152`, compatible with `p≡1 mod 840` by CRT; Dirichlet alone gives infinitely many such hard primes. At 753001 §7's `F=11` route was easier still.
+
+**Separate density sketch (relative to §11, including Dedekind ERH).** For each fixed `h=b²+2` as above, the eligible ℓ have positive lower density among primes. Prescribe `ℓ≡3 mod 8, ℓ≡−2 mod h` and `ℓ≡1` at odd primes through a large fixed K not dividing h. This excludes every odd factor through K of `ℓ+1`. Apply §11 with W replaced by the lcm of W and h, taking K larger than the prime factors of h: the starting density is now `1/(4φ(lcm(W,h)))` by the fixed-AP PNT, and the same estimates discard a fraction `O(1/K)` plus an arbitrarily small tail. Each such `ℓ>7` gives infinitely many `p≡1 mod 840` in the required class by Dirichlet. This is a fixed-quotient congruence family with a common-factor interpretation, not a new covering theorem.
+
+## 8. A handover at one p, including a prescribed part of the payment
+
+The sufficient prime tests of §7.2 already imply common occurrence; no additional constraint or information comes from the walks. The choice of opposite residues modulo d is elementary CRT; the content of this Chebotarev and sieve calculation is achieving it together with the F window and roughness below.
+
+**Theorem (relative to §0 R2 inputs).** For every sufficiently large hard prime p, choose **any** prime `p^.045 ≤ d ≤ p^.05`, `d∤p+1`, and **any** unit κ mod d. There are at least `p^(.69−o(1))/d³` distinct actual integers M as follows:
+
+1. `M=2ABC`, where `ABC` is squarefree with 401 prime factors, 291 in A, 54 in B, 56 in C. Each prime is `≍p^(1/401)` and satisfies (11). The **whole** `ABC` divides the two consecutive X's in a single pair on the norm walk and also in a single pair on the tie. The **whole** `M²` divides the sum of the exhibited adjacent pair on each walk. The 2 in M comes from the sums, not the odd X's.
+2. With `F=4M−p`,
+
+       p^.69 ≤ F ≤ 2p^.69,     F=dR,     A≡κ,  2B≡−κ mod d.            (13)
+
+   All prime factors of R exceed `p^.0004`, so `Ω(R)≤1613` for large p. The point of the large d is that this is already the **single required class** modulo d on a genuine opposite-divisor test using only factors of M. No subgroup enlargement is used.
+3. For this assignment the remaining condition for full II is exactly
+
+       R | (A+2B)/d.                                                (14)
+
+   At a hit take `(A,2B)`, `g=C`, `e=F` in (8). Size permits it: `(A+2B)/F ≍ p^(291/401−.69)`. The Jacobi sign on the remaining product is `(-2AB/R)=+1`: at each `ℓ|ABC`, `(ℓ/F)=(-F/ℓ)=(p/ℓ)=−1`, and `F≡7 mod 8`, so `(-2AB/F)=+1`; remove d by (13). The odd count `291+54=345` of primes in AB is necessary. An even count would instead give `(-2AB/F)=−1`, impossible at a hit since `F|A+2B` gives `−2AB≡A² mod F`. The positive sign on R is **not** squarehood at each prime of R.
+
+Thus one may take actual factors simultaneously from two unlimited recurrences, move into the ordinary least-denominator range and spend them on a power-size part of the required class. The large terms on those walks are **not** the candidates M. The passage to M is factor extraction, not any of §3's retention operations. The two walks and the prime tests of §7 can be fixed before d,κ are selected; the indices used depend on the factors. No assertion that these launches are necessary for the arithmetic construction, that one can control the prime factors of R individually, or that even one (14) succeeds.
+
+**Why these particular constraints?** A purely odd product of the primes used below gives `F≡0 mod 3` since each is `1 mod 3` (we exclude small odd factors of `ℓ+1`). Every positive divisor of the odd product would then be 1 mod 3 and both (5) tests would fail. The 2 is necessary to avoid that trap in this construction. The number 401 gives margin to discard *any two positions* in the product count. [LIULIFT §10](../z120/LIULIFT.md) places an actual large prime on a partially paid Type I row by quadratic-form sieving, including splitting of the other primes there; here the new support and simultaneous-index claims are different, and no such splitting is asserted. LIULIFT §12.1 also warns that at almost all p a different completion label cannot just repair a large partial match.
+
+## 9. Constructing the common prime classes
+
+Here and in §§10–11 all asymptotics are as p grows, **uniform in p**; the analytic variables count auxiliary primes, not p. Set `P=(p/8)^(1/401)`. Positions will use primes in `[P/2,2P]`. Fix a large absolute K, chosen finally, and let W be the product of odd primes through K. Subscripts on the prime positions are not walk indices.
+
+First use only finite Frobenius tests. Require `ℓ≡3 mod 8`, `(p/ℓ)=−1` and a single value of (12)'s square test, the same throughout. These can be selected by a conjugacy class in
+
+    E=ℚ(ζ₈, √p, √(2(v+c)/c)),   c²=−p.
+
+This is Galois: the product of the two squared radicands `2(v±c)/(±c)` is `8u²/p`, a square over `ℚ(ζ₈,√p)`. It has bounded degree, ramification only at 2,p, and `log |disc E| ≪ log p`. Indeed outside 2,p the numerator factors `v+c,v−c` have no common prime, their product is `2u²`, so the quadratic radicand has even valuations. The discriminant bound follows also by clearing the denominator with `c²`, using the polynomial sizes of u,v and the tower discriminant bound. The two initial conditions specify an automorphism on `ℚ(ζ₈,√p)`; take any extension, then its conjugacy class. The single value means the one realized, even if the radical already lies in the base field. The sign of the square root in (12) is well defined for this test: Frobenius fixes c, and changing its sign preserves the square test as in §7.2. Omit primes dividing `2upD`, costing `O(log p)` positions in a prime sum.
+
+Require `(D/ℓ)=−1` as well. Require one reduced residue at each odd prime w through K, with all positions 1 mod w except possibly the last position. In that last position choose a nonzero square y mod w with `y≠−1` and `8y≠p mod w`. For 3 and 5 take 1, using the hard classes; from 7 on there are at least three squares. This keeps F prime to `2W` and keeps each `ℓ+1` free of odd prime factors through K.
+
+For clarity about entanglement take `D/2=m s²` with m squarefree (not the radical in general); thus `m≡1 mod 4`. On our 2-adic class the extra test at D reduces to `(m/ℓ)=1`. If `m|W` it follows from the square digits. Otherwise its part outside W costs one independent sign, by the coprime conductors and the ramification of E. Thus the finite test at each position has density `δ_j` satisfying
+
+    c₀/φ(W) ≤ δ_j ≤ 1/φ(W)                                         (15)
+
+with `c₀=1/32` sufficient since `[E:ℚ]≤16`. This describes the Frobenius set in `E′=E(ζ_W,√m)`. In particular E and the odd cyclotomic fields used at moduli prime to p are disjoint by ramification. We retain only the finite tests for now; neither full order of λ nor pairwise compatibility of the odd parts has yet been imposed.
+
+### 9.1. Prime sums used below
+
+For one such position write `w₀` for a fixed smooth nonnegative function supported in `(1/2,2)`, bounded by 1, positive near 1. Let χ be a Dirichlet character modulo `l≤p`, `(l,2pW)=1`. Uniformly for `|t|≤p²`,
+
+    Σ_{ℓ passing} w₀(ℓ/P) χ(ℓ) (ℓ/P)^{it}
+      = δ_j μ_j(χ) I(t) + O_K(P^(1/2) log^O(1) p),
+    I(t)=∫ w₀(x/P) (x/P)^{it} dx/log x.                           (16)
+
+Here the mean `μ_j` is 1 for the principal character. Write `m′=m/(m,W)`. If `m′>1` and `m′|l` there may also be the quadratic character with conductor `m′` (understood as the product of the local Legendre characters), with mean 1: the prescribed digits on W are squares and `m≡1 mod 4`. Otherwise every nonprincipal mean is zero. Indeed average the test against χ on the compositum: over the odd cyclotomic variables the only additional condition beyond W is the product of these signs. To see disjointness explicitly, E is disjoint from `ℚ(ζ_{Wlm})` (the subfield intersection would be unramified at every finite prime); adjoining `√m` just selects that cyclotomic character. Missing Euler factors at primes of l are harmless.
+
+Here are details on the hybrid error, to distinguish a fixed-degree estimate from a Chebotarev error with degree growing like l. Expand the bounded-degree class function on `G=Gal(E(ζ_W,√m)/ℚ)` as a linear combination of inductions of one-dimensional characters of cyclic subgroups. Indeed the indicator of a conjugacy class is a constant multiple of the induction of the point indicator at a representative from the cyclic group it generates, and Fourier expansion there suffices. Coefficients and number of terms are bounded in terms of K. Perform the twist on `G′=Gal(E′(ζ_l)/ℚ)`, the fiber product over the intersection (possibly nontrivial for `m′|l`). The preimage H′ of a cyclic subgroup `⟨g₀⟩` of G is abelian, being a subgroup of `⟨g₀⟩×Gal(ℚ(ζ_l)/ℚ)`. Inflating the induction and twisting by χ therefore induces the product character on H′ over the same fixed field `E′^{⟨g₀⟩}`, with the twist transferred by the norm. This gives finite-order Hecke characters over fields of degree `O_K(1)` and logarithmic discriminant `O_K(log p)`; the conductor norms are `p^O_K(1)` by conductor-discriminant for the cyclic extension and multiplication by the lifted modulus l. Dedekind ERH implies GRH for these Hecke functions by abelian factorization over the fixed field. Their pole terms give exactly the averages just computed (induction of characters, or Frobenius reciprocity).
+
+In the smoothed explicit formula this costs `O_K(√P log^O(1) p)`: for the von Mangoldt sum with the indicated twist in t, the weight at a zero of ordinate γ is `≪_K √P (1+|γ+t|)^(-2)` by Mellin inversion and integration by parts. The standard Hecke zero count per unit interval is `O_K(log(p(2+|γ|)))`. The same estimate applies with weight divided by `log x` on this support. Omitted higher prime powers (including residue degrees above one) cost `O_K(√P log^O(1) p)` by the degree bound; ramified primes and deleted primes cost only powers of the logarithm. This proves (16) with no power of l in the error. We use `I(t)≪_j P(1+|t|)^(-j)/log P` for any fixed j.
+
+## 10. Building M at the target, with room for deletions
+
+Use ordered 401-tuples of primes passing §9. Repetitions are provisionally allowed. Split the positions as in §8. Impose
+
+    A≡κ,   B≡−κ/2,   C≡−p/(4κ²)  mod d.                            (17)
+
+These imply (13)'s congruences, since `M=2ABC`. Give each prime the weight of (16), and the tuple the further weight
+
+    Ψ(log(8ABC/p)/Δ),    Δ=p^(−.31),
+
+with fixed smooth nonnegative Ψ at most one, supported inside `(1,3/2)` and not identically zero. This enforces the claimed F range for large p. Write `U=F/d`. We sieve `U` to remove primes up to `Z=p^.0004`, with level `p^.005`.
+
+**Uniformity needed for deletion.** The following count is also used after fixing *any* j positions, `0≤j≤2`, at primes in the support interval passing §9; their weights can be omitted for an upper bound. Let `n=401−j`; all blocks retain at least 52 positions. With constants independent of K apart from the indicated densities, put
+
+    V_j = Δ (P/log P)^n (∏_{free i} δ_i) / φ(d)³.                    (18)
+
+For `j=0` the sifted weight is `≫ V_0 L_W / log Z`; for any j it is `≪ V_j L_W / log Z`, where `L_W=∏_{w|W}(1−1/(w−1))^(−1)`. It is important that the *same* local factor occurs. Implied constants here can depend on fixed weights and 401, not on how large K is chosen. Onsets may depend on K.
+
+**Distribution.** For a squarefree sieve divisor s supported on primes `≤Z` outside `2W`, first assume `s≤p^.006` and either `m′=1` or `m′∤s`. The condition `s|U` is the single product congruence `8ABC≡p mod s`. Since `d>Z` and `d∤m`, (16) with `l=ds` has no exceptional mean. All factors being tested are units at s and d: d is larger than `2P`, their sieve primes smaller than `P/2`. The weight subject to this congruence and (17) is
+
+    H_j/φ(s) + O_K(p^(−.01) V_j),                                  (19)
+
+where `0≤H_j≪V_j` is independent of s and `H_0≫V_0`. To prove this use three character sums mod d, one shared character mod s, each with its orthogonality denominator. Remove the fixed positions by incorporating their residues in the targets. Invert Ψ on the log scale: the kernel is `O_J(Δ(1+Δ|t|)^(-J))`, up to the fixed factors' phase. Truncation at `p²` costs less than any required negative power by smoothness. The all-mean term from (16) is exactly the corresponding product of prime integrals with the log constraint, times the densities and the four orthogonality denominators. For j=0 its size before these latter multipliers is `≍ Δ (P/log P)^401`: use the logs of the normalized factors as coordinates near zero, since `8P^401=p`. The upper bound with fixed positions follows by integrating one free variable last.
+
+When **every** prime sum contributes an error, the kernel costs `O(1)` in integral and orthogonality costs at most 1, giving `P^(n/2) p^o(1)`. Relative to (18) this is at most
+
+    p^(.31+.15−399/802+o(1)) < p^(−.03).
+
+If at least one mean occurs, the decay of `I(t)` gives an integral cost `O(Δ)` after removing the factor `P/log P`. The common s-character must be principal. Every block with even one mean still costs `1/φ(d)` in the average. A block made entirely of errors can lose a factor d, but saves at least `P^26`, so even its net saving exceeds `p^.014` for large p. A mixed block with one error alone saves only `P^(1/2−o(1))`, **not** `p^.01`. For this reason one must either keep such terms or use a sharper version of the mean/error split. We use the latter: for the principal character in (16), replace `δ_i I(t)` throughout by the **actual principal sum** (with weights) at that position, and put the error for that character equal to zero. Equivalently, group the expansion by the four characters **first**:
+
+* For all four principal, keep the exact integral of the product of the actual sums as `H_j/φ(s)`, including the `φ(d)^(−3)`. This does not depend on s. Its bounds just proved by the prime integrals persist: in the comparison to those integrals, terms with an error and a mean cost `O_K(P^(−1/2) p^o(1) V_j)` or smaller, already carrying all three d denominators. The all-error comparison is smaller still.
+* Otherwise, still assuming `m′=1` or `m′∤s`, if the s-character is nonprincipal all positions are errors. With principal s-character at least one full d-block consists of errors. Re-expand the actual sums of the remaining principal blocks into means and errors **inside** the t-integral: if any mean survives, its decay gives the Δ factor and the full error block gives the stated saving. If none survives use the all-error estimate.
+
+This proves (19); no positionwise power saving of `.01` has been used.
+
+**Sieve and possible character intersection.** If `m′>1` omit one prime `w_*|m′` provisionally. All remaining sieve products satisfy (19). The dimension-one fundamental lemma at the stated level gives upper and lower bounds by fixed positive multiples of the main term times the local product. For clarity, one can use the classical linear sieve with fixed `sieve parameter = log(level)/log Z = 12.5 > 2`, bounded upper/lower coefficients and local densities `1/(w−1)` on the retained primes. The usual dimension condition follows from Mertens on all odd primes, hence uniformly after deletion of any primes. Summed errors cost `O_K(p^(−.005)V_j)`; also for the upper bound no positive lower bound on `H_j` is needed. The local product through Z is `≍ L_W/log Z`, with or without one or two additional omitted primes.
+
+If `w_*≤Z` we must subtract tuples with `w_*|U` for the lower bound. If `m′` has another prime, omit one such further prime from this upper sieve, and apply (19) with `w_*s` in place of s (`w_*s≤p^.0054`). This costs `O(V_0 L_W/((w_*−1) log Z))` plus negligible error. If `m′=w_*`, every individual prime has prescribed Legendre sign there; the count with `w_*s` is instead (19) with the main term multiplied by either 0 or 2, the same multiplier for all s. Indeed the s-character extended to `w_*s` has just two possible nonzero means: principal and the character at `w_*`; for the latter the actual sums are the principal ones times the prescribed sign, and (17) is unaffected. All other characters have the same error bounds as before. Thus the same upper estimate holds. Since `w_*>K`, choose K large so this subtraction is harmless. This proves the claimed sifted bounds.
+
+## 11. Imposing the two actual orbits
+
+The prime tests not yet imposed depend on one or two positions only. If among the finite-test primes in one position we discard a fraction at most ε (measured relative to `δ_i P/log P`), or in a pair of positions a fraction ε relative to `δ_i δ_j(P/log P)²`, the cost after the sieve is `O(ε V_0 L_W/log Z)` by (18), keeping those positions fixed and summing. We show that the total fraction in these estimates tends to zero as K is taken large, with p sufficiently large depending on K. No independence of the sifted positions is assumed.
+
+**Period interference.** For a repeated prime the cost is negligible. For an odd common prime `r|(ℓ_i+1,ℓ_j+1)` one has `r>K`. Up to `√P`, Brun–Titchmarsh at modulus `Wr` bounds the count in each position by `O(P/(φ(W)(r−1)log P))`, independently of the other imposed signs. Sum the product using (15), costing `O(1/K)` in fraction. Above `√P`, summing `(2P/r+1)²` up to `2P+1` costs `O(P^(3/2))`, negligible for fixed K. Thus we can require the pairwise coprimality in §7.2.
+
+**Order of `λ=3+2√2`.** Here are the details of the Hooley step, since it is in the nonsplit torus, not an invocation of an unproved assertion about orders for each prime. For our `ℓ≡3 mod 8`,
+
+    λ^((ℓ+1)/2)=(1+√2)^(ℓ+1)=−1 mod ℓ.
+
+Any failure of full order therefore gives an odd prime `r>K` dividing `ℓ+1` with `λ^((ℓ+1)/r)=1 mod ℓ`. Use
+
+    K_r = ℚ(√2,ζ_r,λ^(1/r)).
+
+This Galois field has degree `2r(r−1)`. Indeed in `ℚ(√2)` the unit `λ=(1+√2)²` is not an rth power (the fundamental unit assertion also follows by checking no unit between 1 and `1+√2`); adjoining `ζ_r` has degree `r−1` and cannot make it a power by norms. The normalized log discriminant is `O(log r)` by the cyclotomic and binomial discriminants in the tower. It ramifies only at 2,r. The bad Frobenius sends `√2→−√2`, `ζ_r→ζ_r^(-1)`, and `λ^(1/r)→λ^(−1/r)`: the last test is exactly the displayed power identity, since a further root-of-unity factor would survive mod ℓ. This involution is central by checking the generators (an arbitrary automorphism sends the radical to a root of unity times itself or its inverse). Thus the prime splits completely in its fixed field, Galois of degree `r(r−1)`, with the same upper bound on normalized log discriminant by the tower law.
+
+For fixed `K<r≤T`, bound the count with just the residue mod W and this splitting test. Disjointness by ramification and fixed-field Chebotarev give an upper main-term bound `O(P/(φ(W)r(r−1)log P))`, with absolute constant. The sum costs fraction `O(1/K)` by (15). Now take T sufficiently large **after** W. For `T<r≤√P/log⁶P` the unrestricted split-prime count, by the GRH prime ideal theorem divided by the degree, is
+
+    ≪ P/(r(r−1) log P) + √P log²(2Pr).
+
+Indeed every such prime contributes the full degree in degree-one prime ideals. The sum costs fraction `O(φ(W)/T)+o_K(1)`. From there to `√P log³P`, Brun–Titchmarsh for `ℓ≡−1 mod r` costs `O(P log log P/log²P)` by partial summation over r. Above this last cutoff, ℓ divides some nonzero norm `Norm(λ^i−1)` with `i≤3√P/log³P`. The sum of their logarithmic sizes is `O(P/log⁶P)`. Both latter costs are negligible for fixed K. These are averages over the auxiliary primes only, at the same p.
+
+This finishes the deletions. The positive remaining weight is `≥ p^(.69−o(1))/d³`. A squarefree product comes from at most `401!` ordered tuples, so the same bound holds for distinct M. §7 places all the factors on the two walks, and §10 gives (13). This proves the theorem.
+
+**Counting warning (elementary, with the PNT).** One cannot simply try harder to finish the 401-prime construction unchanged. Even allowing *all* completions at M, over `x<p≤2x` at most `O(x/(log x)^401)` primes could succeed with this size profile and roughness. There are only that many M by counting ordered products of primes `≍x^(1/401)` (and the factor 2). For each, the number of labels `4d′+1` or `u′+v′` from (5) is bounded by an absolute constant because M is squarefree with 402 prime factors. Each label is `O(x²)` and has only boundedly many divisors supported on primes `>x^.0004`, by counting prime factors with multiplicity. But **all** of F, including d, is supported there, and F determines p. This warning concerns only the frozen profile, not the two universal sources. The asymptotic onset for the supply is also not intended as a numerical bound.
+
+**Remaining question.** What the theorem supplies at one p is a transfer of an entire candidate with a prescribed partial hit, not the final selection. Drop the frozen size, roughness and 401-prime conditions. Keep the common-index compatibility of §7.2 at the odd primes of AB, allowing arbitrary free C in `M=2ABC`. Can one force `F=8ABC−p>0, F|A+2B` for coprime A,2B from this source, or another type of exit when this fails? §7.3 carries out one subcase; the counting warning explains why the much more populated partial hits cannot complete the argument as they stand.
+
+## 12. Free cofactor instead: approximating the paying ray of §7.3
+
+Here the restriction on the size profile of §11 is removed. We keep only one common prime ℓ, and try the **actual** `h=3` exit of §7.3. We can make its relative error small in real size and zero in a prescribed progression simultaneously. Unlike §8, we make no roughness demand on the residual modulus or cofactor.
+
+**Theorem (relative to §0 R2 inputs).** At every sufficiently large hard p, for each `p^.84≤Y≤p^.88` and each prime `7<d≤p^.0005` prime to `p+1` (also `d=1`), one can find `≫ Y p^(−.001)/(d² log p)` distinct primes `Y≤ℓ≤2Y` with (11), `ℓ≡3 (8)` and λ of order `ℓ+1` as in §7.2, and positive C with
+
+    M=2Cℓ,   F=4M−p>0,    d | F,ℓ+2,
+    0 ≤ T = 3F−(ℓ+2) = (24C−1)ℓ−(3p+2) ≤ Y p^(−.001).             (20)
+
+Thus `2ℓ` comes from each walk and divides the ordinary candidate M. We have `F≍ℓ` and `T≡0 mod d`. The **exact** condition `F|ℓ+2` on this branch is equivalent to `T=0` for large p. This would require `ℓ|3p+2`. At most **one** prime `ℓ≥p^.84` can do that, since two distinct such primes have product larger than `3p+2`. The count of approximations gives no information on whether this exact test passes. In particular a prime with `3p+2` prime cannot pay by this particular large-ℓ ray (`24C−1>1`); the theorem gives no guarantee of a hit. It does not assert that §7.3's exact hits can be put in these size bands.
+
+**Proof.** Write `Y=p^α` and `L=Y p^(−.001)`. Use all positive integers C in `[p/(10Y),p/(9Y)]` with `C≡−p/16 mod d`. At each choose ℓ in the interval of (20), of length `H_C=L/(24C−1)≍p^(2α−1−.001)` inside `[Y,2Y]`. These intervals are disjoint since `24ℓ>L`. Require `ℓ≡−2 mod d`; this gives the two divisibilities. For d=1 drop both d conditions. There are `≍p/(Yd)` values C, so `Σ H_C≍L/d`.
+
+Fix a large constant K as before. Let W now be the product of odd primes through K **excluding** d if prime; put `V=8Wd`. Require `ℓ≡1 mod W`, `ℓ≡3 mod 8`, and the two signs (11). The prime density of these tests is at least `1/(4φ(V))`: the sign at p is independent by ramification. The sign at `p+1` is either automatic (if m of §9 divides W) or independent since `d∤p+1` when d is prime. By effective Chebotarev under Dedekind ERH the total is at least
+
+    (1−o(1)) Σ H_C / (4φ(V) log(2Y)).                               (21)
+
+Indeed the field `ℚ(ζ_V,√p,√D)` has degree `O_K(d)` and normalized log discriminant `O_K(log p)`, and we can use the coarse error `O_K(d²√Y log^O(1) p)` at each endpoint. The same estimate below with `d` replaced by `dr²` suffices even summed over `r≤p^.015`: per C the summed error is `≤ p^(.001+.075+.44+o(1))` against `H_C/φ(V)≥p^(.6785−o(1))`.
+
+We impose the λ-order test in the proof of §11, with the following changes to retain the narrow intervals.
+
+* A bad odd r dividing `ℓ+1` is `>K`, `r≠d`. Through `p^.015` use effective Chebotarev in the compositum of the degree `r(r−1)` fixed field there and `ℚ(ζ_{Wd})`, imposing the odd progression only. These fields are disjoint by ramification, the Frobenius element is a singleton conjugacy class, and the degree and normalized log discriminant are `O_K(dr²), O_K(log p)` respectively. Thus the main cost is a fraction `O(Σ_{r>K}1/(r(r−1)))` of (21), and the errors were covered above. Choose K sufficiently large.
+* Up to `√Y p^(−.0025)` next, apply the unrestricted GRH prime ideal bound of §11 on `[Y,2Y]` (no progression); disjointness of the intervals is important. This costs `O(Y p^(−.015) + Y p^(−.0025) log² p)`, negligible against (21), which is `≫_K Y p^(−.002)/log p`.
+* On `√Y p^(−.0025)≤r≤√Y p^.0025` use Brun–Titchmarsh **in each interval** at modulus Vr, retaining the class mod V and `−1 mod r` but dropping the two signs. Here `log(H_C/(Vr))≥.25 log p` for large p by the lower bound on α. With the constant 2 in Brun–Titchmarsh, the fraction of (21) lost is at most
+
+      (8·.88/.25 + o(1)) Σ 1/(r−1) < .4,
+
+  since the sum over primes in this band is `≤log(.4225/.4175)+o(1)` by Mertens.
+* Above this use norms as in §11 with `i≤3√Y p^(−.0025)`, at cost `O(Y p^(−.005))`. Again count globally, not once per C.
+
+Omitting primes of the norm representation coefficient u if desired loses only `O(log p)`. A fixed fraction of (21) remains. Apply §7 for the common factor and (20) for the asserted tests. ∎
+
+Thus in this last approach the remaining difficulty is already visible in a **linear** integer `3p+2`: finding the factorization in (20) with zero error, or changing the quotient h when the integer does not admit it. Neither choosing many disjoint intervals nor increasing the indices in the two walks solves that problem.
