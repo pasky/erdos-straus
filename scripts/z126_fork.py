@@ -117,6 +117,14 @@ def cuts():
         assert not any(three_faces(7681, h))
     a, pair = symmetric_three(7681, (2272,2,1,1,1,2,1), 0)
     assert a == 11 and 71 in pair
+    levels = {q for i in range(1,12) for q in divisors(7681+4*i*i)}
+    fit = []
+    for h in levels:
+        if h % 4 == 3:
+            y = (7681*h+1)//4
+            fit.extend((a,b,y//(a*b),h) for a,b in inventory(y,h)
+                       if a <= b and y//(a*b) in levels)
+    assert fit == [(2,2199,31,71)]
     pay(7681, 2, 2199, 31, 71)
     a, pair = symmetric_three(4545, (1,3,7,1,1,10,1241), 4)
     assert a == 13 and set(pair) == {23, 227}
@@ -150,7 +158,13 @@ def two_marks(p, k, n, d, b, u):
                 rhs = {(root*root*j*m) % f for j in divisors(k*n*n*root*root)
                        for m in (1, pow(p, -1, f))}
                 assert not lhs & rhs
-                print('OFFAXIS miss', root, w, f)
+                slot = k*n*w*root
+                assert gcd(p*slot, f) == 1
+                ds = divisors(slot)
+                # Products of two divisors of slot cover the divisors of its square.
+                assert not any((p*slot + a*b*c) % f == 0
+                               for c in (1,p,p*p) for a in ds for b in ds)
+                print('OFFAXIS and full slot miss', root, w, f)
     print('fork', p, h, b, v, r, t, q)
     return h, q
 
