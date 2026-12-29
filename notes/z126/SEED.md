@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: A set of positive lower relative density in **each** hard prime class has **no** inverse trace with two reduced orbits. After removing the additional exceptions of §7 one still has positive lower relative density, now with at most one reduced packet per real quadratic field even across different traces and both the inverse and direct channels. These exclusions persist at logarithmically growing least-nonresidue thresholds along a subsequence. Simultaneously one may prescribe any finite list of odd minimum roots `r>1` and obtain arbitrarily many single orbits of each with no ES completion at either reduced integral coordinate (arithmetic exclusion) or any other coordinate in those orbits (size and denominator exclusions). Other prescribed-root singletons can land directly in Type II, uniquely at the retained denominator beyond (12); at equality an explicit singleton admits a Type I transfer (§9).
+Result: A set of positive lower relative density in **each** hard prime class has **no** inverse trace with two reduced orbits. After removing the additional exceptions of §7 one still has positive lower relative density, now with at most one reduced packet per real quadratic field even across different traces and both the inverse and direct channels. These exclusions persist at logarithmically growing least-nonresidue thresholds along a subsequence. Simultaneously one may prescribe any finite list of odd minimum roots `r>1` and obtain arbitrarily many single orbits of each with no ES completion at either reduced integral coordinate (arithmetic exclusion) or any other coordinate in those orbits (size and denominator exclusions). Other prescribed-root singletons can land directly in Type II, uniquely at the retained denominator under (12); at equality an explicit singleton admits a Type I transfer (§9). All Type I landings in the last band (13) together involve only `O_ε(X^(1/2+ε))` primes up to X (§10).
 
-Label: PROVED. Pointwise §§2,5,8–9 elementary rel. [OFFAXIS](../z124/OFFAXIS.md) §§1,3 (normalization and the same-trace theorem) and quadratic reciprocity; density §§1,3–4,6 **ineffective** rel. also the ordinary divisor bound, upper-bound sieve, Mertens, Siegel's lower bound for real Dirichlet L-values and fixed-AP PNT. The growing threshold in §6 additionally uses [STEER](../z111/STEER.md) §4's clean-scale prime input incl. z79 clean scales, Landau–Page, log-free zero density and the smoothed explicit formula. Section 7 is ineffective relative to §§3–4 and additionally uses [MINWIND](../z115/MINWIND.md) §§6–7 and [HSUPPLY](../z113/HSUPPLY.md) §3's elementary unit comparison. The simultaneous examples of §8 use §6. No priority claim.
+Label: PROVED. Sections 2,5,8–10 elementary (including the divisor bound for §10) rel. [OFFAXIS](../z124/OFFAXIS.md) §§1,3 (normalization and the same-trace theorem) and quadratic reciprocity; density §§1,3–4,6 **ineffective** rel. also the ordinary divisor bound, upper-bound sieve, Mertens, Siegel's lower bound for real Dirichlet L-values and fixed-AP PNT. The growing threshold in §6 additionally uses [STEER](../z111/STEER.md) §4's clean-scale prime input incl. z79 clean scales, Landau–Page, log-free zero density and the smoothed explicit formula. Section 7 is ineffective relative to §§3–4 and additionally uses [MINWIND](../z115/MINWIND.md) §§6–7 and [HSUPPLY](../z113/HSUPPLY.md) §3's elementary unit comparison. The simultaneous examples of §8 use §6. The positive-density control of §10 also uses §7 and fixed-AP PNT (ineffective). No priority claim.
 
 Scope: Ordinary primes. Inverse means **exact** `c=1` linked roots; not arbitrary capped packets. A simultaneous obstruction to requiring a second orbit on *some* adaptively chosen inverse trace, even with no search, size or landing restriction. The single-orbit assertion concerns the supplied orbits, **not all** single orbits; the examples can and will have ES solutions elsewhere. No proof or disproof of ES or eventual ES.
 
-Review: Cross-lab Opus [A](../../data/z126/xreview/REVIEW_SEED_OPUS.md) §§1–4 and Theorem D's applicability in §6; [B](../../data/z126/xreview/REVIEW_SEED_OPUSB.md) §§5–6 and deductions from D (including a separate arithmetic replay, appendix). Both ACCEPT-WITH-FIXES on `6b43c64b7`. [C](../../data/z126/xreview/REVIEW_SEED_OPUSC.md) ACCEPT-WITH-FIXES on `2a845cae2`, §7 by hand and independent replay of both channels through primes below 30000. Dispositions below. None of A–C reviewed §§8–9 or the added explicit threshold in §5, re-audited the upstream analytic inputs or tested an asymptotic constant.
+Review: Cross-lab Opus [A](../../data/z126/xreview/REVIEW_SEED_OPUS.md) §§1–4 and Theorem D's applicability in §6; [B](../../data/z126/xreview/REVIEW_SEED_OPUSB.md) §§5–6 and deductions from D (including a separate arithmetic replay, appendix). Both ACCEPT-WITH-FIXES on `6b43c64b7`. [C](../../data/z126/xreview/REVIEW_SEED_OPUSC.md) ACCEPT-WITH-FIXES on `2a845cae2`, §7 by hand and independent replay of both channels through primes below 30000. Dispositions below. [D](../../data/z126/xreview/REVIEW_SEED_OPUSD.md) ACCEPT-WITH-FIXES on `f76dedaf9` for §§8–9 and §5's explicit threshold, including independent arithmetic replays, exhaustive completion at the equality example, and 3361; the simultaneous planting was checked only for asymptotic size. None of A–D reviewed §10, re-audited the upstream analytic inputs or tested an asymptotic constant.
 
 Triage: BARRIER-SCOPED / METHOD-CX
 
@@ -21,7 +21,7 @@ STATUS delta: none
 |F3 composite zeros|The determinant divisibility in §2 uses a field and the denominator test in §5 uses the prime p. Section 7 uses reciprocity and the two prime-level uniqueness arguments of MINWIND §6 (direct uniqueness fails at 285) and OFFAXIS §3. No Type II conclusion at 4545.|
 |F4 restricted zeros|Both types are allowed in §5, not ★, `II₁` or a fixed gcd. In particular full II is available at 3361 although `II₁` fails. No assumptions on any minimum winding (global odd, symmetric or at a specified center).|
 
-**Screening.** One-prime identities are §§2,5,8–9. The prime counts in §§3–4,6 **rule out any strategy requiring a double trace at every hard prime**; they are not used to supply a packet at a prescribed prime. No leading-term prediction for a number of ES solutions, pooling, parity-to-class inference, finite cover, local-global principle, signed reflection or near-square exemption enters. Section 5 excludes actual integral completions at the given denominators with the *full* factors available. Changing the trace and both coordinates can still ask for a new tied divisor (B2). The count concerns different reduced orbits, not the two orientations or infinitely many representatives of one. In particular [SYNTHETIC](../z120/SYNTHETIC.md) §§10–14 does not supply these packets: its root need not divide both integral coordinates and the p-divisibilities need not be those here.
+**Screening.** One-prime identities are §§2,5,8–10. The prime counts in §§3–4,6 **rule out any strategy requiring a double trace at every hard prime**; they are not used to supply a packet at a prescribed prime. No leading-term prediction for a number of ES solutions, pooling, parity-to-class inference, finite cover, local-global principle, signed reflection or near-square exemption enters. Section 5 excludes actual integral completions at the given denominators with the *full* factors available. Changing the trace and both coordinates can still ask for a new tied divisor (B2). The count concerns different reduced orbits, not the two orientations or infinitely many representatives of one. In particular [SYNTHETIC](../z120/SYNTHETIC.md) §§10–14 does not supply these packets: its root need not divide both integral coordinates and the p-divisibilities need not be those here.
 
 ## 1. Uniform statement
 
@@ -209,7 +209,7 @@ There **is** a family of useful singletons even when every field is isolated. Th
 
     4xr | n   ⇒   ES with denominators  W, pWh/r², pWh/(4kx²).               (11)
 
-The inverse orbit itself need not reach root one. The new direct trace (in the unnormalized convention on the right) is **strictly smaller**:
+The inverse orbit itself need not reach root one. The new direct trace, MINWIND §7's `N=Y+Z` for denominators `(W,pY,pZ)`, is **strictly smaller**:
 
     N_direct = W h (1/r² + 1/(4kx²)) = (F/(p+F)) k n² h².
 
@@ -225,13 +225,13 @@ Conversely, let ℓ be the least quadratic nonresidue modulo p. If
 
 Conversely any such coprime Type II tuple with odd square `a=r²>1`, `4|b`, gives this transfer. Write `b=4kx²` with k squarefree, take `n=4xrd` and `y=nhr−x`; then `y>0`, (1) holds, and `(h,r)=1` since `h|a+b`. Moreover `y≥x`, `r≤2knhx` so this is a **reduced** higher-root packet, not an outward step from a hidden Type I solution. The trace formula follows by adding the two p-multipliers. On the sets of §7 the field necessarily changes as well.
 
-For uniqueness use (9), valid for every such W. In the Type II case write `a₁≥a₂`, `a₁+a₂=F T`, `W=e a₁a₂`. Substitution in `4xW=nr(Fh−r²)` yields
+For uniqueness use (9), valid for every such W. Indeed `(F,pW)=1`: by (2) at the reduced representative `p∤Kn`, invariant throughout (also `p∤kn` before normalization), and `p∤xr` everywhere by OFFAXIS §1. In the Type II case write `a₁≥a₂`, `a₁+a₂=F T`, `W=e a₁a₂`. Substitution in `4xW=nr(Fh−r²)` yields
 
     F(4x e a₂ T−nhr)=4x e a₂²−nr³.
 
 Since `e a₂≤2W/F < nhr/(2x)`, we have `4x e a₂² < n² h² r²/x`. Under (12) the absolute value of the right side is below F. Thus both sides vanish, and `a₁/a₂=4kx²/r²` as rationals. The product condition forces `4xr|n`. The coprime pair determines the two denominators uniquely by the factorization in §5.
 
-In the Type I case write `4J+1=F T`, `Z=W²/J`. The other positive integer `U=(4x²Z+n²r⁶)/F` is integral since `16x²W²=n²r²(Fh−r²)²`. Put `g=n²r⁶`, `d=n²r²h²`, `β=n²r⁴h`. Multiplying out gives
+In the Type I case write `4J+1=F T`, `Z=W²/J`. The quantity `U=(4x²Z+n²r⁶)/F` is a positive integer since `16x²W²=n²r²(Fh−r²)²`. Put `g=n²r⁶`, `d=n²r²h²`, `β=n²r⁴h`. Multiplying out gives
 
     F(TU−d)=gT+U−2β,      (FT−1)(TU−d)=n²r²(r²T−h)².
 
@@ -250,7 +250,7 @@ Keep the notation and `r>1` of §8. Suppose
     m=(β−3)²/[4(3F−g)]  is a prime nonresidue at p,
     T=(d+4m)/3  is integral,            4mx | β−3.                            (14)
 
-It is unique up to exchange. For `x=1`, `ℓ>3`, the last divisibility follows already from integrality of m and its being a prime nonresidue (use `β≡3 mod 4` and `m | (β−3)²`). This is **not** a rule that forces the first two tests.
+It is unique up to exchange. For `x=1`, `ℓ≥3`, the last divisibility follows already from integrality of m and its being a prime nonresidue (use `β≡3 mod 4` and `m | (β−3)²`). This is **not** a rule that forces the first two tests.
 
 **Proof.** In §8 any `U≥4` gives `gT+U≤gTU/4+4` and `F≤g/4+(β−4)²/(16ℓ)`. Thus `U=3`, n is odd and `3F=g+(β−3)²/(4m)` by the exact identity. Also `m<2ℓ`, so m itself is a prime nonresidue since its squarefree kernel has a prime nonresidue factor `≥ℓ`. We have `T=(d+4m)/3`. With `δ=(r²T−h)/4` the identities imply
 
@@ -264,7 +264,7 @@ Conversely n odd and (14) give `T≡3 (4)`, positive integral δ and integral `J
 
 Both numerators vanish modulo F by `p≡4W` and `4J≡−1`, and the third denominator is a p-unit. No previously known ES triple or second packet goes into (14). ∎
 
-**Exact equality example.** Use unnormalized k and
+**Exact equality example (CERTIFIED, integer arithmetic: author Python substitution and Lucas check; independent Opus Python/SymPy replay, also exhaustive divisors of `(pW)²`, [D §2](../../data/z126/xreview/REVIEW_SEED_OPUSD.md)).** Use unnormalized k and
 
     n=5, r=13, h=4703, x=1, y=nhr−1, m=17,
     v=(β−3)/(4m)=49383229,    T=31149811031,   δ=1316079514884,
@@ -273,6 +273,46 @@ Both numerators vanish modulo F by `p≡4W` and `4J≡−1`, and the third denom
 
 The example is designed by choosing m dividing `β−3`, then computing T and δ from (14)–(15) and taking `k=vδ`. Direct substitution verifies (1), reduction, (13)–(15), and `F=g/3+(β−3)²/(12ℓ)` with `ℓ=17`, larger than `n²h²r²`. In particular `4xr∤n` yet there is an ES completion, so the strict inequality in (12) matters. The inverse trace has only one reduced orbit since `4kn²>h`. For a short primality certificate, `p−1=2³·3·7·1289·20605873·3786869353` (trial division through 61538 suffices for the factors). Repeated squaring gives `17^(p−1)≡1 mod p` and `17^((p−1)/l)≢1 mod p` at each listed prime l, proving primality by order. The primes `2,3,5,7,11,13` are all residues by reciprocity or the Euler test, and 17 is negative by the order check.
 
-**Remaining gap.** A strategy using retained W beyond (12) must supply an actual coprime Type II tuple with one nontrivial odd square and the other leg divisible by four; this cannot be a threshold-free all-hard-prime argument, for instance the two known Type II triples at 3361 have coprime leg pairs `{5,34}` and `{1,29}`. For Type I, (14) suggests testing the *least* admissible U across packets with variable h and fixed small r. The boundary case shows that the U=3 option is real; to force it one must in particular realize a prime factor of `β−3` as the **specified quotient** in (14). A nonresidue factor somewhere in that product is insufficient. Neither the prime selections nor the equality example give that at an arbitrary prescribed prime.
+## 10. Simultaneous scarcity of the Type I transfer in the last band
 
-**Review dispositions.** A F1–5: made ineffectivity, hypothesis on a, exceptional method, packet congruence, fixed gcd and mixed orientation explicit; specified the absolute sieve and full parallelogram. A F6: notation and strict gap; the tree count here is a direct subtraction argument, with no novelty claim. B F1–7: clarified the arithmetic vs size exclusions, valuation split, coprimality, normalization in the singleness bound, first exchange and root-one requirements. Kept the original asymptotic proof, with an additional uniform threshold deduced from §8 instead of the reviewer's suggested one, and included the small counterexample. C F1–6: made the additional exceptional set and ineffectivity explicit, expanded the composite screen and cubic divisibility and count, recorded the direct converse and the distinction from HSUPPLY's paid-only result.
+**Theorem.** For `1≤Y,B≤X`, the number of primes `p≤X`, `p≡1 (4)`, at which **any** exact packet of §8 with `r>1` has a Type I completion at the chosen W with
+
+    U≤Y,                m=sf(m) a²,    a≤B
+
+is `≪_ε X^ε (Y²+X^(1/2) Y^(3/2) B^(1/2))`. There is no reduction requirement or restriction to a particular factorization of k. Thus for the entire band (13) take `Y=3,B=1` by §9. The example there shows that the exclusion cannot be pointwise at all hard primes.
+
+**Proof.** Write `S=x+y=nhr`, `u=nr³`, so `β=uS`, `g=u²`. Since `UF=4x²Z+g` and `hF=4kx²+r²`, we have
+
+    r²(β−U)=4x²(kU−hZ).
+
+Thus `4x² | β−U` by coprimality. Put `q=(β−U)/(4x)`, an integer multiple of x, and `w=4q−u`. The identities in §8 give
+
+    mZ=q²,           U=u y−w x,           pU=4Zxy+u w.                        (16)
+
+Indeed `4m(FU−g)=(β−U)²` follows by eliminating T using `TU=d+4m`; for the last equation multiply by x, use `p x=F y−u` from (1), and substitute `UF` and U. In particular q is nonzero.
+
+If `w<0`, then `U≥S`. If `w=0`, then `x≤q=u/4`, `U=uy`, so `S≤2U`. Otherwise `q>0`, `Z=sf(m) b²` for a positive integer b and `q=sf(m)ab`, so `a Z≥q`. Now
+
+    a p U ≥ 4 q x y = u y S−U y ≥ S²/2−U S,
+
+because `u y≥max(x,y)` by (16). In all cases `S≪Y+√(BXY)`.
+
+For each S there are `X^o(1)` splittings into `n,h,r`. For each such choice and U the nonzero integer `β−U` determines x up to divisors, hence y and q; `Z|q²` fixes Z up to divisors as well. These integers are of polynomial height in X. The last identity of (16) determines p. This proves the claimed bound. ∎
+
+**Positive control, sharp scale for bounded U.** One can attain `U=3, a≍p` at a positive lower relative density of primes in each hard class even requiring the isolation in §7. Here the control uses a *fixed* shift F after fixing the square prefix. It does not force any such shift for all primes.
+
+Take `r=11`, `n=x=1`, and a large fixed square prefix through `B₀>11`. Choose fixed odd squarefree Z and F, both with all prime factors above `B₀`, such that
+
+    Z≡−3/4 mod 11,       Z≡2 mod 3,       F=(4Z+r⁶)/3.
+
+Indeed prescribe unit digits of Z through `B₀` so that F too is a unit (at 3 lift the chosen digit modulo 9; the odd primes other than 3,11 exclude at most two digits each). In a fixed progression with these digits the two positive affine forms can both be made squarefree: exclude at most two classes modulo each further prime square by CRT through a fixed large cutoff, then sum the elementary `O(H/l²+1)` errors for primes l above the cutoff through `O(√H)` for progression parameter up to H. The finite product is bounded below away from zero as the cutoff grows. Also `(F,Z)=1`.
+
+Prescribe `p≡−r³ mod F`, `p≡−F mod rZ` and require `p+r³+F` to be a unit times r at r by choosing a lift modulo r². These conditions are compatible with `p≡1 (8)` and square digits through `B₀` matching the hard class, since `−F≡1 mod r`. Use fixed-AP PNT. For the upper count in §7 drop the lift at r, costing a relative factor of only 11. Thus for sufficiently large fixed `B₀`, a set of positive lower relative density remains with full field isolation. Set
+
+    h=(p+r³+F)/(rF),    k=(Fh−r²)/4,    y=hr−1,    W=kr=(p+F)/4.
+
+Then h is integral, `h≡3 (4)`, `(h,r)=1`, and k is integral. This is (1) with `K=k` before squarefree normalization, reduced for large p. Since `Z|W` and `16W²≡r⁶≡−4Z mod F`, the choice `J=W²/Z` gives a Type I landing by (9). It has `U=(4Z+r⁶)/F=3`, and in (16) `q=(r⁴h−3)/4≍p`. Thus `m=q²/Z` and `a=q/Z≍p` since Z is squarefree. The implied constants depend on the progression. The large square part is genuinely available without any double trace, though here the prime digits were chosen to give the exit.
+
+**Remaining gap.** Under (12) one must supply a coprime Type II tuple with one nontrivial odd square and the other leg divisible by four; this cannot be a threshold-free all-hard-prime argument, for instance the only two Type II triples at 3361 (complete census, review D §2) have coprime leg pairs `{5,34}` and `{1,29}`. A Type I argument cannot rely on the narrow band of §9 even after an arbitrary choice of trace and factors. At almost all primes `p≡1 (4)`, every retained-W Type I landing from `r>1` needs `U³ a>p^(1−ε)` for each fixed `ε>0` (dyadically sum the theorem over the excluded ranges with a smaller exponent loss). A concrete remaining test at `U=3` is to seek `F=(4Z+r⁶)/3` with `F | p+r³` and `r Z | p+F` for a **prescribed** p, with positive integral `h=(p+r³+F)/(rF)≡3 (4)`, `(r,hFZ)=(F,Z)=1`, allowing variable odd `r>1` and odd Z. The control demonstrates the large square part needed on most inputs but takes the opposite order of quantifiers. A nonresidue factor in `β−3` alone is not enough. Nothing above supplies such a match, or an exit changing both coordinates, at an arbitrary prescribed prime.
+
+**Review dispositions.** A F1–5: made ineffectivity, hypothesis on a, exceptional method, packet congruence, fixed gcd and mixed orientation explicit; specified the absolute sieve and full parallelogram. A F6: notation and strict gap; the tree count here is a direct subtraction argument, with no novelty claim. B F1–7: clarified the arithmetic vs size exclusions, valuation split, coprimality, normalization in the singleness bound, first exchange and root-one requirements. Kept the original asymptotic proof, with an additional uniform threshold deduced from §8 instead of the reviewer's suggested one, and included the small counterexample. C F1–6: made the additional exceptional set and ineffectivity explicit, expanded the composite screen and cubic divisibility and count, recorded the direct converse and the distinction from HSUPPLY's paid-only result. D F1–4: made the p-unit condition explicit using reduction, clarified the trace, threshold direction and complete 3361 exclusion, and cited both equality checks.
