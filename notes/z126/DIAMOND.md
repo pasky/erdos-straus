@@ -2,24 +2,24 @@
 
 ## §0
 
-Result: Every two-step refit on the same length-tiebroken odd winding minimum obeys one exclusion interval. Erasing arbitrary rows and columns with endpoint-preserving rescaling gives an exact nonlocal shortening test; compression to one through **each** cell needs just equal opposing gap products dividing the label and a parity check. At degree three with unit internal powers, one extraneous prime factor can pay even when that compression misses. At `62253361` repeated refits of up to two switches **preserving winding three by construction** never leave the unique up-to-symmetry least-letter odd pair. The same-product test and §5's listed label-retention test miss there, but **the opposing-middle difference 74 pays**.
+Result: **R2 (§§7–10):** The four recombinations at any genuine same-sheet crossing of global odd minimizers cannot have one corner product. At a simultaneous H,T exchange at least one of the two moves strictly lowers that product. For an exchangeable complete-run cut the product difference factors, and is nonzero at every opposite-portal cut. **R1:** Every two-step refit on the same length-tiebroken odd winding minimum obeys one exclusion interval. Erasing arbitrary rows and columns with endpoint-preserving rescaling gives an exact nonlocal shortening test; compression to one through **each** cell needs just equal opposing gap products dividing the label and a parity check. At degree three with unit internal powers, one extraneous prime factor can pay even when that compression misses. At `62253361` repeated refits of up to two switches **preserving winding three by construction** never leave the unique up-to-symmetry least-letter odd pair. The same-product test and §5's listed label-retention test miss there, but **the opposing-middle difference 74 pays**.
 
 Label: PROVED rel. [TILT](../z124/TILT.md) §§1–3, hence [EISEN](../z114/EISEN.md) §§5,6,8,10, [SPLICE](../z120/SPLICE.md) §1 and [SWITCH](../z121/SWITCH.md) §1; §5 additionally [EXIT](../z123/EXIT.md) §6's lower bound, [WINDSEMI](../z116/WINDSEMI.md) §§1–2 and standard ET parametrization. §5 finite exclusions: CERTIFIED (one C engine for the 325 ET tuples, Python checks; independent coverage below).
 
-Scope: Prescribed prime `p≡1 (4)`, full paired-positive based cone. Not a proof that a cheaper hit exists, of Type II or of ES. No priority claim.
+Scope: Prescribed prime `p≡1 (4)`, full paired-positive based cone. §§7–10 do not require a symmetric or length-minimal representative. They do not force a crossing or exchange in general, or a payment at the changed product. No proof of Type II or ES. No priority claim.
 
-Review: Cross-model at `0524054c3`, both ACCEPT-WITH-FIXES. [Opus A](../../data/z126/xreview/REVIEW_DIAMOND_OPUS.md), `4539249a2`, audited §§1–4, ran 930 formal rectangles incl. subset and compression checks, independently checked §5 refit closure by explicit joins, the flat list and exclusion of short one-turn pairs. [Opus B](../../data/z126/xreview/REVIEW_DIAMOND_OPUSB.md), `23733a201`, §§1–5 by reading and finite replays incl. an independent source/target rewrite, small-prime ET brute-force comparisons at 119 primes and one-turn length formula tests at 15, and detected the flip match. Both replayed the pipeline; no independent 325-tuple enumeration at this p, no upstream re-audit or review of subsequent edits. A D1–8 and B R1–6 addressed below (B R6 by dropping the unreplayable comparison; B R1 by correcting the scope and adding a replay).
+Review: R2 none. R1 cross-model at `0524054c3`, both ACCEPT-WITH-FIXES. [Opus A](../../data/z126/xreview/REVIEW_DIAMOND_OPUS.md), `4539249a2`, audited §§1–4, ran 930 formal rectangles incl. subset and compression checks, independently checked §5 refit closure by explicit joins, the flat list and exclusion of short one-turn pairs. [Opus B](../../data/z126/xreview/REVIEW_DIAMOND_OPUSB.md), `23733a201`, §§1–5 by reading and finite replays incl. an independent source/target rewrite, small-prime ET brute-force comparisons at 119 primes and one-turn length formula tests at 15, and detected the flip match. Both replayed the pipeline; no independent 325-tuple enumeration at this p, no upstream re-audit or review of subsequent edits. A D1–8 and B R1–6 addressed below (B R6 by dropping the unreplayable comparison; B R1 by correcting the scope and adding a replay).
 
-Triage: METHOD-CX / NULL (structural; no ES supply)
+Triage: NULL (R2 structural descent; no ES supply), METHOD-CX / NULL (R1)
 
 STATUS delta: none
 
 | Screen | Here |
 |---|---|
-| F1 odd squares | The starting odd period uses EISEN (5), impossible at a square. The convexity argument alone would not detect this. |
-| F2 numerator 8 | Two width-two tapes give four. No even ET multiplier is forced, including at 241; 131 outside the prime class. |
-| F3 composites | The formal inequalities do not require a prime. At 4545 **even an all-unit-label** odd three need not yield a formal one (`6e991fc9f:notes/z126/MIN.md` §4, and EISEN §9 for a different three). No claim that §3 or §4 always fires. The full graph, the prime ET exhaustiveness in §5 and the no-wrap/unit inputs are used at primes. |
-| F4 restricted | Winding one allows full Type II, not just ★ or the symmetric one-turn `II₁`; at 3361 the unrestricted minimum is one, despite the symmetric miss. No specified-center assumption. |
+| F1 odd squares | The starting odd period uses EISEN (5), impossible at a square. Neither convexity nor §7's integral matrix argument alone would detect this. |
+| F2 numerator 8 | Two width-two tapes give four. No even ET multiplier follows from a change of J, including at 241; 131 outside the prime class. |
+| F3 composites | The formal inequalities do not require a prime. At 4545 **even an all-unit-label** odd three need not yield a formal one (`6e991fc9f:notes/z126/MIN.md` §4, and EISEN §9 for a different three). No claim that §3 or §4 always fires, even after the R2 moves. The full graph, the prime ET exhaustiveness in §5 and the no-wrap/unit inputs are used at primes. |
+| F4 restricted | Winding one allows full Type II, not just ★ or the symmetric one-turn `II₁`; at 3361 the unrestricted minimum is one, despite the symmetric miss. No specified-center assumption; minimizing J in §9 is over **all** odd winding minimizers. |
 
 No averages or transparent factor proxies. The varying modulus in §2 remains `2 lcm(a,c)`; neither an equality of real costs nor a quadratic sign is a substitute for the indicated *actual* divisors.
 
@@ -188,6 +188,117 @@ source, target, intersection: 1602 3965 0
 added flip residues, new intersection: 44 [74, 9253878]
 ```
 
-## 6. Gap
+## 6. R1 gap
 
 The preserved corner product is a severe restriction: even allowing all reallocations at that product, (3) is still tied to the word. Conversely the action (1) can test changes of that product without any feasibility-of-retiming hypothesis, but it does not force any such change. An eight-switch improvement by §3 would suffice on a hypothetical global minimum, not necessarily through the middle and not necessarily directly to one. A concrete next test at three is to leave the class closed in §5 by allowing **three-step bridges** after both content changes, then try (2) or (3) on the *new* product. To make this noncircular require both exterior depths ≥3 and do not start from a paid pair. The two-step closure proof would then need an interior pair, not just a single divisor. The example in §5 demands that a successful sequence through degree three actually increase the cost or introduce a new source; on that example no argument relying on direct descent from the least length or a universal retention of one of the **original 1602** residues can work. At prescribed p I cannot force a refit on the minimum-winding family that produces the new divisors, or exclude a singleton family failing all these tests.
+
+## 7. R2: a fixed product never fills a genuine crossing
+
+Here the cost is **odd winding**, with no control of total length. Compare TIES §1 (`092b7292a`), which excludes one symmetry orbit. We exclude **one J**, including arbitrary allocations of both the diagonal and off-diagonal factors, by a different argument.
+
+At any same-sheet meeting of two global odd minimizers, write the word pairs as `I V, K W` and recombine into `I W, K V`. This includes equal formal charts with the sheet test of [SPLICE §1](../z120/SPLICE.md): the two winding changes are opposite and even by its (1), so both outputs are odd, positive and still at the minimum. Suppose the two entering word pairs differ and the two leaving word pairs differ. Then **at least two values of J occur** among the four. In particular if the inputs have the same J, at least one of the outputs changes it. This applies at arbitrary depths, not just at a pair of run boundaries.
+
+**Proof.** Write `X,T,U,Q` for the f matrices of `I V, K V, I W, K W` respectively, each with its overall sign chosen to have positive entries. Such lifts exist by the even continuants ([EISEN §6](../z114/EISEN.md)), and each is identity mod 2. Equality projectively of f matrices of two returns gives equal f words by freeness, and then equal g words by the paired equation. Thus `X≠T, X≠U` by cancellation. We have
+
+    L = T X⁻¹ = [u,v; w,z],     L U = ±Q.
+
+Suppose all four have common diagonal product `N=1+4pJ`; these are the two corners by §4 up to order. The off-diagonal product is `N−1`. For any such matrix `Y=[a,b;c,d]`, `m(Y)=ab` determines Y: a divides N and b divides `N−1`, which are coprime. Also `v,w` are both nonzero, since v zero would give proportional primitive first rows of T and X, hence identical first rows, and similarly for w and the second rows.
+
+If LY still has diagonal product N, expansion of `(ua+vc)(wb+zd)=ad` gives
+
+    u w m² + v w (2N−1) m + v z N(N−1) = 0.
+
+Two different m's, those of X and U, must solve this, so `u≠0` and `u(m(X)+m(U))=−v(2N−1)`. Write `X=[a,b;c,d]`, `T=[e,f;g,h]`, `U=[A,B;C,D]`. Then
+
+    (LU)₁₁ B = u A B + v(N−1) = −u a b − v N     = −a f,
+    (LU)₁₂ A = u A B + v N     = −u a b − v(N−1) = −b e.
+
+Once more separate the factors from N and `N−1`. Hence `Q₁₁=a, Q₁₂=b, B=f, A=e`, i.e. `Q=X, U=T`. This would give `L²=−I`. But L has odd diagonal and even off-diagonals, so each diagonal entry of its square is 1 mod 4. ∎
+
+Thus among the full shortest words with **one** chosen J, any genuine crossing forces an exit from that fiber at the **same** minimum. This does not claim that the exit lowers J. The next two tests give a direction.
+
+## 8. Exchangeable cuts: the exact product difference
+
+Take a positive return and a cut strictly inside both axes, of **even** depth. The complete left lists have continuants `A,B` and deleted-first continuants `U,V` respectively; the right lists read backwards have `C,D` and deleted-first `R,S`. The one free seam digit on each tape is on neither list. Thus
+
+    d=AB−pUV=CD−pRS.
+
+With x,y the two earlier neighbors of d, keeping the left lists and exchanging the two right lists is feasible with refitted seam digits iff `x≡y mod 2d`: apply [TILT (3)](../z124/TILT.md), since the indices have matching parities. It preserves winding. With primes on symbols denoting the exchanged output, the answer for §4's J is
+
+    4(J−J′) = ((AU−BV)/d) ((DS−CR)/d).                              (5)
+
+**Both factors are integers.** Each vanishes exactly for two identical lists on its own side. Consequently, unless one side already has identical tapes, orienting the two sides by this test gives a strict improvement in one direction. The two orientations cost exactly the same total length too: the two seam digits have unchanged sum. No hypothesis about achieving an actual overlapping pair of tiles is needed.
+
+For the proof put `A₋,U₋` for the f continuants one step earlier, using zero for the deleted-first continuant of the empty prefix. The continuant determinant gives `A₋ U−A U₋=1`, hence
+
+    Ax−A₋ d=pV,      Ux−U₋ d=B,      Vy−V₋ d=A.
+
+In particular `BV≡AU mod d`. If equality holds over the integers then `(x−y)/d=U₋/U−V₋/V`. The left side is an even integer and both right fractions lie in `[0,1)` and are reduced. Thus `U=V`, so `A=B`. The two lists are identical by uniqueness of the negative continued fraction `A/U` (successive ceilings, all digits at least two). Apply the reversed argument to the right lists.
+
+For the first corner, let X be the corresponding earlier neighbor from the right, and `R₋` the preceding deleted-first continuant on that side. The first seam digit is `(x+X)/d`. Expanding the first axis through its penultimate digit, using the reversed identity `R X−R₋ d=D`, gives
+
+    E(n,0) = (A(x+X)/d−A₋) R − A R₋ = (AD+pVR)/d.
+
+The other corner is `(BC+pUS)/d`. Exchange `C,D` and `R,S`, multiply and subtract to get (5). ∎
+
+**An unconditional split given an opposite-portal cut.** If `d=1` at odd, odd indices, exchange is automatic. Identical tapes on either side would give `1=A²−pU²` with A even and U odd, impossible mod 4. Thus the product always changes. This is the opposite portal, not an internal O return. In particular the least-J representative at the unrestricted odd minimum must use the strictly smaller ordering at every such cut.
+
+**Example of supply at three.** The hypotheses here come from MIN §3 (`6e991fc9f`); here is a direct construction and the extra product conclusion. Suppose p is `1 mod 8`, has a K4 representation `p=K(a,b,c,e)` in **doubled** digits, and has `q|p+16`, `q≡5 mod 8`. Set `w=(p+16)/q`, also `5 mod 8`. Take the following two pairs of exterior lists, again all digits doubled:
+
+    (K(b,c,e)) ; (a,b,c),
+    (2,2,2,(q+3)/4,(w+3)/4,2,2) ; ((w+3p)/4).
+
+The first has label 1 by `K(b,c,e)K(a,b,c)−pK(b,c)=1`. On the second take three f steps, f, g, then three f. Immediately before the middle two the data are `d=4,x=3,y=3p`. The middle two give labels `q,4` with final neighbors `w,q`; the last three give `3,2,1` by the straight recurrence. Thus both pairs have label 1 at odd, odd indices. Either join, exchanging one side or not, gives winding `(4+8)/4=3`. By (5) the two products differ. Hence **either Type II already holds or there are at least two distinct corner products on the unrestricted minimum** under these arithmetic hypotheses. This does not assume K4 at all primes. In particular q can be 5 at `p≡4 mod 5`.
+
+## 9. Two competing early moves force a strict drop
+
+In §9 use **undoubled powers** in the words; K of a list of powers means the continuant of the corresponding doubled digits. Write
+
+    F=(u,v,a,…),     G=(S,t,…),     E=4uS−p,   q=4uv−1,   z=Ev−S=qS−pv.
+
+Thus `E,q,2z` are the positive labels at `(1,1),(2,0),(2,1)` respectively. We use H and T of TIES §2 (`092b7292a`), rechecking the moves and the necessary price here. They are at the **same** end. Exchange tapes to have T send from f. The tests are:
+
+* **T:** `x=pv mod q` in `[1,q−1]` divides `uv`. Here `p∤q` by TILT §1 and `(v,q)=1`.
+* **H:** a different factorization `uS=U s` with `U≡u mod E`.
+
+**Strict alternative.** If both tests pass, at least one of these two specific moves gives **strictly smaller J at the same winding**. This works at *any* winding, also with the ends reversed. In particular at the minimum of J over **all** odd winding minimizers the two tests cannot both pass. No uniqueness of that minimum is assumed. The shorter-in-J move may increase total length.
+
+**Price and moves.** Use the remaining lists after the cut `(2,1)` omitting the terminal A on each tape. Write `C,D` for their K's and `c,d` for the deleted-first K's (empty list has values `1,0`). Put `α=c/C, β=d/D`, both in `[0,1)`. Expand the final label one by the two recurrences from this cut:
+
+    2z = E α + q β − 2u α β + 1/(CD).                               (6)
+
+Given T, set `k=uv/x`, `ℓ=(z+x)/q`, `h=(p−4ux)/q`. These are integers by the test and `4uv≡1 mod q`; `k,ℓ>0`. Thus `2z≥2q−2uv>q`. If `E≤2u`, (6) gives `2z≤q−(q−2u)/D+1/(CD)≤q` since `q−2u≥1`. Hence `E>2u`, and
+
+    2z < E+q−2u,
+
+because the gap is `(E−2u)(1−α)+(q−2u)(1−β)+2u(1−α)(1−β)−1/(CD)>0`. We have `S=x+vh+ℓ`, `E=h+4uℓ`. Consequently `h>(2ℓ−1)(q−2u)−2x≥−1`; `h≡3 mod 4` gives `h>0`.
+
+With H also present we necessarily have `U>u`, since `E>2u`. Write `U=u+jE, S=s+iE` with `i,j>0`, `iu=js` (integrality follows by cancelling u mod E, since `gcd(u,E)=1` by the unit first label). Then `z=(v−i)E−s>0`. The moves in powers are
+
+    H:  (U,v−i,a,…) ; (s,t+j,…),
+    T:  (u+kh+a,…)  ; (x,k,ℓ,t,…).
+
+To verify, at H the prefixes `(u,i);(S)` and `(U);(s,j)` have equal relative charts `(J₀ g J₀)⁻¹ diag(p,1) f` for the prefix matrices f,g, with `J₀=[0,1;1,0]`. Both are `[−E,−2s;2u,1−4iu]` by multiplication. Keep the continuation. At T apply the same identity with `(i,S,E,s,j)` there replaced by `(v,x+vh,h,x,k)`; the remaining powers start A on each tape. Thus the outputs satisfy the paired equation and are positive. T cannot leave f pure A since the paired g matrix would be an upper shear, impossible for a word starting and ending A with a B-run. Consequently H keeps both switch counts, T moves two switches to g; both have the original winding.
+
+**Product calculation.** Write `J_in` for the initial scalar J here, `J_H,J_T` for the outputs. By the omitted-first and omitted-last formula of §4,
+
+    4J_in = (2v C−c)D,
+    4J_H = (2(v−i)C−c)(D+2j d),
+    4J_T = c ((4kℓ−1)D−2k d).
+
+If neither lowers J, subtraction forces both
+
+    s/u = i/j ≤ β(2(v−i)−α),       x/u = v/k ≤ α(2ℓ−β).
+
+The sum on the right is strictly less than `2(v−i+ℓ−1)` by `v−i,ℓ≥1` and `(1−α)(1−β)>0`. But
+
+    s+x = (v−i)E + ℓ q − 2z
+        > (v−i−1)E + (ℓ−1)q + 2u ≥ 2u(v−i+ℓ−1),
+
+a contradiction. ∎
+
+For a check on the direction, use the TIES example at `9627601` with powers `(16,49,1,1,133989);(150480,1,1,1,1,1,2,7,18)`. Direct continuants give `E=3119, q=3135, i=48, j=k=ℓ=1, s=768, x=784`; both moves lower J, from `18980` to `698,171` respectively. This is an illustration, **not** an assumption that this input minimizes winding.
+
+## 10. R2 gap
+
+The tests above do not need an unproved supply of three-step bridges; I did not obtain such a supply. Even when all the words at an odd minimum are allowed, I cannot force a same-sheet crossing with both parts distinct, nor make a changed product pass (3). At a putative minimum three one may now minimize J: no simultaneous H,T can be active at either end of that representative, and at every exchangeable cut the lower ordering must already be in use. Neither restriction excludes isolated words. In particular §8's supplied pair under K4 and the divisor condition may have two different *unpaid* products. An argument relating divisor classes across different products, or a switch to an actual Type I partner, is still needed.
