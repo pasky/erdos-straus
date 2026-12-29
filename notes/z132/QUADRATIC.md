@@ -88,3 +88,99 @@ For `d≥1000w/σ_i` this is `≤exp(−700w+o(w))`, since `m²=o(w)`. For the o
 
 The exceptional proportion transfers to prime q in the desired class by applying Brun–Titchmarsh per unit class also modulo the medium part of P (`(P,K)=1`, `KP=p^{o(1)}`). This costs `O(L^−20 Q/(φ(K)L))` primes. Count all orientations at these exceptions, costing relatively `O(L^−20 /a)` against M(PU); the reciprocal arc length is `L^{log 2+o(1)}`. Else sum the estimate of the grid lemma, giving precisely the leading expression of (2) with its stated error, since the total orientation count is `ρ_g(q) PU Λ(PU)` and `a=2X/(E q P U)`. Brun–Titchmarsh bounds this expression by `O(M(PU))` without GRH, which itself is used only to compare the sum of `ρ_g(q)/q` with the prime integral divided by `φ(K)`.
 
+## 3. Positive q-mark expansion
+
+We keep SMOOTH's invariant (2), and also `t_v≥1−1/(hw)` in each incoming block v. This holds at launch by `W>0` and at later landings by the mandatory P. Put `I=I(t)` and take l equal to 1 or n, the number of distinct tags. In this section the letters l and z are not primes. There is a nonnegative linear combination of the q-class conditions of §1 majorizing the indicator that **all l incoming arguments** have profile t and satisfy the congruences at `k₀`. The sum of the coefficients weighted by `1/φ(K)` is
+
+    ≤ exp(−l w I + O(l w^.6))/φ(k₀).                               (3)
+
+Indeed, for `z_v=max(1,t_v)` multiply together over all pairs (tag, medium prime r in block v) the factors `1+(z_v−1) 1_{hit}` with hit defined by (1). Truncate the positive expansion to `≤100lw` chosen pairs. On the desired event this removes nothing; divide by `∏_v z_v^{l hw t_v}`. Every term is a sum of the allowed q-classes, including when several chosen hits involve one prime; use compatible unit digits only, as q exceeds all the tested primes.
+
+In the independent unit q-digit law off `k₀`, restore the full product to bound its mean. For each distinct pair of tags the two polynomials (1) have no common complex root: real parts specify P and then imaginary parts specify s. Their nonzero integral resultants have log sizes `O(L)`. Outside the primes dividing these resultants or R, hits are disjoint at each r, with individual probabilities `ρ_f(r)/(r−1)`. At the exceptional `O(n²L)` primes the probability of some hit is `O(n/r)` by SMOOTH's constant-term omissions. Even paying `max z_v^n≤exp(O(n log w))` there costs `o(1)` in the log of the upper bound. Thus the product mean has log at most
+
+    l ∑_v (z_v−1) hw + O(l w^.6),
+
+by `z_v≤1+100/h` and SMOOTH §2's block mass errors. The class at `k₀` is independent of these primes. After division the blocks with `t_v<1` lose only `O(lw/(hw)²)` in the log by Taylor's formula. This proves (3). The positive expansion is material: a model comparison paying an absolute `L^−100` for all resultant primes would not suffice at this moment order.
+
+## 4. Single labels and the diagonal reserve
+
+For one fixed g count all tuples of SMOOTH (11) with the above s restriction, irrespective of past arrivals. At c put `u_v=ω_v(F_g(c))/(hw)`, counting distinct hits. Call u regular if
+
+    ∑_v h |u_v−a−1| ≤ δ_i/(log w)²,      a=j/(hw).
+
+It is then retained (`∑hw u_v≤100w`) and
+
+    I₀+.55δ_i ≤ I(u) ≤ I₀+O(δ_i),       I₀=2 log 2−1.                (4)
+
+Indeed all `u_v≥a>1` for sufficiently large p. The derivative of 𝒟 on `[1,100/h]` is `O(log w)`, and `∑h=1−w^−.02`, `a=1+δ_i+O(1/(hw))`. Expand 𝒟 around 2, using `𝒟′(2)=log 2` and `w^−.02=o(δ_i)`.
+
+Under (A) the number of tuples on nonregular outputs is at most
+
+    X/(DE) exp(−wI−B_i−Ω(k log w)),                                  (5)
+
+where `B_i=(1−η)w 𝒟(a)`, `k=⌊w^β⌋` and `β=(α_{i−1}+3α_i)/4` in the notation of SMOOTH (2)–(4). Thus `σ_i=o(k)` and `k=o(w^{α_i})`, `α_i<.99` for each fixed step. We need some loss smaller than the arrival and supply slacks, not a sharp large deviation.
+
+To prove (5), fix one tag and one of the classes in (3). Count at the enlarged intervals in H(P). Off P the signed deviation
+
+    Z_ε(c)=∑_{r∈𝓜, r∤P} ε_{v(r)} [1_{r|F_g(c)}−ρ_g(r)/r]
+
+uses a sign per block, fixed for the moment. For nonregular u, some choice gives `Z_ε(c)≥T=w δ_i/(2(log w)²)` by the block mass estimate; removing P subtracts negligible reciprocal mass. The centered moment of order `2k` in the independent c-model off P is `≤(C₁kw)^k` for an absolute constant `C₁`: the exponential moment at `±√(k/w)` is `≤exp(O(k))` by independence, Taylor and total mass `O(w)`, and use the even power series of cosh.
+
+By (A) the sum of `Z_ε(c)^{2k}` over the actual pairs counted by H(P) differs from this model moment times H(P) by
+
+    ≤ M(P) exp(−w^.99+O(k log w)).
+
+Indeed expand into ordered prime tuples, replacing repeated indicator powers by one occurrence before applying (A) to the product U of distinct indicated primes. No discrepancy at all is charged for `U=1`. For the absolute costs at a prime occurring d times, with `λ=ρ_g(r)/r`, the sum of absolute coefficients times model probabilities is at most `λ^d+2^d λ≤2^{d+1}λ`. Group indices by their prime-equality partition (at most `(2k)^{2k}` choices), then sum with `∑λ=O(w)`. This proves the claimed error, even with repeated indices. Since `T²/(kw)≫w^{α_i−β}/(log w)^4` and `k log w=o(w^.99)`, §2 and Markov give `M(P) exp(−Ω(k log w))` after the union over `2^N` sign vectors. This covers the entire unretained tail too.
+
+Apply (3) and sum over tags, using the bounded number of q dyads per P, `∑_{s≤S}1/φ(4Ds)≪w^{O(1)}/D` and `∑_P Λ(P)≤L exp(−B_i+O(w^.98))` from SMOOTH (17), which uses just prime masses and factorials. This gives (5) since `β>.98`. In particular we did not ask for estimates at the exponentially small exact no-other-hit probability in all the c blocks.
+
+## 5. Crowded landings: charge the union of n labels
+
+Let `K(c,q)` count the tags of actual tuples in §4 at fixed c and q (K with arguments is a count, not the progression modulus). Distinct tuples here have distinct tags. Write `(K)_n=K(K−1)⋯(K−n+1)`. Under (B),
+
+    ∑_{c regular,q} (K(c,q))_n exp(−nw I(u(c)))
+      ≤ X/(E D^n) exp(−nwI+O(n w^.96)).                              (6)
+
+For n ordered distinct tags, let y be the medium profile of the **union R**, with `hw y_v` distinct primes in block v. On a regular c counted for these tags,
+
+    a≤y_v≤u_v,      ∑hw y_v≤100w,      I(u)≥max(.3,I(y)).
+
+This uses (4) and monotonicity on `[1,∞)`. Substitute this weaker exponent in the summand, then drop the c-profile entirely apart from `R|F_g(c)` and the retained bound on y. The resulting weight is a function only of the tags. Apply the positive expansion (3), then (B) including §2's easy ranges. Aside from the common factor
+
+    X/(EL) exp(−nw I + O(n w^.6) + w^1.05),
+
+it remains to sum `Λ(R) exp(−nw max(.3,I(y)))/φ(k₀)` over tags with comparable P's agreeing mod D and retained y. Enlarging to finitely many q dyads costs `O_r(1)`. Two details are important for this sum.
+
+**Multipliers.** The sum of `1/φ(k₀)` over the allowed s-tuples is `≤D^{−1} exp(O(n w^.7 log w))`. Indeed `k₀/φ(k₀)≪w^{O(1)}` by Mertens since `k₀≤4DS^n`. At each extension of an lcm H the ratio of old to new lcm is `(s,H)/s`, summing to at most `τ(H)(1+log S)` by summing over divisors. Instead of bounding this by all divisors of H, retain only divisors with `≤w^.7` prime factors **without multiplicity**, since they must divide the new s. H has `O(nw)` prime factors and every exponent is `O(w)`; hence there are at most `exp(O(w^.7 log w))` such divisors. This is the reason for the harmless s restriction. We can drop the remaining `D^{−1}` here.
+
+**Products.** The needed estimate, not requiring a q-root hypothesis, is
+
+    ∑ Λ(R) exp(−nw max(.3,I(y))) ≤ D^{−n} exp(O(w)).                   (7)
+
+Here the sum retains comparability, `P_a≡P_1 mod D` and the bound on y; drop all restrictions from the s's. Repetitions among the P's are allowed. First fix all band parts. In summing their contribution to Λ, partition the n rows in each band by equal primes, at most `n^n` partitions. Each part costs `∑ 2/r=O(1)` over band primes r. Thus the total band factor is `exp(O(K₀ n log n))=exp(o(w))`, where `K₀=⌈w^.3⌉` is the band count, not the progression modulus.
+
+At fixed y order the medium primes of R in each block, with factorial division. Each column in the n-row binary matrix is nonzero and the medium weight is bounded by the product of `2/r` over the listed primes. Apply the matrix sum **before Markov** in SMOOTH §3 (6); it gives at most
+
+    exp(O(w)) max(1, exp(nw(Δ(y)+h)) φ(D)^{−n}),
+    Δ(y)=max_{prefixes} ∑ h [H_a(y_v)−1] ≤ I(y).
+
+To spell out the two changes: there is no no-other-hit probability here (the matrix proof there already drops it). And the rows relative to the first now have prescribed log-difference intervals of bounded length and prescribed residue *ratios*, after moving the band factors to the right sides. This changes neither the pivot interval lengths `O_r(1+n!)` for the real log matrix nor the bound `φ(D)^{−k′}` for the proportion of allowed class assignments, k′ the minimum of the ranks of the difference matrix over primes dividing `φ(D)`. Indeed any nonempty fibre of the unit-group homomorphism has the same size as its kernel. Thus the identical counting proof applies even when all prescribed centres differ. The projected column basis count and entropy count only enlarge when zero columns are permitted for the matrix count, after the `2/r` weights have been applied to the actual union. Multiplying by the penalty in (7) absorbs the first term since `log D=o(w)` and the second since `nwh=O(w)` and `n log(D/φ(D))=o(w)`. The number of retained y is `exp(o(w))`. This proves (7).
+
+Together these estimates give (6), since `w^1.05=O(n w^.95)`. In contrast to comparing exact output profiles at a pair of labels, the harmonic mass of the unobserved primes can cost `exp(O(w))` here: its nth root is small enough.
+
+## 6. Induction and limits
+
+Use the launch of SMOOTH §2. At step i apply its §4 with the restriction in §1 here. As in SMOOTH §7 choose one c for each offered `(s,g)` at every surviving b and pigeonhole g. Thus for one fixed g at least
+
+    X/(DE) exp(−w I−B_i−O(σ_i))
+
+actual tuples are available. Delete (5), then select one regular profile u at a cost `exp(O(w^.1 log w))`. Put `I′=I(u)`; by (4) and the incoming invariant, `w(I′−I)≥log D` eventually because `δ_{i−1}=o(δ_i)` and `log D=o(wδ_i)`.
+
+Each c supports only `O(1)` possible q. If at least half the retained tuples are at `K(c,q)<2n`, divide by `O(n)` to get at least `(X/E) exp(−wI′−O(w^{α_i}))` distinct c, as required. Otherwise use `K^n≤2^n(K)_n` for `K≥2n`. By (6) and Hölder the number of distinct c in this case is at least
+
+    (X/E) exp(−(n/(n−1)) (wI′+B_i+O(σ_i+w^.96))).
+
+Indeed the count to the power n is bounded above by the support size in `(c,q)` to the power `n−1` times the n-th moment, and both powers `D^n` cancel. Since `w/n=O(w^.9)` and `B_i=O(w^{α_i})`, this also gives SMOOTH (2), including `I′≤I₀+O(δ_i)` by (4). The c profile meets the quota in every block. The locks and the strict inequalities are exactly those of SMOOTH §7 (using [CHARGE](../z129/CHARGE.md) §3). Thus its conditional theorem follows with (A),(B) in place of (Q). ∎
+
+**Assessment.** This does not resolve the large-discriminant problem. In (A), already one extra prime can exceed the number of orientations surviving in the short arc; for `U≫exp(σ_i)`, control of a translate uniformly for each q cannot yield a relative count at a particular class. In (B) the tolerable loss is larger than every fixed log power, but both the progression K and `RQ/X` can still be exponentially larger than that allowance. Counting one side by a sieve and the other by all possible roots, as in §2, leaves the smaller of those two losses, not their product, but does not force either to be small. No cancellation in the large prime's root as a function of q is asserted here.
+
