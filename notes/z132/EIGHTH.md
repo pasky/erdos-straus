@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: On the residual inverse-five branch every payment retaining the designated `5px` requires debt `y≫p^{1/8}` in the starting representation. The exponent is attained, even for an **unrestricted minimum**, on a family of primes conditional on Schinzel H. The retained-denominator identity is elementary.
+Result: On the residual inverse-five branch every payment retaining the designated `5px` requires debt `y≫p^{1/8}` in the starting representation. The exponent is attained, even for an **unrestricted minimum**, on a family of primes conditional on Schinzel H. The retained-denominator identity is elementary. Up to any constant multiple of this threshold only finitely many output levels are possible, and up to `p^(.30−ε)` the primes allowing such a payment form a power-sparse set (§1).
 
-Label: §1 PROVED elementary, using [FIVE](FIVE.md) §§1–2 at `df7bb0aa9`. §§2–4 conditional prime realization: CONDITIONAL on Schinzel's hypothesis H for finite lists of integral univariate polynomials. Also use Hilbert irreducibility over the rationals (finite list, integer specialization in a fixed progression), CRT, Hensel, quadratic reciprocity and Dirichlet, adapting FIVE §§3–4. The changed direct level is **fixed** along each progression here, unlike FIVE. No external verification or priority claim.
+Label: §1 PROVED elementary (including the divisor bound), using [FIVE](FIVE.md) §§1–2 at `df7bb0aa9`. §§2–4 conditional prime realization: CONDITIONAL on Schinzel's hypothesis H for finite lists of integral univariate polynomials. Also use Hilbert irreducibility over the rationals (finite list, integer specialization in a fixed progression), CRT, Hensel, quadratic reciprocity and Dirichlet, adapting FIVE §§3–4. The changed direct level is **fixed** along each progression here, unlike FIVE. No external verification or priority claim.
 
 Scope: One retention problem, not a lower bound for arbitrary transfers, all completions of a given price, or ES. No existence of a suitable representation at a prescribed input. Schinzel H is used for simultaneous primality, not to manufacture the payment once the parameters are given.
 
@@ -44,6 +44,19 @@ Thus `V,J₀≤25Y²/4` and `M,B≤5Y/4`. It follows that
 
 In particular `y≫p^{1/8}`. The two individual bounds in (2) are important: near equality in order requires `m,d≍√p`. The small-m transfers in [PUSH](PUSH.md) cannot pay this way in the residual setting.
 
+**Rigidity at the threshold.** If `y≤C p^{1/8}`, both m and d must be `≍_C Y²`. Thus L is bounded and `J₀≫_C Y²` for large p. This forces V bounded, then `B≫_C Y` by the m formula, hence M bounded too. In particular every changed level `(M+1)/5` is bounded in terms of C alone. The primes belong to a finite list of degree-eight polynomial images over ℚ in y: fix M,L,V, then reconstruct
+
+    B=(5Y−L)/(4M),    J₀=(2MB)²/V,   d=(J₀+5M)/L,
+    m=4(V+YB)/L−Y,    p=(md−1)/5.
+
+This also imposes an upper bound `O_C(P^{1/8})` for the number of such primes up to P. The result below chooses C **after** the fixed congruences and shift cutoff, not uniformly in those prescriptions.
+
+**Power sparsity even above the threshold.** For `P<p≤2P` and `1≤y≤D≤P^{1/2}` there are at most
+
+    D⁵ P^{−1/2+o(1)}
+
+such primes, without any requirement that y be minimal. Indeed (2)'s individual bounds before dropping L give `p L²≪Y⁴`. For each y there are thus `O(y⁴/√P)` positive L to try. The nonzero positive integer `5Y−L=4MB` fixes M,B up to `P^{o(1)}` possibilities; then `J₀V=(2MB)²` does the same for `J₀,V`. Reconstruction gives the count on summing over y. In particular, for any fixed `0<ε<.30` allowing even `y≤p^(.30−ε)` gives only `O_ε(P^{1−5ε+o(1)})` primes in that dyad. This is an absolute upper bound; it does not estimate a conditional proportion inside a rarer exceptional set.
+
 ## 2. Interchanging the growing and fixed parameters
 
 **Theorem.** Under the inputs in §0, for any fixed positive integer N and fixed integer `J≥5` there are infinitely many such primes `p≡1 mod N` and representations (1) with `m,W=d/6` primes `11 mod 20`, and `y≍p^{1/8}` the unrestricted minimum at k. Among primitive positive shifts `bp+c`, `bc≤J`, only `5p+1` has a negative divisor at p. The payment retaining `5px` is at a different direct level `e`, constant on this family. The implied constants and e may depend on N,J.
@@ -80,7 +93,7 @@ We detail admissibility since fixing M creates new exceptional primes. Let D be 
 * At 5 take `z=1`, `M=6−4s`, `2s(31−20s)=1` with `s≡3 mod 5`, and either square root of `1+4Ms` for y. This is a simple Hensel choice, `s≡3 mod 25`, `d=6`, `m=1`, `U=(37−24s)/5` a unit.
 * At 2 take `z=1`, `M=2−4s`, `s(3−4s)=1` at the simple odd root. Take an odd square root of `1+4Ms≡1 mod 8`. Then `d=2,m=3,W=1/3,U=(2M+1)/5` a unit.
 
-Thus `M≡14 mod 20`, `m,W≡11 mod 20`, `Y≡9 mod 20`. Choose a fixed positive M by CRT with `M>100J`. All initial s prescriptions are units. Require also that s be a unit at every further prime dividing M or any `be−c` in (6), nonzero since `e>J`. We may use **squarefree** positive s in these progressions with (6) irreducible in y, as follows.
+Thus `M≡14 mod 20`, `m,W≡11 mod 20`, `Y≡9 mod 20`. Choose a fixed positive M by CRT with `M>100J`. All initial s prescriptions are units. Require also that s be a unit at every further prime dividing M, e, or any `be−c` in (6), nonzero since `e>J`. We may use **squarefree** positive s in these progressions with (6) irreducible in y, as follows.
 
 Consider (4) first with T an indeterminate. The polynomials for m,W,U are monic linear in T up to factors in `ℚ(T)`, primitive and irreducible in `ℚ[T,y]` after dropping those factors, and have constant leading coefficient as polynomials in y. For p or its shift with `u=c/b` (take `u=0` for p), up to a nonzero scalar in `ℚ(T)` the polynomial in question is
 
