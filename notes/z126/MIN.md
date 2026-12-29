@@ -2,24 +2,24 @@
 
 ## §0
 
-Result: Every antidiagonal minimum of a return is attained on one shuffle; across returns there is an exact exchange rule at a shared *oriented* residue. At a hypothetical hard prime with odd minimum ≥3, every three consecutive red splits and their two intervening splits on any shuffle of a minimum odd return cost ≥19 in half-label sums. At 4545 even **unit rectangles at three, with content-one middle optimizers**, coexist with no formal one. At primes chosen after the odd-depth box bound B (`p≫B`), conditional on Dickson its whole optimization can stop at three (§5); under Schinzel H even the three first-denominator tests `pX,Y,pS` miss at every `3 mod 4` even-depth label of every box shuffle at three (§6).
+Result: Every antidiagonal minimum of a return is attained on one shuffle; across returns there is an exact exchange rule at a shared *oriented* residue. At a hypothetical hard prime with odd minimum ≥3, every three consecutive red splits and their two intervening splits on any shuffle of a minimum odd return cost ≥19 in half-label sums. At 4545 even **unit rectangles at three, with content-one middle optimizers**, coexist with no formal one. At primes chosen after the odd-depth box bound B (`p≫B`), conditional on Dickson its whole optimization can stop at three (§5); under Schinzel H even the three first-denominator tests `pX,Y,pS` miss at every `3 mod 4` even-depth label of every box shuffle at three (§6). Round two: large depth-five mates force K4; the noncanonical unit lifts admit an involution exchanging complementary half-labels; a `(3,2)` noncanonical lift pays its two Type I labels **only at exact alignment**, with a second explicit transfer by changing the inverse label (§§8–10).
 
-Label: PROVED §§1–2 rel. [TILT](../z124/TILT.md) §§1,3,4 and its positive-word inputs [EISEN](../z114/EISEN.md) §§5,6,8,10, [SWITCH](../z121/SWITCH.md) §1. §3 PROVED with the stated `r>1` hypothesis for price pressure, using the classical restriction of hard primes to `1 mod 24`; (4a) and its two consequences use a **supplied** K4 as in [MINWIND §1](../z115/MINWIND.md), not universal K4. Even-donor remark rel. [COST §§1–2](../z123/COST.md). §4: no formal one, unfiltered minima and no common optimizer PROVED rel. the elementary unit-label algebra of TILT §§1,3, EISEN §6 and trial division; also CERTIFIED, as are the unit census and table, by [z126_min.py](../../scripts/z126_min.py) and independent Opus B DFS (full unfiltered enumeration B only). CONDITIONAL §5 on Dickson's conjecture for finite admissible families of positive linear polynomials, §6 additionally on Schinzel H (degrees ≤2); both also use the §§1–2 inputs, Dirichlet and the seven-chart square-unit exclusion of [WILD_ES §6](../z78/WILD_ES.md) rel. Elsholtz–Tao Prop. 1.9.
+Label: PROVED §§1–2 rel. [TILT](../z124/TILT.md) §§1,3,4 and its positive-word inputs [EISEN](../z114/EISEN.md) §§5,6,8,10, [SWITCH](../z121/SWITCH.md) §1. §3 PROVED with the stated `r>1` hypothesis for price pressure, using the classical restriction of hard primes to `1 mod 24`; (4a) and its two consequences use a **supplied** K4 as in [MINWIND §1](../z115/MINWIND.md), not universal K4. Even-donor remark rel. [COST §§1–2](../z123/COST.md). §4: no formal one, unfiltered minima and no common optimizer PROVED rel. the elementary unit-label algebra of TILT §§1,3, EISEN §6 and trial division; also CERTIFIED, as are the unit census and table, by [z126_min.py](../../scripts/z126_min.py) and independent Opus B DFS (full unfiltered enumeration B only). CONDITIONAL §5 on Dickson's conjecture for finite admissible families of positive linear polynomials, §6 additionally on Schinzel H (degrees ≤2); both also use the §§1–2 inputs, Dirichlet and the seven-chart square-unit exclusion of [WILD_ES §6](../z78/WILD_ES.md) rel. Elsholtz–Tao Prop. 1.9. §§8–10 PROVED relative to the same positive-word inputs as §§1–2; §8 small-label activation uses the crossing argument from provisional CONTROL §3, restated there. Example arithmetic checked by [z126_min2.py](../../scripts/z126_min2.py) (one engine; no census).
 
 Scope: r is the least **odd winding** of any O-return (`r>1` thus means `r≥3`), unless a restriction is explicitly imposed. Not the symmetric or a specified-center minimum. The box in §§5–6 restricts **all odd-depth minima on the input word**, not just the two labels currently charged. The constructed primes have unrestricted minimum **one** by ★ and EISEN §6. No proof or disproof of ES or of Type II at arbitrary or all sufficiently large primes. No priority claim.
 
-Review: cross-model Opus 5.5, ACCEPT-WITH-FIXES on `6e991fc9f`. [A](../../data/z126/xreview/REVIEW_MIN_OPUS.md) `60f361a4e`: §§1–3,7 by hand, independent shuffle and walk checks at 73,97,193, §3 divisor checks through 300000 and sample constructions; no `r>1` prime tested. [B](../../data/z126/xreview/REVIEW_MIN_OPUSB.md) `ccfda4978`: §4 and interfaces, independent full 12-step DFS matching all 70 unit pairs, contents and optimizer sets, all 272696 unfiltered pairs (matrix/positivity rechecks sampled there), no one. [C](../../data/z126/xreview/REVIEW_MIN_OPUSC.md) `43e2bdc2f`: §§5–7 by hand, residue DFS at `(B,n)=(9,9),(12,9),(16,9),(13,13)`, exact ratio checks and local toy arithmetic; §4 author script replay and witness checks only. A F1–7, B F1–5, C F1–8 addressed (B supplies independent enumeration beyond C's coverage). Upstream inputs, priority and subsequent edits not independently audited.
+Review: cross-model Opus 5.5, ACCEPT-WITH-FIXES on `6e991fc9f`. [A](../../data/z126/xreview/REVIEW_MIN_OPUS.md) `60f361a4e`: §§1–3,7 by hand, independent shuffle and walk checks at 73,97,193, §3 divisor checks through 300000 and sample constructions; no `r>1` prime tested. [B](../../data/z126/xreview/REVIEW_MIN_OPUSB.md) `ccfda4978`: §4 and interfaces, independent full 12-step DFS matching all 70 unit pairs, contents and optimizer sets, all 272696 unfiltered pairs (matrix/positivity rechecks sampled there), no one. [C](../../data/z126/xreview/REVIEW_MIN_OPUSC.md) `43e2bdc2f`: §§5–7 by hand, residue DFS at `(B,n)=(9,9),(12,9),(16,9),(13,13)`, exact ratio checks and local toy arithmetic; §4 author script replay and witness checks only. A F1–7, B F1–5, C F1–8 addressed (B supplies independent enumeration beyond C's coverage). Upstream inputs, priority and subsequent edits not independently audited. Round two §§8–10: none yet; fresh cross-review owed.
 
-Triage: METHOD-CX (§4, merge with 4545), BARRIER-SCOPED (§§5–6, merge with bounded windows under Dickson); NULL (§§1–3 structural lemmas)
+Triage: METHOD-CX (§4, merge with 4545), BARRIER-SCOPED (§§5–6, merge with bounded windows under Dickson); NULL (§§1–3,8–10 structural lemmas and conditional-on-a-lift transfers)
 
 STATUS delta: none
 
 | Screen | Test |
 |---|---|
-| F1 odd squares | The odd input needs the nontrivial unit character, EISEN (5). In §5 it is the exceptional factor at `p+4n` that breaks specialization at 1. |
-| F2 numerator eight | Width two in both tapes gives 4. No requirement of an even ET multiplier; no 8-payment at 241 or at 131 (outside the prime class). |
-| F3 composite | The proposed implication from a unit odd rectangle at three to **any** formal one fails at 4545 (§4). The congruence `p≡1 (24)` used in §3 already fails there. The prime graph and no-wrap input are used at primes only. |
-| F4 restricted | A one-turn output in §§1–3 would pay **full** Type II, not ★ or `II₁`. In particular 3361 has unrestricted minimum one despite the `II₁` miss. No claim that a restricted menu here suffices. |
+| F1 odd squares | The odd input needs the nontrivial unit character, EISEN (5). In §5 it is the exceptional factor at `p+4n` that breaks specialization at 1. §§8–10 do not produce a paying lift by polynomial specialization: the congruence and actual divisibility in (15) remain required. |
+| F2 numerator eight | Width two in both tapes gives 4. No requirement of an even ET multiplier; no 8-payment at 241 or at 131 (outside the prime class). The new transfer is explicitly for 4, via `D′=(Qj−1)/4`. |
+| F3 composite | The proposed implication from a unit odd rectangle at three to **any** formal one fails at 4545 (§4). The congruence `p≡1 (24)` used in §3 already fails there. The prime graph and no-wrap input are used at primes only. §8 activation needs prime-level crossing supply; no descent on composites is inferred. |
+| F4 restricted | A one-turn output in §§1–3 would pay **full** Type II, not ★ or `II₁`. In particular 3361 has unrestricted minimum one despite the `II₁` miss. The Type I exit at 3361 in §10 is separate. Neither an A lift nor an aligned `(3,2)` pair is assumed necessary for ES. |
 
 One prescribed prime throughout each optimization; no average or use of generated subgroups instead of paid factors. The tie in (2) below is simultaneous at both ends, with the *full* factors of `p+4uv` allowed. The conditional stress test does not estimate a prime tail: its primes are chosen, soluble, and can be arbitrarily large for each fixed box.
 
@@ -211,3 +211,112 @@ Finally verify the window misses. At each middle k, the residues of `p,S,X,Y` ar
 **Conditional on Dickson (§5):** the winning ★ cannot be recovered by exchanging **only** exterior prefixes with odd-depth labels still in the box, despite having all five optima aligned in (5). This is the bounded-window root cause, with the single exceptional product `JQQ′` permitting returns where full specialization to 1 would forbid them all. **Assessment:** unithood of every cut alone cannot substitute for prime input (§4); a box bound independent of p, even with those unbounded bridge windows under Schinzel H (§6), is insufficient in this test. No exclusion here applies when `B` already contains all global minimizers, for instance the `O(r√p)` full search from TILT §4; the construction can make p arbitrarily large compared with B.
 
 A sharper next test at a putative global three: at a layer with `λ₅=3`, one exterior realizes the depth-five state A, the other D. Whenever `p+16` has a divisor `5 mod 8`, (4) **replaces the entire D exterior** by two fixed-price edges. One must still exploit the A exterior, not force the five prices onto one walk: that would contradict (3). Look for a Type I transfer on the A approaches, including the content-one case. In the complementary direction (5) and §6 show, conditionally on Schinzel H, that even a *common* optimizer need not pay at any of the three windows of any of its `3 mod 4` bridge labels. An exchange that detects escape from the box would have to involve states outside the family of optimized walks, or a new arithmetic test away from its bridge labels. I do not have such a supply theorem at a prescribed prime.
+
+## 8. Round two — all the actual lifts of the mate states
+
+Write `M_m=(m,p mod 4m)` for the mate of `T_m` in §2, `p∤m`. In particular `M₁=A`. Keep the actual prefix powers at depth five, not just the neighbors reduced modulo `4m`. In the orientation of §2 the last label and its two neighbors are
+
+    d=2m,     x≡p,   y≡1 mod 4m.
+
+Use all positive prefix rectangles with unit entries, no symmetry restriction. In this part `p≡1 (4)` is prime. All powers are still **undoubled**. In letters B still denotes the shear; below, as an integer, B denotes a label.
+
+**Dichotomy.** The lifts are exactly of the following two kinds.
+
+* `y=1`: the two possible shapes `(1,4),(3,2)` are K4 lifts (a K4 representation is `p=K(u,v,w,r)` as before). In each shape the **same** K4 supplies all m coprime to p. Here `x>p`.
+* `y>1`: `x=p−4mL` with `L>0`. There is an **involution** to another such lift at `M_L` with the same x, interchanging `m,L` and preserving `(3,2)` or exchanging `(1,4),(5,0)`. Thus, in the absence of K4, **all** the mate states in S₅ have `m<p/4`, and every one of their actual lifts has a representative in this two-element orbit (possibly a singleton) with `2m<√p`. The latter representative always occurs on some actual odd return. This last assertion uses prime geometry; it is not a claim about a specified winding.
+
+The exchange of lifts concerns unit rectangles. By §2 every walk from T to S₅ gives a positive prefix; it may a priori use nonunit intervening q's if it is not known to participate in a return. We check the claimed half-label bound also for that abstract reachability set below.
+
+**Proof for `(3,2)`.** Use `F=(u,v,w), G=(s,t)`. Define
+
+    Q=4uv−1,  B=4vw−1,  N=uB−w=Qw−u,   q=4st−1,
+    x=Qq−4pvt,    y=4sN−pB,    m=qN−ptB=t y−N.                    (9)
+
+These are the rectangle equations at `(2,2),(3,1),(3,2)`. If `y=1`, then `m=t−N`, `s≡−v mod B` by `4sN≡1 mod B`. Thus `r=(s+v)/B` is positive and `p=4rN−Q` since `4vN=QB−1`. This gives K4. Conversely that representation gives precisely these data with `s=rB−v, t=N+m`. Here `x>p` by the adjacent determinant `xy=p+2m E_{2,1}`.
+
+If `y>1`, write `y=1+4mk, x=p−4mL` with `k≥1`. Set `h=4tk−1, T=sh−k`. Then
+
+    N=t+mh,    p B=q+4mT,   x B=q+4mv,    T=v+BL,
+    x h=Q+4Lt,    p h=Q+4L N.                                     (10)
+
+Indeed `xN=mQ+pt` and `4vN=QB−1` give the x equations, and the rest follows by substitution. Since `T>0` and `B>v`, `L≥0`, and `L=0` is impossible by `p∤x`. The exchange is
+
+    (u,v,w ; s,t)   ↦   (s,t,k ; u,v).                              (11)
+
+The new x is the same; `4uT−ph=1+4Lw` and `v(1+4Lw)−T=L`, as required. The rectangle is positive by its last label (TILT §1). All old axis continuants remain units when reused; the new `2T` is a unit by `4NT+1=pBh`. This also proves involutivity. **Uniqueness:** for fixed `u,v,w` there is at most one noncanonical lift over *all* m. With `Y=(pB+1)/4`, `sN−Y=mk` and `N=t+mh>3mk`, so `s=⌈Y/N⌉`, then `y=1+4(sN−Y)`, `t=⌈N/y⌉` since `0<m<y`. These formulas do not guarantee a lift.
+
+**The other shapes.** Use `F=(a), G=(u,v,w,z)` and put `b=K(u,v,w)/2`, `c=K(v,w,z)/2`, `P₄=K(u,v,w,z)`. Then
+
+    x=P₄,    m=a P₄−p c,    P₄ y=p+4m b.
+
+If `y=1`, `p=4(z−m)b−(4uv−1)`, so `z−m>0` and this is §3 (4a). If `y=1+4mk>1`, then `p=P₄+4mL` with `L=kP₄−b>0` by continuant growth. Exchange to `F=(u,v,w,z,k), G=empty` at half-label L, with x still `P₄`. Conversely for any five/empty lift with half-label L, the boundary neighbor is `p K(v,w,z,k)>1` by TILT (2), and `P₄<2L`, `p≡P₄ mod 4L`, `p≠P₄` by continuant growth, the mate test and unithood. Recover m and `a=(pc+m)/P₄`; this is integral since `4bc≡1 mod P₄` and `p≡−4mb mod P₄`. All the shorter continuants are below `P₄<p`; a is a unit by its defining identity. In the two canonical cases the new terminal half-label is a unit by choice. Before the last switch the axes are bounded by proper subcontinuants of the K4, hence below p (in `(3,2)`, `s=K(v,w,r)/2`). After the last switch the new axis entry is a unit since the terminal label is, reducing modulo p.
+
+**The abstract graph.** For the bound `m<p/4` without K4, the only issue without unit intervening labels is `x=p`. In `(3,2)` this gives `L=0`, `v=T=sh−k` and `p h=Q`, so `4u k+1≡0 mod h` and `u≡−t mod h`. Thus `r=(u+t)/h` is integral, `p=4rT−q=K(s,t,k,r)`. In `(5,0)` the equality `P₄=p` already gives K4. The other shape with `y>1` has `x<p` anyway. Consequently **one** mate vertex in S₅ of half-label `≥p/4` forces K4 and hence (4a). No activation of that large vertex is required.
+
+**Activation.** Here is why the smaller representative works. Its label is at most `√(p−x)<√p`. Use the small-label case of the crossing argument of [CONTROL §3](CONTROL.md) (provisional `f6bf5b9ce`); the following gives the details needed here. In the rotated charts of TILT choose odd representatives R,S of `d−x,d−y mod 2d` of the same sign with `0<RS≤d²`, by taking the positive pair or subtracting `2d` from both, whichever gives smaller sum of absolute values. Set `x₀=d−R`, `y₀=d−S`, `z₀=(x₀y₀−p)/d`. This is the matrix `[y₀,z₀;d,x₀]` with the required parities: x and y odd, d and the diagonal neighbor even. In `w=d f+x₀` the next vertical exits in the two charts are the vertical `Re w=−R` and the semicircle on `0,−p/S` by `(d f+x₀)(d g−y₀)=−p`. They cross strictly. Undo the chart rotations. The integral matrix is identity mod 2, determinant p; its sign can make both diagonals 1 mod 4. It represents a tile pair: take a shear word matrix with bottom row spanning its row line mod p (the two shears generate mod p), then left multiply this word by `diag(p,1)` and right multiply by the inverse of the chart matrix. The result is integral by the row line, determinant one and in the level-two lift. The two crossing exits can be taken from the open overlap just before both, and extended both ways to O by EISEN §§8,10. Removing any partial powers of the next letters from the prefix keeps d and both residue classes, by the two B shears in the rotated charts and positivity. The prescribed prefix now substitutes by TILT (3) at that oriented cut. Appending another return if necessary gives odd winding, with no bound asserted. In particular the activation is not being inferred from a square or a composite rectangle. ∎
+
+## 9. Paying a `(3,2)` lift: exact alignment, no size guard
+
+This section concerns the ordered labels Q and B **on the same tape**, not the existence of solutions at other slots. With (9), put
+
+    X=(p+Q)/4,    Y=(pB+1)/4,    D=(QB−1)/4=vN,    C=(y−1)/4=sN−Y.
+
+Call the pair paid if the two denominators `X,pY` extend to an ordinary triple. We use `p∤Q` as for an actual turn. The residual is `D/(XY)` since `QY−X=pD`; also `BX−Y=D`. Thus payment is exactly `D|Y²` (use `(B,D)=1`), with last denominator `XY/D`. In particular `p∤D` on payment, hence this is Type I. This is the two-label test of [ESCAPE §8](../z121/ESCAPE.md). There `e` is m here, and the proof of necessary alignment uses `v²(m−t)²<D`. The following stronger test does **not** use this hypothesis or assume a short or least lift.
+
+**Theorem.** On the entire mate family, the pair pays iff one of the following holds:
+
+* canonical: `C=0` and `v | s²N`;
+* noncanonical: `m=t` and `4v | k q²`, where `k=C/m` as in §8.
+
+In particular at A the latter case requires `t=1`. At the other representative (11) use `L=v` and `4t | w Q²` instead. For any positive `(3,2)` prefix even **without** the mate condition, `C>0` and payment imply
+
+    m=t     or     m≥5t−1.                                          (12)
+
+**Proof.** The canonical case has `Y=sN`. In general payment gives `N | C²`. Write `N=a b², C=a b c` with `(b,c)=1`: take `a=gcd(N,C)²/N`, `b=N/gcd(N,C)`. From `m=t(4C+1)−N`,
+
+    m=t+a b (4tc−b).
+
+The parenthesis cannot be negative, since then `b>4tc` would force `m<0`. If positive, `b(4tc−b)≥4tc−1`, proving (12). Now impose `C=mk`, `k≥1`. With `δ=4tc−b>0` we would have `ab(c−kδ)=kt`, hence `c>kδ` and `ab≤kt`; but `b=4tc−δ>4tkδ−δ≥kt`. This is impossible. At `m=t`, `N=4t² k`, `Y=ktq`, so `D|Y²` is exactly the claimed divisibility. ∎
+
+For example, `p=193, (u,v,w;s,t)=(2,4,1;25,6)` gives `m=1, x=41, y=5`, `D=116<400=v²(m−t)²` by (9). The old size hypothesis fails; the new test rules out this particular pair. The **sufficiency** of alignment with the budget is not new; the additional conclusions are necessity across all these unreduced lifts and the complete first-denominator result of §10.
+
+An arithmetic restriction even without K4: on a noncanonical payment put `l=gcd(q,v)`, `g=v/l`. Then
+
+    a=4tg,    b=q/l,    c=x/l,    d=k l²/(4v),
+    pB+1=4abd,   a+b=Bc,    X=acd.                                 (13)
+
+Indeed `xB=q+4tv`, `(B,v)=1`; `4v|k q²` implies `4v|k l²` by valuations since q is odd. Now substitute. In particular `g|(p−1)/4` since `Q≡−1 mod 4v`. If `a|(p−1)/4`, then `a|(B+1)/4` by `pB+1=4abd`. But a static divisor a and an inverse divisor b opposite mod B give K4: for any such label j, complementary factors of `(j+1)/4,(pj+1)/4` are opposite too, since the totals are both `1/4 mod j`. Write the static pair as `v₀,w₀` and the inverse pair as `t₀ j−v₀, u₀ j−w₀`. Multiplication gives `p=K(u₀,v₀,w₀,t₀)`. Thus in the absence of K4 **every** noncanonical Type I exit of this form at A requires
+
+    ord₂((p−1)/4)−1 ≤ ord₂(g) ≤ ord₂((p−1)/4).
+
+The assertion is about these exits, not arbitrary Type I solutions or a new proof of K4.
+
+## 10. Changing the inverse label; two exact first exits
+
+Suppose `(3,2)` is noncanonical and `m=t`. Then, **even if the §9 budget fails**,
+
+    N=4t²k=Qw−u,   X=t k x.                                        (14)
+
+The second identity follows from `xN=mQ+pt`. There is a companion transfer:
+
+> If `u|w` with `w/u≡3 mod 4`, the inverse label `j=w/u` pays Type I at X. In particular any such aligned lift with `u=1` pays. At A this transfer always entails K4 as well.
+
+Here are the exact scope and proof, including all changes of the inverse label for Type I at this X. They do not purport to improve a search over *all* X. In a Type I solution containing X, write `pY′` for the p-multiple. Clearing denominators mod p gives `4Y′≡1`, so `Y′=(pj+1)/4` with `j>0, j≡3 mod 4`. As in §9, the minor `D′=(Qj−1)/4` must divide `X²` and this suffices. Reduce `D′/(t²k)=f/e`. Then **exactly** the following ratios work:
+
+    e | t²k,       f | k x²,      gcd(e,f)=1,      e≡u f mod Q.      (15)
+
+Indeed the divisibilities are equivalent to integrality of `D′, X²/D′`; use (14) for the congruence, noting `gcd(Q,t²k)=1`. In particular `e=u, f=1` works iff `u | t²k`. Using `Qw−u=4t²k` and `gcd(Q,u)=1` gives `j=w/u` and the exact companion condition
+
+    u | t²k    ⇔    u | w   and   w/u≡3 mod 4.                       (16)
+
+It holds automatically when `u=1`. More generally at A with `u|w` it suffices that the 2-part of u divide `(p−1)/4`: that part then divides `X=kx=(p−1)/4+uv` and hence k since x is odd, while the odd part divides k by (14). At A, (16) gives `D′=k/u`, `Y′=j X−D′=(k/u)(w x−1)`. Hence `wx−1` is an inverse divisor opposite the static divisor 1 mod j, giving K4 by §9.
+
+There is no intermediate ratio in the first rectangle `e<Q, f≤4v`: either `e=u, f=1`, or `e=1, f=4v`, exactly §9. Indeed `0<uf≤Q+1` and `gcd(e,f)=1`. The latter budget `4v|k x²` is equivalent to `4v|k q²` by `xB=q+4tv`, `(4v,B)=1`. This gives a necessary escape for any other Type I payment: `e≥Q` or `f>4v`, with actual divisor budgets in (15). In particular when `t=1` and `k<Q`, the first of those alternatives is impossible. This is a restriction on exits at the **same X**, not an impossibility of ES.
+
+**Checks by substitution.** At `p=3361` take `F=(1,25,7), G=(849,1)`. Then `x=5, m=t=1, k=173, Q=99, B=699`. The minor at B fails (already `4∤k`). Instead `j=7` gives `(865,19769402,29410)`. This is a Type I transfer at a prime already known to have general II, not `II₁`. Conversely at `p=15289` take the **actual three**
+
+    F=(138,1,6,2,1,1,6116),   G=(28,1,3086,1,1,1,1).
+
+The shear products give `HF=GH` as in §1. The cut `(3,2)` has `x=5, y=3169, m=t=1, k=792, Q=551, B=23`. Its first exit is §9 (`4|792`), not (16), and the triple is `(3960,1344086568,109890)`. Even Type II at this X is unavailable: among the divisors of `3960=2³·3²·5·11` no pair is opposite mod 551 (test the 48 divisors by [z126_min2.py](../../scripts/z126_min2.py)). The unrestricted winding need not be three. The two examples show why replacing the two-label test by its companion alone, or insisting on a Type II transfer at X, loses information.
+
+**Remaining gap.** The exchange (11) preserves x and §8 activates at least the smaller representative, but it does not force alignment on either one: e.g. the `p=193` lift of §9 has `(m,t)=(1,6)`, `(L,v)=(38,4)`. No argument here forces an aligned `(3,2)` lift in the entire fiber, the budgets (15) if one exists, or even a mate vertex in S₅ without K4. For `p≡1 mod 24` with a `5 mod 8` divisor of `p+16`, any A lift really can be tested at winding three, by keeping it and taking the other end `A—D—D` of §3. For such primes a proof of universal A supply **plus** one paid test from that fiber would directly solve ordinary ES there. The winding-three construction alone pays neither price. I have no cost-decreasing substitution at a hypothetical odd minimum, or general argument for ES.
