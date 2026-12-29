@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: At the **global** odd minimum, a same-sheet meeting whose two prefixes and two suffixes both differ as word pairs gives inequivalent minimizers. Predecessor exchanges through the first half-turn, iterated on the resulting words, form either a divisor clique or an alternating path of at most `2⌊√r⌋` edges at winding r. At three, a two-edge path forces one of two explicit shapes. Interacting exchanges supply divisors at a common offset; §7 gives an example closed under a specified larger refit menu at a soluble prime, not evidence for a high miss rate on minima.
+Result: At the **global** odd minimum, a same-sheet meeting whose two prefixes and two suffixes both differ as word pairs gives inequivalent minimizers. Predecessor exchanges through the first half-turn, iterated on the resulting words, form either a divisor clique or an alternating path of at most `2⌊√r⌋` edges at winding r. At three, a two-edge path forces one of two explicit shapes. Interacting exchanges supply divisors at a common offset; §7 gives an example closed under a specified larger refit menu at a soluble prime, not evidence for a high miss rate on minima. **R2:** on one pair, physical meetings with either traversal-reversing image require ordered cuts; same-sheet tape-exchange meetings at the global odd minimum reduce to one projected-row coincidence.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10 (positive-word dictionary, character, realization and connectivity), [SPLICE](../z120/SPLICE.md) §1 (coordinates and symmetries), [FLOW](../z120/FLOW.md) §1 (integer lifts), [LOAN](../z122/LOAN.md) §2 (suffix median), [CURL](../z123/CURL.md) §§1,3–4 (polar angle and early ties), [TILT](../z124/TILT.md) §1 (positive continuant rectangles), [SWITCH](../z121/SWITCH.md) §1 (private turns), [THREE](../z122/THREE.md) §8 and [ORBIT](../z123/ORBIT.md) §3 (midpoint), [DELETE](../z124/DELETE.md) §5 (other sign). Inherited caveat per CURL §0: interval monotonicity for LOAN §2's inverted rectangle was reviewed only for plausibility. Finite controls including the §5 realization and §7: EVIDENCE, exact Python script, independent coverage below.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10 (positive-word dictionary, character, realization and connectivity), [SPLICE](../z120/SPLICE.md) §1 (coordinates and symmetries), [FLOW](../z120/FLOW.md) §1 (integer lifts), [LOAN](../z122/LOAN.md) §§2,5 (suffix median, transverse sides), [CURL](../z123/CURL.md) §§1,3–4 (polar angle and early ties), [TILT](../z124/TILT.md) §1 (positive continuant rectangles), [SWITCH](../z121/SWITCH.md) §1 (private turns), [THREE](../z122/THREE.md) §8 and [ORBIT](../z123/ORBIT.md) §3 (midpoint), [DELETE](../z124/DELETE.md) §5 (other sign). Inherited caveat per CURL §0: interval monotonicity for LOAN §2's inverted rectangle was reviewed only for plausibility. Finite controls including the §5 realization and §7: EVIDENCE, exact Python script, independent coverage below.
 
-Scope: At a prescribed prime `p≡1 (4)`. §1 and the uniqueness deductions use the actual unrestricted shortest odd graph. The half-turn classification and price inequalities apply to **any** return, not just minima; the finite prime example is **not** a minimum. No avoidance claim for all deep ties, no proof that an early tie is active on any minimum, no ES or eventual ES claim.
+Scope: At a prescribed prime `p≡1 (4)`. §1 and the uniqueness deductions use the actual unrestricted shortest odd graph. The half-turn classification and price inequalities apply to **any** return, not just minima; the finite prime example is **not** a minimum. R2 §§9–10 concern physical cuts on a single return only; §11 gives a separate arithmetic example. No avoidance claim for all deep ties, no proof of a compulsory hit, no ES or eventual ES claim.
 
-Review: cross-model [Opus A](../../data/z126/xreview/REVIEW_TIES_OPUS.md) (`8a69f2248`, §§1–4) and [Opus B](../../data/z126/xreview/REVIEW_TIES_OPUSB.md) (`f73ca2ad1`, §§5–8 and finite claims), both ACCEPT-WITH-FIXES on `092b7292a`, fixes incorporated here. A checked proofs by reading, all 24 orbit assignments algebraically, and samples of exchanges, brackets, path prices and mixed-end counts (using two lane helpers); not a separate proof check of early completeness, `t²=1` or the `E_i` distinctness formula. No lane machine check of §§1–4. B checked §§5–6 algebra, replayed §7, independently checked charts and 4545 absence, and tested recovery from literal-prefix decompositions (not scaled). Neither re-audited upstream results. New explicit 3529 completion and other post-review edits not covered.
+Review: cross-model [Opus A](../../data/z126/xreview/REVIEW_TIES_OPUS.md) (`8a69f2248`, §§1–4) and [Opus B](../../data/z126/xreview/REVIEW_TIES_OPUSB.md) (`f73ca2ad1`, §§5–8 and finite claims), both ACCEPT-WITH-FIXES on `092b7292a`, fixes incorporated here. A checked proofs by reading, all 24 orbit assignments algebraically, and samples of exchanges, brackets, path prices and mixed-end counts (using two lane helpers); not a separate proof check of early completeness, `t²=1` or the `E_i` distinctness formula. No lane machine check of §§1–4. B checked §§5–6 algebra, replayed §7, independently checked charts and 4545 absence, and tested recovery from literal-prefix decompositions (not scaled). Neither re-audited upstream results. R1 fixes at `3b16ac35a` including the explicit 3529 completion not covered. R2 §§9–11: no review yet.
 
 Triage: NULL (structural); METHOD-CX (§7)
 
@@ -16,10 +16,10 @@ STATUS delta: none
 
 | Screen | Here |
 |---|---|
-| F1 odd squares | The odd sheet needs the nonsquare character of EISEN (5). Even in the four-word calculation, `(a−d)²=p(b−c)²` uses nonsquareness. |
-| F2 numerator eight | Two width-two shears give 4, not the extra multiplier parity. No 8-output at 241; 131 outside the prime class. |
-| F3 composite | Even *all* positive unit labels in the formal rectangle do not force a drop at three: 4545, §7 (MIN control). No prime graph or class-from-unit inference there. |
-| F4 restricted | Winding one at O pays full Type II, not just ★ or `II₁`. At 3361 that minimum is one, not the symmetric minimum three. The second test of §5 allows Type I. |
+| F1 odd squares | The odd sheet needs the nonsquare character of EISEN (5). Even in the four-word calculation, `(a−d)²=p(b−c)²` uses nonsquareness. R2 star uses `p|z² ⇒ p|z`. |
+| F2 numerator eight | Two width-two shears give 4, not the extra multiplier parity. No 8-output at 241; 131 outside the prime class. (19) does not impose even multiplier. |
+| F3 composite | Even *all* positive unit labels in the formal rectangle do not force a drop at three: 4545, §7 (MIN control). No prime graph or class-from-unit inference there; R2 uses prime determinant in the inverted rectangle. |
+| F4 restricted | Winding one at O pays full Type II, not just ★ or `II₁`. At 3361 that minimum is one, not the symmetric minimum three. The second test of §5 allows Type I, also in §11. A star hit in (19) gives symmetry, not winding one. |
 
 One p throughout. No averaging input; §4's sparse count is an upper bound on **where the exchange can even be active**, not a transfer to a chosen prime. The modulus in the additional exit is `Z=q+h+1` in §5, on actual divisors of `(p+Z)/4`, not on the group they generate. There is no assumption of many paths at a minimum from [FREEFORM](../z123/FREEFORM.md) §§6–11. The graph is undeleted, without a prescribed lift at a midpoint or any assumption of a complementary cheaper donor.
 
@@ -293,3 +293,79 @@ The formal criterion here is EISEN §6 (7), purely algebraic: write the two midd
 The full shortest-path no-rectangle test and §3 singleton constraints attack uniqueness, not the existence of a second orbit at every p. In particular we cannot exclude an asymmetric primitive minimum with no active early ties. Even when there is interaction at three, the sharp path bound and (13) do not imply a smaller return. The §7 trap already has the largest possible number of *successive different* shallow exchange types at that cost.
 
 A sharper next test at `r=3` is to seek a **new mixed cut in the full tight diagram**, rather than a two-switch join or a fresh pair at arbitrary cost. At a nonsymmetric primitive minimizer with singleton start and end classes, and no passing test (5) at either end, can one force a same-sheet crossing in §1 between two symmetry images, with both unmatched parts nonempty and different, **or** force a Type I exit? At a unique orbit, every such crossing is excluded by §1, even deep beyond the two half-turns. In the single bracket case (10), the common tail narrows that test to consecutive rationals enclosing √p. With a new orbit, a further argument is still needed to get a paid partner; (16) on the first orbit alone will not do. No contradiction to joint failure of the two ES types is obtained here.
+
+## 9. Round two — synchronizing the four images
+
+The issue in §8 involves **two cuts on the same pair** P: at the first one meet a symmetry image of the second. Use letter indices, one per tape. Call a cut physical when the two open tiles overlap. The following holds in the actual undeleted graph.
+
+* For **either traversal-reversing image** ρ and star the two physical cuts must be coordinatewise ordered, at **any** cost.
+* At the global odd minimum every **same-sheet τ meeting** reduces to a τ-fixed cut: either it is one, or it is the two incomparable corners of a rectangle with τ-fixed meet and join. In the latter case the two words across the rectangle are identical, letter for letter. The meeting has different prefixes and different suffixes iff the fixed meet does. Thus for τ the whole two-cut test of §8 reduces to a **single projected-row test** below.
+* For ρ at a same-sheet meeting, write the ordered factorization `P=I L V` in word pairs, with L between the two cuts. Then `L≠ρL`, and `I≠ρV` suffices for a new orbit. In particular at a unique orbit **every** such meeting comes from a literal common exterior, not merely two equal chart labels. For star a negative symmetric projected hit on an asymmetric minimum already supplies another orbit.
+
+Here are the tests and proof. Use `R=diag(1,−1)`, and write
+
+    M=[a,b;c,d],       N=JM=g⁻¹Hf,       det N=−p.
+
+At **every physical cut**, `|b|,|c|<p` (in fact every entry has magnitude at most p). To see this take a transverse side crossing of the two quadrangles, which exists by [LOAN](../z122/LOAN.md) §5: without a transverse crossing a side entering an interior would be a diagonal, impossible by cusp colors, and coincident quadrangles have determinant square class 1 or 2. Rotate either or both charts by `z↦−1/z` so the sides are vertical at `σ,τ₀=±1`. In these rotated entries put
+
+    A₀=a−τ₀c,   C₀=c,   D₀=d+σc,   B₀=b+σ A₀−τ₀d.
+
+After translations the imaginary axes cross, so `p=|A₀D₀|+|B₀C₀|` with nonzero entries and opposite product signs. Thus `|a|≤|A₀|+|C₀|≤p`, similarly `|d|≤p`, and `|c|<p`. In `b=B₀−σ A₀+τ₀D₀−στ₀ C₀` at least two units cancel by the product signs, and `|A₀|+|B₀|+|C₀|+|D₀|≤p+2`. Undoing the signed permutations gives the claim, using even off-diagonals.
+
+Consequently a **single** modular coincidence, not two independent projected tests, gives a full fixed chart:
+
+    f₂₁ g₂₂−f₂₂ g₂₁ ≡ 0 mod p    ⇔    b=−c    ⇔   τ fixes M,
+    f₂₁ g₂₂+f₂₂ g₂₁ ≡ 0 mod p    ⇔    b= c    ⇔   star fixes M.       (19)
+
+Indeed `N≡[g₂₂,−g₂₁]ᵀ[f₂₁,f₂₂]` modulo p, and `b±c` are even of magnitude less than `2p`. This is not a promotion of projected meetings at arbitrary asynchronously chosen nonphysical cuts. At a τ-fixed cut the prefix of P and its tape exchange arrive with identical lifted angle since `τ M=[a,−c;−b,d]` preserves CURL's angle at every step including interpolations. Hence they are on the same sheet. At a star-fixed cut require also `a<0`: star sends M to its transpose, and this is a negative Fricke midpoint, so §1 applies. In particular the asymmetric pair cannot be the only orbit there. Equivalently, the lifted angle at this cut on a global odd minimum must be `πr`: the two doubled halves both cost r.
+
+**Inverted rectangles.** Suppose two cuts on P are incomparable, say `(i,j),(k,l)` with `i<k,j>l`. The whole rectangle between them is physical (LOAN §2). Here is a direct check avoiding interval monotonicity. In common starting lifts, take any f slit in the intervening f word X and any g slit in the intervening g word Y. The starting and terminal cells and the two given cuts give points in all four strict sign combinations for these two geodesics, by separation in each tile tree. Thus they cross transversely. Around their crossing all four adjacent tile pairs overlap, giving the full rectangle as we vary the two steps. Now let M,N denote the charts at `(i,l)`; at the two given corners the normalized charts are `Y⁻¹N, NX`.
+
+For τ the equality says `Y⁻¹N=p(NX)⁻¹`, whence `N²/p=YX⁻¹` is integral. By Cayley–Hamilton and `det N=−p`, `p|tr N`, since N cannot vanish modulo p. Thus `b=−c` by (19) and `Y=X`. Both meet and join are τ fixed. In the prefixes at the meeting one compares `(f,gX)` to `(g,fX)`; in the suffixes one compares `(Xh,t)` to `(Xt,h)` where `(h,t)` is the pair from the join to O. This proves the equivalence claimed. For **strictly ordered** distinct cuts the lifted angles on P are strictly increasing by CURL §1. At a same-sheet τ meeting of minimizers these angles would agree by §1 and τ invariance. This proves the entire τ assertion.
+
+For star the matching in original charts says `(JYJ)⁻¹M=XᵀMᵀ`. Thus `M M⁻ᵀ=JYJ Xᵀ` has integer trace `2−(b−c)²/p`, so `b=c` at the meet. Then `JYJ Xᵀ=1`, impossible since transposing gives the positive nonempty word `X rev(Y)`. This direction does not require minimality. The remaining, ρ, case needs a different argument.
+
+## 10. Round two — the terminal inequalities excluding an inverted ρ meeting
+
+Retain the inverted rectangle of §9. In normalized charts ρ acts by `N↦−RNR` (SPLICE §1). Thus
+
+    Y⁻¹N=−R N X R,        N (X R)=−(Y R)⁻¹ N.                        (20)
+
+This intertwines two orientation-reversing maps. Strip matching outer letters on X and independently on Y until the remaining words are empty, single letters, or start and end differently. Indeed `X=C X′ rev(C)` gives `X R=C (X′ R) C⁻¹`; doing likewise with prefix D on Y replaces N by `D⁻¹ N C`, precisely the new lower corner. Every remaining pair of slits still crosses.
+
+A word starting and ending differently can be rotated (on its own tape) by `z↦−1/z` to start A and end B. For such a word `X R`, up to overall sign, has matrix
+
+    T=[a,b;c,d],      0<a<min(b,c),    d>max(b,c),    bc−ad=1.         (21)
+
+For instance this follows by growing the even continuants of the doubled runs: up to sign `d` is the full continuant, `b,c` omit one end each, and a omits both, with empty continuant one. In particular the trace is nonzero. Empty and single-letter words instead have trace zero after adjoining R. By (20) these two kinds cannot mix.
+
+If both traces vanish, the reflection axes must correspond. With a single letter its axis is the exit slit of that letter (endpoints `0,1` or `∞,−1`); with the empty word it is the omitted edge `0,∞`. A slit cannot match an omitted edge by cusp colors, and two matching slits contradict transversality. If both words stripped to empty, the central chart matches the omitted edges. It must be diagonal in original charts by reduction modulo 2, hence `diag(p,1)` or `diag(1,p)` by the determinant and lift. Each original nonempty stripped palindrome had even length, so this cell has both a preceding and a following step on each tape in the full rectangle. At O the incoming f slit and outgoing g slit lie in opposite real half-planes and cannot cross (the letters are forced A in normalized charts); likewise at E after simultaneous rotation. This excludes the empty case too.
+
+It remains to consider both nonzero traces. Rotate as in (21) independently, retaining N for the new normalized map from f to g (still of negative determinant). Write `S=[A,B;C,D]` for the analogue of T on Y, with capital letters now entries. Then
+
+    N T=−S⁻¹ N=[D,−B;−C,A] N.                                     (22)
+
+A possible projective sign after the rotations is fixed by the positive traces of T and `−S⁻¹`. In the real projective line the forward arcs of the **first and last** slits of X are
+
+    I=(0,1),     I′=(a/c,(b−a)/(d−c)) ⊂ I.
+
+Indeed the last arc is `T((−1,∞))`, since the last letter is B and `B⁻¹` takes its exit arc to `(-∞,1)` (here B denotes the letter). Indeed `d−c−b+a=((c−a)(b−a)−1)/a≥0`, with possible equality at the right endpoint. Use `J₀=(0,1), J′=(A/C,(B−A)/(D−C))` on Y. Write `α,β` for the fixed points of T. Then `α∈I′`, `β<−1` by (21) and `T(I)⊂I′`; likewise `α′∈J′, β′<−1` for S. Since T contracts at α and S at α′, (22) gives
+
+    N(α)=β′,    N(β)=α′.
+
+In particular `N(0)` is finite in `(β′,α′)`: the orientation-reversing real projective map decreases from α′ to β′ on `(β,α)`. By crossing the first f slit with **both** the first and last g slits, one of `N(0),N(1)` lies in `J′` and the other outside the closed `J₀`. Here and below transverse crossings mean strict separation of endpoints. Write `t=N(0)`.
+
+* Suppose `t∈J′`. Write the bottom row of N as `(w,z)`, `z≠0`. The lower right equality in (22) gives `Ct=−bw/z+A−d`. Since `t>A/C`, the pole `q=−z/w` satisfies `0<q<b/d<1`. Therefore `N(1)>α′` (it is on the other side of the pole and before β in circular order), and in fact `N(1)>1`. Normalize
+
+      N=[s,−qt;1,−q],     Cs=cq−a+A,      Cqt=b+(A−d)q.               (23)
+
+  Now `s−qt>1−q` gives `(c+d+C−A)q>a+b+C−A`. Substituting the larger `b/d` requires `1>(d−b)(C−A)` by `bc−ad=1`, impossible for positive integers.
+* Suppose `N(1)∈J′`. Then `t<0` and `N(1)>α′` by circular order, with the pole `q∈(α,1)`. Since `N⁻¹(0)∈(β,0)`, the crossing of the last f slit with the first g slit forces `N⁻¹(1)∈I′`. In particular `q<N⁻¹(1)<(b−a)/(d−c)`. But (23) and `t<0` require `d>A` and `q>b/(d−A)`. These strict bounds would imply `1>A(b−a)`, again impossible.
+
+This proves the ordering assertion for ρ. Finally take the ordered case `P=I L V` on a global odd minimum at a same-sheet meeting. Splicing with the reversed path gives `I ρ(L) ρ(I)` of odd cost. Thus `L≠ρL`, since a reversal-invariant odd return is impossible by §1. Also the suffixes `LV` and `ρ(L)ρ(I)` cannot agree (compare the first L-length piece on each tape). The prefixes are I and `ρV`, proving the stated sufficient condition. ∎
+
+## 11. Round two — scope of the reduction
+
+The tests in (19) work at a **specified physical cut**, including cuts inside powers. At a unique asymmetric global minimum the first row coincidence can occur only where the two prefixes or the two suffixes agree literally, and the second cannot occur with negative leading entry. For the other same-sheet meetings §9 removes all ordering ambiguity, but does not force any nontrivial ordered meeting. The remaining issue is to obtain a projected hit **in the overlap grid with the indicated sign and mismatches**, a nontrivial ordered meeting, or a Type I payment. Neither the cut prices nor the rational bracket of §3 have supplied that step. Even a new orbit alone would not finish the descent.
+
+A check on changing type: the opposing mixed difference 74 on [DIAMOND](DIAMOND.md) §5 (input at `0524054c3`, observation of [its Opus B reviewer](../../data/z126/xreview/REVIEW_DIAMOND_OPUSB.md) at `23733a201`) is **not** from (15). Both orientations have both first B powers one, precluding even H by (3). But taking `37=3964−3927` and the least positive offset `e≡3 mod 4` making `37|(62253361+e)/4` gives `e=27`; here `M=37·17·109·227`, `p≡1 mod 27`, so `37+17` pays both signs of (16). This is a separate numerical hit, not a forcing rule. No conclusion on ordinary ES is obtained.
