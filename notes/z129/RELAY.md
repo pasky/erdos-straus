@@ -8,11 +8,15 @@ Label: PROVED rel. Bombieri–Vinogradov (BV), Brun–Titchmarsh (BT), Mertens, 
 
 Scope: Almost all only. The graph permits **any** strictly decreasing itinerary from any in-range exact debt to 1, online on the same p. Its last arrow alone gives an ES solution. Each intermediate receiving level with debt >1 admits **no** ES completion. This does not start a pointwise proof, improve the known ES exceptional exponent, give compact REMDESC states or keep the same lift.
 
+Result (§4): The least missed height of an admissible finite specification of **all three exact sorted denominator valuations** is `(log p)^{3+o(1)}` in prime probability, even requiring Type II. The lower bound (supply) has §0's same uniform interval exceptions. The test height charges a marked prime to the maximum requested exponent or 1, whichever is greater.
+
+Label (§4): PROVED rel. §§2–3's analytic inputs for supply; Elsholtz–Tao Thm 1.1, [z128 SCARCITY §2](../z128/SCARCITY.md) including its z80 EXTREME moment, and PNT for sharpness. No priority claim. No dependence of §4 on CHARGE.
+
 Review: none
 
-Triage: NULL for STATUS (positive almost-all descent on a new graph).
+Triage: HEADLINE candidate (§4); NULL for STATUS (graph alone).
 
-STATUS delta: none.
+STATUS delta: proposed §1D least denominators: “At almost all primes the least missed height of an exact three-slot valuation specification away from p is `(log p)^{3+o(1)}`, even requiring Type II. In each prescribed column the maximum must occur at least twice, exactly twice at 2; height multiplies the marked primes to `max(1,column maximum)` (§4).”
 
 |Screen|Where|
 |---|---|
@@ -84,3 +88,48 @@ This controls failure `N=0` at prime inputs even though Λ may vary with all the
 For adaptive continuation consider **each** potential old index i on any one of these tables, including the tables with a previous M. Keep its event `A_i` with (3)'s last test weakened to W=rad(h) and with no exclusion of any r; the remaining eligibility conditions may also drop the old M. This enlarged list has polynomial-in-Z size even over all first requests. Its total probability for each request is bounded by the upper half of (4). For its successor take `M=Gd≤Z^.05` from i, exclude its private r, and request `h→h′`. Multiply the successor's centered moment by `1[A_i]`. Conditional independence of the successor private events from `A_i` after exposing the small digits bounds the model moment by the preceding bound **times** `Pr(A_i)`. The same interval transfer costs `H^{−1+o(1)}` even summed over all i and h′, since each event contributes just one more polynomial-size period and `log Z=o(log H)`. Markov and summation now lose only a power of U on the model term. Enlarging constants absorbs this into the §0 exception bound. Every actual successor belongs to the enlarged list for the following step. No predetermined path length or union over itineraries is needed. ∎
 
 **Limit.** The private digit at r is an actual congruence of p, not forced by its sign. This proof shows existence of the individual arrows by averaging over inputs; deleting the rest of the graph does not spoil a last arrow to 1. It is not a reduction of pointwise ES to an easier average.
+
+## 4. Every local allocation at once: the first missed height
+
+Here the input can be **any odd prime**. Let `S` be a finite set of primes other than p. At each `l∈S` prescribe the three nonnegative valuations of the three denominators of an ES solution. Label the denominators in nondecreasing order. The prescription is called admissible if at each l the largest exponent `e_l` occurs at least twice, **exactly** twice if `l=2`. This is necessary: multiply by `l^{e_l}` and reduce at l, observing that the left side vanishes when `e_l>0` and also at 2 when `e_l=0`. Define
+
+    height = ∏_{l∈S} l^{max(1,e_l)}.
+
+In particular absence at a marked odd prime costs that prime. Let F(p) be the least height of an admissible prescription not met by any ES solution, and F₂(p) the version requiring Type II. These minima exist by finiteness of the set of solutions at fixed p (bound the successive smallest denominators by the remaining term count divided by the positive remainder).
+
+**Theorem.** In any H consecutive positive integers, off the §0 exceptional count of primes, `F₂(p)>U^α`. On primes in probability,
+
+    log F₂(p)/log log p → 3,         log F(p)/log log p → 3.
+
+These are local columns of **one triple at a time**: the triple may change with the whole prescription. Mere divisibility of a common factor follows for example from the uniform `4A/p` exception theorem in `paper/es-mn-short-note.tex`; it need not give the requested exact exponents or different pairs at different primes. [z120 ARTIN §7](../z120/ARTIN.md) maximizes repeated-prime statistics in a single least denominator, and (16) there also gives a sharp upper test via one prescribed divisor. We give the upper argument below to avoid relying on that sharper transfer. The density upper test is not a pointwise upper bound on F.
+
+**Proof of supply.** Use J locally as an arithmetic factor, distinct from §3's moment parameter. Encode the columns by A,D,B,J: the minimum exponent at l goes into A and the remaining difference, if any, into D for slots 12, B for 13, J for 23. Thus D,B,J are pairwise coprime; A can overlap them; `A D B J≤Y`. Let `P=∏_{l∈S}l≤Y`. Repeat the terminal case h=1 of (1), replacing G by `A g` with g squarefree in the original range for G. The denominators are
+
+    x=Gd C,      y=p Gd j,      z=p G C j,      d=D a,      m=sr=4Gd j−1,
+    C=(p j+d)/m,       p≡−4Gd² mod m.                                  (5)
+
+Indeed `k=(p+4Gd²)/m≡−p mod 4` here (this is 3 mod 4 only for `p≡1 mod 4`); `x=(p+k)/4<p` is strictly least. Moreover `C=x/(Gd)>d` as `p>Z^100`, hence `y<z`. No restriction `k≡3 mod 4` enters the identity. Take a,g,s pairwise coprime and each coprime to `6P`, s in the same range as before. Require
+
+    J|j,   B|C,   (j/J,P)=(C/B,P)=1.                                  (6)
+
+Exactly the prescribed columns result. These are **separate** terminal tables, not a simultaneous requirement of (2) with arbitrary columns.
+
+Use the first two small tests in (3) and replace its last test by (6), reading the C test on `p j+d` since m is a unit at P. As before we work conditionally on the small digits. We claim the same mean bounds (4), now with denominator `A D B J` instead of D, for a suitable absolute logarithmic loss. The upper bound holds even at nonunit digits if the tests require p a unit modulo P; impose this explicitly. That extra condition is automatic on the intended primes.
+
+Here are the local counts. At fixed s,a the first test determines a unit class for g modulo s for unit digits. In addition:
+
+* For `l|B` require `p+4Gd²≠0 mod l`. Automatic at `l|2A`; otherwise this omits one unit g-class at an odd prime.
+* If `3∈S` and `3∤A D B J`, require `p+4Gd²≡0 mod 3`, one unit g-class. This case is disjoint from the previous one.
+
+These restrictions cost at most powers of `log L` in the g harmonic lower bound: their surviving fraction among units is at least `1/2` times the product of `1−1/(l−1)` over odd primes dividing P. Split the §2 squarefree count into the permitted classes at the additional primes, of product at most `P≤L³`. The progression main term thereby acquires just that fraction (remove the corresponding coprimality factors from N in §2 when fixing unit classes), and the elementary error is still negligible. The harmonic arguments in a,s are unchanged.
+
+Set `b₀=4Gd`. With `sr≡−1 mod b₀`, at powers of a marked prime l, j ranges uniformly over all classes if `l|b₀`, and otherwise over the classes with `b₀ j−1` a unit. More precisely among the unit lifts of r to modulus `b₀ l^v`, each such residue of j modulo `l^v` occurs once, since increasing r by `b₀` increases j by s. In the following, impose (6) at l:
+
+* If `l^e∥J`, take `v=e+1` and require that exact valuation of j. Then `p j+d` is a unit. If `l^e∥B`, take the same v and prescribe that exact valuation of `p j+d`; then j is a unit. The nonvanishing requirement on g ensures `b₀ j−1` is a unit here. In either case the fraction is between `(1−1/l)/l^e` and `1/l^e`.
+* Otherwise use `v=1` and require both j and `p j+d` units. This keeps at least `1−3/l` of the available classes for `l≥5`. At 3, if `3|b₀` at most two of three classes are forbidden. If not, the imposed g digit makes the forbidden class `−d/p` coincide with the already excluded `1/b₀`. At 2 admissibility in this case forces `2|D`, and odd j works.
+
+Thus among the lifts to `q=b₀ B J P` the fraction lies between `1/(BJ (log L)^{O(1)})` and `1/(BJ)`. The lower-bound main term follows as in §2. For the upper bound apply BT to these same allowed unit classes (the restriction on g at 3 may simply be dropped for an upper bound). All errors are as in §2: `q≤Z^.11`, each base class has at most `B J P≤L^6` lifts to count, and at fixed q the product `g a=q/(4A D B J P)` is determined. The four-s moment works verbatim since s is coprime to `A D a`. Arbitrary log savings in BV absorb these polynomial-in-L costs. This proves the claimed mean bounds.
+
+At each private r the successful indices are disjoint as before: divide the recovered magnitude by `4A D²` before taking its squarefree kernel g. The small test has period dividing `s B J P` in p. Section 3's centered moment and transfer therefore apply with `A D B J≤Y`. There are only polynomially many prescriptions in U (use A,D,B,J and P). Taking their union proves supply.
+
+**Sharpness.** On `X<p≤2X`, write `V=log X`. Outside `o(π(X))` exceptions each prime has at most `V^{3+ε/4}` solutions by Elsholtz–Tao Thm 1.1 and Markov. Moreover every least denominator of every solution has `O(log V)` distinct prime factors by SCARCITY §2: the least x is at most `3p/4`, hence prime to p, and `2^{ω(x)}≤τ(x)`. There are `≫_ε V^{3+ε/2}/log V` primes `l∈(V^{3+ε/2},2V^{3+ε/2}]`. Thus at least one of the single columns `(1,1,0)` at such primes cannot be met, even allowing both types. Consequently `F(p)≤V^{3+ε}` almost everywhere. Combine `F₂≤F` with the interval supply for α arbitrarily close to 3, using PNT. ∎
