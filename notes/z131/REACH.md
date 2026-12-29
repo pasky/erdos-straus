@@ -6,6 +6,8 @@ Result: An inverse profile transfer, (5), bounds repeated landings at c from a b
 
 Label: (5) PROVED relative to the moment arguments of [MESH](MESH.md) §§3–4 `dd56f954c`, [COSINE](COSINE.md) §4 at `7af65bd99` and their applicable inputs (Dirichlet GRH for the profile counts, Mertens, Stirling, CRT, Bonferroni, Chebyshev's prime upper bound, elementary moments). The two-drop count is PROVED relative also to (A) from [MANY](MANY.md) §§1–6 `889501821`, [INTERSECT](INTERSECT.md) §1 `23d29bcd8` and MESH §1 including their inputs. The three-drop conclusion is **CONDITIONAL on (B)** below, additionally using [COVER](COVER.md) §§1–3 and [CHARGE](../z129/CHARGE.md) §3 at `7af65bd99` and their inputs. These include the sibling adaptations of Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815) proof internals (unrefereed, not audited here), Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), PNT, Erdős–Turán, Cauchy–Davenport, Hensel lifting and reciprocity. No effective onset.
 
+Separate result (§4): PROVED, elementary. For a centered masked operator a one-coordinate row and column bound suffices at bounded register degree. This gives no arithmetic row estimate or determinant comparison by itself.
+
 Scope: At fixed p; a minimum is over both types and all lifts and credits **at a chosen direct level**, never over levels. Exhibited minimizers pay the preceding minimum debt, not all previous credits or their product. Noncompact method; no descent from an arbitrary state, no debt one, no ES conclusion.
 
 Review: none.
@@ -122,3 +124,34 @@ For the last two levels write `(F,a,y)=(bs,g,c)` or `(cj,e,z)`, respectively, an
 In both rows `a|F` is squarefree; `R|y²+4pa` gives integrality by `4F≡1 mod R`. Then `k≡3 mod 4`, `0<k<p`, `x=F V′` with `R V′=p+(F/a)y²`, and `(V′,y)=1` since `y<p`. Thus the displayed credit and debt are exactly F and y. With `Gu²≤p^{.2+o(1)}`, `x/k≤p^{.05+o(1)}`, `k≥p^{.95−o(1)}`, `y≤p^{.05+o(1)}`, both left sides of [CHARGE](../z129/CHARGE.md) §3 (2) are `≤p^{.7+o(1)}`. This proves unrestricted minimality. MESH gives the first two locks. This completes the conditional implication. ∎
 
 **Limits.** With this proof the relevant exponent in a profile-conditional deletion of landing points is `2ℓ−1+log D/w`, asymptotically `.390294…`. One can replace `.405` in (2) by any fixed larger exponent than that threshold on using the growing mesh (and the same `I≤1.80` cutoff). No such saving is supplied by (5) itself. The test only asks for one compatible label at c; even success would not put a divisor in the final tied residue class.
+
+## 4. A single-coordinate Schur test for centered masks
+
+This standalone inequality concerns a possible proof of the analytic input in [SIDESTEP](SIDESTEP.md) `4a6e06976` (H), not the deduction of (5). In particular it avoids summing over **sets** of active primes in the local norm bound. It does not dispose of degree truncation or estimate uncentered means.
+
+Let `K(y,x)` be a finite matrix and let positive Schur weights `a_x,b_y` give row and column bounds H for its absolute values:
+
+    ∑_x |K(y,x)| a_x/b_y ≤ H,        ∑_y |K(y,x)| b_y/a_x ≤ H.
+
+Parallel edges are allowed by summing individually. Let Ω be a finite product of independent probability spaces indexed by r. For each edge set a local observation at each r depending only on `ω_r`, blank outside a hit of probability `≤p_r`. Require for every r and **each fixed value of** `ω_r` the same two Schur bounds with right hand side δ on the edges with a hit there. Write `p_*=max p_r`, `P=∑ p_r`. On each edge take any complex function `U_{yx}` of all its observations with `|U_{yx}|≤1`; it need not factor. The operator with blocks multiplication by
+
+    K(y,x) (U_{yx}−𝔼 U_{yx})
+
+between the corresponding direct sums of `L²(Ω)`, compressed on both sides to product degree at most B, has norm at most
+
+    8 √((δ+H p_*) B · H(P+B)).                                      (8)
+
+Degree is the number of nonconstant factors in the orthogonal tensor decomposition, using constants and their orthogonal complements. Thus a deterministic old-line graph with `H=L^{o(1)}, B=L^{o(1)}, P=O(w), δ+p_*≤L^{-A}` gives saving `L^{-A/2+o(1)}`. The bound assumes the **actual** fixed-coordinate estimates, not their means over arithmetic graphs.
+
+**Proof.** Expose the coordinates in any order. On each edge telescope the centered coefficient into Doob differences `D_r=𝔼(U | ω_{≤r})−𝔼(U | ω_{<r})`. Let `P_r` average over r only, `Q_r=1−P_r`. Then `P_r D_r=0` and
+
+    |D_r| ≤ 2 W_r,     W_r=1_{hit at r}+p_r,
+
+because for the first conditional expectation the dependence on the newly revealed coordinate is constant off the hit. In pairing against input f and output g, write `f_x overline(g_y)` as the sum of `Q_r f_x · overline(g_y)`, `P_r f_x · overline(Q_r g_y)` and `P_r f_x · overline(P_r g_y)`. The last term integrates to zero against `D_r`.
+
+For the first pairing, apply Cauchy over edges, coordinates and ω with weight `|K| W_r` and reciprocal Schur ratios. On the input side the resulting squared sum is
+
+    ∑_{r,x,y} |K(y,x)| (b_y/a_x) 𝔼[W_r |Q_r f_x|²]
+      ≤ (δ+H p_*) ∑_{r,x} ‖Q_r f_x‖² ≤ (δ+H p_*) B ‖f‖².
+
+On the output side, for each edge `𝔼[1_hit |g_y|²]≤2p_r ‖P_r g_y‖²+2‖Q_r g_y‖²`, since `P_r g_y` is independent of the hit at r. Thus the corresponding squared sum with ratio `a_x/b_y` and `g_y` is at most `H(3P+2B)‖g‖²`. The second pairing uses the active estimate on the output instead; on the input side with `P_r f_x` the squared sum is at most `2H P ‖f‖²`. Taking square roots, adding and including the factor 2 proves (8). ∎
