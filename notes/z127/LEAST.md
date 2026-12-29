@@ -10,15 +10,17 @@ Scope: A single prescribed prime. Unbounded exponents in the generated subgroup,
 
 Result (§§5–8): At every sufficiently large prime `p≡1 (8)` there is a linked capped packet with `4x−p ≤ p^{1/(4√e)+ε}` and `log(1+cap) ≪_ε (log log p)^C` simultaneously, C absolute. In the large-least-nonresidue branch, a polynomial-logarithmic digit budget suffices **before** the common odd power. Not a polynomial-logarithmic cap.
 
-Label and scope (§§5–8): PROVED relative to §2's prime inputs, [z85 CAP §§3–6](../z85/CAP.md) including Lemma S and its inputs (Heath-Brown identity, rational-function Weil, primitive multiplicative large sieve, Gallagher (G), PNT), fixed-AP PNT and the small-ℓ fallback [z120 SYNTHETIC §§10–13](../z120/SYNTHETIC.md) with its inputs incl. Linnik and (G). No GRH; no effectivity claim here. Not necessarily the window of §3. No bound of three on the number of root primes in the large-ℓ branch.
+Label and scope (§§5–8): PROVED relative to Burgess, Mertens, Brun–Titchmarsh, quadratic reciprocity, fixed-AP PNT, [z85 CAP](../z85/CAP.md) Lemma S (§§1–3, incl. Heath-Brown identity, rational-function Weil, primitive multiplicative large sieve, Gallagher (G) and PNT) and §4's bad-character count and without-replacement estimate. We re-prove the §6 lift here. Small-ℓ fallbacks: [z120 SYNTHETIC §§10–13 P](../z120/SYNTHETIC.md) with its inputs incl. Linnik and (G), [z81 CAP_ZERO Corollary P](../z81/CAP_ZERO.md) (effective Linnik; Dirichlet suffices for bounded ℓ). No GRH. Treat as ineffective here: no effectivity asserted for the (G)/exceptional-zero inputs via Lemma S and z120 P. Not necessarily the window of §3. No bound of three on the number of root primes in the large-ℓ branch.
 
 Review: §§0–4 at `61a291a9c`, independent cross-model Opus [A](../../data/z127/xreview/REVIEW_LEAST_OPUS.md) `f329ba1c2` and [B](../../data/z127/xreview/REVIEW_LEAST_OPUSB.md) `ad1e72231`, both ACCEPT-WITH-FIXES (applied here, including export proposals). Both checked the deductions line by line, definitions and fallback. A independently checked subgroup closure on 1,113 instances and F1 on 2,155,771 windows; B checked the two-prime recipe at 1,005 primes, odd-index existence through 20,000 and F1 at odd squares `m²`, `m<200`, `k<3000` (ranges as in the reports). Not checks of explicit onsets, priority, §§5–8 or the later edits.
+
+Review (§§5–8 at `d2ee8fbd5`): independent cross-model Opus [C](../../data/z127/xreview/REVIEW_LEAST_OPUSC.md) `43b8ad8a5`, [D](../../data/z127/xreview/REVIEW_LEAST_OPUSD.md) `f3402498b`, [E](../../data/z127/xreview/REVIEW_LEAST_OPUSE.md) `369a13b20`, all ACCEPT-WITH-FIXES (applied here). All checked §§5–8 line by line. C and D also checked §2's mass argument; D checked §§1–3, z81 P and the z85 §4 and z120 P interfaces. Independent algebra checks: C 109 large and 26 small instances (6 exact fraction checks), D 7 exact toy packets, E 12 toy sign/valuation checks and a separate diameter BFS. These checks do not test the asymptotics. No independent re-audit of z85 §§1–3 or z120 P internals, onsets, external priority or later edits.
 
 Triage: RECORD
 
 STATUS delta: §1D pointwise breaks: replace only the unconditional `0.1855/0.1862` p-exponents by `K_gen ≤ K_sub ≪_ε p^{1/(4√e)+ε}` effectively at primes `p≡1 (4)`, even an odd-index subgroup at some such window (not necessarily the first). This reaches the Burgess least-nonresidue exponent. `notes/z127/LEAST.md` §§1–3, rel. effective Burgess, Mertens, BT, effective Linnik, QR, CRTWIND L4/Dirichlet; Opus A/B line by line; external priority unchecked. Retain the GRH `log²p` clause, “not a bound on g”, and z116 REMDESC's ℓ-form bounds `ℓ^{1+(53/36)θ+ε}`, `ℓ^{1+(3/2)θ+ε}` respectively, compact-II launch and §21 packet items with their own inputs. Likewise at FRONTIER export (grep `0.1855`, `0.1862` and z81 update).
 
-STATUS delta (§§5–8, absent a stronger result): §1B capped relaxation: at every large `p≡1 (8)`, `log(1+cap) ≪_ε (log log p)^C` simultaneously with `4x−p ≤ p^{1/(4√e)+ε}`; no restriction to three root primes. Keep z120 P for its Q dependence and support control.
+STATUS delta (§§5–8): merge into the existing §1B z120 capped-relaxation row, not a new row. At every large `p≡1 (8)`, `log(1+cap) ≪_ε (log log p)^C` simultaneously with `4x−p ≤ p^{1/(4√e)+ε}`, hence `x=p/4+O(p^{θ+ε})` (LEAST §§5–8, inputs above; no GRH, no effectivity, root support not bounded here). No cap-only improvement over z85 A/B or z120 P. In STATUS §0 scope “shift need not be ≤2p” to z120 P's prescribed Q and ≤3 root primes. Retain z116 §21 (16)'s ℓ-dependent trade at export; only its p-form is superseded.
 
 ## 1. Target and idea
 
@@ -77,54 +79,56 @@ This is not a finite adaptive honest-reply tree of [z126 WILD3 §5](../z126/WILD
 
 ## 5. Bounding the extra copies at one short window
 
-**Theorem.** For any fixed `0<ε<.01`, at each sufficiently large prime `p≡1 (8)` there are positive integers x,Y and a positive rational Z such that
+**Theorem.** For any fixed `0<ε<.01`, at each sufficiently large prime `p≡1 (8)` there are positive integers x,Y and a positive rational Z₃ such that
 
-    4/p = 1/x + 1/Y + 1/Z,        0 < k = 4x−p ≤ p^{θ+ε},
-    den Z = r²,    (r,2p)=1,      rad r | Y,
+    4/p = 1/x + 1/Y + 1/Z₃,       0 < k = 4x−p ≤ p^{θ+ε},
+    den Z₃ = r²,    (r,2p)=1,     rad r | Y,
     log(1+cap) ≪_ε (log log p)^C,    cap = max_l v_l(r),              (3)
 
-where `den` uses lowest terms, l runs over primes and C is absolute. For an absolute `κ>0` and `ℓ>p^κ`, we can take `k=qS` squarefree with q a negative prime in §2's range, `S≤p^{ε/2}` supported on primes `3 mod 4` below a fixed power of `log p`, and `k≡3 mod 8`. Indeed such q have reciprocal sum `≫_ε 1`.
+where `den` uses lowest terms, l runs over primes and C is absolute. For an absolute `κ′>0` and `ℓ>p^{κ′}`, we can take `k=qS` squarefree with q a negative prime in `(p^{κ′},y]`, `S≤p^{ε/2}` supported on primes `3 mod 4` below a fixed power of `log p`, and `k≡3 mod 8`. The eligible q after §7's discards have reciprocal sum `≫_ε 1`.
 
-**Comparison.** [z120 SYNTHETIC P](../z120/SYNTHETIC.md) takes a prescribed prime nonresidue Q and controls the root support, but its shift bound `Q^M` need not place the shift within the ES search. We retain that result in the small-ℓ branch. At large ℓ we instead use [z85 CAP B](../z85/CAP.md), modifying its correction basis and its use of minimality: q now varies, and `q` outside a sparse exceptional set suffices for the correction. This allows us to make `log S / log p` arbitrarily small at the same time as keeping the fast log-cap bound, without GRH. The key budget at q (§7) uses the **number of collision pairs**, not absence of short relations as in [z116 REMDESC §21.4](../z116/REMDESC.md); diameter is applied in the generated subgroup, not automatically in all the squares.
+**Comparison.** The gain is the unconditional simultaneous window `x=p/4+O(p^{θ+ε})`, not the cap alone. [z85 CAP A](../z85/CAP.md) at a prime already has this log-cap scale with a prime-power root (or 1) and shift `p^{O(1)}`. CAP B at hard primes uses the smaller scale `log log ℓ`, but its unconditional shift has logarithm `O((log ℓ)²/log log ℓ)` as ℓ grows; under Dirichlet GRH it already gives a shift polynomial in ℓ, hence polylogarithmic in p. [z120 SYNTHETIC P](../z120/SYNTHETIC.md) takes a prescribed prime nonresidue Q and ≤3 root primes, but its shift `≤Q^{M₀}` need not be in the ES range. [z116 REMDESC §21 (16)](../z116/REMDESC.md) gives shift `≪_ε ℓ^{1+3θ+ε}` with cap `≪_ε ℓ^{1+2θ+ε}`. We improve the p-form obtained by Burgess, not those ℓ-dependent powers.
 
-**Small ℓ.** Fix `κ<θ` so small that `κ M<θ/2` for the absolute exponent M of SYNTHETIC P. If `ℓ≤p^κ` and ℓ exceeds its absolute threshold, use that theorem at `Q=ℓ`. For bounded ℓ use [z81 CAP_ZERO Corollary P](../z81/CAP_ZERO.md): both the least prime in its progression modulo `4ℓ` and the optional cyclotomic factor there are bounded in terms of ℓ alone. Henceforth `ℓ>p^κ`. In particular **every** prime in the polylogarithmic alphabets below is a square at p.
+We use z120 P at small ℓ. At large ℓ we modify z85 B's correction basis and use of minimality: q varies, with two sign discards costing at most half the available negative reciprocal mass, then a collision discard of mass `o(1)`. This makes `log S / log p` arbitrarily small while keeping the log-cap bound, without GRH. The key budget at q (§7) uses the **number of collision pairs**, not absence of short relations as in REMDESC §21.4. We apply the [z84 CAP_TO_ZERO §6](../z84/CAP_TO_ZERO.md) diameter step in the generated subgroup, not automatically in all the squares.
+
+**Small ℓ.** Fix `0<κ′<θ` so small that `κ′ M₀<θ/2` for the absolute exponent `M₀` of SYNTHETIC P. If `ℓ≤p^{κ′}` and ℓ exceeds its absolute threshold, use that theorem at `Q=ℓ`. For bounded ℓ use [z81 CAP_ZERO Corollary P](../z81/CAP_ZERO.md): both the least prime in its progression modulo `4ℓ` and the optional cyclotomic factor there are bounded in terms of ℓ alone. Henceforth `ℓ>p^{κ′}` and §2 is used with `κ=κ′`, not §3's choice. In particular **every** prime in the polylogarithmic alphabets below is a square at p.
 
 ## 6. A bank of small primes chosen before q
 
-Set `U=log p`. Use [z85 CAP Lemma S and §§4–6](../z85/CAP.md) at `X=⌊U^A⌋`, with its `0<γ<.01`, `ρ=γ/100`, and fixed `A>10⁴/γ`. Thus a pool `𝒯` of `≥X^{.5+γ}` primes in `(X,2X]` of a single class `τ∈{3,7} mod 8` has a common odd multiple T of their `(t−1)/2`, with `3|T` and `log T ≪ (log X)^C` (enlarge the absolute C as needed). Call a nonprincipal primitive character bad if its absolute mean on `𝒯` exceeds `X^{−ρ}`. The §4 primitive large-sieve bound is `≪ Z^{1−γ}` bad characters of conductors in `[Z,2Z]` for `X^{100/γ}≤Z≤exp(U³)`.
+Set `U=log p`. Use [z85 CAP Lemma S and §4](../z85/CAP.md) at `X=⌊U^A⌋`, with its `0<γ<.01`, `ρ=γ/100`, and fixed `A>10⁴/γ`. Thus a pool `𝒯` of `≥X^{.5+γ}` primes in `(X,2X]` of a single class `τ∈{3,7} mod 8` has a common odd multiple T₁ of their `(t−1)/2`, with `3|T₁` and `log T₁ ≪ (log X)^C` (enlarge the absolute C as needed). Call a nonprincipal primitive character bad if its absolute mean on `𝒯` exceeds `X^{−ρ}`. The §4 primitive large-sieve bound is `≪ L₀^{1−γ}` bad characters of conductors in `[L₀,2L₀]` for `X^{100/γ}≤L₀≤exp(U³)`.
 
-Fix absolute `B>2000/γ`, `E>200B/γ`, let `V₁=X^B, V₂=X^E`, and take
+Fix absolute integers `β>2000/γ`, `E>200β/γ`, let `V₁=X^β, V₂=X^E`, and take
 
     δ = ερ/(100 AE),     n=⌊δ U/log U⌋.
 
-Choose a sufficiently large **constant** number J of distinct primes b in `(V₁/2,V₁]`, `b≡1 (4)`, nonsquare mod 3 and 7, with no bad character of conductor b. This follows by fixed-AP PNT and the bad count. For each b, fix n distinct primes `v_i∈(V₂/2,V₂]` with `D=∏v_i` such that no bad conductor involving a `v_i` divides `b²D`. Here and below D can depend on b, **not q**. As in CAP §5, draw n independent uniform primes in this interval. Repeats have probability `o(1)`. With distinct draws, a bad conductor using j of them is at most `b²V₂^j`. Summing the dyadic bound from `V₂/2` gives `≪(b²V₂^j)^{1−γ}` candidates, each costing at most `(O(n log V₂/V₂))^j` by assigning its j prime factors to slots. The sum for `1≤j≤n` is `o(1)` since `b²≤V₂^{γ/100}` and `n log V₂≤V₂^{γ/4}` eventually. All conductors tested lie within the quoted range. In particular
+Choose the constants J₁ and `n₀` large enough in that order for the two bounds in §7. The order of choices is `ε,κ′ → J₁ → n₀ → p`. Take J₁ distinct primes b in `(V₁/2,V₁]`, `b≡1 (4)`, nonsquare mod 3 and 7, with no bad character of conductor b. This follows by fixed-AP PNT and the bad count. For each b, fix n distinct primes `v_i∈(V₂/2,V₂]` with `D₁=∏v_i` such that no bad conductor involving a `v_i` divides `b²D₁`. Here and below D₁ can depend on b, **not q**. As in CAP §5, draw n independent uniform primes in this interval. Repeats have probability `o(1)`. With distinct draws, a bad conductor using j of them is at most `b²V₂^j`. Summing the dyadic bound from `V₂/2` gives `≪(b²V₂^j)^{1−γ}` candidates, each costing at most `(O(n log V₂/V₂))^j` by assigning its j prime factors to slots. The sum for `1≤j≤n` is `o(1)` since `b²≤V₂^{γ/100}` and `n log V₂≤V₂^{γ/4}` eventually. All conductors tested lie within the quoted range. In particular
 
-    log(b²D) ≤ (δ AE + o(1)) U.                                    (4)
+    log(b²D₁) ≤ (δ AE + o(1)) U.                                    (4)
 
-We record the exact z85 §6 consequence needed here. Whenever `p^κ<q≤y` is a negative prime and
+We adapt and prove the z85 §6 lift. Whenever `p^{κ′}<q≤y` is a negative prime and
 
     (b/q)=−(−1/q),                                                  (5)
 
 there is a squarefree S made of pool primes and possibly one of 3,7 with
 
     (b/t)=−1 for each prime t|S,       qS≡3 (8),
-    b∥x=(p+qS)/4,                      D|x,        S≤p^{ε/2}.          (6)
+    b∥x=(p+qS)/4,                      D₁|x,        S≤p^{ε/2}.          (6)
 
-Here are details to specify the constants and sign dependence. Keep the pool primes with `η(t)=(t/b)=−1`, at least `.45|𝒯|` by the mean bound. For `j=⌊(2 log b−1)/log(2X)⌋` there are more than b distinct j-subset products, all below `b²`: use `(.45|𝒯|/j)^j>b` from `b> X^{1000/γ}` and `j=O_B(1)`. Reserve two, `F₁,F₂`, equal mod b and different mod `b²`; remove their union from the pool. Let `ν∈{0,1}` satisfy `(-1)^ν=(b/q)`. Thus `qτ^ν≡3 (4)`. If `qτ^ν≡3 (8)` put `u=1`; else take `u∈{3,7}` in class `5τ mod 8`. In the latter case `(b/u)=−1` as required.
+Here are details to specify the constants and sign dependence. Keep the pool primes with `η(t)=(t/b)=−1`, at least `.45|𝒯|` by the mean bound. Put `j=⌊(2 log b−1)/log(2X)⌋`. Since `X^β/2<b≤X^β` and β is an integer, `j≥2β−1` for large X. There are more than b distinct j-subset products: `(.45|𝒯|/j)^j>b` by `(2β−1)(.5+γ)>β` and `j=O_β(1)`. Each is at most `(2X)^j<b²`. By pigeonhole choose two `F₁,F₂` equal mod b; as distinct positive integers below `b²` they differ mod `b²`. Remove their union from the pool. Let `ν∈{0,1}` satisfy `(-1)^ν=(b/q)`. Thus `qτ^ν≡3 (4)`. If `qτ^ν≡3 (8)` put `u=1`; else take `u∈{3,7}` in class `5τ mod 8`. In the latter case `(b/u)=−1` as required.
 
-For `j′` the first integer above `8 log(b²D)/(ρ log X)` with `j′+j+[u≠1]≡ν (2)`, let Z be a uniform j′-subset product of the remaining pool. Then `uF_i Z` has the prescribed mod-8 digit. The desired digit `−p/q mod b` has sign `(b/q)` under η by `b≡1 (4)` and `b<ℓ`. As in CAP §§4,6, the characters mod b other than `1,η`, and all characters mod `b²D` nonprincipal on D, have relative mean `≤4X^{−ρ}` on the remaining pool: apply the bounds before the cut to the character and its η twist, removing `O_B(1)` terms. No pool prime divides `bD`. The without-replacement estimate of CAP §4 therefore bounds their absolute means at Z by `X^{−ρ j′/2}≤(b²D)^{−4}` (`j′≤U³`). By character inversion `Z≡−p/(quF₁) mod b` has probability at least `1/φ(b)` (the two unbounded terms both contribute 1 before normalization). Fix a lift mod `b²` of probability `≥1/(bφ(b))`. One choice `F∈{F₁,F₂}` ensures `uFZ≢−p/q mod b²` there. Its joint probability with any prescribed D-digit for Z is the lift probability divided by `φ(D)` up to error `(b²D)^{−4}`, by inversion keeping the entire `b²` marginal. This is positive. Take `Z≡−p/(quF) mod D`. Then `S=uFZ` works; by (4),
+For `j′` the first integer above `8 log(b²D₁)/(ρ log X)` with `j′+j+[u≠1]≡ν (2)`, let Zₛ be a uniform j′-subset product of the remaining pool. Then `uF_i Zₛ` has the prescribed mod-8 digit. The desired digit `−p/q mod b` has sign `(b/q)` under η by `b≡1 (4)` and `b<ℓ`. As in CAP §§4,6, the characters mod b other than `1,η`, and all characters mod `b²D₁` nonprincipal on D₁, have relative mean `≤4X^{−ρ}` on the remaining pool: apply the bounds before the cut to the character and its η twist, removing `O_β(1)` terms. No pool prime divides `bD₁`. The without-replacement estimate of CAP §4 therefore bounds their absolute means at Zₛ by `X^{−ρ j′/2}≤(b²D₁)^{−4}` (`j′≤U³`). By character inversion `Zₛ≡−p/(quF₁) mod b` has probability at least `1/φ(b)` (the two unbounded terms both contribute 1 before normalization). Fix a lift mod `b²` of probability `≥1/(bφ(b))`. One choice `F∈{F₁,F₂}` ensures `uFZₛ≢−p/q mod b²` there. Its joint probability with any prescribed D₁-digit for Zₛ is the lift probability divided by `φ(D₁)` up to error `(b²D₁)^{−4}`, by inversion keeping the entire `b²` marginal. This is positive. Take `Zₛ≡−p/(quF) mod D₁`. Then `S=uFZₛ` works; by (4),
 
     log S ≤ log 7 + (j+j′)log(2X) ≤ (8δ AE/ρ+o(1)) U < εU/2.
 
 ## 7. A short correction at q
 
-In the interval `(p^κ,y]` the negative primes have reciprocal sum bounded below by §2. Choose J in §6 sufficiently large that the failure of (5) for every b costs less than a quarter of that lower bound: for either q mod 4 this fixes the Legendre sign at every b, so use Brun–Titchmarsh as in §2 with modulus `4∏b` (polylogarithmic in p). Also discard q at which, for some b, all its `v_i` are squares. For each b use a sufficiently large **constant** number of the first `v_i` with the same argument (again a polylogarithmic modulus), then sum over the J choices to lose less than another quarter.
+In the interval `(p^{κ′},y]` the negative primes have reciprocal sum bounded below by a positive constant from §2. Failure of (5) for every b costs `O_{κ′}(2^{−J₁})` in reciprocal mass: for either q mod 4 this fixes the Legendre sign at every b, so use Brun–Titchmarsh as in §2 with modulus `4∏b` (polylogarithmic in p). Also discard q at which, for some b, the first `n₀` primes `v_i` are all squares (`n≥n₀` eventually). The same argument with a polylogarithmic modulus at each b costs `O_{κ′}(J₁·2^{−n₀})` in total. The constants in §6 are taken so each loss is less than a quarter of the lower bound.
 
-For each b take its fixed `v_i` and a dyad `(Q,2Q]` in §2's range, truncating the last if needed. Put `R=⌈Q^{1/n}⌉`, `N=R^n≥Q`. For each prime q on the dyad let `C_q` count the **ordered pairs** of vectors in `{0,…,R−1}^n` giving equal products `∏v_i^{2d_i}` mod q. For each off-diagonal pair the nonzero integer difference has log absolute value `≤2R log D`, hence `O_κ(R)` prime divisors above Q. Thus
+For each b take its fixed `v_i` and a dyad `(Q₁,2Q₁]` in §2's range, truncating the last if needed. Put `R=⌈Q₁^{1/n}⌉`, `N=R^n≥Q₁`. For each prime q on the dyad let `C_q` count the **ordered pairs** of vectors in `{0,…,R−1}^n` giving equal products `∏v_i^{2d_i}` mod q. For each off-diagonal pair the nonzero integer difference has log absolute value `≤2R log D₁`, hence `O_{κ′}(R)` prime divisors above Q₁. Thus
 
-    Σ_q C_q ≪_κ Q N + R N² ≪_κ R N².
+    Σ_q C_q ≪_{κ′} Q₁ N + R N² ≪_{κ′} R N².
 
-Outside `O_κ(Q/U³)` primes this yields `C_q≤R U³ N²/Q`. By Cauchy the image has size at least `Q/(R U³)`. The exceptions have reciprocal mass `o(1)` over the `O(U)` dyads and all J choices of b. Hence after the discards there are still negative primes q of reciprocal mass `≫_ε 1`; take any one and choose an eligible b, getting S and x by (6).
+Outside `O_{κ′}(Q₁/U³)` primes this yields `C_q≤R U³ N²/Q₁`. By Cauchy the image has size at least `Q₁/(R U³)`. The exceptions have reciprocal mass `o(1)` over the `O(U)` dyads and all J₁ choices of b. Hence after the discards there are still negative primes q of reciprocal mass `≫_ε 1`; take any one and choose an eligible b, getting S and x by (6).
 
 Let W be the squarefree kernel (odd valuation part) of `x/b`. Then `b∤W` and all prime factors of W are odd by (6). In Legendre notation
 
@@ -132,7 +136,7 @@ Let W be the squarefree kernel (odd valuation part) of `x/b`. Then `b∤W` and a
 
 Indeed `4x≡p` at each component and `(p/q)=−1`, `(p/t)=1` by `t<ℓ`; use (5) and (6). In `𝔽_q^×` let A₀ be generated by W and the `v_i`. It has odd index since some `v_i` is a nonsquare. Thus it contains `−1`, and `−1/W` belongs to `A₀²`: it is a square by (7), and squaring is bijective on the quotient by A₀.
 
-Use the symmetric cube of radius R on the generators `W²,v_i²` of `A₀²`. Its size is at least `Q/(R U³)` by the pair count. The Cayley graph with this cube as step set has diameter `≤6 R U³`: the radius-one balls every three vertices on a shortest path are disjoint, and the graph has at most `2Q` vertices. Hence the symmetric exponent box of radius `⌈6R² U³⌉` covers `A₀²`. Translating the box by this same amount in every coordinate preserves coverage. In particular, with `J₀=2⌈6R² U³⌉`, some `0≤d_i≤J₀` give
+Apply the [z84 CAP_TO_ZERO §6](../z84/CAP_TO_ZERO.md) diameter argument to the symmetric `(n+1)`-dimensional cube of radius R on the generators `W²,v_i²` of `A₀²`. Its image contains the `v_i`-only cube from the pair count and so has size at least `Q₁/(R U³)`. W depends on q but enters only now as an extra generator. The Cayley graph with this cube as step set has diameter `≤6 R U³`: the radius-one balls every three vertices on a shortest path are disjoint, and `|A₀²|≤(q−1)/2<Q₁`. Hence the symmetric exponent box of radius `⌈6R² U³⌉` covers `A₀²`. Translating the box by this same amount in every coordinate preserves coverage. In particular, with `J₀=2⌈6R² U³⌉`, some `0≤d_i≤J₀` give
 
     A₁ = W^{1+2d₀} ∏ v_i^{2d_i} ≡ −1 mod q.                         (8)
 
@@ -140,14 +144,14 @@ This works with `R≤2U^{2/δ}` for large p, so `J₀≪U^{3+4/δ}`. No large-si
 
 ## 8. The common power and what remains
 
-Set `w=A₁^T`. At q it is `−1` by oddness of T. At each `t|S` prime the sign in (7) persists at A₁, and `T` is an odd multiple of `(t−1)/2`, including for the optional 3 or 7. Thus `qS|1+w`, since `qS` is squarefree. Take
+Set `w=A₁^{T₁}`. At q it is `−1` by oddness of T₁. At each `t|S` prime the sign in (7) persists at A₁, and `T₁` is an odd multiple of `(t−1)/2`, including for the optional 3 or 7. Thus `qS|1+w`, since `qS` is squarefree. Take
 
-    k=qS,       Y=p x(1+w)/k,       Z=Y/w.
+    k=qS,       Y=p x(1+w)/k,       Z₃=Y/w.
 
-This gives the identity in (3). Every prime l of w divides x, not `pk`, and has `v_l(Y)=v_l(x)` and `v_l(w)≡v_l(x) (2)` by (6) and the definition of W. Thus the positive excess is even, giving precisely the required square denominator and linkage. Even allowing overlap of W with D, `v_l(w)≤(1+4J₀)T`, so
+This gives the identity in (3). Every prime l of w divides x, not `pk`, and has `v_l(Y)=v_l(x)` and `v_l(w)≡v_l(x) (2)` by (6) and the definition of W. Thus the positive excess is even, giving precisely the required square denominator and linkage. Even allowing overlap of W with D₁, `v_l(w)≤(1+4J₀)T₁`, so
 
-    cap ≤ (1+4J₀)T/2,       log(1+cap) ≪_ε (log log p)^C.
+    cap ≤ (1+4J₀)T₁/2,       log(1+cap) ≪_ε (log log p)^C.
 
 This proves (3). All averaging in §§6–7 is over auxiliary choices at the prescribed p. The screens of §4 persist: the prime-field negative supply does not extend to odd squares or general composites, `4x=p+k≡4 (8)` in (6) precludes the numerator-eight first denominator at this k, and there is no integral restricted-line conclusion. Neither an odd minimum nor reachability in a winding graph is used.
 
-**Next test.** At the very same window, the target need only be corrected on the S components after (8); `−A₁ mod S` has order dividing T. Replacing the common power by a second short correction that is trivial at q would remove the large cost T. Even that would leave the powers in (8) overspent. For actual Type II, try instead the narrower question whether some such prefix admits a divisor `a|x` with `a≡−1 mod q` for which the subset-product choice in §6 can enforce `S|1+a` too. This last question links a moving divisor of x back to the choice of S; the lemma on unconditioned subsets says nothing of this kind. No lower bound on ES solutions follows.
+**Next test.** At the very same window, the target need only be corrected on the S components after (8); `−A₁ mod S` has order dividing T₁. Replacing the common power by a second short correction that is trivial at q would remove the large cost T₁. Even that would leave the powers in (8) overspent. For actual Type II, try instead the narrower question whether some such prefix admits a divisor `a|x` with `a≡−1 mod q` for which the subset-product choice in §6 can enforce `S|1+a` too. This last question links a moving divisor of x back to the choice of S; the lemma on unconditioned subsets says nothing of this kind. No lower bound on ES solutions follows.
