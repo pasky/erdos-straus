@@ -2,17 +2,17 @@
 
 ## §0
 
-Result: At primes `p≡1 (4)`, for **any odd prime nonresidue q**, uniformly as `q→∞`, the least negative HJ length is at most `(40/π²) log q log log q`. More precisely, the proof gives a limsup at most `6·6.659/π²`. The input of GRH is used on **auxiliary characters of conductor polynomial in q**, not to bound q. A separate short-list concentration lemma (§2) is unconditional.
+Result: At primes `p≡1 (4)`, for **any odd prime nonresidue q**, uniformly as `q→∞`, the least negative HJ length is at most `(40/π²) log q log log q`. More precisely, the proof gives a limsup at most `6·6.659/π²`. The input of GRH is used on **auxiliary characters of conductor polynomial in q**, not to bound q. **Without GRH** the same result holds for `q≥(log p)^17` (§5). A separate short-list concentration lemma (§2) is unconditional.
 
 Label: PROVED relative to Dirichlet GRH (Lean-checked, unrefereed status as reported in [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md)), the classical GRH explicit formula, Mertens, Weil–Estermann, rational-function Weil over prime fields, the divisor bound, Erdős–Turán discrepancy, quadratic reciprocity and the classical metrical continued fraction facts specified in §2, Aistleitner–Borda–Hauke (ABH) Thms 1,6 and Barkan–Hickerson as cited in [ZAREMBA_TRANSFER](../../ZAREMBA_TRANSFER.md), and the elementary arguments of [z93 GLUE §§9–10](../z93/GLUE.md) and [z86 WILD §2](../z86/WILD.md). No use of either pointwise Zaremba preprint.
 
-Scope: Comparison only to `165/(4π²)` without GRH in GLUE §11. No improvement of its p-only bounds, no unconditional improvement claimed for the q-bound, no external priority claim. No proof of length three or ordinary ES.
+Scope: Comparison only to `165/(4π²)` without GRH in GLUE §11. No improvement of its p-only bounds, no unconditional improvement claimed over the entire q range, no external priority claim. No proof of length three or ordinary ES.
 
 Review: none
 
-Triage: RECORD (relative to Dirichlet GRH, review owed)
+Triage: RECORD (review owed)
 
-STATUS delta: In §1B negative CF length, after the `165/(4π²)` clause: “`40/π²` rel. also to Dirichlet GRH for auxiliary characters (z128 WILD §§1–4, using ABH, Weil, metrical CF and z93 §9 instead of Katz–Deligne).”
+STATUS delta: In §1B negative CF length, after the `165/(4π²)` clause: “`40/π²` for `q≥(log p)^17`, also for arbitrary q rel. to Dirichlet GRH for auxiliary characters (z128 WILD §§1–5, using ABH, Weil, metrical CF and z93 §9 instead of Katz–Deligne).”
 
 |Screen|Check|
 |---|---|
@@ -155,3 +155,7 @@ For this pair take `X′=−p/Y mod X`, `Y′=−p/X mod Y`. By inversion these 
 Taking ε small gives the contradiction and proves the result. ∎
 
 **Gap to ordinary ES.** Even simultaneous low *total* costs need not make either residue in (10)–(11) equal to 1. At this cut, length three would require `X′=Y′=1`, exactly `X|p+Y` and `Y|p+X`. With the opposite signs that would give ES by [DEDEKIND_ES §4](../../DEDEKIND_ES.md) at the hard primes. The screening argument genuinely uses that all cheaper negative words would have to be absent in its contradiction, but the cheap prefixes it excludes cost order `W(q)`, not three. A next test is whether the separation-screen argument can be run on a much thinner family already satisfying **one** of these equalities; the angular estimate (4) does not give a saving relative to such a family. No transfer from the long words to an actual divisor-class hit is established.
+
+## 5. Removing GRH when `q≥(log p)^17`
+
+In this range `log p≤q^{1/17}`. In §3 simply exclude from r the prime divisors of `p B−q A` for the `≤1/τ` heavy slopes. Each difference is nonzero by the size of p, and these primes in (5) have total reciprocal mass `O_τ(q^{1/17−.060})=o(1)` by taking logs. In §4, for each z admitting a slope, likewise exclude from D the prime divisors of the nonzero `p B−r A`; this costs `O(q^{1/17−.51})=o(1)` uniformly. Mertens and (6) alone now supply the primes, and the same common-multiplier exclusions, light-slope bound and proof apply. No GRH or character distribution in an auxiliary progression is used here. On the other hand, when allowing GRH, GLUE §9's p-only `log₂ p log₃ p` estimate may already be better numerically than our q-bound; the point of retaining q as the scale is when q is especially small compared with `log p`.
