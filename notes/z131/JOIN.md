@@ -17,7 +17,7 @@ STATUS delta: none.
 |Screen|Where|
 |---|---|
 |F1 odd squares|The split prime t in class 3 mod 4 and `s≡7 mod 8` dividing `9p+1` both exclude unit squares.|
-|F2 numerator eight|`F+1` must be a multiple of `4·9`, no extra 2 required. No claim for 131,241.|
+|F2 numerator eight|(1) needs `4av`, not `8av`; the example classes happen even to give `72∣F+1`. The supply averages over large primes, with no prediction at 131,241.|
 |F3 composites|Prime p used for character sums, locks, gcds and the face tests. No prediction at 4545.|
 |F4 restricted|An explicit II2 subfamily, no universal claim even on that line or at 409,2521,3361.|
 
@@ -102,17 +102,17 @@ The remaining event for a trial `(q,l,c)` is
 
     4p≡−b² mod q,       8p≡−c² mod l.                               (5)
 
-Here q does not divide b: otherwise `b/q<r/16` (using the bands, `b≤(7X+1)/4`), so for each b discard the at most `O(1)` such q by the divisor bound on the number of large prime factors. Likewise discard `l|c`, at most `O(1)` c **per l** since c runs over a single class mod s in length less than sl. Also discard `q|9b²−4` or `l|9c²−8`, at the same costs. Thus no successful trial has `ql` sharing a prime with `9p+1`.
+For each b discard `q|b`, at most `O(1)` such q by the size of their product. Likewise discard `l|c`, at most `O(1)` c **per l** since c runs over a single class mod s in length less than sl. Also discard `q|9b²−4` or `l|9c²−8`, at the same costs. Thus no successful trial has `ql` sharing a prime with `9p+1`.
 
 Use the model of independent uniform nonzero p-digits at q,l. Each event costs `1/((q−1)(l−1))≍rs/X²`. This reproduces the first and second moments of the trial count with relative errors `O(P^−.25)` by GRH: incompatible prescriptions are impossible, and any compatible joint modulus including `840rst` is `≤P^(.203+o(1))`. Indeed up to modulus `P^.22` the usual `O(√P L²)` log-weight error and partial summation give this relative error even for individual classes. All probabilities below are on primes in the conditioned progression.
 
-The mean M has `M≍QJKrs/X²≥P^(.048−o(1))`. To bound the model second moment, pairs with disjoint primes contribute at most the squared model mean. For each l, the c-events at l are disjoint: two distinct candidates cannot coincide or be opposite modulo l, since their difference is a multiple of s and smaller than sl, and for opposition there are at most two candidates per l-digit (use this latter bound instead of disjointness). At fixed q each q-digit likewise permits at most two b since they lie in one class mod r over length less than rq. Thus with just q shared, after fixing a successful trial, only `O(1)` possible other l remain and their sum of conditional c-event probabilities is `O(1)` per l. With just l shared there are `O(1)` possible c and the other q-events cost `O(Qr/X)=O(1)` in sum. With both shared the conditional count is bounded too. These contributions are `O(M)`, so the relative variance on the actual primes is `O(1/M+P^−.25)`.
+The mean M has `M≍QJKrs/X²≥P^(.048−o(1))`. To bound the model second moment, pairs with disjoint primes contribute at most the squared model mean. At fixed l each l-digit permits at most two c: at most two residues solve the quadratic, and the candidates are distinct modulo l since their differences are multiples of s and smaller in magnitude than sl. At fixed q each q-digit likewise permits at most two b since they lie in one class mod r over length less than rq. Thus with just q shared, after fixing a successful trial, only `O(1)` possible other l remain and their sum of conditional c-event probabilities is `O(1)` per l. With just l shared there are `O(1)` possible c and the other q-events cost `O(Qr/X)=O(1)` in sum. With both shared the conditional count is bounded too. These contributions are `O(M)`, so the relative variance on the actual primes is `O(1/M+P^−.25)`.
 
 The old faces of `q,m,n` remove `O(L⁶)` successes on the good primes of §3. For each q at most two b and then at most two c work. For each l, b fixes q up to `O(1)` possibilities since `q|4p+b²` and `q≥P^.049`; again at most two c. The same multiplicities apply for m and n respectively. We handle t and the exceptional-set bookkeeping after (4).
 
 ## 5. No large denominator retained
 
-Take `0<η<min(.001,ε/20)`. We can discard trials with `gcd(D,Hb)>P^η` at negligible relative cost `P^(-η/2+o(1))` in M. Indeed if `d|D` exceeds `P^(η/2)`, `d|H` costs one additional class of q mod d (`d` necessarily coprime to `4t rad C` for odd d, and C odd; at 2 take the class mod 4d instead). Here `(D,rs)=1`, `(H,C)=1` and `t∤9p+1`, the last condition not excluding `t|D`; we will restrict t to those prime to D. The elementary interval count in the resulting progression costs proportion `≪L^{O(1)}(1/d+r/X)` among q, since `D≤P^.002`. For `d|b` the class is `sl≡−1 mod 4d` in addition to the l progression, costing `≪L(1/d+rs/X)` (at 2 there is at most an extra constant). Sum over `P^{o(1)}` divisors. We also take t so `(D,t)=1` throughout this section.
+Take `0<η<min(.001,ε/20)` and require `(t,D)=1` throughout this section. We can discard trials with `gcd(D,Hb)>P^η` at negligible relative cost `P^(-η/2+o(1))` in M. Indeed if `d|D` exceeds `P^(η/2)`, `d|H` costs one additional class of q mod d (`d` necessarily coprime to `4t rad C` for odd d, and C odd; at 2 take the class mod 4d instead). Here `(D,rs)=1` and `(H,C)=1`. The elementary interval count in the resulting progression costs proportion `≪L^{O(1)}(1/d+r/X)` among q, since `D≤P^.002`. For `d|b` the class is `sl≡−1 mod 4d` in addition to the l progression, costing `≪L(1/d+rs/X)` (at 2 there is at most an extra constant). Sum over `P^{o(1)}` divisors.
 
 For a remaining trial condition also on (5). For `A=x₀,I,V` respectively,
 
