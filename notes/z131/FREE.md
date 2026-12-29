@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At almost all debts in the COSINE supply (as a set, not counting paths), reusing a sufficiently large factor of either `q` or `k₂` cannot pay c cheaply, by either type. Even an **unlinked** debt-one lift is excluded on levels sharing more than `p^(.85+ε)` with either of two larger integers. Short next complementary labels have only small overlap with the dual polynomial.
+Result: At almost all debts in the COSINE supply (as a set, not counting paths), reusing a sufficiently large factor of either `q` or `k₂` cannot pay c cheaply, by either type. Even an **unlinked** debt-one lift is excluded on levels sharing more than `p^(.85+ε)` with either of two larger integers. Short next complementary labels have only small overlap with the dual polynomial. Even without requiring any common factor, projective changes of its binary form of height below `p^(1/60−ε)` cannot make a third strict transfer (§6).
 
 Label: PROVED, elementary relative to [COSINE](COSINE.md) §1 `51ae2e9cb` and its inputs (including Dirichlet GRH and Hughes as adapted there, unrefereed), and the elementary divisor bound. No numerical onset. The algebra is a common-divisor version of [CHARGE](../z129/CHARGE.md) §3, [ONE](ONE.md) §1 `c32a71246` and [BACK](BACK.md) §1 `6cf3a9682`. The director independently suggested the `k₂` common-divisor test.
 
@@ -127,4 +127,40 @@ Finally if 3 fails, use the third regime of §2 since `k₂|K`. Hence `k|K` and 
 
 Thus `j=(a w+1)/(4c)≤w p^(−ε+o(1))`, contradicting 4 with `ε/2`. This proves 3. All deletions are negligible compared to COSINE's distinct lower bound. ∎
 
-**Limit.** These arguments do not give a new sign at `4cj−1`. Rather, at short multipliers its prime factors cannot simply be inherited wholesale from `c²+4pg` on the retained supply. Sharing only a small factor, using a very different rational residue in Type I, and exceptionally chosen c remain open. No minimum over levels was compared.
+## 6. Changing both axes of the dual form
+
+This version imposes **no** common divisor. For a proposed next II lift put
+
+    t=(p+4G u²)/k=4Cλ−1,      r=(h²+4pGλ²)/t,      B′=[[t,h],[h,r]].
+
+Here λ is a positive integer by the same credit congruence as in §1. So is r: multiply the numerator of t by `4Gλ²` and use `4Cλ≡1 mod t`. Also
+
+    4Gλ² k=r+(t+2)h²,    4Gλ²p=t r−h²,    hence h²<r                (6)
+
+by `k<p`. For I take instead `t=(1+4Gu²)/k`, `pt+1=4Cλ`, `r=(h²+4Gλ²)/t` (same congruence and multiplication), with the same matrix convention. At the incoming II lift the corresponding matrix is `B=[[n,c],[c,q]]`.
+
+**Claim.** After a further `o(X exp(−L^.60))` deletions of c, no lift of either type paying c with `h<c` has
+
+    B′=δ Mᵗ B M,     δ∈ℚ positive,    M=[[a,u₀],[b₀,d₀]]
+
+with M nonsingular integral of maximum entry magnitude `≤J=p^(1/60−ε)`. Thus rational matrices are tested after clearing denominators, with arbitrary positive rational re-scaling. This is a restriction on these particular matrix readings of the lifts.
+
+**Proof.** Determinants give `det B=4pg`. In I, `det B′=4Gλ²` has even valuation at p since `G|x<p`, impossible. In II the equality `4pGλ²=4pg δ²(det M)²` forces `G=g z²` with z a positive integer by squarefreeness, and `y=δ|det M|=zλ`. In particular `δ≥1/(2J²)` and `y|t+1`. If `b₀ d₀≠0` the absolute off-diagonal entry before scaling is at least `q−(n+2c)J²`; even after scaling this exceeds c, by (1).
+
+If `b₀=0`, then `t |d₀|=y |a| n`. Since `(t,y)=1`, `t` divides `|a| n`, so `(t,n)≥t/J`. Writing `t=4cj−1` contradicts §1 part 4, since `c/J≫p^ε` by our ε range.
+
+If `d₀=0`, write `a/b₀=A/B₀` reduced with `B₀>0` and let
+
+    w=(B₀,n),     m=n/w,    e=B₀/w,    D=mA+ce.
+
+Then `1≤e≤J`, `(m,e)=(A,e)=1`, and
+
+    h=y|D|/e,      r=y n |u₀|/|b₀| ≤ y m J/e.
+
+Hence `e|y`; (6) gives `0<|D|<√(mJ)≤√(8XLJ)`. Also `m|D²+4pg e²` since `m|n|P`. For fixed e,D,g this leaves `p^o(1)` choices of m. Then `A≡D/m mod e`, so `|A|≤J` leaves `O(J/e)` choices, each determining c. Counting both signs of D, all allowed g and summing over e gives
+
+    ≤ p^o(1) √(XJ) J = X p^(−3ε/2+o(1))
+
+possible c. This proves the claim. ∎
+
+**Limit.** These arguments do not give a new sign at `4cj−1`. Rather, at short multipliers its prime factors cannot simply be inherited wholesale from `c²+4pg` on the retained supply. Sharing only a small factor, using a different rational residue in Type I or larger form transformations in II, and exceptionally chosen c remain open. No minimum over levels was compared.
