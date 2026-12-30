@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: At a prescribed large prime, the two forms in [HINGE](../z132/HINGE.md) §1 are exhaustive **without exceptional primes** at small shift price **and** debt. In the original paid orientation, releasing just a factor two replaces HINGE's short ★ by a different short Type II test (§3); the other form loses almost the entire old credit. The small-credit geometry of [HUB](../z132/HUB.md) instead has the explicit tests in §§4–6. In particular swapping the paid orientation there works only at power-exceptionally many primes, even without the profile or incoming path. On the [SCALE](../z131/SCALE.md) middle shape, retaining `pA` even with the weaker condition `b|x′` costs at most `P^{1/4+o(1)}` exceptional primes per dyad (§7).
+Result: At a prescribed large prime, the two forms in [HINGE](../z132/HINGE.md) §1 are exhaustive **without exceptional primes** at small shift price **and** debt. In the original paid orientation, releasing just a factor two replaces HINGE's short ★ by a different short Type II test (§3); the other form loses almost the entire old credit. The small-credit geometry of [HUB](../z132/HUB.md) instead has the explicit tests in §§4–6. In particular swapping the paid orientation there works only at power-exceptionally many primes, even without the profile or incoming path. On the [SCALE](../z131/SCALE.md) middle shape, retaining `pA` even with the weaker condition `b|x′` costs at most `P^{1/4+o(1)}` exceptional primes per dyad (§7), and is **impossible at every sufficiently large p with SCALE's actual bank**, by the bank's own sign exclusions (§8).
 
-Label: PROVED, elementary relative to [EIGHTH](../z132/EIGHTH.md) §5 and HINGE §§1–2 (base `64dabdfcc`, algebra only), CRT and Dirichlet for §3's separation examples, the divisor bound and elementary root counting for §§4–6, quadratic ideal factorization and the elementary unit gap as in SCALE §4 for §7. The SCALE application uses the input shape only, not the CM count. No use of EIGHTH's exceptional set or of the analytic supply to prove the tests.
+Label: PROVED, elementary relative to [EIGHTH](../z132/EIGHTH.md) §5 and HINGE §§1–2 (base `64dabdfcc`, algebra only), CRT and Dirichlet for §3's separation examples, the divisor bound and elementary root counting for §§4–6, quadratic ideal factorization and the elementary unit gap as in SCALE §4 for §7, quadratic reciprocity and the specified bank properties for §8. The SCALE application uses the input shape only, not the CM count. No use of EIGHTH's exceptional set or of the analytic supply to prove the tests.
 
 Scope: Positive integral lifts at selected levels at the **same** prime. Counts of incompatible choices or exact maps, not a population theorem supplying a paid level. The separation is from ★ with the same sum and from any preassigned finite sum bound, not from all ★ through a growing bound. No ES proof or disproof.
 
@@ -228,3 +228,28 @@ Indeed `H z²=4 f J (tHβρ+J)+ρ` by dividing (13) by `gβ`. All variables are 
 In each case there are `P^{1/4+o(1)}` possibilities at most. Then (13)–(15) recover A, y, p. ∎
 
 Even an independent supply of balanced factors of A, or small-prime divisibility of y, therefore cannot close the second-slot route on this particular family. This does not address the different exit in SCALE §5, a new level changing all denominators, or an active shift outside these size and parity hypotheses.
+
+## 8. The actual SCALE bank forbids the overlap pointwise
+
+Use the §7 shape with `p≡1 (8)`, `p+q≡4 mod 16`, `4|y`, `q≍L¹⁴`, `y≍√p/L⁶⁰`, `L=log p`. Thus A is odd. Suppose y is divisible by a bank of odd primes ℓ prime to `p q A` satisfying both conditions:
+
+1. at least one `χ(ℓ)=(ℓ/p)=−1`;
+2. for every odd nonsquare `1<s≤exp(.01⌊(log L)³⌋)` coprime to the bank, the Jacobi symbols `(ℓ/s)` do **not** equal `χ(ℓ)` at all bank primes simultaneously.
+
+These are among the actual conditions of SCALE §3: its `P|y`, `P` prime to `qN` with `N=(p+q)/4` imply `P` prime to A since `4qA=p+q+y²`. We require no analytic input for the following implication.
+
+**Theorem.** For all sufficiently large p under these conditions there is **no** payment retaining `pA` with `y|x′`, in either orientation, regardless of how much credit is released.
+
+**Proof.** Assume one and use (13)–(14), with `r>0` as above. Then `r≡−p−q≡−4 mod 16` since `4y|p+k′`. The integers `F,a,t,H,β,f` are odd. Since `r=Hβ²ρ`, we have `ρ/4≡−H mod 4`. Also `F a j≡1 mod 4` by `16|y²` and (13); since `j≡a mod 4` we get `F≡1 mod 4`. Consequently
+
+    s=q f ρ/4 ≡ H f = F ≡ 1 mod 4,     1≤s≪L^148,
+
+by `q≡3 mod 4` and (14). Thus s fits the bank bound eventually.
+
+At every bank prime ℓ, `ℓ|x′=Fab` and `ℓ∤Fa`, so `ℓ|b`. Hence `a/t≡k′≡−p`, `A=Fat≡−Fpt²`, while `4qA≡p+q≡−r` modulo ℓ. Cancelling H gives
+
+    β²ρ ≡ 4f p q t² mod ℓ.
+
+Every factor on the right is a unit. Therefore s is prime to the bank, `s≡p(f q t/β)² mod ℓ`, and by reciprocity `(ℓ/s)=(s/ℓ)=(p/ℓ)=χ(ℓ)`. For a nonsquare s this contradicts condition 2. At a square, including 1, use condition 1. ∎
+
+Thus the very local data for forcing the next **unpaid** drop obstruct this particular shortcut. The size of A's two prescribed factors and any further CM congruences are immaterial as long as these conditions persist.
