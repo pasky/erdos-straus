@@ -4,7 +4,9 @@
 
 Result: On a modified [KIT](../z132/KIT.md) §1 incidence law at one p, one common tag set removes the low-order Fourier obstruction **on the payment modulus `4b` of that very incidence**, up to a possible favorable quadratic term. Outside `o(1)` of the law at multiplicities `n≤I_b≤K`, a miss forces at least `N^{1/2−o(1)}` times the uniform collision rate for products of just `(1+o(1))log X/log N` primes from **every** subbank of size `N≥n` there. Here `K=n^{(1+o(1))log log(w^1.2)}`. This is a one-sided test, not a proof of the required upper bound or a bound on the mass at `I_b>K`.
 
-Label: CONDITIONAL on the applicable [CUT](../z132/CUT.md) §§1–2 and KIT §§1,7.2 inputs at `64dabdfcc`, including Dirichlet GRH, Dedekind ERH, Kummer theory, conductor-discriminant and the uniform Hecke explicit-formula input of KIT §7.2 (external Lean verification reports for the RH inputs as there, unrefereed; no formalization or independent verification here). Also fixed-AP PNT, Brun–Titchmarsh, Mertens, reciprocity, CRT, elementary moments, finite Fourier analysis, Gram matrix bounds and Hoeffding. Only the optional diffuse conclusion uses KIT §1's adaptations of Hughes including proof internals and its further §0 inputs.
+Result/Label (§6): PROVED rel. the §2 incidence supply: outside `X^{−.008+o(1)}` of μ, **no single q with any of the common tags** pays the negative target. Not an exclusion of the complementary target.
+
+Label (§§1–5): CONDITIONAL on the applicable [CUT](../z132/CUT.md) §§1–2 and KIT §§1,7.2 inputs at `64dabdfcc`, including Dirichlet GRH, Dedekind ERH, Kummer theory, conductor-discriminant and the uniform Hecke explicit-formula input of KIT §7.2 (external Lean verification reports for the RH inputs as there, unrefereed; no formalization or independent verification here). Also fixed-AP PNT, Brun–Titchmarsh, Mertens, reciprocity, CRT, elementary moments, finite Fourier analysis, Gram matrix bounds and Hoeffding. Only the optional diffuse conclusion uses KIT §1's adaptations of Hughes including proof internals and its further §0 inputs.
 
 Scope: At each sufficiently large prescribed hard prime, no effective onset or priority claim. No claim that concentration occurs. No transfer from independent earlier receivers to the diagonal. No ES conclusion. The [DIRECT](DIRECT.md) §7 (`daa9aac62`) sign selection and [BACKBANK](BACKBANK.md) §5 (`642ebe5f0`) twisted Kummer test are adapted here; sibling links resolve on integration. Compare also [TENSOR](TENSOR.md) §9 (`f0cc18dc8`) and [BUNDLE](BUNDLE.md) §3 (`c8ed66df6`); in their absolute collision bounds the tested receiver can vary **after** the bank is fixed.
 
@@ -158,6 +160,14 @@ A miss in Γ implies some character of order `>K` has absolute odd-subset coeffi
 
 For a uniform h-subset B and each integer `1≤j≤√N/(10h√l)` the expected distance of `∏_{q∈B}χ(−q)^j` from `η^{jh}` is at most `jh√(10l/N)` by telescoping on the unit circle, Cauchy and (2). Thus its mean has modulus `≥1/2`. These powers of χ are distinct. Parseval for the h-subset distribution on Γ gives collision probability `≫√N/(h√l |Γ|)`; negating every prime does not affect equal-size collisions. Identical subsets cost `1/binom(N,h)≤1/(XN²)` since `h≤l²`, `binom(N,h)≥(N/h)^h` and by the choice of h. Subtracting proves (3). All character and subset choices here follow the draw of the **same b**. ∎
 
-## 6. What remains
+## 6. The single-q test and what remains
+
+**Short negative labels.** Outside a μ-mass `≤X^{−.008+o(1)}` there is no divisor `m|F` with `m≡−1 mod 4b`, `m≤4b X^.99` and even one prime factor q in `(Q,2Q]` (whether or not paired to b). This includes every choice of a single bank prime and a subset of the common tags since then `m≤64X`. There is **no** multiplicity cutoff here.
+
+In fact `j=(m+1)/(4b)` is an integer `≤X^.99+1` and
+
+    q | 1 + 64pg j²,
+
+by multiplying `b²+4pg` by `16j²`. These integers together have `O(X^.99 L/l)` possible q by size. At each q count at most `2^{J+1}` b by `Pq|b²+4pg` and `Pq>32X`; even charging **all** incidences at these b costs at most `O(X^.99 2^J (L/l)²)` pairs by (5). Divide by the supply in (5), using `RP=X^o(1)` and `L=X^.001`. The same calculation works with `−1 mod b` and the same height bound, replacing `64pg` by `4pg` and the j bound by `4X^.99+1`. The complementary target `−p mod 4b` does not give a short j by this argument. This is the short private-divisor obstruction also seen in MICRO §2, here measured on the entire incidence law, not a proof of failure on any particular b.
 
 At fixed p all the labels in (1) live on the one integer F. A positive incidence mass at `n≤I_b≤K` alone does not force any upper estimate against (3). In particular picking B,C first and charging divisors of the nonzero difference does not sample the indicated law: two distinct q's of B already force `b²≡−4pg` modulo their product, which exceeds `2X` and leaves at most four b in range. This is quite different from testing a **different** receiver after choosing a bank. Nor do we get a bound on the weighted tail above K from `I_b≪L/l`. The result isolates a test at a degree near the first one with enough products to count, rather than a construction of the final subset.
