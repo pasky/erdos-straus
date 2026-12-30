@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: For the fixed-p iteration, (MT) of [SMOOTH](../z132/SMOOTH.md) §8 can be replaced by **two positive tests**. One is an upper moment on crowded labels, implied by [QUADRATIC](../z132/QUADRATIC.md) (B). For the other it suffices to bound one **negative** exponential moment of the **total** extra-hit count on sparse landings. No upper-deviation test on extras, per-block lower bound, or single extra c-prime estimate is needed. The quantitative restriction to sparse landings in the latter test uses an actual-integer inverse bound (§3).
+Result: For the fixed-p iteration, (MT) of [SMOOTH](../z132/SMOOTH.md) §8 can be replaced by **two positive tests**. One is an upper moment on crowded labels, implied by [QUADRATIC](../z132/QUADRATIC.md) (B). For the other it suffices to bound one **negative** exponential moment of the **total** extra-hit count on sparse landings. No upper-deviation test on extras, per-block lower bound, or single extra c-prime estimate is needed. The quantitative restriction to sparse landings in the latter test uses an actual-integer inverse bound (§3). **Join (§6):** on the unmodified label family, the one exceptional-list hypothesis (RL₀) of [CROWD](CROWD.md) §4 would suffice for **both** jobs, with no separate one-tag hypothesis.
 
-Label: CONDITIONAL on (S),(C) below, **both open**, and the indicated inputs. §3 PROVED relative to Mertens, Brun–Titchmarsh (BT), Stirling, CRT, elementary linear algebra and the matrix argument in SMOOTH §3 / [MESH](../z131/MESH.md) §§3–4. §4's implication from (B) uses QUADRATIC §§2–3,5. §5 uses the launch, forward and profile-count inputs of SMOOTH §§1–4,7 at `64dabdfcc`, including [CHARGE](../z129/CHARGE.md) §3, and for growing length [REFRESH](REFRESH.md) §§1–2,4 at `d1473cfc5` under its §0 hypotheses other than the inverse estimates replaced here. In particular these include Dirichlet GRH (external Lean verification reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Hughes arXiv:2612.15815v1 proof internals and the unrefereed z131 adaptations [INTERSECT](../z131/INTERSECT.md) (9) and [SIDESTEP](../z131/SIDESTEP.md) (4). No independent audit of those inputs.
+Label: CONDITIONAL on (S),(C) below, **both open**, and the indicated inputs. §3 PROVED relative to Mertens, Brun–Titchmarsh (BT), Stirling, CRT, elementary linear algebra and the matrix argument in SMOOTH §3 / [MESH](../z131/MESH.md) §§3–4. §4's implication from (B) uses QUADRATIC §§2–3,5. §5 uses the launch, forward and profile-count inputs of SMOOTH §§1–4,7 at `64dabdfcc`, including [CHARGE](../z129/CHARGE.md) §3, and for growing length [REFRESH](REFRESH.md) §§1–2,4 at `d1473cfc5` under its §0 hypotheses other than the inverse estimates replaced here. In particular these include Dirichlet GRH (external Lean verification reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Hughes arXiv:2612.15815v1 proof internals and the unrefereed z131 adaptations [INTERSECT](../z131/INTERSECT.md) (9) and [SIDESTEP](../z131/SIDESTEP.md) (4). §6 alternatively uses **open** (RL₀) and the elementary list and matrix transfers of CROWD `c4ee8cc52` §§2–4 (including [RECIP](RECIP.md) §2 at `911640503`) in place of (S),(C). No independent audit of those inputs.
 
 Scope: Strict whole-debt decreases among unrestricted minima at individually selected levels, with the same conclusions and limitations as SMOOTH (1) or REFRESH (1), respectively. Not an iteration from arbitrary states, no level-global minimum, payment, ES, effective onset, priority claim or resolution of (MT).
 
@@ -63,7 +63,7 @@ Include the empty prefix. Both functions are nondecreasing in each coordinate, a
 
 ## 2. Two tests
 
-Uniformly at the steps and choices above let `R_*≥exp(w^.97)` with `log R_*=O(T_*)`. Call `(c,q)` sparse if `K(c,q)≤R_*` and crowded otherwise. Use a fixed `κ>0` and `λ=δ/4`.
+Uniformly at the steps and choices above let `R_*≥exp(w^.97)` with `log R_*=o(wδ)`. Call `(c,q)` sparse if `K(c,q)≤R_*` and crowded otherwise. Use a fixed `κ>0` and `λ=δ/4`.
 
 **(S) Sparse tilt.** With mass exactly the count in (1), require
 
@@ -132,3 +132,77 @@ Indeed the `D^n` cancels, `Δ(u)≤100 log 2` by binary entropy and `w/n=O(w^.9)
     ∑_{prefix} h [𝒟(a)+𝒟(u_l−a)] + ∑_{suffix} h 𝒟(u_l).
 
 As in MESH §5, on the prefix use `𝒟(a+y)≤ I₀+O(δ+√𝒟(y)+𝒟(y))` for `y≥0`, and Cauchy. The suffix is already bounded, so `I(u)≤I₀+O(δ)`, with an absolute constant independent of all previous losses. This is the full reset, permitting either iteration with the same locks and length as in the source notes. It is not a bound for an arbitrary growing length. ∎
+
+## 6. One list test for both jobs
+
+This section is an **alternative join** at the same p, conditional on CROWD §4 (RL₀) at that p. The point of the sparse tilt is that **all** the one-tag extra-prime tests can now be taken below the moving anchor in CROWD, without a new forward supply. There is no need to test high output digits or assume a priori regularity there. Use CROWD §§2–4 as pinned in §0, **not** its use of a one-tag hypothesis for (1) there. We give the changes explicitly. We use `B` for the entropy cost as above and `B₀` for one low label part, not for the hypothesis (B₀) of CROWD.
+
+Split off CROWD's high blocks, the final `⌈9w^.98/(hw)⌉` blocks. Their total width times w is `O(w^.98)`. Write
+
+    P=H B₀,   H the high product,   B₀ the low product including the bands,
+    m₀=qH,    Z₀=exp(L exp(−8w^.98)),    Y₀=exp(L exp(−2w^.98)).
+
+Thus any product of `O(w²)` low primes and bands is `Z₀^{o(1)}`, and every last-block prime exceeds `Y₀`. Besides the ordinary invariant, carry `w I_high(t)=O(T_{i−1})`, where `I_high` is the high-block portion of I. This holds at launch by `I−Δ≪w^−.02` and the maximizing-prefix identity of MESH §5: on the prefix use `𝒟(a+y)≪1+𝒟(y)` uniformly for `1/2≤a≤2`, and off it use the identity directly. Below we reset this high-block bound without assuming it for u yet.
+
+Take `R_* = exp(w^.98 (log w)²)` in §2. For the growing schedule in particular `log R_*=o(wδ)` but not necessarily `O(T_*)`. The sparse and crowded tests always refer to the full records (1).
+
+### 6.1. The sparse estimate from (RL₀)
+
+Drop **all high marks** in the incoming test of t. Use the positive q-mark expansion in the `m₀`-coordinate on just the low blocks, as in CROWD (4) with one tag: the low hit tests are on `(B₀m₀+1)²+64pf s²`, at primes not dividing `4Ds`. The sum of coefficients times `1/φ(K₀)` over the resulting unit classes `m₀≡v (K₀)`, including the `4Ds` congruence, is
+
+    ≤ exp(−wI+O(T_{i−1}+w^.6))/φ(4Ds).
+
+This works because `m₀` is always a unit at the low primes. The omitted incoming cost uses just the carried high-block bound. For the outgoing observation overestimate `exp(−λN(c))` by `exp(−λN_low(c))`, counting only low extra hits, off `B₀`. This costs nothing in the inequality and the **model** loss in the exponent is only `O(λ w^.98)`.
+
+At fixed `B₀,s,K₀,v` enlarge the possible `m₀` to a bounded number of dyads `(M,2M]`, `M≍X_{i−1} S/B₀`, and the c-range to `0<c≤2X`, **before** any signed expansion. Use every `m₀=qH` there, with q prime, H the exact high quota at this step. For a squarefree product U of at most `100w+2` low medium primes off `B₀`, possibly sharing primes with `K₀`, put
+
+    Λ(V)=∏_{l|V prime} ρ_g(l)/l,   ρ_g(l)=#{z mod l : l|F_g(z)},
+    J(U)=∑_{m₀≡v (K₀)} #{0<c≤2X : E|c, m₀ B₀ U | F_g(c)}.
+
+On one such dyad (RL₀) gives
+
+    J(U) = (2X/E) Λ(B₀) Λ(U) ∑_{m₀≡v (K₀)} ρ_g(m₀)/m₀ + O(X Z₀^−100),       (5)
+
+where `ρ_g` at composite squarefree moduli has the same root-count meaning. Crucially the m₀-sum is **identical** for all U. Here is the precise list use. Take l to be the **largest** prime of H, `d=m₀/l`; thus l is in the last block and `l>max{r:r|H/l}` (vacuous for the empty product). The remaining high quota in d is fixed after removing one last-block prime. d determines q as its largest prime factor. Subdivide d and l dyadically, retaining only boxes meeting the m₀ range. At each such d the extra cuts on l are an interval and the progression `dl≡v mod K₀`, so differences of prefixes in CROWD (7) apply. The c-classes there are the `B₀U Λ(B₀U)` choices mod `A=E B₀U` with `E|c, B₀U|F_g(c)`. We have `A,K₀≤Z₀`, `(d,A K₀)=1`, and at the lower end of the l-dyad `d A l ≫ X_{i−1} S≫2X`. These d are in the lists of CROWD §4. For d outside the root exceptions, sum (7) there over the actual roots at d and these classes. The main term is precisely (5) since this choice of l is unique. At the exceptional d bound the error by a constant per l, root at d and class (at most one c per orientation). The two errors on one box cost at most
+
+    ≪ D₀ U₀ Z₀^−110 · 2^{O(w)} · A
+
+with `D₀,U₀` the d,l dyad lengths, using the `D₀ Z₀^−120` allowance of (RL₀). Since `D₀ U₀≪XL`, the `O(L²)` boxes fit (5). This argument uses the simultaneous lists as defined by CROWD, not an avoidance assertion beyond their range.
+
+Put `θ=1−e^−λ`. Expand the avoidance weight `∏_{l low, l∤B₀}(1−θ 1_{l|F_g(c)})` by upper Bonferroni to an even order in `[100w,100w+2]` (here l runs over low medium primes). Use (5) termwise. The total number of U is `Z₀^{o(1)}`. On the main term the truncation differs from the product with `ρ_g(l)/l` by `O(L^−100)` by the factorial bound with sum of masses `≤(2+o(1))w`. Thus the multiplier of the main term at `U=1` is at most
+
+    exp(m(e^−λ−1)+O(λ w^.98)) + O(L^−100),
+
+using the low block root masses of SMOOTH §2 and the negligible mass of `B₀`. At each H, BT at `q≍M/H`, `q≡v/H mod K₀`, gives
+
+    ∑_{m₀≡v (K₀)} ρ_g(m₀)/m₀ ≪ (L φ(K₀))^−1 ∑_H Λ(H).
+
+Indeed `K₀=p^{o(1)}`, `q=p^{.05+o(1)}`, and `(H,K₀)=1`. We retain the **full prime denominator L** here; the slack of the crowded estimate (B₀) would not suffice.
+
+Summing now uses `∑_{B₀,H}Λ(B₀)Λ(H)≤L exp(−B+O(w^.98))` from SMOOTH (17), and `∑_s 1/φ(4Ds)≪w^{O(1)}/D`. All the errors `X Z₀^−100` remain negligible: there are `Z₀^{o(1)}` choices of low lists, multiplier, low part and classes, even counting ordered lists, and the coefficients of the single positive expansion before combination are at most `exp(O(w log w))` by the `100w`-hit truncation. This proves (S) even over **all** records, since `T_{i−1}+w^.98=o(T_*)`. No high extra hit was tested.
+
+### 6.2. The crowded reset with no advance bound on high occupancy
+
+Apply §5 through the sparse deletion, and select a retained output profile u among the remaining crowded occurrences of (4). Group at fixed `(c,q)` by H, equivalently use the cells `(c,m₀)` of CROWD (2). Let `C(c,m₀)` count all records in the cell with the given incoming profile. Two different upper bounds for the number of cells are needed:
+
+* Per `(c,q)` there are at most `exp(O(w^.98 log w))` choices H, because H uses `O(w^.98)` high prime factors out of `≤100w` hits. Thus cells of size `≤exp(w^.97)` together account for `o(K(c,q))` on each crowded pair. In using this observation on a selected subset, simply use the **full** per-pair count K in the subsequent Hölder bound whenever that pair was selected. At least half the full count there is in large cells, regardless of which labels survived. The same applies to the exceptional-label deletions below.
+* For taking the support back to c, the bound per `(c,q)` is `exp(w H_*(u))`, where `H_*(u)=∑_{high} h H_a(u_l)`, by the product of the binomial bounds. The first, cruder bound need not fit this step's deficit budget.
+
+Use §3 at the low prefix only. The profile-count, band, exceptional-`n₀` and moment proofs apply verbatim with only low medium products in (3); H is fixed in a cell, so `B₀m₀≡−1 mod D` prescribes the required unit class. In discarding exceptional `n₀`, discard a pair if at least a quarter of its labels are exceptional, at four times the negligible cost. Else bound the good labels within each cell by the low-prefix analogue of (3) times `exp(O(w^.7 log w))` for multipliers and `exp(O(w^.3 log w))` for bands. If `wΔ_low(u)<log D` this would bound the whole pair by `exp(O(w^.98 log w))`, contradicting the crowded threshold. Here `Δ_low` uses just prefixes contained in the low blocks. Consequently each selected pair not discarded satisfies `wΔ_low(u)≥log D`.
+
+By CROWD §4, (RL₀) gives (B₀). In CROWD §3 replace the weight in its (5) by `exp(−nw max(Δ_low(u),(log D)/w))` as in §4 above. Monotonicity passes it to the low union y. The resulting bound is
+
+    ∑_{c of profile u,m₀} (C(c,m₀))_n exp(−nw max(Δ_low(u),(log D)/w))
+        ≤ X/(E D^n) exp(−nwI+O(n(T_{i−1}+w^.96))).
+
+Only the **incoming** part of CROWD (1) is used for this application, via its (4); comparability within one cell and the low matrix bound do not need any small high-profile cost. The full-cell counting convention above is harmless: apply Hölder on the cells belonging to the selected `(c,q)` pairs only, so every c so counted was reached, even if a different tag there produced it. As in §5 the resulting number of distinct reached c is at least
+
+    (X_i/E) exp(−wΔ_low(u)−w H_*(u)−O(T_*)).
+
+Compare this to the actual CRT count on u. It forces
+
+    w [I_low(u)−Δ_low(u)] + w∑_{high} h[𝒟(a)+𝒟(u_l−a)] ≤ O(T_*),
+
+since `𝒟(u_l)−H_a(u_l)=𝒟(a)+𝒟(u_l−a)−1` and the total lost high width costs only `O(w^.98)`. Both quantities on the left are nonnegative. In particular `w I_high(u)≪T_*` **a posteriori**, and `w H_*(u)≪T_*` as well. On the low prefix the argument of §5 gives `I_low(u)≤I₀+O(δ)`; the population bound resets with `I(u)` and `O(T_*)` deficit. The constants can be fixed uniformly: the preceding deficit and high-block bound enter multiplied by `T_{i−1}=o(σ)` only. This proves the claimed joint substitution. ∎
+
+**Limit.** The list test remains open: the sum of list sizes in CROWD §4 (6) is allowed to exceed the number of actual roots. The iteration is conditional even for three bounded-ratio arrows with the prescribed banks, not a way to send the number of arrows to infinity at one p.
