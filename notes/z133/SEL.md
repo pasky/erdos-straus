@@ -1,0 +1,85 @@
+# SEL — which Selberg statement reaches the varying-numerator problem?
+
+## §0
+
+Result: The last conjunct of the pinned GLN `Results.ramanujan_selberg`, with scalar congruence spectral theory, gives (SEL_m) simultaneously for every m.  
+Label: PROVED rel. that external Lean-checked input (unrefereed), the ordinary Mathlib dictionary below, elliptic regularity and the scalar spectral theorem specified in §3; source and verification report in §1: Assessment.  
+Scope: An implication on paper, not a local kernel replay, a formalization of this implication, or adoption of the rest of GLN. No audit here of the density argument past the spectral input, no fixed-prime result or priority claim.  
+Review: none.  
+Triage: RECORD candidate input only (paired with UNIFORM).  
+STATUS delta: none alone; if both transfers clear the gate, distinguish the external Lean-checked input from the unformalized density deduction in §1A.
+
+**Interface.** For every integer `M≥1`, every `q|M`, `q≥1`, and every even Dirichlet character χ mod q, put `Γ=Γ₀(M)` and impose `f(gz)=χ(d)f(z)` for `g=[a,b;c,d]∈Γ`. In `L²(Γ∖ℍ,χ; dx dy/y²)` the nonnegative self-adjoint operator `−y²(∂ₓ²+∂ᵧ²)` has spectrum in `{0} ∪ [1/4,∞)`. The zero space consists of constants for principal χ and vanishes otherwise. **Equality at 1/4 is allowed** (`t=0` in `λ=1/4+t²`). No restriction to newforms, simultaneous Hecke eigenvectors, squarefree M, or bounded levels. This is an exclusion, not a numerical estimate with a hidden level-dependent constant. It gives [MN4 §2.2](../../EXCEPTIONAL_MN4.md#L121) and [the density paper §9](../../paper/es-mn-short-note.tex#L1719) by `M=mdq²`, in particular at `q=1`.
+
+## 1. Pin and narrow projection
+
+[GLN](https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474) means only the identified input at this pin. [Sutherland's report](https://math.mit.edu/~drew/gln/), retrieved 2026-12-30 16:42 UTC (page stamp **15:40 UTC**, HTML SHA-256 `ea1c6721c0130a36fa2e3795a45b3e706253c7154e7a81cb10a5c24fa73adf13`), records six passes: challenge export, comparator, con-leche comparison, Lean paranoid, nanoda, con-leche. Two con-ron runs give **no verdict** (size limit), not a rejection. The successful comparator run used `MIMALLOC_GENERIC_COLLECT=1000000` for the kernel; [log](https://math.mit.edu/~drew/gln/record/check-gln/Results-comparator-collect/log) ends with kernel acceptance and exit 0 at 13:01:48 UTC. The default-setting unfinished attempt is not a pass. These are reported checks against a specification, with `propext`, `Classical.choice`, `Quot.sound` allowed. They do **not** check the interpretation below.
+
+I inspected the cached [challenge](https://math.mit.edu/~drew/gln/challenge/Challenge.lean) and [configuration](https://math.mit.edu/~drew/gln/challenge/comparator.json) (rehashes match [z132 GLN §1](../z132/GLN.md#L15) and the report). `comparator.json:7` names `Results.ramanujan_selberg`. The challenge contains placeholders; the [solution wrapper, lines 127–130](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean#L127-L130) supplies the last of six conjuncts by `MainClauses.ArithmeticGeometry.Congruence.result.1`. No export downloaded; no Lean invocation. The rest of the inspection uses **statement** lines in `Challenge.lean`.
+
+Write `C = MainClauses.ArithmeticGeometry.Congruence`. The precise projection in its notation is
+
+```
+∀ M : ℕ, 0 < M → ∀ (χ : DirichletCharacter ℂ M) (μ : ℂ) (f : ℍ → ℂ),
+  C.IsMaassForm 0 χ μ f → f ≠ 0 → C.AtLeast (1 / 4) μ.
+```
+
+Here evenness need not be assumed: `−I` forces it for a nonzero f. The following is the proof path, not a claim about a typechecked script.
+
+1. Take `S := Results.ramanujan_selberg.2.2.2.2.2`, [37630–32](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632). The quantification over local Langlands data is **inside another conjunct**. By [31131–32](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L31131-L31132), `R := S.2 M hM` gives `C.Rational M` and `H := (S.1 ℚ).2.1` gives `C.Hyperbolic ℚ`.
+2. For `hf : C.IsMaassForm 0 χ μ f`, put `P := R.forms 0 χ μ f` ([31107–24](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L31107-L31124)). Then `Q := P.1.mp hf` is `C.IsForm` for the family `C.family f` at constant weight 0 and constant eigenvalue μ. By `P.2.1.mp`, the family is nonzero if f is. Thus some `𝔞 : C.Ideals ℚ` has `ha : C.family f 𝔞 ≠ 0`, by function extensionality. `Q.maass 𝔞` is the hypothesis needed next. No converse adelization, Hecke hypothesis, or choice of a principal generator is needed.
+3. Set `w := ⟨Rat.infinitePlace, Rat.isReal_infinitePlace⟩` of type `FlathDecomposition.RealPlace ℚ` (30821; witness also used at 31115). Apply the first projection of `H.real (fun _ => 0) (fun _ => μ) (C.family f 𝔞) w (Q.maass 𝔞)` to `ha` ([30999–31024](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L30999-L31024)). The second alternative requires `2≤l≤|0|` in ℤ. The first is the goal: by [30937](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L30937), `μ.im=0 ∧ (1/4:ℝ)≤μ.re`.
+
+Crucially one may feed in a *putative* exceptional eigenvalue μ. `R.zero χ μ f` identifies the hypothesis with [`GeneralLinearForms.MainStatements₂.Classical2.IsMaassForm`, 20454–59](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L20454-L20459); do **not** start from that namespace's `IsForm (.maass t)` at 20488–90, which already builds in real t.
+
+## 2. Dictionary and cusps
+
+Source locators below are files under [Mathlib v4.34.1](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib); the tag resolves to the commit in [GLN's manifest](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/lake-manifest.json#L5-L14). I checked these definitions against 20454–59 and 31107–12:
+
+* `Analysis/Complex/UpperHalfPlane/Basic.lean:26–38,67–73,213–230`, `Topology.lean:141–164`: `ℍ` is the open upper half-plane, `x +ᵥ z` is `x+z`, `ofComplex` inverts its inclusion there. Arbitrary values of the extension elsewhere cannot enter a derivative at a point of this open set. `Analysis/Calculus/ContDiff/Defs.lean:91,462–473,549`: `(⊤ : ℕ∞)` coerced to the differentiability parameter denotes all finite orders, not analyticity.
+* `Analysis/InnerProductSpace/Laplacian.lean:139–141,229–236`: `Laplacian.laplacian` on `ℂ → ℂ` is the sum of the second **real** derivatives on `(1,1)` and `(I,I)`. [Lean v4.34.1 notation](https://github.com/leanprover/lean4/blob/v4.34.1/src/Init/Notation.lean#L291-L293) gives power precedence 80, unary minus 75. Thus `-(z.im : ℂ) ^ 2` multiplies this sum by `−y²`, not `+y²`; the first-order term vanishes and both phase powers are one at weight 0. No factor of 4 or different Casimir normalization.
+* `Analysis/Complex/UpperHalfPlane/MoebiusAction.lean:283–290,308–314`, `NumberTheory/ModularForms/CongruenceSubgroups.lean:77–101`, `Data/ZMod/Basic.lean:513`: the action is `(az+b)/(cz+d)`, `Gamma0 M` requires `M|c`, `γ 1 1` is the integer **d** cast to `ZMod M`. The determinant gives `ad≡1 (M)`. `NumberTheory/DirichletCharacter/Basic.lean:40,66–77,89–91,104–111` and `NumberTheory/MulChar/Basic.lean:69–73`: multiplicative characters extend by zero on nonunits; apply `changeLevel` along `q|M`. It evaluates to χ(d) on these integers, and is principal iff χ is. No equality on all of ℤ is required. The `q=1` character is principal. The homomorphism `g↦d mod M` hits every unit (choose `c=M` and `ad−1=bM`), so nonzero constants occur exactly for principal χ. With the opposite convention use `χ̄` throughout.
+* `Analysis/Complex/UpperHalfPlane/FunctionsBoundedAtInfty.lean:30–42`, `Analysis/Asymptotics/Defs.lean:69–89`: after each `γ∈SL₂(ℤ)`, polynomial growth is required uniformly over **all x** for y high enough. `MeasureTheory/Integral/IntervalIntegral/Basic.lean:659–679`: the integral is the ordinary real interval integral up to `(M:ℝ)`; the integrand is continuous on a compact interval.
+
+**Passing from spectral functions to the predicate.** A nonzero L² eigenvector has a smooth nonzero representative by elliptic regularity, also at elliptic points by lifting to ℍ (or the smooth finite cover in §3). Automorphy then holds pointwise. Growth follows even before cuspidality: in any integral cusp coordinates `F(z)=f(γz)`, the lift to the principal cover of level `K=3M` is K-periodic. A hyperbolic ball of radius one about `x+iy` high in the cusp lies in heights `≍y` and spans `O(1+y)` period strips, each with squared integral bounded by the squared norm upstairs. The interior elliptic L²-to-point bound on the ball (move its center to i by an isometry) gives `|F(x+iy)|≪_{λ,γ,M,f}(1+y)^{1/2}`; take exponent 1. This bound is only to verify a predicate, never used quantitatively.
+
+For `γ=[a,b;c,d]`, `T:z↦z+1`, the width at `γ∞` is `w=M/gcd(M,c²)` since
+
+```
+γT^jγ⁻¹ = [1−acj, a²j; −c²j, 1+acj].
+```
+
+Thus `F(z+w)=ξ F(z)` with `ξ=χ(1+acw)` and `ξ^{M/w}=1`, since `γT^Mγ⁻¹∈Γ(M)`. If `ξ=1` (χ-singular cusp), zero constant term in normalized coordinates `γ(wz)` gives zero integral over **any** w-interval at every height, by scaling, periodicity and continuity. This also holds for any representative change (a translation, sign and unit multiplier). If `ξ≠1` (irregular for χ), summing the `M/w` translates of the first integral gives zero by a geometric sum, without imposing a short-period integral. This verifies 20459 for every γ and every starting point. Conversely a zero M-period integral gives the usual cuspidality at every singular cusp. For example `M=q=9`, `γ=[1,0;3,1]`, `w=1`, admits even χ with `χ(4)≠1` (4 generates the order-three quotient modulo sign).
+
+**Simplification specific to MN4.** In fact `q²|M` forces **all** cusps χ-singular: `q² | c²w` implies `q | cw`, hence `ξ=1`. This uses neither squarefreeness nor the coprimality hypotheses of the sieve. Infinity always has width one. Compare [Drappeau §4.1.1](https://arxiv.org/pdf/1504.05549v4#page=8) for the singular-cusp criterion.
+
+## 3. Scalar spectrum and residual check independent of GLN
+
+Use the classical spectral theorem on a **principal cover**, not a pole assertion inferred from the name “Selberg.” See [W. Müller, *Weyl's law in the theory of automorphic forms*, §3 pp. 11–14, Prop. 3.1 and the residual-space paragraph p. 14](https://arxiv.org/pdf/0710.2319v1#page=12): the scalar spectrum consists of point spectrum and absolutely continuous spectrum `[1/4,∞)`, and the point space splits into cuspidal and the span of residues of cusp Eisenstein series at real `1/2<s≤1`. Use width-one scaling and the positive Laplacian. This source gives the spectral reduction; here is a direct proof of the required pole exclusion, without needing Huxley's determinant formula or the unverified book locators in HN.
+
+Work projectively. Set `H` equal to the image of `Γ(K)` for `K=3M`. It is normal of finite index in Γ, every element has a unique lift congruent to `I mod K`, and it is torsion-free: a lift `I+KB` of determinant 1 has trace `2−K² det B`; finite order forces trace 2 and hence the identity. All H cusp widths in integral coordinates are K by normality. The width-normalized scalar Eisenstein series at `α=γ∞` is, for `Re s>1`,
+
+```
+E_{H,α}(z,s) = K^(−s) ∑_{u primitive, u≡v (K)} Q_z(u)^(−s),
+v = (0,1)γ⁻¹,     Q_z(c,d) = |cz+d|² / y,     y=Im z.
+```
+
+Indeed the bottom rows of `γ⁻¹h`, `h∈Γ(K)`, index the stabilizer cosets. Complete any such primitive row to an integral determinant-one matrix; modulo K the two possible prescribed and actual first rows differ by a multiple of the bottom row (use the basis from `γ⁻¹`), so left multiplication by a translation achieves the desired congruence. Remaining choices differ by left `T^{jK}`. There is no ± duplication since `K≥3` and v is primitive. The factor `K^(−s)` comes from scaling by `γ(Kz)`.
+
+For fixed z, `Q_z≤X` is an ellipse of area `πX`. In any residue class modulo K the count of **nonzero** lattice points therein is `πX/K² + O_{z,K}(1+√X)` by covering with K-squares and bounding the boundary strip. For primitive points in class v, Möbius inversion involves only divisors b coprime to K, with `b≪_z√X`; use class `b⁻¹v` and ellipse bound `X/b²`. Thus for `X≥1` the count is
+
+```
+A_v(X) = (πX/K²) ∑_{(b,K)=1} μ(b)/b² + O_{z,K}(√X log(2X)).
+```
+
+The completed main-term tail costs `O_{z,K}(√X)`. Partial summation (`s∫₀^∞ A_v(X) X^{−s−1} dX`, zero near 0) continues the series to `Re s>1/2` with only the pole at 1, whose residue is independent of z. The estimates are locally uniform in z. Thus the residual space upstairs consists of constants only. This argument uses the series themselves, not absence of poles in a determinant, where cancellation could matter.
+
+A χ-function lifts to the χ-subspace upstairs with squared norm multiplied by `[Γ:H]`; the finite deck action is unitary and commutes with the Laplacian, so this is a reducing subspace. An eigenvector in `(0,1/4)` would therefore be cuspidal upstairs. For every integral γ the K-period integral vanishes; it is three times the M-period integral by automorphy under `Γ(M)`. Now §§1–2 exclude this eigenvector. The scalar continuous spectrum provides no spectrum below `1/4`, and the scalar zero space is constants. This proves the interface, with no numerical bounds needed in the descent.
+
+## 4. Continuous normalization in the application
+
+The character-space continuous Parseval term in [TTL Prop. 5.1 Steps 1 and 7](../../EXCEPTIONAL_TYPEI_LOGLOG.md#L217) has measure `dt/(4π)` summed over singular cusps, `s=1/2+it`. See [Young, *Explicit calculations with Eisenstein series*, §§3.1, 8.3, (8.6)–(8.7)](https://arxiv.org/pdf/1710.03624v2#page=21) for the formula for arbitrary nebentypus, [Humphries §2 pp. 4–5](https://arxiv.org/pdf/1609.06740v4#page=5) for its Fourier and multiplier conventions. Do not invoke [Duke–Friedlander–Iwaniec, *The subconvexity problem for Artin L-functions*, pp. 503–505, Prop. 4.1](https://www.math.ucla.edu/~wdduke/preprints/Subconvexity.pdf#page=15) alone: their §4 assumes primitive conductor equal to level `D≥3`; that restriction does not fit here, and a principal character requires removal of constants.
+
+**Sign convention.** The linear reflection `u(z)↦u(−z̄)` switches the Fourier signs while preserving **the same** χ, since it conjugates `g` to `[a,−b;−c,d]`. This is the existing [TTL2 correction](../../EXCEPTIONAL_TYPEI_LOGLOG2.md#L94) to [TTL Step 6](../../EXCEPTIONAL_TYPEI_LOGLOG.md#L243); likewise read the optional parenthesis at [HN line 1061](../../paper/es-typei-heegner-note.tex#L1061) with unchanged χ. [Drappeau Prop. 4.7 (4.24)–(4.25)](https://arxiv.org/pdf/1504.05549v4#page=14) already allows both signs separately. No bound changes.
+
+**Significance / screens.** The exclusion applies before averaging, at each specified `(m,d,q,χ)`, including the trivial character, and the same exclusion holds for every level attached to any fixed p. It removes the exceptional terms in [HN's variance calculation](../../paper/es-typei-heegner-note.tex#L972); this is not a lower bound for any divisor count. The density application averages over primes, and the spectral statement is insensitive to odd squares, near-squares, `8/131`, `8/241`, `105`, `4545` and the restricted-family failures at `409,2521,3361`. No 4-specific law, class selector or recovery of one p is supplied. Thus it cannot serve on its own as an ordinary-ES argument (F1–4, B2/B3/B6 in [FRONTIER](../../FRONTIER.md#L921)).
