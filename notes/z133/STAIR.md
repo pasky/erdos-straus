@@ -4,11 +4,11 @@
 
 Result: Infinitely many primes `p≡1 (840)` with least quadratic nonresidue `≫log p` admit, on selected direct levels, a path of `≫log p/log log p` strict whole transfers at unrestricted minima down to one. The list visits almost every integer between one and its top. Even changing the minimizers cannot skip a vertex using only these levels.
 
-Label: PROVED relative to Bombieri–Vinogradov, the lower-bound linear sieve, Linnik’s least-prime theorem and classical prime estimates. Internal only.
+Label: PROVED relative to Bombieri–Vinogradov, the lower-bound linear sieve, Linnik’s least-prime theorem, classical prime estimates and the elementary [CHARGE](../z129/CHARGE.md) §3 lock. Internal only.
 
 Scope: We choose p **last**. The terminal congruence alone pays. The no-shortcut statement concerns strictly decreasing transfers **within the selected levels**, not a lower bound for ES or a restriction on exits elsewhere. It is not a bound for unrestricted path lengths in general.
 
-Review: pending.
+Review: Independent hostile cross-lab [Opus](../../data/z133/xreview/REVIEW_STAIR_OPUS.md) `a5a2eb3b1`, ACCEPT-WITH-FIXES at `2c16bb537`. All sections by hand, toy path through 12, no reproof of the external inputs. Wording fixes below not re-audited.
 
 Triage: METHOD-CX (shortcuts within a given paid path).
 
@@ -16,7 +16,7 @@ STATUS delta: none.
 
 ## 1. Statement and comparison
 
-Use [CHARGE](../z129/CHARGE.md) §§1,3: at `0<k<p`, `k≡3 mod 4`, write `x=(p+k)/4`. A direct lift has `G|x`, `k|T+4Gu²` for `T=1` or `p` (types I and II), `d=(u,x/G)`, credit `Gd` and debt `u/d`, all positive integers. A vertex is a level, labelled by the minimum debt over **all** lifts of both types; an edge from a larger to a smaller label requires that the former divide the credit of some minimizer at the latter. We take the induced graph on our selected vertices. There is no requirement that previous credits or denominators survive.
+Use [CHARGE](../z129/CHARGE.md) §§1,3: at `0<k<p`, `k≡3 mod 4`, write `x=(p+k)/4`. A direct lift has `G|x`, `k|T+4Gu²` for `T=1` or `p` (types I and II), `d=(u,x/G)`, credit `Gd` and debt `u/d`, all positive integers. A vertex is a level, labelled by the minimum debt over **all** lifts of both types; an edge from a larger to a smaller label exists exactly when the former divides the credit of some minimizer at the latter. We take the induced graph on our selected vertices. There is no requirement that previous credits or denominators survive.
 
 For every sufficiently large integer N there exist a prime p, `log p ≍ N log N`, and one distinct level for each debt in a set
 
@@ -26,7 +26,12 @@ such that this graph is **exactly** the path in decreasing order. Moreover `p≡
 
 Compare [SIGN](../z129/SIGN.md) §5 for the prime-label formula and much broader, not necessarily paid, supply. The almost-all paid chains of [PUSH](../z132/PUSH.md) §§5–6 instead allow an immediate jump from every larger debt to one. Even a very dense interval of successive minima does not force such a jump here. We have not made finding the terminal vertex any easier when p is prescribed.
 
-Screens: at each planted prime label `n≡3 (4)` we require `4p≡−y² (n)` with y a unit, ruling out squares. The construction uses 4 literally, not a numerator-uniform test, and gives no implication at 8/131 or 8/241. The primality and progression choices are not an argument for general composites, fixed test primes or fixed finite menus. We solve the divisor condition at a selected payment by design, not by an average over p or by inferring it from a smaller quotient.
+|Screen|Where|
+|---|---|
+|F1 odd squares|At each planted prime label `n≡3 (4)` we require `4p≡−y² (n)` with y a unit, ruling out squares.|
+|F2 numerator eight|The construction uses 4 literally, not a numerator-uniform test. No implication at 8/131 or 8/241.|
+|F3 composites|Primality and progression choices; no prediction for general composites.|
+|F4 restricted|Not for fixed test primes or fixed finite menus. We solve the divisor condition at a selected payment by design, not by an average over p or by inferring it from a smaller quotient.|
 
 ## 2. A prime label with a specified small part
 
@@ -46,7 +51,7 @@ Let `E(q)` denote the maximal absolute progression error in that interval over r
 
     ∑_{q≤4N^11} τ(q) E(q) ≪_B X/(log X)^B
 
-for arbitrary fixed B: Cauchy, Bombieri–Vinogradov with an arbitrarily large saving, and `E(q)≪X τ(q)/q` by counting integers and bounding `q/φ(q)≤τ(q)`, with `∑_{q≤X} τ(q)^3/q ≪ (log X)^8` by the Euler product. Since `A_a/log N ≫ X/(N log² N)`, (1) follows.
+for arbitrary fixed B: Cauchy, Bombieri–Vinogradov with an arbitrarily large saving, and `E(q)≪X τ(q)/q` by counting integers and bounding `q/φ(q)≤τ(q)`, with `∑_{q≤X} τ(q)^3/q ≪ (log X)^8` by the Euler product. Since `A_a/log N ≫ X/(N log² N)`, at most `O_B(N log² N/(log X)^B)` values of a fail (1).
 
 ## 3. Planting the terminal level and then p
 
@@ -56,7 +61,7 @@ Write `T=⌊N log N⌋`. For the terminal debt 1 use a separate prime `n=4F−1`
 
 To see this, specify M at each prime `r≤N`, avoiding zeros of `M,1+6M,24M−1`. At 2 and 3 only the first matters; at each other r at most three residues are forbidden. Also impose `M≡0 (R)` at a prime `X<R≤2X`. These prescriptions on M make one reduced class for n modulo `24R∏_{r≤N prime}r`. Linnik supplies a prime n in it of size `exp(O(N))`; necessarily `n≥24R−1`.
 
-Take S to consist of 1, 6 and all the successful a of §2. For each `y∈S` below its maximum, use the label of the **next larger** member a, with the terminal choice for `a=6`. For the maximum debt use an extra prime label `n∈(2X,3X]`, `n≡3 (4)` by fixed-progression PNT, and again `F=(n+1)/4`. In every case write `n_y,F_y` for the label and F used **at y**. The moduli below are pairwise coprime; prescribe
+This explains skipping 2 through 5: at the terminal label we want both `1+F` and `4F−1` to be units at 2 and 3. This forces `6|F`, so we take 6 as the previous debt. Take S to consist of 1, 6 and all the successful a of §2. For each `y∈S` below its maximum, use the label of the **next larger** member a, with the terminal choice for `a=6`. For the maximum debt use an extra prime label `n∈(2X,3X]`, `n≡3 (4)` by fixed-progression PNT, and again `F=(n+1)/4`. In every case write `n_y,F_y` for the label and F used **at y**. The moduli below are pairwise coprime; prescribe
 
     p≡1 mod lcm(1,…,T),       4p≡−y² mod n_y   (y∈S).
 
