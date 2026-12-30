@@ -6,7 +6,9 @@ Result: At each hard prime as the least nonresidue ℓ grows, the whole-debt lin
 
 Label: PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the classical GRH prime-character estimate and least-nonresidue bound, PNT, divisor bound, Mertens, CRT, quadratic reciprocity, Hensel, Erdős–Turán and [z129 CHARGE](../z129/CHARGE.md) §3. Uses the sampler and terminal arithmetic of FALL §§5–6 (compared at `8e5b3c8a8`); details of the size change below.
 
-Scope: A strict drop at two jointly constructed direct levels, **not ES or payment**. No transfer from arbitrary arrivals. The opening label may have factors above ℓ; the second has only primes below ℓ besides ℓ itself. No effective onset, priority claim or bound for the minimum over levels. In particular linked debts are `o(log p)` for growing `ℓ≤(log p)^{1/4−ε}`; this does not assert such debts for all large p.
+Scope: A strict drop at two jointly constructed direct levels, **not ES or payment**. No transfer from arbitrary arrivals. The opening label may have factors above ℓ; in §§1–4 the second has only primes below ℓ besides ℓ itself. No effective onset, priority claim or bound for the minimum over levels. In particular linked debts are `o(log p)` for growing `ℓ≤(log p)^{1/4−ε}`; this does not assert such debts for all large p.
+
+Extension (§§5–7): If g is chosen **after** the second label, the same drop and both shapes are available at `m≤ℓ^{13/4+o(1)}`, hence at linked debts `o(log p)` for growing `ℓ≤(log p)^{4/13−ε}`. All prime factors of `m/ℓ` still have positive sign, but need not be below ℓ. Label: PROVED rel. the above inputs plus the fundamental lemma of the sieve in bounded dimension and Weil–Estermann for Kloosterman sums. Screening as in §§1–4. This extension supplies many admissible sign corrections before the b's, not the last divisibility `w|J`.
 
 Review: none.
 
@@ -112,3 +114,70 @@ Finally use the uniform roots of `b²≡−4pg mod m` (each factor admits unit r
 by independent signs and CRT, with `t_r` any fixed unit root at r and inverse taken mod r. Averaging this bound over Q using (6) gives `≤(1+o(1))2^{−(J₀−o(J₀))/2}`: under uniform units mod P the local inverses are independent, their cosine second moments are `≤1/2` except at the `O(√l/log l)` primes dividing i. Markov at `E^{−100}` and a union bound over frequencies and shapes yield one m with discrepancy `O(E^{−20})` in both by Erdős–Turán.
 
 Taking actual `b=v+B z′`, the target interval of (2) in normalized coordinates has length `H/(E² B m)≥E^{−4}` and lies inside `[0,1)` for large ℓ. Thus a fraction `≫E^{−4}` of the roots works. With signs frozen outside P, at most one such b in the subcube of `2^{J₀}` choices can meet `ℓ²|b²+4pg`: two would differ by a multiple of `ℓ m/P>m` by Hensel, impossible inside the interval. This deletion still leaves `≥E^{600}` choices per requested shape. This proves (2), not the `w|J` condition of §1.
+
+## 5. A shorter second label if g may be selected afterwards
+
+**Theorem.** For the same p,ℓ and any prescribed `1≤D≤E` as above, we can achieve (1)–(2) for *both* shapes, replacing the size of m in (1) and the requirements on g by
+
+    m=ℓ M^{3/2} R^{20+o(1)} ≤ ℓ^{13/4+o(1)},
+    g squarefree,  g≡3 mod 4,  (g,D)=1,  g=E^{o(1)},
+    ℓ∥m,     χ(r)=1 for every prime r|m/ℓ.                              (7)
+
+Thus §1's conclusions about the two direct levels and the further standard lift still apply. The label n and its orientation at M are chosen first. After m is fixed, there are multiple possible g's by a rank argument; below we only need one. Choose a correcting g before either b. In particular g need not be a prime, and the bound `g≤2l¹⁰` is **not** asserted here.
+
+Use §3 with auxiliary parameter 1 in place of its g (that part never requires its sign). In the independent case choose q to be the **least** negative prime above ℓ. Put
+
+    X=M^{3/4}R¹⁰,      Z=exp(l^.98),      s=⌈l^.1⌉.
+
+We have `M≥ℓ`, `M≤ℓ^{3/2}R^{1+o(1)}`. In the shared case `2X<Y₀`; in the independent case `M≤2Rq` so `2X<q`. Thus **every** prime through `2X`, except ℓ, has positive χ. This is the reason to use two factors of size X rather than an arbitrary integer of size `X²`.
+
+Choose a bank B consisting of the product of s distinct primes `h≡3 mod 4` in `(l¹⁰,2l¹⁰]`, avoiding divisors of `2GDM` and with **both** signs `(h/ℓ)` present (GRH as in §1). Choose `J₀=⌈1000√l⌉` distinct primes r in
+
+    (exp(l^.2), 2 exp(l^.2)],    r≡1 mod 4,    (h/r)=1 for all h|B prime,
+
+omitting divisors of `2GDM`. This uses the GRH log-weighted prime bound on the `2^{s+1}`-term character projector of absolute coefficient sum one: the signs are independent by CRT and reciprocity. Its main proportion `2^{−s−1}` leaves ample primes, since the nonprincipal log-weight error is `O(exp(l^.2/2) l²)` and only `O(l)` primes are excluded. Write P for their product. Then `B=E^{o(1)}`, `P=exp(O(l^.7))=R^{o(1)}` and the primes of P are split for **every** corrected `−pg` with `g|B`.
+
+Seek ordered integer pairs
+
+    X<x,y≤2X,   Q=xy,    m=ℓP Q,
+    m≡−1 mod 64BD,    m≡4H₀−1 mod M,
+    (Q,ℓ)=1,    (m+1,a)=1,    Q free of primes ≤Z.                     (8)
+
+The congruences are one unit class `Q≡γ mod C`, `C=64BD M=M R^{o(1)}`. All restrictions are on the **same pair**; no inference is made from the distribution of unrelated shifts.
+
+### Counting in progressions
+
+We use this standard elementary consequence of Weil–Estermann. If u and v run over two intervals of consecutive indices on progressions of unit step modulo c (that is, each step is coprime to c), of cardinalities U,V, the count `uv≡β mod c` for any unit β is
+
+    UV φ(c)/c² + O((√c+(U+V)/c)c^{o(1)}).                            (9)
+
+Here the `c^{o(1)}` can be taken `O(τ(c)² log²(2c))`. Indeed expand the two progression counts by additive Fourier inversion on the residues, giving Kloosterman sums. For nonzero frequencies the absolute normalized coefficients are `≪1/|j|` in least absolute frequency after multiplying by the unit step. Thus the sum on nonzero frequencies divisible by a divisor d of c is `≪log(2c)/d`. For two nonzero frequencies use `τ(c)√c` times the square root of the common gcd with c, summing over divisors d of that gcd at cost `∑d^{−3/2}` apart from logs. A single zero frequency contributes its normalized length times a Ramanujan sum, bounded by the gcd with c, giving the other error terms. This works also for intervals longer than c. In our applications `c=M R^{o(1)}` so these divisor and log losses are `R^{o(1)}`.
+
+There are `≫X²/(C l⁴)` pairs in (8). Indeed at each prime `r≤Z` not dividing C, remove classes `r|xy` and also `ℓP xy≡−1 mod r` if `r|a`. No prime of C divides a. The densities are `2/r−1/r²` and `3/r−2/r²` respectively (the latter **total** when `r|a`, since a is coprime to `ℓP`). All are below one; they are multiplicative on squarefree moduli by CRT. For a modulus d composed of sieve primes, `(d,C)=1`, count the at most `d²` pairs of residue classes by (9) with steps d. The main term is the product density times `X²φ(C)/C²`, with rounding errors absorbed by (9). Through level `exp(l^.99)` the summed remainder is `≤√M R^{o(1)}` since `X/C=o(1)` and even the sum of the `d²` costs is `R^{o(1)}`. The fundamental lemma applies in dimension three (`≤3/r`, the finitely many small primes treated separately, Mertens, level divided on the log scale by `log Z` tends to infinity). It gives the stated lower order using `φ(C)/C≫1/l`, a sieve product `≫l^{−3}` and `X²/C=√M R^{20+o(1)}`.
+
+At this point each Q has at most `exp(O(l^.02))` factorizations since `Ω(Q)≤log(4X²)/log Z`. For `r|a` above Z or `r=ℓ`, the remaining forbidden progression costs `O(X²/(Cr)+1)` **integers** Q by CRT with C. Thus over all such primes even the ordered-pair loss is negligible. This proves the claimed supply.
+
+## 6. Excluding all defective sign profiles under that measure
+
+For odd f coprime to B let `v(f)=((h/f))_{h|B prime}`, a sign vector with componentwise multiplication. Put `e=v(ℓ)` and `j` the constant minus vector; they are independent by construction. Since `m≡−1 mod 4B`, reciprocity gives `v(m)=1`, and `v(P)=1`. Hence
+
+    v(Q)=e.
+
+We can discard all pairs for which **any** divisor `1<f<Q` has `v(f)∈{1,j,e,je}`, with loss `o(X²/(C l⁴))`. By taking a complement we need only `Z<f≤2X`. Reciprocity restricts f to at most `8·2^{−s}φ(B)` classes modulo B, allowing both odd classes modulo four. We give the count since the cost of the large divisors is different from the cost of testing each f separately.
+
+* Through `f≤M^.4` we have `f<X²/C` eventually. With `(f,C)=1`, the number of Q is `O(X²/(Cf))` by CRT; nonunits at C do not occur. In each dyad the harmonic sum over the allowed f is `O(2^{−s})` by counting periods (`Z>B`). Hence this loss in integers Q is `O(l 2^{−s} X²/C)`.
+* On a dyad `F<f≤2F` with `M^.4/2≤F≤2X` write `Q=f t`, `1≤t≤4X²/F`. Once f's class modulo B is specified, t's class is fixed by γ. Apply (9) to the two progressions with step B modulo `C/B=64DM`. Their cardinalities are `O(F/B)` and `O(X²/(FB))`; the larger is `O(M^{1.1}R^{20})` and hence the error costs `√M R^{o(1)}` even summed over all classes and dyads. The main term per dyad summed over the permitted classes is `O(2^{−s}X²/C)`. This upper bound counts arbitrary t and f without any restriction on their factorization.
+
+Returning to pairs that survived (8) costs only `exp(O(l^.02))` per Q, affordable against both `2^{−s}` and `R^{−20+o(1)}`. This proves the deletion. In particular Q is squarefree: the product of its primes of odd exponent is nontrivial since `v(Q)=e≠1` and cannot be a proper divisor.
+
+Now the rows `j,e,v(r)` at primes `r|Q` have the **single** relation `∏_{r|Q}v(r)=e`: all others reduce to a forbidden proper product or a relation on j,e. Select `g|B` by choosing the corresponding columns to give `−1` on j (odd number of factors, so `g≡3 mod 4`), and `(g/r)=(−p/r)` at ℓ and all `r|Q`. The targets respect the only relation since `(−p/m)=1` by `χ(m)=−1`, `m≡3 mod 4`, and every prime of P gives `+1`. The rank is at most `2+Ω(Q)≪l^.02+1`; in particular multiple choices of g exist. The local roots of `−4pg` at all prime powers of m are now available. This step uses a bank chosen before m but a correcting divisor chosen **after** it, not full generation in place of a terminal divisor.
+
+## 7. Root positions with adaptive g
+
+Under the uniform law on the ordered pairs surviving §6, each unit residue of Q modulo P has probability
+
+    ≪ l⁴ exp(O(l^.02)) / P.
+
+Indeed count integers Q in that class and `γ mod C` by CRT (`X²/C≫P`), then use the same rough multiplicity and lower count as above. Q is a unit at P by (8). In §4's cosine products take **all** `g|B`, for both shapes. The required local roots at P exist even before selection of g. Against independent uniform units modulo P, the expectation of each product for `1≤i≤E^{20}` is at most `2^{−(J₀−o(J₀))/2}` as before; here every prime of P exceeds `exp(l^.2)`, so only `O(l^.3)` divide i. The preceding point bound loses at most `l⁴ exp(O(l^.02))` up to an absolute constant. The union over the `2^s` candidates for g costs `E^{o(1)}`. Thus the Markov and Erdős–Turán estimates of §4 still give a single pair with discrepancy `O(E^{−20})` for both shapes of **every admissible** g. The interval length is again `≥E^{−4}` by `g=E^{o(1)}`, and the same Hensel deletion works since `P<ℓ`. We obtain (2) and (7).
+
+**Residual problem.** A size gain in the second label does not make the many b's into different independent tries on the final divisor. At fixed m and g the old second denominator is fixed. Even in the standard branch `w|J` needs an actual factor of `(m+1)/(64gD)` at a specified root, not just the short range and signs proved here. Nor does the separate negative prime forced in §1 automatically have its class modulo b.
