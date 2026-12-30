@@ -2,11 +2,13 @@
 
 ## §0
 
-Result: For every sufficiently large hard prime, one can prescribe factors **exclusive** to a complementary label that divide the **other** cofactor V, plus a factor common to all labels and V's, on many strict drops to a **single** unrestricted minimum (§§1–3).
+Result: For every sufficiently large hard prime, one can prescribe factors **exclusive** to a complementary label that divide the **other** cofactor V, plus a factor common to all labels and V's, on many strict drops to a **single** unrestricted minimum (§§1–3). Separately on HUB-style two-drop arrivals one can prescribe **any** remaining digit of V at small primes of the complementary label and still force many collisions at common c with different corrections (§5).
 
 Label: PROVED rel. Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), the GRH prime-character estimate, CRT, Erdős–Turán, elementary counting and [CHARGE](../z129/CHARGE.md) §3. Uses ideas of CHARGE §§4–5 and [HUB](../z132/HUB.md) §2, not their distribution conclusions. §4 elementary or as there specified. No priority claim or effective onset.
 
-Scope: Fixed p, new population; one strict whole-debt move per branch, no iteration. The landing coefficient is large and varies, the gcd parameter D is fixed. No claim for an arbitrary arrival, for the HUB §5 law with small coefficients, or of payment.
+§5 PROVED rel. [HUB](../z132/HUB.md) §§1–5 and their §0 inputs incl. Dirichlet GRH, [CORREL](../z131/CORREL.md) §§1,5 (Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815v1) proof internals as adapted there, unrefereed), [COSINE](../z131/COSINE.md) §§3,5, [HARMONIC](../z131/HARMONIC.md) §§2–3, [COVER](../z131/COVER.md) §§1–2 and the changes below. No re-audit of these inputs. The affine-separation addendum also uses [TAIL](../z132/TAIL.md) §7's unconditional sparse-pairs lemma and its classical inputs only.
+
+Scope: Fixed p, new populations. In §§1–3 one strict whole-debt move per branch, large varying landing coefficient, fixed gcd parameter D; §5 has two moves, small varying landing coefficient and varying gcd. Minima per selected level, not over levels. No claim for an arbitrary arrival, of further iteration, or of payment.
 
 Review: none.
 
@@ -101,4 +103,46 @@ It lies inside `(0,1)` eventually. Consequently at least `2^{J−1} exp(−.025 
 
 At a common c, write `n_i=4B_i−1`, `B_i=e_i d_i`, `n_i V_i=p+d_i c²`. Any prime r dividing both `n₁` and `V₂` divides `d₁−d₂`: subtract the two identities and use `(r,c)=1`. Thus in the fixed-**coefficient** case `e₁=e₂=e` one has `4e d₂≡4e d₁≡1 mod r`, so **no such prime is exclusive to n₁**. In the fixed-**gcd** case `d₁=d₂=D` the entire family is instead a factorization of one integer `p+D c²`; this change is why (4) works, and why the coefficients are not small. [TAIL](../z132/TAIL.md) §7 does not apply to these `e_i=p^{.05+o(1)}`.
 
+In fact, write `m=(n₁,n₂)`, `n_i=m t_i`. We have `m | d₁−d₂` and `m | e₁−e₂` by the same subtraction and the unit congruences `4e_i d_i≡1 mod m`. If both differences are nonzero then `m≤t₁t₂`. To see it, the larger d and the larger e are each at least m. The smaller d times the smaller e is at least `m/4` by the **cross** congruence `4e_i d_j≡1 mod m` (this product times four is greater than one). Thus `m³/4≤e₁d₁e₂d₂=(n₁+1)(n₂+1)/16≤m²t₁t₂/4`. So a label ratio of sufficiently small height forces one of the two regimes.
+
 At `D≡3 mod 4` and c odd the tempting new direct level `D c²` gives `x′=(p+D c²)/4=m T (S/4)`. Since `2mT<D c²` eventually, **no** ratio of divisors of the planted `mT` alone is `−1 mod D c²`: their sum is too small. The factor `S/4`, the p factor, or another level cannot be dismissed this way. No payment rule using them has been forced.
+
+## 5. Small coefficients: cofactor digits on the actual two-drop population
+
+Here **reset** the letters of §§1–3. Use HUB §1's first step and a variant of its §5 second step. In particular keep `L=log p`, `w=log L`, `X=p^.05`; now H is the first debt. Let
+
+    Y=X L^−.001,     σ=.353,     ρ=.525,     γ=.363,    τ=1−10^−7.
+
+Fix any odd integer `1≤R≤L^.001` and integer `1≤A≤L^.008` with `rad A | R`. For each such choice there are **at least `X L^.08` distinct pairs `(c,e)`** with `Y<c<2Y`, e squarefree with `exp(w^{3/2})≤e≤exp(100w L^τ)`, on strict transfers with (credit, minimum debt)
+
+    (1,H) → (H,b) → (bs,c),    H>4 L^.47 b,     X<b<2X,
+    L^σ/2<s≤L^σ,    B=bs=e d,   e|b,   n=4B−1,   n V=p+d c²,
+    R|n,            V≡a mod A,   k=V+d c²,   x=B V.                       (5)
+
+The last step is Type II with coefficient e, root `dc` and quotient one. The residue a can be **any function of the selected data through `(b,s,e)`**, including the previous lifts, before picking c. For example `a=0` gives `A|V`; `a=(K+p)/(4B) mod A` gives `k≡K mod A` since `4B=n+1` is a unit. Thus direct and complementary labels can both be divisible by the same prescribed R by taking `A=R,K=0`. These are alternatives, not simultaneous congruences.
+
+**Pair consequence.** With `a=0` some one c supports `≥L^.081` different e's with all `n_i` divisible by R and all `V_i` divisible by A. In fact `R A | d_i−d_j` across these arrivals since `(c,R A)=1`, by subtracting `n_i V_i=p+d_i c²`. This obtains an extra factor even with no control of how the selected corrections are distributed across residues. More generally keep one representative per `(c,e)` in (5) for any a. Even after an arbitrary coloring of the representatives with at most `L^.04` colors (e.g. by a tuple of residues, or by location in a partition), there are `≫X L^.121` ordered pairs of different e at the same c with the same color. Indeed the count including the diagonal is at least the squared population divided by `Y L^.04` up to `1+o(1)`, by Cauchy, and the diagonal is negligible. For the uncolored conclusion one may take exactly `⌈X L^.08⌉` distinct pairs and use that `(Y,2Y)` contains at most `Y+1` integers; for literal `≥L^.081` use the slack in the proof below.
+
+**Arithmetic of the extra digit.** Given the parameters through e, the usual second landing requires `n|c²+4pe`, equivalently `n|p+d c²`. Instead solve
+
+    p+d c² ≡ n a mod n A.                                              (6)
+
+Every root modulo n extends: at a prime dividing A we have `r|n`, `r` odd, and `r∤p d c`, so the derivative `2dc` is a unit. Conversely (6) gives precisely (5)'s digit of V. The direct level and unrestricted lock are unchanged: `n k=p+4e d² c²`, `(V,c)=1`, `k≡3 mod 4`, `k=p^{.95+o(1)}`, `x/k≤p^{.05+o(1)}`, `e d² c²≤p^{.2+o(1)}`. Use CHARGE §3 as in §1 (now the larger left side is `≤p^{.7+o(1)}`). Only the new level is being computed from c; no denominator sharing is asserted.
+
+**Fixed-p supply and losses.** In HUB §1 take its progression modulus `R`, `b≡1 mod R`, `Z=L^.47` in its notation (`R Z≤L^.471`). We have `≥X L^−.131` first landings even after deleting `O(L^−.13)` mass in the normalized progression measure. In particular deleting `o(X L^−.131)` integers b on the **whole interval** is safe. Use only the s in (5) with `4s≡1 mod R`, a set of size `J_s ≍ L^σ/R≥const·L^.352`. It is fixed before sampling b. Every b on the progression has `R|n` for those s.
+
+Apply CORREL §1 at its `A=B=1` on **all** b, with this multiplier set. Use exactly HUB §5's Boolean test: for `M′=[L²⁰,exp(L^τ)]` require `⌊ρw⌋−K` prime hits in `P₀∩M′` and none in `P₀∖M′`, K the number of CORREL's marked bands. Its independent probability is `L^{−D_τ(ρ)−(1−τ)+o(1)}`, with `D_t(z)=t−z+z log(z/t)` and `D_τ(ρ)<.136713`. Thus off `O(X L^−.215)` b there are `≥2 J_s L^−.137` s giving the negative bit and the stated `⌊ρw⌋` medium primes of n. The square, total-ω and b-column deletions of HUB §5 are unchanged by restricting the s-list. In detail the discarded proportions are `O(L^−18)`, `O(L^−2)` and `O(L^−.133)` respectively. We also discard `ω_{M′}(b)>100w` at negligible cost by the unordered list count. At fixed s and `z=ω_{M′}(b)/w≤100`, failure to span the valuation-parity hyperplane costs at most
+
+    L^{−D_τ(z)−D_τ(ρ)−(z−ρ) log 2+(1−τ)+o(1)}
+
+on all b with that profile by HUB §5 (COSINE §3 without F-list). Summing over `O(w)` z and just these `J_s` multipliers, then dividing by `J_s L^−.137`, costs `O(L^−.135)` since `D_τ(z)+z log 2≥τ/2`. All these costs are on the whole interval and fit the previous deletion allowance.
+
+As in HUB, with `ω_{M′}(b)>.53w`, `ω(n)≤.526w` and full rank, at least `2^{.004w}` squarefree products e of these primes of b make `−4pe` a square mod n. Rank-nullity applies to all prime divisors of n by the negative bit and reciprocity. At most `L^{o(1)}` products are below `exp(w^{3/2})` (they have `≤√w/20` factors). The upper bound on e follows from the 100w cutoff. Choose one suitable e per surviving `(b,s)`.
+
+**Spacing with (6).** COVER §2's conclusion for modulo n alone does not impose (6). Use its proof with the same medium-prime switches, now normalizing c by `n A`. At each of the `⌊ρw⌋` exponent-one primes r selected from M′, `r∤A`, and the two roots are still exactly the opposite roots of `−4pe` since `4ed=n+1`. The switches are COVER (2) with the multiplier `A⁻¹ mod r`, well-defined there even if `(A,n)>1`. The conditional digits `n/r mod r` in the proof are independent uniform units. This multiplier simply permutes them. All the off-list choices, including the lifts at primes dividing A, change only the translation. More explicitly, on the whole b interval the bad-switch cost for fixed s, e and list product F is `O_C(X L^−C/(eF))` plus summable `p^{o(1)}` rounding, by COVER §1 and CRT modulo `e F²` with the same restrictions `e|b`, `F|n`, `r∤n/r` for `r|F`. There is **no** need to impose `R|n` in this upper bound. Summing over lists, e and s costs only fixed log powers (`∑1/(eF)≪L²`); all lists have `O(w)` primes, so products, class counts and total rounding are `p^{o(1)}`. Hence a further `O(X L^−30)` deletion suffices, uniformly in the chosen digits, even if a depends on e. Every compatible set of off-list roots for (6) now gives a c in the desired interval since
+
+    n A L^−γ ≤ 8X L^{.353+.008−.363} < Y.
+
+**Thinning.** There are `≫X L^.084` retained `(b,s)` from `X L^−.131 · J_s L^−.137`. Choose one such c at each, then apply HARMONIC §§2–3 exactly as in HUB §5. For clarity, its triple count `≪X L^{12} e^{−4/3}` still holds with our Y: the lcm of three small parts is `≤X^.3<Y`, `n≤8XL`, `ω(n)≤2w`, `n|c²+4pe≤X²²`, and at fixed `(c,e)` and large part all small parts are in one unit class modulo e since `e|b`. The exceptional n in HARMONIC (4) cost `O(X L^−19)` allowing L choices of s per n. Otherwise the choices of large part at fixed `(c,e)` and of s at fixed n are each `L^{o(1)}`. Deleting groups with three or more small parts costs `O(X L^−19)` after summing the triple bound over `e≥exp(w^{3/2})` with these multiplicities. Thus there are `≥X L^.083` distinct `(c,e)` eventually, more than required. This is not a bound for distinct c. ∎
+
+**Affine separation (optional).** We may even discard all b incident to different-e, same-c collisions with `|a₀ n′−b₀ n|≤X^{10^−11}`, `1≤a₀,b₀≤X^{10^−11}`. TAIL §7's sparse-pairs lemma applies with both debts equal (`A=B=1,c₀=0` there), squarefree corrections up to `exp(100w L^τ)=X^{o(1)}` and both labels in its range. Each label leaves at most L choices of b. Thus the loss is power-small even allowing another L for all multipliers at a removed b. In particular the shared-digit construction need not depend on nearly proportional labels. This also separates §5 from (4): in that formula a common giant part was the point.
