@@ -8,7 +8,9 @@ Result (§§4–5): At small old shift price with primitive `(h,v)=1`, **release
 
 Result (§6): Outside at most `P T^{o(1)}(T^{−1/6}+(log P)/T)` primes per dyad, every such primitive transfer ending at `K≍T` already has a ★ at exactly K. Absolute, not relative among primes failing ★.
 
-Label: §6 PROVED elementary (including the divisor bound); §4 PROVED elementary relative to [HINGE](../z132/HINGE.md) §2; §5 PROVED relative also to CRT, Dirichlet, PNT in fixed progressions, Brun–Titchmarsh and the elementary squarefree sieve. §2 PROVED elementary; §3 PROVED relative to van der Corput differencing, the second derivative test and Erdős–Turán. The application to real unpaid minima uses [HUB](../z132/HUB.md) §1 or [COSINE](../z131/COSINE.md) §1 with their §0 inputs, including Dirichlet GRH and for COSINE Hughes v1 internals as adapted, unrefereed. No independent review of those inputs here.
+Result (§7): For every large S and suitable `G,s` primes of order S, the same no-slot transfer at `K=2s+9G` from minimum `6G` coexists with `H_ES>S^2.01` in all seven charts at infinitely many hard primes. No improvement as a function of p.
+
+Label: §7 PROVED relative to §4, the Elsholtz–Tao chart and unit-square inputs as in [z78 WILD_ES](../z78/WILD_ES.md) §6 and [z111 BLIND](../z111/BLIND.md) §2, CRT, Dirichlet, fixed-AP PNT, elementary divisor and root counts; §6 PROVED elementary (including the divisor bound); §4 PROVED elementary relative to [HINGE](../z132/HINGE.md) §2; §5 PROVED relative also to CRT, Dirichlet, PNT in fixed progressions, Brun–Titchmarsh and the elementary squarefree sieve. §2 PROVED elementary; §3 PROVED relative to van der Corput differencing, the second derivative test and Erdős–Turán. The application to real unpaid minima uses [HUB](../z132/HUB.md) §1 or [COSINE](../z131/COSINE.md) §1 with their §0 inputs, including Dirichlet GRH and for COSINE Hughes v1 internals as adapted, unrefereed. No independent review of those inputs here.
 
 Scope (§§1–3): Reusing a large divisor on a **p-slot label**, not arbitrary changes of level, gcd of the denominators themselves, or two payments using disjoint labels. No requirement of coverage, nesting, minimization or small outgoing shift price. The exceptional set need not be empty; the result does not exclude dedicated choices within it, other intersections, or Type I. No ES conclusion.
 
@@ -25,7 +27,7 @@ STATUS delta: none.
 |F3 composites|Primality in passing from direct lifts to the factorizations; no assertion of supply at 4545.|
 |F4 restricted|An exclusion for one reuse mechanism, no restricted success predicted at 409,2521,3361.|
 
-All sampling and deletions in §§1–3 fix p, also near squares. The surviving exact branch has an actual divisor test, not just a reciprocity sign. No lower bound for that tied test is supplied. For §§4–5, F1: the progressions use `p≡−9G mod s`, where `(−9G/s)=−1` by the choices and reciprocity. F2: the old square is exactly `4GA` and direct levels use numerator four. F3: primality and the prescribed progressions are essential. F4: the positive examples prescribe a Type II payment, not a universal line at the control primes.
+All sampling and deletions in §§1–3 fix p, also near squares. The surviving exact branch has an actual divisor test, not just a reciprocity sign. No lower bound for that tied test is supplied. For §§4–5, F1: the progressions use `p≡−9G mod s`, where `(−9G/s)=−1` by the choices and reciprocity. F2: the old square is exactly `4GA` and direct levels use numerator four. F3: primality and the prescribed progressions are essential. F4: the positive examples prescribe a Type II payment, not a universal line at the control primes. The same scopes hold for §7, where at least one of the s,G digits must be nonsquare: `(−9G/s)(−2s/G)=−1` by the chosen prime classes. §6 is an upper bound only.
 
 ## 1. Which orientation is new?
 
@@ -215,3 +217,52 @@ The right side cannot vanish. Equality after multiplication by `d₁d₂` would 
     (Hw−1)(H A−V)=0,
 
 contradicting (14)'s nonvanishing. Thus the right side is **nonzero**, which suffices. For fixed `H,u,v,e,b,V` there are `T^{o(1)}` signed divisor pairs, each determining `d₁,d₂`, then `r=A/b` and `w=W/V`. The weight without `1/H` is at most `d₂≤2T`. Hence this range costs `T^{1+5δ+o(1)}` per H before that factor. Summing `1/H` over the short range gives only a logarithm in T. Since `1+5δ=2−δ`, multiplication by `O(P/T²)` proves (13). ∎
+
+## 7. A simultaneous separation in all seven charts
+
+This version uses two independent primes. It keeps both K and the old minimum on the same growing scale. We test the **actual** seven periods of [z78 WILD_ES](../z78/WILD_ES.md) §6, as in [z111 BLIND](../z111/BLIND.md) §2; it is not a statement about every search height.
+
+**Theorem.** For every sufficiently large S there are `G,s` prime in `(S,2S]`, `(12S,24S]` respectively and infinitely many primes `p≡1 mod 840` such that:
+
+* (9) holds with `A=9G, W=2s, K=2s+9G`. The transfer is from the unique unrestricted old minimum `6G` to one, keeping exactly the same credit and changing all three denominators.
+* `H_ES(p)>S^2.01`. In particular no ★ with both variables `≤S^1.004`, and no Type II p-slot label `4FHD−1≤S^2.01` of any payment.
+
+In fact the pair can be chosen from almost all pairs in the prime classes used below. This is not a record as a bound in p. The point is to have the prescribed transfer **simultaneously**. As in §5 the payment is planted, here using one extra prime after all the small-period tests. No control on the proportion of primes p.
+
+**Proof.** Take `G≡1 mod 8`, `s≡3 mod 4`, `s≡1 mod 3`. Write `T=S^2.01`. Choose these primes independently and uniformly; each pool has size `≫S/log S`. Prescribe
+
+    p≡1 mod 840,     p≡−K mod 16sG,     p≡3−K mod 9.                   (16)
+
+These are compatible unit prescriptions: `K≡7 mod 8`, `K≡2 mod 3`, `(K,sG)=1`. At primes through T other than s,G draw independent uniform square units, conditioned at `2,3,5,7` on (16). These finite prescriptions have bounded cost (the 2-adic class is `1 mod 8`). At s and G take independent uniform lifts of the specified first digits. Only the digits through the maximal prime powers in periods `≤T` are needed.
+
+Use the seven-chart table, repeating it here to make the separation check unambiguous. All entries use positive integers and unit classes. Discard non-units, require the coprimalities in z78 §6, and split roots into individual residues. The table counts a residue as an atom even if the corresponding solution would be imprimitive.
+
+    row   period m      test
+    I1    4ad           p≡−f (m),    f|4a²d+1
+    I2    4acf          p≡−f (4ac),  ap≡−c (f),       (4ac,f)=1
+    I3    4cdf          p≡−f (4cd),  p²≡−4c²d (f),    (4cd,f)=1
+    I4    4ab           pe≡−1 (m),   e|a+b
+    II1   4ab           p≡−e (m),    e|a+b
+    II2   4acd−1        p≡−4a²d (m)
+    II3   4ade          p≡−4a²d−e (m),                (4ad,e)=1.
+
+There are `S^{o(1)}` atoms per m by the divisor bound and root count (all the auxiliary dividends are polynomially bounded). If `s,G∤m` in the sense that **neither** divides m, the unit-square obstruction excludes the atom. If just s divides m, for a fixed atom at most `O(1)` primes s in the pool divide m. Given s, the residue `−9G mod s` fixes G up to `O(1)` possibilities. Thus the probability over the pair is `≤S^{−2+o(1)}` before all other digit tests. Given such a pair, the remaining cost in probability is `≤S^{1+o(1)}/m` by uniform higher digits at s and the bounded local square indices elsewhere (`4^{ω(m)}=S^{o(1)}`). The same bound with s,G interchanged uses `−2s mod G`. The expected total of these incidences is `≤S^{−1+o(1)}` by harmonic summation.
+
+**Both primes in m.** Here `m=t sG`, `t≤S^.01`. We show that only `o(S²/log²S)` pairs have even one such hit. In what follows one may fix t and any factorization of its small part in a table row at total cost `S^{.01+o(1)}`. Each of s,G occurs just once. A fixed number of assignments of s and G to the monomial factors is sufficient in all rows except II2, where they divide `4acd−1`, not acd. The following two elementary counts will be used:
+
+1. If `K R=1+j sG` for any integer R and `1≤j≪S^.52`, then `K | 2−9jG²`. Given G,j this allows `S^{o(1)}` possibilities for K, hence s, by the divisor bound. In particular this covers all `R≪S^1.52` satisfying `K R≡1 mod sG`.
+2. If `L=K+j sG`, `0≤j≪S^.5`, then `s(2+jG)≡−9G mod L`. Thus `L|1+c s^u G^v`, with fixed small positive c and `1≤u,v≤2`, implies
+
+       L | (2+jG)^u + c (−9)^u G^{u+v}.
+
+   The dividend is nonzero modulo G. For fixed `G,j,c,u,v` this again allows only `S^{o(1)}` choices of L, hence s. Likewise `L|(1+t sG)²` forces `L|(2+jG−9tG²)²`, with the same conclusion. In these counts c is determined by the small factors of the row.
+
+Now check the table:
+
+* **I1.** If `f≤S^2.5`, apply count 2 to `f≡K mod sG` and `f|1+4a²d` (both prime exponents in `4a²d` are in `{1,2}`). Otherwise `R=(4a²d+1)/f≪S^1.52` because `4a²d≪T²`. Apply count 1.
+* **II2.** Set `L=4a²d≡K mod sG`. If `L≤S^2.5`, use count 2 and `L|(m+1)²`. Otherwise `R=(m+1)²/L≪S^1.52`; use count 1.
+* **I4 and II1.** First suppose `a=a₀s, b=b₀G` up to order. Then `e≤a+b≪S^1.01`. I4 uses count 1. In II1 we need `e=K`, so `a₀s+b₀G=cK` with `c≪S^.01`. Reducing separately at both primes gives `a₀=2c,b₀=9c`. Now `9|m` and `p≡−K mod 9`, impossible by (16). In the other distribution, `a=a₀sG, b=b₀` up to order. In II1 set `J=e`, in I4 set `J=(a+b)/e`. Then `J|a+b` and `J≡d₀K mod sG` with `d₀=1` or `b₀` respectively. If `J=d₀K` then `K|2b₀−9a₀G²`, a nonzero dividend giving the same divisor bound at fixed G. Otherwise `J≥sG`, `(a+b)/J=c≪S^.01`. This forces `c d₀ K≡b₀ mod sG`, impossible by size.
+* **I2 and I3.** If both divide `m/f`, then `f≡K mod sG` is too small. If both divide f then in I2 we need `aK≡c mod sG`, impossible by size; in I3 we need `s|81G²+4c²d`, leaving divisor-many s at fixed G and small factors. Otherwise write `K=λr+μl` where `(r,l)` is `(s,G)` or `(G,s)`, `r|m/f`, `l|f`. Now `f≡K mod r` gives `f=μl` by size. Since f is odd, `r=s,l=G,μ=9`. In I2, if `a=a₀s`, then `G|2a₀s²−c`, leaving divisor-many G at fixed s. If `c=c₀s`, then `G|2a−c₀`, so `c₀=2a`; now `9|a(p+2s)` and `(a,9)=1`, contradicting (16). In I3, `G|s²+c²d`. If `c=c₀s`, this forces `G|1+c₀²d`, impossible by size. If `d=d₀s`, it gives `G|s+c²d₀`, again a divisor bound.
+* **II3.** Both in `4ad` would give `K≡e mod sG` and both in e would give `K≡4a²d mod sG`, both impossible by size. For the split use the preceding notation with `r|ad,l|e`. Again `e=μl`. If `a=a₀r`, then `l|4a₀²rd−λ` gives a nonzero dividend at fixed r. If `d=d₀r`, then `l|4a²d₀−λ` is impossible since `λ=2` or 9.
+
+The counts are `≤S^{1+.52+.01+o(1)}` pairs in total. Thus for almost every pair there is a choice of residue digits with no hits: the expected one-prime incidences tend to zero and the two-prime pairs were removed absolutely. Fix those digits. Take a fresh prime `q>T` with `q≡3 mod K`, imposing `p≡−K mod q` as in §5. CRT and Dirichlet yield infinitely many p. We have `16·3·G·s·q|p+K`, and the same (9) gives the transfer, since `A<W`, `T` is fixed before p grows and all §4 size conditions eventually hold. Finally, ★ with both variables `≤S^1.004` would trigger II1 at period `≤4S^2.008<T`; a Type II payment in (2) has `r=4F H D−1` and `p≡−4FD² mod r` by `r V=H p+D`, hence triggers II2 at period r if r is small. ∎
