@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: At a prescribed large prime, the two forms in [HINGE](../z132/HINGE.md) §1 are exhaustive **without exceptional primes** at small shift price **and** debt. In the original paid orientation, releasing just a factor two replaces HINGE's short ★ by a different short Type II test (§3); the other form loses almost the entire old credit. The small-credit geometry of [HUB](../z132/HUB.md) instead has the explicit tests in §§4–6. In particular swapping the paid orientation there works only at power-exceptionally many primes, even without the profile or incoming path.
+Result: At a prescribed large prime, the two forms in [HINGE](../z132/HINGE.md) §1 are exhaustive **without exceptional primes** at small shift price **and** debt. In the original paid orientation, releasing just a factor two replaces HINGE's short ★ by a different short Type II test (§3); the other form loses almost the entire old credit. The small-credit geometry of [HUB](../z132/HUB.md) instead has the explicit tests in §§4–6. In particular swapping the paid orientation there works only at power-exceptionally many primes, even without the profile or incoming path. On the [SCALE](../z131/SCALE.md) middle shape, retaining `pA` even with the weaker condition `b|x′` costs at most `P^{1/4+o(1)}` exceptional primes per dyad (§7).
 
-Label: PROVED, elementary relative to [EIGHTH](../z132/EIGHTH.md) §5 and HINGE §§1–2 (base `64dabdfcc`, algebra only), CRT and Dirichlet for §3's separation examples, the divisor bound and elementary root counting for §§4–6. No use of EIGHTH's exceptional set or of the analytic supply to prove the tests.
+Label: PROVED, elementary relative to [EIGHTH](../z132/EIGHTH.md) §5 and HINGE §§1–2 (base `64dabdfcc`, algebra only), CRT and Dirichlet for §3's separation examples, the divisor bound and elementary root counting for §§4–6, quadratic ideal factorization and the elementary unit gap as in SCALE §4 for §7. The SCALE application uses the input shape only, not the CM count. No use of EIGHTH's exceptional set or of the analytic supply to prove the tests.
 
 Scope: Positive integral lifts at selected levels at the **same** prime. Counts of incompatible choices or exact maps, not a population theorem supplying a paid level. The separation is from ★ with the same sum and from any preassigned finite sum bound, not from all ★ through a growing bound. No ES proof or disproof.
 
@@ -181,3 +181,50 @@ Sum over logarithmically many dyads. The count used all integers in each class a
 Indeed the first dividend remains nonzero. Vanishing of the second forces `z²|16` by `(z,D)=1`, and `dY=16C R′` since `R′=F a²`. Subtraction of `p+4R′` from `nv=p+dY` then gives the strict form. Otherwise use the dividend in (10) corresponding to the smaller of e,d (at most `X^{1/2+o(1)}`), giving the bound on z. In (12) one may still count e by divisors once C is fixed; the other bound becomes `X^{1/2+o(1)} Z²` by choosing the smaller of e,d before n and the indicated nonzero dividend. This gives `P X^{o(1)} min(1/Z,Z/√X)≤P X^{−1/4+o(1)}`. In the strict alternative there are just `X^{o(1)}` candidate C per p: `D=X^{o(1)}` so a,t are subpower, then `n|pt+a`.
 
 **One fixed p, either orientation.** Even without coverage, only `X^{2/3+o(1)}` values of C in this range admit a payment retaining `pC`: choose the two smallest of F,a,t, whose product is at most `X^{2/3+o(1)}`, and use one of `n|pt+a`, `n|4pFt²+1`, `n|p+4F a²` to recover n at divisor cost. The two latter tests follow from `4Fat≡1 mod n`. Each `C=bs` leaves divisor-many HUB parameters b. Thus allowing the swapped orientation still selects a power-small subpopulation before testing coverage. Neither this bound nor the dyadic exception estimates exclude any particular prime.
+
+## 7. A balanced input: a stronger obstruction even to `y|x′`
+
+In (1) take `d=h=1, G=C=A, v=q` so that
+
+    k=y²+q,    x=Aq,    n=4A−1,    p=nq−y².
+
+Suppose `q=p^{o(1)}`, `y=p^{1/2+o(1)}`, `y²<n`, `1<A<p/4`. No conditions on the factorization of A. Keep `pA` in a payment. Then either
+
+* `k′=q`, possible precisely if `2|y, y/2|A` (without coverage); or
+* `k′>q`. If additionally `y|x′`, there are at most `p^{o(1)}` candidate y at each fixed p and at most **`P^{1/4+o(1)}` primes** `P<p≤2P` admitting any such case, varying q, y, A and both payment orientations.
+
+Here as in §6 the `o(1)` size allowances are uniform. In SCALE §§1,3–5 take `y=b`, `L=log p`, `q≍L¹⁴`, `y≍√p/L⁶⁰`; `p+q≡4 mod 16`, so the first branch has `x′=(p+q)/4` odd and cannot have `y|x′`. Indeed the supplied `4|y`, odd A forbid that branch even without coverage. Thus the power exception bound applies to **all** payments retaining this slot and covering the debt, with no restriction on the old credit released. Congruences at subpower levels cannot give an every-prime payment on this shape, even if they can prescribe more divisors of A.
+
+**Proof.** Here `p∤An` for large p (`n<p`), and (2) gives `k′<p` as in §4. Write
+
+    j=(t y²−a)/n,     b=tq−j,     r=k′−q=(a−j)/t,
+    y²=4F a j+r,      a=tr+j,     A=Fat.                              (13)
+
+Since `a≤A<n`, `j≥0`; zero would give `y²|A`, excluded by the unpaid hypothesis. Also `j<t` by size. Thus `r≥0`. At zero `y²=4F a²`, i.e. `F=l²`, `y=2la`, so `y/2|A`. Conversely for `y=2a`, `a|A` take `F=1`, `t=A/a`, `j=a`. Then `t y²−a=n a`, giving the split (reduce if needed) and `k′=q`.
+
+Now `r>0`, `y|x′`. Put
+
+    g=(y,F a),   H=(g,F),   β=g/H,   F=H f,   y=g z,   b=z w.
+
+H here is **not** SCALE's opening parameter. Since `x′=F a b`, we have `z|b`. Also `g|A,y` gives `g|p+q`. As `y|p+k′`, `g|r`, and `β|a` implies `β|j` by (13). Hence the stronger `gβ|r` follows from `r=y²−4F a j`. Write
+
+    r=gβρ,   j=βJ,     f ρ w² < A q² / y² = p^{o(1)}.                  (14)
+
+The bound follows from `A>F t² r`, `t>z w/q` and `F r= g² fρ`. In SCALE it is `O(L^134)`. At fixed p choose q, then `g|p+q`, `β|g` and ρ. This determines r and leaves only divisor-many choices for `y|p+q+r`, proving the fixed-prime count.
+
+For the dyad, combine `z w=tq−βJ` with (13) to obtain the independent equation
+
+    H [(tq−βJ)²−4fβρ w² tJ] = w²(4 f J²+ρ).                        (15)
+
+Indeed `H z²=4 f J (tHβρ+J)+ρ` by dividing (13) by `gβ`. All variables are polynomially bounded in P. Since `βJ=j<t` and `A>g² fρ t²`, we have `Hβ² J≤√A≤√P` for large P in this dyad. Fix `q,f,ρ,w` at subpower cost.
+
+* When `J≤H`, choose `β,J` with `βJ≤P^{1/4}`. Then H divides the nonzero right hand side of (15), leaving at most two t from the quadratic.
+* When `H<J`, choose `β,H` with `βH≤P^{1/4}`. With `U=Hq²`, `V=Hβ(q+2 fρ w²)` and `Δ=V²−U(Hβ²−4 f w²)>0`, (15) becomes
+
+      (U t−V J)²−Δ J²=U w²ρ.
+
+  If Δ is a square use factor pairs. Otherwise each solution gives a principal ideal in the real quadratic field of norm `U w²ρ`, hence at most `τ(U w²ρ)²=P^{o(1)}` ideals in all. Both embeddings of the generator are nonzero and of size between reciprocal polynomial and polynomial, since their product is a nonzero integer. For one ideal the generators differ by units, so at most `O(log P)` choices occur: a positive unit above one is at least the golden ratio by its integral trace and norm `±1`; allow both signs. The element recovers J and t.
+
+In each case there are `P^{1/4+o(1)}` possibilities at most. Then (13)–(15) recover A, y, p. ∎
+
+Even an independent supply of balanced factors of A, or small-prime divisibility of y, therefore cannot close the second-slot route on this particular family. This does not address the different exit in SCALE §5, a new level changing all denominators, or an active shift outside these size and parity hypotheses.
