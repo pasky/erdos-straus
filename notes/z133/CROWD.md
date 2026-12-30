@@ -1,0 +1,126 @@
+# CROWD — a large common factor already inside the labels
+
+## §0
+
+Result: For the crowded step, one can force an entire common suffix, use a prime already there for [RECIP](RECIP.md)'s reciprocal test, and take the translating root at a composite modulus. Neither inserting a prime nor changing the signed forward supply is necessary. A sufficient exceptional-list test is open.
+
+Label: PROVED (inverse reduction and list size, relative to [z132 QUADRATIC](../z132/QUADRATIC.md) §§2–3,5, [z132 SMOOTH](../z132/SMOOTH.md) §§2–3, [z131 MESH](../z131/MESH.md) §§3–5 at `64dabdfcc`, [RECIP](RECIP.md) §2 at `911640503`, elementary Fourier orthogonality, divisor estimates, CRT, Mertens, Brun–Titchmarsh and Erdős–Turán). The iteration handoff is CONDITIONAL on the new test in §4 and the remaining inputs of [REFRESH](REFRESH.md) `d1473cfc5` §§0–4, including its **open** single-tag input, the z131 adaptations of Hughes arXiv:2612.15815v1 and Dirichlet GRH as there (unrefereed). No independent audit of those inputs.
+
+Scope: At one sufficiently large prescribed hard prime, in the unmodified label populations. A replacement for the **use** of (B), not a deduction of its pointwise upper bound for every original tag list. Not a new supply theorem, no payment or ES. No numerical onset or priority claim.
+
+Review: none.
+
+Triage: NULL (conditional analytic handoff).
+
+STATUS delta: none.
+
+|Screen|Where|
+|---|---|
+|F1 odd squares|No split launch prime in class 3 mod 4 at an odd unit square. The inverse upper bound alone need not fail there.|
+|F2 numerator eight|The label `4bs−1` and coefficient 4 are literal; no even subfamily or result at 131,241.|
+|F3 composites|Primality in the inherited twists and locks. No prediction at 105,4545.|
+|F4 restricted|Not even an integral triple, much less ★, López or II₁ at 409,2521,3361.|
+
+Also near squares, there is no averaging of p. B1–6: the growing auxiliary families are unpaid; a joint divisor count at a final payment is not inferred. The new ingredient for this **intermediate** count is to convert a large common factor into a varying modulus with small residual tests, not to discard the actual root.
+
+## 1. Interface and two easy ranges
+
+Use REFRESH §§1–4, in particular `L=log p, w=log L, X=p^.05`, step `i≥2`, preceding and next banks `D,E`, previous key f, `g|D`, `F_g(c)=c²+4pg`. We write `n=⌈w^.1⌉` for moment order and `T_i=wδ_i²` for the step budget. The arguments also apply at fixed length with SMOOTH (1)–(5), `T_i=w^{α_i}`, using the good-profile test of REFRESH §3 (see below). In either case `w^.98≤T_{i−1}=o(T_i)`, `T_i=o(wδ_i)`. All comparisons at growing length are uniform in the indicated steps.
+
+Actual tags `(P,s)` at `(c,q)` have `b∈V_{i−1}`, `D|b`, `c∈V_i`, `E|c`, `Pq=4bs−1 | F_g(c)`, q prime `p^{.05+o(1)}`, `S/2<s≤S`, `ω(s)≤w^.7`; P has the quota j in each medium block and one prime in each band. At a direct level `0<k<p, k≡3 mod 4`, set `x=(p+k)/4`. In a lift `G|x, k|T+4Gu²` for `T=1` or p, credit and debt are `Gd,u/d` with `d=(u,x/G)`. Here use `A₀=bs, T=p, G=g, u=(A₀/g)c, k=(p+4gu²)/(4A₀−1)`. It is integral by `4A₀≡1 mod 4A₀−1`, and `x=A₀ V` with `(4A₀−1)V=p+(A₀/g)c²`, `(V,c)=1`. Thus credit `bs` covers b and debt is `c<b`; earlier credit can be released. The direct-level and unrestricted-minimum checks are REFRESH (2) via [z129 CHARGE](../z129/CHARGE.md) §3 (`gu²≤p^{.2+o(1)}`, `x/k≤p^{.05+o(1)}`, `k≥p^{.95−o(1)}`). This arithmetic uses the actual intervals **before** the upper-bound enlargements below.
+
+In original (B), write `R=lcm P_a, Q≍X_{i−1}S/P_a`, `Λ(W)=∏_{l|W}ρ_g(l)/l` with `ρ_g(l)` the root count modulo l. For q tested in a unit class modulo K, `M(R)=XΛ(R)/(E L φ(K))`. Counting c first by CRT and the `O(1)` giant factors of `F_g(c)` gives `H(R)≪M(R)L φ(K)`; counting q first by BT gives `H(R)≪M(R)(1+ERQ/X)`. These suffice separately if `K≤exp(.5 w^1.05)` or `RQ/X≤exp(.5 w^1.05)` since `E=L^{o(1)}`. We do **not** assume either inequality in what follows.
+
+## 2. Compress the crowd, not individual labels
+
+Call the last `⌈9w^.98/(hw)⌉` medium blocks high, where `h=(1−w^−.02)/n`. Write `P=H B` with H the product there, B the remaining medium product **including also** the band part. Put
+
+    Z = exp(L exp(−8w^.98)),     Y = exp(L exp(−2w^.98)).
+
+Even the last block alone consists of primes `>Y`, by SMOOTH (5). The low medium primes have logs `≤L exp(−10w^.98)`; the bands are below this cutoff too. Any product of `O(w²)` such factors is smaller than `Z^.01` eventually. All H are `p^{o(1)}`.
+
+For an incoming profile t write `I=I(t)=∑ h𝒟(t_v)` as in SMOOTH §2; for the chosen output profile u write `I′=I(u)`. We use
+
+    w I_high(t) ≪ T_{i−1},       w I_high(u) ≪ T_i,                 (1)
+
+where the subscript restricts the sum. At launch this follows from `I−Δ≪w^−.02` and the maximizing-prefix identity MESH §5: on the prefix use `𝒟(a+y)≪1+𝒟(y)` uniformly for `a∈[.5,2]`, and off it use the identity directly. Later it follows from `w∑h𝒟(u_v−a)≤.001T_i` in REFRESH §3 and the same elementary inequality. For fixed r one can use this latter good-profile test in place of QUADRATIC (4)–(5): the proof of REFRESH (6)–(7) works with `k_*=⌊(σ_i T_i)^{1/2}⌋`, since `σ_i=o(k_*)`, `k_*=o(T_i)`, `k_* log w=o(w^.99)` for fixed r, and QUADRATIC (A) permits that order. This does require the single-tag hypothesis, not (B).
+
+At fixed c,q there are `≤exp(O(T_i))` possible H by (1), since `x≪1+𝒟(x)` bounds the total high hits of `F_g(c)` by `O(T_i)`. Group the incoming tags by H. The passage to one cell thus costs `exp(O(T_i))` in multiplicity, within the step budget. Inside a cell write
+
+    m=qH,         B_a m=4b_a s_a−1,        W=lcm B_a,
+    M<m≤2M,       M≍X_{i−1} S/B_a,        Wm|F_g(c).                 (2)
+
+For a fixed B there are only boundedly many dyads, and m uniquely determines q as its largest prime factor. The B's are comparable. The progression conditions `B_a m≡−1 mod 4Ds_a` are compatible and all B's agree modulo D. The **low** incoming tests are hits of
+
+    (B_a m+1)²+64pf s_a²                                               (3)
+
+at low medium primes. Here m is a unit. Apply QUADRATIC §3's positive expansion on just these blocks, in the m-coordinate. Its sum of coefficients weighted by `1/φ(K)` over unit classes `m≡v mod K`, including `k₀=4D lcm s_a`, is at most
+
+    exp(−nwI+O(n T_{i−1}))/φ(k₀).                                    (4)
+
+Indeed the low marks cost the low part of I up to `O(n w^.6)` in log; (1) absorbs the omitted part. The nonconstant polynomials for distinct `(B_a,s_a)` have distinct complex-root pairs; at primes dividing B the constant is nonzero by the omissions in SMOOTH §2. The same exceptional resultant and truncation estimates as there in QUADRATIC apply. In particular `K,EW≤Z`, even with `100nw` marks. If choosing only c with no medium prime shared between `F_f(b)` and `F_g(c)`, every surviving class has `(K,W)=1` after omitting terms with a marked prime in W. Otherwise allow shared primes. The implications here do not rely on that extra choice.
+
+A sufficient replacement for (B) is the following. Retain the actual form `m=qH` in (2), allowing **all** such m with the high quota, `(m,W)=1`. For the indicated dyads and classes let
+
+    J(W)=∑_{M<m≤2M, m≡v (K)} #{0<c≤2X : E|c, m W|F_g(c)}.
+
+Require, with `ω(W)≤100w+n⌈w^.3⌉`,
+
+    J(W) ≤ exp(w^1.05) X Λ(W)/(E φ(K)).                             (B₀)
+
+Here and only in this test m ranges over the just specified set, including the coprimality. There is no `1/L` needed on the right. Even the stronger version allowing **all integers** m coprime to W would suffice. These are not assertions about prime m. In contrast to an arbitrary list of comparable P's, the common H can now supply a free large factor, of size far above **both** the residual lcm and K.
+
+## 3. Multiplicity transfer
+
+Write `C(c,m)` for the number of actual tags in a cell with c of profile u and incoming profile t, irrespective of past arrivals. Assuming (B₀),
+
+    ∑_{c,m} (C(c,m))_n exp(−nw I′)
+      ≤ X/(E D^n) exp(−nw I+O(n(T_{i−1}+w^.96))).                   (5)
+
+For n distinct tags in a cell, W's low profile y satisfies `a≤y_v≤u_v`; retain this restriction and drop all other c restrictions apart from (B₀). The coefficient bound (4) and (B₀) apply. The multiplier sum of `1/φ(k₀)` is `≤exp(O(n w^.7 log w))` by QUADRATIC §5. For the product sum with weight `Λ(W)` use QUADRATIC §5 (7) before multiplying by its penalty, now on the **prefix** of low blocks. Band partitions still cost `exp(o(w))`; the ratio congruences, pivot intervals and factorial costs are unchanged. The tail spaces now stop at the end of the prefix. Thus this sum is bounded by
+
+    exp(O(w)) max(1, exp(nw(Δ_low(y)+h)) φ(D)^{−n}),
+    Δ_low(y)=max_{low prefixes} ∑ h[H_a(y_v)−1] ≤ I′.
+
+The inequality uses monotonicity of 𝒟 above 1 and `H_a(z)−1≤𝒟(z)`. Since `I′>.3`, `log D=o(w)` and `nwh=O(w)`, the penalty in (5) absorbs the maximum, leaving `D^{−n} exp(O(w))`. Summing the `exp(o(w))` profiles proves (5).
+
+At each c there are `exp(O(T_i))` cells including the `O(1)` possible q. Use the actual tuple supply after the one-label deletion, REFRESH (11) up to the profile pigeonhole cost. If at least half the tuples have `C<2n`, divide by `2n exp(O(T_i))` and use REFRESH (12). Otherwise apply Hölder on the cells with `C^n≤2^n(C)_n` and (5), dividing the resulting cell count by `exp(O(T_i))`. This gives at least
+
+    (X_i/E) exp(−wI′−O(T_i))
+
+**distinct c**. Indeed the `D^n` cancels as in REFRESH §4, `w/n≪T_i`, `B_i≤T_i`, `σ_i=o(T_i)`. The implied constant in the new deficit can be taken fixed, larger than in REFRESH (8): the old one enters only through `(C₁+2)T_{i−1}=o(σ_i)`. Thus this substitution is compatible also with its cuts and growing r, conditional as in §0.
+
+## 4. A list bound on the unmodified labels
+
+Take a prime l of H from the last block and put `d=m/l`. Overcount by all such choices. The two dyads `D₀<d≤2D₀, U<l≤2U` have `D₀U≍M`, `D₀=p^{.05+o(1)}`, `Y/2≤U≤exp(L exp(−w^.98))`. Put `A=EW`; we have `2X≤dAU` eventually since `W≥B_a` and `S X_{i−1}/X=L^{log 2+o(1)}`. The c-classes tested modulo A are y with `E|y, W|F_g(y)`. At a given d use the actual roots `z²≡−4pg mod d`.
+
+**List lemma.** For each base dyad, g and p there are lists `𝔈_d⊂ℤ/d`, defined using roots modulo l but **not** using the roots modulo d, with
+
+    ∑_d |𝔈_d| ≤ D₀ exp(O(L exp(−6w^.98))).                           (6)
+
+Here d runs over `q H/l` as above, over all eligible l; count each d once. For `z∉𝔈_d`, uniformly in `A,K≤Z`, classes `y mod A, v mod K`, `(d,A K)=1`, and the l-dyads above with `2X≤d A U`, one has
+
+    ∑_{l} #{0<c≤2X : c≡z (d), c≡y (A), l|F_g(c)}
+      = ∑_{l} 2X ρ_g(l)/(d A l) + O(U Z^−110),                        (7)
+
+summing primes l in the dyad and last block with `l∤d`, `d l≡v mod K`, optionally in an initial segment. No q-root is replaced by a uniform digit.
+
+**Proof.** Apply RECIP §2 with its q replaced by d, auxiliary prime m by l, T by Z. We give the changes for composite d. The CRT phase at nonzero frequency `1≤j≤Z^260` is
+
+    e_d(j z overline{A l}) e_A(j y overline{d l}) e_l(j r overline{d A})
+
+for `r²≡−4pg mod l`, `e_t(x)=exp(2πi x/t)`. Sum over r with the l-mask; the last two factors give coefficients of absolute value ≤2. Take `k=⌈log D₀/log U⌉`. Orthogonality over all z mod d in the `2k`-th absolute moment enforces `d|j N`, where N is the numerator of the signed sum of the `2k` reciprocals of l after clearing distinct primes. Only tuples with `l∤d` enter. A zero N requires identical prime multisets by `k<U`; charge `k!(2U)^k` tuples at each d. Otherwise `0<|j N|≤Z^260·2k(2U)^{2k}` has log `O(L)`. It has `O(1)` possible prime factors q at the required scale, and at most `O(L)` distinct primes in all. Hence there are at most `exp(O(w²))` possible d dividing it: besides q, d has only `O(w)` prime factors and is squarefree. **No invertibility of j at d is required.**
+
+Consequently RECIP (6) for the moment holds here with an additional `exp(O(w²))` in the off-diagonal term. The same binary-prefix argument costs `(C log(2U))^{2k}`. Use the same list threshold `U Z^−260` and union over `≤Z^{265}` parameter choices per dyad. As `U^k≥D₀` and `k≪exp(2w^.98)`, the log cost beyond `log D₀` is
+
+    O(w²+k(log Z+log(2k)+log log(3U))) = O(L exp(−6w^.98)).
+
+This absorbs also `O(L)` dyads. It gives (6); rounding the monotone lengths `2X/(d A l)` on the mesh of RECIP §2 and applying Erdős–Turán to the prefixes gives (7). The zero-length boundary is harmless with the half-open interval `(0,2X/(d A l)]`. ∎
+
+**Remaining sufficient test (open).** On each such base dyad, for the sets defined in this proof, require
+
+    #{d : ∃z∈𝔈_d, d|F_g(z)} ≤ D₀ Z^−120.                            (RL₀)
+
+This would give (B₀). Indeed `ρ_g(d)≤2^{O(w)}`, and there are `WΛ(W)` classes y. For d meeting a list at an actual root, in (7) count at most `2` c per l per z,y by the interval length. Thus the total error from these d and (7), over the dyads and roots, is `≪X Z^−100` by `D₀ U≍M≪XL`, the bound on `ω(W)`, and `O(L²)` dyad pairs. This is negligible at nonzero density since `A,K≤Z`. For the main term in (7), even the elementary progression count on l gives `∑_l ρ_g(l)/l≪1/φ(K)` since `U≫Z`. Summing over d and dyads thus costs `exp(O(w)) X Λ(W)/(E φ(K))`, fitting (B₀).
+
+This proof only confines the exceptions. The bound (6) can be much larger than the **entire** number of actual roots. The sparsity is among all translations, not among roots of a fixed discriminant. I cannot infer (RL₀) from (6).
