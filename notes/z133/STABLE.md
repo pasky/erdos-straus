@@ -8,6 +8,8 @@ Label: PROVED relative to Dirichlet GRH (external Lean verification reported in 
 
 Result (§§5–7, separate): At each sufficiently large hard prime a full-credit II transfer cuts the debt from `p^{1−o(1)}` to `p^o(1)` with the **least** debt at the receiving level among both types subject to smoothness of the product of the gcd and uncredited factor. Its inverse shift is active with no small primes on the negative complementary divisor. The small debt can be prescribed in compatible classes after the shift. Label: PROVED relative to the same prime, reciprocity and sieve inputs, CRT and an elementary complete quadratic character sum. The cofactor input here is a lifted debt, **not** a minimum or an output of §§1–4.
 
+Extension (§§8–9): The adaptive chain of §§1–4 can have length `≍log log log p`, still with last debt much larger than one. Alternatively for fixed R **all** levels after launch and all debts may be at most `exp((log p)^{1−c_R})` with explicit `c_R>0`. Label: PROVED relative to the same arithmetic and sieve inputs, using an elementary classical Vinogradov mean-value argument below instead of the repeated differencing. Not asserted for unrestricted minima after launch.
+
 Scope: At fixed p, not over primes. The invariant is for a selected subset, not arbitrary prescribed debts. Only numerical divisibility is carried; no fixed denominator or cumulative credit. Not an iteration of unrestricted minima, payment, or ES.
 
 Review: none.
@@ -199,3 +201,87 @@ All prescriptions now specify a single progression of period `P<exp(1000 u₀ lo
 Finally remove `r′|c` for any prime `r′|m`: such primes exceed `Y^σ`, do not divide P (at q use (12), at l use `Qm=jp+1`), and there are `O(L)` of them. This costs `O(L(Z/(P Y^σ)+1))`, negligible since `Y^σ≥L²⁰` and `log Z=o(L)`. Then `(c,x)=1` by (13) and `4·2^e j W=m+c²`; also `(c,j)=1`. This proves (10) and the transfer.
 
 **Boundary.** The new step is the simultaneous exclusion (14) for a moving list of *actual* smaller debts via finitely many local tests chosen after j; it does not depend on the heuristic frequency of primes in the factorizations of W. It only handles smooth `dv`, not all divisors of W. Even at full credit, paying at this same level would require some `d′|x` with `1+α d′≡0 mod k`; the argument forces a large prime of W in such a `d′` but does not produce it. A negative prime on m need not be a divisor in a payment class.
+
+## 8. Uniform short-progression estimate
+
+Return to §§1–4 and allow both R and a to depend on p. We give details of the analytic estimate to avoid appealing to any uniformity in the degree of a modern exponent pair. Use (1) with just the following replacement and cutoff:
+
+    η_i=e_i^6/10⁶,      δ_i=η_i²,     e_{R−1}≥L^−.005.                 (15)
+
+Thus `a_i>.99a`, `η_i≥L^−.031`, `e_{i+1}≥L^−.061` throughout for large p. The estimate (6) holds with absolute constants even allowing any banks of `log B≤L^.12`. We prove this first, then check the other constants of the iteration in §9.
+
+### 8.1. Mean values with their degree cost
+
+Write `E(t)=exp(2πit)`. For integers `20≤d≤L^.006` and `exp(L^.98)≤H≤p`, let
+
+    F(θ;H)=∑_{1≤h≤H} E(∑_{j=1}^d θ_j h^j),     J_s(H)=∫ |F(θ;H)|^{2s} dθ,
+    K*=d(d+1)/2,      r=⌈5d log d⌉,     s=rd,
+
+where the integral is over the d-dimensional unit torus with mass 1. We need only the classical estimate
+
+    J_s(H) ≤ exp(O(d⁵)) H^{2s−K*+d^−3}.                              (16)
+
+Here is the congruencing proof for this specific range. At an intermediate integer length U choose `d³` primes `l∈(U^{1/d},2U^{1/d}]` as below. The moment `J_t(U)`, `t=b+d≤s`, counts equal sums of like powers 1 through d of two t-tuples. Solutions with two equal entries among the first d on the left cost at most `d² U J_t(U)^{1−1/t}`, by a union bound, bounding the summed repeated variable by U and applying Hölder to the other `2t−2` factors. If this accounts for half, `J_t(U)≤(2d² U)^t`.
+
+Otherwise, for every tuple with those entries distinct one of the chosen primes makes their residues distinct: the product of pairwise differences is nonzero and of absolute value `≤U^{d(d−1)/2}`. For l write `F_l` for the d-fold sum with these distinct-residue restrictions on its d entries. The counts `∫F_l F^b conjugate(F)^t` are nonnegative, with F at length U. Sum over l, apply Cauchy–Schwarz and cancel `J_t(U)^{1/2}` to get
+
+    J_t(U) ≤ 4d⁶ max_l ∫ |F_l|² |F|^{2b}.
+
+Split F by residue `a mod l` in the last factor, bounding its `2b` power by `l^{2b}` times the mean of the separate powers (also valid for b=0). Upon centering all variables at a, the two d-tuples x,y in `|F_l|²` must have equal jth power sums modulo `l^j` for all `1≤j≤d`. For fixed x there are at most `l^{d(d−1)/2}` lifts of the target **vector of sums** to modulus `l^d`. For each such vector, Newton identities give at most `d!` ordered vectors y mod l; the Vandermonde Jacobian times `d!` is a unit since `l>d` and the residues are distinct, so each lifts uniquely to `l^d`. This leaves at most `d! l^{d(d−1)/2}` possible y since `l^d>U`. For each x,y the remaining integral in absolute value is at most `J_b(⌈U/l⌉)`: discard the phase, then translate and dilate the residue-class progression, preserving equalities of all power sums. Consequently in this case
+
+    J_t(U) ≤ 4d⁶ d! max_l l^{2b+d(d−1)/2} U^d J_b(⌈U/l⌉).
+
+Starting at `J₀=1`, the exponent at `t=h d` is thus at most `2t−K*+K*(1−1/d)^h`. Indeed the last recursion multiplies the excess over `2b−K*` by `1−1/d`, absorbing constant factors in `exp(O(d⁵))` over all steps: each costs at most `exp(O(s log d))` from rounding and dyadic factors, and `r s log d=O(d⁵)`. The exponent at t is at least t by `1−(1−1/d)^h≤h/d`, so it handles the equal-entry case as well. In all recursive calls `log U≥(1−1/d)^r log H−O(d)≥d^−6 log H−O(d)`, giving the required prime supply by PNT. Finally `K*(1−1/d)^r≤d^−3`, proving (16).
+
+### 8.2. Taylor shifts at one separated coordinate
+
+Use the notation of (6), fixing one frequency and one of the two phases there. Call the integer variable n and the phase f. Its interval has length `N+O(1)`, and uniformly
+
+    p^{e−1.1η}≤N≤p^{e+o(η)},      p^{1−a_i−η}≤F≤p^{1−a_i+20η}.
+
+Here F denotes the size parameter of §2, not the sum in §8.1. Put
+
+    λ=(1−a_i)/e≥9,     d=⌈2λ⌉+2≤3/e,      m=⌊λ⌋+2,
+    H=⌊N^.4⌋.
+
+These satisfy the bounds of §8.1. On replacing the sum by the mean of its shifts by `1≤h≤H`, the total endpoint error is `O(H)`. Expand `f(n+h)−f(n)` through degree d in h, with coefficients `θ_j(n)`. The reciprocal geometric series bounds the remainder by `O(F(H/N)^{d+1})=O(p^−.1)` uniformly. The key is that the **mth** coefficient, not necessarily the leading one, is separated between different n. Indeed from (6) it equals
+
+    (−1)^m h₀(p+j₀ K) / [4J B q A (n+m₀/(q A))^{m+1}],
+
+where `h₀,j₀` are the frequency and endpoint index in that phase. Since the shifted n is between N and `2N`, `1≤m−λ≤2` and `d≤L^.006`, its absolute value is between `p^(−2.1e)` and `p^(−.9e)`, and its derivative has constant sign and magnitude at least `p^(−3.2e)`. The factors `2^{O(d)}` and the frequency and modulus losses fit since `dη/e≤3e⁴/10⁶` and `d=o(eL)`. There is no wraparound modulo 1; distinct n have distance `≥p^(−3.2e)>H^−m` in this coordinate as `m≥11`.
+
+Take the pairwise disjoint torus boxes centered at `θ(n)` with side lengths `b_j=1/(sH^j)` where s is from (16). For the polynomial `P=F(·;H)^s` of §8.1,
+
+    ∑_n |P(θ(n))|² ≤ (C s)^d H^{K*} J_s(H)                            (17)
+
+for absolute C. Indeed on a single interval I of length b about t use `|P(t)|²≤(2/b)∫_I|P|²+2b∫_I|P′|²`, by the fundamental theorem of calculus and Cauchy. Iterate in all coordinates and sum over disjoint boxes. Each mixed derivative term on the union is bounded by the full-torus integral; Parseval costs at most `(2π/b_j)²` per differentiated coordinate by the separate degree bounds, giving (17).
+
+By (16) and (17) the mean `2s`-moment over n of `|F(θ(n);H)|/H` is `≪ exp(O(d⁵))H^{d^−3}/N ≤ N^−.9`. Thus by Hölder, the normalized original sum is
+
+    ≪ N^{−.9/(2s)} + H/N + p^−.1 ≪ p^(−100η).
+
+For the last inequality use `s≤6d² log d≤54e^−2 log(3/e)` and `e/(4s)>200η` in this range. Erdős–Turán and the floor calculation in §2 now prove (6) with (15), as claimed.
+
+## 9. An adaptive number of strict drops
+
+**Theorem.** Uniformly for `0<a≤.1` and positive R satisfying (15), the conclusion (2) including both types, full credit, adaptive root choices and `p^(e_{i+1}/2)` continuation counts holds at every sufficiently large hard p. Replace the initial level count by `≥(K₀/B₀) exp(−L^.05)` and set
+
+    n₀=⌈L^.1⌉,       n_{i+1}=⌈100 w n_i⌉.
+
+The input and output powers here may depend on p; all step factors are `>exp(L^.93)` for large p, not uniformly fixed powers when R grows.
+
+**Uniformity checks.** From (15) we have `e_{i+1}=e_i^{12}/(2·10¹²)`, whence `R=O(log w)`. Thus `n_i≤L^.11`, `log B_i≤L^.12` and all the bank primes are available. Also `ρ_i≥L^−.032` for large p. In §2 the constants in the dimension-three sieve and products are absolute for the fixed s used there (unrelated to §8’s moment order); the aggregated error using (6) is negligible since `η_i L≥L^.969` and `δ_i=η_i²`. For the special launch using `q=t` the same bound on N in §8.2 holds as `log t=O(w)`. For §3, the period is far smaller than `p^ρ_i`, so (7) for k has an absolute implied constant. Even including the factor `2^{1/ρ_i}` for states costs at most `exp(L^.04)`; the bound on preimages including all g similarly costs `exp(O((1+log n_i)/ρ_i))≤exp(L^.04)`.
+
+Consequently in §4 the threshold `K_{i+1}/(B_{i+1} K_i L⁴)` still gives the stated branching and
+
+    U_i ≤ exp(L^.05) [2^(−n_i)+B_i U_{i+1}].
+
+Use the same backward induction `U_i≤exp(−.5 n_i)`, since `L^.05=o(n_i)` and `log B_i≤31 w n_i`. The state supply and multiplicity at launch give the claimed count of distinct `k₀`; `8a≤.8` leaves the same uniform margin at the unrestricted launch minimum. This finishes the proof.
+
+**Examples.** For fixed `R` choose `a=L^{−.001/12^{R−1}}`. Then (15) holds eventually by the recursion; after launch all levels, and all debts including the launch debt, are `≤exp(L^{1−.0005/12^{R−1}})`. The same choice works for `R=⌊log w/(2 log 12)⌋`: indeed
+
+    log(1/e_{R−1}) = .001w + ((12^{R−1}−1)/11) log(2·10¹²) ≤ .005 w
+
+for large w. Then a tends to zero, giving subpower levels and debts simultaneously with the growing length. Taking fixed a instead keeps an initial power-sized drop.
+
+**Cost to payment.** These bounds do not extrapolate to a journey to one. In either version `∑_{i<R} δ_i/2 < .01a`, and (2) leaves the last debt above `p^{.99a}`. Even if one sustained the *first*, largest log drop `δ₀ L/2+log 2` each time, getting to one from `X₀` would require at least `aL/(δ₀ L/2+log 2)` such drops. In fact (1) or (15) budgets a finite total log drop even with an infinite numerical schedule. Taking a least root instead of the long lift destroys the next progression: its available length in units of the old modulus would be below one. Neither the cofactor boundary in §§5–7 nor the helper level of another history starts from the actual small debt so obtained.
