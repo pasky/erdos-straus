@@ -2,19 +2,21 @@
 
 ## §0
 
-Result: At **every prime `p≡1 (4)`**, every positive unordered solution of `4/p=1/x+1/y+1/z` has a denominator used by no other positive solution. In Type II one can always take a multiple of p. Equivalently, on Type II triples **the moves retaining a p-multiple form a matching**. A recursion classifies all such moves: the base is exactly ★ with an endpoint divisible by four; all other repeated p-slots together number `O_ε(p^(1/4+ε))` at the prescribed prime, and have a power tail in the label on varying the prime (§§3–4).
+Result: At **every prime `p≡1 (4)`**, the number of repeated Type II p-slots is exactly the number of unordered ★ hits with an endpoint divisible by four, plus a recurrent correction `N(p)≪_ε p^(1/7+ε)`. On each Mordell progression the correction has a limiting distribution and finite mean in `(0,1/5)` (§4). A short direct argument recovers the private denominator property: every positive triple has a denominator used by no other positive triple, in Type II a p-multiple. The latter follows already from [WINDSEMI](../z116/WINDSEMI.md) §§12–13; see priority below.
 
-Label: PROVED elementary (including the standard divisor bound; Type I privacy already in [WINDMILL](../../WINDMILL.md) §2.7). The control progressions in §5 also use Dirichlet's theorem. No external priority claim.
+Label: PROVED elementary at fixed p (including the standard divisor bound and polynomial resultant; Type I privacy already in [WINDMILL](../../WINDMILL.md) §2.7). Distribution relative to Brun–Titchmarsh and PNT in fixed progressions. The control progressions in §5 also use Dirichlet's theorem. No external priority claim.
 
 Scope: Ordinary **positive** solutions, not signed triples, bounded-debt lifts, or moves retaining the least denominator. We count each unordered triple once. Each Type II solution has at least one private p-slot; some have exactly one. This does not compare the number of Type I and Type II solutions. It supplies **no** unconditional solution at the prescribed prime.
 
 Review: none yet.
 
-Triage: RECORD proposed (pointwise structure, internal comparison only).
+Triage: NULL for STATUS unless the count refinement is promoted. Matching and positive collision recursion anticipated.
 
-STATUS delta: Proposed §1D: At every prime `p≡1 (4)` each positive ES triple has a private denominator, in Type II a p-multiple. The Type II moves retaining a p-multiple form a matching; they are in bijection with ★ hits having a `4|endpoint` plus a recurrent family with `O_ε(p^(1/4+ε))` such moves. PROVED elementary, `notes/z133/CRUX.md` §§1–4. Not existence.
+STATUS delta: none.
 
-**Prior comparison.** [SIGNED_REFACTOR](../../SIGNED_REFACTOR.md) §5 already bounds each Type II p-fibre by **two**, even signed, and gives a factorization-free decoder; its bound for the graph on **triples** allows three-vertex stars. We exclude those stars in the positive graph. Its signed character theorem separates the sign sectors there. [WINDMILL](../../WINDMILL.md) §2.7 already proves Type I privacy. [Invol_topological](../../BRAINSTORM/invol_topological.md) Prop K's elementary uniqueness is for a **pair** of fixed denominators. The option matching in [FLOW](../z120/FLOW.md) §18.1 fixes a split `hv` at a given `q=4hv−1`, not just q. We use its orientation idea in §2. [SMALL](../z131/SMALL.md) §§1,4, [LAST](../z132/LAST.md) §§8–10 and [HINGE](../z132/HINGE.md) §6 study competitors at *unpaid* triples with restrictions on debt, credit or shape, not these pairs of ordinary triples. The present recurrence is an integer descent in the spirit of SMALL §4. [LIFT](../z122/LIFT.md) §§1–4 and its comparison with Liu I §9 concern repeated small **p-free** denominators, not this matching. These comparisons are local to the cited statements.
+**Prior comparison (corrected after the first pin).** [WINDSEMI](../z116/WINDSEMI.md) §13 proves at most two positive unordered Type II triples **per inverse label** `[n]={n,n⁻¹} mod p`, one per primitive c parity. A shared p-slot fixes the label by (2), so ordinary privacy follows: two neighbors sharing different p-slots would give three triples in one class. Its §12 (16) gives the same positive doubles by a different recursion; in our notation below its `C=A`, its two multipliers `D,E` are our `b,a` respectively (the smaller divisor `a S` there is `E c²`, the larger differs by `n E`; the two complementary divisors differ by `n D`). Our contribution here is the short joint proof, determinant test, symmetric recurrence with one coefficient λ and the §4 counts, not priority for the ordinary matching or collision list.
+
+[SIGNED_REFACTOR](../../SIGNED_REFACTOR.md) §5 already bounds each Type II p-fibre by **two**, even signed, and gives a factorization-free decoder; its bound for the graph on **triples** allows three-vertex stars. We exclude those stars in the positive graph. Its signed character theorem separates the sign sectors there. [WINDMILL](../../WINDMILL.md) §2.7 already proves Type I privacy. [Invol_topological](../../BRAINSTORM/invol_topological.md) Prop K's elementary uniqueness is for a **pair** of fixed denominators. The option matching in [FLOW](../z120/FLOW.md) §18.1 fixes a split `hv` at a given `q=4hv−1`, not just q. We use its orientation idea in §2. [SMALL](../z131/SMALL.md) §§1,4, [LAST](../z132/LAST.md) §§8–10 and [HINGE](../z132/HINGE.md) §6 study competitors at *unpaid* triples with restrictions on debt, credit or shape, not these pairs of ordinary triples. The present recurrence is an integer descent in the spirit of SMALL §4. [LIFT](../z122/LIFT.md) §§1–4 and its comparison with Liu I §9 concern repeated small **p-free** denominators, not this matching. These comparisons are local to the cited statements.
 
 |Screen|Where|
 |---|---|
@@ -141,7 +143,7 @@ This is exactly ★ with one endpoint divisible by four. Conversely an unordered
 
 Write `N(p)` for the number of nonbase matched moves on Type II triples. For every ε>0,
 
-    N(p) ≪_ε p^(1/4+ε).                                          (11)
+    N(p) ≪_ε p^(1/7+ε).                                          (11)
 
 Moreover, for `P≥Y≥2`, the total number, counted with multiplicity over primes `p≤P`, `p≡1 (4)`, of such moves at `n>Y` is
 
@@ -149,15 +151,37 @@ Moreover, for `P≥Y≥2`, the total number, counted with multiplicity over prim
 
 Thus the number of **distinct p-multiples** on the Type II list equals twice its unordered count minus the number of unordered (10) hits minus `N(p)`. The first correction is at most `R(p)/2` in [FRONTIER](../../FRONTIER.md) §2.1, so at most `O_ε(p^(6801/21497+ε))` relative to the §3 cited z79 bound on R. The new estimate is the *smaller*, nonbase correction, not an upper bound on the full number of ES solutions.
 
-**Proof.** At index i, `S≥(16λ)^i` and `A≥4λ S`, by (6). In particular `n≥(16λ)^(i+1)−1`. For a double, `n<p` by §2. Thus `i≪log p`. For `λ≤p^(1/4)` there are `O(p^(1/4) log²(2p))` possibilities, counting ordered factorizations harmonically. For larger λ at `i≥2`, `n≫p^(3/4)`, and `k=(p+4e)/n≤p/n+1≪p^(1/4)`. Fix k; then `S|x²` since `e=nx−pA`, `e|A²` and `(e,n)=1`, or directly `A k−x=e` gives `e|x²`. At each fixed i≥2, S is strictly increasing with λ by (6), so `τ(x²)` choices for S suffice. The divisor bound for this and `τ(λ)` proves (11).
+**Proof.** At index i, `S≥(16λ)^i` and `A≥4λ S`, by (6). In particular `n≥(16λ)^(i+1)−1`. For a double, `n<p` by §2. Thus `i≪log p`. For `i≥6` we have `λ≪p^(1/7)`; counting ordered factorizations harmonically gives `O(p^(1/7) log²(2p))` possibilities in total.
+
+At `i=2,4`, `k=(p+4e)/n≤p/n+1`. Hence `(ab)³ k≪p` and at least one of a,b,k is `≪p^(1/7)`. Each fixed value of **any one** of these variables costs `p^o(1)`:
+
+* Fix k. Then `x=(p+k)/4` is known and `S|x²` since `e=A k−x` divides `A²`. At fixed i≥2, S is strictly increasing with λ by (6), so `τ(x²)` choices for S suffice. Use the divisor bound for this and `τ(λ)`.
+* Fix a. Regard `n=n_i(λ)` and `S=S_i(λ)` as integer polynomials given by (6), of fixed degrees i+1 and i, leading coefficients `16^(i+1)` and `16^i`. The number `n_i(λ)` divides the integer resultant of `n_i(T)` and `p+4a S_i(T)` by the polynomial Bézout identity. This resultant has size `p^{O(1)}` and is **nonzero**: modulo p the polynomials have no common root since `a<p`, and `n_i(T)` divides `16T S_i(T)²−1` as polynomials by (9) with `ef=λ S²` and `d=A−4λ S`. The leading coefficient of n is a unit. Thus there are only divisor-many possible n, and n is strictly increasing in λ.
+* Fix b. Now `n_i(λ)|b p+4λ S_i(λ)`. Repeat with `b p+4T S_i(T)`; the very same identity also excludes `T=0` at roots of n modulo p. This proves (11).
+
+For example at the first nonbase index `r=16ab+1`, `S=r²`, `n=r³−r−1`. Fixed a gives `(p+4a)r≡−4a mod n`, fixed b gives `(4bp+1)r≡−4bp mod n`, so one can instead use the respective nonzero multiples `(4a)³+p(p+4a)²` and `(4bp)³+(4bp+1)²` of n.
 
 In a dyad `T<n≤2T`, indices `i≥2` cost `O(T^(1/3) log(2T))` possibilities including ordered splits: i=2 gives the displayed order by `λ≪T^(1/3)`, all subsequent even i together cost `O(T^(1/5) log²(2T))`. Each class `p≡−4e mod n` costs `O(P/T)` integers, absorbing rounding since `n<p≤P`. Sum over the dyads to obtain (12). Only the upper count here varies p; it supplies no hit.
+
+**Limiting law.** Fix any one class `c∈{1,121,169,289,361,529} mod 840`. For primes up to P in this class with the uniform measure, `N(p)` converges in law and mean to the sum of the same indicators `p≡−4e mod n` of (7) over all nonbase rows in uniform CRT unit digits conditioned on c. Thus the mean is
+
+    Σ  φ(gcd(n,840))/φ(n),
+
+summing over the nonbase rows compatible with c. There is no independence assumption among the rows. Indeed each finite truncation has this transfer by PNT in fixed progressions, since `(4e,n)=1`. For fixed `Y≥2`, the limsup of the expected omitted count for `n>Y` is `≪_ε Y^(−2/3+ε)`. Up to `√P` use Brun–Titchmarsh on each row modulo `lcm(840,n)≤840√P`, costing `O(1/φ(n))` in relative mass per row; sum by the dyadic bound before (12) and `n/φ(n)≪_ε n^ε`. Beyond `√P` use (12), which costs `o(1)` in relative mass. The same convergent series controls the CRT tail. This proves convergence of means and, by Markov on the tails, convergence in distribution (even total variation).
+
+There is positive occurrence and positive avoiding mass. For occurrence take `a=1,b=3,i=2`, `n=117599` coprime to 840. For the upper bound, n is odd, so `φ(gcd(n,840))≤48`. Also `n/φ(n)≤(5/4)n^(1/6)` by the Euler factors: `q/(q−1)≤q^(1/6)` for primes `q≥5`, and the factor at 3 costs `<5/4` extra. Using `n≥(1−1/4096)(16ab)^(i+1)` gives a total mean at most
+
+    60 (1−1/4096)^(−5/6) · 16^(−5/2) ζ(5/2)² / (1−16^(−5/3)) < 1/5
+
+by the integral bound `ζ(5/2)≤5/3`. Thus with limiting probability greater than 4/5, the only shared p-slots are exactly those in (10). This is a comparison over primes, **not** a guarantee for the given p.
 
 ## 5. Controls and gap
 
 At `p=8521` (121 mod 840), `a=1,b=2,i=0` gives `n=31,A=8`; (8) gives
 
     (2199,68168,149901432),   (2200,68168,4686550).
+
+These two distinct x's cannot both be kept with disjoint Type II denominator sets. Indeed the only `d|x²` with `d≤x`, `d≡−x mod 4x−p` are respectively 1 and 32 (check `2199=3·733`, `2200=2³·5²·11`). The test up to complementation is exact since the two p-cofactors B,A satisfy `(kA−x)(kB−x)=x²`. This attains the §2 worst case on a two-element list.
 
 At `p=679249`, `a=b=1,i=2`, the states `(A,S,σ)` are `(4,1,−1),(68,16,+1),(1224,289,−1)`, and `4895|p+1156`. The least denominators are 169847 and 169848; the other p-slots have cofactors `(1224,719352)` and `(1224,40103)` respectively. The same nonbase match exists for arbitrarily large hard primes: keep p in that reduced class modulo `lcm(4895,840)` by Dirichlet. This illustrates both sharpness of the privacy statement and why a small nonbase label cannot just be ignored in a density claim.
 
