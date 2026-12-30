@@ -6,6 +6,8 @@ Result: At each sufficiently large hard prime, for any prescribed bundle of up t
 
 Label: PROVED relative to Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), its classical prime-character bound, CRT, reciprocity, Mertens, fixed-dimensional lower fundamental lemma, Cauchy–Schwarz, Kneser's theorem for finite abelian groups and the elementary [CHARGE](../z129/CHARGE.md) §3 lock. Bank existence is **hypothesized** as in §1. No effective onset, priority claim or external verification.
 
+Result (§5): With at least `Y/l^22` choices of y, the middle lift can minimize over **both types** at small coefficient and gcd, or small reduced complementary ratio, simultaneously, with many actual eligible divisors. A bounded-prime-count argument and Pell deletion give additional price and quotient lower bounds (7) for any cheaper lift. Label: PROVED relative also to the real quadratic norm count as in [SCALE](../z131/SCALE.md) §4 (elementary ideal and unit bounds, divisor bound), not its CM hypothesis.
+
 Scope: A different incoming population from KIT §§2,7; **not** a bridge on KIT's locked law, a new all-minimum chain or payment. The new ingredient is a dense prime arrival via a small direct level at full credit, paying the moving nonresidue and two root tests by summing compatible progressions. This permits [CUT](../z132/CUT.md) §5's absolute collision bound to work on real arrivals. The launch/arrival construction is independent of every bank. Releasing minimization at the small direct levels is material.
 
 Review: none.
@@ -105,3 +107,89 @@ Subtract from §2. This proves §1 using only one choice of y and one of its tup
 * F4: neither an integral triple nor ★, López or II₁ is supplied. No restricted prediction at 409, 2521 or 3361.
 
 Full coverage here is at an auxiliary **prime** y, not in the tied payment group. If `4g|b` the divisor needed for [MICRO](../z131/MICRO.md) §5 is `−1 mod b` on `p+4g(b/(4g))²`; no such hit follows. The large-prime inputs (1) are for just that bank; no prime from any other shift goes into its divisor. The result bypasses high-order mixing for this new incoming population but does not bypass B2, or recover the unrestricted minimum on arrival.
+
+## 5. A middle minimum on two ranges
+
+Here we strengthen the **middle** row of §1 at a cost in the count of distinct arrivals. There is a fixed `0<δ<.01` such that for any fixed `0<ε<.1`, retaining at least `Y/l^22` choices of y with the simultaneous bank hits, we can impose the following. Write a competing lift at k as
+
+    x=G a v,        u=a z,        a=(u,x/G),        z=debt,
+    v/a=v₀/a₀      in lowest terms.
+
+The minimum is y over both types and the **union** of the two ranges
+
+    G≤Y^δ,   a≤Y^.25;                 or              max(a₀,v₀)≤Y^δ.   (6)
+
+In particular the exhibited lift is in the second range. Within (6) equality requires Type II and `v/a=1/d`, hence `G a²=xd`; these ties include the exhibited full credit. Moreover **every** cheaper lift (`z<y`), without (6), would have to satisfy the corresponding row of
+
+    I:   Gu > Y^(3/2−ε),    j=(1+4G u²)/k > Y^(1−ε),    a₀ v₀ z > Y^(1−ε);
+    II:  Gu > Y^(1−ε),      v₀ j > Y^(1−ε),  j=(v₀+a₀ z²)/k.          (7)
+
+Here j denotes a positive integral quotient in either row, not the same formula. In particular a Type I improvement requires credit `>Y^(.5−ε)/2`. In Type II (7) excludes `a₀ v₀≤Y^(1−2ε)` for a cheaper lift since then `j≤a₀ Y^o(1)`. Our x has at least `m₀=⌈w/(log w)²⌉` distinct prime factors other than d with **product** below `Y^δ`, so both menus of potential coefficients (`G` small, `G` close to x) can grow. These are restrictions on competitors, not a way of forcing their existence. We do not obtain (6) for the first row or exclude intermediate coefficients at the middle row.
+
+### 5.1. A local test and compatible small factors
+
+Keep §2's construction with `d≡17 mod 24` in place of `d≡1 mod 8`. This retains the d count. Take `y≡3 mod 4` in the one class mod 8 for which `k≡3 mod 8`: changing y between 3 and 7 changes `(1+d y²)/2` by 4 mod 8. Then x is odd, and `3∤x` since `d≡2 mod 3` gives `3|k`. For each triple `d,h,t` choose additionally a prime
+
+    L^20<f≤2L^20,    f≡1 mod 4,    (d/f)=1,    (p/f)=−1,
+
+and impose `y²≡−1/d mod f` in one fixed orientation, so `f|k`. There are `≫L^20/l` choices by GRH as before: the three squareclasses `−1,d,p` are independent. In particular `(x/f)=−1`. We will require
+
+    (r/f)=1       for every prime r≤Y^δ dividing x.                    (8)
+
+We can insist that many such positive primes occur. Take `m₀` distinct marker primes r from
+
+    L^100<r≤L^200,    (−d(2ph+1)/r)=1,    (r/f)=1,    r∤x_t.
+
+Their pool has reciprocal mass bounded above and below by positive absolute constants. Indeed `−d(2ph+1)` is negative and f positive nonsquare, so the two characters on r are independent by reciprocity. The GRH errors from their moduli with log `O(L)` are negligible here by partial summation, and primes dividing `x_t` or a conductor modulus cost `O(L/L^100)`. The harmonic sum over unordered sets of `m₀` such markers is at least `c^{m₀}/m₀!=l^−o(1)` as a lower bound, by dropping previous choices at cost `O(m₀/L^100)` in each successive draw. Write R for their product. Uniformly `log R≤200m₀ log L=o(V)`; in particular `R<Y^δ` eventually. At each r impose one fixed root `y²≡−(2ph+1)/d mod r`, so `R|x`.
+
+### 5.2. Sieve and multiplicities
+
+For each choice above, count primes y on the resulting unit class modulo `8htfR=Y^o(1)`. Apply these exclusions:
+
+* `y≡1 mod r` for odd primes `r≤L³`;
+* `2ph+1+d y²≡0 mod r` for primes `3<r≤Y^δ` not dividing `2dhtfR`;
+* `1+d y²≡0 mod r` for primes `5<r≤Y^δ` not dividing `2dhtfR`.
+
+At x, d and the markers are positive symbols and do not divide `x_t`; t does not divide x by `k≡α mod t`; f does not divide x by `f|k`; h is handled separately. There is no exclusion for x at 3 by §5.1. At k we allow 3, 5, h, f as divisors, while d and the markers are coprime to k since they divide x, and t is coprime to k by the choice of α. The number of excluded unit classes is at most 5 per prime, at most 3 at 5 and 1 at 3. As in §2 the densities have dimension at most five and the surviving product is `≫V^−5`. Use the lower fundamental lemma with level `Y^.05` and fixed δ sufficiently small that `.05/δ` exceeds its required constant. The sum of per-class errors is `O(Y^(.5+.20) V²)` as in §2, since the base modulus is `Y^o(1)` and there are at most `j³` classes per index j (`5^{ω(j)}≤j³`). This gives
+
+    ≫ Y/(h t f R V⁶)
+
+primes. Remove `h|x`: since h is an odd prime with `h∤dy`, this fixes at most one lift of the class of y mod h to a class mod `h²` by `8h x=2ph+1+d y²`. The cost `O(Y/(h²t f R)+1)` is negligible. The `O(L)` primes `r>Y^δ` dividing `x_t` cost `O(L(Y/(htfR Y^δ)+1))`, again negligible. We have enforced (2), (8) and
+
+    ω(k) ≤ 4+3/δ,       #{primes r≤Y^δ : r|x} ≤ 1+m₀.                 (9)
+
+Indeed `k≤Y³`. These bounds count distinct primes only.
+
+Summing now gives `∑ R₁(y)≥Y l^{−10−o(1)}` where `R₁` counts enriched tuples: compared to §2 we have the f pool of reciprocal mass `≫1/l`, the marker loss `l^−o(1)` and `V=l^{1+o(1)}`. Still `∑ R₁(y)²≪Y`. Indeed the product of two class moduli is `Y^o(1)`. Use §2's bound on the d,h,t sums. Repeated f's cost one reciprocal f, distinct ones two; their unrestricted harmonic sums are bounded. For the marker sets, over a common ambient pool in `(L^100,L^200]` the sum of the reciprocal of the lcm of two products is bounded by
+
+    ∏_{L^100<r≤L^200, r prime} (1+3/r) ≪ 1.
+
+This also works if a repeated marker requires different roots, since then we may still use the same upper bound. The prime ranges are disjoint apart from d and t, distinguished by class. Thus Cauchy gives at least `Y/l^21` different y before the remaining exclusions.
+
+### 5.3. Guarding the debt
+
+At f the original lift congruence requires `(G/f)=(−T/f)`. For `G≤Y^δ` condition (8) therefore excludes Type II regardless of a. For `max(a₀,v₀)≤Y^δ` it excludes Type I instead: modulo f,
+
+    G a² ≡ x a₀/v₀,
+
+and both `a₀,v₀` divide x and have positive symbol, whereas x has negative symbol.
+
+Here is the useful consequence of (9). For any fixed integer `0<N≤p³`, the number of divisors of N which could be k, or a divisor `≤Y⁴` of x, **as y and all the ancillary parameters vary**, is `Y^o(1)`. Each such candidate has `≤m₀+O_δ(1)` distinct primes, since beyond `Y^δ` only `O_δ(1)` factors fit in `Y⁴`. Both the number of distinct primes in N and their exponents are `O(L)`, and `exp(O_δ((1+m₀) log L))=Y^o(1)`. In particular fixing d,h and such an N divisible by k costs only `Y^o(1)` y, since k determines y. The number of d,h choices is itself `Y^o(1)`.
+
+* In either type the pairs G,u with `Gu≤Y^(1−ε)` cost `Y^(1−ε+o(1))` y by applying this to `N=T+4G u²`. In Type I the same bound holds for triples with `a₀ v₀ z≤Y^(1−ε)`, using `N=v₀+p a₀ z²`: multiply the lift congruence by v, use `4x≡p mod k`, and cancel `(a,v)` since `(k,x)=1`. We use the elementary product count `O(B(1+log B)²)` for ordered triples of product ≤B.
+* Discard `y|x`, which forces `y|2ph+1`, costing `Y^o(1)` y.
+
+We discard a further `o(Y/l^22)` y by elementary norm counts. With fixed positive integers A,B and nonzero C of absolute sizes `Y^{O(1)}`, the number of positive integral solutions of `A y²−B z²=C` with coordinates `≤Y^{O(1)}` is `Y^o(1)` uniformly. Factor `(A y)²−AB z²=AC` if AB is square. Otherwise the element `A y+√(AB) z` generates one of at most `τ(|AC|)²` ideals of absolute norm `|AC|` in the real quadratic field by unique ideal factorization. Generators of a given ideal on this positive embedding are separated multiplicatively by at least the golden ratio, since a unit >1 has norm ±1 and integral trace. Thus there are `O(log Y)` per ideal, as in SCALE §4. The number of d,h choices below is `Y^o(1)`; no summation over t,f or markers is needed in this deletion.
+
+* Type I with `j=(1+4G u²)/k≤Y^(1−ε)`: this includes `Gu≤Y^(3/2−ε)` since `k≥Y^{2−o(1)}`, hence also `G≤Y^δ, a≤Y^.25, z≤y`. We have
+
+      G | pj+1,          j d y² − 8h G u² = 2h−j.
+
+  Indeed `G|p+k`, and `G≤jk≤Y⁴`. By the divisor count above only `Y^o(1)` choices of G are possible for each j. A zero right side would imply `d y²=4G u²`, impossible by parity. Summing the norm bound over G,j costs `≤Y^(1−ε+o(1))` y; u is the second variable, not a parameter summed outside the conic. The price equals the credit times z.
+* Type II with `z≤y`: multiply the lift congruence by v and cancel p to get `k|v+a z²`, hence `k|v₀+a₀z²` since `(k,x)=1`. Write `v₀+a₀z²=j k` and test `v₀ j≤Y^(1−ε)` (includes the second range of (6) at `z≤y`). Since `a₀|x` this forces `a₀|pj+v₀` and `a₀≤jk≤Y⁴`, again `Y^o(1)` possibilities per pair j,v₀. Then
+
+      j d y² − 2h a₀ z² = 2h v₀−j.
+
+  For nonzero right side this costs `≤Y^(1−ε+o(1))` y by summing over `j,v₀` under their product bound and over the specified `a₀`. Otherwise `d v₀ y²=a₀z²`. Since y is prime and does not divide x, it divides z, so `z=y`, `a₀=d v₀` as claimed.
+
+All costs fit the deletion budget. Subtract also §3's `O((n/l^25)(Y/2^r+√Y l^C+Y l V/n))=o(Y/l^22)` exceptions to get the stated common arrivals. This still does not determine the unrestricted minimum: for example we have not controlled Type II with a large G and large reduced complementary height together. ∎
