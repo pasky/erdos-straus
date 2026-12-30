@@ -6,11 +6,11 @@ Result: At a fixed sufficiently large hard prime, for all but power-sparsely man
 
 Result (§§4–5): At small old shift price with primitive `(h,v)=1`, **release the second slot but keep credit and cover debt**. This has an exact pointwise short-level criterion (8), allowing an arbitrary new quotient. At arbitrarily large fixed K one can have an unrestricted minimum `6G→1` by this move, keeping **exactly** the same credit and changing all three denominators, with **no ★ of short level through any bound prescribed after K**, at infinitely many hard primes. Both G and the quotient can grow. The payment is supplied independently by a progression; there is no assertion at every prescribed prime, or exclusion of ★ through a power of p.
 
-Result (§6): Outside at most `P T^{o(1)}(T^{−1/6}+(log P)/T)` primes per dyad, every such primitive transfer ending at `K≍T` already has a ★ at exactly K. Absolute, not relative among primes failing ★.
+Result (§6): Outside at most `P T^{o(1)}(T^{−1/6}/log P+(log P)/T)` primes per dyad, every such primitive transfer ending at `K≍T` already has a ★ at exactly K. Absolute, not relative among primes failing ★.
 
 Result (§7): For every large S and suitable `G,s` primes of order S, the same no-slot transfer at `K=2s+9G` from minimum `6G` coexists with `H_ES>S^2.01` in all seven charts at infinitely many hard primes. No improvement as a function of p.
 
-Label: §7 PROVED relative to §4, the Elsholtz–Tao chart and unit-square inputs as in [z78 WILD_ES](../z78/WILD_ES.md) §6 and [z111 BLIND](../z111/BLIND.md) §2, CRT, Dirichlet, fixed-AP PNT, elementary divisor and root counts; §6 PROVED elementary (including the divisor bound); §4 PROVED elementary relative to [HINGE](../z132/HINGE.md) §2; §5 PROVED relative also to CRT, Dirichlet, PNT in fixed progressions, Brun–Titchmarsh and the elementary squarefree sieve. §2 PROVED elementary; §3 PROVED relative to van der Corput differencing, the second derivative test and Erdős–Turán. The application to real unpaid minima uses [HUB](../z132/HUB.md) §1 or [COSINE](../z131/COSINE.md) §1 with their §0 inputs, including Dirichlet GRH and for COSINE Hughes v1 internals as adapted, unrefereed. No independent review of those inputs here.
+Label: §7 PROVED relative to §4, the Elsholtz–Tao chart and unit-square inputs as in [z78 WILD_ES](../z78/WILD_ES.md) §6 and [z111 BLIND](../z111/BLIND.md) §2, CRT, Dirichlet, fixed-AP PNT, elementary divisor and root counts; §6 PROVED relative to Brun–Titchmarsh, PNT, the divisor bound and the elementary totient bound;  §4 PROVED elementary relative to [HINGE](../z132/HINGE.md) §2; §5 PROVED relative also to CRT, Dirichlet, PNT in fixed progressions, Brun–Titchmarsh and the elementary squarefree sieve. §2 PROVED elementary; §3 PROVED relative to van der Corput differencing, the second derivative test and Erdős–Turán. The application to real unpaid minima uses [HUB](../z132/HUB.md) §1 or [COSINE](../z131/COSINE.md) §1 with their §0 inputs, including Dirichlet GRH and for COSINE Hughes v1 internals as adapted, unrefereed. No independent review of those inputs here.
 
 Scope (§§1–3): Reusing a large divisor on a **p-slot label**, not arbitrary changes of level, gcd of the denominators themselves, or two payments using disjoint labels. No requirement of coverage, nesting, minimization or small outgoing shift price. The exceptional set need not be empty; the result does not exclude dedicated choices within it, other intersections, or Type I. No ES conclusion.
 
@@ -176,7 +176,7 @@ One cannot populate the **non-★** transfer of §4 at almost every prime by mak
 
 **Theorem.** For `P<p≤2P` prime and `T≤K<2T`, `2≤T≤P^.1`, there are at most
 
-    P T^{o(1)} (T^(−1/6) + (log P)/T)                                (13)
+    P T^{o(1)} (T^(−1/6)/log P + (log P)/T)                          (13)
 
 primes with data (8) (ignore its upper bound K≤T, using this dyad instead) but **without** a ★ `p=4u t v−u−v` with `u+v=K`. In particular this is power-sparse for power-growing T, and negligible among primes of the dyad if `T≥(log P)^(2+ε)` for fixed `ε>0`. No relative estimate among primes failing short ★. The count cannot disprove a route specifically targeting those exceptional primes. It also says nothing against populating a transfer that *sometimes* implies ★ without having to assume ★ beforehand.
 
@@ -189,13 +189,13 @@ Indeed `r|C` by (8) and `(A,W)=1`. We have `W≍T`, `(K,rw)=1`, `(r,w)=1`. If `A
 
     n≪P/(r T),        D/(d₁ d₂) | n.
 
-There is no rounding loss for positive multiples. This counts at most `O(P/T²)` times the weight `d₁d₂/(rH)`, so we need only sum the weights. We suppress `T^{o(1)}` factors below, all from divisor bounds on **fixed powers of T**, or logarithms in T.
+There is no rounding loss for positive multiples. This counts at most `O(P/T²)` times the weight `d₁d₂/(rH)`. For `H≤T³` we can and do multiply this bound by `T^{o(1)}/log P` by Brun–Titchmarsh: p lies in the single class `−K` modulo `m=4W r D/(d₁d₂)≪T⁶≤P^.6`. This class is reduced by `(K,rW)=1`, `(K,D)=(K,V)=1` and K odd; `m/φ(m)=T^{o(1)}`. We suppress `T^{o(1)}` factors below, all from divisor or totient bounds on **fixed powers of T**, or logarithms in T.
 
 First take `H>T^{1+δ}` for `δ=1/6`. For each `d₁|r,d₂|w`, H is in a single class modulo `d₁d₂` because `D≡0` there. Thus
 
     ∑ d₁d₂/H ≪ log P + d₁d₂/T^{1+δ} ≪ log P + T^{1−δ}
 
-for each choice, by summing the progression. The r,b sum with weight `1/r` costs `T^{o(1)}` since `b|r`; the `V,w` count costs `T^{1+o(1)}`. This gives (13) for this range.
+for each choice, by summing the progression. For `H>T³` alone the same argument gives `O(log P+T²/T³)=O(log P)`; for `H≤T³` retain the first estimate and use the extra prime saving above. The r,b sum with weight `1/r` costs `T^{o(1)}` since `b|r`; the `V,w` count costs `T^{1+o(1)}`. This gives (13) for this range.
 
 For each fixed `H≤T^{1+δ}` observe
 
@@ -216,7 +216,7 @@ The right side cannot vanish. Equality after multiplication by `d₁d₂` would 
     H²A W = (H(A+W)−V)V,     i.e.     H² A w = H(A+V w)−V,
     (Hw−1)(H A−V)=0,
 
-contradicting (14)'s nonvanishing. Thus the right side is **nonzero**, which suffices. For fixed `H,u,v,e,b,V` there are `T^{o(1)}` signed divisor pairs, each determining `d₁,d₂`, then `r=A/b` and `w=W/V`. The weight without `1/H` is at most `d₂≤2T`. Hence this range costs `T^{1+5δ+o(1)}` per H before that factor. Summing `1/H` over the short range gives only a logarithm in T. Since `1+5δ=2−δ`, multiplication by `O(P/T²)` proves (13). ∎
+contradicting (14)'s nonvanishing. Thus the right side is **nonzero**, which suffices. For fixed `H,u,v,e,b,V` there are `T^{o(1)}` signed divisor pairs, each determining `d₁,d₂`, then `r=A/b` and `w=W/V`. The weight without `1/H` is at most `d₂≤2T`. Hence this range costs `T^{1+5δ+o(1)}` per H before that factor. Summing `1/H` over the short range gives only a logarithm in T. Since `1+5δ=2−δ`, multiplication by `O(P/T²)` with the extra prime saving proves (13). ∎
 
 ## 7. A simultaneous separation in all seven charts
 
