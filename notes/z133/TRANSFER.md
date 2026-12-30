@@ -10,7 +10,7 @@ Scope: Exact criterion, not a construction of the required action at arbitrary p
 
 Review: none.
 
-Additional results: §§5–8,10–11 (PROVED relative to the classical inputs cited there, the low-depth supply in §§7–8 also relative to TWODIC §§1–4 at `be5d0ade6` and the restated sensor argument, §8.1 separately conditional) give compactness with controlled moving auxiliary primes and a finite obstruction for **arbitrary peripheral outer actions extending the specified characters and local geometry**. §§10–11 block the TWODIC single-edge displacement for every choice of sensors under (16), via good versus multiplicative elliptic reduction. For valuation `2^N` at the colliding odd prime Q the obstruction appears by class `O((1+N)² log Q)`. No GLN or interpolation input needed for this obstruction.
+Additional results: §§5–8,10–11 (PROVED relative to the classical inputs cited there, the low-depth supply in §§7–8 also relative to TWODIC §§1–4 at `be5d0ade6` and the restated sensor argument, §8.1 separately conditional) give compactness with controlled moving auxiliary primes and a finite obstruction for **arbitrary peripheral outer actions extending the specified characters and local geometry**. §§10–11 block the TWODIC single-edge displacement for every choice of sensors under (16), via good versus multiplicative elliptic reduction. For valuation `2^N` at the colliding odd prime Q the obstruction appears by class `O((1+N) log Q)`, even `O(N+log Q)` for `Q≡3 mod 4` as in TWODIC (§11.2). No GLN or interpolation input needed for this obstruction.
 
 Triage: BARRIER-SCOPED for §§7–8,10–11, NULL for STATUS; interface for LIFT and TWODIC. No priority claim.
 
@@ -421,3 +421,59 @@ For `t≡1 mod 4`, the odd polynomial
     P_r(t) = t ∑_{j=0}^r (−1)^j binom(2j,j) (t²−1)^j / 4^j
 
 is `1 mod 2^{r+1}`. The infinite series without the leading t is `(t²)^{-1/2}` with branch congruent to 1 mod 4: it squares to `1/t²` by the power-series identity, and `v₂(t²−1)≥3` gives both convergence and the asserted branch (the first correction is divisible by 4 and subsequent terms have valuation at least j). The omitted tail has valuation at least `r+1`. Since `2^{2r} P_r` has integer coefficients, the moment congruences imply `∑ c_θ=0 mod 2^{r+1}` by (21). But the sum is the valuation of `z₀` up to a unit, a contradiction. ∎
+
+### 11.1. Linear in r at every odd q
+
+**Improvement.** In (20) one may instead take
+
+    b = 3r+1 + ⌈2+(2r+1)(2 log₂ q+3)⌉.                       (22)
+
+Write `α,β` for the eigenvalues of A in a dyadic splitting field with normalized valuation `v₂(2)=1`, and let `λ=α/β`. These are units; both eigenvalues are 1 mod 2 in the valuation ring since `(A−I)/2` is integral. They are distinct since q is prime and the trace an integer. When the trace is nonzero,
+
+    v₂(λ²−1) = v₂(α−β)+v₂(α+β) ≤ log₂(4q)
+
+by squaring the difference and using the Hasse bound. For `k≠0`, lifting the exponent gives `v₂(λ^k−1)≤log₂(4q)+v₂(k)`: odd powers preserve the valuation at 1, and after the first squaring every further squaring gains exactly one bit. Among the `m+1` valuations
+
+    v₂(α^i β^{m−i} − ε(σ)^m)      (0≤i≤m)
+
+select a maximum at `i₀`. This one is at most `2+m log₂ q` by multiplying with the factor interchanging α and β; the product is a nonzero integer of absolute value `≤(1+q^{m/2})²`. For every other i the valuation is at most `v₂(λ^{i−i₀}−1)` by subtraction. Summing and using `v₂(i₀!(m−i₀)!)≤m` gives
+
+    ν_m ≤ 2 + m(2 log₂ q + 3).
+
+If the trace is zero, the square of each eigenvalue product is `−q^m` for odd m, so each valuation is at most `v₂(q^m+1)=v₂(q+1)` and the displayed bound still holds. Substitution in the proof of (20) gives (22).
+
+### 11.2. Additive dependence for `q≡3 mod 4`
+
+**Improvement for the actual collision primes.** If `q≡3 mod 4`, one may take the section depth
+
+    b = r+1+⌈2 log₂(q+1)⌉+⌊log₂(r+1)⌋.                       (23)
+
+The outer obstruction uses one more class. This version uses LIFT's parallel suggestion (relayed by the director) to test by `1−(1−t)^{r+1}` using **all** positive degrees through `r+1`. The saving over the determinant bound comes from selecting a single integral eigenline. It needs no choice of geometric basis at level four.
+
+Indeed `A≡I mod 2` gives `tr A≡q+1≡0 mod 4` by expanding the determinant. Thus `(A−I)/2` has odd discriminant `(tr A)²/4−q`. It admits an eigenbasis over the integers of an unramified extension of degree at most two, by the distinct residual roots and Hensel lifting (equivalently the two integral idempotents). Take an eigenvector u of A in this basis with `Lθ₀(u)` a unit for one transport, possible by surjectivity of L. Scale u to make that value one, using a lift of the path transport on the full Tate module. As the geometric action is identity mod 2, `t_θ=Lθ(u)≡1 mod 2` simultaneously. Let α be the corresponding eigenvalue.
+
+Use the same class check, now for each `1≤m≤r+1`. Evaluating `(σ−q)Φ_m=0` on the tame cocycle at u shows
+
+    (α^m−ε(σ)^m) ∑ c_θ t_θ^m = 0 mod 2^b.
+
+The scalar is nonzero. Its valuation is at most `v₂(α²−1)+v₂(m)`, by the same lifting argument applied to `α/ε(σ)`. But
+
+    v₂(α²−1) ≤ v₂ det(I−A²) ≤ 2 log₂(q+1)
+
+by the integral good-reduction point count over `𝔽_{q²}`. Thus all the indicated moments vanish mod `2^{r+1}`. The polynomial `1−(1−t)^{r+1}` has no constant term and is 1 mod `2^{r+1}` at every `t_θ`, so the sum of coefficients again vanishes mod `2^{r+1}`. Since the coefficients themselves were over `ℤ/2^b`, extension of scalars has not weakened this contradiction.
+
+For example, (23) requires `m ≪ 1+N+log Q` for the class m in TWODIC with `E=2^N`. This is a necessary cost on fixed data, not a contradiction to its construction with N and Q chosen after m.
+
+### 11.3. Short alternative at arbitrary q; factorial saving
+
+One can avoid the valuation clustering in §11.1. Here we use LIFT's tensor-projector and factorial-polynomial suggestions, relayed by the director, with step four from (21). Let k be least positive with `2k+v₂(k!)≥r+1`. A further valid bound at **any odd q** is
+
+    b = r+1+⌈2+k(1+(3/2)log₂ q)⌉.                             (24)
+
+In the class check use the tensor powers `(Lθ)^{⊗m}`, `1≤m≤k`, instead of symmetric powers; the geometric action is still trivial mod 2. Inverting the Frobenius operator after cancellation of q means inverting `1−ε(σ)^m(A^{-T})^{⊗m}`. Over a splitting field the two spectral projectors on the dual have entries of valuation at least `−v₂(α−β)≥−(1/2)log₂(4q)` by the difference-of-eigenvalues formula (the inverse eigenvalues have the same difference valuation). On any m-fold tensor product of these projectors, inversion of the scalar eigenfactor loses at most `2+m log₂ q` bits by the two-factor integer argument of §11.1; the inverse eigenvalues are dyadic units. Thus the inverse matrix loses at most `2+m(1+(3/2)log₂ q)` bits in total, since sums do not worsen the bound. Applying it to lifts of the congruence and evaluating at `e₀` gives the moments through k zero mod `2^{r+1}`. No choice of an integral eigenbasis is required.
+
+For `t≡1 mod 4` in `ℤ₂` use
+
+    1−∏_{j=0}^{k−1}(1−t/(4j+1)).
+
+Its constant term vanishes, and the product has valuation at least `2k+v₂(k!)` by the integer-valued binomial polynomial at `(t−1)/4`. This gives the contradiction as before. With only `t≡1 mod 2` over `ℤ₂`, step two instead gives `k+v₂(k!)`. This factorial argument is not used on arbitrary elements of an unramified extension in §11.2.
