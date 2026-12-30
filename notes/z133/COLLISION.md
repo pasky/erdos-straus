@@ -6,6 +6,8 @@ Result: For a modified family, take a prime r of prescribed size **out of the va
 
 Label: §1 PROVED internally relative to [HUB](../z132/HUB.md) §3's AP-pivot argument, [TAIL](../z132/TAIL.md) §§2,4's profile inequalities, and their applicable inputs (in particular [MESH](../z131/MESH.md) §§3–4, Dirichlet GRH as in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2, external Lean check reported, unrefereed; Mertens, Stirling, CRT, Bonferroni, Brun–Titchmarsh, elementary moments). The lock uses [CHARGE](../z129/CHARGE.md) §3. Sources at `64dabdfcc`. No supply at this cost asserted in §1.
 
+Result: §§2–3 keep arbitrary composite multiplier factors of prescribed log-size, and the same bounds if the giant prime is replaced by a rough part. Off a negligible extra input deletion, the profile envelope (6) improves (2) in the high-input-cost regime. Label: PROVED internally relative additionally to [SMOOTH](../z132/SMOOTH.md) §3's matrix method (not (Q)), PNT and the divisor bound.
+
 Scope: At fixed sufficiently large hard prime p, upper bound for repeats of unfinished lifts, not payment, a minimum across levels, or ES. No numerical onset or priority claim.
 
 Review: none.
@@ -75,3 +77,42 @@ Indeed `I≥Δ>α`, and at two distinct corrections the same c must realize both
 The heavy profile contribution to the square sum is therefore at most `X L^{2Δ−I−α+o(1)}` by (4)–(5). Sum by Cauchy over the `L^{o(1)}` profiles and include the light part, proving (2). ∎
 
 **Limit.** The relevant parameter is the log-size of the correction menu. For TAIL's `e|c` made of freely varying medium columns that size need not be `O(w)`; also `e` can exceed many of the pivot primes. The light-profile term already prohibits simply inserting that family into (2). A separate supply of (1) is needed.
+
+## 2. Composite multipliers and rough labels
+
+The full conclusions of §1 hold if `r` is **any integer** dividing s with `r=L^{α+o(1)}`, uniformly, not necessarily prime or squarefree. Also we may allow `d` to share factors with r (so `g|bs` still), and replace q by an arbitrary integer with all prime factors `>Z₀=X^{1/w²}`. For the latter change keep all other factors of n as specified in (1). In particular there is no (Q) or large-root hypothesis here. If r is allowed to be even, the displayed Jacobi-sign interpretation applies to odd g, or when `(2/n)=1`; indeed `2|g` here implies `2|bs`, whence `n≡7 mod 8`.
+
+**Proof.** There may now be more than one `r,d` producing a g. Sum over d for a given g, at cost `L^{o(1)}`. For two **different** g's the disjoint-list comparison of (5) still applies: the twists ramify at p even when g is nonsquarefree, and we never use independence of those two characters. All g are below L eventually. For the dyadic AP bound (4), use [SMOOTH](../z132/SMOOTH.md) §3 with D there replaced by r. Here is why the full `L^{−α}` on an active row survives:
+
+* In the projected binary matrix, choose a field `𝔽_l` with l prime dividing `φ(r)` that minimizes its rank, say k. There are `O(w)` possibilities for l. Count the projected column spaces from the last block down in this field: their bases consist of projected binary columns, giving the same `exp(O(w^.3))` upper bound for the number of sequences as in HUB. The preimage of a tail space of dimension j under row subtraction has dimension `j+1`, so `j+1` rows determine that block and contribute at most the same binary quota entropy. Greedy independent columns in this field are also independent over the reals, and the pivot-log price is unchanged.
+* Assign **all** the unit residues of the listed primes modulo r. The multiplicative row equations have at most a `φ(r)^{−k}` fraction of these assignments: on each cyclic primary factor of the unit group the matrix has an invertible k-minor modulo its prime, hence at least the kth power of that factor's order as image size. Multiply over factors. Fix arbitrary admissible residue assignments, then actual nonpivot primes, then sum the pivot primes by Brun–Titchmarsh in their log intervals. Sum nonpivots in their assigned classes by Brun–Titchmarsh in unit log intervals as well. This gives a factor `O(1)/φ(r)` per prime in the harmonic bound, with pivot saving also `O(1+n₀!) L^{−u_i}` for moment order `n₀=⌈w^.1⌉` and preceding width `u_i`. The order of summation allows the actual pivot intervals to depend on nonpivot primes. Total constant losses `exp(O(w))` fit the moment bound, and `φ(r)=L^{α+o(1)}`. This proves (4) without a loss per prime of r after summing assignments. This application on the actual interval is valid because every list test in this upper moment involves only `O(w)` small primes: the termwise CRT rounding costs `X^{o(1)}` in total, even with `2^{O(n₀ w)}` matrices. No q-digit or root at q is being tested.
+
+For rough q, first discard n with more than `m=⌊w/√(log w)⌋` primes `>Z₀`. Their reciprocal mass through `8XL` is `O(log w)` by Mertens. Count multiples in the initial interval of products of m distinct such primes; this costs `O_C(X L^−C)` for every fixed C and at most L units per n. At given c,g the rough part of `F_g(c)≤X²²` has total multiplicity at most `22w²`, but choosing m primes from this many would **not** give `L^{o(1)}`. Instead also discard `c,g` for which that total multiplicity exceeds `100w`.
+
+To justify this latter discard, split primes above `X^{1/4}` (at most 88 with multiplicity). If the total exceeds `100w`, the primes in `(Z₀,X^{1/4}]` can be packed greedily into at most 90 blocks of product `≤X^{1/2}`; every block but the last has product `>X^{1/4}`. Thus for large p some integer `m′≤X^{1/2}` on these primes, with `Ω(m′)≥w`, divides `F_g(c)`. All local roots are simple, so counting c by CRT costs
+
+    ≪ X ∑_{m′} 2^{ω(m′)}/m′ ≪ X A₀^{−w} exp(O_{A₀}(log w))
+
+for each fixed `A₀>1`, by inserting `A₀^{Ω(m′)−w}` and using the Euler product. This is `O_C(X L^−C)` for arbitrary fixed C. To charge the tuples regardless of q multiplicity, for fixed `c,g` their number is `≤L^{O(1)}τ(F_g(c)_{(2pg)′})`, where τ is the ordinary divisor count and the subscript keeps only the part coprime to `2pg`. This is sufficient since `n|F_g(c)` and `n=4bs−1` is coprime to `2pg`. The restricted divisor count has second moment `≪X L^{C_*}` for some absolute `C_*` as in [REACH](../z131/REACH.md) §2. Pack that part as above, bound the squared divisor count by a constant times the sum over its divisors `m′≤X^{1/2}` of `τ(m′)^180`, and use `2^{ω(m′)}` roots in the CRT bound and the Euler product through `X^{1/2}`. Cauchy with C sufficiently large pays the discard. Hence the number of q is at most
+
+    ∑_{j≤m} binom(⌈100w⌉,j)² = L^{o(1)}
+
+by counting supports and exponents separately. The §1 argument applies from this point, including its second-moment charges for exceptional c via the small part `PA`. ∎
+
+## 3. Tilt the cutoff using the actual mass
+
+Suppose `M=X L^{−θ+o(1)}` for fixed `0≤θ<1`. Put
+
+    B(y)=D(y+1)−D(y),        y_θ≥1,    D(y_θ)=θ.
+
+After an additional `o(M)` deletion, §§1–2 give
+
+    ∑_c R(c)² ≤ M L^{max(α,B(y_θ)−α)+o(1)}.                          (6)
+
+In particular the number of distinct c is at least `X L^{−θ−B(y_θ)/2−o(1)}` at `α=B(y_θ)/2` if this choice is supported. This sharpens the second term of (2) when the worst profile there would contribute too little mass. It is an upper envelope for this argument; no optimality claim about the actual labels.
+
+**Proof.** On each heavy profile the mass is `≤X L^{Δ−I+o(1)}` by (4) and the one-profile bound summed over g. Keep only heavy profiles with `I−Δ≤θ+o(1)`, choosing the tolerance to tend to zero slowly enough to absorb the uniform `o(1)` terms, number of profiles and supply tolerance. This deletes `o(M)`. On a maximizing prefix in (3) write `y_i=t_i−a`, putting `y_i=1` on the rest of the unit interval (including the omitted top). Then `∑ h D(y_i)≤I−Δ` there, since all other costs are nonnegative, with each y viewed as constant on its block. The function B is concave increasing, since `B′(y)=log(1+1/y)` for `y>0`. Thus
+
+    Δ ≤ ∫ B(y) + o(1) ≤ B(∫ y)+o(1) ≤ B(y_θ)+o(1).
+
+Indeed `H_a(a+y)−1` differs from B by `o(1)` on the prefix uniformly for `0≤y≤100/h`, since `1−a≤1/(hw)` and the relevant derivative in a is `log(1+y/a)`; filling the complement with `B(1)>0` only enlarges the bound. The last inequality uses Jensen for D and its increasing branch. By (5) the heavy square contribution on each retained profile is `≤X L^{2Δ−I−α+o(1)}`. To get (6) even when `I−Δ` is small, bound `N_t(c)≤L^{o(1)}` after one more deletion: for each fixed j its jth factorial moment is `≤X L^{j(α−I)+o(1)}≤X L^{o(1)}` by the same proof as (5), using the disjoint hit lists. For any fixed `ε>0` take `j>200/ε` and discard c with `N_t(c)>L^ε`. This costs `O(X L^−100)` c across all profiles and hence negligible tuple mass by §1. Then `R(c)` on the heavy part is `≤L^{B(y_θ)−α+ε+o(1)}`. Apply successively for `ε=1/k`, k a positive integer, taking the starting points to infinity so the discard and exponent tolerances hold; no growing-j uniformity is needed. The light part retains its cap `L^{α+o(1)}`. Multiplying the resulting pointwise bound by M proves (6). ∎
