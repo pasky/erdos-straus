@@ -20,7 +20,7 @@ Fix a prime `p≡1 (8)`. As in [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§2–4 
 
     A | p+4eb²,      A≡−1 mod 4eb.                                   (1)
 
-Put `f=(A+1)/(4eb)`, `k=(p+4eb²)/A`, `d=fk−b`, `x=ebd=(p+k)/4`. Thus d is positive and `(x,p·ebf,p·edf)` pays Type II since `k f=b+d`. This is a direct output; no incoming debt or retained slot. In the lift notation of [KIT](../z132/KIT.md) §1, if `k<p` take `G=e, u=b, T₀=p`; indeed `k|p+4eb²`, the gcd in KIT is b, credit eb, debt one. The decoder does not require the old small-height coincidence of [HINGE](../z132/HINGE.md) §6. The open part is **making such a term survive**. A nonzero unmarked representation number or period is not a solution. In particular removing (H2) below changes only the test on the source, not this arithmetic condition.
+Put `f=(A+1)/(4eb)`, `k=(p+4eb²)/A`, `d=fk−b`, `x=ebd=(p+k)/4`. Thus d is positive and `(x,p·ebf,p·edf)` pays Type II since `k f=b+d`. This is a direct output; no incoming debt or retained slot. In fact `k≤b+d≤2bd` gives `k≤p`, with equality only if `e=b=d=1`, impossible for our primes. In the lift notation of [KIT](../z132/KIT.md) §1 take `G=e, u=b, T₀=p`; indeed `k|p+4eb²`, the gcd in KIT is b, credit eb, debt one. The decoder does not require the old small-height coincidence of [HINGE](../z132/HINGE.md) §6. The open part is **making such a term survive**. A nonzero unmarked representation number or period is not a solution. In particular removing (H2) below changes only the test on the source, not this arithmetic condition.
 
 | Screen | Use |
 |---|---|
@@ -28,6 +28,8 @@ Put `f=(A+1)/(4eb)`, `k=(p+4eb²)/A`, `d=fk−b`, `x=ebd=(p+k)/4`. Thus d is pos
 | F2 numerator eight | No even normalized level `e·gcd(b,d)²` is forced. The 4 decoder does not give 8 at 241 or 131 (the latter outside the prime class). |
 | F3 composite | Only a strict-shape test. A nonzero automorphic coefficient by itself is not a claim about 105 or 4545. |
 | F4 restricted | (1) allows full Type II, not just ★ (miss at 409), `b=1` (miss at 2521) or `II₁` (miss at 3361). No isolated level or sign is claimed to work. |
+
+For direct checks, the tuples `(p;e,b,A;k,d)` can be taken as `(409;1,1,7;59,117)`, `(2521;11,2,87;31,29)` and `(3361;5,5,99;39,34)` respectively. The near-square `241=15²+16` has `(241;1,1,7;35,69)` and 131 has `(131;1,1,3;45,44)`; none of those five demonstrations uses an even normalized level. The same algebra at `(105;3,3,71;3,3)` gives `x=27`, **not** coprime to 105. The raw Type II criterion itself fails at 4545 ([FRONTIER](../../FRONTIER.md) §4.14). These are decoder checks by substitution or cited controls, not sources of new terms.
 
 ## 2. Remove the dyadic exception on squarefree units
 
@@ -130,7 +132,7 @@ Hence even allowing every strict solution in every ordering, total positive surv
 
     n^(j/2+1/8+o(1)) T(n),
 
-where `s=j/2+1/4`. This would give (4), a contradiction. This is not a deduction from absolute multiplicity before cancellation; the hypotheses concern only what is left. For real quadratic-character theta-class mixtures with zero genus contribution on the unit-square class, the cusp input is exactly the regime left by [SIGNED](../../Z60_SIGNED.md) §§2–4 and [CAT4](../z117/CAT4.md) §7. Unary terms cannot affect the contradiction at large squarefree n. If the identity charges `R(n)` instead of strict solutions, the same proof applies with its elementary mean `Σ_{n≤X}R(n)≪X log²(2X)` by `uBC≪X` and divisor summation; do not identify starred terms with strict solutions at arbitrary composites.
+where `s=j/2+1/4`. This would give (4), a contradiction. This is not a deduction from absolute multiplicity before cancellation; the hypotheses concern only what is left. For real quadratic-character theta-class mixtures with zero genus contribution on the unit-square class, the cusp input is exactly the regime left by [SIGNED](../../Z60_SIGNED.md) §§2–4 and [CAT4](../z117/CAT4.md) §7. Unary terms cannot affect the contradiction at large squarefree n. More generally (4) and this argument work with any nonnegative T having `Σ_{n≤X}T(n)≪_ε X^(1+ε)` for all ε. This includes the raw Type II tuples in (1) (and ★), and the analogous raw Type I tuples `d(4ebt−1)=n(b+t), k=(4ebt−1)/n∈ℕ` of [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §2. For II, `n=4ebd−k≥2ebd` and `f|b+d`. For I take `b≤t` by symmetry: `n≥d(4ebt−1)/(2t)≥3ebd/2`, `m=4ebd−n` satisfies `mk=4eb²+1` since `dk=b+t`. Thus in each case `ebd≪X` and a divisor choice determines everything else. This proves the claimed total by the divisor bound. Do not identify these tuples with strict solutions at arbitrary composites.
 
 **Limit.** The conclusion concerns identities or inequalities on the stated squarefree inputs. It does not exclude a prime-only decoder, a bare support implication with no multiplicity control, a growing level, an unbounded algebraic menu or a differently normalized weight. In particular the unweighted truth of ES at composites gives no such identity. There is no step here inferring a sign on the primes from a sign distribution on squarefree integers.
 
