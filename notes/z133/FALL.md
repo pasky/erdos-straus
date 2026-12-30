@@ -12,9 +12,13 @@ Result (§§5–7): At **every** hard prime as the least nonresidue ℓ grows, a
 
 Label (§§5–6): PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the classical GRH prime-character bound in [z131 RANK](../z131/RANK.md) §2, Ankeny's bound as in [z128 SWAP](../z128/SWAP.md) §2, PNT, CRT, Hensel, reciprocity, Mertens, divisor bound, Erdős–Turán and [z129 CHARGE](../z129/CHARGE.md) §3. §7 exclusion PROVED rel. elementary counting, divisor bound, reciprocity, CRT and Dirichlet. No standalone upper claim for bounded ℓ, no effective onset or priority claim. §5's strict link is between **two** levels; its optional next reduction at the same complementary label pays the whole previous debt only at the integral endpoint, not asserted to occur. In §§5–6 the prime ℓ is a genuine nonresidue (F1); neither shape asks for a numerator-eight multiplier or produces any integral line unconditionally (F2–4); p fixed even near squares. The receiving classes are actual tied divisors in smaller moduli, not a transfer from character generation or averages over p.
 
+Result (§§8–9): The strict link in both bank shapes also exists at **each fixed** least nonresidue ℓ, with arbitrarily many b and arbitrarily large drop factor fixed before p; dyadic D, labels bounded in terms of the requests. At actual soluble primes even all the one-use tests on these supplied banks, including a single opaque cofactor, can fail.
+
+Label: §8 PROVED rel. Dirichlet, CRT, compactness by subsequences, reciprocity, Hensel, Erdős–Turán and CHARGE §3, **without GRH**. Combining with §5 uses §5's inputs. §9 PROVED additionally rel. [z111 STEER](../z111/STEER.md) §§1–4 including its §0 inputs. F1–4 as in §§5–6; no bound for §8's onset or the size of its finite labels. Not a statement about retaining arbitrary factors of the opaque cofactor.
+
 Review: none.
 
-Triage: BARRIER-SCOPED (short periods at growing debt; small-support versions of the terminal tests; §7), NULL for STATUS (pointwise partial link).
+Triage: BARRIER-SCOPED (short periods at growing debt; small-support versions of the terminal tests; §§7,9), NULL for STATUS (pointwise partial link).
 
 STATUS delta: none.
 
@@ -257,3 +261,54 @@ For fixed such n and m, the II2 row of §1 at n has at most `τ₃((n+1)/4)` cho
 Choose a system avoiding all these first atoms; primality and solubility can be imposed by also requiring `p≡−1 mod r` for one prime `r>T`, `r≡3 mod 4` (there is a ★ solution with `u=1`, `B=(p+1)/r`, `C=(r+1)/4`). All sign restrictions are preserved, so ℓ is the least nonresidue. ∎
 
 **Need to vary g.** In this construction the only prime of negative sign through T is ℓ. Given any fixed finite list of coefficients g, choose ℓ large and `1 mod 8∏g` by Dirichlet. Now `(−g/ℓ)=1` for the whole list. At a Type II label `m≤T`, `ℓ|m` but `m|p+4gu²` would force `(−g/ℓ)=−1`, impossible. Thus even a *standalone* lift with g from the list can fail throughout the interval, without a debt restriction. This applies in particular to keeping `{1,2}` or `{3,7}` in an attempted extension down to the least-nonresidue scale. It does not say that other coefficients always fail.
+
+## 8. Bounded least nonresidue: a homogeneous sign on a finer progression
+
+**Theorem.** Fix any prime `ℓ≥11`, any power of two `D≥1`, and integer `K≥2`. There is a constant `C=C(ℓ,D,K)` such that for every sufficiently large hard p of least nonresidue ℓ there are `n,m≤C`, `(n,m)=ℓ`, an odd prime `g≡3 mod 4` and `H=16gD J`, `m=4H−1`, giving the link of §§5–6: opening minimum debt H at label n, then credit H and minimum debt b at label m, with at least K choices in **each** shape of (4), now in `K<b<H/K`. The valuation at ℓ is one on each of `p+4gz²` or `(p+gz²)/4` as appropriate, and each has a negative prime `>ℓ` as well. Unlike §5 we do not require the other prime factors of m to be below ℓ or the extra negative prime to be outside m. Standard b still gives the additional partial reduction to `w/(w,J)` at m. The theorem does not force any of these reductions to one.
+
+In particular combining with §5, for every fixed ε,D,K as here, at every sufficiently large hard p the link with these size and multiplicity requests has labels `≪_{ε,D,K}ℓ^{5+ε}`. Use that `E→∞` in §5 and take the maximum constant and onset over just the remaining finite set of ℓ. The sublogarithmic consequence of §5 therefore need not exclude bounded least nonresidue. This is not a uniform assertion for changing D,K.
+
+**Proof.** If the fixed-ℓ theorem fails, take hard primes going to infinity at which labels through an increasing bound fail. Pass to a subsequence converging at every fixed prime power by diagonal extraction. Denote the resulting compatible system of unit residues by P. At each odd prime r write `χ(r)=(P/r)`; this is eventually `(r/p)` on the sequence for that r. Thus `χ(ℓ)=−1`, all smaller prime signs are positive (including 2). The key point is that we **need not** model χ on growing ranges. Every prime, modulus and residue used below is fixed before we return to the sequence.
+
+There is a reduced class `v mod B` inside `1 mod 448D` and a sign σ such that **every reduced progression refining this class** has infinitely many primes of sign σ. Indeed either this holds for `+1` in the given class, or there is a refinement with finitely many positive primes. In that case use `−1` there by Dirichlet. In particular all later requests at fresh primes coprime to B can be made while retaining this sign. The base `448D=7·64D` keeps a fixed coordinate at 7 for the common-label calculation.
+
+If χ has infinitely many negative primes, choose two of them `>ℓ` not dividing B and let A be their product; otherwise set `A=1`. All subsequent fresh primes are chosen disjoint from these and from `2·3·5·7·ℓ B`, and distinct unless otherwise specified. Choose
+
+    A′=A·3^i 5^j,     ℓ A′≡−1 mod 64D,      ℓ A′≢−1 mod 7.
+
+Indeed 3,5 generate the units modulo every power of two `≥8`: 5 generates the 1 mod 4 subgroup since `v₂(5^{2^s}−1)=s+2` by repeated squaring, and 3 supplies the other coset. Use nonnegative exponents. Increasing i by `φ(64D)` preserves the first congruence and cycles through three distinct values modulo 7. We have `χ(A′)=1` by multiplicativity.
+
+Select a fresh prime `G≡3 mod 4` satisfying
+
+    64P G≡−1 (ℓ),       64P G≡−(ℓ A′+1)² (7).
+
+The residues are units, so CRT and Dirichlet suffice. Thus `ψ_G(ℓ)=−1`, `ψ_G(7)=1`, with `ψ` as in §6. Put `e=0` for `ℓ≡3 mod 4`, `e=1` otherwise. Choose fresh primes `u₁,u₂` in `v mod B`, of sign σ, with
+
+    ψ_G(u_i)=σ,       n=ℓ·7^e u₁u₂≡−1 mod 4G.
+
+Indeed the mod 4 class of n is automatic. On `1 mod 4`, `ψ_G(u)=(u/G)`; for the product modulo G the required class has sign + because `ψ_G(ℓ·7^e)=−1=ψ_G(−1)`. Choose the first class mod G of sign σ, then the second class is forced and compatible. Apply the refinement property at both. Thus `−4PG` has unit roots at all primes of n; at `u₁,u₂` fix a root `H₀` with `4H₀−1` a unit. At ℓ use `1/4`; at 7 if present use `(ℓ A′+1)/4`. Write `M₀=u₁u₂` and `n=4Gd−1`.
+
+Choose a fresh prime `g≡3 mod 4` with `ψ_g(ℓ)=−1` and `ψ_g(r)=χ(r)` at `r=3,5` and both primes of A if present. These are independent prime residue prescriptions on g, so Dirichlet applies. In the case of only finitely many negative primes choose g above all of them. In particular `ψ_g(A′)=1`. We construct
+
+    m=ℓ A′ P₀ Q,    m≡−1 mod 64gD,    m≡4H₀−1 mod M₀,                  (9)
+
+where `P₀,Q` are disjoint products of even numbers of fresh primes `r≡v (B)` with `χ(r)=ψ_g(r)=σ`. Every such factor splits for `−Pg`. At 7, `m≡ℓ A′` automatically, proving the necessary old root condition there. Thus for `H=(m+1)/4` we have `n|H²+4PG`, and `(n,m)=ℓ`. Note the use of **7** as old parity correction, and **3,5** as new corrections disjoint from 7; we do not attempt to impose a new residue modulo a possibly fixed digit of B.
+
+Take a sufficiently large auxiliary E, fixed given `K,ℓ,D,g` (in particular `E≫K+ℓ gD`). Use for `P₀` the least even number of primes `≥1000 log E` in **cardinality**, each larger than `E^{20}`. These primes exist by the refinement property, imposing a class of sign σ modulo g. We can prescribe `Q mod P₀` to be **any unit**. Indeed use Q the product of two more such primes. The target mod `64D` already holds. Modulo g the required product has Legendre sign +, because `ψ_g(ℓ A′ P₀)=−1`, `ψ_g(−1)=−1`, and the product is 1 mod 4. Choose the two classes with sign σ as in the construction of n. Modulo `M₀ P₀`, coprime to `Bg`, split the required unit product arbitrarily between the two primes. CRT and the refinement property supply both, as large as needed. This proves (9) for every such prescription.
+
+It remains to check the choice of actual small roots. Work modulo `m/ℓ`, all of whose prime powers admit unit roots of `b²≡−4Pg` by the chosen signs and Hensel. Fix one root at ℓ and a lift to `ℓ²` which is **not** a root there. For each of the two shape progressions `(B₁,v₁)=(32gD,16gD),(4g,2g)`, combine this lift by CRT with `b≡v₁ mod B₁`. Write the resulting class `b≡v₂ mod B₂`, `0≤v₂<B₂=B₁ℓ²`. In particular `(B₂,m/ℓ)=1`. For the roots at `m/ℓ` use the normalized coordinates `(b−v₂)/B₂` modulo `m/ℓ` as at the end of §6. At frequencies through `E^{20}`, the absolute cosine product over `P₀` has mean at most `2^{−ω(P₀)/2}` over the uniform unit prescriptions for `Q mod P₀` (pick one actual pair at each prescription). Indeed all primes of `P₀` exceed the frequencies, and the factors elsewhere can simply be dropped, even though Q and the actual roots elsewhere vary. The same Markov and Erdős–Turán argument gives a single choice of Q with both discrepancies `O(E^−20)`. In `H/E²<b<2H/E²`, with m sufficiently large, the normalized interval has length
+
+    H / (E² B₂ (m/ℓ))  ≥  1/(4 E² B₁ ℓ)  ≥  E^−4
+
+and lies inside the representative range. This gives more than K choices per shape, with the required sizes. The valuation at ℓ is one. If A is nontrivial, both its primes are negative and divide the indicated receiving integer (they divide m); otherwise the integer has positive sign since g does, so the exact valuation at ℓ forces another negative prime `>ℓ` on returning to the sequence.
+
+All divisibilities and nondivisibilities used to select the lifts have involved fixed digits. For every sufficiently late p on the sequence, (9) and the root tests therefore hold with p in place of P. The §6 opening with G prime and the §5 receivers (including their locks) now apply verbatim by the fixed sizes. This contradicts the increasing failure bound. ∎
+
+## 9. Even actual linked banks need not pay
+
+Fix a sufficiently large **constant** prime least nonresidue ℓ and any fixed K and dyadic D of §8. By [z111 STEER](../z111/STEER.md) §1 with a prescribed sign string (positive before ℓ and negative at ℓ), infinitely many soluble primes `p≡1 (840)` have this least nonresidue and the seven actual ET periods all exceeding `exp((log p)^κ)` for any one fixed `0<κ<1/4`. On these primes apply §8. **On every supplied bounded bank**, the following tests all miss, even allowing one opaque cofactor. The proof uses only their sizes and classical periods, not their distribution.
+
+* Standard: write `N=p+4gz²`. A divisor `r|m` congruent to `−1 mod b`, `b=4gz`, gives a debt-one II lift at `k=N/r` with coefficient g, root z and complementary label r. Indeed `k≡−p (b)`, `0<k<p` for large p, so `gz|x`. This gives the II2 period r. If `r≡−p (b)` instead, then `k=r`, `N/r≡−1 (b)` and the same lift gives the II3 period `br`. Taking a divisor of m times `N/m` just interchanges the tests by complementation. This also excludes the §5 particular payment `w|J`.
+* Signed: set `k=gz²`, `x=(p+k)/4`. For coprime `a,c` with `ac|m`, a signed ratio `c/a≡−1` or `−p mod k` gives a debt-one lift `G=x/(ac), u=a` in II or I respectively (multiply the test by `4Ga` and use `4x≡p`). This gives period `4ac` in II1 or `4ack` in I2. If the single whole `x/m` is additionally placed in either numerator or denominator, reduce the ratio first. If cancellation with the small side occurs, both reduced entries still have product dividing x, and the larger-factor side is at least `(x/m)/m`. Thus G is at most `m²`, and the other entry is at most m. In II swap the entries if needed to use II3 with the small entry first. In I use I1 if a is small, I3 if c is small. All these periods are `O(m³ k)`.
+
+For all these applications of the seven-period barrier, the implied parameters are bounded in terms of the fixed requests, and the direct tests at debt one give the actual ET classes by §1's dictionary or [z78 WILD_ES](../z78/WILD_ES.md) §6. There is no contradiction to the separate payment planted by STEER above its cutoff. The one-use restriction matters: this last example does not address arbitrarily many **new** prime factors from outside the indicated bank.
