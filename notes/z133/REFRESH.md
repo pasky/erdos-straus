@@ -209,11 +209,13 @@ Use the §2 medium set and `P` squarefree with exactly `⌊hw⌋` primes in each
 
 The height follows even using just the bottom of the last block for the lower bound. For the mass use the argument of MESH §2 (6): the conductor of the split twist is at most `4pZ`, ramified at p, so the GRH prime estimate above `L^{10⁹}` and harmonic summation cost `o(1)` on each full block. Omissions of the bands, the lower cutoff and the other §2 deletions cost `O(w^.4)` total, factors of s negligibly. Ordered split-prime choices with weights `2/l` in each block have total mass before powering equal to the block width times w up to those errors and `O(1)` per block. Divide by the factorials and use Stirling, ignoring a relative `o(1)` repeated-prime loss. This gives (16). In particular `P=p^{o(1)}` and `q=Y p^{o(1)}` is much larger than all the small factors, so the Pq decomposition is unique.
 
-Give every edge weight
+For each tag `(g,t,h,P,q)` with `Q=4Ys/P`, `Q<q≤2Q`, `Pq≡−1 mod 4s`, `b=(Pq+1)/(4s)`, use the weight
 
-    a(b)=(b/Y) ∏_{3≤l≤L^{10} prime, l|b} (l−2)/(l−1).
+    a=(b/Y) (log q/log Q) ∏_{3≤l≤L^{10} prime, l|b} (l−2)/(l−1).
 
-It lies between `≫1/w` and 2 by Mertens. This choice compensates heuristically for the factor `1/b` in the root density and for a small prime dividing b never dividing `4bs−1`, whereas if it does not divide b and s runs over units, avoidance costs `(l−2)/(l−1)`. The proofs do not assume that this removes all bias.
+Give every edge of that tag weight a. The weight is defined even before seeing c. By Mertens `1/w≪a≤3` eventually (`1≤log q/log Q≤1+log 2/log Q`). The first and last factors compensate heuristically for `1/b` in the root density and for a small prime dividing b never dividing `4bs−1`, whereas if it does not divide b and s runs over units, avoidance costs `(l−2)/(l−1)`.
+
+**Weight correction (Opus D at `463c06889`).** The middle factor is new throughout §§5–8, including (E). In a continuous prime-density comparison at fixed `P,s`, writing `x=b/Y`, the prime intensity carries `1/log q` with `q=Qx−1/P`. Without the correction, even after canceling the other factors, its normalized squared distance from flat on `1<x≤2` is `(1−2(log 2)²+o(1))/(log Q)²`, by expanding in `1/log Q` and taking the variance of `log x`. This alone would miss the budgets (F),(F′) against flat arrivals. The new factor cancels the slope exactly in that comparison; `b/(4bs−1)` is constant in b up to relative `O(1/Y)`. This is a calibration, **not** a proof of the new tests or their equivalence to the old ones.
 
 **Open one-tag estimate (W).** For each permitted `g,t,h,P` let `Q=4Ys/P`. In `Q<q≤2Q` on primes, require `Pq≡−1 mod 4s k₁` with `1≤k₁≤Z³` integral, `(k₁,P)=1`. For `d=1` or a prime divisor of t, assume uniformly
 
@@ -270,7 +272,7 @@ All edges here are taken before conditioning on a chain or on earlier cuts, **wi
 
 **Conditional theorem.** Under (W),(F), for every sufficiently large such p, there is a path of m edges from `V₀` to `V_m`, giving `m−1=(.05−ε)L/log 4+O(1)` strict whole-debt decreases among unrestricted minima with terminal debt in `[p^ε,8p^ε]`. In fact any initial set of edges of normalized weight θ reaches a set of terminal edges of normalized weight `≥θ−O_ε(L^−.025)`, where weight at stage i is divided by `M_i`. One may also delete arbitrary edges during the construction, subtracting the sum of their normalized weights at their respective stages from the lower bound.
 
-**Proof.** By (17), §6 and `a(b)≤2`, the omitted pair masses times `Y_i` are at most `Y_i L^{.71+o(1)}(1/M_{i−1}+1/M_i)≤L^{−2.29+o(1)}` per i, including identical edges. Thus (F) gives
+**Proof.** By (17), §6 and `a≤3`, the omitted pair masses times `Y_i` are at most `Y_i L^{.71+o(1)}(1/M_{i−1}+1/M_i)≤L^{−2.29+o(1)}` per i, including identical edges. Thus (F) gives
 
     ∑_{1≤i<m} Y_i ∑_z (u_i(z)−v_i(z))² ≪_ε L^−1.05,
     ∑_{1≤i<m} ½∑_z |u_i(z)−v_i(z)| ≪_ε L^−.025
@@ -291,7 +293,7 @@ Keep `Y₀,Y_i,V_i` and the arithmetic (14), stopping at the largest m with `Y_m
     j_g=⌊W⌋,   j_t=j_h=⌊W/2⌋,   J=⌊1.2 W⌋.
 
 * For each of `g,t,h`, use one large prime from `(Z^{1/3},Z^{1/2}]` and exactly `j_g,j_t,j_h` respectively small primes from `(T^{100},Z^{1/(4W)}]`.
-* P contains exactly J primes from `(T^{100},exp(T exp(−5W^.98))]`, each split for `−pg`. All the listed factors across P,g,t,h are distinct. No bands or earlier omission sets. The q in `n=Pq` is prime. Use `a(b)` of §5 with T in place of L.
+* P contains exactly J primes from `(T^{100},exp(T exp(−5W^.98))]`, each split for `−pg`. All the listed factors across P,g,t,h are distinct. No bands or earlier omission sets. The q in `n=Pq` is prime. Use the full tag weight a of §5 with T in place of L in the prime cutoff, in particular `1/W≪a≤3`.
 
 Thus `Z^{1/3}<g,t,h≤Z^{.75}`, `P≤Z^{o(1)}`, `q≥Y Z^{1−o(1)}` and `q=Y^{1+o(1)}`. In particular q is unique and larger than `2Y Z^.75`, not just a fixed power of Y. The factors are `p^{o(1)}` apart from q, uniformly, so the exact transfer in §5 and its unrestricted lock are still valid. These are all Type II steps, releasing old credit and not preserving any slot by requirement.
 
@@ -364,21 +366,21 @@ In fact (W′) can be replaced by one *pooled* lower estimate per scale, with no
 
 The symbol at q is Legendre; `μ_q` is the continuous count (length times exact density by CRT), not an asymptotic at a given q. All sums here are over these tags including q at fixed Y. It suffices to have
 
-    ∑ a(b) (1−C/T^.60) (R_q−μ_q) ≥ −(1−T^−.01) ∑ a(b) μ_q.          (E)
+    ∑ a (1−C/T^.60) (R_q−μ_q) ≥ −(1−T^−.01) ∑ a μ_q.                 (E)
 
 This test permits the loss of almost all of the continuous comparison, but penalizes realizations with numerous candidate companions **before** checking any of those companions' roots.
 
 Indeed, without any root-location estimate,
 
-    M₀′=∑ a(b) μ_q=Y T^{D+o(1)},      ∑ a(b) C μ_q≤M₀′ T^{.8 log 2+o(1)}.
+    M₀′=∑ a μ_q=Y T^{D+o(1)},      ∑ a C μ_q≤M₀′ T^{.8 log 2+o(1)}.
 
 For fixed `g,t,h,P` the sum of `μ_q` on the `k₁=1` progression is `≍Y λ(P)/(T φ(4s))` by Dirichlet GRH and Mertens: `φ(t)/t∼1`, `log Q∼T`, and the `−pg` twist is ramified at p after projection. The dyadic log-weighted error `O(√Q log²(p Q Z^{10}))` is negligible compared with `Q/φ(4s)` by `Q≥Y≥L^{1000}`, `s=Y^{o(1)}`. The upper bound with additional `k₁|b` uses just Brun–Titchmarsh when compatible, as `4s k₁=Y^{o(1)}`. These comparisons give exactly the harmonic sums of §§8.2–3: the h′ term costs `≤T^{.5 log 2+o(1)}` relatively by the companion calculation (also `2h≤Z` eventually), the g′ term `≤T^{.8 log 2+o(1)}` by both split tests including the identical choice. This proves the displays; it also shows by the same upper arguments with `R_q` in place of `μ_q` that (W′) would imply (E), using `M_i/M₀′≥T^{-o(1)}` from (18).
 
-Consequently (E) yields
+Consequently (E) yields, using `M_i=∑ a R_q` and `T^{.8 log 2−.60+o(1)}=o(T^−.01)`,
 
-    M_i − T^−.60 ∑ a(b) C R_q ≥ ½ T^−.01 M₀′.
+    M_i − T^−.60 ∑ a C R_q ≥ ½ T^−.01 M₀′.
 
-In particular `M_i≥Y T^{D−.01−o(1)}` and the total weight of same-q pairs on either side is at most `2 M_i T^.60`: for each base edge the number of possible companions is bounded by the appropriate term of C, by the uniqueness proofs in §8.3, and their weights are at most 2. Thus the missing positive terms times `Y_i` in §8.4 are `≤(T_i^*)^{−D+.61+o(1)}≤(T_i^*)^−2.06`, still summable with the factor `(T_i^*)^1.05`. This proves the same conclusion under (E),(F′). Neither estimate requires a joint positional bound for two roots at one giant.
+In particular `M_i≥Y T^{D−.01−o(1)}` and the total weight of same-q pairs on either side is at most `3 M_i T^.60`: for each base edge the number of possible companions is bounded by the appropriate term of C, by the uniqueness proofs in §8.3, and their weights are at most 3. Thus the missing positive terms times `Y_i` in §8.4 are `≤(T_i^*)^{−D+.61+o(1)}≤(T_i^*)^−2.06`, still summable with the factor `(T_i^*)^1.05`. This proves the same conclusion under (E),(F′). Neither estimate requires a joint positional bound for two roots at one giant.
 
 **Onset in the auxiliary variable.** In §8 any fixed `α>4` may replace 1000, requiring the corresponding open tests through the changed m. The q-sum comparison just used still has relative error `≪L² Y^{−1/2+o(1)}=o(1)` uniformly. The optional discarded mixed-pair count becomes `Y^{1/α+o(1)}`, and the minimum local logarithm remains `≫log L`; nothing else in the estimates depends on 1000. This is not a uniform assertion as α approaches 4.
 
