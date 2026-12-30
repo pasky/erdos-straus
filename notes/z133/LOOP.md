@@ -2,21 +2,24 @@
 
 ## §0
 
-Result: At a set of **positive lower density among primes `1 mod 840`**, after removing repeated ordinary p-slots, the marked relaxed Type II graph with **all** errors `|d|≤n^(1/2−ε)` at each label n consists solely of stars and parallel bundles. There can be arbitrarily many arbitrarily large components of **both** kinds with no ordinary payment anywhere on their slots. At unit error, at **every** prime `p≡1 mod 4`, a marked slot with both errors `+1,−1` already pays, but only on the two classical `p+4,4p+1` tests.
+Result: On a set of **positive lower relative density among primes `1 mod 840`**, after deleting slots shared by distinct ordinary Type II solutions, the marked relaxed graph with **all** errors `|d|≤min(b(n),b(m))` at the two endpoint labels, `b(n)=n^(1/2−ε)`, consists solely of stars and parallel bundles. For each fixed M, on a subset still of positive lower relative density, at least M components of each kind have at least M edges of each error sign and no ordinary payment on any incident slot. At unit error, at **every** prime `p≡1 mod 4`, a marked slot with both errors `+1,−1` already pays, but only on the two classical `p+4,4p+1` tests.
 
-**Pointwise loop threshold (§7).** Even without the deletions, at **every** prime in the class the simple marked graph has no cycles up to `d≤5n/8` at each endpoint. At every sufficiently large prescribed prime, raising `5/8` by any fixed positive amount gives `≫p` components carrying a genuine four-cycle with both signs **but no possible payment anywhere in the component even without an error bound**. A vanishing increment suffices too (§7).
+**Pointwise loop threshold (§7).** Even without the deletions, at **every** prime `p≡1 mod 4` the simple marked graph has no cycles up to `d≤5n/8` at each endpoint. Thus §5 adds the no-turn conclusion, not just absence of simple cycles. At every sufficiently large prescribed prime `p≡1 mod 4`, raising `5/8` by any fixed `η>0` gives `≫_η p` components carrying a genuine four-cycle with both signs **but no possible payment anywhere in the component even without an error bound**. A vanishing increment suffices too (§7).
 
 Label: PROVED elementary, §§5–6 also relative to PNT in fixed progressions, Brun–Titchmarsh and the standard bound `n/φ(n)≪log log(3n)`; §7 supply uses the classical Weil and Salié sum bounds and the divisor bound.
 
 Scope: `0<ε<1/2` fixed. Positive integral x and p-multiples `pA,pB`, inverse labels mod p retained, error `d=x(4AB−A−B)/p−AB` integral. Mark by the quadratic sign necessary for an ordinary triple. No assertion for other relaxations, Type I, retaining x alone, or moves outside the graph. The density result allows ordinary triples elsewhere and does **not** prove or refute ES. No numerical onset or external priority claim.
 
-Review: none yet.
+Review: Two independent cross-lab Opus audits, both **ACCEPT-WITH-FIXES** (scope and presentation). Subsequent edits not separately audited. No priority audit, formalization or numerical verification of asymptotic ranges.
+
+* [A](../../data/z133/xreview/REVIEW_LOOP_OPUS.md) `8f2b014b7` on `e7124b2b0`: §§1–6 line by line, including descent, turn counting and both density arguments. Replays included 2521, the unit-error test for primes `1 mod 4` below 1600 at `A<700`, 743 turns, 1349 abstract inverse chains and §6 slot and component examples. No §5 turn-free prime exhibited; §7 not yet present.
+* [B](../../data/z133/xreview/REVIEW_LOOP_OPUSB.md) `8bc25f6cf` on `ae39db81a`: all of §7, related §0 claims and §1 foundations, §3 examples at 2521 numerically only; no re-audit of §§2–6 proofs or proof of the cited Weil and Salié bounds. Replays included exclusion at four primes through `A,B≤3p`, seven bounded first-cycle searches and the §7 construction at five `(p,C)` pairs (§2 of the report).
 
 Triage: BARRIER-SCOPED
 
 STATUS delta: none
 
-**Prior comparison and aim.** [SIGNED_REFACTOR](../../SIGNED_REFACTOR.md) §2 separates the signed Type II sectors by the Jacobi sign. In particular starting with signed solutions and retaining p-slots cannot reach positivity. [WINDMILL](../../WINDMILL.md) §§1–3 explains why coordinate and complementary-divisor involutions, or the bare handshake at all signed buckets, do not give an odd positive count. [z114 WINDMILL](../z114/WINDMILL.md) §9 and [z115 CRTWIND](../z115/CRTWIND.md) §§7–8 separate odd sources from payment on allowed components. Here the two signed errors live on **positive** tuples, and there is no predetermined list of moves except to keep an actual p-slot. We take the entire resulting graph. Ordinary collisions are already in [z116 WINDSEMI](../z116/WINDSEMI.md) §§11–13, especially (16); compare the direct descent and privacy in z133 CRUX §§1–3 (`52017bc0f`). The new step is a **two-error** descent, including errors of opposite signs, with a bound on the number of possible turns *before* imposing the congruence on p. It is not a degree bound on ordinary solutions. Unlike [z132 HINGE](../z132/HINGE.md) §6 there is no quotient, credit, or predecessor constraint for an exit retaining `pA`.
+**Prior comparison and aim.** [SIGNED_REFACTOR](../../SIGNED_REFACTOR.md) §2 separates the signed Type II sectors by the Jacobi sign. In particular starting with signed solutions and retaining p-slots cannot reach positivity. [WINDMILL](../../WINDMILL.md) §§1–3 explains why coordinate and complementary-divisor involutions, or the bare handshake at all signed buckets, do not give an odd positive count. [z114 WINDMILL](../z114/WINDMILL.md) §9 and [z115 CRTWIND](../z115/CRTWIND.md) §§7–8 separate odd sources from payment on allowed components. Here the two signed errors live on **positive** tuples, and there is no predetermined list of moves except to keep an actual p-slot. We take the entire resulting graph. Ordinary collisions are already in [z116 WINDSEMI](../z116/WINDSEMI.md) §§11–13, especially (16); compare the direct descent and privacy argument in [z133 CRUX](CRUX.md) §§1–3 (separate branch, `git show 32eb76094:notes/z133/CRUX.md`). The new step is a **two-error** descent, including errors of opposite signs, with a bound on the number of possible turns *before* imposing the congruence on p. It is not a degree bound on ordinary solutions. Unlike [z132 HINGE](../z132/HINGE.md) §6 there is no quotient, credit, or predecessor constraint for an exit retaining `pA`.
 
 |Screen|Check|
 |---|---|
@@ -89,7 +92,7 @@ The two points must therefore share E or share F. The shared entry divides 2 by 
 
     O( H² log³(2H) + H T^(1/3) log(2H) )                          (6)
 
-classes `p≡−4e mod n`, before p is given. This counts possible states `(n,e,f,δ,γ)` even with multiplicity of the resulting classes. Moreover `n<p/2` for every actual such turn.
+classes `p≡−4e mod n`, before p is given. Indeed the slot congruences and the deletion test via (2) at zero depend only on this residue; we need only necessary conditions, not positivity or a budget at the other end. This counts possible states `(n,e,f,δ,γ)` even with multiplicity of the resulting classes. Moreover `n<p/2` for every actual such turn.
 
 **Proof.** At the original state `A>H`, `0<Q≤A/4`, `e≤Q+H`. Thus `3n≤kn=p+4e≤p+A+4H<p+n`, proving the size claim. Apply (4) until `r≤20H`. Each terminal state has at most one ancestor in the dyad since the steps are injective and shrink A by more than four.
 
@@ -119,7 +122,9 @@ Call a slot **deleted** if at least two ordinary Type II solutions use it. Give 
 **Theorem.** Fix `0<ε<1/2`.
 
 1. With `b(n)=√n/(log n)^(2+ε)`, the upper relative density in the primes `1 mod 840` allowing even one turn at a nondeleted marked slot `n≥Y` tends to zero as `Y→∞`. Here impose the budget only at that slot and allow the other endpoint to be deleted.
-2. With `b(n)=n^(1/2−ε)`, a set of **positive lower relative density** in those primes admits **no such turn at any n**. The resulting graph is a disjoint union of stars and parallel bundles (a single edge allowed, isolated unused vertices ignored).
+2. With `b(n)=n^(1/2−ε)`, a set of **positive lower relative density** in those primes admits **no turn at any nondeleted marked slot n** with both errors of magnitude `≤b(n)` at that slot alone, regardless of the budget or deletion at either other endpoint. The resulting graph with the two-ended budget and deletions is a disjoint union of stars and parallel bundles (a single edge allowed, isolated unused vertices ignored).
+
+**Onset control (EVIDENCE, [Opus A](../../data/z133/xreview/REVIEW_LOOP_OPUS.md) §2).** At `ε=0.1`, each of the first eight primes `1 mod 840` from 100801 onward had 2–7 nondeleted marked slots with turns, many near `n=p/3`. For instance at `p=110881, n=37235` the packets have `(E,F,d)=(206,410726,−55),(74676,1141,−39)`. Part 2 is asymptotic, not a prediction of turn-free behavior at these sizes.
 
 **Density proof.** Use prime dyads `X<p≤2X`, n dyads `[T,2T)`, and `H` the maximum budget on the latter. For large T this is `≤√T`. Count using (6); denote its right-hand order by `N(T,H)`. With both errors zero a turn would be deleted, so the proposition covers everything. Each class costs at most
 
@@ -143,7 +148,7 @@ For any fixed M, on a subset still of positive lower relative density in §5 par
 
 Choose primes `n≡3 mod 8` as large as needed in terms of M,Y,ε, independent of p. Use M positive and M negative integers d in `1 mod 4` within the n-budget, with `A²+n d>0`.
 
-* At `n|p+16` set `E=4`, `F=(A²+n d)/4`. These give the same x and distinct B by (2); the slot is marked since `(p/n)=(−16/n)=−1`. For fixed n,d and p large, `F>2n`, `B>2p`, `m=4B−1>2p`. The B-end is positive and passes the budget. It admits no ordinary solution: for one we would have `4E_B≥3m−p>m+1`, hence its F would be `<B` and so equal to the displayed F by the inverse congruence at m. Then `F|B²` forces `F|d` by `E_B F=B²+m d` and `(F,m)=1`, impossible. No endpoint is deleted. This gives a star; the same reasoning excludes ordinary solutions on **all** its leaves: the common x fixes `E=4`, and every allowed d gives `F>2n` and `F>|d|` once n is large.
+* At `n|p+16` set `E=4`, `F=(A²+n d)/4`. These give the same x and distinct B by (2); the slot is marked since `(p/n)=(−16/n)=−1`. For n sufficiently large, `F>2n` uniformly for `|d|≤n^(1/2−ε)`, since `A=(n+1)/4`. Then `B=(A+pF)/n>2p` and, for `p>n`, `F<B<m=4B−1`. The B-end is positive and passes the budget. It admits no ordinary solution: for one we would have `4E_B≥3m−p>m+1`, hence its F would be `<B` and so equal to the displayed F by the inverse congruence at m. Then `F|B²` forces `F|d` by `E_B F=B²+m d` and `(F,m)=1`, impossible. No endpoint is deleted. This gives a star; the same reasoning excludes ordinary solutions on **all** its leaves: the common x fixes `E=4`, and every allowed d gives `F>2n` and `F>|d|` once n is large.
 * At `n|16p+1` set `F=4`, `E=(A²+n d)/4`. Then `m=(16p+1)/n≡3 mod 8`; for p large it exceeds n. The slot is marked as above. These packets are positive at both ends, with the same B and distinct x. Neither endpoint admits an ordinary solution by the empty-slot check. This gives a parallel bundle.
 * Primes `n≡3 mod 8` dividing `p+4` give ordinary solutions by `E=1`. At least `2M` such labels yield at least M distinct unordered solutions.
 
@@ -151,15 +156,15 @@ Each of the three requirements on p occurs often enough simultaneously: for each
 
 ## 7. Sharp loop threshold at a prescribed prime
 
-Here **do not** count parallel edges as a cycle: collapse to the simple graph on the actual p-slots. Keep the mark. The threshold is for the upper budget on d at **both** endpoints; the supply below even respects the same budget on `|d|`.
+Here **do not** count parallel edges as a cycle: collapse to the simple graph on the actual p-slots. Keep the mark but **do not delete any slots**. The threshold is for the upper budget on d at **both** endpoints; the supply below even respects the same budget on `|d|`.
 
-**Theorem.** For any prime `p≡1 mod 4`, at `d≤(5/8) min(n,m)` every simple component is a star or two stars joined at their centers. No deletion assumption is needed. Conversely, for any fixed `η>0` and all sufficiently large such primes, at `|d|≤(5/8+η) min(n,m)` at least `≫_η p` different components have a simple four-cycle whose four packets include both error signs. These components are in **different inverse-label classes mod p**, each containing **no ordinary solution**, even allowing arbitrarily large errors and arbitrary moves retaining one p-slot. In particular none of their slots is deleted by §5. More precisely for an absolute K and `C₀≤C≤p^(1/5)/log p` there are `≫p/C²` such components at `η=K/C`.
+**Theorem.** For any prime `p≡1 mod 4`, at `d≤(5/8) min(n,m)` every simple component is a star or two stars joined at their centers. No deletion assumption is needed. Conversely, for any fixed `η>0` and all sufficiently large such primes, at `|d|≤(5/8+η) min(n,m)` at least `≫_η p` different components have a simple four-cycle whose four packets include both error signs. These components are in **different inverse-label classes mod p**, each containing **no ordinary solution**, even allowing arbitrarily large errors and arbitrary moves retaining one p-slot. In particular, applying the §5 deletion afterwards leaves these components intact. More precisely for an absolute K and `C₀≤C≤p^(1/5)/log p` there are `≫p/C²` such components at `η=K/C`.
 
 **Lower exclusion.** Any A has at most one neighbour `B<p`, since `nB≡A mod p`. For `A≥p`, one has `p≤(n+1)/4`, `k≥3`, so `E=(kn−p)/4≥(11n−1)/16`. If `F≥n+1`, then
 
     d=(EF−A²)/n ≥ (10n−2)(n+1)/(16n) > 5n/8.
 
-But `F=n` is impossible, and there is at most one F in `[1,n)` by (2). Thus every `A≥p` is a leaf in the simple graph; below p there is just a matching and isolated vertices. This proves the claimed structure.
+But `F=n` is impossible, and there is at most one F in `[1,n)` by (2). Thus every incident `A≥p` is a leaf in the simple graph; below p there is just a matching and isolated vertices. The mark excludes self-loops such as `A=B=p`; no deletion was used. This proves the claimed structure.
 
 **Supply.** For C in the stated range take
 
@@ -174,7 +179,9 @@ For `U=I` or J count ordered pairs `n∈U, m∈I` with `nm≡1 mod p` and `χ_p(
 
 Indeed expand both indicators in additive Fourier series modulo p with coefficients normalized by `1/p`. For I the ℓ¹ norm is `O(log p)` by the geometric series and invertibility of 4. For J it is `O(√C log p)`: on the frequency block `L≤|4h|_p<2L` (dyadic L, absolute centered residues) translate by `4r` with `r=max(1,⌊p/(4L)⌋)`. The multiplier `exp(2πi·4hr/p)−1` is bounded away from zero there: the absolute centered frequency times `r/p` lies in `[1/8,1/2]`. The translate differs on `O(Cr)` positions since J is a union of `O(C)` step-four intervals. Thus Parseval bounds the block sum of squared Fourier coefficients by `O(Cr/p)=O(C/L)`. Apply Cauchy and sum blocks. In the complete sum over nonzero t put `n=t`, `m=t⁻¹`, and weight by `(1−χ_p(t))/2`. The zero mode gives the displayed main term. For each other mode the untwisted and quadratic-twisted Kloosterman sums are bounded by `2√p` (Weil and the Salié formula; a single nonzero frequency gives a Ramanujan or Gauss sum). This is an auxiliary average at the prescribed p, not an average of solution counts.
 
-The error is `o(p/C²)` uniformly. By symmetry the count with **both** entries in J is at least twice the `J×I` count minus the `I×I` count. Since `31/60>1/2`, for C₀ sufficiently large this gives `≫p/C²` distinct unordered inverse classes `{n,m}` since each occurs at most twice. Remove **all** classes supporting an ordinary Type II solution. This costs only `O_ρ(p^(1/2+ρ))` classes for any fixed `ρ>0`: in any ordinary solution write `A≤B`; then `kA=x(1+A/B)≤2x<p`. Either `A≤√p` (test `E|A²`) or `k≤√p` (x fixed, `E E_B=x²` by (1) at zero, test divisors); use the divisor bound. This leaves `≫p/C²` classes. No Type I p-slot can have a nonzero label.
+The error is `o(p/C²)` uniformly. By symmetry the count with **both** entries in J is at least twice the `J×I` count minus the `I×I` count. Since `31/60>1/2`, for C₀ sufficiently large this gives `≫p/C²` distinct unordered inverse classes `{n,m}` since each occurs at most twice. The main-term margin is only `2·31/60−1=1/30`; the lower bound is asymptotic, not a claim that the inclusion–exclusion test succeeds at small p.
+
+From this **count of candidate classes**, not from the graph, remove all classes supporting an ordinary Type II solution. This costs only `O_ρ(p^(1/2+ρ))` classes for any fixed `ρ>0`: in any ordinary solution write `A≤B`; then `kA=x(1+A/B)≤2x<p`. Either `A≤√p` (at most `√p` classes, since A fixes the class) or `k≤√p` (x fixed, `E E_B=x²` by (1) at zero, test divisors); use the divisor bound. This leaves `≫p/C²` classes, taking `ρ<1/10`. No Type I p-slot can have a nonzero label.
 
 For each survivor set `a=(n+1)/4`, `b=(m+1)/4`. Use all four pairs
 
