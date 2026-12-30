@@ -12,6 +12,8 @@ Additional result (§4): One complementary label and one fixed second denominato
 
 Extension (§§5–6): Any Type II end in the lock range has a repeated partial prefix after squarefree reduction. Link §1's long full-credit choice to such a prefix and then to a **whole-debt** drop from its end. At polylogarithmic end the last credit can retain the preceding credit, or at power end it can absorb `≫log p/(log log p)²` previous debts and prices simultaneously. Label: PROVED rel. the above inputs plus the GRH least-nonresidue bound, PNT and Erdős–Turán; §5.1's application to FALL relative separately to its §§5–6. See §6 for the precise ordering. The earlier debts are purposely nested by divisibility, not independent samples.
 
+Separate result (§7): At every arrow down from `p^.0377` scale to polylogarithmic scale, the new credit itself divides the preceding debt and exceeds its `.525` power, **at unrestricted level minima throughout**. Label: PROVED rel. Dirichlet GRH, classical prime-character estimates, the CHARGE lock, CRT, rational additive Weil and Erdős–Turán. Jointly chosen debts and labels, not a rule at arbitrary debts; the complementary part is uncredited. No ES conclusion.
+
 Review: pending.
 
 Triage: NULL (prescribed-prime partial transfer).
@@ -226,3 +228,64 @@ For each integer `1≤M≤Z` coprime to S and any class v mod M, take independen
     ∏_{l|S prime} |cos(2π i z_l (M(q₀/l))⁻¹/l)|,
 
 where `z_l` is any fixed unit root mod l and the inverse is taken mod l. Indeed the translation contributes only a phase, and q's factor can be omitted. Here `q>Z`. For `1≤i≤exp(.03J)` only `o(J)` primes of S divide i. By the unit equidistribution in q, averaging the nonnegative product costs at most `exp(−.33J)` for large p: the inverses are independent uniform units in the model, with mean squared cosine at most 1/2 for each prime not dividing i. Markov at `exp(−.1J)` and a union bound over i,M therefore give a single q for which all these coefficients are small, uniformly also in v. Erdős–Turán bounds the discrepancy by `O(exp(−.03J))`. With `0≤v<M` the normalized arc for `X/Z<z<2X/Z` has length `X/(Z M q₀)≥1/(8 E Z²)` and lies inside the unit interval. This dominates the discrepancy and gives (17) with `t=1` for every required class. All of these choices are at the same p. ∎
+
+## 7. A fresh divisor larger than the square root at **every** step
+
+This version uses no prescribed old labels, slot retention, or non-minimizing lift. The key is to choose a product of **two** primes as the next label and estimate the inverse of that product **plus one**, not the product alone. We keep p fixed. In addition to the GRH and elementary inputs above, this uses the classical Weil bound for a one-variable rational additive sum over a prime field and completion of an interval, spelled out below. No Hughes input.
+
+### 7.1. Statement
+
+Put `η=.995`, `β=.89`, `M₀=p^.02`, `M_{i+1}=M_i^η`. Let R be the largest index for which `M_R≥L^10000`, so `R∼log L/|log η|`, `M_R<L^{10000/η}`. At all sufficiently large hard p there exists a chain of Type II direct lifts at distinct levels K_i, with **unrestricted minimum debt** `y_i` and exhibited credit `F_i` for `0≤i≤R`. Its properties are
+
+    m_i=4F_i−1 ∈ (M_i,4M_i],       y_i ≍ M_i^(η+β) = M_i^1.885,
+    y_i=F_{i+1} s_i,                M_i^β<s_i≤2M_i^β      (i<R),
+    F_{i+1} > y_i^.525,             y_{i+1}/y_i ≪ M_i^(−.009425).      (18)
+
+Thus the first minimum is `≍p^.0377`, the last polylogarithmic. Each new credit **itself divides the old debt** and exceeds its square root by a power (`.995/1.885>.527`), not just an upper bound allowing such credit. The other factor s_i is smaller but **not** carried. This is not a chain of whole-debt decreases. In particular the next debt is in general much larger than s_i. The prime factors of a new credit need not be new primes.
+
+Construct forward, starting with m₀ only. At each step fix **any** one root `r_i` of `−4p mod m_i`, then choose `m_{i+1}` and settle the actual preceding debt `y_i≡r_i mod m_i` together. There are `≥M_i^.87` distinct next labels even with the following prescriptions on an auxiliary modulus `D≤M_i^.002`: specify any class of s_i modulo D and any class `f₀` of `F_{i+1}` modulo D with `(4f₀−1,D)=1`. Every such continuation meeting the two-prime conditions below can continue in turn. At the end take any one root `r_R mod m_R` and `y_R≡r_R` in any further class modulo `D≤M_R^.8`, `(D,m_R)=1`. For example one can require the least nonresidue ℓ in every debt and every credit after the first (`ℓ≪L²` as in §6).
+
+**Arithmetic.** Each m_i will be a product of two distinct primes split for `−p`, of sizes `(M_i^.25,2M_i^.25]` and `(M_i^.75,2M_i^.75]`, respectively `1,3 mod 4`. The initial choice follows by the same GRH estimate as §2. With the indicated root data take
+
+    G=1,   u=F_i y_i,   K_i=(p+4u²)/m_i,   x_i=F_i V_i,
+    m_i V_i=p+F_i y_i².
+
+These are (11) with h=1 since `4F_i≡1 mod m_i`, and the gcd is exactly F_i. The bounds `m_i≤p^.06`, `u≤p^.08` are immediate from (18), since `.02·2.885=.0577`. Thus §4's same lock estimate applies. The levels strictly increase since `K_i∼p/m_i` uniformly and `m_i/m_{i+1}≫M_i^.005`. At the terminal index CRT gives y_R in `(M_R^1.885,2M_R^1.885]` since `D m_R≤4M_R^1.8`. The size and drop in (18) follow from the dyads, with constants **independent of the index**, as does the power inequality. It remains to justify the simultaneous choices of a credit and a root on the previous level.
+
+### 7.2. A product-inverse arc
+
+Write `m=m_i`, `M=M_i`, `r=r_i`. For primes a,b in
+
+    (U,2U], (V,2V],        U=M^(.25η),   V=M^(.75η),
+
+require splitting for `−p`, and
+
+    a≡1 mod 4D,     b≡4f₀−1 mod 4D.
+
+These are unit classes; the sizes of the two allowed prime sets are `≫U/(D log M)` and `≫V/(D log M)`. Indeed the log-weighted main terms dominate `O(√U L²), O(√V L²)` uniformly since `M≥L^10000`, and the twist remains nonprincipal. Both a and b are units mod m by size (the gaps between consecutive power exponents are fixed). Put `m_{i+1}=ab`. To settle y_i we require
+
+    (ab+1) s_i ≡ 4r mod m.                                           (19)
+
+Remove pairs with `(ab+1,m)>1`; at most `O(U(V/M^.25+1))` integer pairs are removed, negligible against the prime counts. This uses the two prime factors of m, each at least `M^.25`.
+
+For **any unit** e mod m let `T(e)` sum `exp(2πi e·(ab+1)⁻¹/m)` over the remaining prime pairs. Then
+
+    |T(e)|² ≪ V ( U V + U² √M log M ).                              (20)
+
+To see this, Cauchy in b and extend the outer nonnegative sum to every integer in its interval. Give summands with a nonunit denominator value zero. The diagonal costs `O(U V)` inside parentheses. For distinct a,a′, the inner b-correlation is an interval sum of the rational phase
+
+    e ((a b+1)⁻¹−(a′ b+1)⁻¹) mod m.
+
+At either prime dividing m, a,a′ are nonzero and distinct since `2U<M^.25` eventually. On completing in b, every linear twist has two distinct simple finite poles over that field, even at frequency zero. Hence the rational function is not of Artin–Schreier form (a pole of a nonconstant `f^l−f` in characteristic l has order divisible by l). The rational additive Weil bound gives `O(√l)` for the complete sum excluding the poles. By CRT the complete sum at m is `O(√m)`, with the local scalar in the additive character a unit. The normalized Fourier coefficients of the b-interval have absolute sum `O(log m)` by the geometric series, since `V<m`. This proves (20) for arbitrary subsets of the indicated primes, with no character sum in p needed at this step.
+
+Dividing by the surviving pair count gives relative bound
+
+    ≪ D² (log M)^3 ( U^(−1/2)+M^.25 V^(−1/2) ) ≪ M^−.118.
+
+Indeed the two powers before losses are `−.124375,−.123125`. Write `s_i=s₀+D j` in the desired class, `0≤s₀<D`. The normalized representatives of
+
+    j≡D⁻¹(4r (ab+1)⁻¹−s₀) mod m
+
+therefore have discrepancy `O(M^−.115)` by Erdős–Turán through `⌊M^.116⌋`: every frequency here is a unit since m's smaller prime exceeds `M^.25`. The target arc for s_i lies inside the representative range and has length `M^.89/(Dm)≥M^−.112/4`. Thus `≫U V M^−.112/(D² (log M)²) ≥ M^.87` pairs work for large p. They yield distinct labels by the disjoint prime dyads and unique factorization. Equation (19) proves the required root condition. All constants are uniform as the index changes because `M≥L^10000` throughout. This proves §7.1. ∎
+
+**Why the inverse matters.** Prescribing m and the next label independently would leave a unique residue of s_i modulo m, on an interval shorter than m. In contrast, (20) uses the **location** of the root induced by one factor of the new credit. It buys a power over the elementary CRT threshold here, not a single prescribed factor s_i, and it has no sign conclusion for the unknown primes of `p+K_i`. One cannot delete the final cofactor by setting `s_i=1`: the interval would then cost `1/m`, beyond the displayed discrepancy.
