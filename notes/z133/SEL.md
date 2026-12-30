@@ -2,14 +2,19 @@
 
 ## §0
 
-Result: The last conjunct of the pinned GLN `Results.ramanujan_selberg`, with scalar congruence spectral theory, gives (SEL_m) simultaneously for every m.  
-Label: PROVED rel. that external Lean-checked input (unrefereed), the ordinary Mathlib dictionary below, elliptic regularity and the scalar spectral theorem specified in §3; source and verification report in §1: Assessment.  
-Scope: An implication on paper, not a local kernel replay, a formalization of this implication, or adoption of the rest of GLN. No audit here of the density argument past the spectral input, no fixed-prime result or priority claim.  
-Review: none.  
-Triage: RECORD candidate input only (paired with UNIFORM).  
+Result: The last conjunct of the pinned GLN `Results.ramanujan_selberg`, with scalar congruence spectral theory, gives (SEL_m) simultaneously for every m.
+
+Label: PROVED rel. that external Lean-checked input (unrefereed), elliptic regularity and the scalar spectral theorem specified in §§3–4; source and verification report in §1: Assessment.
+
+Scope: An implication on paper, not a local kernel replay, a formalization of this implication, or adoption of the rest of GLN. No audit here of the density argument past the spectral input, no fixed-prime result or priority claim.
+
+Review: none.
+
+Triage: RECORD candidate input only (paired with UNIFORM).
+
 STATUS delta: none alone; if both transfers clear the gate, distinguish the external Lean-checked input from the unformalized density deduction in §1A.
 
-**Interface.** For every integer `M≥1`, every `q|M`, `q≥1`, and every even Dirichlet character χ mod q, put `Γ=Γ₀(M)` and impose `f(gz)=χ(d)f(z)` for `g=[a,b;c,d]∈Γ`. In `L²(Γ∖ℍ,χ; dx dy/y²)` the nonnegative self-adjoint operator `−y²(∂ₓ²+∂ᵧ²)` has spectrum in `{0} ∪ [1/4,∞)`. The zero space consists of constants for principal χ and vanishes otherwise. **Equality at 1/4 is allowed** (`t=0` in `λ=1/4+t²`). No restriction to newforms, simultaneous Hecke eigenvectors, squarefree M, or bounded levels. This is an exclusion, not a numerical estimate with a hidden level-dependent constant. It gives [MN4 §2.2](../../EXCEPTIONAL_MN4.md#L121) and [the density paper §9](../../paper/es-mn-short-note.tex#L1719) by `M=mdq²`, in particular at `q=1`.
+**Interface.** For every integer `M≥1`, every `q|M`, `q≥1`, and every even Dirichlet character χ mod q, put `Γ=Γ₀(M)` and impose `f(gz)=χ(d)f(z)` for `g=[a,b;c,d]∈Γ`. In `L²(Γ\ℍ,χ; dx dy/y²)` the nonnegative self-adjoint operator `−y²(∂ₓ²+∂ᵧ²)` has spectrum in `{0} ∪ [1/4,∞)`. The zero space consists of constants for principal χ and vanishes otherwise. **Equality at 1/4 is allowed** (`t=0` in `λ=1/4+t²`). No restriction to newforms, simultaneous Hecke eigenvectors, squarefree M, or bounded levels. This is an exclusion, not a numerical estimate with a hidden level-dependent constant. It gives [MN4 §2.2](../../EXCEPTIONAL_MN4.md#L121) and [the density paper §9](../../paper/es-mn-short-note.tex#L1719) by `M=mdq²`, in particular at `q=1`.
 
 ## 1. Pin and narrow projection
 
@@ -28,7 +33,7 @@ Here evenness need not be assumed: `−I` forces it for a nonzero f. The followi
 
 1. Take `S := Results.ramanujan_selberg.2.2.2.2.2`, [37630–32](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632). The quantification over local Langlands data is **inside another conjunct**. By [31131–32](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L31131-L31132), `R := S.2 M hM` gives `C.Rational M` and `H := (S.1 ℚ).2.1` gives `C.Hyperbolic ℚ`.
 2. For `hf : C.IsMaassForm 0 χ μ f`, put `P := R.forms 0 χ μ f` ([31107–24](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L31107-L31124)). Then `Q := P.1.mp hf` is `C.IsForm` for the family `C.family f` at constant weight 0 and constant eigenvalue μ. By `P.2.1.mp`, the family is nonzero if f is. Thus some `𝔞 : C.Ideals ℚ` has `ha : C.family f 𝔞 ≠ 0`, by function extensionality. `Q.maass 𝔞` is the hypothesis needed next. No converse adelization, Hecke hypothesis, or choice of a principal generator is needed.
-3. Set `w := ⟨Rat.infinitePlace, Rat.isReal_infinitePlace⟩` of type `FlathDecomposition.RealPlace ℚ` (30821; witness also used at 31115). Apply the first projection of `H.real (fun _ => 0) (fun _ => μ) (C.family f 𝔞) w (Q.maass 𝔞)` to `ha` ([30999–31024](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L30999-L31024)). The second alternative requires `2≤l≤|0|` in ℤ. The first is the goal: by [30937](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L30937), `μ.im=0 ∧ (1/4:ℝ)≤μ.re`.
+3. Set `w := ⟨Rat.infinitePlace, Rat.isReal_infinitePlace⟩` of type `FlathDecomposition.RealPlace ℚ` (30821; witness also used at 31115; Mathlib `NumberTheory/NumberField/InfinitePlace/Basic.lean:549–569`). Apply the first projection of `H.real (fun _ => 0) (fun _ => μ) (C.family f 𝔞) w (Q.maass 𝔞)` to `ha` ([30999–31024](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L30999-L31024)). The second alternative requires `2≤l≤|0|` in ℤ. The first is the goal: by [30937](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L30937), `μ.im=0 ∧ (1/4:ℝ)≤μ.re`.
 
 Crucially one may feed in a *putative* exceptional eigenvalue μ. `R.zero χ μ f` identifies the hypothesis with [`GeneralLinearForms.MainStatements₂.Classical2.IsMaassForm`, 20454–59](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L20454-L20459); do **not** start from that namespace's `IsForm (.maass t)` at 20488–90, which already builds in real t.
 
@@ -64,7 +69,7 @@ E_{H,α}(z,s) = K^(−s) ∑_{u primitive, u≡v (K)} Q_z(u)^(−s),
 v = (0,1)γ⁻¹,     Q_z(c,d) = |cz+d|² / y,     y=Im z.
 ```
 
-Indeed the bottom rows of `γ⁻¹h`, `h∈Γ(K)`, index the stabilizer cosets. Complete any such primitive row to an integral determinant-one matrix; modulo K the two possible prescribed and actual first rows differ by a multiple of the bottom row (use the basis from `γ⁻¹`), so left multiplication by a translation achieves the desired congruence. Remaining choices differ by left `T^{jK}`. There is no ± duplication since `K≥3` and v is primitive. The factor `K^(−s)` comes from scaling by `γ(Kz)`.
+Indeed the bottom rows of `γ⁻¹h`, `h∈Γ(K)`, index the stabilizer cosets. Complete any such primitive row to an integral determinant-one matrix; modulo K the prescribed and actual first rows differ by a multiple of the bottom row (use the basis from `γ⁻¹`), so left multiplication by a translation achieves the desired congruence. Remaining choices differ by left `T^{jK}`. There is no ± duplication since `K≥3` and v is primitive. The factor `K^(−s)` comes from scaling by `γ(Kz)`.
 
 For fixed z, `Q_z≤X` is an ellipse of area `πX`. In any residue class modulo K the count of **nonzero** lattice points therein is `πX/K² + O_{z,K}(1+√X)` by covering with K-squares and bounding the boundary strip. For primitive points in class v, Möbius inversion involves only divisors b coprime to K, with `b≪_z√X`; use class `b⁻¹v` and ellipse bound `X/b²`. Thus for `X≥1` the count is
 
@@ -72,7 +77,7 @@ For fixed z, `Q_z≤X` is an ellipse of area `πX`. In any residue class modulo 
 A_v(X) = (πX/K²) ∑_{(b,K)=1} μ(b)/b² + O_{z,K}(√X log(2X)).
 ```
 
-The completed main-term tail costs `O_{z,K}(√X)`. Partial summation (`s∫₀^∞ A_v(X) X^{−s−1} dX`, zero near 0) continues the series to `Re s>1/2` with only the pole at 1, whose residue is independent of z. The estimates are locally uniform in z. Thus the residual space upstairs consists of constants only. This argument uses the series themselves, not absence of poles in a determinant, where cancellation could matter.
+The completed main-term tail costs `O_{z,K}(√X)`. Partial summation (`K^(−s) s∫₀^∞ A_v(X) X^{−s−1} dX`, integrand zero near 0) continues the series to `Re s>1/2` with only the pole at 1, whose residue is independent of z. The estimates are locally uniform in z. Thus the residual space upstairs consists of constants only. This argument uses the series themselves, not absence of poles in a determinant, where cancellation could matter.
 
 A χ-function lifts to the χ-subspace upstairs with squared norm multiplied by `[Γ:H]`; the finite deck action is unitary and commutes with the Laplacian, so this is a reducing subspace. An eigenvector in `(0,1/4)` would therefore be cuspidal upstairs. For every integral γ the K-period integral vanishes; it is three times the M-period integral by automorphy under `Γ(M)`. Now §§1–2 exclude this eigenvector. The scalar continuous spectrum provides no spectrum below `1/4`, and the scalar zero space is constants. This proves the interface, with no numerical bounds needed in the descent.
 
@@ -80,6 +85,26 @@ A χ-function lifts to the χ-subspace upstairs with squared norm multiplied by 
 
 The character-space continuous Parseval term in [TTL Prop. 5.1 Steps 1 and 7](../../EXCEPTIONAL_TYPEI_LOGLOG.md#L217) has measure `dt/(4π)` summed over singular cusps, `s=1/2+it`. See [Young, *Explicit calculations with Eisenstein series*, §§3.1, 8.3, (8.6)–(8.7)](https://arxiv.org/pdf/1710.03624v2#page=21) for the formula for arbitrary nebentypus, [Humphries §2 pp. 4–5](https://arxiv.org/pdf/1609.06740v4#page=5) for its Fourier and multiplier conventions. Do not invoke [Duke–Friedlander–Iwaniec, *The subconvexity problem for Artin L-functions*, pp. 503–505, Prop. 4.1](https://www.math.ucla.edu/~wdduke/preprints/Subconvexity.pdf#page=15) alone: their §4 assumes primitive conductor equal to level `D≥3`; that restriction does not fit here, and a principal character requires removal of constants.
 
+**Derivation from the scalar formula.** Use [A. Södergren, *On the uniform equidistribution of closed horospheres in hyperbolic manifolds*, §§2.1, 4.1 pp. 15–17](https://arxiv.org/pdf/1103.3444v1#page=16) on the H-cover with `n=1` (his `A_k` sends the cusp to infinity, normalized cell length one, pp. 7–8). His (4.6)–(4.7) give scalar Parseval with `dt/(2π)` on `t>0` for the raw pairings, equivalently `dt/(4π)` on ℝ by (4.2), (4.5): the sum of their squares in modulus is even by the functional equation and unitarity, also for complex test functions.
+
+Here are the factors in passing to χ. Let `D=[Γ:H]`. Write `σ_α(z)=γ(w_α z)` for the width-normalized scaling at each Γ-cusp `α=γ∞`, and `r_α=K/w_α`. Its lifts `δα` are indexed by `δ∈H\Γ/Γ_α`, numbering `D/r_α` because the image of the stabilizer in `Γ/H` has order `r_α`. Scale upstairs by `δσ_α(r_α z)`. For singular α the classical series satisfies
+
+```
+E_α^χ(z,s) := ∑_{g∈Γ_α\Γ} χ̄(g) Im(σ_α⁻¹gz)^s
+            = r_α^s ∑_δ χ(δ) E_{H,δα}(z,s).
+```
+
+Split `g=δ⁻¹h` with `h∈H` modulo the stabilizer, initially at `Re s>1`, then continue. Since `E_{H,δα}(δz,s)=E_{H,α}(z,s)`, the upstairs pairings for a χ-test f are `χ(δ)⟨f,E_{H,α}⟩_H`, with the first argument linear. They vanish for nonsingular α by applying this to an element of `Γ_α` with nontrivial multiplier. For singular α this gives
+
+```
+D ⟨f,E_α^χ⟩_Γ = r_α^(s̄) (D/r_α) ⟨f,E_{H,α}⟩_H,
+∑_δ |⟨f,E_{H,δα}⟩_H|² = D |⟨f,E_α^χ⟩_Γ|²      (Re s=1/2).
+```
+
+Work first with smooth compactly supported tests and then by L² extension. The factor D cancels the norm change, so the measure is unchanged. The discrete part restricts orthogonally to the χ-subspace in each eigenspace. The constant projection for principal χ is separated; one can pair the uncentered compact test with all nonconstant terms.
+
+For `t≠0`, write the constant term at a singular cusp β of `∑ c_α E_α^χ` in normalized coordinates as `c_β y^s + b_β y^(1−s)`. The first coefficient follows at once from the lift formula and the scalar expansion (Södergren p. 16). At each lift `δβ`, the two coefficients are `χ(δ) r_β^s c_β` and `χ(δ) r_β^(1−s) b_β`; this follows by scaling the period average. Over nonsingular cusps both vanish by cancellation. Each vector of coefficients therefore gains the same squared-norm factor D upstairs. Scalar unitarity (4.5) gives `∑|b_β|²=∑|c_β|²`. There are equally many incoming and outgoing coordinates, so the scattering matrix for χ is unitary; in particular `∑_α |Φ^χ_{α∞}|²=1` in TTL Step 7, with no factor for cusp count. The point `t=0` is immaterial for this integral, not discarded from the discrete spectrum.
+
 **Sign convention.** The linear reflection `u(z)↦u(−z̄)` switches the Fourier signs while preserving **the same** χ, since it conjugates `g` to `[a,−b;−c,d]`. This is the existing [TTL2 correction](../../EXCEPTIONAL_TYPEI_LOGLOG2.md#L94) to [TTL Step 6](../../EXCEPTIONAL_TYPEI_LOGLOG.md#L243); likewise read the optional parenthesis at [HN line 1061](../../paper/es-typei-heegner-note.tex#L1061) with unchanged χ. [Drappeau Prop. 4.7 (4.24)–(4.25)](https://arxiv.org/pdf/1504.05549v4#page=14) already allows both signs separately. No bound changes.
 
-**Significance / screens.** The exclusion applies before averaging, at each specified `(m,d,q,χ)`, including the trivial character, and the same exclusion holds for every level attached to any fixed p. It removes the exceptional terms in [HN's variance calculation](../../paper/es-typei-heegner-note.tex#L972); this is not a lower bound for any divisor count. The density application averages over primes, and the spectral statement is insensitive to odd squares, near-squares, `8/131`, `8/241`, `105`, `4545` and the restricted-family failures at `409,2521,3361`. No 4-specific law, class selector or recovery of one p is supplied. Thus it cannot serve on its own as an ordinary-ES argument (F1–4, B2/B3/B6 in [FRONTIER](../../FRONTIER.md#L921)).
+**Significance / screens.** The exclusion applies before averaging, at each specified `(m,d,q,χ)`, including the trivial character, and the same exclusion holds for every level attached to any fixed p. It removes the exceptional terms in [HN's variance calculation](../../paper/es-typei-heegner-note.tex#L972); this is not a lower bound for any divisor count. The density application averages over primes. The spectral statement does not distinguish odd squares or near-squares (F1), `8/131,8/241` (F2), composites `105,4545` (F3) or restricted-family failures at `409,2521,3361` (F4). No 4-specific law, class selector or recovery of one p is supplied. Thus it cannot serve on its own as an ordinary-ES argument (B2/B3/B6 in [FRONTIER](../../FRONTIER.md#L921)).
