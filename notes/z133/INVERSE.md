@@ -4,9 +4,11 @@
 
 Result: Reverse a residual split of `5p+1` and refit the **first** denominator there. A signed divisor test on the reversed credit pays the other orientation’s isolated debt three, without retaining any denominator of that isolated vertex. For arbitrarily large fixed screens and arbitrarily many simultaneous splits, on the affine prime populations in §3 the needed extra divisors occur on a relative-density-one subset under quantitative Dickson; one payment can also be imposed under qualitative Dickson (§2). The WILD tests at all price-five labels fail first.
 
-Label: §1 PROVED elementary, using [z132 ISLAND](../z132/ISLAND.md) §§1–3 for the old minimum and isolation, [z127 WILD](../z127/WILD.md) §§2–2.1 for the comparison. §§2–3 CONDITIONAL on the specified affine prime-tuple inputs, plus Dirichlet, CRT, reciprocity, Mertens in fixed progressions and the standard Selberg upper-bound sieve.
+Extension (§§4–7): For a prime factor Q of the split retained in the paid direct denominator x, with debt three covered in the new credit, **Type I can do more than Type II**. Type II forces `m≥(80Q−7)/3`; Type I forces `Q≤(m+19)²/380−16/19` at `m≥5000`. Both bounds admit equality; at Type I equality, adding just `3Q` to the unpaid direct denominator pays from an unrestricted minimum. In particular this retains the factor Q and covers 3 with both integral slots changed. The new shift is not a reversed square lift. Conditional on Schinzel H this edge has infinitely many examples on the all-one branch with only `5p+1` active through price five and no NF1 payment at any of its negative labels.
 
-Scope: Each screen and list of split factors is fixed **before** the primes grow. Not a criterion proved for arbitrary residual inputs, not an exclusion of other ES payments or of longer HJ walks, not a prime-counting improvement for ES. No general B2 shortcut.
+Label: §1 PROVED elementary, using [z132 ISLAND](../z132/ISLAND.md) §§1–3 for the old minimum and isolation, [z127 WILD](../z127/WILD.md) §§2–2.1 for the comparison. §§2–3 CONDITIONAL on the specified affine prime-tuple inputs, plus Dirichlet, CRT, reciprocity, Mertens in fixed progressions and the standard Selberg upper-bound sieve. §§4–6 PROVED elementary (including reciprocity, examples checkable by trial division); §7 prime supply CONDITIONAL on Schinzel H and using CRT and the WILD comparison.
+
+Scope: In §§2–3 each screen and list of split factors is fixed **before** the primes grow. The pointwise bounds §§4–5 require the prescribed factor in x (not necessarily in the credit); no global optimum. Section 6’s sharp example is itself a special polynomial locus, not the general mechanism of §1. Not a criterion proved for arbitrary residual inputs, not an exclusion of other ES payments or of longer HJ walks, not a prime-counting improvement for ES. No general B2 shortcut.
 
 Review: none.
 
@@ -19,7 +21,7 @@ STATUS delta: none.
 |F1 odd squares|An odd factor `Q≡11 mod 20` of `5p+1` forces `(p/Q)=(−5/Q)=−1`, impossible at squares.|
 |F2 numerator eight|The changed level and split use 4, not 8. `131` is outside the domain; at `241`, `(5p+1)/6=201` does not have the required all-one support.|
 |F3 composite controls|The split identity is algebraic; the signs, locks and supply concern primes only. `105,4545` are not in the progression.|
-|F4 restricted|No universal ★, Type A or single-field claim. `409` has the wrong residue mod 5, and `(5p+1)/6` at `2521,3361` is respectively `2101=11·191`, `2801`; the extra credit test is not automatic.|
+|F4 restricted|No universal ★, Type A or single-field claim. `409` has the wrong residue mod 5, and `(5p+1)/6` at `2521,3361` is respectively `2101=11·191`, `2801` (prime by trial division); the extra credit test is not automatic. At `2521` neither split meets (9).|
 
 **Interface.** A fixed prime and one split first, then any qualifying divisors of the opposite credit; no averaging in this implication. Input and output have unrestricted minima at their respective levels. The middle reversed representation is a bookkeeping device, not a minimum. This evades [EIGHTH](../z132/EIGHTH.md) §1 and [HINGE](../z132/HINGE.md) §6 by releasing the second denominator and the old credit, not by solving the sharp retaining equation. B2 remains at the fixed-prime divisor test; it is controlled on the stated distribution family only. No near-square restriction on the algebra, no combining primes across levels, no thin-family-to-general inference. The polynomial condition (3) in [FIVE](../z132/FIVE.md) is not used.
 
@@ -101,3 +103,116 @@ For this fixed Q put `k=k_Q` and `G=G_Q` as in (2). For any fixed residue class 
 Explicitly the local counts are `ρ(r)=t+1_{r≡c mod k}`, with `ρ(r)<r` outside the finite set; CRT gives `ρ(d)` possible classes at squarefree d and remainder `O(ρ(d))`. In the standard Selberg bound take divisor support `≤X^.1`, sieve primes `≤X^δ` with `δ>0` sufficiently small in terms of the list. The total remainders with weights `3^ω(d)` cost `X^(.2+o(1))`. The Selberg denominator is bounded below by a constant times `∏(1−ρ(r)/r)^{-1}` over the sieve primes: in this product measure the expected log divisor is `∑ρ(r)log r/r≤(t+1)(δ log X+O(1))`, and Markov allows the support cut. Mertens in fixed classes gives the stated exponent. Taking `c=−3` now supplies §1 with `a=1,b=r`; the finitely many Q allow a union bound. There was no selection of p after a good r, and no changing p between payments. ∎
 
 This argument only obtains actual divisors as a typical property **within the selected tuple**; it cannot force them at a given member. The loss `1/φ(k)` and the lower-bound constants give no growing-Q conclusion by substituting `Q=Q(p)`. Nor is the least-price comparison an exclusion of an unrelated payment. The population may not be identified with the entire inverse-five residual.
+
+## 4. How large a factor can be kept? Type II
+
+Keep the residual of §1 and now assume **Q prime**. We allow a fresh direct denominator x and a new lift of debt one at any direct level `K=4x−p`, `0<K<p`. Write `x=F A V`, with coefficient F, root and gcd A, credit FA and uncredited V. Ask only that
+
+    Q|x,        3|FA.                                                 (7)
+
+In particular `3Q|x`. This does **not** insist on keeping `A=6Q` as in [SKEW §4](SKEW.md), which has the stronger necessary `m+9≥96Q+4`. Throughout §§4–6 use
+
+    5K=1+nQ,   x=QD,   D=(6m+n)/20,   n≡54 mod 60,    54≤n<6m.       (8)
+
+Indeed `5K−1=20x−6Qm>0` and `3|D`; the residues follow from `m≡11 mod 20`. The upper bound follows from `K<p`. The input debt three can be displayed on either side of the split; only §6 requires a particular side and proves minimality.
+
+**Type II bound.** Under (7), in Type II one necessarily has
+
+    m ≥ (80Q−7)/3,      equivalently   p ≥ (160Q²−14Q−1)/5.            (9)
+
+In fact `3|x` suffices in place of `3|FA`. Write `A+V=hK`, a positive multiple since `K|p+4FA²` and `4x≡p mod K`, `(K,4FA)=1`. If `Q|F`, then `D≥AV≥K−1`, giving strict inequality by (8). Otherwise by symmetry take `A=Qa`. We have
+
+    i=(5V−h)/Q ∈ ℤ,      5a=nh−i.
+
+For `i<0`, `h>Q`, so `D≥a>nQ/5`, enough. For `i=0`, `A=nQV` and `5p+1=nQ(20F V²−1)` give the forbidden divisor `n≡4 mod 5`. For `i>0`,
+
+    ai=i(nh−i)/5 ≥ 4(n−4)/5.
+
+To see this use concavity in i. The upper endpoint `nh−5` gives `nh−5` for the product. The lower endpoints for `h=1,2,3,≥4` are respectively `4,3,2,1` by `i≡−h mod 5`; all give the bound, with equality only at `h=1,i=4`. Now `6m=4F a(iQ+h)−n`. At `n>54` the displayed bound alone gives `6m>160Q−14`; at `n=54`, either `Fai≥41` (enough since `Q≥11`) or `F=1,h=1,i=4,a=10`. The latter gives equality.
+
+Conversely at equality take `A=10Q`, `V=(4Q+1)/5`, `F=h=1` in the symmetric description. Then `3|V` since `3m=80Q−7`, and interchanging A,V pays with credit containing three. Example: `Q=97511`, `m=2600291`, `p=304268370841` are primes, `p≡1 mod 840` (test trial divisors up to each square root). This shows equality in the **output** bound; no old-minimum or WILD inactivity claim at this example.
+
+## 5. Type I leaves a larger range
+
+At `m≥5000`, every Type I lift of debt one satisfying (7) has
+
+    Q ≤ (m+19)²/380−16/19.                                            (10)
+
+In particular the same upper bound holds for either type by (9). In I write
+
+    tK=4F A²+1,             t≡3 mod 4.
+
+Here t is not the lift quotient, which is `(V+pA)/K`. Necessarily `F≥11`: the congruence gives `(−F/K)=1` and `(F/K)=−1`; for odd primes `r|F`, `(r/p)=(−K/r)=(r/K)` by reciprocity and `p≡−K mod r`, also `(2/p)=(2/K)` if F is even since then `p≡−K mod 8`. Thus `(F/p)=−1` and the small primes through 7 are positive in all the stated Mordell classes.
+
+* If `Q|V`, `FA≤D`, giving `Q<(20 D²/11+5)/(3n)`.
+* If `Q|A`, put `A=Qa`. We have `t=5+jQ`, `j>0` since t is positive, `Q≥11`, `t≡3 mod 4`. Thus `4F a² Q=n+jK`, so `l=(j+5n)/Q=20F a²−jn` is a positive integer and `4F a²+n²=l K`. As n is even, `4|l`. Consequently `Q<(20D²/11+5n²)/(4n)`.
+
+Both bounds are strictly smaller than (10): `20D²/n=(6m+n)²/(20n)` decreases for `54≤n<6m`, so use its value at 54 and `5n/4<7.5m`. The resulting inequalities hold at `m≥5000` by expansion.
+
+The remaining case is `F=Qf`, again `t=5+jQ`, `j>0`. Thus
+
+    4f A²=n+jK,    j≡2 mod 4,    3|j,      f A V=D,
+    Q=(20D²/(f V²)−5n−j)/(jn).                                      (11)
+
+Here `3|j` uses `3|fA`, `3|n`, `3∤K`. If `n=54`, then `f V² j≥18`: immediate if `f≥3`, and otherwise `3|A` so `9|j`. Hence `Q<(6m+54)²/(20·54·18)`, strictly below (10). For `n≥114`, use `j≥6`, `f V²≥1` and the positivity of the numerator:
+
+    Q ≤ [(36m²−120)/n+12m+n−100]/120.
+
+The right side is strictly convex, and its maximum on `[114,6m]` for `m≥5000` is at 114, giving exactly (10). Equality requires `n=114, j=6, f=V=1`. ∎
+
+## 6. Equality pays at displacement 3Q
+
+Under the residual hypotheses, equality in (10) gives, with `B=(m+19)/10` an odd integer,
+
+    Q=(5B²−16)/19,       m=10B−19,       p=(6Qm−1)/5.                 (12)
+
+Assume `B≥1000`. Use the side with `d=6Q`, `G=(m+9)/20=(B−1)/2`, displayed debt three, full credit, old level `k=(54Q+1)/5`. The old and new direct denominators are
+
+    x_old=3Q(B−1)   →   x=3QB,     K=(114Q+1)/5=6B²−19.
+
+Now `F=Q,A=3B,V=1` give `4FA²+1=(5+6Q)K`. The Type I quotient `h=(1+pA)/K=5+6Q−3B` is positive. We obtain the genuine payment
+
+    4/p=1/(3QB)+1/(3pQBh)+1/(Qh).                                    (13)
+
+This follows also by multiplying by the common denominator. The old credit and new credit have gcd `3Q` and 3 is paid. Neither old integral denominator is kept: `Qh>x` and the p-slot changes from `5p x_old` to `p x h`. Here `n=114=6·19` is not six times a square, so the change does not merely select a different debt in (2).
+
+**Old minimum.** Put `D=3(B−1)`, `k=(54B²−169)/19`. A competing lift of debt `z=1,2` has `x_old=F A V=QD`, gcd A and root `A z`. If Type II, `k|V+A z²`, say `V+A z²=h k`. If `Q|F`, `V+A z²≤4D+1<k`. Otherwise `h≤(4x_old+1)/k<5B`, and modulo Q one has `h≡5V` if `Q|A`, or `h≡5A z²` if `Q|V`. These are equalities since the right sides are `≤20D<Q`. Thus `A z²=54Q V` or `V=54Q A z²`. Either forces `9|D` although `3∤B−1` since `3∤m`.
+
+In I write `t k=4F A² z²+1`. The same three cases as in §5 give
+
+    U L k=36 z²(B−1)²+C U,
+
+where `(U,L,C)` equals `(F(V/Q)²,t,1)` for `Q|V`, `((F/Q)V²,j,−54)` for `Q|F`, or `(FV²,l,54²)` for `Q|A`, using `j,l` from §5 with `n=54` and inserting `z²` with the square. In particular U and L are positive integers. Since `k−54²>2.79 B²`, `UL≤52`. Clearing 19 gives
+
+    |54UL−684z²| B² ≤ 5472B+2736+(169+19·54²)52.
+
+But the absolute coefficient on the left is at least 18 for `z=1,2`, impossible at `B≥1000`. Thus the old unrestricted minimum is three. This uses no simultaneous prime hypothesis.
+
+A finite example of (12) is `B=19619`, `Q=101290831`, `m=196171`, `p=23844388329721≡1 mod 840`; the last three numbers are prime (trial division through their square roots). **Here `8803|p+1` pays elsewhere**. Section 7 deals separately with this concern.
+
+## 7. WILD controls on the Type I edge
+
+Subject to Schinzel H there are infinitely many instances of §6, with `p≡1 mod 840`, where only `5p+1` is active through price five and no negative label at that shift admits an NF1 payment. This is a different supply from §§2–3: both Q and m are growing; we cannot prescribe arbitrary N.
+
+Put `P(B)=60B³−114B²−192B+361`, so `p=P(B)/19`. Ask that Q, m, p, all the eight shifts `(ap+b)/(a+b)` for S of §2 at `J=5`, and the four forms
+
+    B,    R=(3B−5)/76,    T=(20B²−3B−69)/2,    U=(30B²−57B−1)/38      (14)
+
+are prime. Indeed `(p+Q)/4=2RT`, `(p+m)/4=BU`. For irreducibility the quadratics have nonsquare discriminants (`320`, `5529`, `3369` before scaling). For the nine cubics `aP+19b` in the order
+
+    (1,0),(1,1),(1,2),(1,3),(1,4),(1,5),(2,1),(3,1),(4,1)
+
+respective primes at which they remain cubic with no root (check the residue classes) are
+
+    7,7,11,23,17,11,17,23,31.
+
+All polynomials have positive leading coefficients, and none are proportional by the coefficients. To see admissibility, prescribe the following local values of B at every prime through 36, to sufficiently high fixed precision:
+
+    prime    2  3  5  7 11 13 17 19 23 29 31
+    B        3  2  3  5  7  8  2  8  3  1  1
+
+Substitution gives unit values for the whole list at each place, including the displayed divisions (at 19, `5·8²−16=304` and `Q=16` locally; `3·8−5=19` and `30·8²−57·8−1=1463=19·77`). These also give `p≡1 mod 840` and `B≡3 mod 8`, so `m≡11 mod 20` and likewise Q. The prescription is only to sufficient precision, not an assertion that those central values are global integers. For example take precision exponent 10 at each listed prime; all coefficients in the progression parameter are then integral by expansion. The total degree is 36 and all further primes exceed 36 with all leading coefficients units. This proves admissibility, hence H supplies the primes.
+
+Just as in §2 only `5p+1` is active through price five. No other shift of price ≤5 can give NF1: even when p need not equal 1 modulo 16, at price 4 an odd divisor `f≡−p mod 16` has `f≡3 mod 4`, hence `(−4/f)=−1`. At Q and m, WILD leaves only the Type I test `X≡5Y` with `XY|(p+Q)/4` or `XY|(p+m)/4`, at that respective modulus. Modulo m the factors B and U give `19/10,−1/38`; no product with exponents in `{−1,0,1}` equals 5 in ℚ (the negative factor must be omitted). This excludes equality modulo all large m too. Modulo Q consider `2^e R^f T^g` with the same exponent range. The product RT equals `−1/40` modulo Q, and R is a nonconstant affine expression in B. For `f=g` one gets `2^e(−1/40)^g`, never 5. Otherwise equality would give a nonconstant power of R, exponent `±1,±2`, equal to a fixed nonzero rational modulo Q. In `ℚ[B]/(5B²−16)` neither R nor its square is rational (both have nonzero linear term after reduction), so clearing denominators gives a linear remainder `cB+d` with `c≠0`. It is nonzero and of size `<Q` for large B, impossible. This excludes every negative label as claimed. ∎
+
+The fixed-input opening in §§4–6 is the `Q|F` branch of (11). It changes type while retaining Q as a factor, even though no Type II payment with this factor and credit can exist at these sizes. Reaching equality is restrictive: the sharp input itself is a polynomial locus. No argument here forces an arbitrary residual split onto this locus, or supplies the divisor in (3) at that split.
