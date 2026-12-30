@@ -1,0 +1,103 @@
+# INVERSE — crossing the two orientations of the residual five
+
+## §0
+
+Result: Reverse a residual split of `5p+1` and refit the **first** denominator there. A signed divisor test on the reversed credit pays the other orientation’s isolated debt three, without retaining any denominator of that isolated vertex. For arbitrarily large fixed screens and arbitrarily many simultaneous splits, on the affine prime populations in §3 the needed extra divisors occur on a relative-density-one subset under quantitative Dickson; one payment can also be imposed under qualitative Dickson (§2). The WILD tests at all price-five labels fail first.
+
+Label: §1 PROVED elementary, using [z132 ISLAND](../z132/ISLAND.md) §§1–3 for the old minimum and isolation, [z127 WILD](../z127/WILD.md) §§2–2.1 for the comparison. §§2–3 CONDITIONAL on the specified affine prime-tuple inputs, plus Dirichlet, CRT, reciprocity, Mertens in fixed progressions and the standard Selberg upper-bound sieve.
+
+Scope: Each screen and list of split factors is fixed **before** the primes grow. Not a criterion proved for arbitrary residual inputs, not an exclusion of other ES payments or of longer HJ walks, not a prime-counting improvement for ES. No general B2 shortcut.
+
+Review: none.
+
+Triage: NULL (positive conditional partial transfer).
+
+STATUS delta: none.
+
+|Screen|Check|
+|---|---|
+|F1 odd squares|An odd factor `Q≡11 mod 20` of `5p+1` forces `(p/Q)=(−5/Q)=−1`, impossible at squares.|
+|F2 numerator eight|The changed level and split use 4, not 8. `131` is outside the domain; at `241`, `(5p+1)/6=201` does not have the required all-one support.|
+|F3 composite controls|The split identity is algebraic; the signs, locks and supply concern primes only. `105,4545` are not in the progression.|
+|F4 restricted|No universal ★, Type A or single-field claim. `409` has the wrong residue mod 5, and `(5p+1)/6` at `2521,3361` is respectively `2101=11·191`, `2801`; the extra credit test is not automatic.|
+
+**Interface.** A fixed prime and one split first, then any qualifying divisors of the opposite credit; no averaging in this implication. Input and output have unrestricted minima at their respective levels. The middle reversed representation is a bookkeeping device, not a minimum. This evades [EIGHTH](../z132/EIGHTH.md) §1 and [HINGE](../z132/HINGE.md) §6 by releasing the second denominator and the old credit, not by solving the sharp retaining equation. B2 remains at the fixed-prime divisor test; it is controlled on the stated distribution family only. No near-square restriction on the algebra, no combining primes across levels, no thin-family-to-general inference. The polynomial condition (3) in [FIVE](../z132/FIVE.md) is not used.
+
+## 1. The transfer at one prime
+
+Take a prime `p≡1,121,361 mod 840` with
+
+    5p+1=6 Q m,     Q,m≡11 mod 20,      all prime factors of Qm ≡1 mod 5.
+
+This is the all-one branch of WILD §2. Use `y=3` and the notation of FIVE §1 in **both** orientations. On the first side take
+
+    G₀=(Q+9)/20,   d₀=6m,   x₀=G₀d₀,   k₀=(54m+1)/5,    C₀=5x₀.
+
+Thus the Type II lift at `k₀` has root `3d₀`, gcd `d₀`, credit `x₀`, debt 3 and quotient 5. Under
+
+    9·10000 Q⁵ ≤ p                                                       (1)
+
+it attains the unrestricted minimum and is isolated even among debt ≤3 triples sharing a rational denominator (ISLAND §1 with `U=y=3`; `3∤Q`). No ES payment retains either integral denominator. The third is not integral, since `3∤G₀`. For the opposite orientation put
+
+    G=(m+9)/20,    x=6QG,       k=(54Q+1)/5=4x−p.                      (2)
+
+This k is direct: `6Q(m−9)>2`. The other quotient-five lift at x also has displayed debt three; **we make no minimality assumption here**.
+
+**Sufficient condition.** Suppose positive A,V satisfy
+
+    AV | x,       k | A+V,        3 | x/V.                              (3)
+
+Set `F=x/(AV)`, `h=(A+V)/k`. Then the Type II lift at k with coefficient F, root A, gcd A, uncredited factor V and credit `FA=x/V` pays:
+
+    4/p = 1/x + 1/(pFAh) + 1/(pFVh).                                  (4)
+
+Indeed `k|A+V` gives `k|p+4FA²` and direct subtraction gives (4). Thus 3 divides the new credit and the output has minimum one. This is a strict whole-debt transfer from the first side, not a shared-slot move from it. From the other displayed representation the first slot x is unchanged but the second `5px` must be released (FIVE §1 at `y=3`); x already admits payment there, not a strict minimum drop there. The divisibility in (3) concerns the actual factors, not the group they generate.
+
+Two ways to use (3):
+
+* `A=6Q`, `V=V₀:=k−6Q=(24Q+1)/5`, **if `V₀|G`**. Then `h=1`, `F=G/V₀`. Here `p≡−6Q≡1/4 mod V₀` since `5V₀=24Q+1`; conversely that congruence forces `V₀|G` when `(V₀,30Q)=1`. Thus V₀ consists of positive-symbol factors, consistent with the negative Q. At `Q≡1 mod 25`, `5|V₀` conflicts with `p≡1 mod 5`; §2 avoids this case.
+* `A=3a`, `V=b` where `ab|G`, `b/a≡−3 mod k`. Here `k≡2 mod 3`, `(G,k)=1` by primality and `k<p`; any factor set of G representing **all** unit classes by signed subproducts suffices. For example take `a=1`, b any prime divisor `≡−3 mod k`. Its sign is negative since `(b/p)=(−k/b)=(b/k)=(−3/k)=−1` for odd b. The shift is now `hp+b` of price `hb`, with `h=(3a+b)/k` not fixed. This is the flexible form used below.
+
+## 2. Checking the small congruence payment against WILD
+
+Fix `J≥5` and a modulus N. We construct a split as in §1 for infinitely many primes `p≡1 mod lcm(N,840)`, with `V₀|G`, subject to qualitative Dickson (simultaneous primes in every finite admissible list of nonproportional integral affine forms of positive slope). Both Q and m are prime. The **only** active primitive shift of price ≤J is `5p+1`; no [TRYHARD §2 NF1](../z113/TRYHARD.md) payment occurs at any such price, and none at either negative `3 mod 4` label Q or m at **any** price. These are comparison screens, not a ban on other ways to obtain the payment.
+
+Enlarge N to be divisible by 840 and by every integer through `4J`. Let `S={(a,b):a,b≥1,(a,b)=1,ab≤J,(a,b)≠(5,1)}`. Choose a cutoff B larger than all primes of N, `20J`, 101, and `10+|S|`. Choose a fixed prime Q larger than B and `100J` such that
+
+    Q≡3 mod 8,    Q≡11 mod 25,   Q≡1 mod ℓ for primes 3≤ℓ≤B, ℓ≠5.
+
+These compatible classes give `Q≡11 mod 20`, and V₀ has no prime divisor ≤B: it is odd, `≡3 mod 5`, and `5V₀≡25 mod ℓ` at other odd small primes. Also `(V₀,Q)=1`. Prescribe p in the following progression:
+
+* At all primes ≤B set p equal to 1 to high enough fixed precision to obtain the required class modulo N and keep `(ap+b)/(a+b)` a unit for every pair in S (include one digit beyond all denominator valuations). The quotient `(5p+1)/6` is a unit at each such prime, including 2 and 3 at enough precision. The form `(p+Q)/4` is a unit by the conditions on Q.
+* At Q prescribe `5p+1≡0 mod Q` but not modulo `Q²`. All the shifted forms for S are units there since `0<|5b−a|<Q`. So are p and `(p+Q)/4`.
+* At V₀ set `4p≡1 mod V₀`. For any prime divisor thereof, every `ap+b` for S is a unit by `a+4b≤5J`; the form `p+Q` reduces to `5/24` and `5p+1` to `9/4`, all units.
+
+Use the list of integral forms on this progression
+
+    p,   m=(5p+1)/(6Q),   (p+Q)/4,   (ap+b)/(a+b) for (a,b)∈S.        (5)
+
+They have distinct rational roots as functions of p. They are units at the prescribed primes, and elsewhere each forbids at most one class, fewer in total than the prime. Dickson supplies arbitrarily large simultaneous primes. Now `(5p+1)/6≡1 mod 20` gives `m≡11 mod 20`; the local condition at V₀ gives (3). This uses no polynomial input from FIVE, though the AP deliberately plants this particular payment.
+
+For all pairs in S, the whole shift has positive symbol at p and so do the factors of `a+b` since every prime through `2J` is positive at p. The remaining factor being prime, it too has positive symbol. On `5p+1=6Qm`, Q and m have negative symbol, but every divisor is 1, 2 or 3 modulo 5. An NF1 hit at price ≤J would need `f|ap+b` with `f≡−1 mod 4ab` since `p≡1 mod 4ab`; at coprime a,b this forces `(p/f)=(−ab/f)=−1` by reciprocity, impossible on S or at `(5,1)` by its divisor classes. Nonprimitive pairs reduce to primitive ones since f is prime to the common factor. WILD §2 gives just the negative labels `Q,2Q,3Q,6Q` and their m-analogues, none of length ≤3. Its §2.1 excludes NF1 at every such label except possibly Q for large m. At Q the only possible type is I, requiring
+
+    p+Q=4D X Y,    Q|Xp+Y,   i.e. X≡5Y mod Q.
+
+But `(p+Q)/4` is prime and is `−1/20 mod Q`. The only possible ratios X/Y modulo Q are `1,−1/20,−20`, none equal to 5 as `Q>101`. This finishes the screen. ∎
+
+## 3. No payment congruence in the input
+
+Fix N, J as above and an **odd** positive integer s. We choose s fixed primes `Q_i` and a fixed progression supporting the simultaneous affine prime list (6) below. Among the primes supplied by this list, **a relative-density-one subset** admits the §1 transfer simultaneously for **every** `Q=∏_{i∈I}Q_i` with `|I|` odd. There are `2^(s−1)` such transfers, between distinct old levels and distinct paid levels. No analogue of the V₀ progression condition, or primality of a factor of the opposite G, is imposed. The same WILD screens as in §2 hold at all these primes, with all the negative labels now allowed. The supply input here is **quantitative Dickson**: for any fixed admissible list of t nonproportional positive-slope integral affine forms the count of simultaneous primes in `(X,2X]` of the progression parameter is `≫ X/(log X)^t`, with constant allowed to depend on the list.
+
+Increase B in §2 to exceed `10+|S|+2^s`. Use the same classes to choose the `Q_i`, also requiring each `Q_i>100J ∏_{j<i} Q_j` and `Q_i≡1 mod Q_j` at earlier primes. Put `Z=∏ Q_i`, `𝒬={∏_{i∈I} Q_i:|I| odd}`. At primes through B use the same p prescriptions as in §2; at **each** `Q_i` use its prescription there. Do not prescribe p at any other prime. Take the list
+
+    p,  W=(5p+1)/(6Z),   (p+Q)/4 for Q∈𝒬,   (ap+b)/(a+b) for (a,b)∈S. (6)
+
+At primes through B the new forms are units: in particular `Q≡3 mod 8` and `Q≡1 mod ℓ` at odd primes through B. At `Q_i` the forms `p+Q` do not vanish: if `Q_i∤Q`, Q reduces to a product of earlier primes (or 1), so `5Q−1` is nonzero there by size. Otherwise it is immediate. The remaining admissibility and distinctness checks are as before. Thus, writing t for the list length, we have `≫X/(log X)^t` simultaneous prime arguments. At large arguments `W≡11 mod 20` is larger than Z. Every Q in 𝒬 gives the split `m=m_Q=ZW/Q` of §1, and all negative labels `3 mod 4` are these Q and their complements m. Hence §2's screens apply word for word, using primality only of `(p+Q)/4`, not Q or m, in the ratio obstruction. Formula (1) holds for all Q eventually. Both lists of levels are distinct by (2) and the analogous formula for `k₀`; the old levels exceed all the new ones eventually.
+
+For this fixed Q put `k=k_Q` and `G=G_Q` as in (2). For any fixed residue class c of units modulo k, the list (6) can be sieved for absence of primes `r≡c mod k` in G. Indeed G is another integral affine form on the progression (increase the initial 2,5 precision if needed), proportional to `p+k`. It has a different rational root from the t forms: `k>J`, and `k` cannot equal any member of 𝒬, by `10Q<k<11Q` and the growth of the `Q_i` (distinct subset products differ by a factor `>100J`). Exclude finitely many primes including all bad slopes and common-root primes. For every other r, primality of (6) excludes t distinct classes at primes up to a sufficiently small fixed power of X. Excluding the further root of G whenever `r≡c mod k` therefore costs an additional log exponent `1/φ(k)` by the Selberg upper sieve:
+
+    #{arguments with (6) prime but no such r|G} ≪ X/(log X)^(t+1/φ(k)).
+
+Explicitly the local counts are `ρ(r)=t+1_{r≡c mod k}`, with `ρ(r)<r` outside the finite set; CRT gives `ρ(d)` possible classes at squarefree d and remainder `O(ρ(d))`. In the standard Selberg bound take divisor support `≤X^.1`, sieve primes `≤X^δ` with `δ>0` sufficiently small in terms of the list. The total remainders with weights `3^ω(d)` cost `X^(.2+o(1))`. The Selberg denominator is bounded below by a constant times `∏(1−ρ(r)/r)^{-1}` over the sieve primes: in this product measure the expected log divisor is `∑ρ(r)log r/r≤(t+1)(δ log X+O(1))`, and Markov allows the support cut. Mertens in fixed classes gives the stated exponent. Taking `c=−3` now supplies §1 with `a=1,b=r`; the finitely many Q allow a union bound. There was no selection of p after a good r, and no changing p between payments. ∎
+
+This argument only obtains actual divisors as a typical property **within the selected tuple**; it cannot force them at a given member. The loss `1/φ(k)` and the lower-bound constants give no growing-Q conclusion by substituting `Q=Q(p)`. Nor is the least-price comparison an exclusion of an unrelated payment. The population may not be identified with the entire inverse-five residual.
