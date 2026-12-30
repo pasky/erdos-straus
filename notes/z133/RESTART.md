@@ -4,13 +4,15 @@
 
 Result: At every sufficiently large hard prime a chain of strict **whole** transfers can change from cofactor debts near p, through a minimum c over **both types with `x/G≤X^ξ`** on a level `k≍c²/(log p)^1980`, to a fresh [STABLE](STABLE.md) chain at `X=p^.05`. In particular the next level is below `k^.51`, not above k. The number of earlier tall steps can grow like `log log p`; an arbitrary fixed number of them can each have a fixed power ratio. Separately, with X a sufficiently large fixed power of `log p`, the same construction takes arbitrarily many fixed **polylog-factor** whole drops at tall debts, one jump to the polylogarithmic guarded minimum and one more strict drop to an **unrestricted** minimum (§6).
 
-Label: PROVED relative to the indicated results of [HOP](HOP.md) §§1–2 at `05aa09888`, [STABLE](STABLE.md) §§1–4,8–9 at `dab8415db` for the power branch (including the uniform reciprocal estimate and backward viability; additionally §§10–12 for its optional variant), [CUSP](CUSP.md) §8 at `454ed1ff6` only for the alternate ending in §5, [CHARGE](../z129/CHARGE.md) §3, and their applicable inputs; also Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed, deduction not formalized), the classical GRH prime-character estimate, PNT, Mertens, the fixed-dimensional lower fundamental lemma, CRT, reciprocity and Erdős–Turán. No numerical onset or priority claim. Partner pins provisional.
+Label: PROVED relative to [HOP](HOP.md) §§1–2 with §6's `Cγ>100` at `2e0e6fdf4`, [STABLE](STABLE.md) §§1–4,8–9 at `e18693398` for the power branch (including van der Corput differencing and the second-derivative test for its fixed-length version, §8's Vinogradov mean-value argument for the uniform reciprocal estimate, and backward viability; additionally §§10–12 for its optional variant), [CUSP](CUSP.md) §8 at `54e594316` only for the alternate ending in §5, [CHARGE](../z129/CHARGE.md) §3, and their applicable inputs; also Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed, deduction not formalized), the classical GRH prime-character estimate and least-nonresidue bound (Ankeny), PNT, Mertens, the fixed-dimensional lower fundamental lemma, CRT, reciprocity and Erdős–Turán. No numerical onset or priority claim. Sibling and review links resolve on integration.
 
 Scope: All debts are actual, only the specified ones minimize. The large ones are **not** the small-power arrivals of STABLE. No rule from an arbitrary input, no iteration of the reset below the tall range, no forced final payment or ES. The polylogarithmic branch does not put several fixed power ratios before a polylogarithmic endpoint.
 
-Review: none.
+Review: Independent hostile cross-lab Opus [A](../../data/z133/xreview/REVIEW_RESTART_OPUS.md) `207f82e9e` and [B](../../data/z133/xreview/REVIEW_RESTART_OPUSB.md) `ffd6cf01a`, both **ACCEPT-WITH-FIXES** at `5928746c6`. Both checked §§1–7 by hand, including the guard, inverse multiplicities, §5 exponent and sieve budgets and STABLE interface, §6 prime, cosine and lock arguments. A replayed 77 guarded minima, two short chains with five bridge values each and six unrestricted endpoint examples. B replayed the identities (including a `g|y` endpoint), not size bounds. No independent reproof of the external inputs, HOP §2, STABLE §8.1 or its full backward recursion; the optional §§10–12 ending was checked at most for compatibility of the deletion bound. No asymptotic-scale or priority check.
 
-Triage: NULL (prescribed-prime partial transfer).
+The reviews used HOP `05aa09888` and STABLE `dab8415db`. STABLE §§1–4's repaired recursion was separately reviewed at `85b81ec76` and §§8–9 at `88a5d4474` (see its §0); `dab8415db` itself was not re-audited in full. The CUSP handoff added at `23162f920`, the updated sibling pins and these fixes were not separately re-audited here.
+
+Triage: NULL (prescribed-prime whole-transfer chain through a guarded reset).
 
 STATUS delta: none.
 
@@ -59,7 +61,7 @@ where the q's and `k(c)` are levels; for r=1 take just `q₀,q₁` before `k(c)`
 for primes `Q≍L²⁰, l≍L^2000`. In particular `b_i≍p/(Q Z_i)`, `b_*≍p/(Q U)`. At the q-levels these are deliberately **long**, nonminimizing lifts. The number c at `k(c)` is the minimum over both types, all credits and lifts with `x/G≤X^ξ`, for an absolute `ξ>0`; its displayed gcd is Q. This includes all full-credit lifts with gcd through that bound. The minimum need not persist for larger complements. The last displayed third term is nonintegral.
 
 * At `X=p^.05`, **continue** (1) with all R strict whole steps of STABLE §9 at `a=.05`, for any allowed R, with the same freedoms of type, g and root and the same lower bounds for branching there. Instead of that note's launch minimum, use the actual c of (1). There are at least `(K₀/B₀) exp(−L^.05)` distinct next levels `K₀<k′≤2K₀`, using STABLE notation in §5. In particular `k′<k(c)^.51` and the subsequent exponents start again at `.05`, notwithstanding the much larger preceding level. There is also a compatible last-step variant using STABLE §§10–12 if one uses their shorter length and their viability proof instead (§5).
-* At `X=L^A`, **continue** instead to a different unrestricted II minimum y at exact credit c, with `y/c≤2 exp(−.001J)`, `J=⌊w/(100 log w)⌋`. Even after fixing the preceding levels and a new complementary label one may prescribe any class of y modulo `D≤exp(.001J)` coprime to that label.
+* At `X=L^A`, **continue** instead to a different unrestricted II minimum y at exact credit c, with `y/c≤2 exp(−.001J)`, `J=⌊w/(100 log w)⌋`. Even after fixing the preceding levels and the new complementary label `n=4c−1`, one may prescribe any class of y modulo `D≤exp(.001J)` with `(D,n)=1`.
 
 ## 2. A moving congruence at the reset
 
@@ -72,7 +74,7 @@ For the polylog branch fix J distinct primes in `(w²⁰,2w²⁰]` and denote th
 
 Indeed the first line's progression has modulus `24Q²`. At `ℓ₀` delete one class, and at each prime of S at most one class, using the GRH progression estimate and a union bound (even if `ℓ₀|S`): relative main loss at most `1/(ℓ₀−1)+O(J/w²⁰)` when S is present. The summed errors are negligible. Thus `m≡1 mod Q`, `m≡1 mod 3` and m is odd. Also `χ_p(m)=−1` since `Qm≡1 mod p`. In particular m is not square. We have `(-Q/l)=(l/Q)=1` by reciprocity and (3).
 
-Fix one progression for c modulo `N=32l² f` as follows:
+Require `Q|c` throughout. Separately fix one progression for c modulo `N=32l² f` as follows (N omits Q because `Q|B₀` in §5 and `Qg|c` in §6):
 
     c≡1 mod 32,       1+Q c²≡0 mod l f.                            (4)
 
@@ -80,13 +82,13 @@ At f choose a root avoiding `4c≡1`; at l lift the chosen root to one class mod
 
     x(c)=(p+k(c))/4=Q W(c),       W(c)=(m+c²)/(4j).                  (5)
 
-Here W is integral, odd, a unit at l, and a unit at f because `f|k(c)`. Also `k(c)<p` by size. We require `Q|c`, so `Q∤W` by (3). The full-credit II lift with `d=Q` has debt exactly c. The final term `c²/(p W j)` cannot be a unit fraction because `Q∤p W j`.
+Here W is integral, odd, a unit at l, and a unit at f because `f|k(c)`. Also `k(c)<p` by size. Since `Q|c`, we have `Q∤W` by (3). The full-credit II lift with `d=Q` has debt exactly c. The final term `c²/(p W j)` cannot be a unit fraction because `Q∤p W j`.
 
 **Guard.** Suppose `W(c)` has no prime divisor through `X^ξ` with `Q≤X^ξ`. Then `dv=x/G≤X^ξ` implies `dv|Q`. At f every such `dv` is square and `−p` is not, excluding I. In II any competitor at debt `z<c` satisfies
 
     a′=(v+d z²)/k(c) ∈ [1,2j],        (z/c)²=a′ Q/(j d)+(a′−vj)/(j d c²).
 
-If `a′=vj`, then `z²=v Q c²/d≥c²`. Otherwise fix `v,d,a′`. All slopes `z/c` are positive and, if any occurs, the leading square `a′Q/(jd)≥1/j` bounds its distance from zero for large X. More precisely the slopes are within `O((Q+2)√j/X²)` of the common positive square root. Distinct c give distinct slopes since the nonzero error term is proportional to `1/c²`, and they are spaced by at least `1/(4X²)`. Thus this costs `O((Q+2)√j+1)` per test, which suffices. Hence it is enough to remove `L^{O(1)}` c in all, **before** imposing any previous history. No claim is made for a divisor of W entering `dv`.
+If `a′=vj`, then `z²=v Q c²/d≥c²`. Otherwise fix `v,d,a′`. All slopes `z/c` are positive and, if any occurs, the leading square `a′Q/(jd)≥1/j` bounds its distance from zero for large X. More precisely the slopes are within `O((Q+2)√j/X²)` of the common positive square root. Distinct c give distinct slopes since the nonzero error term is proportional to `1/c²`, and they are spaced by at least `1/(4X²)`. Thus this costs `O((Q+2)√j+1)` per test, which suffices. There are `O(j)` tests, so it is enough to remove `O(Q j^{3/2})=L^{O(1)}` c in all, **before** imposing any previous history. No claim is made for a divisor of W entering `dv`.
 
 ## 3. The high part and the actual multiplicities
 
@@ -116,7 +118,7 @@ There are `q−O(1)` choices. Choose a prime E in (2) with
 
     E≡(m+v₀²)/(4j s) mod q,     (−m/E)=1.                         (9)
 
-There are `≫ U/(q L)` choices per digit. The quadratic twist is nonprincipal and cannot be cancelled by a character modulo q since `q∤m`, m is odd nonsquare and the conductor has log `O(L)`; `U/q≫√U L²` by the sizes and C. One can omit `E|16m+1`. Impose
+There are `≫ U/(q L)` choices per digit. The quadratic twist `(−m/·)` is nonprincipal since `−m<0`; its conductor divides `4m`, coprime to q by `q∤m`, so no character modulo q cancels it. Its conductor has log `O(L)` and `U/q≫√U L²` by the sizes and C. One can omit `E|16m+1`. Impose
 
     c≡v₀ mod q,     m+c²≡0 mod E,                                 (10)
 
@@ -130,7 +132,7 @@ Use STABLE (1),(15) with `a=.05` and its banks of §9; in particular `n₀=⌈L^
 
     η=a⁶/10⁶,    K₀=X p^(−η²),      ξ₀=η/s₀′,
 
-where `s₀′` is STABLE's fixed sieve parameter taken sufficiently large, also for dimension five below. Take `ξ=ξ₀` in the guard (any smaller fixed ξ also works). For each progression of §§2,4 count
+where `s₀′=s` is the **same** fixed sieve parameter in all of STABLE, enlarged once throughout to suffice also for dimension five below. In particular `ξ₀=ρ₀` in STABLE's notation; a separate larger `s₀′` would not give the requisite roughness. Take `ξ=ξ₀` in the guard (any smaller fixed ξ also works). For each progression of §§2,4 count
 
     c=B₀ n ∈ (X,2X],    K₀<k′=4B₀ n V−p≤2K₀,
     n,V,k′,W(c) free of primes ≤p^ξ₀.                             (11)
@@ -139,7 +141,7 @@ The c prescriptions (4),(10) give one **unit** class of n modulo `H′=N q E`, p
 
     ≫ K₀/(B₀ H′ L⁵).                                               (12)
 
-Here is the analytic and sieve budget. Use STABLE (6) with `q` there replaced by `H′`, B by `B₀`, and width `e=a−log H′/L≥.98a`. The proof of (6) in §§8.1–2 uses the size of this progression (not its primality or roughness), with parameter `η′=e⁶/10⁶≥.88η`. In particular on an additional n-class modulo `A′` coprime to `H′` and one V-class modulo `D′`, both moduli at most `p^(.5η)`, the count is
+Here is the analytic and sieve budget. Use STABLE (6) with `q` there replaced by `H′`, B by `B₀`, and width `e=a−log H′/L≥.98a`. This modified width is only for (12); the subsequent STABLE schedule (15) is unchanged. The proof of (6) in §§8.1–2 uses the size of this progression (not its primality or roughness), with parameter `η′=e⁶/10⁶≥.88η`. In particular on an additional n-class modulo `A′` coprime to `H′` and one V-class modulo `D′`, both moduli at most `p^(.5η)`, the count is
 
     K₀ log 2/(4B₀ H′ A′ D′) + O((X/(B₀ H′ A′)) p^(−18η′)).
 
@@ -151,7 +153,7 @@ Sum (12) by §§3–4. Since N is polylogarithmic, even after dividing by the in
 
     (K₀/B₀) exp(−O(w²))                                            (13)
 
-states `(k′,c,V)` of (11). There is at most one V per c by the interval length. The `L^{O(1)}` exceptional c from §2 are negligible. The normalized deletion of states at STABLE §9 index zero is `≤exp(−.5n₀)` by its backward proof; the same bound holds if using its §§10–12 additional last-stage thinning under their extra length condition. This is negligible in (13). A fixed k′ has `nV=(p+k′)/(4B₀)` rough with `≤1/ξ₀` prime factors, hence at most `2^{1/ξ₀}` choices of n. Thus the distinct-level bound of §1 follows. Each retained state already has the full adaptive continuation proved there: c replaces only the launching **debt**, not any later credit condition. The levels after the reset lie far below `k(c)` and above `q_r` by STABLE's sizes. The optional last-step variant makes only the assertions of STABLE §§10–12 under their own hypotheses; we do not need to use it for the reset. This proves the power branch.
+states `(k′,c,V)` of (11). There is at most one V per c by the interval length. The `L^{O(1)}` exceptional c from §2 are negligible. The normalized deletion of states at STABLE §9 index zero is `≤exp(−.5n₀)` by its backward proof; the same bound holds if using its §§10–12 additional last-stage thinning under their extra length condition. The bound is relative to the whole stage-zero space: `U₀ K₀/B₀≤exp(−.5L^.1) K₀/B₀=o((13))` since `w²=o(L^.1)`. A fixed k′ has `nV=(p+k′)/(4B₀)` rough with `≤1/ξ₀` prime factors, hence at most `2^{1/ξ₀}` choices of n. Thus the distinct-level bound of §1 follows. Each retained state already has the full adaptive continuation proved there: c replaces only the launching **debt**, not any later credit condition. The levels after the reset lie far below `k(c)` and above `q_r` by STABLE's sizes. The optional last-step variant makes only the assertions of STABLE §§10–12 under their own hypotheses; we do not need to use it for the reset. This proves the power branch.
 
 **Alternative CUSP ending.** Instead of STABLE §§10–12 one can use [CUSP](CUSP.md) §8 with `R≥1`, `e_R≥L^−.005` and a fixed sequence of types for the R STABLE steps. Use (13) after deletion, keeping one actual history per state. It supplies at least the initial count `(K₀/B₀) exp(−L^.05)` in CUSP §8.2. For `0≤i<R−1` use the full threshold `K_{i+1}/(B_{i+1}K_i L⁴)` and divide at each step by at most `exp(L^.04)` for repeated states, exactly as there. Thus `R=O(log w)`, `log B_i≤L^.12` give at least `K_{R−1} exp(−L^.13)` states at `R−1`. This is CUSP (18) with all roughness and root freedoms at that state intact. Now use CUSP (16)–(19) and §§8.3–4 as written, replacing only the **launch** by (1). In particular choose the last representative `b_R` there without STABLE's last bank condition. At `≥K_R^{1−o(1)}` distinct terminal levels in `(K_R,2K_R]` the extra whole move from `b_R` attains the minimum over both types with `x/G≤X_R p^(10^−12)` at scale `K_R 2^{−(1+o(1))L^.80}`. This is a population conclusion, not an extra adaptive choice at each history.
 
@@ -179,7 +181,7 @@ where `z_t` is a fixed root at t and the inverse is taken mod t. The inverse pos
 
 Indeed the normalized arc for the actual representative `(y−v)/D` has length `X exp(−.001J)/(D n)≫exp(−.002J)` inside the circle when `0≤v<D`. The large prime `a′` exceeds D, so the coprimality condition is exactly `(D,n)=1`.
 
-At the direct level `K=(p+4g(c/g)² y²)/n` take `G=g,u=(c/g)y`. By `4c≡1 mod n` this is integral, `K∼p/n` and `K≡3 mod 4`. We have `x_K=c V`, `n V=p+(c/g)y²`, so `(V,y)=1` and the exact credit and debt are c and y. Hence the last move is whole. All parameters except K, `x_K,V` are polylogarithmic here and g is squarefree; both left sides of [CHARGE](../z129/CHARGE.md) §3 (2) are `p^o(1)` versus `K=p^{1−o(1)}`. This gives the unrestricted minimum. This level is distinct from the opening by `n≫P` and from all the small levels by size. This proves §1.
+At the direct level `K=(p+4g(c/g)² y²)/n` take `G=g,u=(c/g)y`. By `4c≡1 mod n` this is integral, `K∼p/n` and `K≡3 mod 4`. We have `x_K=c V`, `n V=p+(c/g)y²`, so `(V,y)=1` and the exact credit and debt are c and y. Hence the last move is whole. All parameters except K, `x_K,V` are polylogarithmic here and g is squarefree; both left sides of [CHARGE](../z129/CHARGE.md) §3 (2) are `p^o(1)` versus `K=p^{1−o(1)}`. This gives the unrestricted minimum. In CHARGE's notation `D=c/g`; its equality case makes every minimizing credit a multiple of c, so the move stays whole without any uniqueness assumption. This level is distinct from the opening by `n≫P` and from all the small levels by size. This proves §1.
 
 ## 7. The bill for repeating or paying
 
