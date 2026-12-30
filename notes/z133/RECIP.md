@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: After inserting an extra split prime m in the small part of a label, a reciprocal moment confines failure of the *pooled* root estimates to lists of `Q^{o(1)}` translations mod q on average. The lists use the roots mod m but do **not** test any root mod q. Avoidance by the actual roots is open.
+Result: An extra split prime m in each label confines failure of the *pooled* root tests to lists of `Q^{o(1)}` translations mod q on average. A signed reciprocal moment on smooth moduli with shortened index `|t|≤Q M^−.5` and **no q-root** would remove the lists and give a fixed-length chain; this saving is open.
 
-Label: PROVED (list size and transfer §§1–3, elementary CRT, Fourier orthogonality and Erdős–Turán); Assessment on progress toward ES.
+Label: PROVED (§§1–4, list bound and conditional transfers; CRT, Fourier orthogonality, Erdős–Turán, Gauss sums, PNT, §1 lock rel. z129 CHARGE §3). §5 CONDITIONAL on (SD) or (RL) for the modified dyads and the other inputs of z132 SMOOTH and QUADRATIC §§0, including Dirichlet GRH (external Lean verification reported, unrefereed), z131 INTERSECT (9) and SIDESTEP (4) via Hughes arXiv:2612.15815v1 proof internals (unrefereed); the sign statement in §4 uses that GRH. Assessment for the spectral implications.
 
-Scope: Prescribed sufficiently large p, not varying p or averaging over alternative discriminants. A quantitative first-extra-prime estimate **off explicit lists** on a modified label family. No bound proved on the number of q with the actual translating root on the list. This does not prove (A), (B), a new descent or ES. No adoption of any GLN clause or priority claim.
+Scope: Prescribed sufficiently large p, not varying p or averaging over alternative discriminants. A quantitative first-extra-prime estimate **off explicit lists** on a modified label family. No bound proved on the number of q with the actual translating root on the list. This does not prove (A), (B), an unconditional new descent, or ES. No adoption of any GLN clause or priority claim.
 
 Review: none.
 
@@ -80,3 +80,84 @@ Use the same g and lists in §2. For `W=P,PU` or a crowded lcm, take `y` through
 Indeed `δ_m<1` in this range, so for each y and q even a failed test costs `O(M)` on counting all orientations. There are `≤T` choices of y. This uses the actual root before any model replacement. For the comparison between `PU` and P, keep the same mask on m,q. The main terms in (7) are in ratio `Λ(U)` identically, even for marked primes shared with K. At `Q M≍_r XS/P`, `W≤T`, `K≤T`, the absolute error is `≪X T^−98`, smaller than `exp(−w^.99) X Λ(W)/(E L φ(K) log M)` for nonzero density. This applies to one extra medium prime or the entire allowed product of them. There is no claim of an individual estimate for each m.
 
 For a crowd, at fixed `(c,q)` at most `log F_g(c)/log Y ≪ exp(.8w^.98)` choices of the new m can occur. Thus one may group the tags by the same m before counting high multiplicities; passage from support on `(c,q,m)` to support on c loses only `exp(O(w^.98))` since there are also `O(1)` choices of q. At this stage no analytic statement about forward supply of the modified labels or about a full induction is used.
+
+## 4. A dual sum with no q-root, even without prime detection
+
+One can go further than (2). The following signed estimate (SD) on *smooth moduli* would imply (RL) for all needed dyads at once. There is a genuine shortening of the new index t, not sufficient by itself. There is also a cost: the new modulus is roughly squared, with a special divisor condition. No estimate (SD) is proved.
+
+For this variant shorten the medium range to `η=2w^−.02` in SMOOTH, end its last block at `1−η`, and in §§1–3 take `T=exp(L exp(−1.9 w^.98))`, leaving Y unchanged. This still absorbs all the m-free products `A,K` there. Use only dyads `(M,2M]` contained in `(Y,Y²]` such that
+
+    .80 ≤ {log X/log M} ≤ .84.                                                (8)
+
+There is positive bounded harmonic mass in these dyads: on writing `u=log X/log M`, `d log log M=−du/u`, the continuous subbands cover `.04 log 2+o(1)` in absolute log-log length, by summing over periods. Dyadic boundaries cost `O((log X)/(log Y)²)=o(1)`. For either one splitting sign or two independent splitting signs the prime harmonic estimate on every dyad is the corresponding `1/2` or `1/4` times the full prime harmonic mass to relative `o(1)` by Dirichlet GRH as in SMOOTH §4 (twists of conductor `p^{O(1)}`, lower endpoint Y). This sign statement is only needed for forward supply in §5.
+
+Use only Q satisfying `X/T ≤ MQ ≤ XT`. This contains the dyads of §1 for every fixed length. Since `log T=o(log M)` and `k=⌈log Q/log M⌉`,
+
+    M^.14 ≤ M^k/Q ≤ M^.22,     k log T + k log k = o(log M).                   (9)
+
+Indeed `log Q/log M=log X/log M−1+o(1)`, and `k≪exp(.8w^.98)`. Lists in (RL) now take the union over **just these** M. One can use the proof below also for an individual dyad of the earlier labels when there is a free prime m in that dyad, (9) holds and T bounds the costs needed in (4).
+
+**Dual test (SD).** Use §2's `A,K,y,v,h` and any prefix I of one dyad as above. Write ε as k plus signs followed by k minus signs. Sum over ordered `2k` **distinct primes** mⱼ in I, and put
+
+    N = ∏ mⱼ,      H = ∑ εⱼ N/mⱼ.
+
+For that tuple sum over signed divisors `t|H` such that `q=H/t` is in the positive Q-dyad, `mⱼ q≡v (K)` for every j, and `q` has no prime divisor `≤Z₀=X^{1/w²}`. An alternative test is to require q prime instead of rough. Finally ξ runs modulo AN through `ξ≡y (A), ξ²≡−4pg (N)`. For some fixed `δ>0`, ask for
+
+    Re ∑_{tuples} ∑_t q ∑_ξ e_{A N}(h t ξ)  ≪ Q M^{2k−δ}.                      (SD)
+
+Uniform constants are meant for the dyads above and all the indicated tests at a prescribed prime. No lower bound is requested. The real part is actually redundant by interchanging the halves. Every summand has
+
+    0<|t| ≤ 2k (2M)^{2k}/(MQ) ≤ Q M^−.5,      (t,N)=1.                        (10)
+
+Indeed `H≡εⱼ N/mⱼ ≠0 mod mⱼ`, and (9) absorbs `2k 4^k`. Even `|ht|≪Q M^−.49`. There is **no** test of splitting or location of a root at q. The bound without saving, `Q M^{2k+o(1)}`, follows term by term: H has size at most `Q^{O(1)}`, hence at most `O(w²)` prime factors above `Z₀` with multiplicity; each q is a product of some of these. In particular there are at most `exp(O(w²))` possible q, not `Q/M^.5` free t-values.
+
+**Proof of sufficiency.** Take the nonnegative moment of §2 on this I, summed over all z mod q and **all** the indicated rough q (or just primes in the alternative test). They are units at all m and at `A,h`. The rational diagonals cost at most `O(Q²4^k k! (2M)^k) ≤ Q M^{2k−.14+o(1)}`. On any non-diagonal (5), q divides the nonzero cleared numerator; the same rough-divisor estimate as in (10) applies. Thus tuples with any repeated prime cost `≤Q M^{2k−1+o(1)}`, by choosing the repeated positions and paying `4^k` for orientations.
+
+On distinct tuples (5) says exactly `H=tq`. Multiplying the last two factors in (4) with signs ε, the exponent at A becomes `h y t overline N` mod A because `∑ εⱼ overline{mⱼ}≡H overline N`. At mⱼ it becomes `h rⱼ t overline{A(N/mⱼ)}` since `t q≡εⱼ N/mⱼ`. These are precisely the CRT projections in `e_{A N}(h t ξ)` with `ξ≡rⱼ (mⱼ)`. Orthogonality in z has contributed q. Hence the remaining moment is **exactly** the sum in (SD).
+
+For some `δ′>0` this bounds the moment by `O(Q M^{2k−δ′})`. It suffices to bound it at `O(T^{262})` prefixes for each choice of parameters, on a mesh of `⌈M/T^{262}⌉` integers in I. At a listed z there is a mesh prefix with size `≥M T^−260/2`, since the coefficients are bounded by 2. Thus for all these dyads together the total list size over **prime q** is at most
+
+    ≪ Q M_min^{−δ′/2} ≪ Q T^−120,
+
+where `M_min≥Y` is the smallest included M: the Markov and union costs `O(L) T^{530}(2T^260)^{2k}` per dyad are `M^{o(1)}` by (9). This proves (RL) for this selection of M even if every listed translation is a true root. ∎
+
+### 4.1 Salié form and the scale of the missing estimate
+
+The inner sum in (SD) is
+
+    e_A(h t y overline N) · τ_N/N · ∑_{d mod N}* χ_N(d) e_N(4pg d − β² overline{4d}),
+    β ≡ h t overline A (N),     χ_N=(·/N),     τ_N=∑_{x mod N} e_N(x²).             (11)
+
+Indeed impose `r²+4pg≡0 (N)` by additive orthogonality and complete the square. Nonunit d vanish since β is a unit; CRT and the odd-prime Gauss identity give the displayed factor (`|τ_N|=√N`). This is the finite metaplectic Kloosterman kernel. It is not a trace formula for the outer weight. Already at `A=1` the square-product scale of the Bessel argument, up to constants, is
+
+    √(pg) h |t|/N = √(pg) h |∑ εⱼ/mⱼ| /q ≤ 2k √(pg) h/(M Q).
+
+Thus (10) shortens the reciprocal index, but the upper scale available without more cancellation is still `Q^{9+o(1)}`. Moreover the prime factors of N carry the signed reciprocal condition `H=t q`; this is not a smooth test solely of N, or of t and N. Taking the absolute local Salié bound `≤2^{2k}` after normalization gives just the no-saving estimate following (10). In particular the last conjunct of `ramanujan_selberg` at [GLN Challenge.lean:37630–32](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632) and the standard and pair RH clauses at lines 37634–37 are not estimates of this weighted sum. I have no bridge via Kuznetsov, a functional equation or GLN. Compare [z132 GLN](../z132/GLN.md) §3 and [POINTWISE_TYPEII_SPECTRAL](../../POINTWISE_TYPEII_SPECTRAL.md) §4; the latter's shell concerns actual payment and is a separate problem.
+
+**Why a generic bound for arbitrary pairs of local roots won't do (PROVED rel. PNT).** Keep even the actual *set* of split primes in M but put the two artificial roots `±1` on each. Suppose there are `B≫M/log M` of these primes (true relative to the sign input above). Take `I` the dyad, `A=K=h=1`. At every prime q the z=1 term of the moment has inner sum
+
+    ∑_{m split} e(1/(qm)) (1+e_m(−2 overline q)).
+
+The second part, ignoring the factor `1+O(1/(QM))` in front, has square sum `≪ Q B + B² (Q/M² + M²)` over all integers q in the dyad, extending each term by zero at nonunits. Indeed on a full period at distinct m,m′ the off-diagonal sum is 1 by the two Ramanujan sums, with remainder `O(M²)`. Thus on `≫Q/log Q` primes the whole inner sum has absolute value `≥B/2`. This single translation contributes `≥ Q M^{2k−o(1)}` to the moment by (9); both discarded parts are negligible. Consequently (SD) fails in this coherent model, even using rough q. It is not an example at the actual roots. At the actual signs any *one* given small rational `a/b`, with `|a|,|b|≤p`, `b≠0`, is a root at only `O(L/log M)` m by the size of `a²+4pg b²>0`. That eliminates the displayed resonance, not arbitrary additive correlations.
+
+## 5. Handoff to a fixed-length chain
+
+**Conditional implication.** Use SMOOTH §1's theorem with its banks, quantifiers (any fixed length `r≥3`, onset not evaluated) and conclusion, but replace (Q) by (SD) of §4 for each needed `g|D` at p. The other analytic inputs of SMOOTH §0 and QUADRATIC §0 are still assumed, including their adaptations of Hughes' unrefereed arguments. The same chain follows. In fact (RL) for this selection of M suffices. Here are the changes to the earlier proofs; this is a deduction relative to those inputs, not an independent verification. `k` in §4 is not their direct level, and the H of the dual sum is not the first debt. Below return to their notation except for the anchor m.
+
+1. **Launch and quotas.** Use `η=2w^−.02` and the resulting block width `h=(1−η)/⌈w^.1⌉` throughout. The launch uses no anchor. In [MESH](../z131/MESH.md) §§2–5 the harmonic sum in the last display of §2 now has log `(1−η)w+O(w^.4)`: identical per-block estimates since `hw∼w^.9` and all products have only decreased upper limits. Thus the loss in its (1) is `2w^.98+O(w^.4)`. Its profile and near-subset proofs use the actual block width, with `nh=O(1)` in the latter (`n=⌈w^.1⌉`). The argument of SMOOTH §2 gives its (2) at launch unchanged, since `I−Δ=O(w^−.02)` and `α₁=.98`. The matrix proof of SMOOTH §3 likewise uses the actual h, and `η=o(δ_i)` still holds in QUADRATIC (4). In SMOOTH (5) there is no need for the old lower limit on P: at the steps with anchors it is **mP** that is used for the short determinant variable. `J∼w`, `S=L^{log 2+o(1)}`, all bank and slack comparisons (4) of SMOOTH are unchanged.
+
+2. **Forward test.** At each noninitial step require also exactly one prime m from the dyads (8) dividing `n_s=4bs−1` to exponent one and split for `−pg`; remove it too before forming q. Keep the avoidance of all unlisted primes through `Z₀`, which exceeds `Y²`. Impose QUADRATIC's `ω(s)≤w^.7`. The extra elementary-symmetric factor in the first and intersection means of SMOOTH (9) is a positive bounded harmonic mass by §4; the subtraction of the extra omitted top range in the log costs `O(w^.98)`. All the unchanged primes in the no-hit product through `Z₀` are still tested. The unsigned two-label comparisons and equal-s diagonal use the same bounds: each new prime is above the medium range, with distinct label classes, and the additional relative collision cost is `O(∑_{l≥Y}1/l²)`. In the CRT transfer the extra test is on primes already through `Z₀`, so even its prime squares fit the original truncation. For split m, the extra sign requirement leaves the Jacobi check on q unchanged.
+
+   For the distinct-s signed comparison (10) of SMOOTH, at shifts `s,u` and **fixed** `g,g′|D`, use [SIDESTEP](../z131/SIDESTEP.md) §§5–7 with `4suD` as in SMOOTH §4. On the first side its short variable is `u m P` and the long one is q. Its short dyad lies in `[exp(L exp(−3w^.98)),exp(L exp(−.5w^.98))]` since `Y<m≤Y²`, `log P≪w L exp(−2w^.98)` and `u≤L`. The complete split and shape requirements for `mP` are in the coefficient on that short variable. On the shifted side after removing the band primes, `h′/s` contains the anchor, the medium part and the remaining cofactor. All three are read **uniquely from `h′/s`**, by testing divisors through `Z₀`. Put also the anchor's sign test there, in `γ(h′)`; the correction `g′` is fixed in this application. No register has to observe factors above the old medium cutoff and there is no arbitrary dependence of γ on the current F-profile. This is not SIDESTEP's Anchor convention with a factor above the sieve cutoff. The old ordinary marks are a subset of those allowed in [INTERSECT](../z131/INTERSECT.md) §6 (9). Hence no new range in that input or SIDESTEP (4) is needed. The separation, dyad counts, class counts and `O(w²)` bound on the prime weight are as in SMOOTH §4.
+
+   Consequently SMOOTH (7)–(8) follow before spacing by the same variance argument. For spacing use QUADRATIC §2's alternative handoff: at fixed m replace every q-digit at a medium prime of P by m times that digit, still uniform over units under the reference law. The signs at m and q affect the translate, allowed to be arbitrary. The arc length is still `≍_r exp(σ_i) 2^{-J}`. In its exceptional estimate via Brun–Titchmarsh one sums `O_r(L^−20 XS/(m P L))` over m as well, costing `∑1/m=O(1)` by Mertens. This handles actual arrivals without (RL).
+
+3. **Inverse bounds.** For one or n fixed tags `(P_a,s_a)`, always grouping by a **common m** and a common q, let the analogue of `H(W)` be summed over the anchor dyads (8) and, for each such dyad, all the `O_r(1)` q-dyads meeting the windows at that M. Take unions of complete rectangles with no repetitions; comparability of P's is imposed first, and these rectangles are kept identical for P and PU. In QUADRATIC §3's positive class expansion the tested digit is now `m q`. The polynomial in that digit and the unit-class weights `1/φ(K)` are unchanged. In particular there is no m in the resultants. Apply (7) on each rectangle. Its main term summed over the rectangles is
+
+       ≪_r X Λ(W)/(E L φ(K)).
+
+   Indeed, at each fixed m, use Brun–Titchmarsh at q in the unit class `v/m`, `ρ_g(q)≤2`, `K≤T=Q^{o(1)}`, and then sum `2/m` over m. The errors in (7) cost in total `≪_r L X T^−98`. This is less than `exp(−2w^.99) X Λ(W)/(E L φ(K))` when `Λ(W)>0`, as `E W,K≤T`; zero density is exact. Thus the **pooled** form of (A) follows by cancellation of the main terms and the pooled upper bound of (B) follows even without its permitted exponential loss. These are counts of all observations, not conditional counts among earlier arrivals.
+
+4. **Summing and supporting.** The single-label centered moment in QUADRATIC §4 operates on these pooled sums; all coefficients in it depend only on the m-free tags and the marked digits. The new anchor is outside the profile. Thus its (5) discards the same nonregular mass. For QUADRATIC §5 apply (6) to `𝒦(c,q,m)` with the sum over `c,q,m`, using the orders of n **distinct m-free tags within the group**. The weight depends on their m-free union. This union still divides `F_g(c)`, and its prime-profile bound, matrix count, `P_a≡P_1 mod D` and multiplier-lcm costs in (7) there are unchanged. The entire sum over m has been paid for in step 3. Apply the diagonal count or Hölder as in QUADRATIC §6 on support `(c,q,m)`; converting to c costs `exp(O(w^.98))` by §3 above, absorbed in `exp(O(w^{α_i}))` at every `i≥2`. Thus the iteration invariant (2) of SMOOTH holds and the lifts are exactly those in §1. The last debt is still `p^{.05+o(1)}`. ∎
+
+**Limit.** The unknown (SD) asks only for a power of the short scale M, not a power of Q. But the new ordered tuple has growing length, and the reciprocal divisibility is essential to the identity. Neither a count of the splitting primes nor the actual shortness of t in (10) proves cancellation. The signed dual average still needs more than pointwise absolute bounds for the kernels (11).
