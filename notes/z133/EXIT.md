@@ -1,20 +1,22 @@
-# EXIT — moving the final label after a bounded arrival
+# EXIT — moving the final label after an arrival
 
 ## §0
 
-Result: For **any bounded incoming debt**, at each sufficiently large hard prime, one can arrange packets of new direct levels in which either a Type II payment credits the debt in full, or the product of the radicals above `(log p)^1.16` is at least `p^{J−1−o(1)}` across J levels. At each unpaid level the small primes have total log-radical weight `o(log p)` (§§1–5). Separately (§6), a whole-debt exit from [FALL](FALL.md) §8 occurs on actual primes with **all seven periods arbitrarily late**; at that last level every payment needs at least a constant times the square root of the new prime label in distinct, **positive-sign**, arbitrarily large prime bases.
+Result: At each sufficiently large hard prime p, for any requested credit divisor `B≤L^21` (`L=log p`), one can select direct levels where a log-radical weight `>L^.999` from primes `≤L^1.01` at **one level** suffices for a full-credit Type II payment (§9 test 1), but such a level is expected to be extremely rare (§7).
 
-Label: PROVED rel. the classical smooth explicit formula under Dirichlet GRH, the one-dimensional lower linear sieve, CRT, Dirichlet, quadratic reciprocity, Kneser and integer abc for §§1–5. See [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 and [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1, [ENDPOINT](../z99/ENDPOINT.md) (1) for the reported external Lean checks of GRH and integer abc (unrefereed; deductions not formalized). No Vojta or moving-polynomial abc assumption. §6 separately PROVED relative to CRT, Dirichlet, reciprocity, the ordinary divisor bound, Mertens, Brun–Titchmarsh, Bombieri–Vinogradov, the fundamental lemma in dimensions one and two, [z111 BLIND](../z111/BLIND.md) §1 and FALL §8 at `8e5b3c8a8` including their inputs, not GRH or abc. No effective onset, priority claim or external review.
+Label: PROVED relative to the following inputs. The payment criteria **do not use abc**. The multi-level forms add no payments: (2) and (7) are the per-level miss bound (6) and its §5 analogue plus integer abc, and §9 item 2 is test 1 plus integer abc.
+* §§1–5: the classical smooth explicit formula under Dirichlet GRH, the one-dimensional lower linear sieve, Mertens, CRT, Dirichlet, quadratic reciprocity and Kneser. See [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 and [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1, [ENDPOINT](../z99/ENDPOINT.md) (1) for the reported external Lean checks of GRH and integer abc (unrefereed; deductions not formalized). No Vojta or moving-polynomial abc assumption.
+* §6: CRT, Dirichlet, reciprocity, the ordinary divisor bound, Mertens, Brun–Titchmarsh, Bombieri–Vinogradov, the fundamental lemma in dimensions one and two, [z111 BLIND](../z111/BLIND.md) §1 and [FALL](FALL.md) §8 at `8e5b3c8a8` including their inputs, not GRH or abc.
+* §§8–9: Dirichlet GRH, smooth explicit formula, Mertens, PNT, one-dimensional lower linear sieve, multiplicative large sieve, CRT, reciprocity and Kneser. For the application add Ankeny's GRH least-nonresidue bound and FALL §§5–6,8 at `a7d4abc1f` including their inputs. §10 additionally uses BLIND §1 including Elsholtz–Tao Prop. 1.9's chart description, the stated FALL inputs, [z129 CHARGE](../z129/CHARGE.md) §3 for the locks and the GRH prime number theorem in progressions.
 
-Scope: A **sufficient condition**, not a supply of the small joint tail in that condition. The last theorem supplies actual hits by choosing p last, **not** by proving the tail small. The prescribed-p packet uses any fixed J, not J growing with p. No ES proof, exceptional-set improvement or claim that failures of the new tests are rare. The last theorem is local to **one** chosen direct level, not every solution at p.
+Scope: Credit requests can include the full price of the linked FALL §§5,8 arrivals. This supplies candidate levels, **not** the required weight at a prescribed prime. At one p only `O(L^.011)` levels in the §9 range can pass test 1; each such success supplies `exp(Ω(L^.999/log L))` triples. §§1–5 treat a different population with bounded credit request and fixed J. §§6 and 10 choose p last: §6 realizes a whole-debt exit with all seven periods arbitrarily late and `≫√q` distinct positive-sign arbitrarily large prime bases necessary for **every** payment at the chosen final q; §10 realizes test 1 simultaneously for a list of FALL §5 arrivals at primes with `ℓ≍log p` and all periods `>c log p`. No ES proof, exceptional-set improvement, effective onset, priority claim or external review.
 
-Extension (§§8–10): Independently of the compactness in §2 one can accept **every credit request `B≤L^21`**, even chosen after seeing p (`L=log p`). Now at any two distinct unpaid levels the product of radicals above `L^1.01` must be at least `p^{1−o(1)}`. A small-prime log-radical greater than `L^.999` on **one** supplied level suffices alone. The transfer applies to the actual linked arrivals of FALL §§5,8, **even their price**, at every sufficiently large hard prime. At one p there can be only `O(L^.011)` qualifying levels, each supplying `exp(Ω(L^.999/log L))` actual triples. §10 realizes the one-level criterion simultaneously for a whole list of FALL §5 arrivals on primes with least nonresidue `ℓ≍log p` and all seven periods `>c log p`.
+Review: Internal cross-lab Opus, both ACCEPT-WITH-FIXES.
+* [A](../../data/z133/xreview/REVIEW_EXIT_OPUS.md) `18f4fbca1` on `e87f2450f` (§§1–7): checked the §§1–6 identities, signs, sieve budgets, Kneser growth, abc reformulation and last-factor switch by hand, assessed the scope and replayed both §5 controls including subgroup coverage.
+* [B](../../data/z133/xreview/REVIEW_EXIT_OPUSB.md) `7b6bb192e` on `a5d17cd09` (§§8–10 and added §0 text): checked both scale rows, sign and progression conditions, large sieve, growth, cardinality, multiplicity, FALL size and §10 modulus bookkeeping and order of choices, and replayed both §8 controls.
+* Dependencies at their interfaces: no independent audit of FALL or BLIND proofs, CHARGE's final lock hypotheses, analytic constants, external Lean checks or priority. These review fixes, including the §5 range clarification and inline replay, were not separately audited. The FALL and review links refer to the integrated tree; the pinned sources can also be read by `git show PIN:path`.
 
-Label: §§8–9 PROVED rel. Dirichlet GRH, smooth explicit formula, Mertens, PNT, one-dimensional lower linear sieve, multiplicative large sieve, CRT, reciprocity, Kneser and integer abc (only for the two-level clause), plus Ankeny's GRH least-nonresidue bound and FALL §§5–6,8 as pinned above for the application. §10 additionally relative to BLIND §1, the stated FALL inputs and the usual GRH prime number theorem in progressions. The positive examples vary p; the prescribed-p implication does not. No uniform assertion of occurrence of the required large bank or the small rough tails. The fixed-J alternative in §1 uses a *different* population and scale.
-
-Review: none.
-
-Triage: NULL for STATUS (conditional transfer and a planted exit); §6 METHOD-CX for always replacing a paid positive bank by a bounded sublist, even given all the remaining factors.
+Triage: NULL for STATUS (§§1–5,8–10: sufficient conditions and planted examples); §6 METHOD-CX for always replacing a paid positive bank by a bounded sublist, even given all the remaining factors.
 
 STATUS delta: none.
 
@@ -25,7 +27,7 @@ STATUS delta: none.
 |F3 composites|Primality enters reciprocity, independence of characters and reduction of the two-unit split. No assertion at 4545.|
 |F4 restricted|No universal supply of a hit, in particular not of a restricted line at 409,2521,3361.|
 
-**Comparison.** [z91 HEIGHT](../z91/HEIGHT.md) §§10–11 gives the eleven/five cascade and a linear index bound on the number of nonsplit occurrences. [z84 WORD_SIGN](../z84/WORD_SIGN.md) §§1,5 and [BUDGET_MULTI](../z84/BUDGET_MULTI.md) §§1,6 use growth by short products and program actual prime supports, including much larger anchor requirements with negative marks. Here the new steps are to **make the odd part alone sufficient at a family of translates after b is known**, to couple their losses at one p by an ordinary abc estimate uniform in the changing label, and in §6 to make a positive subgroup correction genuinely indispensable even with arbitrarily late periods. No use of private factors on a different shift. Near squares are not excluded. Period avoidance concerns the charts, not all searches.
+**Comparison.** [z91 HEIGHT](../z91/HEIGHT.md) §§10–11 gives the eleven/five cascade and a linear index bound on the number of nonsplit occurrences. [z84 WORD_SIGN](../z84/WORD_SIGN.md) §§1,5 and [BUDGET_MULTI](../z84/BUDGET_MULTI.md) §§1,6 use growth by short products and program actual prime supports, including much larger anchor requirements with negative marks. Here the new steps are to **make the odd part alone sufficient at a family of translates after b is known**, and in §6 to make a positive subgroup correction genuinely indispensable even with arbitrarily late periods. No use of private factors on a different shift. Near squares are not excluded. Period avoidance concerns the charts, not all searches.
 
 ## 1. Payment before sampling
 
@@ -50,7 +52,7 @@ The levels are direct and distinct. For `n>0` write `R_Y(n)=∏_{r|n, r prime, r
 
     ∏_{i=1}^J R_Y(x_i) ≥ p^{J−1−o(1)}.                                (2)
 
-Thus any fixed positive saving on the exponent `J−1` suffices for the actual last move. Under a miss at p at most `1/δ+o(1)` of the levels in each packet can have `R_Y(x_i)≤p^{1−δ}` for fixed δ>0. The sign of `t_i` at p is **not** prescribed; q, not necessarily every `k_i`, is a nonresidue.
+The payment criterion is **per level**: `log(rad(x_i)/R_Y(x_i))≥δL` for fixed δ>0 suffices by (6) without abc. Under a miss at p, (2) allows at most `1/δ+o(1)` levels in each packet with `R_Y(x_i)≤p^{1−δ}`. This count for the **full** radical already follows from abc without any miss assumption (§4). The sign of `t_i` at p is **not** prescribed; q, not necessarily every `k_i`, is a nonresidue.
 
 Here is the arithmetic of the class. In `(ℤ/k_i)^×` put
 
@@ -58,7 +60,7 @@ Here is the arithmetic of the class. In `(ℤ/k_i)^×` put
 
 If the ordinary divisors of `Z_i` represent this subgroup, choose an actual `d|Z_i` with `d≡−Z_i mod k_i`. Then `a=Z_i/d` works. In particular a miss implies that the stabilizer H of the set of divisor classes of `Z_i` **does not contain** `U_i`, since the set contains 1. We bound what may happen in this latter case; there is no assertion that generation is coverage.
 
-**Link to FALL.** In [FALL](FALL.md) §8 fix ℓ, the dyadic parameter and K. Pick any of its arrivals in either shape with minimum b greater than one; their labels and hence b are bounded in terms of those requests. Apply the packet after that choice. If (2) fails by the stated margin, this gives a strict third level after `H→b`, paying the entire b, in general without keeping `pH`. The previous direct levels are of order p, the new ones polylogarithmic. No conditional independence of the new divisors from the preceding parameters is needed. There is no uniformity here for the growing b of FALL §5. Section 5 below gives a different **unlinked** test using the least nonresidue itself when it is `3 mod 4`.
+**Link to FALL.** In [FALL](FALL.md) §8 fix ℓ, the dyadic parameter and K. Pick any of its arrivals in either shape with minimum b greater than one; their labels and hence b are bounded in terms of those requests. Apply the packet after that choice. If the per-level criterion holds, this gives a strict third level after `H→b`, paying the entire b, in general without keeping `pH`. The previous direct levels are of order p, the new ones polylogarithmic. No conditional independence of the new divisors from the preceding parameters is needed. There is no uniformity here for the growing b of FALL §5. Section 5 below gives a different **unlinked** test using the least nonresidue itself when it is `3 mod 4`.
 
 ## 2. Bounded adjustments with one common progression
 
@@ -110,7 +112,7 @@ Since `|G|≪_{B,J}Q`, even multiplying (5) by `log Y` costs `o(L)`. With (4) an
 
 This test is not a prime-factor count at a generic translate. Every factor counted outside H is a prime of this x. In particular the entire presence or absence of enough outliers is an arithmetic question at p.
 
-## 4. Why the rough parts must pay jointly
+## 4. The abc form of the miss constraint
 
 Here the choice `k_i=t_i q` matters. We cannot simply use a conjectural uniform polynomial abc estimate on varying translates. Instead use the fixed rational points `−t_1,…,−t_J` evaluated at `p/q`.
 
@@ -125,7 +127,7 @@ Write `f(p/q)=A/C` by clearing a fixed common denominator and `q^n`, so `C=O_f(q
     p^{n−o(1)} ≤ rad(A C (A−C))
              ≪_f q · p^{n+1−J} · ∏_i rad(p+t_i q).
 
-For the upper bound homogenize the remaining fixed polynomial at `(p,q)`, absorbing fixed content and denominators. For the lower bound use abc at arbitrarily small **fixed** exponent excess, then take the liminf. Only finitely many f occur at fixed B,J. Removing factors of four costs a fixed factor. This proves (2) by (6). In particular when (2) fails by a fixed power the proof gives a divisor in the **actual moving class**, not just in a prescribed quotient.
+For the upper bound homogenize the remaining fixed polynomial at `(p,q)`, absorbing fixed content and denominators. For the lower bound use abc at arbitrarily small **fixed** exponent excess, then take the liminf. Only finitely many f occur at fixed B,J. Removing factors of four costs a fixed factor. Thus `∏_i rad(x_i)≥p^{J−1−o(1)}` by abc, **whether or not there is a payment**. Adding (6) proves (2). Conversely, a bound `∏_i R_Y(x_i)≤p^{J−1−δ}` forces `rad(x_i)/R_Y(x_i)≥p^{δ/J−o(1)}` somewhere. This already pays by (6) alone; the packet reformulation adds no instance to that test.
 
 ## 5. At the first change of sign, without a prescribed old debt
 
@@ -134,11 +136,11 @@ There is also a no-adjustment pair for **any** prime `q≡3 mod 4` with `(q/p)=�
 * If `p≡1 mod 5` then `x_{5q}≡−1 mod 5`, so the same complement move works with `D=1`.
 * If `p≡−1 mod 5`, use the other orientation: a divisor of `x_{5q}` representing `−1/p mod 5q` pays in I. The target is 1 mod 5 and a square mod q, so the very same subgroup is sufficient.
 
-In either case debt one has full credit. Both q and `5q` are nonresidues at p. As one concrete consequence, suppose q grows, `q≤L²`, `P⁻((q−1)/2)>L^.17`. At `Y=L^1.16` either one of these two levels pays, or
+In either case debt one has full credit. Both q and `5q` are nonresidues at p. As one concrete consequence, suppose q grows, `q≤L^2.9`, `P⁻((q−1)/2)>L^.17`. At `Y=L^1.16` either one of these two levels pays, or
 
     R_Y(x_q) R_Y(x_{5q}) ≥ p^{1−o(1)}.                                (7)
 
-Indeed use (4), with `φ(t)` equal to 1 or 4 in the projection argument. For `s` distinct outlier primes as in (5), repeat its proof with **singletons**: while half remain they represent at least `N₁=⌈s/(2(1+Y/k))⌉` distinct multipliers by integer spacing. The same two Kneser cases, at threshold `N₁/4`, give `s N₁≪q log(2q)` and hence `s≪√((q+Y)log(2q))`. (If `s≪log(2q)` no blocks are needed.) This is `o(L/log Y)` for `q≤L^{1.99}`. For larger q use pairs as in (5), replacing N by `⌈N/(1+Y²/q)⌉` since any product class has at most `1+Y²/q` representatives. This gives `s≪((q+Y²)log(2q))^{1/3}`. Again the log weight is `o(L)`. Now `x_{5q}−x_q=q` and the entries are coprime, giving (7) by integer abc. No frequency of such least nonresidues or such small tails is asserted.
+Indeed use (4), with `φ(t)` equal to 1 or 4 in the projection argument. For `s` distinct outlier primes as in (5), repeat its proof with **singletons**: while half remain they represent at least `N₁=⌈s/(2(1+Y/k))⌉` distinct multipliers by integer spacing. The same two Kneser cases, at threshold `N₁/4`, give `s N₁≪q log(2q)` and hence `s≪√((q+Y)log(2q))`. (If `s≪log(2q)` no blocks are needed.) This is `o(L/log Y)` for `q≤L^{1.99}`. For larger q use pairs as in (5), replacing N by `⌈N/(1+Y²/q)⌉` since any product class has at most `1+Y²/q` representatives. This gives `s≪((q+Y²)log(2q))^{1/3}`. Again the log weight is `o(L)` since `max(q,Y²)≤L^2.9`. Thus (6) holds per unpaid level. Now `x_{5q}−x_q=q` and the entries are coprime, giving (7) by integer abc, with no additional payment criterion. No frequency of such least nonresidues or such small tails is asserted.
 
 **Small controls (EVIDENCE).** Trial division, including primality, and exact rational replay give `(p,q,k,x,a,G,j)=(534241,19,95,133584,759,176,8)` in the complement orientation and `(1566769,19,95,391716,36,10881,593723)` in I. The full ordinary divisor set of x contains `U_i` with `t_i=5` in both examples (enumerate each `d≤√x` dividing x and the complementary quotient). These check the maps, not an asymptotic cutoff or the leastness of q.
 
@@ -156,9 +158,9 @@ Choose arbitrarily large primes q in a fixed progression `q≡−P mod 4b` where
 
     X=C W V,      W≡1 mod q,      V≡β/(4C) mod q,    p≡β mod q.        (8)
 
-Write `h=(q−1)/2`, `N=⌈10√q⌉`. For a generator g of the squares mod q take the residues `g^j`, `j=±1,…,±N`, one prime of W in each. They are distinct for large q. The unsigned product support contains **all squares**, already from the positive indices by the interval of subset sums. Thus `−X` is represented when β is negative, giving a payment with full credit by the complement argument at q.
+Write `h=(q−1)/2`, `N=⌈10√q⌉`. For a generator g of the squares mod q take the residues `g^j`, `j=±1,…,±N`, one prime of W in each. They are distinct for large q. The unsigned product support contains **all squares**, already from the positive indices by the interval of subset sums. Thus `−X` is represented when β is a nonsquare modulo q, giving a payment with full credit by the complement argument at q. For each prime r of W, `(r/p)=(p/r)=(−q/r)=(r/q)=+1` by (8), reciprocity, `q≡3 mod 4` and the square choice of the class of r.
 
-**Keeping short combinations away.** Let `S` run over the finite signed ratio set of divisors of C, considered first as positive rationals. For a sufficiently small fixed `η>0`, choose g and the nonsquare β so that for every `s,t∈{−1,0,1}` and every S,
+**Keeping short combinations away.** Let `S` run over the finite signed ratio set of divisors of C, considered first as positive rationals. Write s for the signed exponent of V when used as a whole and t for the signed exponent of p. For a sufficiently small fixed `η>0`, choose g and the nonsquare β so that for every `s,t∈{−1,0,1}` and every S,
 
     g^w ≠ −S⁻¹ (4C)^s β^{−s−t} mod q       for |w|≤ηq.                (9)
 
@@ -178,7 +180,9 @@ Subtract the Z-exponent from every other V-exponent using (8). Fix the exponents
 
 ## 7. Remaining gap
 
-The packets prepay the auxiliary congruences and can be made *after* a bounded arrival. They do not force the medium prime divisors or their positions in the odd subgroup. In particular (2) seems compatible with typical rough tails at polylogarithmic levels: the condition giving payment is a substantial joint loss, not an expected consequence of smoothness heuristics. The construction in §6 supplies corrections from arbitrarily large primes, but requires choosing their incidence before the input prime. Neither direction gives the missing correction at an arbitrary prescribed p.
+The packets prepay the auxiliary congruences after a bounded arrival (§§1–5), or even after a growing one (§§8–9). They do not force the prime divisors or their positions in the odd subgroup. The realizations in §§6 and 10 choose incidence before the input prime, not at an arbitrary prescribed p.
+
+**Expected rarity (heuristic).** In a random prime-residue model for one direct level, with independent divisibility probabilities at most `1/(r−1)` for odd primes r, the log of the exponential moment at `1/2` of the small-prime log weight is `O(1+∑_{r≤Y}(√r−1)/(r−1))=O(√Y)`, allowing the prime 2 separately. At `Y=L^1.01` this gives probability `≤exp(−L^.999/2+O(L^.505))` for §9 test 1. Even summed over **all** `≤L^49` levels the expected count tends to zero; the deterministic `O(L^.011)` ceiling in §9 does not reflect this typical scale. The two-level hypothesis needs weight at least `(δ/2−o(1))L` somewhere by abc, rarer still. These model estimates are not a law for a specified p or independent predictions across levels.
 
 ## 8. Extension to growing arrivals: sample the multiplier after the sign pattern
 
@@ -225,12 +229,12 @@ this is possible since the required product pairs up the classes of this sign an
 
 **Many simultaneous q.** Repeat the smoothed sieve of §3 with Q as in (10), level `L^.026` on `q−1` and sieve cutoff `L^.012`. The error on each intersection is `O(√Q L)` uniformly: the progression and twist conductors are at most `p M L^.026`, and the sum of absolute projection coefficients is at most one. Thus summed errors are `O(√Q L^1.026)` against a sifted main term `≫Q/(M log L)` (`2.516<2.519` and `25.276<27.489` for the two exponent comparisons). Removing the weights proves the count. Here, and in the example below, any fixed nonnegative nonzero smooth test supported **strictly inside** `(1,2)` suffices.
 
-## 9. Two payment tests after the new selection
+## 9. One payment test and its two-level abc corollary
 
-Now put `Y=L^1.01`. These are sufficient at the actual levels in §8.
+Now put `Y=L^1.01` at the actual levels in §8.
 
 1. If at **one** such level the distinct primes `r≤Y` dividing x have sum of logs `>L^.999`, then the §1 Type II exit works with **credit x**. The correcting divisor of Z may be taken to be a squarefree product of the available primes through Y. In fact one can use **any prescribed sublist** of these distinct primes whose sum of logs passes the threshold, removing those dividing D. The remaining whole cofactor is usable without factoring it.
-2. For **any two distinct** such levels giving `x,x′`, if `R_Y(x) R_Y(x′) ≤ p^{1−δ}` for fixed δ>0, the same full-credit exit works at one or both, once p is large enough in terms of δ. For this test use all divisors, not just small-prime products. The credit requests can even be different at the two levels; each payment covers its own request.
+2. **Corollary of 1 and integer abc, not a second payment mechanism.** For any two distinct such levels giving `x,x′`, if `R_Y(x) R_Y(x′) ≤ p^{1−δ}` for fixed δ>0, test 1 holds at one or both once p is large enough in terms of δ. The credit requests can even be different at the two levels; each payment covers its own request.
 
 To prove 1 let H stabilize the ordinary subset products of the sublist after deleting the primes of D. If H contains `U={u≡1 mod t, (u/q)=1}` inside the group at k, pay by (11) and §1. Otherwise the projection argument of §3 is still valid, since `φ(t)<L^.012`. The analogue of (4) gives an upper bound
 
@@ -255,3 +259,46 @@ For each b run the choice of t,r,s in the **second** row of §8 with parameter `
 Per b choose `⌈2 L₀^.999⌉` distinct primes z in `(Y₀/2,3Y₀/4)`, `Y₀=L₀^1.01`, with `(−tq/z)=1`, and prescribe `p≡−tq mod z`. Use disjoint sets: by GRH for this nonprincipal quadratic character of conductor `≤4tq`, and PNT, the available count `≫Y₀/log Y₀` per b dominates even the total number `L₀^{.999+o(1)}` requested. Omit the primes of nm and of every B at a cost `L₀^{o(1)}`; the chosen primes exceed L eventually, so these digits are all new. Each is positive at p by reciprocity and divides `x=(p+tq)/4`. The sum of logs is `>L^.999`.
 
 The full modulus of these p prescriptions has log `≤(.05+o(1))L₀`: the first lcm by PNT, all q by size and list length, and the extra primes cost `L₀^{.999+o(1)}=o(L₀)`. The class is reduced, so the GRH prime number theorem in progressions gives primes on the requested dyad (the error `O(exp(L₀/2)L₀²)` in log weight is negligible). This realizes all the assertions, e.g. with `c=1/25`. We designed the joint support **before** drawing the final p. This does not predict the existence of even one such heavy support at a specified p.
+
+## Replay of the four arithmetic controls (§§5,8; EVIDENCE only)
+
+```sh
+(ulimit -v 850000; timeout 12 uv run --offline --no-project python -B - <<'PY'
+from fractions import Fraction
+from math import isqrt, lcm
+
+def prime(n):
+    return n >= 2 and all(n % d for d in range(2, isqrt(n)+1))
+
+def chi(a, p):
+    assert prime(p) and a % p
+    return 1 if pow(a, (p-1)//2, p) == 1 else -1
+
+def check(p, k, x, a, G, j, type_I=False):
+    assert prime(p) and 4*x == p+k and a*G == x
+    assert k*j == (p if type_I else 1)*a+1
+    den = (x, p*x*j, G*j*(1 if type_I else p))
+    assert sum(Fraction(1,n) for n in den) == Fraction(4,p)
+
+for p,x,a,G,j,I in [(534241,133584,759,176,8,False),
+                     (1566769,391716,36,10881,593723,True)]:
+    check(p,95,x,a,G,j,I)
+    assert chi(19,p) == -1 and p % 5 == (4 if I else 1)
+    U = {d for d in range(1,95,5) if d % 19 and chi(d,19) == 1}
+    S = {v % 95 for d in range(1,isqrt(x)+1) if x % d == 0 for v in (d,x//d)}
+    assert U <= S
+
+e = B = 11
+t,r,s,q = 13,5,37,2903
+M = lcm(4*B,e)*r*s
+for p,D,Z,j in [(6590700481,185,8906403,236),(31948281961,2035,3924855,104)]:
+    check(p,t*q,D*Z,Z,D,j)
+    assert p % 840 == 1 and p % e == 2 and chi(p,e) == chi(t,e) == -1
+    assert D == r*s*(1 if chi(p,t) == 1 else e)
+    assert chi(r,t) == chi(s,t) == -1 and chi(p,r) == chi(p,s) == 1
+    assert M == 8140 and (t*q+p) % M == 0 and all(q % l != 1 for l in (e,r,s))
+    assert D*Z % B == 0 and Z % t == t-1 and chi(Z,q) == chi(p,q) == -1
+print('Four controls passed')
+PY
+)
+```
