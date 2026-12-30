@@ -8,7 +8,9 @@ Label: PROVED relative to the elementary divisor bound, CRT, Mertens, Chebyshev 
 
 Result (§4): Near the entropy limit with fixed slack, CRT switches give relative counts in every arc and simultaneous coprimality exclusions against **any** `O(w²)` primes chosen after the switch data. Label: PROVED relative to elementary moments, Sperner's inequality, Mertens, CRT and the three-row idea in [ONETAG](ONETAG.md) §5 (`1f8b93247`); the grid assertion is separate from the arithmetic transfer.
 
-Scope: Absolute upper bounds on **distinct incoming debts**, followed by a fixed-p comparison. No lower bound on payment incidence; even one discarded b could pay. The Type I comparison does not simply pass to the thinner distinct terminal debts c. No ES conclusion.
+Result (§§5–6): At each sufficiently large hard prime, for any prescribed prime `L^.04<g≤2L^.04` the two middle minima `2g a` and `a` with common second slot and **full common credit H** can be placed between the same two unrestricted minima, with a final credit covering **both**, for `≥X L^−.20` distinct a. There is also a half-debt companion at the last slot with controlled release. Label: PROVED relative to §4, [CHARGE](../z129/CHARGE.md) §3, [HUB](../z132/HUB.md) §§1–5, [MESH](../z131/MESH.md) §2, [DUAL](../z131/DUAL.md) §§1–4 and [CORREL](../z131/CORREL.md) §§1–5 and their §0 inputs as adapted below, including unrefereed Dirichlet GRH and Hughes v1 proof internals. No external verification. The companion positions use [SMALL](../z131/SMALL.md) §§1–3's first rational drop, not a new identity for integral solutions.
+
+Scope: Absolute upper bounds on **distinct incoming debts**, followed by a fixed-p comparison. No lower bound on payment incidence; even one discarded b could pay. The Type I comparison does not simply pass to the thinner distinct terminal debts c. The companion construction is a **different** population: two parallel paths each of two strict drops, not three consecutive drops. No ES conclusion.
 
 Review: none.
 
@@ -157,3 +159,92 @@ For an integer `j≤L^J` coprime to n the roots in I in any specified residue mo
 by enlargement. Ignore list primes dividing n (all roots are units). To impose the D-class and avoid every remaining list prime through `w⁴`, take upper and lower Bonferroni at consecutive orders near `100 log w`. Every product f tested satisfies `f=exp(O((log w)²))≤L^δ`; apply (6) at `j=D f` with the simultaneous class. The main terms are the independent product model with scale `Hλ/D`: the truncation error relative to this scale is `≤(O(log log w))^i/i!` at order i by Mertens, and the summed errors from (6) are `O(w^−10 ∏_{r≤w⁴}(1+1/r))=O(w^−10 log w)` in the same units. The surviving fraction is `≫1/log w` by Mertens.
 
 For larger primes `w⁴<r≤L^J/D` use the upper bound at `j=Dr`. The loss relative to `Hλ/D` is `O(w²(w^−4+L^−δ))`. For `L^J/D<r≤L^J` ignore the D-condition and use the upper bound at j=r instead; the relative loss is `O(w²(L^{2δ−J}+L^−δ))`. For `r>L^J` use §4.2, losing only `O(w²)` individual roots. This proves (7). For the divisibility prescription one can even avoid **all** primes in the list on `y/D`, including primes dividing D: for squarefree product f the test `f|y/D` is simply `Df|y`, and for the largest primes `r>D` this distinction disappears. ∎
+
+## 5. The same second denominator, with an exact price of release
+
+Here the input is a label, not a prime-distribution statement. Take
+
+    C=e d=X^{1+o(1)},      e squarefree, e=X^{o(1)},
+    n=4C−1 | p e+y²,       y=X^{1+o(1)},      V=(p+4d y²)/n.
+
+This notation means `C=X^{1+o(1)}`. Since `4ed≡1 mod n` and `(e,n)=1`, V is integral; `(V,y)=1` by primality. There are two direct Type II lifts with the same second denominator pC:
+
+|direct level|x|coefficient, root|
+|---|---|---|
+|`k₊=V+4d y²`|`C V`|`e,2d y`|
+|`k₋=V`|`d(eV−y²)`|`d,y`|
+
+Indeed `n k₊=p+16 e d² y²`, `n k₋=p+4d y²`; the levels are `3 mod 4` and `p^{.95+o(1)}<p`. In particular x is integral as given. The second row is the first position `R/(4C)` in SMALL §2. Here is the full **minimizer** calculation at this companion level, including square factors. Write `d=f t²` with f squarefree and `a₀=(y,t e)`, `b₀=(y,e)`. At the upper level k₊ the displayed credit and unrestricted minimum debt are C and `2y` (also `(V,2)=1`). At k₋,
+
+    minimum debt = y/a₀,     maximum credit among minimizers = d b₀.   (8)
+
+In particular the companion can retain the **entire** credit iff `e|y`. Square factors in d can lower its debt further but cannot replace this divisibility. This does not claim optimality over other levels sharing pC.
+
+For the proof use [CHARGE](../z129/CHARGE.md) §3 at both levels, at k₋ with reduced coefficient f and root `U=t y`. The congruence parameter `R=F u²` is at most `p^{.2+o(1)}` at either level, `x/k≤p^{.05+o(1)}`, the debt at most `p^{.05+o(1)}` and both left sides in CHARGE (2) at most `p^{.7+o(1)}`. In the reduced row the gcd `D=(U,x/f)=t a₀`, giving the stated debt, strictly above 1 by size. Every minimizer at k₋ is Type II with coefficient `f l²`, root `U/l`, and credit `f l D` for some
+
+    l | (D, x/(fD)) = (t a₀,t(eV−y²)/a₀) = t b₀/a₀.
+
+Here `(a₀²,eV−y²)=(a₀²,e)=b₀` since e is squarefree. Conversely every such l works: `D/l` divides both `U/l` and `x/(f l²)`, with residual factors coprime since `(U/D,x/(fD))=1`. The product `F u²` has not changed. This proves (8); all these minimizers have the same second slot pC because the level and the label are unchanged. The unreduced entry `d,y` of the table need not itself minimize in general; when `(y,C)=1` or `y=e a` with `(a,C)=1`, it does, of credit d or C respectively.
+
+## 6. Rejoining two companion arrivals with one actual next credit
+
+Fix a prime `L^.04<g≤2L^.04`, chosen **before** the auxiliary sampling (uniformly, not one exceptional set for all g). At each sufficiently large hard p there are `≥X L^−.20` distinct `X<a<2X` with the following diagram in (exhibited credit, unrestricted minimum debt) notation:
+
+    (1,H) → (H,2g a) → (a s,c)
+    (1,H) → (H,   a) → (a s,c)                                     (9)
+
+where the first and last levels in the two lines are identical, the middle levels share the second denominator pH, and
+
+    8X L^.47<H≤17X L^.47,    g|H,   (a,H)=1,
+    L^.37/2<s≤L^.37,         2g|s,  X L^−.005<c<2X L^−.005.
+
+Thus **both** middle debts are covered by the same final credit. Neither shared-slot direction between the middle levels is asserted to be a whole-debt move; indeed `(a,H)=1` rules it out. At the final level one may in addition prescribe `c=2y` with y coprime to `H a s` and any list of `O(w²)` further primes after the label and correction have been fixed. With `e|a` the final squarefree correction, `e≥exp(w^{3/2})`, the corresponding half-debt companion (8) at the same second slot has maximum credit `as/e`: it cannot cover even a. This last result is a statement about one specified companion, not all exits.
+
+**Arithmetic first.** Use HUB §1's first label `m=Pq=4H−1`, its split prime t for the first level, and the changed divisibility
+
+    m | F(a)=p+g a².                                                (10)
+
+At `k₀=(p+4H²)/t` the lift `F=1,u=H` (F here a coefficient) gives the first entry as in HUB §2. Apply §5 with `C=H`, `e=g`, `y=g a`. Its hypothesis `m|pg+g²a²` holds by (10), and `(a,H)=1` gives the middle entries with their exact credits. At `n_s=4as−1` use `n_s|4pe+c²` with `e|a`, `c=2y`; the upper row of §5 with `C=as` gives exactly the last entry. The lower row gives the last assertion; `e>s` implies `a∤as/e`. Sizes show all indicated arrows strictly decrease the minimum. The launch, middle and terminal labels are separated in size.
+
+### 6.1. Supply at the *inverse* quadratic
+
+Keep HUB §§1–4's block widths, quotas, `S=1−10^−8`, prime interval M, δ there (`δ_H<.061733`) and `Z=L^.47`. Our g is **fixed**, so (unlike HUB) there is no summation over small coefficients. For F of (10) let W be the maximum number of profiled divisors P in one dyad and one unit class modulo g, as in HUB. Write `μ` for counting a in `(X,2X)` divided by X, `ν(E)=∫_E W dμ`. The set A of a realizing the first two levels in **both** lines of (9) through (10) satisfies
+
+    ν(A) ≥ L^{−.04−δ_H+o(1)}.                                      (11)
+
+Here and below the same bound applies if a single admissible g is prescribed for each p. The changes from HUB are as follows.
+
+* In the lower bound take P split for `−pg`, avoiding all primes below `L^B` for the large fixed B in §4. The mass removed from the first block is `O_B(1)`; the factorial calculation in HUB §2 is unchanged on the log scale. Require q split for `−pg`, `32ZX/P<q≤64ZX/P`, `Pq≡−1 mod 4g`. At each prime of `Pq` the two roots of F are units, with the same splitting condition as `a²+4pg`. [MESH](../z131/MESH.md) §2 / HUB §2 therefore gives `≫ZX/(P g L)` such q, relatively uniform among units modulo P, separately with proportion `≫w^−4` satisfying the old t test. The uniformity is **before** imposing t. It uses moduli `p^{o(1)}` coprime to p, and projection by the twist ramified at p; the old t restriction excludes `t≡−1 mod g` as in MESH.
+* Discard H with `ω(H)>w²`. Indeed among that many prime factors the smallest `⌈100w⌉` distinct ones have product `D≤H^{O(1/w)}=p^{o(1)}`. They force q in at most one class modulo D since `4H=Pq+1` and `(P,D)=1`. Counting even integers in place of primes, the cost is `≪(ZX/P) (w+O(1))^{⌈100w⌉}/⌈100w⌉! + p^{o(1)}` by Mertens. This is negligible even against the proportion `≫w^−4` above.
+* Apply §4 to a cube varying `⌊.68 w⌋` primes in P, present since the number J of profile primes satisfies `J log 2/w→.472948…` (in particular `>.4729`). Use `ρ=.68`, `γ=.4703`, `δ=.0001` in §4, with fixed large failure saving, say 20. The normalized root switches of F have precisely the grid law over uniform units q modulo P: the inverse of `Pq/r` at each varied prime r gives the independent nonzero grid, as in COVER (2). The remaining orientations affect only translation. The target length `X/m≥1/(64Z)` suffices. Outside the exceptional q, after imposing t and the H cutoff, (7) with `D=1` and the primes of H gives `≫2^J/(Z log w)` actual a coprime to H, summing over disjoint fixed choices of the other orientations.
+* Sum over P with the split-prime factorial weights of HUB §2; `w^{−4}/log w=L^{o(1)}`. For each a only `O(1)` primes `q≥p^{.05−o(1)}` divide F. For each such q all P are in a single dyad and one class `−1/q mod g`; hence the incidence weight at a is `O(W(a))`. This proves (11).
+
+**Conversion.** Every set `μ(E)≪L^−.20` has `ν(E)≪L^−.101734`. Use HUB §§3–4's `I,Δ` for F with the unchanged quotas, not the higher prime floor imposed just for (11). The one-g bounds there give profile masses `≤L^{−I+o(1)}` and
+
+    W ≤ L^{max(0,Δ−.04)+o(1)}
+
+outside negligible ν-cost. To see the adaptation: F has two or zero roots of the same splitting type at each M-prime, so all single-profile CRT and second-moment estimates are unchanged, including the tail `∑m_i>100w`. In HUB (3)'s pivot proof `g` is prime of size `L^{.04+o(1)}`, so Brun–Titchmarsh at primes `≥L²⁰` gives `.04` instead of `.0679` per independent pivot. Nothing uses simultaneous profiles at different g. For `Δ≤.04` the cost follows from μ alone. For `Δ>.04` the exponent is at most
+
+    −.04 + min(Δ−I, Δ−.20) + o(1) ≤ −.04−.061736+o(1)
+
+by HUB §4's same tangent bounds at `I*=.19775`, using `.20>I*`. Summing the `L^{o(1)}` profiles proves the conversion. In particular an arbitrary such μ-deletion or `O(L^−.101734)` ν-deletion leaves `≥X L^−.20` distinct a by (11), also charging any putative smaller survivor set. The small numerical slack is inherited, not an effective statement.
+
+### 6.2. The common next credit
+
+Use `S₀={s:L^.37/2<s≤L^.37, 2g|s}`, fixed before a varies, of size `L^{.33+o(1)}`. Require `ω_M(n_s)=⌊.55w⌋` and negative label bit `(n_s/p)=−1`. As in HUB §5 apply [CORREL](../z131/CORREL.md) §§1,5 with its `A=B=1` and the Boolean test for exactly `⌊.55w⌋−K` hits in `P₀∩M`, none in `P₀∖M`. Its independent probability is `L^{−D_S(.55)−(1−S)+o(1)}` with `D_S(v)=S−v+v log(v/S)`. Thus except on μ-mass `O(L^−.20)` each a has `≥2L^.208` such s, since `.33−D_S(.55)−(1−S)>.2087`. The K bands lie in M eventually.
+
+We detail the rank charge since the **unweighted** HUB deletion alone is not enough here. Delete all a with any M-square dividing `n_s` or a common M-prime of `n_s,F(a)` for any of these s: the latter primes divide `16ps²+g` and each prescribes one class; the two losses together are `O(L^−17)` in μ by summing reciprocals or reciprocal squares over the indicated primes. As in HUB §5 one can require `ω(n_s)≤.551w` at every tested label, off μ-cost `O(L^−2)`. Indeed the untested primes through `L¹⁹` and above `X^{1/w²}` have reciprocal mass `O(log w)`; count products of `⌊.0003 w⌋` such divisors in each range, using the smallest primes if there are `>.0006w` in the upper range so that the products are `≤X^.51`. The unordered list bound saves arbitrary log powers. Likewise `ω(a)≤100w` and `ω_M(a)>.554 w` can be required. The former follows even by the same factorial bound on all primes up to `2X` (each product dividing a costs at most `2/D` for product D). For the latter the **joint** `F,a` profile mass is `≤L^{−I−D_S(v)+o(1)}` for `v=ω_M(a)/w`, by the same CRT proof as HUB §3 with disjoint lists (`F(0)=p`), and `W≤L^{I+o(1)}` off negligible ν-cost. Thus the loss is `≤L^{−D_S(.554)+o(1)}≪L^−.11` in ν.
+
+For fixed s, failure of the sign columns of all M-primes of a to span the valuation-parity hyperplane on `n_s` at this profile costs
+
+    ≤ L^{−D_S(.55)−.115}  in ν.                                    (12)
+
+Indeed apply the proof of [DUAL](../z131/DUAL.md) §3, retaining F's full profile. Here are details for the changed F and growing block count. Failure gives a nonsquare `1<f≤√n_s` dividing `n_s`, with `(r/f)=1` at every M-prime r of a. This follows by taking a squarefree annihilator different from 1 and the squarefree part of `n_s`, then the smaller of it and its complement; the column products are positive by reciprocity. Fix f, costing a progression `1/f`, and let `j=ω_M(f)`, `m₀=⌊.55w⌋`. Outside f the lists `a` positive, `a` negative, `n_s`, F have masses `S w/2+O(log w), S w/2+O(log w), S w+O(log w), S w+O(w^.1 log w)` respectively by the same GRH prime-character estimates and Mertens; each F-block has mass `h_i w+O(log w)`. Here F uses `−pg`, and `(·/f)` is nonprincipal. Primes of f omit negligible reciprocal mass. The no-other-hit factor is `≤L^{−3S+o(1)}` since overlaps are confined to the primes just deleted. As in DUAL (5) use ordered lists and Bonferroni of order `10⁴ w` rounded up to even; each progression rounding is `O(1/X)`, with `p^{o(1)}` terms per f and `f≤p^{.025+o(1)}`. The F-block factorials give `L^{S−I+o(1)}` since there are `O(w^.1)` blocks of sizes `h_i w≫w^.9` up to constant factors. For a the list factor at `vw` hits is `(S w/2+O(log w))^{vw}/(vw)!`. For the label use `(S w+O(log w))^{m₀−j}/(m₀−j)!`. Summing `1/f` at j costs `≤L^{1−S+o(1)}(S w)^j/j!` by the harmonic Euler product. Convolution and Stirling therefore give the μ-cost at each joint profile
+
+    ≤ L^{−I−D_S(v)−D_S(.55)−(v−.55)log 2+(1−S)+o(1)}
+
+apart from the rounding errors. Multiplying by W above and summing proves (12) since `D_S(v)+v log 2≥S/2` and `.5−.55 log 2>.1187`. Losing `L^.208` labels thus costs at most `L^{.33−.208−D_S(.55)−.115+o(1)}≪L^−.11` in ν. All these losses fit §6.1.
+
+At a remaining good label, reciprocity and negative bit put `−p` in the target hyperplane. Hence at least `2^{.003w−O(1)}` squarefree products e of M-primes of a give `−pe` square modulo `n_s`, by the column surplus and odd-prime lifting. Products below `exp(w^{3/2})` use `O(√w)` of at most `100w` primes and number `L^{o(1)}`. Keep any larger e.
+
+Finally use §4 with `ρ=.549`, `γ=.376`, `δ=.001`, `A=20` (failure exponent). The required `⌊.549w⌋` switches above its fixed floor `L^B` exist after deleting μ-mass `O(L^−2)`: the primes of M below that floor have reciprocal mass `O_B(1)`, so having even `.0005w` of them on a label costs arbitrary log powers by unordered lists. The transfer is COVER §2's CRT count. Specify the product J of the switched primes and e, each with `O(w)` prime factors and disjoint. The conditions `e|a`, `J|n_s` with exact first powers on J cost at most `1/(eJ)` in the residue model modulo `eJ²`. The second digits there make `n_s/r mod r` independent uniform units at primes of J, so the orientation changes for the roots of `y²≡−pe mod n_s` have the §4 law. Sum `1/(eJ)≤1` with total `≤∏_{r∈M}(1+1/r)^2≤L^{2+o(1)}` over the lists, and then over s. Rounding over `p^{o(1)}` choices and classes is negligible. Thus the failure costs `O(L^−16)` in μ without conditioning on any earlier choice. The y-interval has length `X L^−.005/2≥n_s L^−.376`. Apply (7) with D=1 to avoid the primes dividing Has and the extra list. This proves (9) and the companion loss. ∎
