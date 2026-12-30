@@ -2,15 +2,17 @@
 
 ## §0
 
-Result: In [KIT](../z132/KIT.md) §7's long-scale banks case, off `o(1)` of the actual earlier arrivals **uniformly for each bank**, every adaptive nonprincipal near-character (KIT (6)) has conductor `D>X^89900` and order `>D^.239`; more precisely (2) below bounds the local deficits even with arbitrary orders on the other components.
+Result §§1–6: In [KIT](../z132/KIT.md) §7's long-scale banks case, off `o(1)` of the actual earlier arrivals **uniformly for each bank**, every adaptive nonprincipal near-character (KIT (6)) has conductor `D>X^89900` and order `>D^.239`; more precisely (2) below bounds the local deficits even with arbitrary orders on the other components.
+
+Result §§7–8: Fix even **one** such bank. At a different `Y=X²` earlier launch, the μ-mass having multiplicity `≤exp(.1 w^1.1)` but **not** simultaneously covering all units mod B by actual odd subset products is `o(1)`. A positive lower bound for that low-multiplicity mass therefore suffices for the bridge to b; this lower bound is open. The key step is conditioning the subset products on a residue **before** choosing the last active prime.
 
 Label: CONDITIONAL on the applicable KIT §§1–2,7.1 inputs (including Dirichlet GRH) and Dedekind ERH, classical Kummer and abelian class field theory, conductor-discriminant and the explicit formula for primitive finite-order Hecke characters (§3 derives the degree dependence). For the reports of external Lean checks of GRH see [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 and [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1; unrefereed; deductions not formalized. Also unique factorization, CRT, Hensel and finite Fourier analysis. The GLN discussion is a separate comparison, not an adopted input.
 
-Scope: At a single sufficiently large hard prime in the **banks** outcome. No claim that this outcome occurs, no full-group hit or new unconditional chain; the missing high orders can still be as large as D. The alternative diffuse branch in KIT additionally uses adaptations of Hughes. No effective onset, priority claim or ES conclusion.
+Scope: At a single sufficiently large hard prime in the **banks** outcome. No claim that this outcome occurs; without the extra low-multiplicity input of §8 no full-group hit or new unconditional chain. §§7–8 also use the lower linear sieve, fixed-AP PNT, Mertens and Erdős–Turán as in KIT §2, not Hughes; the alternative diffuse branch in KIT additionally uses adaptations of Hughes. No effective onset, priority claim or ES conclusion.
 
 Review: none.
 
-Triage: NULL (partial restriction on the remaining obstruction).
+Triage: NULL (partial restriction and conditional bridge).
 
 STATUS delta: none.
 
@@ -150,4 +152,74 @@ In the [z132 GLN](../z132/GLN.md) pin `2e2c0bfdd88e`, `Challenge.lean` lines 376
 
 There is a degree cost for a specific compression idea. In §3, put `N=Gal(E/K)`. Conjugation on this cyclic order-s group is through the full cyclotomic group `(ℤ/s)^×`: on `A_a^{1/s}` conjugation raises the multiplier by the cyclotomic power. Consequently any complex representation of `Gal(E/ℚ)` whose restriction to N contains one faithful frequency contains all `φ(s)` such frequencies. The induced representation has exactly this dimension. At any `q_t∤s` with `a_t≠0`, inertia is N and tame, hence the conductor exponent of such a representation is at least `φ(s)` there, also after the twist by ξ. Thus a bounded-rank representation of **this Kummer quotient** cannot keep a faithful frequency of growing order. This does not exclude other tests, nor does it cost `φ(s)` just to evaluate a Dirichlet character at q with B fixed.
 
-In (4) the unnormalised error costs `√U s V^4` per order; a dyad of orders costs `√U S² V^4`. Comparing with U identifies the quarter-power transition in this particular absolute summation. A near character on one large prime at order comparable with that prime is not covered; neither (6) of this note nor full group generation in KIT supplies the missing simultaneous subset. No conclusion that all approaches via automorphic data fail.
+In (4) the unnormalised error costs `√U s V^4` per order; a dyad of orders costs `√U S² V^4`. Comparing with U identifies the quarter-power transition in this particular absolute summation. A near character on one large prime at order comparable with that prime is not covered by this argument; neither (6) of this note nor full group generation in KIT supplies the missing simultaneous subset. No conclusion that all approaches via automorphic data fail.
+
+## 7. A fibre chosen before the last prime
+
+Here is a different test, allowing **all** orders with an absolute rather than relative error on the moduli. The same fibre idea was also found in the z133 DIRECT lane. It has no loss exponential in their number of prime factors. Keep the §1 bank A, but from here on reset
+
+    Y=X²,    V=log Y,    Z=exp(w^1.1),    h=⌈10V⌉.
+
+We use (1) with these new scales. We allow omission of bank primes dividing the modulus B, with at most four omitted and the sum in (1) taken on the rest. More precisely, for `1≤u≤2Y` and primes `Z<z≤2Y` with `(z,u)=1`, call z exceptional for u if there are characters ψ modulo u, and nonprincipal θ modulo z, with
+
+    Σ_{q∈A∖E} (1−ε Re ψ(q)θ(q)) ≤ 4 log(4Y)
+
+for some sign and some `E⊆A` of size at most four containing all bank primes dividing uz. Extra omissions let us use a conductor rather than the whole modulus. For any dyad `(U,2U]` with `Z≤U≤2Y`, the number of such exceptional primes is
+
+    ≪ V^C U (n^−1/2 + U^−1/6)                                        (7)
+
+for an absolute C. In particular at `U≥n³` the relative upper bound is `n^{−1/2+o(1)}`. This is a union over all adaptive ψ and θ, not a bound for one specified ψ.
+
+**Proof.** Sample h distinct q's uniformly without replacement, independently of z. For each exceptional z fix one choice witnessing the definition. With probability at least `1/2` all sampled q avoid E and
+
+    Σ_t |1−ε ψ(q_t)θ(q_t)| ≤ δ := 20h√(log(4Y)/n).
+
+Indeed the omissions cost `4h/n` and the mean of the sum restricted to available q is at most `h√(8log(4Y)/n)` by Cauchy. It is enough to count such z for each fixed sample. A sample containing a nonunit mod u has no such z.
+
+Take the products of **even** subsets of the sample. In one most populated class mod u take the whole fibre W. This choice uses u but **not z, ψ or θ**. There are `M≥2^{h−1}/u≥Y^5` distinct positive integers in W, with logs `O(V²)`; the lower bound is for sufficiently large p. For the z being counted, θ on W lies within δ of a single unit complex number: the sign disappears by parity and ψ is constant on W. This uses one-use products, including possibly the empty product, not multiplicative closure.
+
+If `ord θ>U^(1/6)`, the image lies in `O(1+δ ord θ)` consecutive roots of unity of that order. By the equal kernel sizes W therefore hits `O(U(δ+U^−1/6))` residue classes mod z. Cauchy gives at least `c M²/(U(δ+U^−1/6))` ordered collisions per such z. Summing collisions over the dyad costs `O(UM+V² M²)`, since a nonzero difference has `O(V²)` prime factors. This proves (7) for these z.
+
+For `2≤s=ord θ≤U^(1/6)`, sum the nonnegative weight
+
+    |M⁻¹ Σ_{a∈W} θ(a)|²
+
+over z with the smooth log majorant of §3 and over all θ of that order. A z with the required θ contributes at least `1/2`. Off the diagonal the products a and b give `a/b` with at least one exponent `±1` on a sampled prime. Moreover **every** sampled prime exceeds s (`s≤(2X²)^(1/6)`, `q>X^.9`). Thus (4) with ξ trivial bounds the off-diagonal by `O(√U s V^4)` for each s, after normalization. For clarity, in this application of (4) the field, conductor and prime-power bounds are unchanged, with the new V and `log(a b)≪V²`. Omit z equal to a sampled prime from the positive sum; these cannot be counted for this sample. In the Hecke estimate the deletion of degree-one terms over the h sample primes, even when some lie in the support of the weight, costs `O(s h l)`; primes dividing s are below its support. The diagonal over all s costs `O(U² V/M)` trivially. Summing to `U^(1/6)` gives `O(U^{5/6} V^4)` as required. Averaging the sample concludes the proof. ∎
+
+**Absolute consequence.** Among squarefree Z-rough `B∈(Y,2Y]`, at most `Y Z^{−1/6+o(1)}` have any nonprincipal near character on the available primes `A∖{q:q|B}`. Indeed fix an active z, write `B=uz` and sum (7) by dyads over `u≤2Y/U`. At most four q divide B by size. Since `log V=O(w)=o(log Z)` and `Z=n^o(1)`, this gives the bound even after summing the `O(V)` dyads. The selection of u before z avoids bounding the total number of divisors of one difference, the Δ-cost of [CUT](../z132/CUT.md) §5.
+
+## 8. Transfer to actual earlier arrows, with a multiplicity cutoff
+
+Construct fresh earlier pairs `(B,q′)` at the §7 scales. Use KIT §2's construction with
+
+    J′=⌈10⁵ w^1.1⌉,   P₀=∏_{j=1}^{J′} r_j,     w^40<r_j≤2w^40,
+    D₀=2^{J′},        Q′=32Y/P₀,    N′=# {primes in (Q′,2Q′]}.
+
+The `r_j` are distinct primes split for `−pg′`, for one common `g′∈{1,2}` (use fixed-AP PNT and pigeonhole on primes with `(2/r)=−1`). Here `P₀=n^o(1)`, since `log P₀=O(w^1.1 log w)`. In particular this is **not** KIT §6's earlier law; it sacrifices the old roughness for a smaller progression cost.
+
+For precision we count pairs with prime `Q′<q′≤2Q′`, `Y<B≤2Y`, `m′=P₀q′≡−1 mod 4g′`, `m′|B²+4pg′`, B free of primes `≤Z`, and some launch prime `L⁸<t≤L¹⁶`, `t≡3 mod 8`, `t|p+4H′²`, `(H′,(t+1)/4)=1` for `H′=(m′+1)/4`. Count each pair once, whatever the number of t. These pairs give exactly the exhibited minimizing arrow of §1 at the new Y; in particular `4B<H′≤17Y`. As in KIT we have
+
+    # pairs ≫ N′D₀/l ≫ Y D₀/(P₀ l²).                                 (8)
+
+Here are the changes in that proof. For the positive-proportion t test, `P₀< L⁸`, its factors are all smaller than t, and `(P₀+8L³²)L²/√Q′ ≤ exp(−.4V)` for large p. Thus KIT §2's split-prime equidistribution, separately mod P₀ and at the launch moduli, applies with the same errors. For the root discrepancy on all split q′, at frequencies through `Z^1000` only `O(w^1.1/log w)=o(J′)` primes of P₀ divide the frequency. For each `d≤Z^100` coprime to P₀, the mean absolute Fourier coefficient for normalized roots of `d²y²≡−4pg′ mod m′` is at most `(1+o(1))2^{−(J′−o(J′))/2}≤Z^−3000`, by dropping the q′ cosine and using independent units modulo P₀. Thus Erdős–Turán, Markov and a union over these d give discrepancy `≤Z^−500` simultaneously off `o(N′)` primes. At each retained q′ the B counts divisible by d are `2D₀(Y/(dm′)+O(Z^−500))`, taking `y=B/d`. Primes of P₀ cannot divide B. The same lower linear sieve at level `Z^100` leaves `≫D₀/log Z≫D₀/l` roots per q′, proving (8). No assertion of uniformity of q′ conditional on B is used.
+
+Give the pairs equal mass, project to μ on B, and let `I(B)` denote their multiplicity at B. For any fixed bank A of §1,
+
+    μ{I(B)≤Z^.1 and (3) misses any unit mod B} = o(1),                 (9)
+
+where only q coprime to B are used in (3). In particular a positive lower bound for `μ{I(B)≤Z^.1}` suffices to realize the bridge, with `B/b>X/2`. The subset may depend on the target unit; `−1` requires just one subset. This extra condition has **not** been proved. A single bank suffices for (9), no overlap hypothesis.
+
+**Proof.** All B lie in `D₀` fixed unit classes modulo P₀. By (8) it suffices to bound the number of distinct exceptional B by `O((D₀Y/P₀)Z^−.12)`. Non-squarefree B cost `O(D₀Y/(P₀ Z) + √(Y P₀))` by counting divisibility by `z²` in each class for `Z<z≤√(Y/P₀)`, and ignoring classes for larger z. At a squarefree B a miss forces (1) on the available primes by §1's Fourier calculation: P is a unit since all its primes are below Z, and removal costs at most four q. Let D be the conductor of the resulting character.
+
+* For `D≤Y/P₀` choose an active `z∈(U,2U]`, `D=uz`. For each such u apply (7) and count `B/D` in its required class modulo P₀, costing `≤3Y/(uUP₀)` per class since `uU≤Y/P₀`. The extra omissions allowed in (7) cover even the bank primes dividing `B/D`. Summing the harmonic series over u and then over dyads gives `≤(D₀Y/P₀) Z^{−1/6+o(1)}`.
+* For `D>Y/P₀` with some active `z>n^4`, use (7) at `u=B/z` without imposing any class condition: the other part of the character is allowed to be imprimitive. The cost `≤Y n^{−1/2+o(1)}` is sufficient since `P₀=n^o(1)`. The dyad crossing `n^4` also has `U≥n³`.
+* Otherwise D is `n^4`-smooth and `D>Y/P₀`. Even ignoring the classes these B number at most
+
+      2Y (Y/P₀)^−σ ∏_{r≤n^4 prime} (1−r^{−1+σ})^−1,
+      σ=1/(4 log n).
+
+  Indeed sum `2Y/D` over smooth D, inserting `(D P₀/Y)^σ`. The log product is `O(log log n)` by Mertens since `r^σ≤e`, whereas `σ log(Y/P₀)≫l/w^1.2`. This too fits the budget.
+
+Multiplying the total by `Z^.1` and dividing by (8) proves (9). ∎
+
+The cutoff in (9) is far below the crude `I(B)≪L/l` bound from the size of `B²+4pg′`. If almost all incidence mass has larger multiplicity, the absolute estimate (7) cannot simply be transferred to that mass. Nor does (9) apply verbatim to KIT §6's fixed `P′=Y^{.02+o(1)}`: in the large-conductor case that progression cost is larger than the saving `n^{−1/2+o(1)}`. The tests still do not concern the tied payment modulus at b.
