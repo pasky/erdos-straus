@@ -8,6 +8,8 @@ Status labels as in DISCOVERIES.md. "MN" = `EXCEPTIONAL_MN.md` ((D)31; PROVED re
 
 ## 0. Summary
 
+> **Erratum (z133):** The gap in §0 and §4(i)–(ii) are historical. For the coprimality gain see `EXCEPTIONAL_MN3.md` Prop. 2.3. The Type I count for `4≤m≤L⁵` and matching lower side now follow relative to the internal, unrefereed (EFF) chain; see [UNIFORM](notes/z133/UNIFORM.md) §§0–5, including the dependencies of (4) and (6). Theorem U remains ineffective; §4(iii) and C2 are not settled by this. For priority, Akaka’s earlier v0.8 claim (`Z58_LIT.md` §2.2; unrefereed, not an input) would imply Theorem U’s upper-side density conclusion.
+
 Let `ρ_exc(m,N)` / `ρ_rep(m,N)` be the proportions of m-exceptional / m-representable primes in
 (N/2, N], and `A = log N / m^{1/3}`.
 
@@ -233,6 +235,8 @@ gives `Σ τ_3(u) ≪ (x/φ(s)) (log x)²` (Shiu's factor is a saving `≈ (φ(s
 `Σ_s (μ²(s)/φ(s)) Σ_{u ≤ s^{1.1}, s | mu−1} τ_3(u)/(mu−1) ≤ Σ_u (τ_3(u)/(mu−1)) τ(mu−1) max_{s ≥ u^{1/1.1}} 1/φ(s)
 ≪ m^{−1} Σ_u τ_3(u) τ(mu−1) log log(3u) u^{−1−0.909} ≪ m^{0.02}/m` (`τ_3(u) ≪ u^{0.01}`, `τ(mu−1) ≪ (mu)^{0.01}`). ∎
 
+> **Erratum (z133):** For Lemma 3.1(a) as used in Proposition 3.2(iii), sum through `e≤2Y` since `e|a+b`, `a,b≤Y`. The same proof uses `S'_m(2Y)` (or enlarge Y to 2Y by positivity). Proposition 3.2 includes Shiu via Lemma 3.1(b). Here `p>N/2>m` by `log m≤L/10`; see `paper/es-mn-short-note.tex` §8.3 (R120).
+
 **Proposition 3.2 (Type II, sharp; PROVED rel. BT).** For `log m ≤ L/10`,
 `#{p ∈ (N/2,N] : p has a Type II solution} ≪ (N/L)(L³ + m^{0.02})/m` (R102A/B repair).
 
@@ -286,6 +290,8 @@ the j with `4^j > D/(k log²(kAD))`, whose total contribution is `≪ Σ_{such j
   `≪ (N/φ(m)) m^{0.03} log² m ≪ N m^{−0.9}`, i.e. `≪ (N/L) m^{−0.35}` as `L ≤ m^{1/2}` (R102A/B repair).
 Summing blocks `X = 3N2^{−j}/m` with BT weight `1/log(2 + 2^j/3) ≪ 1/j`, `j ≤ 2L`:
 count `≪ (N/φ(m))(L² + L log² m) log L`, which is the claim. ∎
+
+> **Erratum (z133):** In Lemma 3.5 restrict the Type I/II dichotomy (up to permutation) to `p∤m` as in PW v2 p. 3, not the abbreviated wording on p. 6. For example `m=3p` permits `(1,1,1)`. A represented prime dividing m has `m/p∈{1,2,3}`, so there are at most two (`p=m` precludes proper prime divisors), costing `O(N/m)` since any representation forces `m≤3N`. For the others one may arrange `mad≤3N` in Type I; `mabd=p+e`, `e≤a+b≤2ab` gives `mab≤2N` in Type II. The bound is unchanged after division by `π*(N)≫N/L`. PW’s final dyad has `p>m` for large m; the wider range in §3 is an interpretation of their proof, not a quoted uniform theorem. See [UNIFORM](notes/z133/UNIFORM.md) §§5–6.
 
 **Lemma 3.5 (very large m; PROVED, trivial).** For `log m > L/10`: `ρ_rep ≤ e^{C L/log L}/m`.
 *Proof.* Count classes trivially: `#{n ≤ N : n ≡ r (q)} ≤ N/q + 1`, `τ(n) ≤ e^{CL/log L}` for

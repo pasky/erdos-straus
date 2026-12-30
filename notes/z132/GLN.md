@@ -14,6 +14,8 @@ Triage: RECORD candidate only (potential label upgrade of the existing §1A row,
 
 STATUS delta: keep §1A conditional pending adoption; point to §2 for the exact input and §3 for the distinct research question.
 
+> **Erratum (z133):** The snapshot and §2 work list below are historical. See [SEL](../z133/SEL.md) §§1–4 (Sutherland report, 2026-12-30 15:40 UTC: six passes, two no verdict; the mathematical projection remains CONDITIONAL on the pinned GLN clause, unrefereed and not adopted; no local Lean replay). At the actual levels `q²|M` every cusp is χ-singular. Independently, [UNIFORM](../z133/UNIFORM.md) §§0–5 proves the matching lower side relative to the internal (EFF) chain and listed inputs, **not** to GLN. This supersedes §0’s density-status recommendation, not §3’s separate fixed-prime question.
+
 ## 1. Which result, and how far checked?
 
 Use [constantterm/gln at `2e2c0bfdd88e`](https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474). The full commit ID is the target of the repository link on [Sutherland's verification page](https://math.mit.edu/~drew/gln/). The **2026-12-29 15:31 UTC** snapshot (unchanged on retrieval Dec 30 00:01 UTC; HTML SHA-256 `6d20338f923813f890ab97b39b92b094269b445ec4fcc4084fbd39f9a2198392`) reports five passes (challenge export, con-leche comparison, Lean paranoid, nanoda, con-leche), comparator running and two con-ron runs without verdict (size limit). No rejection reported. The permitted axioms are `propext`, `Classical.choice`, `Quot.sound`. These checks concern formal objects, not whether they express the intended mathematics. Recheck the live page before promotion. Local SHA-256 of the two GitHub files at that pin matched his page:

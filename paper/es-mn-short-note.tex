@@ -37,7 +37,7 @@
 \newcommand{\status}[1]{\textup{\textsc{#1}}}
 \title[The exponent $3/4$ for $m/n$ in short intervals]{The exponent $3/4$ for the exceptional set of $m/n$, in short intervals and progressions}
 \author{Anonymous}
-\date{Draft, 9 October 2026; internal checks only, not externally refereed}
+\date{Draft, 9 October 2026; revised 30 December 2026; internal checks only, not externally refereed}
 \emergencystretch=3em
 \begin{document}
 \begin{abstract}
@@ -51,39 +51,35 @@ $m$-exceptional integers, uniformly in $m\geq4$ and in the position of
 $I$.  We also give a version for arithmetic progressions, whose only loss
 is the smooth part of the modulus; a bound for exceptional primes in short
 intervals that uses no information about primes at the scale of the
-interval; and the density transition for primes.  Uniformly in $m$,
-at most a proportion $\varepsilon$ of the primes in $(N/2,N]$ are
-$m$-exceptional once $\log N\geq A_\varepsilon m^{1/3}$; and the
-proportion of $m$-exceptional primes tends to $1$ when
-$\log N\,(\log\log N)^{1/3}/m^{1/3}\to0$ (a sharpening of a first-moment count of Pomerance and Weingartner).
-The remaining gap is a factor $(\log\log N)^{1/3}$ in $\log N$, which is
-exactly the open $\log\log N$ in Elsholtz and Tao's Type~I prime count.
-Conditionally on Selberg's eigenvalue conjecture for the groups
-$\Gamma_0(mdq^2)$ with even nebentypus, this loss disappears: the proportion
-of representable primes is $\ll(\log N)^3/m+(\log N)^2\log^2m/m+m^{-0.35}$,
-so the transition is at $\log N\asymp m^{1/3}$, with matching orders on both sides.
+interval; and matching orders for the density transition for primes.
+Put $L=\log N$, $N\geq16$.  Uniformly in $m\geq4$, at most a proportion
+$\varepsilon$ of the primes in $(N/2,N]$ are $m$-exceptional once
+$L\geq A_\varepsilon m^{1/3}$ ($A_\varepsilon$ ineffective).  In the
+other direction the proportion of representable primes is $\ll L^3/m$
+for $m\leq L^5$ and $\ll m^{-0.35}$ otherwise.  Thus it tends to zero
+when $L/m^{1/3}\to0$.  This locates the transition at $L\asymp m^{1/3}$,
+not at a specified threshold constant.
 Numerically (even $m\in[60,300]$) % R104 repair
 half of the primes are representable at
 $\log N\approx1.95\,m^{1/3}$, and we conjecture a non-degenerate profile
 in $\log N/m^{1/3}$.  For comparison, Pomerance and Weingartner proved the
 exponent $2/3$ with $\varphi(m)^{-1/3}$ over initial segments, and
-Kandukoori, Ramesh and Kumar (unrefereed preprint) obtained the exponent
+Kandukoori, Ramesh and Kumar (unrefereed preprint) claim the exponent
 $3/4$ over initial segments for $m=4$ and for each fixed $m\geq4$, with
-constants depending on $m$.
-The method is the one of an earlier internal note on $4/n$ over
+constants depending on $m$.  Trybushnyi claims the uniform $m^{-1/4}$
+dependence over initial segments in an explicit range; we claim no priority.
+The interval method is the one of an earlier internal note on $4/n$ over
 $[1,N]$, which we use as a black box.  What we add is a local transfer
 to arbitrary windows, through a smooth-part decomposition, and the
 replacement of the numerator $4$ by $m$, which turns cubic logarithmic
-class mass into $(\log X)^3/m$.  \textbf{Status:} every unconditional result except the
-lower side of the transition is proved \emph{relative to that note},
-which is internally proved and has \emph{not} been externally refereed;
-the lower side is proved relative to a published divisor-sum bound of
-Elsholtz and Tao and to a modification of the proof of another.  % R104 repair
-The conditional sharp order is proved relative to the inputs above together with a further internal % R120 repair
-note on the Type~I sum for $m=4$ and an internal working document; the
-range in which it actually uses the conjecture is $m\leq(\log N)^5$.
-This note has not been externally refereed either.
-Nothing here bears on the existence of exceptions; this is not a proof of
+class mass into $(\log X)^3/m$.  \textbf{Status:} the interval and upper-side
+results are proved relative to that note.  The lower side uses divisor
+estimates of Elsholtz and Tao and refinements thereof.  For $m\leq L^5$
+it also uses the spectral argument of a separate internal note on the
+Type~I sum for $m=4$, including its quantified exceptional-spectrum
+estimate (EFF), at levels $mdq^2$.  The proofs are unrefereed and need expert scrutiny.  A shorter,
+conditional route assumes Selberg's eigenvalue conjecture instead.
+These are averages, not results at a prescribed prime or a proof of
 the Erd\H{o}s--Straus conjecture or of Schinzel's conjecture.
 \end{abstract}
 \maketitle
@@ -135,15 +131,16 @@ by an argument that has been internally checked but not externally
 refereed.  The same bound, and for each \emph{fixed} $m\geq4$ the bound
 $E_m(N)\leq C_mN\exp\{-c_m(\log N)^{3/4}\}$, were claimed earlier by
 Kandukoori, Ramesh and Kumar \cite[Thms.~1--2]{KRK} (unrefereed preprint
-with a Lean formalisation); we claim no priority for the exponent.
-All results below are
-proved relative to \cite{TQ}; Section~\ref{sec:blackbox} lists exactly
-which of its statements are used.
+with a reported Lean formalisation).  See also Trybushnyi \cite{Try} for
+the uniform initial-segment estimate.  We claim no priority for either
+the exponent or its $m^{-1/4}$ dependence (Section~\ref{sec:literature}).
+Section~\ref{sec:blackbox} lists the inputs from \cite{TQ} for the window
+bounds and Theorem~U.  The lower side of the transition is independent of them.
 
 \subsection*{Results}
-All constants $c,C,\ldots$ below are absolute.  As in \cite{TQ} they
-are not effective, because the standard Bombieri--Vinogradov theorem is
-used.
+Unless otherwise indicated the constants are absolute.  Those in the
+window bounds and Theorem~U are ineffective, as in \cite{TQ}, because
+the standard Bombieri--Vinogradov theorem is used.
 
 \begin{introthm}[short intervals, uniform in $m$]\label{thm:A}
 There are absolute constants $c,C>0$ such that for every integer $m\geq4$,
@@ -210,7 +207,7 @@ $\rho_{\rm rep}(m,N)=1-\rho_{\rm exc}(m,N)$ be the proportions of
 $m$-exceptional and $m$-representable primes in $(N/2,N]$, and put
 $A=\log N/m^{1/3}$.
 
-\begin{thmU}[upper side; \status{proved} relative to \cite{TQ}, with Bombieri--Vinogradov and Shiu]
+\begin{thmU}[upper side; \status{proved} relative to \cite{TQ}, with Bombieri--Vinogradov, Brun--Titchmarsh, the prime number theorem and Shiu]
 For every $\varepsilon>0$ there is $A_\varepsilon$ \textup{(}ineffective\textup{)}
 such that $\rho_{\rm exc}(m,N)\leq\varepsilon$ for all $m\geq4$ and all
 $N$ with $\log N\geq A_\varepsilon m^{1/3}$.
@@ -229,8 +226,8 @@ $\rho_{\rm rep}\to0$ whenever $L^3\log L/m\to0$, that is, whenever
 $A\,(\log L)^{1/3}\to0$.
 \end{thmL}
 
-Pomerance and Weingartner's rigorous bounds placed the transition
-between $\log N=m^{1/3}$ and $\log N=m^{1/2}$ \cite[p.~2]{PW}; their
+Pomerance and Weingartner discuss a transition between
+$\log N=m^{1/3}$ and $\log N=m^{1/2}$ \cite[p.~2]{PW}; their
 Poisson heuristic \cite[p.~3]{PW} predicts $m^{1/3+o(1)}$.
 Theorem~U proves the representable half of this prediction at the exact
 scale $m^{1/3}$ (without a rate better than Corollary~\ref{cor:D}).
@@ -240,18 +237,20 @@ they locate the transition at $\log N\asymp m^{1/3}$ up to the factor
 $(\log L)^{1/3}=(\log\log N)^{1/3}$ in $\log N$ (near the transition
 $\log L\asymp\log m$);
 Corollary~\ref{cor:D} with \cite{PW} gave $(\log m)^2(m/\varphi(m))^{1/3}$.
-The remaining loss is exactly the Brun--Titchmarsh $\log\log N$ of
-\cite[Thm.~1.1]{ET}, open even for $m=4$.  Conditionally on a uniform
-form (SEL$_m$) of Selberg's eigenvalue conjecture it is removed,
-uniformly in $m$ (Section~\ref{sec:sel}, from \cite{MN4}):
+The loss in Theorem~L$'$ comes from the same short progressions as the
+Brun--Titchmarsh $\log\log N$ of \cite[Thm.~1.1]{ET}.  Theorem~\ref{thm:selL}
+removes it by transferring the level average and effective constants of
+\cite[\S9 and Appendix~A]{HN}, not just its fixed-$4$ conclusion:
 \[
- \rho_{\rm rep}(m,N)\ll\frac{L^3+L^2\log^2m}m+m^{-0.35}\qquad(L=\log N),
+ \rho_{\rm rep}(m,N)\ll
+ \begin{cases} L^3/m & (4\leq m\leq L^5),\\ m^{-0.35} & (m>L^5).
+ \end{cases}
 \]
-where (SEL$_m$) is used only when $m\leq L^5$ (Theorem~\ref{thm:selL}).  With
-Theorem~U this places the transition at $\log N\asymp m^{1/3}$, with
-matching orders on both sides (Corollary~\ref{cor:sharp}).  Unconditionally,
-for $m=4$, the $\log\log N$ is reduced to $o(\log\log N)$ without a rate
-\cite[Thm.~1]{HN}; whether this transfers to general $m$ is open
+Only the first case needs spectral input: it is \status{proved} relative
+to the internal, unrefereed (EFF) argument of \cite{HN} and the other
+inputs of \cite[\S0]{Uniform}.  With Theorem~U this gives
+matching orders at $\log N\asymp m^{1/3}$ (Corollary~\ref{cor:sharp}).
+The earlier argument under (SEL$_m$) is a separate route
 (Remark~\ref{rem:seluncond}).
 For even $m\in[60,300]$ the computed half-point is
 $\log N=(1.95\pm0.05)m^{1/3}$, and the transition window does not shrink
@@ -286,9 +285,7 @@ with $H<\e^{c(\log x)^{3/4}}/C$ without proving that there are no
 exceptions at all beyond some point (Proposition~\ref{prop:E}).
 
 \subsection*{Status and novelty}
-Every statement labelled \status{proved} here, except Theorem~L$'$,
-the lemmas of Section~\ref{sec:lower} and the unconditional range of
-Theorem~\ref{thm:selL} (which follows from them), is proved \emph{relative to}
+The window bounds and Theorem~U are proved \emph{relative to}
 \cite{TQ}: the steps that change are written out in full, and the
 remaining steps are cited from \cite{TQ} by name.  The note \cite{TQ}
 is internally proved; it has \emph{not} been refereed externally, and
@@ -299,19 +296,22 @@ received two further independent internal reviews (no fatal or major
 defect; minor repairs incorporated); the Type~I count of Theorem~L$'$ comes from \cite{MN3},
 which replaces the divisor-sum lemma of \cite{MN2} and received one
 further internal hostile review (no fatal or major defect; minor repairs
-incorporated).  Section~\ref{sec:sel} comes from \cite{MN4} (one further
-internal hostile review, no fatal or major defect) and is \status{conditional}
-on (SEL$_m$); its proof is relative to \cite{HN}, which is internally
-reviewed only.  Theorem~L$'$ is proved relative to
+incorporated).  Section~\ref{sec:sel} sketches \cite{Uniform}, using
+\cite[\S\S1--3]{MN4} and the internal (EFF) theorem of \cite{HN}.
+The earlier reviews R117 and R120 concern the original (SEL$_m$) argument,
+not this transfer.  Four internal reviews of \cite{Uniform} checked the
+transfer in parts, not the full inherited proofs or the final revisions
+(see its \S0).  The spectral estimates still need expert scrutiny.
+Theorem~L$'$ is proved relative to
 \cite[Thm.~7.1]{ET}; from the proof of \cite[Prop.~1.4]{ET} we
 depart by keeping a coprimality indicator and using P\'olya--Vinogradov
 (Lemma~\ref{lem:ETPV}, checked against \cite[pp.~25--32]{ET} by a
 reviewer, not machine-checked).  Theorem~U is ineffective, Theorem~L$'$
 effective.
 
-We found no published short-interval or progression version of an
-exceptional-set bound for \eqref{eq:mn}, for any $m$
-(Section~\ref{sec:literature}); the searches were not exhaustive.  We
+Section~\ref{sec:literature} compares selected statements, including
+an earlier claim by Akaka implying the upper-side density conclusion;
+the searches were not exhaustive.  We
 make no novelty claim for the \emph{method}, which is that of \cite{TQ},
 and the forced classes are those of Vaughan, Elsholtz--Tao and
 Pomerance--Weingartner.  Every forced class is an identity valid for all
@@ -342,8 +342,8 @@ windows and progressions and proves Theorems~\ref{thm:A},~\ref{thm:B}
 and Corollary~\ref{cor:C}.  Section~\ref{sec:transition} proves
 Corollary~\ref{cor:D} and Theorems~U and~L$'$, compares them with
 \cite{PW} and \cite{Els}, and reports numerics and Conjecture~C2;
-Section~\ref{sec:sel} gives the sharp order of the transition under
-Selberg's eigenvalue conjecture; Section~\ref{sec:lowerend} discusses the lower
+Section~\ref{sec:sel} gives the sharp order via (EFF) and the alternative
+under (SEL$_m$); Section~\ref{sec:lowerend} discusses the lower
 end of the window range, Section~\ref{sec:literature} the literature,
 and Section~\ref{sec:open} lists open problems.
 
@@ -1326,12 +1326,15 @@ only through Corollary~\ref{cor:fibre} ($\mu_c\asymp t^3/m$ on every
 reduced fibre), the scaling that the lower side has to match.
 
 \subsection{\texorpdfstring{The lower side: Theorem~L$'$}{The lower side: Theorem L'}}\label{sec:lower}
-Let $m\geq4$ and $p$ prime.  Every solution of $m/p=1/x+1/y+1/z$ is of
-Type~I or Type~II, and \cite[Cor.~2.2, Cor.~2.4]{PW}: $p$ has a Type~I
-solution iff there are $a,d,f\in\mathbb N$ with $f\mid ma^2d+1$ and
-$mad\mid p+f$ (then $mad\leq3p$ \cite[Lemma~7.4]{PW}); $p$ has a
-Type~II solution iff there are $a,b,e\in\mathbb N$ with $e\mid a+b$ and
-$mab\mid p+e$ (and then $(a,b)=1$ may be assumed).  Pomerance and
+Let $m\geq4$ and $p$ be a prime with $p\nmid m$.  At least one
+denominator of $m/p=1/x+1/y+1/z$ is divisible by $p$, but not all three
+(since $m>3$).  Up to permutation every solution is therefore of Type~I
+($p\mid x$, $p\nmid yz$) or Type~II ($p\mid y,z$, $p\nmid x$).
+By \cite[Cor.~2.2, Cor.~2.4]{PW}, a Type~I solution exists iff there are
+$a,d,f\in\mathbb N$ with $f\mid ma^2d+1$ and $mad\mid p+f$ (one may
+arrange $mad\leq3p$ by ordering $y\leq z$, \cite[Lemma~7.4]{PW}); a
+Type~II solution exists iff there are $a,b,e\in\mathbb N$ with $e\mid a+b$
+and $mab\mid p+e$ (and then $(a,b)=1$ may be assumed).  Pomerance and
 Weingartner bound the primes covered by these congruences by first
 moments with Brun--Titchmarsh; their losses relative to the heuristic
 $L^3/m$ are (a) in Type~II, Brun--Titchmarsh near modulus $N$ and
@@ -1341,15 +1344,16 @@ Brun--Titchmarsh near modulus $N$.  Below, (a) is removed; in (b) the
 factor $m/\varphi(m)$ is removed by a coprimality gain in
 \cite[Prop.~1.4]{ET} (Lemma~\ref{lem:ETPV}) and the $\log(1+k)$ is
 confined to a lower-order range; the Brun--Titchmarsh loss in Type~I is
-not removed.  It is
+not removed by this argument (see Section~\ref{sec:sel}).  It is
 exactly the $\log\log N$ in the prime bound
-$\sum_{p\leq N}f_I(p)\ll N\log^2N\log\log N$ of \cite[Thm.~1.1]{ET}, which
-is open even for $m=4$: Elsholtz and Tao attribute it to Brun--Titchmarsh
+$\sum_{p\leq N}f_I(p)\ll N\log^2N\log\log N$ of \cite[Thm.~1.1]{ET}:
+Elsholtz and Tao attribute it to Brun--Titchmarsh
 for very short progressions and conjecture that it can be removed
 (discussion after \cite[Thm.~1.1]{ET}; see also \cite[\S9]{ET}, whose
 parenthetical says ``Type~II'' where Type~I is evidently meant).  % R104 repair
-In this subsection every $\ll$
-has an absolute constant, and
+For $\log m\leq L/10$ the condition $p\nmid m$ is automatic in our dyad;
+otherwise see Lemma~\ref{lem:hugem}.  Unless subscripted, $\ll$ in this
+subsection has an absolute constant, and
 $S'_m(E)=\sum_{e\leq E,\,(e,m)=1}1/\varphi(e)\ll(\varphi(m)/m)\log E$
 for $E\geq\log m$ (by the Euler product, as in Lemma~\ref{lem:hm}).
 
@@ -1393,7 +1397,9 @@ solution is $\ll(N/L)(L^3+m^{0.02})/m$.
 
 \begin{proof}
 Write $p+e=mabd$, $a+b=ce$, $(a,b)=1$, and take $a\leq b$ by symmetry.
-As $(e,m)\mid p$, $(e,m)=1$.  Following \cite[\S9]{ET}, with $abd\leq2N/m$,
+Here $(x,y,z)=(dab,pdac,pdbc)$ in the parametrisation of \cite[Prop.~2.3]{PW}.
+Since $e\leq a+b\leq2ab\leq mabd/2$, we have $mabd\leq2p$.
+As $(e,m)\mid p$ and $p\nmid m$, $(e,m)=1$.  Following \cite[\S9]{ET}, with $abd\leq2N/m$,
 $(made)(macd)(mab)^{1/2}\leq m^{5/2}a^2b\cdot ce\cdot d^2\leq8m^{1/2}N^2$,
 so one of the three moduli is $\leq3m^{1/5}N^{4/5}\leq3N^{0.82}$, and
 Brun--Titchmarsh applies with $\log(N/q)\gg L$.  (i) If
@@ -1522,10 +1528,20 @@ If $\log m>L/10$, then $\rho_{\rm rep}\leq\e^{CL/\log L}/m$.
 \end{lemma}
 
 \begin{proof}
-Count classes trivially: $\#\{n\leq N:n\equiv r\ (q)\}\leq N/q+1$ and
-$\tau(n)\leq\e^{CL/\log L}$ for $n\leq9N^2$.  The Type~I classes give
-$\sum_{mad\leq3N}\tau(ma^2d+1)(N/(mad)+1)\ll\e^{CL/\log L}(N/m)L^2$, and
-Type~II likewise; then divide by $\pi^*(N)\gg N/L$.
+Count represented primes $p\mid m$ separately: the dichotomy need not
+hold (take $m=3p$ and $(1,1,1)$).  Since $m/p\in\{1,2,3\}$ there are at
+most two: if $m$ itself is prime there is no proper prime divisor,
+otherwise only $m/2,m/3$ are candidates.  They cost $O(N/m)$ since any
+representation forces $m\leq3N$.
+For $p\nmid m$ use $\#\{1\leq n\leq N:n\equiv r\ (q)\}\leq N/q+1$ and
+$\tau(n)\leq\e^{CL/\log L}$ for $1\leq n\leq9N^2$.  As $q\leq3N$ in
+both counts, their sum is
+\[
+ \ll\frac Nm\left(\sum_{mad\leq3N}\frac{\tau(ma^2d+1)}{ad}
+ +\sum_{mab\leq2N}\frac{\tau(a+b)}{ab}\right)
+ \ll\e^{CL/\log L}(N/m)L^2.
+\]
+Divide by $\pi^*(N)\gg N/L$ and enlarge $C$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~L$'$]
@@ -1541,15 +1557,15 @@ $\log m>L/10$ the bound of Lemma~\ref{lem:hugem} is
 $\leq m^{10C/\log L-1}\to0$, as $L\geq\log(m/3)\to\infty$.
 \end{proof}
 
-\subsection{The gap, and comparison with earlier bounds}\label{sec:gap}
+\subsection{The gap before spectral estimates, and earlier bounds}\label{sec:gap}
 Theorem~U gives $\rho_{\rm exc}\to0$ as $A\to\infty$, uniformly in
 $m\geq4$.  For Theorem~L$'$ note that $L^3\log L/m=A^3\log L$; hence
-$\rho_{\rm rep}\to0$ whenever $A\,(\log L)^{1/3}\to0$.  So
-the transition lies at $\log N\asymp m^{1/3}$ up to a factor
+$\rho_{\rm rep}\to0$ whenever $A\,(\log L)^{1/3}\to0$.  Thus these two
+bounds alone locate the transition at $\log N\asymp m^{1/3}$ up to a factor
 \[
  (\log L)^{1/3}=(\log\log N)^{1/3}
 \]
-in $\log N$; near the transition $\log L=\frac13\log m+O(1)$, so this is a
+in $\log N$; when $A\asymp1$, $\log L=\frac13\log m+O(1)$, so this is a
 constant times $(\log m)^{1/3}$, uniformly in the arithmetic of $m$.
 Corollary~\ref{cor:D} together with the
 proof of \cite[Thm.~3.1]{PW} gave the factor
@@ -1557,12 +1573,11 @@ $(\log m)^2(m/\varphi(m))^{1/3}$, and the version of Theorem~L$'$ in
 \cite{MN2}, with $\varphi(m)$ in place of $m$, gave
 $(m\log m/\varphi(m))^{1/3}$.  The remaining loss has a single source, on
 the lower side: the Brun--Titchmarsh $\log L$ in the Type~I count, which
-is the open $\log\log N$ of \cite[Thm.~1.1]{ET}.  Removing it gives
-the exact scale: $\rho_{\rm rep}\to0$ if $A\to0$ and $\rho_{\rm exc}\to0$
-if $A\to\infty$.  This is done conditionally on Selberg's eigenvalue
-conjecture in Section~\ref{sec:sel}.
+is the $\log\log N$ of \cite[Thm.~1.1]{ET}.  Section~\ref{sec:sel}
+removes it, giving $\rho_{\rm rep}\to0$ if $A\to0$ and, with Theorem~U,
+$\rho_{\rm exc}\to0$ if $A\to\infty$.
 
-\begin{remark}[a conditional route to the exact scale]\label{rem:sel}
+\begin{remark}[history of the two spectral arguments]\label{rem:sel}
 For $m=4$, an internal working document \cite{TTL} proves
 $\sum_{p\leq N}f_I(p)\ll N\log^2N$, i.e.\ removes the $\log\log N$ of
 \cite[Thm.~1.1]{ET}, \status{conditionally} on Selberg's eigenvalue
@@ -1574,14 +1589,15 @@ that for fixed $d$ the Type~I solutions are level-$d$ Heegner forms of
 discriminant $-4d$ with uniformly separated roots, and replaces
 Brun--Titchmarsh in the bad range by a spectral large sieve for box
 Poincar\'e series; with only the Kim--Sarnak bound it leaves a strip of
-positive width (a level-averaged variant reduces the loss for $m=4$
-unconditionally to $o(\log\log N)$, \cite[Thm.~1]{HN}).  The $m$-uniform
-version of the conditional argument, for $m\leq L^5$, is carried out in
-\cite{MN4}: it removes the factor $\log L$ from Theorem~L$'$ and gives the
-exact scale $\log N\asymp m^{1/3}$, conditionally on Selberg's
-conjecture (Section~\ref{sec:sel}).  The argument removes the
-primes $\ell\mid m$ from the sieving set and pays for this with the gain
-$\varphi(m)/m$ of the masses \cite[remarks after Thm.~3.8]{MN3}.
+positive width.  The $m$-uniform version of the conditional argument is
+\cite{MN4}.  It omits the primes $\ell\mid m$ from the sieving set and
+pays for this with the gain $\varphi(m)/m$ of the masses
+\cite[remarks after Thm.~3.8]{MN3}.
+Later, for $m=4$, averaging over levels reduced the loss to
+$o(\log\log N)$ with the published, unquantified estimates
+\cite[Thm.~2]{HN}, then removed it using (EFF) \cite[Thm.~1]{HN}.
+The transfer of this last argument to $4\leq m\leq L^5$ is
+\cite{Uniform}, using the same arithmetic gains.
 \end{remark}
 
 \emph{Pomerance--Weingartner.}  Their proof of \cite[Thm.~3.1]{PW}
@@ -1589,13 +1605,17 @@ counts, for primes $p\leq N$, the ones covered by Type~I congruences,
 $\ll(N/\varphi(m))\log^2N\log\log N\log m$, which they simplify to
 $(N/\varphi(m))\log^2N\log^2m$ for $\e^{m^{1/4}}\ll N<\e^m$, and the ones
 covered by Type~II congruences, $\ll(N/\varphi(m))\log^2N\log\log N$
-\cite[pp.~6--8]{PW}.  The proof is written for one $N=N(m)$, with
-$\varphi(m)/\log^2m=C\log^3N$, but the counts hold for every $N$ in that
-range, so most primes in $(N/2,N]$ are $m$-exceptional whenever
+\cite[pp.~6--8]{PW}.  In applying the dichotomy on p.~6 one must retain
+$p\nmid m$ from p.~3 or add the at most two primes above.  This does not
+affect the final dyad, where $N/2>m$ for large $m$.
+The proof is written for one $N=N(m)$, with
+$\varphi(m)/\log^2m=C\log^3N$.  Our reading of these counts gives
+$\rho_{\rm rep}\ll1/C$ for large $m$ throughout the range
 \begin{equation}\label{eq:PWrange}
  m^{1/4}\ll\log N\leq\bigl(\varphi(m)/(C\log^2m)\bigr)^{1/3}.
 \end{equation}
-They state this for $N=N(m)$: ``In our proof of Theorem~1.1 we actually
+Here $C$ is a sufficiently large fixed constant.  They state the
+conclusion for $N=N(m)$: ``In our proof of Theorem~1.1 we actually
 show that not only is there one exceptional $n>\exp(m^{1/3-\epsilon})$,
 but that most prime values of $n$ near this bound are exceptions''
 \cite[p.~2]{PW}.  The extension to the range \eqref{eq:PWrange} is our
@@ -1678,7 +1698,8 @@ particular there is no sharp threshold constant: the transition window
 has the same order $m^{1/3}$ as its location.
 \end{conjC2}
 
-Theorems~U and~L$'$ prove the two tails of C2 up to the gap above.  Even
+Theorems~U and~L$''$ (Section~\ref{sec:sel}) give both tails of C2 but
+not the profile.  Even
 the Poisson model with intensity $\lambda L^3/m$ predicts a
 non-degenerate $F$; the fibre masses $\mu_c\asymp t^3/m$ of
 Corollary~\ref{cor:fibre} are two-sided only up to constants and the data
@@ -1702,84 +1723,101 @@ $u,v\leq x^{1/6}$ is what keeps $z_j^2<\ell$, which distinctness needs.
 This mirrors the three-quarter ceiling of \cite[\S10]{TQ}.
 \end{assessment}
 
-\section{Under Selberg's eigenvalue conjecture}\label{sec:sel}
-% O120: source EXCEPTIONAL_MN4.md (DISCOVERIES (D)31 follow-up 3), review R117
-This section removes the factor $(\log\log N)^{1/3}$ of
-Section~\ref{sec:gap} \emph{conditionally} on a uniform form of Selberg's
-eigenvalue conjecture: the transition is then at $\log N\asymp m^{1/3}$
-with matching orders on both sides.  The source is the internal working
-document \cite{MN4}, which carries the conditional $m=4$ argument of
-\cite[Thm.~8.2]{HN} over to general $m$; we state the results and give a
-proof sketch with exact pointers.  \cite{MN4} received one internal
-hostile review (no fatal or major defect; minor repairs applied), not
-external refereeing.  For a prime $p\nmid m$ let $f_{I,m}(p)$ be the
+\section{Sharp order of the density transition}\label{sec:sel}
+The proof in \cite[\S\S1--5]{Uniform} combines the arithmetic of
+\cite[\S\S1--3]{MN4} (including \cite[Prop.~2.3]{MN3}, the
+Elsholtz--Tao reduction and divisor estimates, P\'olya--Vinogradov,
+Weil, Brun--Titchmarsh, Selberg's upper sieve, Mertens and standard
+class-number bounds) with the level average of \cite[\S9]{HN}.
+It replaces the conditional per-$d$ estimate of \cite[\S2.4]{MN4},
+not assuming it.  The main spectral input is (EFF), \cite[Thm.~A.1]{HN}: the exceptional-spectrum prefix
+estimate of \cite[Cor.~9.1]{HN} holds for $0<\varepsilon\leq1/4$ with
+$C_\varepsilon\leq\exp(\exp(A_0/\varepsilon))$, $A_0\geq1$ absolute,
+uniformly in the character modulus and even character.  This is an
+internal theorem relative to (B1)--(B5) of \cite{HN} (trace formulae,
+Weil and twisted Weil, Selberg's $3/16$ and the full-level gap
+$\lambda_1>1/4$) and the derivations of \cite{TTL3}.  Some fixed
+majorants were checked only for their parameter dependence; the twisted
+Weil input has only a proof sketch in the cited source.  This is not a
+numerical certification or a consequence of an unquantified $\ll_\varepsilon$.
+We give a sketch below.  The earlier argument of \cite{MN4} uses the
+following hypothesis \emph{instead} of (EFF).
+
+For a prime $p\nmid m$ let $f_{I,m}(p)$ be the
 number of Type~I solutions of $m/p=1/x+1/y+1/z$, i.e.\ those with $p\mid x$
 and $(p,yz)=1$, counted with the order of $y,z$.
 
 \begin{definition}[(SEL$_m$)]\label{def:sel}
 Let $m\geq4$.  \emph{Hypothesis} (SEL$_m$): for every $d\geq1$, every
 squarefree $q\geq1$ with $(q,2md)=1$ and every even Dirichlet character
-$\chi$ modulo $q$, the Laplacian $-\Delta$ on
+$\chi$ modulo $q$, the weight-zero Laplacian
+$-y^2(\partial_x^2+\partial_y^2)$ on
 $L^2(\Gamma_0(mdq^2)\backslash\mathbb H,\chi)$ has no eigenvalue in
-$(0,1/4)$.
+$(0,1/4)$.  Use the Friedrichs extension, measure $dx\,dy/y^2$ and
+multiplier $\chi(\gamma_{22})$; $q=1$ is included and equality at $1/4$
+is allowed.
 \end{definition}
 Each character space embeds in $L^2(\Gamma_1(mdq^2)\backslash\mathbb H)$, so
 (SEL$_m$) for all $m$ follows from Selberg's conjecture $\lambda_1\geq1/4$
 for every $\Gamma_1(M)$.  For $m=4$ it is the hypothesis (SEL) of
 \cite[Hyp.~1.1]{HN} (levels $4dq^2$, $q$ odd squarefree, $(q,d)=1$, even
-characters modulo $2q$, equivalently modulo $q$).  It is used only for
-levels $mdq^2$ with $m\leq(\log N)^5$.
+characters modulo $2q$, equivalently modulo $q$).  Only the alternative
+proof uses this exclusion, and only for $m\leq(\log N)^5$.
 
-\begin{theorem}[\status{conditional} on (SEL$_m$); proved in \cite{MN4} relative to the inputs of {\cite[Thm.~8.2]{HN}} and \cite{MN3}]\label{thm:selI} % R120 repair: proof in MN4, only sketched here
+\begin{theorem}[\status{proved} relative to (EFF) and the inputs of {\cite[\S0]{Uniform}}; full argument in {\cite[\S\S1--4]{Uniform}}, sketched here]\label{thm:selI}
 There is an absolute $N_0$ such that for $N\geq N_0$, $L=\log N$ and
 $4\leq m\leq L^5$,
 \[
- \sum_{N/2<p\leq N}f_{I,m}(p)\ll\frac{N(L^2+L\log^2m)}m+\frac{N\,m^{-0.35}}L .
+ \sum_{N/2<p\leq N}f_{I,m}(p)\ll\frac{NL^2}{m}.
 \]
 \end{theorem}
 
 \begin{theorem}[Theorem~L$''$]\label{thm:selL}
-For all $m\geq4$ and $N\geq16$, with $L=\log N$ and $A=L/m^{1/3}$,
+For all $m\geq4$ and $N\geq16$, with $L=\log N$,
 \[
- \rho_{\rm rep}(m,N)\ll\frac{L^3+L^2\log^2m}m+m^{-0.35}
- =A^3+A^2m^{-1/3}\log^2m+m^{-0.35}.
+ \rho_{\rm rep}(m,N)\ll
+ \begin{cases}
+ L^3/m & (m\leq L^5),\\
+ m^{-0.35} & (m>L^5).
+ \end{cases}
 \]
-This is \status{conditional} on (SEL$_m$) when $m\leq L^5$, and
-\status{proved} \textup{(}unconditionally, from Theorem~L$'$ and
-Lemma~\ref{lem:hugem}\textup{)} when $m>L^5$.
+This is \status{proved} relative to Theorem~\ref{thm:selI}, the dichotomy
+of Section~\ref{sec:lower}, Proposition~\ref{prop:typeII} and the prime number theorem in the first
+range, and follows without spectral input from Theorem~L$'$ and
+Lemma~\ref{lem:hugem} in the second.
 \end{theorem}
 
 \begin{corollary}[sharp order of the transition]\label{cor:sharp}
 For every $\varepsilon\in(0,1)$ there are $c_\varepsilon,A_\varepsilon>0$ and
 $m_\varepsilon$ such that for all $m\geq m_\varepsilon$ and $N\geq16$:
 \begin{itemize}
-\item[(a)] \textup{(}\status{conditional} on (SEL$_m$)\textup{)} if
+\item[(a)] \textup{(}\status{proved} relative to Theorem~L$''$\textup{)} if
 $\log N\leq c_\varepsilon m^{1/3}$ then $\rho_{\rm rep}(m,N)\leq\varepsilon$;
 \item[(b)] \textup{(}\status{proved}, Theorem~U; ineffective\textup{)} if
 $\log N\geq A_\varepsilon m^{1/3}$ then $\rho_{\rm exc}(m,N)\leq\varepsilon$.
 \end{itemize}
-So under (SEL$_m$) the density transition for $m/p$ lies at
+Thus the density transition for $m/p$ lies at
 $\log N\asymp m^{1/3}$, with matching orders on both sides.
 \end{corollary}
 
 \begin{proof}
-(a) By Theorem~\ref{thm:selL} with $A\leq c_\varepsilon$,
-$\rho_{\rm rep}\leq C(c_\varepsilon^3+c_\varepsilon^2m^{-1/3}\log^2m+m^{-0.35})$,
-which is $\leq\varepsilon$ for $c_\varepsilon=(\varepsilon/3C)^{1/3}$ and $m\geq m_\varepsilon$.
-(b) is Theorem~U, valid for all $m\geq4$.
+(a) By Theorem~\ref{thm:selL}, $A=L/m^{1/3}\leq c_\varepsilon$ gives
+$\rho_{\rm rep}\leq C\max(c_\varepsilon^3,m^{-0.35})$.  Choose
+$c_\varepsilon=(\varepsilon/C)^{1/3}$, then $m_\varepsilon$ sufficiently large.
+(b) Fix $s=s_\varepsilon$ as in the proof of Theorem~U.  Taking
+$A_\varepsilon=\max(C_1s^{4/3},\log N_0(s))$ absorbs the ineffective
+onset $N_0(s)$ of Theorem~\ref{thm:U13}, even for all $m\geq4$.
 \end{proof}
 
-The restriction $m\geq m_\varepsilon$ only makes $m^{-0.35}$ and
-$m^{-1/3}\log^2m$ small; for bounded $m$ the transition concerns bounded
-$N$.  Theorem~\ref{thm:selL} gives the profile bound $\rho_{\rm rep}\ll A^3$
-for $m^{-0.11}\ll A\ll1$, the shape of the small-$A$ end of the fit of
-Section~\ref{sec:numerics} (which is \status{evidence} only).  Nothing
-here bears on Conjecture~C2: Corollary~\ref{cor:sharp} fixes the order of
-the transition, not the existence of a limit profile $F(A)$.
+The lower-side bounds are effective relative to the stated inputs, with
+an enormous onset for Theorem~\ref{thm:selI}; no effective joint choice is
+claimed.  Theorem~\ref{thm:selL} gives $\rho_{\rm rep}\ll A^3$ for
+$A\geq m^{-2/15}$ (equivalently $m\leq L^5$).  This is an upper bound,
+not the existence of a limit profile $F(A)$ in Conjecture~C2.
 
 \begin{proof}[Proof of Theorem~\ref{thm:selL}, given Theorem~\ref{thm:selI}]
-This is \cite[Thm.~5.1]{MN4}.
-(i) If $\log m>L/10$, Lemma~\ref{lem:hugem} gives
+Follow \cite[Thm.~5.1]{MN4} with the sharper mean above.
+(i) If $m>L^5$ and $\log m>L/10$, Lemma~\ref{lem:hugem} gives
 $\rho_{\rm rep}\leq\e^{CL/\log L}/m$.  For $L\geq L_0:=\e^{20C}$ we have
 $CL/\log L\leq10C\log m/\log L\leq0.65\log m$, so $\rho_{\rm rep}\leq m^{-0.35}$.
 For $L<L_0$ either $\rho_{\rm rep}=0$ or $m\leq3\e^{L}<3\e^{L_0}$, and the
@@ -1788,95 +1826,204 @@ claim is trivial.
 $L^3\log L/m\leq m^{-2/5}\log m$ and $L^2\log^2m\log L/m\leq m^{-3/5}\log^3m$,
 both $\ll m^{-0.35}$; Theorem~L$'$ (whose hypothesis $L\leq m^{1/2}$ holds)
 gives $\rho_{\rm rep}\ll m^{-0.35}$, unconditionally.
-(iii) If $m\leq L^5$, then $\log m\leq L/10$ for $N\geq N_0$.  The primes with a
+(iii) If $m\leq L^5$, then $m<N/2$ and $\log m\leq L/10$ for $N\geq N_0$
+after enlarging $N_0$.  The primes with a
 Type~II solution number $\ll(N/L)(L^3+m^{0.02})/m$
 (Proposition~\ref{prop:typeII}), and those with a Type~I solution are at
 most $\sum_{N/2<p\leq N}f_{I,m}(p)$, bounded by Theorem~\ref{thm:selI}.
-Divide by $\pi^*(N)\gg N/L$ and use $m^{0.02}/m\leq m^{-0.35}$.  For
+Divide by $\pi^*(N)\gg N/L$ and use $m^{0.02}\leq L^{0.1}$.  For
 $N<N_0$ the integer $m\leq L^5$ is bounded and the claim is trivial.
 \end{proof}
 
 \begin{proof}[Sketch of proof of Theorem~\ref{thm:selI}]
-The full argument is \cite[\S\S1--4]{MN4}, which runs the proof of
-\cite[Thm.~8.2]{HN} (the case $m=4$ over $p\leq N$) with $4$ replaced by
-$m$.  We list the steps and what changes.
+We follow \cite[\S\S1--4]{Uniform}.  In this proof only, $A$ denotes a
+dyadic scale for $a$, not $L/m^{1/3}$.  The restriction $m\leq L^5$ means
+that polynomial losses in $m$ in a \emph{remainder} cost only powers of $L$.
+We cannot afford such losses in the main terms.
 
-\emph{Why $m\leq L^5$ costs nothing.}  For $m>L^5$, Theorem~L$'$ already
-gives $\rho_{\rm rep}\ll m^{-0.35}$ (part (ii) above; \cite[Lemma~0.1]{MN4}).  For
-$m\leq L^5$ every factor $m^{O(1)}$ in a \emph{remainder} is $L^{O(1)}$, and
-the proof of \cite[Thm.~8.2]{HN} already absorbs $L^{O(1)}$ losses in
-remainders: the layers with saving parameter $k\leq C_1\log L$ go to
-Brun--Titchmarsh.
-
-\emph{Reduction} (\cite[Lemma~1.1]{MN4}, \status{proved}).  The proof of
-\cite[Prop.~2.2]{ET} with $4$ replaced by $m$ gives
-$f_{I,m}(n)\leq2\sum_{c\geq1}w_{c,m}(n)$, where $w_{c,m}(n)$ counts
-$(a,d,f)$ with $f\mid ma^2d+1$, $n=macd-f$, $0<f\leq2n$.  Since
-$ef=ma^2d+1$, the variables $e,f,n$ are coprime to $m$ and $n$ is coprime
-to $d$; so no prime dividing $md$ can be sieved.
+\emph{Reduction} (\cite[Lemma~1.1]{MN4}).  Here $p>N/2>m$.  As in
+\cite[Prop.~2.2]{ET}, remove $p$ from $x$ and divide out the common gcd
+$d$.  Each remaining coordinate divides the product of the other two,
+so prime valuations give $(ab,ac,bc)$ with $a,b,c$ pairwise coprime.
+Thus $(x,y,z)=(pdab,dac,dbc)$ and $mabcd=c+p(a+b)$.  Since $p\nmid c$,
+$e=(a+b)/c$ is integral.  Then $f=macd-p$ satisfies
+$bf=pa+c$, $ef=ma^2d+1$.  Orienting $a\leq b$ gives $0<f\leq p+2\leq2p$.
+Hence $f_{I,m}(p)$ is bounded by twice the number of $(a,c,d,f)$ with
+\[
+ f\mid ma^2d+1,\qquad p=macd-f,\qquad 0<f\leq2p:
+\]
+$e$ and $b=ce-a=(pa+c)/f\geq a/2$ are recovered.  In particular
+$(ef,md)=1$ and $(p,md)=1$.
 
 \emph{Heegner forms} (\cite[\S2.1]{MN4}, \status{proved}).  For fixed
-$t=md$ the forms $[f,2ta,te]$ with $ef-ta^2=1$ are exactly the positive
+$t=md$ the uncut forms $[f,2ta,te]$ with $a\in\mathbb Z$, $e,f>0$,
+$ef-ta^2=1$ are exactly the positive
 definite forms $[U,B,V]$ of discriminant $-4t$ with $2t\mid B$, $t\mid V$.
 This set is $\Gamma^0(t)$-stable, with no parity condition, and its
 roots satisfy $\cosh\operatorname{dist}\geq3/2$, uniformly in $m$, by
 \cite[Lemma~2.2$_m$]{MN4} (cf.\ \cite[Lemma~3.2]{HN}).  The level $4dq^2$ of \cite{HN} becomes % R120 repair
 $M=mdq^2$, and the group $\Gamma(2q)$ becomes $\Gamma(q)$.
 
-\emph{Spectral side} (\cite[\S2.2]{MN4}, \status{conditional} on (SEL$_m$)).
-The box-variance bound \cite[Prop.~5.1]{HN} holds verbatim for the groups
-$\Gamma_0(mdq^2)$ with even nebentypus modulo $q$ (the infinity cusp has
-width $1$; elliptic elements, which occur for small $md$, are harmless
-because \cite{HN} uses orbifold weights).  This is the only place where
-(SEL$_m$) is used.  It gives the per-$d$ count
-\cite[Thm.~6.2$_m$]{MN4}, the analogue of \cite[Thm.~6.2]{HN}, with local
-densities computed in \cite[Lemma~6.1$_m$]{MN4}.  The per-$a$
-Poisson--Weil count \cite[Prop.~7.1]{HN} carries over with modulus $ma^2$
-\cite[\S2.6]{MN4}.  Its saving and that of the per-$d$ count again
-degenerate linearly at $d=a$.  The value of $m$ enters the remainders only
-polynomially, as $(md/A)^{1/2}$ and $m^{1/2}A/D$.
+Use either cusp, interchanging $e,f$ in the second.  The sieve
+functionals are $cB/2-U$ and $cB/2-V/t$, respectively.  For squarefree
+$q$ with $(q,2mcd)=1$, scaling the roots by $1/(tq)$ conjugates
+$\Gamma^0(t)\cap\Gamma(q)$, projectively, to the subgroup of
+$\Gamma_0(M)$ with both diagonals $\equiv\pm1\pmod q$ (same sign).
+Its index is $\varphi(q)/2$ for $q>1$, one for $q=1$.  With unnormalised
+norms, the squared norm of the centred series is the average of the
+corresponding squared norms over even characters modulo $q$.
+The cusp at infinity has width one; indeed every cusp $a'/r$ is singular
+since $q^2\mid r^2 M/(M,r^2)$ implies $q\mid r M/(M,r^2)$.
+Use orbifold weights as in \cite[\S4]{HN}.  At $q=1$ the orbit count
+is bounded by $h(-4t)+\ind_{t\equiv3\ (4)}h(-t)\ll\sqrt t\log(2t)$:
+at most one orbit per integral class occurs, but one must allow content
+two \cite[\S2.5]{MN4}.
 
-\emph{Main terms} (\cite[\S3]{MN4}, \status{proved}).  Since the sieve
-cannot use the primes $\ell\mid m$, every sieve product loses
-$m/\varphi(m)$.  This is paid for by the coprimality gain $\varphi(m)/m$ of
-the masses: the divisors $e,f$ of $ma^2d+1$ are coprime to $m$
-(Lemma~\ref{lem:ETPV}, i.e.\ \cite[Prop.~2.3]{MN3}).  A Brun--Titchmarsh
-sum over moduli $mx$ alone has no such gain, so each one is arranged to
-take its gain from a variable coprime to $m$.  One weighted divisor-sum
-estimate, \cite[\S3.2(c)]{MN4}, holds only for $D,F\geq L^{100}$ and is
-used only there; the range $D\leq L^{100}$ is handled separately by
-aggregated Brun--Titchmarsh.  The large-$c$ part, \cite[\S3.4]{MN4},
-contributes the term $L\log^2m$ and the term $m^{-0.35}$.
+\emph{Spectral cells} (\cite[\S\S1,3]{Uniform}).  Set $c\asymp C\ll N^\eta$,
+$a\asymp A$, $b\asymp N^\beta$, $D<d\leq2D$, $mCAD\asymp N$,
+with $\eta>0$ small and fixed.
+Write $\delta=|\log(A/D)|/L$, $k=\lfloor\delta L\rfloor$, $C=2^j$
+($j=0$ for $c=1$).  After the arithmetic cuts of \cite[\S4]{MN4}, the
+spectral argument is needed only for $D<A$, $D>L^{100}$, $A\geq N^{0.30}$.
+The selected divisor $f'=e$ or $f$ has scale $F'$ satisfying
+\[
+ 1\leq F'\ll A\sqrt{mD},\qquad (1+A/F')^{1/2}\ll N^{\delta/4}.
+\]
+Indeed in (b2) take $e$ of scale $E\ll A$ only for $k\geq2j$, so
+$A/E\ll c\leq\exp(k/2)$.  In (b5) take $f$ of scale $F\ll A$ only for
+$k'=\lfloor(\beta-1)L\rfloor\leq k/2$, so $A/F\ll\exp(k/2)$.
+In (b3) take the smaller divisor, using $e,f\gg A$ and $ef=ma^2d+1$.
 
-\emph{Assembly} (\cite[Thm.~4.1]{MN4}).  Steps (1)--(5) (as in \cite{TTL}) of the proof of
-\cite[Thm.~8.2]{HN}, plus $D\leq L^{100}$, hold with every main term multiplied by $1/m$ and % R120 repair
-with no factor $m/\varphi(m)$.  The degenerating savings are summed by
-\cite[Lemma~8.1]{HN}.
+Fix odd squarefree $q\leq N^{1/50}$ with $(q,mc)=1$.  Restrict the
+$d$-sum to $(q,d)=1$: the fixed-$d$ sieve omits primes dividing $2mcd$,
+and we sum absolute errors even when the weights depend on $d$.
+Put $T=mD$ (not the cutoff $L^{100}$ of \cite{MN4}), $M_0=2Tq^2$,
+$\lambda=\lambda_1/q\asymp A/(qF')$,
+$\lambda_-=\min(1,\lambda)$, $Y_d=1/(qF'\sqrt t)$, $Y_0=1/(qF'\sqrt T)$.
+Use compatible boxes $\phi(x/\lambda)W(y/Y_d)$ at
+$x+iy=(-a+i/\sqrt t)/(qf')$: they cut $a/f'$ and $1/f'$ at scales
+independent of $d,q$.  Here $M_0\geq q$, $Y_d\in[Y_0/\sqrt2,Y_0]$,
+$Y_0\leq1$, and $Y_d\leq\lambda\mathcal L^{-3}$ since
+$\lambda/Y_d\asymp A\sqrt t$.  Take $\mathcal L$ a sufficiently large
+absolute multiple of $L$ to dominate both $\log(2+1/(\lambda_-Y_0))$
+and $\log(2+1/(\lambda Y_d)+1/Y_d+M)$.
+
+Write $E_d(q)$ for the box count minus local density times model mass
+as in \cite[\S2.4]{MN4}.  At $\ell\mid q$ the density is
+$(\ell-1)/(\ell^2+\ell(\frac{-t}{\ell}))$; the orbit count grows by
+at most $q^2$.  Sobolev duality, the class bound and Cauchy--Schwarz give
+\[
+ \sum_d|E_d(q)|\ll L^B q D^{1/2}T^{1/4}(\textstyle\sum_d V_d)^{1/2},
+\]
+where $V_d$ is the squared norm of $1-\Delta$ applied to the centred
+box Poincar\'e series.  In this estimate and below $B$ denotes an
+absolute exponent, possibly different at each occurrence.
+The ordinary part (real parameters, including zero, and continuous
+spectrum) satisfies, by the proof of \cite[Prop.~5.1]{HN},
+\[
+ \sum_d V_d^{\rm ord}\ll L^B\left[DA\sqrt T(1+\lambda)
+        +m^{-1}N^{1/100}q^{-3/2}Y_0^{-1}\right].
+\]
+Here use Drappeau \cite[Prop.~4.7]{Dr} with fixed exponent $1/100$
+(at infinity, $\rho_{\rm HN}(\pm n)=2\sqrt n\,\rho_{\rm Dr}(\pm n)$ for
+$n>0$), $1/\lambda\ll q\sqrt T\leq N$, and standard congruence spectral theory:
+residual constants only, measure $dt/(4\pi)$ over singular cusps,
+unitary scattering (\cite[\S\S3--4]{Sel}, independently of its
+conditional cuspidal exclusion).
+
+\emph{Exceptional part.}  The prefix estimate of \cite[Cor.~9.1]{HN}
+already permits any subset of levels $M\leq M_0$ divisible by $q$:
+the summands are nonnegative.  Use the distinct levels $mdq^2$, not an
+extension of the main-term masses to all levels.  For $0<\varepsilon\leq1/4$
+the proof of \cite[Prop.~9.4]{HN} gives the exceptional variance bound
+\[
+ \sum_d V_d^{\rm exc}\ll L^B C_\varepsilon(M_0/\lambda_-)^\varepsilon
+ Y_0^{-1}\bigl[\lambda_-M_0+1+\lambda_-Y_0^{-1/2}\bigr].
+\]
+In fact the levels enter that proof only in the prefix bound.  For
+$t_j=i\sigma_j$, $0<\sigma_j\leq1/4$, use the Mellin line
+$\Re s=\sigma_j+1/\mathcal L$ and at prefix length $u$ the weight
+$\max(1,1/(\pi uY_0))^{2\sigma_j}$ \emph{inside} partial summation.
+Reflection $z\mapsto-\bar z$ exchanges signs with the same $\chi$;
+the factor $(Y_d/\lambda)^2$ of the second differentiated box is at most one.
+Using $M_0/\lambda_-\leq N^3$, we get, up to $L^B C_\varepsilon^{1/2}N^{2\varepsilon}$,
+\[
+ \frac{\sum_d|E_d(q)|}{AD}\ll
+ mq^2\sqrt{D(1+\lambda)/A}
+ +\frac{m^{1/2}q^{3/2}N^{1/200}(F')^{1/2}}{A}
+ +\frac{m^{5/8}q^{5/4}(F')^{1/4}D^{1/8}}{A^{1/2}}.
+\]
+Restoring the common factor and using the two bounds on $F'$ gives
+\cite[(1)--(3)]{Uniform}
+\[
+ \frac{\sum_d|E_d(q)|}{AD}\ll L^B C_\varepsilon^{1/2}N^{2\varepsilon}
+ m q^2 N^{-\delta/4}.
+\]
+The fixed loss $N^{1/200}$ is absorbed by $A^{-1/4}$ in its own term,
+not charged against $N^{-\delta/4}$.
+
+Take $w=128A_0/\log L$, $\varepsilon=w/64$ and $N_0$ large enough that
+$\log\log N_0\geq512A_0$, so $w\leq1/4$.  For $\delta\geq w$ take sieve
+level $Q=z^2=N^{\delta/64}\leq N^{1/50}$.  Since
+$\sum_{q\leq Q}3^{\omega(q)}q^2\ll L^B Q^3$ and $m\leq L^5$, the
+normalised remainder, including the $q=1$ model-mass error with its
+polylogarithmic weight, is
+\[
+ \ll L^B\exp(\sqrt L/2) N^{-11\delta/64}\ll1/(\delta L).
+\]
+Here (EFF) bounds $C_\varepsilon$ by $\exp(\sqrt L)$; the sieve
+main-term saving is still $1/\log z\asymp1/(\delta L)$.
+
+\emph{Main terms and assembly} (\cite[\S\S3--4]{MN4},
+\cite[\S\S2,4]{Uniform}).  The sieve loss $m/\varphi(m)$ from omitting
+$\ell\mid m$ is paid by the mass gain $h=\varphi(m)/m$.  For fixed $d$
+use \cite[\S3.3]{MN4} (the weighted root bound in \S3.2(c) is used only
+for $D,F'\geq L^{100}$).  For fixed $a$ the Poisson--Weil argument on
+$D\geq A$ uses modulus $ma^2$ and has model mass
+$\ll D\varphi(ma^2)/(ma^2)$, cancelling the loss directly; here use
+$Q=N^{\delta/4}$ for $k\geq C_1\log L$ with $C_1$ sufficiently large.
+The initial short-modulus cuts, $D\leq L^{100}$, bands and
+Brun--Titchmarsh alternatives in (b2) and (b5) are unchanged.
+For $c>N^\eta$ retain the intermediate tiny-box estimate
+$Nm^{0.014}/(L\varphi(m))$ of \cite[\S3.4]{MN4}; it fits $NL^2/m$,
+as does the regular contribution since $\log m\leq5\log L$.
+This alone removes the extra $Nm^{-0.35}/L$ of \cite[Thm.~4.1]{MN4},
+a gain for $L^{3/0.65}<m\leq L^5$ independent of the spectral improvement
+(see also \cite[(5)]{Uniform}).
+
+On the residual strip $D<A$, $\delta<w$, and for small $k$ on the
+opposite side, $A,D\geq N^{1/4}$ since $\delta\leq1/3$.  Apply
+Brun--Titchmarsh in $c$ with modulus $mad$ to the whole layer, using
+\cite[\S3.3(a2)]{MN4}; this costs $\ll(N/m)L/(1+j)$ per $(j,k)$,
+including the trivial count at $j=0$.  The strip thus costs
+$\ll(N/m)L(wL+1)\log L\ll A_0 NL^2/m$.
+Elsewhere combine this bound when available with the $1/k$ saving:
+$\sum_{1\leq j,k\ll L}1/\max(j,k)\ll L$, and likewise for $(k,k')$
+in (b5), as detailed in \cite[\S4]{Uniform}.  This proves the claimed
+mean relative to the indicated inputs.
 \end{proof}
 
-\begin{remark}[what is unconditional for general $m$]\label{rem:seluncond}
-The unconditional parts of \cite{MN4} are the reduction, the separation
-and invariance of the level-$md$ Heegner forms, the local densities, the
-class counts and the per-$a$ count, and the Brun--Titchmarsh masses with
-the exact gain $\varphi(m)/m$ \cite[\S6]{MN4}.  Without (SEL$_m$) the lower
-side is still Theorem~L$'$, and the transition is known only within
-$c(m/\log m)^{1/3}\leq\log N\leq A\,m^{1/3}$.  With the single-level
-Kim--Sarnak bound the argument leaves a strip of positive width next to
-$d=a$, as in \cite[\S10]{HN}, independently of $m$.  For $m=4$,
-\cite[Thm.~1]{HN} (= \cite[Thm.~9.9(i)]{HN}) removes this obstruction
-\emph{unconditionally}, by averaging the exceptional spectrum over the
-levels $4dq^2$, $d\asymp D$, with a level-averaged large sieve of
-Deshouillers and Iwaniec in Drappeau's nebentypus form \cite[\S9]{HN}.  This gives $\sum_{p\leq N}f_I(p)=o(N\log^2N\log\log N)$
-without a rate; the bound $\ll N\log^2N$ \cite[Thm.~9.9(ii)]{HN} is
-conditional on a quantified form (EFF) of the $\varepsilon$-constants in
-those estimates.  Neither \cite{MN4} nor \cite{HN} treats the levels
-$mdq^2$ for general $m$ by this averaging, so whether the unconditional
-result transfers, uniformly for $m\leq L^5$, is \emph{open}
-(Problem~\ref{prob:gap}).  Even an $m$-uniform
-transfer of \cite[Thm.~1]{HN} would only improve Theorem~L$'$ by an
-unquantified factor $o(1)$, not give the exact scale.  An $m$-uniform
-transfer of the (EFF) case would give Corollary~\ref{cor:sharp}(a)
-conditionally on (EFF) instead of (SEL$_m$).
+\begin{remark}[alternative spectral input]\label{rem:seluncond}
+The single-level Kim--Sarnak bound leaves a strip of positive width
+near $D=A$ \cite[\S6]{MN4}.  The published, unquantified level average
+alone does not justify $w\asymp1/\log L$ here.  But \emph{assuming}
+(SEL$_m$) the exceptional contribution vanishes.  The ordinary bound
+alone, valid also for $q\leq N^{1/16}$, gives
+$\sum_d|E_d(q)|/(AD)\ll L^B q\sqrt m\, N^{-\delta/4}$, so one can take
+$Q=N^{\delta/16}$ and set aside only $k\leq C_1\log L$ in the spectral
+cells \cite[\S3]{Uniform}.  This is the \status{conditional} alternative
+of \cite{MN4}, with the same large-$c$ refinement as above, not a
+hypothesis of Theorem~\ref{thm:selI}.
+
+For a proposed source of this exclusion see \cite[\S\S1--3]{Sel}:
+the last conjunct of \nolinkurl{Results.ramanujan_selberg} in
+\nolinkurl{constantterm/gln} at \texttt{2e2c0bfdd88e}, with elliptic
+regularity and scalar spectral theory, would imply it simultaneously for
+all $m$.  This reading is \status{conditional} on an unrefereed input
+that would give Selberg's conjecture for all congruence subgroups.
+The reported external checks concern a formal specification, not this
+mathematical interpretation.  We neither adopt that input nor rely on
+it for (EFF).
 \end{remark}
 
 \section{The lower end of the window range}\label{sec:lowerend}
@@ -1959,9 +2106,8 @@ one point of the window.  Nothing here excludes such input.
 \end{assessment}
 
 \section{Literature}\label{sec:literature}
-The following was checked in October 2026 by web searches and by
-reading the papers where accessible.  It is an assessment, not an
-exhaustive survey.
+The following list records an October 2026 search, with later comparisons
+below.  It is an assessment, not an exhaustive survey.
 \begin{itemize}
 \item Elsholtz and Tao \cite[\S1]{ET} cite Vaughan's bound
 $N\exp\{-c(\log N)^{2/3}\}$ over $n<N$ (``for instance''), and refer to
@@ -2006,17 +2152,31 @@ against the bibliography of \cite{ET}; \cite{Vaughan} was not accessible
 to us; \cite{MV}, \cite{Davenport} and \cite{BHP} are standard references
 that we did not re-read for this note.
 \end{itemize}
-We found no published short-interval or progression version.  The
-exponent $3/4$ over initial segments was claimed earlier by Kandukoori,
-Ramesh and Kumar \cite{KRK}, for $m=4$ (their Theorem~1) and for each
-fixed $m\geq4$ with constants depending on $m$ (their Theorem~2); their
-preprint is unrefereed and their analytic proof was not re-audited here,
-and the internal argument \cite{TQ} is likewise not externally refereed.
-As far as we can tell, the short-interval and progression forms of
-Theorem~\ref{thm:A}, its uniform dependence on $m$, Corollary~\ref{cor:D} and Theorems~U and~L$'$ are new
-relative to \cite{PW}, \cite[Rem.~7.3]{Els} and the stated theorems of
-\cite{KRK}; the location of the
-transition is posed as open in \cite[p.~2]{PW} and \cite{Pom26}.  The method is that of \cite{TQ} with $4$ replaced by $m$.
+\emph{Later comparisons.}  Kandukoori, Ramesh and Kumar \cite{KRK}
+claimed $3/4$ over initial segments for $m=4$ and each fixed $m\geq4$.
+Trybushnyi \cite[Thm.~1.1(b), v1]{Try} states the uniform $m^{-1/4}$
+version there for $h=\lfloor\log_2N\rfloor\geq4096$ (base two),
+$m\geq4$, $mh\geq2^{61}$ and $2^{90}m\leq h^3$, with explicit constants;
+v2 states it for $4\leq m\leq(\log N)^3/B$, $N\geq N_0$.  The dated
+deposit for (b), 6 October, precedes our first uniform statement on
+8 October; these dates alone do not establish public priority.  Neither
+initial-segment statement gives our shift-uniform version as stated.
+For a later, related claim for fixed polynomial inputs at numerator four
+see Liu \cite[\S2]{Liu}.
+
+For primes, the earlier claim of Akaka \cite{Akaka} gives at most
+$CmX/(\log X)^4$ primes in $(X,2X]$ with fewer than
+$c(\log X)^3/m$ strict Type~II representations, for $X\geq X_0$ and
+$4\leq m\leq(\log X)^3$.  With $X=N/2$ this would already imply the
+conclusion of Theorem~U.  In the other direction \cite[Thm.~1.1]{MathNotes}
+claims $\sum_{p\leq X}\max_{m\geq1} F_I(m,p)\ll X\log^2X$ (using the
+same divisibility definition at all numerators).  This includes the
+fixed-$4$ bound but has no $1/m$ saving; their Theorem~1.2 with such a
+factor concerns integers and fixed $m$.  In Theorem~\ref{thm:selI} we fix
+one $m$ throughout each prime sum, not a weighted maximum.  These are
+comparisons to statements only, not audits of proofs or Lean builds;
+we claim no priority.  See \cite[\S6]{Uniform} and the literature notes
+there.  Our window method is that of \cite{TQ} with $4$ replaced by $m$.
 As explained in the introduction, a specialist would expect the
 short-interval transfer, and presumably Vaughan's argument already gives
 $E_4(I)\ll|I|\exp\{-c(\log|I|)^{2/3}\}$ for intervals.  An earlier
@@ -2041,29 +2201,15 @@ is whether every prime modulus $q$ is covered for general $m$
 (Remark~\ref{rem:smoothq}).
 \end{problem}
 
-\begin{problem}[the transition gap]\label{prob:gap}
-Close the gap $(\log\log N)^{1/3}$ between Theorems~L$'$ and~U
-unconditionally.
-One loss remains, on the lower side: (i) a Type~I prime count
-without the Brun--Titchmarsh $\log L$, uniformly in $m$; this is the open
-$\log\log N$ of \cite[Thm.~1.1]{ET} already for $m=4$.  It is removed
-conditionally on Selberg's eigenvalue conjecture, uniformly for
-$m\leq L^5$ (Theorem~\ref{thm:selI}, Corollary~\ref{cor:sharp}); for
-$m=4$ it is reduced unconditionally to $o(\log\log N)$ without a rate
-\cite[Thm.~1]{HN}.  Does the level-averaged argument of \cite[\S9]{HN}
-carry over to the levels $mdq^2$, uniformly for $m\leq L^5$
-(Remark~\ref{rem:seluncond})?  With a rate, i.e.\ with an
-$m$-uniform form of \cite[Thm.~9.9(ii)]{HN}, this would make
-Corollary~\ref{cor:sharp}(a) conditional only on (EFF).  (The factor
-$m/\varphi(m)$ of \cite{MN2} is removed by Lemma~\ref{lem:ETPV}.)  Also: (ii) an effective, quantitative
-form of Theorem~U in the range $1\ll A\ll(\log m)^{4/3}$ not covered by
+\begin{problem}[quantitative transition]\label{prob:gap}
+Theorem~\ref{thm:selI} gives the uniform Type~I bound for $4\leq m\leq L^5$
+relative to (EFF) and the cited inputs.  On the upper side, give an
+effective, quantitative form of Theorem~U, especially
+when $A=L/m^{1/3}$ grows more slowly than $(\log m)^{4/3}$, outside
 Corollary~\ref{cor:D}.  Is $\rho_{\rm exc}(m,N)$ monotone in $N$?
-For $m\geq\varepsilon(\log N)^3$ Theorem~\ref{thm:A} is trivial, and
-when $(\log N)^3\log\log N/m\to0$ % R104 repair; O113: m in place of phi(m)
-most primes are
-exceptional (Theorem~L$'$), so $E_m(N)\gg N/\log N$ there and no saving beyond
-$\log\log N+O(1)$ is possible.  What is the true size of $E_m(N)/N$ in
-between?
+When $L^3/m\to0$, most primes are exceptional (Theorem~L$''$), so
+$E_m(N)\gg N/\log N$ there.  What is the true size of $E_m(N)/N$
+when $L\asymp m^{1/3}$?
 \end{problem}
 
 \begin{problem}[the profile]
@@ -2087,6 +2233,10 @@ needs a new source of class mass, not a better transfer.
 \end{problem}
 
 \begin{thebibliography}{99}
+\bibitem[Ak]{Akaka}
+B.~Akaka, \emph{Uniform cubic lower bounds for strict three-unit-fraction
+representations at primes}, v0.8, 22 September 2026,
+\url{https://zenodo.org/records/22905042} (record description).
 \bibitem[BHP]{BHP}
 R. C. Baker, G. Harman and J. Pintz, The difference between consecutive
 primes, II, \emph{Proc. London Math. Soc. (3)} \textbf{83} (2001),
@@ -2098,19 +2248,27 @@ Springer, 2000.
 \bibitem[E]{Els}
 C. Elsholtz, Sums of $k$ unit fractions, \emph{Trans. Amer. Math. Soc.}
 \textbf{353} (2001), 3209--3227.
+\bibitem[Dr]{Dr}
+S.~Drappeau, Sums of Kloosterman sums in arithmetic progressions, and the
+error term in the dispersion method, \emph{Proc. Lond. Math. Soc.}
+\textbf{114} (2017), 684--732; arXiv:1504.05549 (arXiv numbering).
 \bibitem[ET]{ET}
 C. Elsholtz and T. Tao, Counting the number of solutions to the
 Erd\H{o}s--Straus equation on unit fractions, \emph{J. Aust. Math.
 Soc.} \textbf{94} (2013), 50--105; arXiv:1107.1010.
 \bibitem[HN]{HN}
-\emph{The Elsholtz--Tao Type~I sum: an unconditional improvement, and the
-removal of the double logarithm under Selberg's conjecture}, research
+\emph{The Elsholtz--Tao Type~I sum is $O(N\log^2N)$}, research
 note, \texttt{paper/es-typei-heegner-note.tex}, this repository, 2026;
 internal review only.  Numbering of statements as in the compiled
 version.
 \bibitem[Li]{Li}
 Delang Li, On the equation $4/n=1/x+1/y+1/z$, \emph{J. Number Theory}
 \textbf{13} (1981), 485--494.
+\bibitem[Liu]{Liu}
+L.~Liu, preprint, 6 December 2026, \url{https://doi.org/10.5281/zenodo.24885114}.
+\bibitem[M1729]{MathNotes}
+Math Notes 1729, \nolinkurl{mean-counts/averages.tex}, v2.3.1-rc.4,
+\url{https://github.com/math-notes-1729/mean-counts/blob/f99b0c6cbc8dad12c48e27f0271f0871e71e915b/averages.tex}.
 \bibitem[MN]{MN}
 \emph{EXCEPTIONAL\_MN: the $3/4$ exceptional-set bound for $m/n$},
 internal working document \texttt{EXCEPTIONAL\_MN.md}, this repository,
@@ -2165,6 +2323,18 @@ this repository, 2026; hostile review
 Selberg's eigenvalue conjecture}, internal working document
 \texttt{EXCEPTIONAL\_TYPEI\_LOGLOG.md}, this repository, 2026; hostile
 review (two rounds) \texttt{reviews/exceptional-typei-loglog-review.md}.
+\bibitem[TTL3]{TTL3}
+\emph{Towards an unconditional (EFF)}, \nolinkurl{EXCEPTIONAL_TYPEI_LOGLOG3.md}
+and \nolinkurl{scripts/ttl3_*.md}, internal derivations for \cite[Appendix~A]{HN}.
+\bibitem[Sel]{Sel}
+\emph{Which Selberg statement reaches the varying-numerator problem?},
+\nolinkurl{notes/z133/SEL.md}, this repository, 2026; internal argument.
+\bibitem[Unif]{Uniform}
+\emph{The varying-numerator transfer, with two distinct spectral inputs},
+\nolinkurl{notes/z133/UNIFORM.md}, this repository, 2026; internal argument.
+\bibitem[Try]{Try}
+D.~Trybushnyi, arXiv:2611.14167v1 and v2; earlier deposit
+\url{https://doi.org/10.5281/zenodo.23188522}.
 \bibitem[KRK]{KRK}
 S.~Kandukoori, S.~Ramesh and P.~Kumar, An improved bound for the
 exceptional set of the Erd\H{o}s--Straus equation, preprint dated

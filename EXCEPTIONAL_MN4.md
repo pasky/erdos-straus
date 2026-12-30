@@ -6,6 +6,8 @@ arXiv:1107.1010v6. `L = log N`. `g(x) := x/φ(x)`.
 
 ## 0. Summary
 
+> **Erratum (z133):** The status in §§0,4–6 is historical. This proof remains CONDITIONAL on (SEL_m) where indicated. Independently of (SEL_m) and GLN, [UNIFORM](notes/z133/UNIFORM.md) §§1–4 transfers the level average of `paper/es-typei-heegner-note.tex` §9 to the subset `mdq²` **in the remainders only**, relative to the internal unrefereed (EFF) theorem (Appendix A, (B1)–(B5), TTL3) and UNIFORM §0 inputs. Its (4) gives `≪ NL²/m` for `4≤m≤L⁵`, `N≥N₀`; (6) gives `ρ_rep≪L³/m` there and `≪m^(−.35)` for `m>L⁵` without spectral input (`N≥16` for both density bounds). On either route keep §3.4’s intermediate `Nm^.014/(Lφ(m))` rather than weakening it to `Nm^(−.35)/L`; this accounts for the gain at `L^(3/.65)<m≤L⁵`. This does not remove the hypothesis from the individual per-d estimate of §2.4. For the conditional spectral input see [SEL](notes/z133/SEL.md); for the revised statements see `paper/es-mn-short-note.tex` §9.
+
 Results (§§4–5), CONDITIONAL on (SEL_m) (§2.2: no exceptional eigenvalues for `Γ₀(mdq²)` with even nebentypus
 mod q; implied by Selberg's conjecture for all `Γ₁(M)`; TTL's hypothesis family, now with levels divisible by m):
 * Thm I_m: `Σ_{N/2<p≤N} f_{I,m}(p) ≪ N(L² + L log² m)/m + N m^{−0.35}/L` uniformly for `4 ≤ m ≤ L^5`;
@@ -558,6 +560,8 @@ by Lemma 0.1.
 ## 5. The lower side without log L, and the sharp-order transition (CONDITIONAL on (SEL_m))
 
 `ρ_rep(m,N)` = proportion of m-representable primes in `(N/2, N]` (MN2 Thm L); `A := L/m^{1/3}`.
+
+> **Erratum (z133):** In Theorem 5.1(i), use MN2 Lemma 3.5 with its z133 correction: only for `p∤m` invoke the Type I/II dichotomy up to permutation. Represented primes dividing m have `m/p∈{1,2,3}`, so at most two (`p=m` rules out the others), costing `O(N/m)` since then `m≤3N`. In (iii) `p>N/2>m` for large N. For Theorem 5.2 fix `s=s_ε` before N and use MN2’s `A_ε=max(C₁s^(4/3),log N₀(s))` to ensure the ineffective onset even at `m=4`. Otherwise one must also require `A_ε m_ε^(1/3)≥log N₀(s_ε)`. No effective joint choice follows.
 
 **Theorem 5.1 (= Thm L''; CONDITIONAL on (SEL_m)).** For all `m ≥ 4`, `N ≥ 16`:
 `ρ_rep(m,N) ≪ (L³ + L² log² m)/m + m^{−0.35}`, i.e. `ρ_rep ≪ A³ + A² m^{−1/3} log² m + m^{−0.35}`.
