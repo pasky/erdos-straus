@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: A peripheral outer action on a free pro-2 group, geometric **only at 2** with specified markings, would imply ES at the given p; at other finite places one need only require **vanishing**, not positive exponents or a prescribed divisor, of selected tame characters.
+Result: Geometrically pro-2 sections of the thrice-punctured line over ℚ, geometric **only at 2** and finitely ramified, would be rational (§9); for ES it suffices to supply **three independent rank-two sections**, coupled only by a sum at 2, with tame vanishing and sign tests. §§1–4 give the original eight-mark interface.
 
 Label: CONDITIONAL on GLN's `ProPLawWithCuspsAtEveryPrime` as specified below, with the classical étale and pro-2 dictionary of §§2–3. No adoption of the GLN result, no Lean replay.
 
@@ -10,9 +10,9 @@ Scope: Exact criterion, not a construction of the required action at arbitrary p
 
 Review: none.
 
-Additional results: §§5–7 (PROVED relative to the classical inputs cited there, §7 also relative to TWODIC §§1–4 at `be5d0ade6` and the restated sensor argument) give compactness even with controlled moving auxiliary primes and a finite obstruction **despite simultaneous local Kummer matching and a class-four outer action**. No GLN input needed for these results.
+Additional results: §§5–8 (PROVED relative to the classical inputs cited there, §§7–8 also relative to TWODIC §§1–4 at `be5d0ade6` and the restated sensor argument) give compactness even with controlled moving auxiliary primes and a finite obstruction for **arbitrary peripheral outer actions extending the specified characters and local geometry**, despite simultaneous local Kummer matching and a class-four outer action. No GLN input needed for these results.
 
-Triage: BARRIER-SCOPED for §7, NULL for STATUS; interface for LIFT and TWODIC.
+Triage: BARRIER-SCOPED for §§7–8, NULL for STATUS; interface for LIFT and TWODIC. No priority claim.
 
 STATUS delta: none.
 
@@ -258,3 +258,66 @@ For each sign `β′=±√w` project on this cover to the three-punctured line w
 The second class is the class of `(α−1)/(β′−1)`, a unit nonsquare by (13). Take `n=18`, `N=2^n`. The argument of §6 in `P/(H_N′ H_N^{2^{n−1}})`, for the free rank-two P and second-coordinate kernel `H_N` mod N, now forces the first valuation to vanish mod `2^{n−1}`: all orbit lengths are divisible by `2^{n−1}`. Adding for both signs gives `v_a K(S−w)=0 mod 2^{17}` by `(Y−β)(Y+β)=T₀−w` and the denominators being units. The seed is a unit at a, so this contradicts (14).
 
 **Depth check.** All cover operations just used factor through the indicated quotient, not just through the full group. The rank-two test quotient has order `2^b`, `b=n+(n−1)(N+1)=4,456,483`, by the rank `N+1` of `H_N`. The kernel of the map from H to this test quotient has index at most `2^b` in H, and intersecting it with its conjugate by a representative of `Π/H` gives a normal subgroup of Π of index at most `2^{1+2b}`. Hence it contains `Γ_{d+1}Π` for `d=1+2b` by nilpotence of finite 2-groups. The same argument for the filled-in cover and the single `Y−1` character mod N needs only `1+2n≤d`. Thus the test and the claimed equality of the second character are valid on the finite-depth section: projecting a kernel from Π under filling w lands in `Γ_{d+1}Π₀`. The local geometric maps and the character kernels used for the tests are preserved by the Galois action via their rational local base points. No optimality of d is intended. ∎
+
+## 8. The same higher obstruction for arbitrary peripheral outer actions
+
+**Corollary.** For the data of §7 there is no peripheral outer action, even on the quotient of F of class `c=d+1=8,912,968`, with exactly those completed first characters and the marked local geometry at 2 of §1 (`w=k/p`, now also for the two k=8 examples). The local marking may be any labelled identification of the class-c groups, taking inertia subgroups to conjugates, not necessarily sending the loops to the preferred generators. The action need not be presented as a point-push, or come with a section. No restriction on auxiliary primes is needed. The obstruction is to those first characters, not just to extending a particular choice of the lower lifts. It does **not** show that all first characters allowed by the zero tests fail.
+
+Here ‘first characters’ means the classes `K(i−j)` on **all** finite differences, in the chosen coordinates of §3. They are defined on every class-c quotient for `c≥2`. To check this and the normalizations below, write `F_c=F/Γ_{c+1}F`. The centralizer of the image of a basis generator is generated topologically by that generator and the centre `Γ_c/Γ_{c+1}`. Indeed a commuting element has leading linear part parallel to that generator; strip off that power. A first remaining nonzero homogeneous Lie term of degree between 2 and `c−1` would commute with the corresponding variable in the free associative algebra. Such a polynomial involves only that variable and is not a nonzero Lie term of degree ≥2, impossible by the free Lie description in §7.4. This also proves the centre assertion by using two generators. The argument applies to each peripheral loop since each belongs to some basis. In particular (7) gives a unique representative automorphism, with the same composition and continuity proof. Formulas (3)–(5) are unaffected by the central ambiguity. A labelled change of marking still changes all the Kummer classes by a common unit, by the homology relation.
+
+**Proof.** Identify the putative action at 2 with the marked geometric action there by a single change of coordinates, also made globally. No rescaling of the recovered characters is needed: the local w-coordinate is prescribed, and its nonzero 2-valuation fixes the unit in the comparison. More explicitly, the `K(w)` used here is the oriented geometric class `κ(k/p)` by construction; in an oriented geometric marking the local value is the same. Equality up to one unit on restriction implies that unit is one. All other differences (including the displaced one) restrict at 2 to the seed classes; injectivity in §4 therefore identifies the actual local marks with the seed marks. Choose the reference geometric identification by restriction of the global seed, so that the local outer actions now agree literally. The previous change of marking was just an automorphism of the fixed abstract `F_c`, which one may use globally regardless of its arithmetic origin.
+
+Let `φ_g` and `φ_g*` denote the normalized representatives (7) of the putative and seed outer actions, respectively. Filling in S gives actions on `Π_c=Π/Γ_{c+1}Π`, identified with the quotient by the closed normal subgroup generated by `c_S`. The two projected actions **agree**. Indeed their normalizations descend, and their `K` data for the remaining labels coincide. Through degree two, the difference of each pair of off-diagonal cocycles `A_{ij}` of §5 on the remaining labels is thus a coboundary by (3),(5),(7). Each difference vanishes literally at 2, so the coboundary is zero as in §7.4. These coordinates determine the action modulo `Γ₃`. At a next degree j, `3≤j≤c`, the difference of the actions (compose one with the inverse of the other) is a cocycle in
+
+    Hom(Π^ab, Γ_jΠ/Γ_{j+1}Π),
+
+a sum of `ℤ₂(j−1)`: automorphisms trivial in the preceding quotient multiply each generator by a central element, and conjugation acts on this map by the indicated source and target weights. Again the cocycle vanishes by §7.4. This proves equality on `Π_c`.
+
+To extract a section, write `φ_g(c_S)=h_S(g)c_S^χ h_S(g)^{-1}` and put `u(g)=image(h_S(g)^{-1})` in `Π_{c−1}`. This is well defined by the centralizer calculation; the final central layer is discarded here. It is a continuous cocycle under the common projected action: composition gives `h_S(gg′)=φ_g(h_S(g′))h_S(g)` up to right multiplication by that centralizer. Use `u*` for the seed analog. The twist of the projected action by `u*` on `Π_{c−1}` is exactly the action based at S. Indeed in the full geometric seed group one may first choose the tangential splitting at S, so `c_S` maps exactly to its cyclotomic power. Passing from the normalized representative to one with this property is conjugation by `h_S^{-1}` up to the centralizer; filling the cusp gives the ordinary S splitting. Equivalently transport paths as in §3. Thus `u(g)u*(g)^{-1}` is a cocycle for the S splitting and gives a genuine section at depth `c−1` of the moving-point group. Its displacement is zero at 2 by literal agreement of the normalized actions. Its j-coordinate in abelianization is `−A_{Sj}+A*_{Sj}`. Equations (3),(5),(7), with the projected coordinates unchanged, identify these classes with the differences of the `K(S−j)` from the geometric seed values. Hence this is precisely a section excluded by §7. ∎
+
+### 8.1. Comparison with every fixed depth in TWODIC
+
+**Further conditional transfer**, taking [TWODIC](TWODIC.md) §§6–9 at `3fbfd4026` as input, including its uniform tangent and relative lifting bounds (not independently re-audited here). Given **any** m and sensor precision a in that note, one may impose the higher obstruction at a later finite depth on the very same data. Namely, choose N sufficiently large depending on m,a, `E=2^N`. Then get the moving-point section through class m, the class-`m+1` peripheral outer action and all the local Kummer agreements of that note, but no peripheral outer action with those first data and local geometry at class
+
+    d+1 = 2+2[n+(n−1)(2^n+1)],       n=N+2.                 (15)
+
+There is no assertion of a depth bound uniform in m or in the seed. To check the adaptation:
+
+* TWODIC §7.2's marker list contains the five roots of §7.1 here, so also gives the stated independence for M. Enlarge B for L after the seed is fixed; this does not change any available inertia row. Require (12). The rest of the local Kummer matching uses only the splitting already implied by (12).
+* In TWODIC §8.1 replace the progression of even indices for the polynomial test by `0,4,…,4m²`, using the choice of `f₀` and `d₀` of §7.3 here. Its degree bound `m²` is unchanged. Clearing the Vandermonde denominators costs a power depending only on m, again by checking the integer-valued binomial basis. This is the only change to its annihilator argument; in particular the full cyclotomic coset after interpolation is retained. The local exponent bounds, nonlinear recursion and choice of N after m,a are unchanged apart from constants depending on m.
+* In (14) replace 16 by N. With `n=N+2` the same orbit-length argument at the double cover and depth check, then §8, give exactly (15). We can make N large enough that the obstructed class exceeds `m+1`.
+
+Thus arbitrary prescribed low-depth success and **failure at a later finite stage** are compatible, also at ordinary numerator four, without assuming failure of ES. In particular increasing the allowed ramification while keeping one of these sets of first characters cannot repair it. This is different from failing to show compactness when the first characters themselves change.
+
+## 9. A smaller GLN interface: the one-place pro-2 section consequence
+
+Here the same GLN hypothesis used in §2 has a consequence for a single familiar arithmetic curve, with **no** fixed rational calibration mark other than `0,1,∞`. This is not a projection of the ordinary section-conjecture clause, which would need the full profinite geometric group.
+
+**Conditional theorem.** Put `Y=ℙ¹_ℚ−{0,1,∞}`. Take a continuous section over `G_ℚ` of the arithmetic fundamental group of Y with the geometric kernel replaced by its maximal pro-2 quotient. Assume
+
+1. at 2 the section is geometrically conjugate to the one at some `t∈Y(ℚ₂)`;
+2. its two abelian Kummer classes (the functions `T₀,1−T₀` on Y) have nonzero valuations at only finitely many primes.
+
+Then t is rational, and the section is geometrically conjugate to its point section. Conversely a rational point supplies such a section. This uses `ProPLawWithCuspsAtEveryPrime` for **type (0,4)** only, plus the same classical comparison and pro-2 inputs as above. No geometricity at other places, real sign, or finite ramification bound is needed beyond 1–2. In particular the unbounded valuations on the two global classes are *outputs* here.
+
+**Proof.** Use the rational base point −1. Its splitting acts unramifiedly on the geometric pro-2 group at every odd q, by prime-to-q specialization of the pointed marked line. Outside the finite set in 2 the displacement cocycle kills inertia: it does so on abelianization by the valuation hypothesis. For a first nonzero remaining tame image in lower-central degree j the Frobenius relation gives `q^j τ=qτ`, as the splitting acts by q on homology, and inner changes do not affect a leading term. This is impossible for `j≥2` by torsion-freeness. Wild inertia has no image, and the lower-central quotients separate points (all finite 2-groups are nilpotent). Hence the section is unramified away from finitely many places in the pointed splitting.
+
+Use the family `ℙ¹−{0,1,∞,T₀}` over Y. Point-pushing gives a peripheral outer action on the free pro-2 kernel of the fibre, rank three. The geometric base acts trivially on homology and hence through its pro-2 quotient; for the fibre exact sequence and passage to this action see §5 and TWODIC §3. By the previous paragraph and good reduction of the base fibre outside 2 this action is outer unramified almost everywhere. At 2 it is geometrically realized by `0,1,∞,t`. By §2 applied with four punctures, it gives a rationally split four-punctured line `0,1,∞,t′`, `t′∈Y(ℚ)`. The Kummer extraction §3 with these four labels works unchanged: the functions `T₀,1−T₀` are the ratios of marked differences. For the family action these are the classes of the actual section, since the cyclic covers in (4) and their fibres at the other marks are defined over Y. Explicitly, using the parameter on the line as variable Z, the covers of `Z` and `1−Z` have fibres the towers of `T₀` and `1−T₀` over the moving mark and the trivial tower at 1 and 0 respectively. Transport along the base section gives exactly its two cocycles after cancelling the base path as in (3). Thus there is one `e∈ℤ₂×` with
+
+    κ₂(t)=e κ₂(t′),       κ₂(1−t)=e κ₂(1−t′),
+
+and the same comparison globally between the section characters and the characters of t′.
+
+At least one of `v₂(t′),v₂(1−t′)` is nonzero (two units cannot sum to one over `𝔽₂`). Hence `e=a/b` with coprime odd integers, `b>0`. By injectivity of dyadic Kummer completion,
+
+    t^b=(t′)^a,        (1−t)^b=(1−t′)^a.
+
+Thus t is algebraic; every complex conjugate has the same distances from 0 and 1. Two such circles have at most two intersection points, so `[ℚ(t):ℚ]≤2`. Taking norms in the first equation shows `b | v_q(t′)` for every rational prime q, as b is odd and coprime to a. Hence `(t′)^a` is a rational b-th power (including the sign), and b-th powers are injective on `ℚ₂×`; t is rational. Relabel `0,1,∞` simultaneously to put `t′` in `(0,1)` (use `1/t′` or `1/(1−t′)` if needed). The relations persist because all transformed differences are signed monomials in the two old ones and an odd unit fixes `κ(−1)`. With this labelling the real b-th roots are positive, and strict decrease of `x^u+(1−x)^u` in u for `0<x<1` forces `e=1`. Thus `t=t′` and the global classes agree exactly. Apply the rigidity argument of §7.4 with this point as seed, after a single geometric conjugation to agree at 2. This gives the asserted equality of sections. ∎
+
+**Input/output for ordinary ES.** Conditional on that theorem, for one prime `p>4` it suffices to supply **three separate** sections on Y as above, with dyadic points `t_i` satisfying
+
+    ∑ t_i = 4/p in ℚ₂,             v₂(t_i)≤0.
+
+For their first and second Kummer classes `A_i,B_i` require positive real sign of `A_i` and at every odd q either `v_q A_i=0` or `v_q(B_i−A_i)=0`. One may take all valuations zero off the fixed Σ of §1, and impose the separation bounds of §1 just on `t_i,1−t_i`. No joint action, cross terms or common odd-prime choices are required. The theorem gives rational t's with the actual Kummer data, so (6) makes `1/t_i` positive integers; the dyadic sum is a rational identity. Conversely a solution yields such sections by §4's size bounds, since the positive reciprocals lie strictly between 0 and 1. The sum and signs here are indispensable; local coordinates alone impose neither. An averaged supply, or good coordinates with no coherent lift, would not suffice.
+
+This reduces the rank of the needed independent lifts, not the strength of the unproved existence step. In particular a finite-support search only for sections on Y agreeing with one **already rational** dyadic point having a defective reciprocal cannot repair it through all depths. Under the theorem that point's two global characters are fixed, not available for a one-character correction. No claim that this consequence was previously unknown in the literature.
