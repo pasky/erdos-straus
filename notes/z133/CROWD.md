@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: For the crowded step, one can force an entire common suffix, use a prime already there for [RECIP](RECIP.md)'s reciprocal test, and take the translating root at a composite modulus. Neither inserting a prime nor changing the signed forward supply is necessary. With sparse control only, full-rank extraction works before controlling the new profile (§5). A sufficient exceptional-list test is open.
+Result: Force an entire common suffix, take a prime already there for [RECIP](RECIP.md)'s test, and take the translating root at a composite modulus. With [MOMENT](MOMENT.md)'s joint transfer, a single **open** list test now suffices for both inverse jobs with reciprocal exceptional mass `exp(−C T_{i−1})` (§6), instead of the original power of `Z⁻¹`. No extra prime in the forward supply.
 
-Label: PROVED (inverse reduction and list size, relative to [z132 QUADRATIC](../z132/QUADRATIC.md) §§2–3,5, [z132 SMOOTH](../z132/SMOOTH.md) §§2–3, [z131 MESH](../z131/MESH.md) §§3–5 at `64dabdfcc`, [RECIP](RECIP.md) §2 at `911640503`, elementary Fourier orthogonality, divisor estimates, CRT, Mertens, Brun–Titchmarsh and Erdős–Turán). The iteration handoff is CONDITIONAL on the new test in §4 and the remaining inputs of [REFRESH](REFRESH.md) `d1473cfc5` §§0–4, including its **open** single-tag input, the z131 adaptations of Hughes arXiv:2612.15815v1 and Dirichlet GRH as there (unrefereed). §5 instead uses [MOMENT](MOMENT.md) §§1–3,5 at `c35893769`, with (S−) still **open**, and the indicated versions of (B₀) or (RL₀). No independent audit of those inputs.
+Label: PROVED (inverse reduction and list size, relative to [z132 QUADRATIC](../z132/QUADRATIC.md) §§2–3,5, [z132 SMOOTH](../z132/SMOOTH.md) §§2–3, [z131 MESH](../z131/MESH.md) §§3–5 at `64dabdfcc`, [RECIP](RECIP.md) §2 at `911640503`, elementary Fourier orthogonality, divisor estimates, CRT, Mertens, Brun–Titchmarsh and Erdős–Turán). The iteration handoff is CONDITIONAL on the new test in §4 and the remaining inputs of [REFRESH](REFRESH.md) `d1473cfc5` §§0–4, including its **open** single-tag input, the z131 adaptations of Hughes arXiv:2612.15815v1 and Dirichlet GRH as there (unrefereed). §5 instead uses [MOMENT](MOMENT.md) §§1–3,5 at `c35893769`, with (S−) still **open**, and the indicated versions of (B₀) or (RL₀). §6 uses MOMENT §§1–6 at `b5074d9cb`, with (RL₁) instead of (RL₀), and **no separate one-tag assumption**. No independent audit of those inputs.
 
 Scope: At one sufficiently large prescribed hard prime, in the unmodified label populations. A replacement for the **use** of (B), not a deduction of its pointwise upper bound for every original tag list. Not a new supply theorem, no payment or ES. No numerical onset or priority claim.
 
@@ -168,3 +168,41 @@ reached c, since `log A(u)≪w` and q multiplicity is bounded. Comparing with th
     w(I(u)−Δ_low(u)) ≤ log A(u)+O(T_i).
 
 Now `I(u)−Δ_low(u)≥I_high(u)`; hence (8) gives `w I_high(u)=O(T_i)` and `log A(u)=O(T_i)`. This establishes (1) for the next input. Its constant can be fixed independently of i: the previous one only enters (4) with `T_{i−1}=o(T_i)`. We also obtain `w(I(u)−Δ(u))≪T_i`, so the same maximizing-prefix comparison as MOMENT §5 gives `I(u)≤I₀+O(δ_i)`. The support lower bound now resets the invariant, starting with MESH at launch. This is the claimed alternative conditional handoff. ∎
+
+## 6. Thin the supply, not the raw root estimate
+
+MOMENT `b5074d9cb` §6 uses **one** (RL₀) to charge both the sparse and the crowded cost. Here is a quantitative weakening, using that proof at the original 9-block-width constant of §2 here and the widened sparse cutoff in §5. In this section choose l to be the **largest** prime of H; it is in the last block. Hence `m=qH` determines both l and `d=m/l`. Any restriction on d applies to entire cells, before seeing c, and at fixed d the additional restriction that l exceed every other high prime is an interval condition in (7).
+
+Call d bad if **any** of its actual roots lies in the list (6), and let `ℬ_g` be the set of such d among all actual possible `d=q(H/l)` at this step, using the quota on the remaining high primes. It is harmless to use every `q∈[p^.049,p^.051]` and every such product with one fewer prime in the last block. Use disjoint ordinary dyads for d, and lists for g simultaneous in all the other tests as in §4. Assume at this p, uniformly in the steps and g, for sufficiently large fixed C,
+
+    ∑_{d∈ℬ_g} 1/d ≤ exp(−C T_{i−1}).                                (RL₁)
+
+In particular `≤D₀ L^−1 exp(−2C T_{i−1})` bad d per dyad suffices by `O(L)` dyads. This is a relative `L^{−o(1)}` allowance compared with `D₀/L`, **not** a statement that `D₀/L` candidates exist or are typical in any dyad. Even (RL₁) is open. It is much less demanding numerically than (RL₀), which certainly implies it. The comparison here uses only the actual p.
+
+**Conditional claim.** In MOMENT §6 one may use (RL₁) in place of (RL₀), at either schedule. We do not obtain its full unpruned raw estimate (5) or our full (B₀) this way. The estimates hold as needed on the **retained** cells.
+
+**Forward normalization.** Write `X₋=X_{i−1}`. In REFRESH (10) (or SMOOTH (8) with QUADRATIC's multiplier cut), the exponent `−B_i−O(σ_i)` can be kept as `−B_i−σ_i−O(w^.98)`. Indeed in the proof there, `S m̄=(2^{d_{i−1}}/E) exp(−B_i−σ_i+O(w^.98))≥exp(.65d_{i−1})` eventually. On the lower-sieve set `∑I_s≫S/log S`, Chebyshev on each of the two centered sums at a sufficiently small fixed multiple of `S m̄/log S` gives the stated exception budget (9) in REFRESH: the variance is `≪π S m̄ w^{O(1)}+O(L^−40)`, `π≤exp(−wI+O(w^.6))`, `d_{i−1}≫σ_i` with ratio tending to infinity. The multiplier on a successful offer is `O(w²)`. Thus only a factor `w^{O(1)}` was spent on the pre-spacing lower bound. The spacing deletion on this profile costs `π S m̄ exp(O(w^.98)−Ω(σ_i log w))+O(L^−60)` in expected failed offers, still within the same exception budget at half this lower bound. This uses exactly the forward mean, variance and spacing inputs in §0, not independence on an arriving set.
+
+Thus after any allowed parent and list cuts and **one c per retained offer**, then pigeonholing g, one has at least
+
+    X₋/(DE) exp(−wI−B_i−σ_i−O(T_{i−1}))                              (9)
+
+records, by the incoming invariant and `w^.98≤T_{i−1}`. Keeping `X₋` in both (9) and the upper bound below avoids an extra comparison at growing i. The forward list is the one supplied in the construction, before the cuts.
+
+**Bad-cell upper bound.** For any fixed g and incoming profile as in MOMENT §6, the number of these selected records in bad cells is at most
+
+    X₋/(DE) exp(−wI−B_i−σ_i+O(T_{i−1})) ∑_{d∈ℬ_g} 1/d.               (10)
+
+Only here use the selection of **one** c: discard its root condition entirely while keeping that B splits. For fixed `d,B,s`, sum over primes `l≍X₋ S/(d B)`, `l>Y`. Impose `B d l≡−1 mod 4Ds` and the low tests on the incoming b. The single-row version of (4) applies to these l: d is a unit modulo every K, so divide the m-class by d. By BT in `O(1)` dyads, summing the weights gives at most
+
+    ≪ X₋ S/(d B L φ(4Ds)) exp(−wI+O(T_{i−1})).
+
+Indeed `log l≥L exp(−2w^.98)`, `K≤Z`, and the loss `exp(O(w^.98))` from the prime density fits. There is no assumption about the root modulo l. Summing s costs `≪w^{O(1)}/D` in the totient term. Further,
+
+    ∑_{B split} 1/B ≤ 2^{−J} L exp(−B_i+O(w^.98)).
+
+Use the block factorials of SMOOTH (17) on the low blocks only; removing high blocks changes that log bound by `O(w^.98)`, and `BΛ(B)=2^{J+O(w^.98)}` for split B. The bands are as there. Now `S=2^J exp(−σ_i)/E` proves (10). This is an upper bound **before** any division by the sparse or crowded multiplicities, with no factor for counting every possible c at a label. Thus (RL₁) makes (10) negligible in (9). The implied constants can be fixed uniformly: the population and high-profile constants carried from the previous step are reset as in §5 and MOMENT §6, independently of C once the deletion costs at most half the supply. Choose C large after these constants.
+
+**Inverse estimates after pruning.** In all enlarged upper counts keep only `d∉ℬ_g`. Then in MOMENT §6.1 (5), using (7), the m-sum has exactly this restriction and remains identical for all low extra products. One applies Bonferroni to this restricted population, **not** by summing absolute bad-cell errors over the extra products. The final BT upper bound there drops the restriction by positivity. This gives the sparse negative tilt on the pruned population; that proof even permits all multiplicities in the tilt. For (B₀) likewise there is no exceptional d error, so the restricted upper estimate follows by §4. Classify sparse and crowded using the remaining cells only, counting all tags within them. The deletions and the small-sparse contribution under the tilt in MOMENT §§3,5–6 are still negligible in (9), since `log(X/X₋)=o(σ_i)` and `T_{i−1}=o(σ_i)`. The comparison (8) and the full-rank argument in §5 now apply. Equivalently use MOMENT §6.2 with this same m restriction in the low-prefix moment. This proves the claimed joint substitution. ∎
+
+**Remaining gap.** The proof of (6) saves nearly all translations, but there can still be `exp(O(L exp(−6w^.98)))` listed per d on average against only `2^{O(w)}` actual roots. It gives no corresponding bound at these latter residues. In particular (10) identifies the tolerable **arithmetic** exception weight, not a way to bound it under (6).
