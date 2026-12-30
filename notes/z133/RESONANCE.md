@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: In [KIT](../z132/KIT.md) §7's banks case at any fixed sufficiently large hard prime, for **each** bank, outside `o(1)` of the earlier incidence law, every nonprincipal character satisfying KIT (6) has order `>d^.13` where d is its conductor. More strongly (§2), the components with small orders relative to their moduli satisfy a joint log budget, even in the presence of arbitrary other components. Includes characters and powers selected after seeing the pair.
+Result (§§1–3): In [KIT](../z132/KIT.md) §7's banks case at each sufficiently large hard prime, for **each** bank off `o(1)` of the earlier incidence law, the joint log budget `E<.01 l` for adaptive near-characters reaches the window `Y/P₀²<d≤Y/P₀`, even with arbitrary orders on the other components. The concurrent [TENSOR](TENSOR.md) §§1–5 `cfc8d4267` supersedes our `ord χ>d^.13` by `d>X^89900`, `ord χ>d^.239`; its (2) alone does not give this window sharpening. Also retained: the `X^.01` overlap bound (3) for `d≤Y/P₀`, the power statement (§3) and the twist-free argument.
 
-Label: CONDITIONAL on KIT §§1–2 and §7.1's applicable inputs (including Dirichlet GRH; unrefereed external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md)), [z129 CHARGE](../z129/CHARGE.md) §3 for the locks, and the same additional Dedekind ERH, class-field/Kummer theory and uniform primitive Hecke explicit-formula input as KIT §7.2 (in particular the displayed log-squared estimate there for varying fields). Also the classical discriminant bound for a Galois field from the local different bound, CRT and elementary Fourier analysis. No use of Hughes for the implication **from** the bank and arrival supply. No verification of external formalizations, effective onset or priority assertion.
+Result (§§4–5): A different supply, via rational shifts `ph+v`, has controlled multiplicities. For **each** bank and `U≤Y^.1/2` at `Y=X²`, except at `≤U n^{−1+o(1)}` distinct prices `a=hv∈[U,2U)`, every input (4) below gives a genuine strict bridge `G→B→b`. This includes **one** admissible price `a≤n^{1−η}` for any fixed `η>0`. The subcase `r²≡1 mod 4a` already pays ES outright by §4, independently of any bank or exception count.
 
-Scope: Uniform exceptional-mass bound per bank; not the same good set of arrivals for all banks. No join on KIT's actual earlier law. The concurrent [TENSOR](TENSOR.md) §§1–5 `cfc8d4267` gives stronger conclusions than §§2–3 below, with different conductor and overlap estimates.
+Label: CONDITIONAL on KIT §1's bank input (including [CUT](../z132/CUT.md) §2), [z129 CHARGE](../z129/CHARGE.md) §3, Dirichlet GRH (unrefereed external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md)), Dedekind ERH, class-field/Kummer theory, the primitive Hecke explicit formula, CRT and elementary Fourier analysis. §§1–3 also use KIT §§2,4,7.1 and §7.2's uniform log-squared estimate, here for cyclotomic degrees up to `O(Y^{1/6})` rather than `X^.01` (tested indices have positive E-summands), and the classical discriminant bound from the local different bound. §§4–5 use TENSOR §9 `4fa180a40` and its inputs including Kneser and the degree-linear Hecke estimate, the upper and lower linear sieves, Mertens and the divisor moment bound. The immediate payment in §4 is elementary.
 
-Result (§§4–5): A different supply, via rational shifts `ph+v`, has controlled multiplicities. For **each** bank and `U≤Y^.1/2` at `Y=X²`, except at `≤U n^{−1+o(1)}` distinct prices `a=hv∈[U,2U)`, every input (4) below gives a genuine strict bridge `G→B→b`. This includes **one** admissible price `a≤n^{1−η}` for any fixed `η>0`. Label: CONDITIONAL on [TENSOR](TENSOR.md) §9 at `4fa180a40` and its inputs, CHARGE §3, Dirichlet GRH, the classical lower linear sieve, Mertens and the divisor moment bound. No supply of (4) is asserted; in particular this does **not** bound KIT's q′ multiplicities. No ES conclusion.
+Scope: Uniform per bank, not the same good arrivals for all banks. No claim that KIT's banks outcome occurs; the diffuse branch uses Hughes adaptations, not needed given the bank and arrival supply. No full-group hit on KIT's actual earlier law, no bound on its q′ multiplicities, no supply of (4) and no general ES conclusion. No verification of external formalizations, effective onset or priority assertion.
 
-Review: none.
+Review: Internal cross-lab Opus, ACCEPT-WITH-FIXES. [A](../../data/z133/xreview/REVIEW_RESONANCE_OPUS.md) `280d5edf5` on `e49c13491` §§0–3 checked the displayed deductions, margins, TENSOR statement comparison and toy append, moment and valuation checks, not the inherited supply, lock, TENSOR proofs or external analytic inputs. [B](../../data/z133/xreview/REVIEW_RESONANCE_OPUSB.md) `6fcb5d453` on `49e340ed9` §§4–5 and §0 edits checked the identities, competing lifts, sieves, Cauchy and price count, with 30 unrestricted lock, 95 supply and 63 payment replays; interfaces only for KIT/CUT, CHARGE and TENSOR, not §§1–3. TENSOR §9 at `4fa180a40` was separately [Opus-reviewed](../../data/z133/xreview/REVIEW_TENSOR_OPUSC.md) `bf687b538`, ACCEPT-WITH-FIXES. Fixes here not separately re-audited.
 
 Triage: NULL (partial restriction on the remaining obstruction).
 
@@ -18,10 +18,10 @@ STATUS delta: none.
 
 |Screen|Where|
 |---|---|
-|F1 odd squares|Primes `3 mod 4` split for `−p` in the launch do not exist at a unit square. Character comparison by itself is not a square detector.|
+|F1 odd squares|No launch prime `3 mod 4` split for `−p` at a unit square; (4) itself forces `(m/p)=−1` (§4). Character comparison alone is not a square detector.|
 |F2 numerator eight|The label `4H−1`, square coefficient 4 and corresponding lifts below do not impose an extra even factor. No prediction for 8/131 or 8/241.|
 |F3 composites|Prime p in the sign supply and gcds. No prediction for 4545.|
-|F4 restricted|Not a triple of any type or a restricted prediction at 409, 2521 or 3361.|
+|F4 restricted|No restricted prediction at 409, 2521 or 3361. The bridge is unpaid; §4 separates already soluble cases.|
 
 All sampling, also near squares, fixes p. No pooling of different banks or inference of payment from generation. The frequency test concerns an earlier debt, **not** the final class at the prescribed b.
 
@@ -38,7 +38,7 @@ A hit `m=P∏_{q∈S}q≡−1 mod B` for one **odd** subset `S⊆A` would append
 
     k=(p+4H²b²/g)/m,       G=g,      u=Hb/g,       T=p.
 
-This is integral by `4H≡1 mod m`, direct and `3 mod 4`; `x=H I`, `m I=p+(H/g)b²`, so `(I,b)=1`. This gives the stated credit and debt, and CHARGE §3 locks the minimum since `Gu²,x/k,b=p^o(1)`, `k=p^{1−o(1)}`. The earlier credit can be released. The gap is a real one-use divisor, not a simultaneous lift of one exponent pattern in small quotients. In the absence of a hit, KIT §4's Fourier product implies that some nonprincipal character on `(ℤ/B)^×` satisfies
+This is integral by `4H≡1 mod m`, direct and `3 mod 4` since `g|H`, `p≡1 mod 8` and `m≡−1 mod 4`; KIT's extra `4g|b` is unused. We have `x=H I`, `m I=p+(H/g)b²`, so `(I,b)=1`. This gives the stated credit and debt, and CHARGE §3 locks the minimum since `Gu²,x/k,b=p^o(1)`, `k=p^{1−o(1)}`. The earlier credit can be released. The gap is a real one-use divisor, not a simultaneous lift of one exponent pattern in small quotients. In the absence of a hit, KIT §4's Fourier product implies that some nonprincipal character on `(ℤ/B)^×` satisfies
 
     ∑_{q∈A} (1−ε Re χ(q)) ≤ 4 log(4Y),        ε=±1.                   (1)
 
@@ -47,6 +47,8 @@ In fact if (1) fails for both signs each nonprincipal odd-subset coefficient has
 ## 2. A budget allowing arbitrary characters on the remaining components
 
 Give the earlier pairs equal weight and write μ for the projection onto B. By KIT §§2,7.1, B has only prime factors `z>X^100`, is squarefree off μ-mass `o(1)`, and lies in one of `D₀` fixed unit classes modulo `P₀=Y^{.02+o(1)}` (`D₀=D′`, `P₀=P′` there). Any set of `≤(D₀Y/P₀) X^−.005` such integers has μ-mass `O(L l X^−.005)=o(1)`. This last conversion pays for q′ multiplicities; we will not assume uniformity on the distinct B's.
+
+Notation in §§2–3 is local: k counts support primes, T is an index set, m in the discriminant estimate is a field degree, and D is the dyad product, not the class count D₀.
 
 For squarefree B denote by d the product of those z with **nonprincipal** component of χ, and by `s_z` the local order there. Define
 
@@ -103,7 +105,7 @@ As `s_z|z−1`, the ratio of their product to their lcm is bounded by that in (3
 
     log ord χ ≥ ∑ log s_z − W(d) > (log d)/6 − (4/3) W(d) > .13 log d,
 
-using `d>X^100` or `d>Y/P₀` in the respective ranges. In fact the claims of §§2–3 hold with `4 log(4Y)` in (1) increased to `n/(4h)`; the sole change is that the lower bound for the sample mean becomes `1−1/8`. For any χ satisfying the original (1), every nonprincipal `χ^j`, `1≤j≤√(n/(16h log(4Y)))`, therefore has the bounds for **its own** conductor: use `|1−(εχ(q))^j|≤j|1−εχ(q)|` and sign `ε^j`. The proof took unions over all candidates so also applies to powers satisfying the enlarged deficit test even if chosen arbitrarily after seeing both inputs. A near-resonance does not pass to arbitrary powers without loss.
+using `d>X^100` or `d>Y/P₀` in the respective ranges. In fact §2's claim holds with `4 log(4Y)` in (1) increased to `n/(4h)`; the sole change is that the lower bound for the sample mean becomes `1−1/8`. For any χ satisfying the original (1), every nonprincipal `χ^j`, `1≤j≤√(n/(16h log(4Y)))`, therefore has the bounds for **its own** conductor: use `|1−(εχ(q))^j|≤j|1−εχ(q)|` and sign `ε^j`. The proof took unions over all candidates so also applies to powers satisfying the enlarged deficit test even if chosen arbitrarily after seeing both inputs. A near-resonance does not pass to arbitrary powers without loss.
 
 The case of a single local component of order comparable to its prime modulus is still open here. The unrestricted-index calculation gives no saving when *all* indices are unrestricted; even the `X^o(1)` loss then matters against the actual earlier law.
 
@@ -113,6 +115,12 @@ Reset `Y=X²` and keep any one bank A of §1. The input is positive integers h,v
 
     a=hv≤Y^.1,     a≡1 mod 4,      (h,v)=1,      m | ph+v,
     1024Y² ≤ m ≤ p^.12,    m≡−r² mod 4a for a unit r mod 4a.        (4)
+
+**Immediate payment and residual screen.** If `r²≡1 mod 4a`, take `B=1`, `G=(m+1)/(4a)`, `d=(ph+v)/m`. Then `k=4Gdv−p=(v+d)/h` is direct and `3 mod 4` by (4), with debt one at `(G,u=d)`. Explicitly
+
+    4/p = 1/(Gdv) + 1/(pGdh) + 1/(pGvh).
+
+Even when `r²≢1`, [z127 WILD](../z127/WILD.md) §2.1 (5) pays if **any** divisor of `ph+v` is `−1` or `−p mod 4a`, the latter including m when `r²≡p mod 4a`. At `h=5,v=1` the residual `r²≡9 mod 20` is exactly [PUSH](../z132/PUSH.md) §4's `m≡11 mod 20`: it pays at `p≡4 mod 5`, and at `p≡1 mod 5` WILD §2 pays unless every prime factor of `(5p+1)/6` is `1 mod 5`. No insolubility is inferred in the remaining cases. Moreover (4) forces a negative divisor: by Jacobi reciprocity `1=(−m/a)=(m/a)=(a/m)=(h/m)(v/m)=−(p/m)=−(m/p)` since `v≡−ph mod m` and `m≡3 mod 4`.
 
 For **each** such tuple and each such r we give `≫Y/(a l^C)` distinct `Y<B≤2Y`, `B≡r mod 4a`, free of primes `≤n^6`, with locked arrows
 
@@ -126,17 +134,17 @@ Put
 
     k=4Gdv−p=(v+dB²)/h=(pB²+4Gv²)/m,       x=Gdv.
 
-This is direct by (4), `k≡3 mod 4`, `k≥p^.88`, `x/k≤p^.12`. Since `(B,v)=1`, the Type II lift with coefficient G and root `dB` has credit Gd and debt B (multiply `v+dB²≡0 mod k` by p and use `4x≡p`). We have `d≡2 mod 4` by `h≡v mod 4`, and `(B,Gv)=1` by construction.
+This is direct by (4), `k≡3 mod 4`, `k≥p^.88`, `x/k≤p^.12`. Since `(B,v)=1`, the Type II lift with coefficient G and root `dB` has credit Gd and debt B (multiply `v+dB²≡0 mod k` by `4Gd` and use `4x≡p`). We have `d≡2 mod 4` by `h≡v mod 4`, and `(B,Gv)=1` by construction. The arrow uses KIT §1's **exhibited credit** only. If `s²|G` with `s>1`, coefficient `G/s²` and root `dsB` give the same debt with gcd `ds` and credit `Gd/s`, which need not be divisible by G.
 
 For any competing debt `z≤B`, write `x=F c V₁`, coefficient F, root `cz`, gcd c. Set `J=Gv²≤p^{.12+o(1)}`. Since `pB²≡−4J mod k`, the two congruences after multiplying by `V₁` give
 
     I: k | B²V₁−4J c z²,          II: k | V₁+c z².
 
-Equality to zero in I would imply `dB²=4v F c²z²` by multiplication by `Fc` and cancellation of `Gv`, impossible modulo 4. Otherwise `V₁≥k/(2B²)` or `c≥k/(8JB²)`. In the first case `F c² z² ≤ 4(x/k)² B⁶`; the original lift excludes I by size, and in II gives `F c² z² B²=J` by size, impossible since `(J,B)=1`. In the second case `F V₁²≤64 (x/k)² J² B⁴`. Multiply the two congruences by `F V₁ B²`, using `xB²≡−J mod k`, to get
+Equality to zero in I would imply `dB²=4v F c²z²` by multiplication by `Fc` and cancellation of `Gv`, impossible modulo 4. Otherwise `V₁≥k/(2B²)` or `c≥k/(8JB²)` (for II a fortiori, since `V₁+c z²≥k`). In the first case `F c² z² ≤ 4(x/k)² B⁶`; I is excluded by size, and II gives `F c² z² B²=J` by size, impossible since `(J,B)=1`. In the second case `F V₁²≤64 (x/k)² J² B⁴`. Multiply the two congruences by `F V₁ B²`, using `xB²≡−J mod k`, to get
 
     I: k | F V₁² B⁴ + 4J² z²,      II: k | F V₁² B² − J z².
 
-Their sizes `≤p^{.48+o(1)}` exclude I and force equality in II, hence `B|z`. This proves the unrestricted lock at k. Thus for any such B covered by the bank in §1 we can append `(H,b)` as there, releasing all previous credit except for the required funding of B. At these smaller Y the bank argument uses B coprime to A and P; we will count the former failures and the latter is automatic.
+Their sizes `≤p^{.48+o(1)}` exclude I and force equality in II, hence `B|z`. This proves the unrestricted lock at k. Thus for any such B covered by the bank in §1 we can append `(H,b)` as there, releasing all previous credit except for the required funding of B. At these smaller Y the bank argument uses B coprime to A and P; we will count the former failures and the latter is automatic by the primes of P in CUT §2 with KIT §1's parameters.
 
 **Supply.** Write `D=m²+4a²p`. The integer D is 5 mod 8, coprime to p, and its squarefree part is neither 1 nor 3. Take primes t in the stated dyad with
 
