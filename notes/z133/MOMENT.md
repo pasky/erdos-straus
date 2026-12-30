@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: For the fixed-p iteration, (MT) of [SMOOTH](../z132/SMOOTH.md) §8 can be replaced by **two positive tests**. One is an upper moment on crowded labels, implied by [QUADRATIC](../z132/QUADRATIC.md) (B). For the other it suffices to bound one **negative** exponential moment of the **total** extra-hit count on sparse landings. No upper-deviation test on extras, per-block lower bound, or single extra c-prime estimate is needed. The quantitative restriction to sparse landings in the latter test uses an actual-integer inverse bound (§3). **Join (§6):** on the unmodified label family, the one exceptional-list hypothesis (RL₀) of [CROWD](CROWD.md) §4 would suffice for **both** jobs, with no separate one-tag hypothesis. §7 replaces even (RL₀)'s `Z^−120` allowance by an inverse-log-scale test, by deleting on the forward side.
+Result: For the fixed-p iteration, (MT) of [SMOOTH](../z132/SMOOTH.md) §8 can be replaced by **two positive tests**. One is an upper moment on crowded labels, implied by [QUADRATIC](../z132/QUADRATIC.md) (B). For the other it suffices to bound one **negative** exponential moment of the **total** extra-hit count on sparse landings. No upper-deviation test on extras, per-block lower bound, or single extra c-prime estimate is needed. The quantitative restriction to sparse landings in the latter test uses an actual-integer inverse bound (§3). **Join (§6):** on the unmodified label family, the one exceptional-list hypothesis (RL₀) of [CROWD](CROWD.md) §4 would suffice for **both** jobs, with no separate one-tag hypothesis. §7 replaces even (RL₀)'s `Z^−120` allowance by an inverse-log-scale test, by deleting on the forward side. **Single positive target (§8):** when we choose c, it suffices to bound the number of offers with excessive *minimum* local multiplicity score over their actual roots. No extra-hit tests in its statement. A convex root measure version of CROWD's (RL₁) suffices.
 
-Label: CONDITIONAL on (S),(C) below, **both open**, and the indicated inputs. §3 PROVED relative to Mertens, Brun–Titchmarsh (BT), Stirling, CRT, elementary linear algebra and the matrix argument in SMOOTH §3 / [MESH](../z131/MESH.md) §§3–4. §4's implication from (B) uses QUADRATIC §§2–3,5. §5 uses the launch, forward and profile-count inputs of SMOOTH §§1–4,7 at `64dabdfcc`, including [CHARGE](../z129/CHARGE.md) §3, and for growing length [REFRESH](REFRESH.md) §§1–2,4 at `d1473cfc5` under its §0 hypotheses other than the inverse estimates replaced here. In particular these include Dirichlet GRH (external Lean verification reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Hughes arXiv:2612.15815v1 proof internals and the unrefereed z131 adaptations [INTERSECT](../z131/INTERSECT.md) (9) and [SIDESTEP](../z131/SIDESTEP.md) (4). §6 alternatively uses **open** (RL₀) and the elementary list and matrix transfers of CROWD `c4ee8cc52` §§2–4 (including [RECIP](RECIP.md) §2 at `911640503`) in place of (S),(C). §7 instead uses the **open** harmonic list test (HL) with those inputs; the optional one-good-root selection also uses QUADRATIC §2's grid lemma. No independent audit of those inputs.
+Label: CONDITIONAL on (S),(C) below, **both open**, and the indicated inputs. §3 PROVED relative to Mertens, Brun–Titchmarsh (BT), Stirling, CRT, elementary linear algebra and the matrix argument in SMOOTH §3 / [MESH](../z131/MESH.md) §§3–4. §4's implication from (B) uses QUADRATIC §§2–3,5. §5 uses the launch, forward and profile-count inputs of SMOOTH §§1–4,7 at `64dabdfcc`, including [CHARGE](../z129/CHARGE.md) §3, and for growing length [REFRESH](REFRESH.md) §§1–2,4 at `d1473cfc5` under its §0 hypotheses other than the inverse estimates replaced here. In particular these include Dirichlet GRH (external Lean verification reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Hughes arXiv:2612.15815v1 proof internals and the unrefereed z131 adaptations [INTERSECT](../z131/INTERSECT.md) (9) and [SIDESTEP](../z131/SIDESTEP.md) (4). §6 alternatively uses **open** (RL₀) and the elementary list and matrix transfers of CROWD `c4ee8cc52` §§2–4 (including [RECIP](RECIP.md) §2 at `911640503`) in place of (S),(C). §7 instead uses the **open** harmonic list test (HL) with those inputs; the optional one-good-root selection also uses QUADRATIC §2's grid lemma. §8 uses (PT), alternatively (HC), both **open**, with the forward normalization of CROWD `f3b1a1c2e` §6. No independent audit of those inputs.
 
 Scope: Strict whole-debt decreases among unrestricted minima at individually selected levels, with the same conclusions and limitations as SMOOTH (1) or REFRESH (1), respectively. Not an iteration from arbitrary states, no level-global minimum, payment, ES, effective onset, priority claim or resolution of (MT).
 
@@ -209,7 +209,7 @@ since `𝒟(u_l)−H_a(u_l)=𝒟(a)+𝒟(u_l−a)−1` and the total lost high w
 
 ## 7. Charge the exceptional d on the offer side, not at every progression
 
-The very small exceptional allowance in (RL₀) need not be paid inside (5). Use the same `Z₀,Y₀`, high/low split and list construction as §6. On each schedule the following weaker hypothesis suffices for the iteration, still at the original p. Again no proof of the hypothesis.
+The very small exceptional allowance in (RL₀) need not be paid inside (5). This thinning was also obtained in CROWD `f3b1a1c2e` §6, with a sharper exponent by keeping the explicit `−σ` in the supply (used in §8 below). Use the same `Z₀,Y₀`, high/low split and list construction as §6. On each schedule the following weaker hypothesis suffices for the iteration, still at the original p. Again no proof of the hypothesis.
 
 For each i,g use all d of the form `qH′`, q prime as above and `H′` split on the high primes with the high quotas except for one less prime in the last block. Restrict to d for which some dyad of §6.1 (or the corresponding crowded calculation) can occur, whether or not a c is selected. Thus
 
@@ -262,3 +262,65 @@ Here are the additional forward checks. On an offered label all components split
     ≍ exp(σ) (X_i/X_{i−1}) 2^{−J_H} ≥ exp(.9σ)
 
 for large p since `w^.98=o(σ)` on both schedules. The logarithm of the number of low orientations is `(log 2+o(1))w`, so the same grid proof (including the moment order `2⌈exp(500)w/σ⌉`) applies. Its failure probability is `O(L^−20)` for uniform q-digits modulo the low medium product, simultaneously in the translating arc. Thus the choice of good root at d may depend on q. As in the alternative spacing handoff of QUADRATIC §2, BT at fixed `P,g,s` costs `O(L^−20 X S/(P L))` exceptional primes q even without the `4Ds` congruence, each fixing at most one b. Summing over `P,s,g` gives `O(X L^−17)` exceptional b, negligible in the forward exceptions. We can therefore make the required c selection on all remaining offers from d with at least one good root, and choose arbitrarily on offers to be deleted. This auxiliary arc use only guarantees reachability of a chosen d-root, not extra-prime equidistribution at a uniform translate. ∎
+
+## 8. A single positive test on actual offers
+
+Here **we choose c** after the parent and offer cuts, as in §7.3. We can combine the costs into one upper bound. In particular its statement does **not** demand an estimate at even one extra c-prime. Nor does it require the same orientation of the large factor d for different labels. This is a sufficient local multiplicity criterion; no proof of the required saving.
+
+Use §6's high/low split and invariants, `X₋=X_{i−1}`. For one g call `(b,s)` a label if it satisfies the input, multiplier, quota and giant-prime requirements of (1) with `Pq=4bs−1` split at every factor. Count all such labels, not just reached b. Given q the decomposition is unique, and in fact q is the largest prime factor. Put `m₀=qH` as in §6, and `C(c,m₀)` equal to the full number of labels in this cell satisfying (1). For each label, at its **actual** choices of `c∈V_i`, `E|c`, `Pq|F_g(c)`, with u retained, take the minimum score
+
+    Π(b,s)= min_c  D · C(c,m₀) · exp(w[I−Δ_low(u(c))]).                (6)
+
+The empty minimum is infinite. All quantities are computable at p, with no preceding reachability, hidden selection or translated-grid supremum. The upper estimate needed, at all steps, admissible t, f, banks and g, for sufficiently large fixed `C₁`, is
+
+    #{labels : Π(b,s)>exp(T_*)} ≤ 𝓝 exp(−C₁ T_{i−1}),                 (PT)
+    𝓝 = X₋/(DE) exp(−wI−B−σ).
+
+**Actual baseline.** The count of *all* these labels is `≤𝓝 exp(O(T_{i−1}))`. In §7.1 retain `X₋` instead of X and sum over all eligible d. Their reciprocal sum is `≤exp(O(w^.98))`: the q-primes are in `[p^.049,p^.051]` and the high factors with the quota removed at one position have harmonic sum at most `∏_{high primes r}(1+1/r)≤exp(O(w^.98))` by Mertens. This proves the baseline, not a lower bound or an independence prediction at any key. In particular the requested saving relative to this scale is subpower in L.
+
+**Why (PT) suffices.** Use the sharpened supply (9) in CROWD §6: after cuts and key selection, `≥𝓝 exp(−O(T_{i−1}))` labels are available at one g, before making any c choice. That normalization keeps the explicit `−σ` in the forward mean, with only `O(w^.98)` in its log error. Take `C₁` larger than the fixed supply loss constant. Delete (PT), choose one qualifying c per remaining label and pigeonhole one u. At each reached c the number of these labels is at most
+
+    O(1) exp(w H_*(u)) · D^−1 exp(w[Δ_low(u)−I]+T_*),
+
+by (6), the second cell bound in §6.2 and the bounded number of q. Thus the number of **distinct** reached c is at least
+
+    (X_i/E) exp(−wΔ_low(u)−w H_*(u)−O(T_*)).
+
+This is exactly the reset of §6.2, including the posterior bound on high occupancy. No floor on the cap in (6) is necessary. For example, when `wΔ_low(u)<wI+log D−T_*`, not even one label is allowed at such a chosen c. The constants for the next profile and population may be fixed first since the old constant multiplies `T_{i−1}=o(T_*)`; then choose `C₁` uniformly. All rates here are for one fixed p at each step. ∎
+
+### 8.1. A convex root test implies (PT)
+
+Here is one route to (PT), weakening the individual-root requirement while keeping the sharper exceptional weight (RL₁) of CROWD §6. The convex test remains open. Work at each d as in §7, ignoring nonsplit d. Let `𝓡_d` be the set of actual roots z mod d. In each applicable test of CROWD §4 (7), with l restricted to a prefix of its dyad at scale `U₀`, let `G_t(z)` be the left side minus the main term there, divided by `U₀`; t here indexes the test, not the incoming profile. Use the same `Z₀` as §6. The tests include the small classes and moduli but **not** the value of the actual root. In particular both sets of low tests in §6 use this one family. Intervals can then be imposed by differences of prefixes.
+
+Call d obstructed if there is **no** probability measure `μ_d` on `𝓡_d` such that
+
+    |∑_{z∈𝓡_d} μ_d(z) G_t(z)| ≤ C₂ Z₀^−110       for every t,
+
+with `C₂` a fixed sufficiently large constant. Equivalently, for an obstructed d a real linear combination of the `G_t` with coefficient absolute sum one exceeds `C₂ Z₀^−110` **at every actual root**. This follows by strict separation of the finite convex hull of the test vectors from the closed cube, and its converse by averaging. A root off the list gives a feasible point mass. Require for each step and key
+
+    ∑_{obstructed d} 1/d ≤ exp(−C₃ T_{i−1}),                          (HC)
+
+with `C₃` sufficiently large after `C₁`. This condition asks about the actual root set, not any translate. In particular it follows from (RL₁) at that constant, also if (RL₁) counts only d where **every** actual root lies on the list.
+
+**Proof of implication.** The §7.1 argument for all labels with obstructed d costs `≤𝓝 exp(−(C₃−O(1))T_{i−1})`, negligible in (PT). On all others give each record (1) weight `μ_d(c mod d)`, a common weight inside each `(c,m₀)` cell. Every label, except for `O(X L^−17)` of them, has total weight at least one: by §7.3's low grid it offers at least one c **for each** prescribed d-root. The same count there bounds exceptional labels themselves by the sum over `P,g,s,q`. This use does not yet impose the retained-u restriction.
+
+The argument of §6.1 and the moment bound of §6.2 apply to **weighted** sums, keeping only unobstructed d. Indeed at the fixed d stage sum the interval estimate against `μ_d` instead of summing over the roots; by feasibility the same absolute error suffices. In (5) the main term now uses `ρ_g(l)` in place of `ρ_g(m₀)=ρ_g(d)ρ_g(l)`, still independent of U and bounded by the previous root count. The sparse estimate follows for the weight on **all records**, including the exact low Bonferroni comparison. In the crowded calculation the n-tuple weight is just **one** copy of `μ_d(c mod d)`; all its labels share `m₀` and thus d. In detail the resulting estimates are
+
+    ∑_{records} μ_d(c mod d) 1_{N(c)<m−wδ/2} ≪ 𝓝 exp(−Ω(T_*)),
+    ∑_{c,m₀ : u retained} μ_d(c mod d) (C(c,m₀))_n exp(−nw Z_low(u))
+        ≤ X/(E D^n) exp(−nwI+o(nT_*)),
+    Z_low(u)=max(Δ_low(u),(log D)/w).
+
+The first uses (S) to (S−), absorbing `σ+log(X/X₋)=o(T_*)`. The second sums over the `exp(O(w^.1 log w))` profiles if necessary. Neither estimate requires a particular root to pass all tests. The omitted unretained output tail costs `O(XL^−20)` even before weighting by §3.
+
+It remains to charge the weight of all retained records failing the score cutoff. Write
+
+    R(u)=D^−1 exp(w[Z_low(u)−I]+T_*).
+
+On cells with `C>max(2n,R(u))`, use `C≤2^n (C)_n/R(u)^{n−1}`. Thus the second estimate charges these records at most
+
+    X/(DE) exp(−wI−(n−1)T_*+o(nT_*)+O(w)),
+
+since `Z_low(u)≤100 log 2+1`. This is negligible in (PT), as `nT_*≫w^{1.08}` in the sense of a lower bound by a fixed positive multiple. On other cells failure of (6)'s cutoff implies `C≤max(2n,exp(T_*))`: either `Z_low=Δ_low` and `C≤2n`, or `Z_low=log D/w`, giving `R≤exp(T_*)`. Their records with low N have already been charged. Those with `N≥m−wδ/2` are negligible even without weights by the tangent and CRT bound in §5, now allowing `exp(O(w^.98 log w))` cells per c and `max(2n,exp(T_*))` records per cell. Both log costs are `o(wδ)` and `δ_{i−1}=o(δ)`. Every failing label outside the grid exceptions contributed at least one unit of weight to these deletions, whether or not its c choices coincided with those of other labels. This proves (PT). ∎
+
+**Residual question.** Neither upper estimate for the weighted sums is known here without the missing root input. In particular (PT)'s baseline cannot simply be used instead of the tail estimate: the reached labels may cost `exp(−O(T_{i−1}))` even within the profile, and nothing makes their minimum score typical. The function in (6) still tests a divisor among actual roots; it is not an ES witness or a local-to-global principle.
