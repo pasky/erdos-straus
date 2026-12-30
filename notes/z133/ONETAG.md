@@ -6,7 +6,9 @@ Result: In [z132 QUADRATIC](../z132/QUADRATIC.md) the conditional descent only n
 
 Label: PROVED relative to Brun–Titchmarsh (BT), Mertens and CRT in §§2,5; §3 uses QUADRATIC §2's grid lemma, [z132 SMOOTH](../z132/SMOOTH.md) (17) and its inputs including Dirichlet GRH. The selection implication in §§3–4,6 is CONDITIONAL on the forward and other inputs of those notes (§0 of each, at `64dabdfcc`, including their unrefereed analytic adaptations), (A) restricted as above and (B); the growing variant uses the corresponding scales and hypotheses of REFRESH §§1–4 at `d1473cfc5`, with (A′) likewise restricted. §7 proves the further restriction on (A)/(A′) using elementary moments, binomial interpolation and the cited model bounds.
 
-Scope: Each prescribed sufficiently large hard prime, each fixed length or §6's growing length. One exhibited Type II minimizer at each selected level, not every minimizer of that level or a minimum across levels. No integral triple, effective onset or priority claim.
+Separate result (§§8–9): In [z132 HUB](../z132/HUB.md) §5's two strict drops one can take **`H,b,b²+4pg,c,c²+4pe` pairwise coprime**, retaining `≥X L^−.13` distinct b in either row and obtaining `≥X L^.10` distinct `(c,e)` in row 2. Label: PROVED relative to HUB §§1–5 with its §0 inputs at `64dabdfcc`, including Dirichlet GRH, Hughes v1 proof internals via [CORREL](../z131/CORREL.md) §§1–5 (both unrefereed), plus the lower linear sieve and bounded differences as in [MANY](../z131/MANY.md) §4. Use [MATCH](MATCH.md) §4's Haar moment argument at `0c47f3c7f` with the rounding transfer given here, CRT, Mertens, Stirling, fixed-AP PNT. No (A), (B) or REFRESH hypothesis in this result.
+
+Scope: Each prescribed sufficiently large hard prime; fixed length or §6's growing length conditionally, two drops separately in §§8–9. One exhibited Type II minimizer at each selected level, not every minimizer of that level or a minimum across levels. No integral triple, effective onset or priority claim.
 
 Review: none.
 
@@ -161,3 +163,77 @@ Now suppose `m>m₀`. Put `W(m)=binom(m,b₀)/binom(μ,b₀)≥exp(−O(b₀δ))
 Every term has degree in (5) after idempotence, regardless of repeated indices. In the fixed case `𝔼 B ≤ exp(o(k))(C₂ k w)^k` by Cauchy, the square-mean bound on W, and the same centered moment at order `4k` as in QUADRATIC §4. In REFRESH it is `≤exp(o(k))(C₂ k G_*)^k` by the identical argument from its §3 with `4k` (the exponential parameter `√(2k/G_*)≤1/2` eventually). The absolute polynomial cost in both cases is `𝔼 B⁺≤exp(O(k log w))`: as W has nonnegative coefficients use `W(C log w)^{2k}(m+μ)^{2k}` before collecting, then Cauchy and the moment bound for `m−μ`. Thus (7) again costs `≪ M(P) exp(−b₀/2)` in absolute error.
 
 After dividing by the lower bound for W, Markov at the thresholds of §§4,6 gives the same reductions as there. Explicitly, in the fixed case the main bound per sign vector is `M(P) exp(o(k))(C₃ k(log w)^4/(wδ²))^k`; in REFRESH per test it is `M(P) exp(o(k))(C₃ k/G_*)^k`, `G_*≫wδ²` on the tested profiles. The number of tests is `≤exp(O(w^.1 log w))` on either scale; the error and the loss `exp(o(k))` fit inside the savings of (9). This proves the claim. ∎
+
+## 8. Two drops with five coprime integers: a use without (A) or (B)
+
+Return to `p` fixed in the six Mordell classes and `X=p^.05`, `L=log p`, `w=log L`. On each row of HUB §5 separately take
+
+    (σ,θ)=(.27,.09) or (.362,.0002),   Z=L^.47,
+    X<b<2X,   S=L^σ,   S/2<s≤S,   X L^−θ<c<2X L^−θ.
+
+**Theorem.** One can require all five integers
+
+    H,  b,  F_g(b)=b²+4pg,  c,  F_e(c)=c²+4pe                              (10)
+
+to be pairwise coprime in the two-drop supply of HUB §5. There are `≥X L^−.13` distinct b with this property, and on the second row there are `≥X L^.10` distinct **pairs** `(c,e)` (not necessarily so many c). These bounds hold even with the following extra deletions. At each of the two arrows one may ban `≤L^.0005` pairs (prime `l≥L²⁰` off that arrow's label, residue mod l) on the outgoing debt, per fixed label and coefficient, before choosing that debt. The lists may see all its candidate roots and, on the second arrow, the already chosen history. No assertion for banning a different list on each individual root.
+
+**Transfer.** As in HUB, `m=4H−1∈(32ZX,64ZX]` divides `F_g(b)`, `n=4bs−1` divides `F_e(c)`, `g|H` prime in `(L^.0679,2L^.0679]`, `e|b` squarefree and `e≥exp(w^{3/2})`. Use §1 twice at `(A,G,debt)=(H,g,b),(bs,e,c)` with labels m,n respectively. The same lock bounds hold since `A≤p^{.05+o(1)}`, `G≥1`; no single prime cofactor is needed for this identity. Use HUB's initial level `(p+4H²)/t` with `t≡3 mod 8` as there, `t|p+4H²`, `(H,(t+1)/4)=1`, giving exact credit 1 and unrestricted minimum debt H. Thus `(1,H)→(H,b)→(bs,c)` are choices of Type II minimizers, `H>4Zb`, `b/c>L^θ/2`. In particular (10) is **not** coprimality of credits and previous debts; these must share factors. The extra conditions concern the debts and the two quadratics whose divisors supply the labels.
+
+### 8.1. A fixed-slack version of the separation and grid argument
+
+Write N for a label here. Vary orientations at `j_*` distinct primes `r≥Y₀=L²⁰` dividing N exactly once. Fix any one root of the relevant quadratic (`F_g` or `F_e`) modulo the remaining cofactor. Assume unit roots at the variable primes and use the normalized `2^{j_*}` CRT roots modulo N. We give bounds in the independent nonzero shift law of QUADRATIC §2: the orientation changes are independent uniform nonzero grids at the `j_*` primes. The exceptional set uses **only those shifts**, not the translation or the cofactor. We will transfer the estimates twice. In the first application `2^{j_*}=L^{.4729486…+o(1)}`, as evaluated in HUB §2. In the second `j_*=⌊.525w⌋`, so `2^{j_*}=L^{.363902…+o(1)}`. In each application use an interval inside `[0,N)` of normalized length λ bounded below by a fixed positive multiple of `L^−a`, with
+
+    (a,a′)=(.47,.472) or (.3622,.3635),
+
+respectively. Assume `N≤p²`, `(6,N)=1`. Except on shift probability `O(L^−12)`, one may select
+
+    ≫ 2^{j_*} λ / (log w)³                                              (11)
+
+actual roots there congruent to `1 mod 6`, avoiding any `O(w)` primes `l≥5` off N with **up to three forbidden classes each** and any additional list as in the theorem.
+
+Here are details of the slack and the floor `L²⁰`. For every integer `d≤L²⁰` coprime to N, multiply the shifts by `d⁻¹` at the respective primes. On the resulting circle every arc of length `≥L^−a′` has relative error `O(w^−20)` in the subset count, except on probability `O(L^−15)` simultaneously. Use MATCH §4.1 on independent **continuous** uniform shifts: for each arc of length `λ′≥L^−a′/2` centered moments over nonempty subsets give any fixed log saving. Indeed at even order h surviving binary row matrices of rank k have no row outside the span of the others. Their absolute moment is `≤2^h (λ′)^k` by independence on a basis and expansion of the centering. Each of `O_h(1)` column spaces has at most `2^k` binary column choices (coordinate projection), giving a normalized gain `(2^{j_*}λ′)^{−(h−k)}`. First cover `h−k≥K_*` with large fixed `K_*` by the fixed slack. For smaller deficit there is a row relation with all coefficients nonzero (avoid a finite union of proper subspaces in the relation space). The binary columns then have at most `C 2^h/√h` choices by flipping negative coefficients and Sperner, so take h sufficiently large after `K_*` to save any required power from `(C 2^{K_*}/√h)^{j_*}`. The empty subset costs one. Use Markov and a mesh of width `≤L^−2` with `O(L²)` points. For each d separately, couple the rescaled nonzero grids to Haar shifts by rounding, moving all sums by `O(w L^−20)`; enlarge and shrink arcs on that mesh after allowing for the motion, as in QUADRATIC §2. This transfers the **event**, without multiplying the rounding error by `(λ′)^{−h}`. Thus the stated floor suffices even after a union over d.
+
+For a specified class mod d, the arc for the transformed roots has length `λ/d` by writing the integer as `v+d z`. When shorter than `L^−a′` use an upper bound by enlargement. Sieve first through `w⁴`, including the class mod 6: consecutive Bonferroni cutoffs near `100 log w` use only products `d=exp(O((log w)²))`. The relative errors on the scale `2^{j_*}λ` cost `O(w^−20 (log w)^3)` by Mertens, the independent truncation error is `≤(O(log log w))^h/h!` at cutoff h, and the main factor is at least `(1/6)∏_{5≤l≤w⁴}(1−3/l)≫(log w)^{−3}` on primes. For `w⁴<l≤L²⁰`, ignore the mod 6 condition and use the upper bound per residue, losing relatively `O(w(w^−4+L^{a−a′}))`. For `l≥L²⁰` off N, each residue contains at most two roots in the whole cube, except at shift cost `≪8^{j_*} w/L²⁰≪L^−15`: this is §5 with one fixed outside orientation, equivalently MATCH §4.2. In detail the differences divided by `lN` must be within `1/l` of zero, their circle values use just the differing shifts divided modulo the variable primes by l, and the two group estimates give `O(l⁻¹(l⁻¹+1/Y₀))`; sum up to `p²`. Thus even removing `O(w)+L^.0005` individual large-prime classes fits the power slack in (11). This proves (11).
+
+### 8.2. The first arrow
+
+Use HUB §§1–4 at `B=1,Z=L^.47`. Restrict Γ to `g≡1 mod 3`, retaining the same harmonic order by fixed-AP PNT. In the launch `m=Pq=4H−1`, require also `m≡3 mod 8`, `m≡1 mod 3`, so H is odd and prime to 3. These are compatible unit prescriptions added to `m≡−1 mod 4g`. The q-law in HUB §2 still has the same lower order and relative uniformity among units modulo P, with the same argument under Dirichlet GRH: the new progression price is bounded and the twist retains p. In the auxiliary t-count the new conditions only remove the need to ban `m≡−1 mod 3` when `3|(t+1)/4`; this is already excluded. The other primes there are odd, different from g, and all test moduli are still `p^{o(1)}`. Thus the proportion `≫ w^−4` with a usable t is unchanged in order.
+
+For each fixed profiled split P use all its primes as variable orientations. The digit law of q modulo P makes the switches uniform nonzero grids by CRT, so (11)'s exceptional proportion is negligible even before imposing t. Also discard H with `ω(H)>100w`: by `∑_{H≤16ZX}2^{ω(H)}≪ZX L` there are `≪X L^{1.47−100 log 2}` such H. For fixed g each H fixes m with at most one possible giant q (it is `p^{.05−o(1)}`), hence at most `2^{j_*+1}` b. This costs negligibly in the **summed** launch lower bound, not by a per-P assertion. At any remaining H avoid every `l≥5` dividing H on both b and `F_g(b)`, at most three classes each; `(m,H)=1`. The interval for b has `λ=X/m≫L^−.47`. Thus (11) applies even with the additional bans. We obtain `b≡1 mod 6`, hence `F_g(b)≡2 mod 3`, and `H,b,F_g(b)` are pairwise coprime (`g|H`, `p>b`).
+
+This changes HUB (1), summed over g, by at most sub-log-power factors: the normalized lower count is still `≥L^{−δ+o(1)}` there, including the loss `(log w)^{−3}`. Its upper bounds on multiplicities and arbitrary deleted sets only discard restrictions. Thus by its §§3–4 we retain `≥X L^−.13` distinct b even after any further `O(X L^−.13)` deletions with fixed constant.
+
+## 9. The second arrow and the pair count
+
+### 9.1. Rough labels at the sign-selection step
+
+We need `n_s=4bs−1` coprime to every old integer in (10). First enforce **no prime through S** on `n_s`. This costs a sieve factor in HUB §5's sign step, but no new signed hypothesis. We give the adaptation because the actual b are not equidistributed on a prescribed small-prime progression.
+
+Use [CORREL](../z131/CORREL.md) §§1,3–5 at `A=B=1` with HUB §5's same Boolean prime-list test (medium set `M′=[L²⁰,exp(L^{1−10⁻⁷})]`, `ρ=.525`, exactly `⌊ρw⌋−K` hits on `P₀∩M′`, none on `P₀∖M′`, K marked bands). Let `W_s=W(n_s)` be its unsigned weight with the large-prime count, `m₀` its independent mean, `χ=(·/p)` and `I_s` the no-prime-through-S indicator. Then
+
+    m₀=L^{−Dₜ(.525)−(1−t)+o(1)} ≥ L^−.1368,  t=1−10⁻⁷,
+    Dₜ(u)=t−u+u log(u/t).
+
+In CORREL §3 (3) at distinct `s,u`, multiply each `W` by its `I`. In that proof `mk=u n_s`, `mk+u−s=s n_u=a h`; the prime k and every band prime in a exceed S. Thus put the first avoidance test on `m/u` in α and the second on `h/s` in the coefficient there called γ. These are fixed bounded coefficient restrictions; factors u and s are divided out first. The same class, support and Perron separation apply. This keeps the signed pair error `O(L^−16)` after normalizing by X, with K chosen as there.
+
+For the unsigned analogue condition first on the digits of b through S in the full interval `X<b<2X`. Their full period is `exp(O(S))=X^{o(1)}`. Uniformly in each such progression, CORREL (4) still holds: the primes tested in W exceed S, and `X^{.38+o(1)}` CRT terms with normalized rounding `X^{−1+o(1)}` still suffice. Thus, for uniform b in the interval,
+
+    𝔼(∑_s I_s(W_s−m₀))² + 𝔼(∑_s I_s W_s χ(n_s))² ≪ S m₀,
+
+using `0≤W_s≤6` on the diagonals. By MANY §4 `∑ I_s≫ S/log S` off mass `O(L^−100)`. Here the dimension-one lower sieve on the s dyad up to `S^{1/50}` has level `S^{1/2}`, excluding one class per odd prime not dividing b. Conditional on b at these primes, the remaining independent b-digits through S keep a positive fraction in expectation, and the sum of squared bounded differences is `O(S^{2−1/50})` from `2(S/l+1)` per prime. Transfer using the full period above. Chebyshev now gives `≥2L^{σ−.137}` usable s with negative bit off mass `O((log S)²/(S m₀)+L^−100)≪L^−.133`, as in HUB §5. No exceptional estimate has been conditioned on the first arrow.
+
+### 9.2. Making the disjointness simultaneous
+
+Use the remaining **unweighted** b deletions in HUB §5: no `M′` squares on the labels, `ω(n_s)≤.526w` on the tested labels, full sign rank on at least `L^{σ−.137}` of the good s, `ω_{M′}(b)≤100w`. The rank-failure bound there counts a superset since no `I_s` is needed for it, with the same threshold for the number of failed s. Raise its lower demand on `ω_{M′}(b)` from `.53w` to `.535w`; the cost by the same CRT list estimate is `≤X L^{−Dₜ(.535)+o(1)}=o(X L^−.13)` since `Dₜ(.535)>.1303`. This is a deletion on b, **not** a change to the rank bound on the larger set.
+
+Also retain `ω(b),ω(F_g(b))≪w` for all g in Γ, at negligible additional cost. Indeed among primes `≤X^{1/(500w)}` count unordered selections of `h=⌈300w⌉` distinct prime factors. For either polynomial the count is `≤X (2w+O(1))^h/h!+X^{.61}` per g by CRT with at most two roots and rounding over products `≤X^{.61}` (more precisely, `X^{.60+o(1)}` terms including the choices of roots). Larger prime factors are deterministically `O(w)` since these polynomials have size `≤X²²`. Summing over `≤2L^.0679` keys is harmless.
+
+For each surviving b choose its earlier data. Every prime of `H b F_g(b)` above S can divide at most one `n_s` because `s≤S`; the smaller primes are already excluded. Delete these `O(w)` multipliers. Now `≫L^{σ−.137}` s remain. As in HUB §5 the signed rank condition supplies at least `2^{.009w}` squarefree correcting products e of `M′` primes of b for which `−4pe` is a unit square at `n_s` (`.535−.526=.009`). Keep `⌊L^.006⌋` different such e with `e≥exp(w^{3/2})`: `.009 log 2>.006` and smaller products use at most `√w/20` out of `≤100w` primes, hence number `L^{o(1)}`.
+
+For each e and s apply (11) with label `N=n_s` and `j_*=⌊.525w⌋` variable primes of `M′` dividing it exactly once. To verify the transfer, repeat [COVER](../z131/COVER.md) §2. For fixed e and product J of the variable primes require `e|b`, `J|n_s` with exact first powers, hence `(J,es)=1`. Under CRT modulo `eJ²` the residues `n_s/l mod l` at `l|J` are independent uniform nonzero digits conditional on these requirements. The inverse digits times the fixed signed root changes give precisely the switch law in §8.1; the root off J may be fixed arbitrarily. Thus the exceptional cost per choice is `O(X L^−12/(eJ))` plus summable rounding. All products, moduli and counts of choices are `p^{o(1)}` because at most `101w` primes `≤exp(L^t)` occur. Summing uses `∑1/(eJ)≤∏_{l∈M′}(1+1/l)^2≪L²` and `s≤S`. This costs `o(X L^−.13)` b in the full interval, so it can be included in the deletions **before** choosing the histories.
+
+The target length has `λ=X L^−θ/n_s≫L^{−σ−θ}≥L^−.3622`. Avoid each prime `l≥5` of `H b F_g(b)` on c and `F_e(c)`, at most three classes, all primes off the label. Both c and `F_e(c)` are odd; none of the earlier three numbers has factor 3. Finally `(c,F_e(c))=1` because `c<p`, `e|b`, `(c,b)=1`. By (11) this proves (10), even after the stated additional exclusions.
+
+### 9.3. Thinning
+
+In row 2 retain one c for each selected `(b,s,e)`; this gives `≫X L^{−.13+.362−.137+.006}=X L^.101` tuples. Use [HARMONIC](../z131/HARMONIC.md) §§2–3 as in HUB §5 to count pairs. The `O(X L^−20)` exceptional n in HARMONIC (4) cost at most `L·L^.006` tuples each, allowing for the new selection count. At fixed `(c,e)` there are still `L^{o(1)}` choices of large part of n (`F_e(c)≤X²²`); per n there are `L^{o(1)}` s, each determining b with **no multiplicity for the fixed e**. For fixed large part all small parts of n lie in one unit class mod e since `e|b`, and have `ω≤2w`, size `≤X^.1`. Thus triples of distinct small parts cost `≪X L^{12} e^{−4/3}` per e by its (3), whose proof uses no upper range for e beyond the size check above. Summing for `e≥exp(w^{3/2})` with the two `L^{o(1)}` multiplicities discards `O(X L^−20)` tuples. The rest have at most `L^{o(1)}` occurrences per `(c,e)`. This proves the claimed `X L^.10` pair count, not a bound for collisions between different e at one c. ∎
