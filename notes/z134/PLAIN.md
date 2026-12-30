@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: On any `K≤T^(1/7)` different carries in `[T,2T]`, one can independently switch all positive Type II solutions on or off, while every carry has arbitrarily many inverse pairs of the required negative character. On switch-on we prescribe the exact number `2^b` (any `b≥1`) and the gcd of the two p-slots after removing p; at a selected prime carry the signed count can exceed this by a factor `2^⌊T^(1/3)⌋`. No new solution is obtained by *any* positive lifts of any of the negative pairs.
+Result: On any `K≤T^(1/7)` different carries in `[T,2T]`, one can independently switch all positive Type II solutions on or off, while every carry has arbitrarily many inverse pairs of the required negative character. On switch-on we prescribe the exact number `2^b` (any `b≥1`) and the gcd of the two p-slots after removing p; at a selected prime carry the signed count can exceed this by a factor `2^⌊T^(1/3)⌋`. No new solution is obtained by *any* positive lifts of any of the negative pairs, even allowing sign and inversion of the labels modulo p.
 
-Label: PROVED (§§1–4, elementary, quadratic reciprocity, Dirichlet, Mertens, divisor bound and Bombieri–Vinogradov, using the bin sieve of [z132 FORCE §4.2](../z132/FORCE.md)); §5 prefix extension only CONDITIONAL on affine Dickson.
+Label: PROVED (§§1–4, elementary, quadratic reciprocity, Dirichlet, Mertens, divisor bound and Bombieri–Vinogradov, using the bin sieve of [z132 FORCE §4.2](../z132/FORCE.md)). §5: fixed-p upper bound `U−4` PROVED elementary; sharpness and prefix extension CONDITIONAL on affine Dickson, computer-assisted (one short Python check inline).
 
 Scope: Infinitely many soluble primes per sufficiently large T and fixed data, not a prime-uniform construction of a solution. In particular we do **not** fill or rule out an initial interval of arbitrary length unconditionally. No proof of ES. No priority claim.
 
@@ -30,7 +30,7 @@ The other end then passes too: `N_d≡1 mod M_d`. This is [z133 CRUX §1](../z13
 
 Conversely every Type II triple gives such a pair and passes: write `x,pA,pB`; then `x(A+B)=(4x−p)AB` with `(4x−p,x)=1`, so `d=AB/x` is integral and (1) follows. Each prime dividing A has Jacobi symbol +1 modulo F, by reciprocity and the supplement at two. Thus `(d/F)=1` by (2), and `(F/p)=(p/F)=(−d/F)=−1`. This gives the sign requirement even for composite F. A Type I triple cannot contain `pA` since it would require `p|4A−1`.
 
-A hit at any d suffices. My attempted shortcut was to use the abundance of actual inverse pairs (1) and choose positive representatives of the two modular classes *after* obtaining the sign. Here is a sharp limit on that step.
+A hit at any d suffices. My attempted shortcut was to use the abundance of actual inverse pairs (1) and choose positive representatives of the two modular classes *after* obtaining the sign. Here is a sharp limit on that step. Compare [z133 LOOP §6](../z133/LOOP.md), which already isolates arbitrarily many empty slots at carry four.
 
 **Lemma.** Suppose `A,B<p`. A solution with p-slots `p(A+ip),p(B+jp)` for integers `i,j≥0` has `ij=0`: the smaller of the two reduced p-slots is at most `(p+3)/6`, since `x≥(p+3)/4` implies `1/(A+ip)+1/(B+jp)≥12/(p+3)`. With `i=0`, the necessary and sufficient test is `d+jF|A²`. If `j>0` and `j≠d` this requires
 
@@ -53,11 +53,12 @@ Fix any lower bound `H≥1` on the least nonresidue and the labels. There are in
 
 1. At every selected d there are at least `2^{b_d+J_d}` pairs (1), with `J_d=⌊(log T)^.1⌋` or, for d prime, `J_d=⌊T^(1/3)⌋`. They include at least `J_d+1` different residues F modulo the actual modulus `M_d` (allow both orientations). **Every** pair (1) there has `max(H,d²)<A,B<p`, including pairs not supplied by the construction.
 2. There are **exactly** `ε_d 2^{b_d}` unordered Type II triples of carry d. Each has `(A,B)=G_d` if the bit is one. All their p-slots are distinct even across d, and they have distinct p-free slots.
-3. Starting from any of the pairs in item 1, allowing **all** positive lifts modulo p of both A and B gives no further hits.
+3. Starting from any of the pairs in item 1, allowing **all** positive lifts modulo p of both A and B gives no further hits. Even retaining just the class of **one** of `F,F′` modulo p up to sign and inversion as a Type II label gives no further hit.
+4. On each carry there is a prime `q>p^{1/(100001K)}` with `(q/p)=−1` dividing one of the two labels of **every** pair (1) on that carry. Retaining even a factor q of either label at a different carry forces that carry above `p^{1/(100001K)}`. This last assertion concerns actual divisibility, not a comparison of classes modulo p.
 
 All parameters precede p. In particular the block may be consecutive. For `G_d=d` these are ★ hits at `C=d` (in the notation `p=4Cuv−u−v`). For `G_d<d` they are not ★ triples: a ★ triple has reduced p-slots `Cu,Cv` with gcd C, since a common prime of u and v would divide p and `u,v<p`. This choice is available at every non-squarefree d. The same proof works for `K≤T^θ` with any fixed `θ<1/6`, or `θ<1/3` if all d are squarefree and one uses just the smaller J throughout.
 
-**Distinctions.** Carry d orders the *products* in (1), not either label, the seven periods or the determinant `(rs−1)/q` of [z111 MIRROR §18](../z111/MIRROR.md). Compare the prescribed initial determinant obstruction in [z126 WILD §§1,6–9](../z126/WILD.md), [z133 CONTRARY §§5–7](../z133/CONTRARY.md) (remote divisors of `ap+b` under Dickson; unconditional two-sided rough support in its sieve), and the least-period and HJ obstructions in [z79 WILD_ES §§8–9](../z79/WILD_ES.md). The variable-dimension sieve and independent switches have close precedents [z116 REMDESC §§22.1–4](../z116/REMDESC.md) (minimum caps on forced residual numerators) and [z132 FORCE §4.2](../z132/FORCE.md); we adapt their sieve with one whole rough divisor and its complement. Neither the sign nor the slot test is new. The point here is exact programming of positive counts **after testing the entire divisor sets**, including splittings of the still-uncontrolled rough parts on *both* sides, with unbounded sign supply on the very same carries. The sieve step concerns selected counterexamples to a method, not a typical-input estimate used to infer a solution at a prescribed prime.
+**Distinctions.** Carry d orders the *products* in (1), not either label, the seven periods or the determinant `(rs−1)/q` of [z111 MIRROR §18](../z111/MIRROR.md). Compare the prescribed initial determinant obstruction in [z126 WILD §§1,6–9](../z126/WILD.md), [z133 CONTRARY §§5–7](../z133/CONTRARY.md) (remote divisors of `ap+b` under Dickson; unconditional two-sided rough support in its sieve), and the least-period and HJ obstructions in [z79 WILD_ES §§8–9](../z79/WILD_ES.md). For sign, inversion and factor preservation at one example see [z98 SEVENTEEN §19](../z98/SEVENTEEN.md), `p=2521`. The variable-dimension sieve and independent switches have close precedents [z116 REMDESC §§22.1–4](../z116/REMDESC.md) (minimum caps on forced residual numerators) and [z132 FORCE §4.2](../z132/FORCE.md); we adapt their sieve with one whole rough divisor and its complement. Neither the sign nor the slot test is new. The point here is exact programming of positive counts **after testing the entire divisor sets**, including splittings of the still-uncontrolled rough parts on *both* sides, with unbounded sign supply on the very same carries. The sieve step concerns selected counterexamples to a method, not a typical-input estimate used to infer a solution at a prescribed prime.
 
 ## 3. Putting the signs and counts into one progression
 
@@ -130,11 +131,22 @@ By 2 and (7), the loss relative to N is
 
 Indeed the sum is `≤K T^{−1/2+o(1)}` since at primes the summand is even `≤T^{−2/3+o(1)}`. With squarefree d and the smaller J it is `≤K T^{−1+o(1)}`. Thus the loss is less than `1/6` for T sufficiently large. No estimate for just the distribution of individual prime factors would by itself have removed these composite u.
 
-Now every hit has `u=1` in some orientation and so was counted in §3. Every negative label at a selected d, even in a miss, contains a prime above B₀ (all smaller primes are positive). Hence both ends exceed `4 max(H,d²)`. By their product they are also `<4p−1` for sufficiently large p. This gives item 1 and permits §1 to exclude all further positive lifts: (4) is impossible and `4d|A` or `4d|B` would already require a hit, excluded at all counted hits by §3. A label common to two carries would divide their difference since it is prime to `4p`; thus all the counted p-slots are distinct. Finally at `F=L` the p-free denominator is `pA/F+A²/(dF)`. Its slope `A/F=(1+1/F)/4` differs at different planted F, which are fixed before X. For large X the denominators are distinct, as claimed. ∎
+Now every hit has `u=1` in some orientation and so was counted in §3. Every negative label at a selected d, even in a miss, contains a prime above B₀ (all smaller primes are positive). Hence both ends exceed `4 max(H,d²)`. By their product they are also `<p/2` for sufficiently large p. This gives item 1 and permits §1 to exclude all further positive lifts: (4) is impossible and `4d|A` or `4d|B` would already require a hit, excluded at all counted hits by §3. Inversion mod p simply exchanges F and F′. In the negated classes, each putative label is `ip−F` or `ip−F′` with `i≡2 mod 4` by reduction modulo 4; both would exceed p. This contradicts the small-slot bound of §1. The two classes are forced by either one since the product is 1 mod p.
 
-## 5. Even the very first active carry can be barren (conditional)
+A label common to two carries would divide their difference since it is prime to `4p`; thus all the counted p-slots are distinct. At `F=L` the p-free denominator is `pA/F+A²/(dF)`. Its slope `A/F=(1+1/F)/4` differs at different planted F, which are fixed before X. For large X the denominators are distinct. Finally `(Q_d/p)=−1` since `(C/p)=−1` and `(N_d/p)=1`. Any negative prime q of that cofactor exceeds `z>p^{1/(100001K)}` for large X. If any new label contains it at carry `d′≠d`, then `q|d′−d`; since `d<q`, we must have `d′≥d+q`. ∎
 
-**Corollary (CONDITIONAL on qualitative Dickson for affine forms).** There is an absolute `D₀>4` such that for each `U≥D₀` one can program the entire range `D₀≤d≤U` as in §2 (use the exponents J with T replaced by d). Simultaneously d=4 is the first carry supporting any negative pair, with at least any preassigned number of such pairs and **none** paying. No other `d<D₀` supports a negative pair. The arbitrary-lift exclusion includes d=4. Thus negative pairs can be plentiful on *every* sufficiently large carry in the prescribed prefix even while the whole prefix is barren.
+## 5. A sharp prefix bound (sharpness conditional)
+
+**Proposition (PROVED).** Say d is active if (1) exists. At any prime p in the six Mordell classes and any integer `U≥6`, if no `d≤U` pays, then **at most `U−4`** of them are active. In particular this is necessary on every such prefix at a counterexample to ES.
+
+Indeed (1) implies `(d/F)=1` since `(p/F)=(−d/F)`. Thus `1,2,3` are inactive: else `F≡−1` modulo `4,8,12` respectively. Moreover:
+
+* At `p≡−1 mod 5`, `5|N₄`. If d=4 is active, F or F′ is divisible by 5. Its residue mod 8 is 7 or 3. In the latter case divide it by 5 and the new divisor is 7 mod 8. Both give (2).
+* At `p≡1 mod 5`, `5|N₆`. At d=6 the classes `F≡3 mod 4`, `(6/F)=1` are `19,23 mod 24`. Again, on the side divisible by 5, either payment is immediate or division by 5 pays (`19/5≡23 mod 24`).
+
+These are all cases. For the small real-character tests and the forced 5 at 6 compare [Z62_INVERSE Lemma 2 and Corollary 3](../../Z62_INVERSE.md), [Z59_MSPF §3.6](../../Z59_MSPF.md). We use the **full carry** modulus 8 at 4, not the ★ modulus 16.
+
+**Sharpness and simultaneous switches (CONDITIONAL on qualitative Dickson for affine forms).** For every `U≥6` we can program *all* `1≤d≤U` except `1,2,3,6` as in §2, with `J=0` allowed (or for sufficiently large d, with J as there taking T=d), using `K=U` for item 4. At `1,2,3,6` there is no negative pair. Taking every bit zero attains `U−4`, with arbitrarily many negative pairs at each of those active carries and no solution even by the arbitrary lifts. In particular the first active carry is four.
 
 Moreover we can insist at the same primes that no ES solution contains a denominator on any of the three faces
 
@@ -142,7 +154,32 @@ Moreover we can insist at the same primes that no ES solution contains a denomin
 
 The face exclusion is in the spirit of CONTRARY §§6–7, here on the simpler all-square prefix. The added issue is making it coexist with the active pairs and positive counts, not a new unconditional face exclusion.
 
-**Proof.** Repeat §3 without the K limit (the per-d choices of r,h work independently once `d≥D₀`). Include every `1≤d≤U`, leaving `C=m` outside the programmed range except at 4. At 4 use bit zero with `M=8`, `m=17`, `r=3 mod 64` satisfying (5), `J=0`, and sufficiently large b. For (8) add the forms `p+k, kp+1` with fixed factors `k+1`. They are different in slope-to-constant ratio from one another and from the `N_d`, since `k≡3 mod 4`. Take B₀ larger than `100(H+U²+840)` and every absolute pair determinant of the affine forms, and include the necessary valuation precisions for `k+1`. Instead of the auxiliary ★ at `f` in §3, take `R_*=4U+1` and a prime `f≡−1 mod 4R_*` above B₀, larger than every `|b−aR_*|` for the additional and original forms `ap+b`. Prescribe `p≡−R_* mod f`. None of the tested forms vanishes there, and ★ at `u=R_*,v=(p+R_*)/f,C_star=(f+1)/(4R_*)` follows for large p. This independent plant avoids any requirement of hitting the first shifts.
+**Small d check (computer-assisted).** With `J=0`, §3 needs only a choice in (5) for bit zero avoiding `ar≡−1 mod M`. Here only `a≡1 mod 4` need be considered. Write `d=s b²` with s squarefree (b temporary), `M=4sb`, and let A be the residues mod M of divisors of `m=4d+1` which are `1 mod 4`. We have enough space if `4|A|<φ(M)` (or `2|A|<φ(M)` for `s=1`); the bars here indicate cardinality. A possible failure has
+
+    M^.9/3 ≤ φ(M) ≤ 4τ(m) ≤ 16(5d)^.25,
+    s^3 b² ≤ s^2.25 d ≤ (48·5^.25 / 4^.9)^5 < 2^22.
+
+For the first inequality in the display multiply the factors `(q−1)/q^.9` below 1 at primes `q=2,3,5` (the product exceeds `1/3`; higher exponents only help). For `τ(m)≤4m^.25` at odd m, bound `(v+1)/q^{v/4}` by its maximum over `v≥0`: attained at `3,2,1,1,1` respectively for `q=3,5,7,11,13` by successive ratios, at zero beyond. The five maxima have product below 4. Direct integer check, author engine, output `4211 [1, 2, 3, 6]`:
+
+```
+(ulimit -v 600000; timeout 12s uv run --offline --no-project python -B - <<'PY'
+from math import gcd,isqrt
+N=2**22
+assert 162**3>N and 48**20*5**5<4**18*N**4
+bad=[];n=0
+for s in range(1,162):
+ if any(s%(i*i)==0 for i in range(2,isqrt(s)+1)):continue
+ for b in range(1,isqrt(N//s**3)+1):
+  n+=1;d=s*b*b;M=4*s*b;m=4*d+1
+  phi=sum(gcd(i,M)==1 for i in range(M))
+  A={x%M for j in range(1,isqrt(m)+1) if m%j==0 for x in (j,m//j) if x%4==1}
+  if (2 if s==1 else 4)*len(A)>=phi:bad.append(d)
+print(n,sorted(bad))
+PY
+)
+```
+
+**Prime construction.** Repeat §3 without the K limit. Include every `1≤d≤U`, leaving `C=m` at `1,2,3,6`. For (8) add the forms `p+k, kp+1` with fixed factors `k+1`. They are different in slope-to-constant ratio from one another and from the `N_d`, since `k≡3 mod 4`. Take B₀ larger than `100(H+U²+840)` and every absolute pair determinant of the affine forms, and include the necessary valuation precisions for `k+1`. Instead of the auxiliary ★ at `f` in §3, take `R_*=4U+1` and a prime `f≡−1 mod 4R_*` above B₀, larger than every `|b−aR_*|` for the additional and original forms `ap+b`. Prescribe `p≡−R_* mod f`. None of the tested forms vanishes there, and ★ at `u=R_*,v=(p+R_*)/f,C_star=(f+1)/(4R_*)` follows for large p. This independent plant avoids any requirement of hitting the first shifts.
 
 Apply Dickson to p and all the forms divided by their specified fixed factors on the progression parameter. They are integral affine with positive slopes, pairwise nonproportional. At primes dividing W they are units by the exact valuations and determinant exclusions. Every remaining prime exceeds the number of forms and divides none of their slopes, so the tuple is admissible. For arbitrarily large simultaneous prime values each `Q_d` is prime, so every pair has a side dividing C. The classification of §3 and the lifting argument of §4 are now exact without a sieve; with `C=m` the side dividing m has positive sign since every prime through B₀ does.
 
@@ -159,4 +196,4 @@ The missing step is a lower bound of **one** in (2) at some d, or a Type I solut
 |F3 composite zeros|Primality in §1 and in the progression argument; no claim at 4545 or other composite zeros.|
 |F4 restricted primes|No universal claim on any slice at 409, 2521 or 3361. The constructed primes have an independently prescribed ★ elsewhere.|
 
-No computational input.
+The only computational input is the small-d check for the Dickson extension.
