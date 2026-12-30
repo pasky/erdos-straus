@@ -1,0 +1,6 @@
+p=5806081 f=23 g=31: primes, size and congruences OK
+ET through g: [(23, 'II2', (2, 3, 1)), (31, 'II2', (2, 1, 4)), (31, 'II2', (4, 2, 1))]
+Negative D/P hits below g: none
+J witnesses (height,U,V): [(31, 1, 31), (31, 2, 31), (31, 31, 1), (31, 31, 2)]
+A_min and word: (31, [187293, 16, 2])
+H_ES=23 J=31 A_min=31
