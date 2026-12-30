@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: For the crowded step, one can force an entire common suffix, use a prime already there for [RECIP](RECIP.md)'s reciprocal test, and take the translating root at a composite modulus. Neither inserting a prime nor changing the signed forward supply is necessary. A sufficient exceptional-list test is open.
+Result: For the crowded step, one can force an entire common suffix, use a prime already there for [RECIP](RECIP.md)'s reciprocal test, and take the translating root at a composite modulus. Neither inserting a prime nor changing the signed forward supply is necessary. With sparse control only, full-rank extraction works before controlling the new profile (§5). A sufficient exceptional-list test is open.
 
-Label: PROVED (inverse reduction and list size, relative to [z132 QUADRATIC](../z132/QUADRATIC.md) §§2–3,5, [z132 SMOOTH](../z132/SMOOTH.md) §§2–3, [z131 MESH](../z131/MESH.md) §§3–5 at `64dabdfcc`, [RECIP](RECIP.md) §2 at `911640503`, elementary Fourier orthogonality, divisor estimates, CRT, Mertens, Brun–Titchmarsh and Erdős–Turán). The iteration handoff is CONDITIONAL on the new test in §4 and the remaining inputs of [REFRESH](REFRESH.md) `d1473cfc5` §§0–4, including its **open** single-tag input, the z131 adaptations of Hughes arXiv:2612.15815v1 and Dirichlet GRH as there (unrefereed). No independent audit of those inputs.
+Label: PROVED (inverse reduction and list size, relative to [z132 QUADRATIC](../z132/QUADRATIC.md) §§2–3,5, [z132 SMOOTH](../z132/SMOOTH.md) §§2–3, [z131 MESH](../z131/MESH.md) §§3–5 at `64dabdfcc`, [RECIP](RECIP.md) §2 at `911640503`, elementary Fourier orthogonality, divisor estimates, CRT, Mertens, Brun–Titchmarsh and Erdős–Turán). The iteration handoff is CONDITIONAL on the new test in §4 and the remaining inputs of [REFRESH](REFRESH.md) `d1473cfc5` §§0–4, including its **open** single-tag input, the z131 adaptations of Hughes arXiv:2612.15815v1 and Dirichlet GRH as there (unrefereed). §5 instead uses [MOMENT](MOMENT.md) §§1–3,5 at `c35893769`, with (S−) still **open**, and the indicated versions of (B₀) or (RL₀). No independent audit of those inputs.
 
 Scope: At one sufficiently large prescribed hard prime, in the unmodified label populations. A replacement for the **use** of (B), not a deduction of its pointwise upper bound for every original tag list. Not a new supply theorem, no payment or ES. No numerical onset or priority claim.
 
@@ -124,3 +124,47 @@ This absorbs also `O(L)` dyads. It gives (6); rounding the monotone lengths `2X/
 This would give (B₀). Indeed `ρ_g(d)≤2^{O(w)}`, and there are `WΛ(W)` classes y. For d meeting a list at an actual root, in (7) count at most `2` c per l per z,y by the interval length. Thus the total error from these d and (7), over the dyads and roots, is `≪X Z^−100` by `D₀ U≍M≪XL`, the bound on `ω(W)`, and `O(L²)` dyad pairs. This is negligible at nonzero density since `A,K≤Z`. For the main term in (7), even the elementary progression count on l gives `∑_l ρ_g(l)/l≪1/φ(K)` since `U≫Z`. Summing over d and dyads thus costs `exp(O(w)) X Λ(W)/(E φ(K))`, fitting (B₀).
 
 This proof only confines the exceptions. The bound (6) can be much larger than the **entire** number of actual roots. The sparsity is among all translations, not among roots of a fixed discriminant. I cannot infer (RL₀) from (6).
+
+## 5. When only sparse landings have a lower-tail hypothesis
+
+There is a way to dispense with the output half of (1) **before** applying the crowded argument. It recovers that estimate **after** it. All the measures in this section are of actual records as in MOMENT (1). We give two versions of the handoff:
+
+* Use (B₀) as stated (or (RL₀)), and MOMENT (S−) widened to the sparse cutoff `R_*=exp(w^.98(log w)²)`. In the growing schedule this is a larger sparse range than the `log R_*=O(T_i)` of MOMENT §2 at early steps. The only size comparison needed for the sparse deletion is `log R_*=o(wδ_i)`.
+* Keep MOMENT (S−) at its original cutoffs, `log R_*≥w^.97`, `log R_*=O(T_i)`. Use (B₀) with a shorter high suffix of `⌈w^.96/(hw)⌉` blocks, and replace Z,Y throughout by
+
+      Z′=exp(L exp(−w^.98−.5 w^.96)),  Y′=exp(L exp(−w^.98−2w^.9)).
+
+  Indeed the last block starts above `Y′`, and every `O(w²)`-factor low product lies below `(Z′)^.01`. Again (RL₀), with this Z′, suffices: in (6) the new list size is `D₀ exp(O(L exp(−.4 w^.96)))` by the same `k log Z′` estimate.
+
+For **either**, (B₀) is needed only for n tags whose low-medium incidence rows are affinely independent over **every** prime field of characteristic dividing `φ(D)` (over the reals if `φ(D)=1`); one can also require the same band part. Nothing about such rank is assumed of single tags. Do not mix the two choices of test ranges and conclusions on the lists.
+
+**Extracting rank.** Start with the actual supply MOMENT (4) and its §3 deletions. Thus u is retained and at fixed `(c,q)` the band choices cost `exp(O(w^.3 log w))`. We can omit the tags there with more than `⌈w²⌉` distinct prime factors through L in `Pq+1`, at cost `O(X L^−20)` individual records by the same §3 estimate. Drop the whole pair if at least half the tags are of this kind, still at that order. On the other pairs there are `≤exp(O(w^.7 log w))` s per P,q by `ω(s)≤w^.7` and `s|Pq+1`. The sparse loss is negligible just as in MOMENT §5: (S−) permits keeping only `N(c)≥(1−η)w−wδ_i/2` on that part, and then `I(u)≥I₀+.30δ_i` by the tangent bound, so even `O(R_*)` records per c there have negligible total count by CRT. Nothing in that argument needs the new profile to be good on the crowded part.
+
+Pigeonhole a single retained u, at cost `exp(o(σ_i))`. At c let `A(u)` be the product over high blocks of `binom(hw u_v,j)`, an upper bound on the number of suffixes H. Without (1) on u we still have
+
+    log A(u) ≪ w^.98 log w   (second option: ≪w^.96 log w),
+    log A(u) ≤ .5 w I_high(u)+O(w^.98).                              (8)
+
+The crude estimates follow by the number of mandatory high primes and the `100w` cutoff. For the last estimate use `H_a(z)≤z log 2≤.5𝒟(z)+C` on `z≥a`, by growth of 𝒟. At a surviving crowded pair the number of tags counted **without** its exceptional s's above is still at least `R_*/2` (we count the entire available family, not only forward selections). Thus some H-cell has at least this number divided by `A(u)`, exceeding `exp(2w^.9)` eventually. If `K(c,q)` denotes the original record count as in MOMENT, some H-cell has at least `K(c,q)/(2A(u))` of the nonexceptional tags.
+
+Within any cell with `C_*≥exp(2w^.9)` such tags, fix a most popular band part, keeping at least `C_* exp(−O(w^.3 log w))` tags. Choose n ordered tags greedily. After any previous choices exclude the affine span of their low-medium rows over each of the indicated fields. In each field at most `2^n` binary rows lie in this span: projection on a suitable set of at most n coordinates is injective there. At most `O(1+log D)` fields occur; fixing the row and band part fixes P. The s bound therefore leaves at least half of the same-band family available at every draw. Each cell has at least `C_*^n exp(−O(n w^.3 log w))` such ordered tuples. No conditional probability on earlier history is used in this extraction.
+
+**Cost and reset.** Apply (4) and (B₀) to these full-rank tuples. Use only incoming (1), justified inductively below. In the matrix argument in §3 the minimum projected rank is now exactly `n−1`. Thus the product bound is
+
+    exp(O(w)) exp(nw(Δ_low(u)+h)) φ(D)^{−(n−1)},
+
+**without** a maximum with 1. In detail the prefix variable contribution is bounded by `(n−1)w(Δ_low(y)+h)`, and its unit assignment fraction by `φ(D)^{−(n−1)}`. Also `Δ_low(y)≤Δ_low(u)` since `H_a` is increasing above a. The one spare `φ(D)` costs `exp(o(w))`. This proves (5) with `I′` replaced by `Δ_low(u)` for the count of full-rank tuples. In particular at small Δ there is no `log D` floor on the exponent. The same implication would follow by a suitably modified actual-integer small-Δ deletion as in MOMENT §3; the rank restriction here additionally **narrows the raw root tests**.
+
+On the selected profile, it follows that the sum of `K(c,q)^n` over surviving crowded pairs is bounded by
+
+    X/(E D^n) exp(nw(Δ_low(u)−I) + n log A(u) + O(n(T_{i−1}+w^.96))).
+
+Indeed use the largest cell above at each pair and note that `(c,m)` determines `(c,q,H)` on the original labels. Hölder against MOMENT (4) gives at least
+
+    (X_i/E) exp(−w Δ_low(u)−log A(u)−O(T_i))
+
+reached c, since `log A(u)≪w` and q multiplicity is bounded. Comparing with the actual CRT count on u forces
+
+    w(I(u)−Δ_low(u)) ≤ log A(u)+O(T_i).
+
+Now `I(u)−Δ_low(u)≥I_high(u)`; hence (8) gives `w I_high(u)=O(T_i)` and `log A(u)=O(T_i)`. This establishes (1) for the next input. Its constant can be fixed independently of i: the previous one only enters (4) with `T_{i−1}=o(T_i)`. We also obtain `w(I(u)−Δ(u))≪T_i`, so the same maximizing-prefix comparison as MOMENT §5 gives `I(u)≤I₀+O(δ_i)`. The support lower bound now resets the invariant, starting with MESH at launch. This is the claimed alternative conditional handoff. ∎
