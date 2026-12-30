@@ -2,9 +2,11 @@
 
 ## §0
 
-Result: At a prescribed large hard prime, one extra bank on `b²+q` reduces **every** competing squarefree coefficient at SCALE's middle level to the Type II squareclass of A or the Type I coefficient q. The Type II minimum is exact; the unrestricted minimum exceeds `p^{1/8−ε}`.
+Result: At a prescribed large hard prime, an extra bank on `b²+q` leaves only A in Type II and q in Type I at SCALE's middle level (exact Type II minimum, unrestricted minimum `>p^{1/8−ε}`). Separately, a new exception bound for unrestricted locks charges the credit to a divisor count; a prescribed factor extends the sparse-exception opening range to every fixed exponent below 1/6 on that progression.
 
 Label: CONDITIONAL on (CM) in §2 (the split-residue estimate of [SCALE](../z131/SCALE.md) §2 with subpower support and test norms and translated strips), relative also to Dirichlet GRH as in SCALE §0, its standard prime-character estimate, the order class number formula, quadratic reciprocity, quadratic ideal factorization, divisor bounds, Mertens, PNT and SCALE §§3–5 as specified. The counting-to-debt deductions are not formalized. The GLN comparison is a budget, not adoption of an external result.
+
+Label (§§7–8 separately): PROVED elementary (including the divisor bound) for §7's exception bounds, relative also to Dirichlet GRH, its prime-character estimate, CRT, PNT, Mertens, reciprocity, Erdős–Turán and [CHARGE](../z129/CHARGE.md) §3 for the §7–8 supplies. No CM assumption there.
 
 Scope: A new population at fixed p. Exact minimum **within Type II** over all its coefficients at the middle level, not an unrestricted lock there or at the first or last level. No theorem on a prescribed arrival; no ES lower bound. No effective onset, priority claim or independent audit of the analytic inputs.
 
@@ -148,3 +150,71 @@ The opening uses precisely SCALE §3's calculation at t and §4's ceiling inequa
 F1: no negative p-bit at a unit square, nor a split t of class 3 mod 4 there. F2: the factor 4 in (1), the direct-level convention and the square coefficient in the roots are literal; no transport to `8/131,8/241`. F3: prime p is used for the twists and coprimalities, not a criterion at 4545. F4: neither ★, López nor II₁ is supplied at 409, 2521 or 3361. No exclusion of near-square p. Counts fix p throughout; (5) counts only partial lifts. The new sign test is a negative test on coefficients, not a claim that signs select a divisor (FRONTIER §§3–4).
 
 The still-uncontrolled I case for the exact lock is (2) below b, with `u>p^{.75−ε/2}` and (8) too expensive to sum. A failure of this lock is not a payment; even success would not specify `c|x₂/b` in SCALE §6. No conclusion that a better period exponent alone supplies either event.
+
+## 7. A different lock count: recover the credit before the complementary label
+
+Here the CM construction stops. We give an elementary exception lemma generalizing [SHOULDER](../z132/SHOULDER.md) §1; the credit need not be small or fixed. This is applicable to **other** launches, not the levels (1) at square-root scale. Reset letters. Keep p prime `1 mod 4` and the direct conventions of §1. Take a Type II lift in [CHARGE](../z129/CHARGE.md) §3:
+
+    kt=p+4R,    R=g U²,   g|x squarefree,   D=(U,x/g),
+    W=U/D>1,    Q=gD,    R=QD W².
+
+Then `t=4Q s−1` with s a positive integer: reduce `kt=p+4R` modulo `4Q` and use `k≡−p mod 4Q`, `(p,4Q)=1`. We say this lock **breaks** if a lift of either type has debt `≤W` other than a II lift with `F u²=R`, F its coefficient. As in CHARGE, the latter lifts have debt ≥W: `F=g b²`, `bu=U`, `b(u,x/F)|D`. Thus if unbroken W is the unrestricted minimum and every minimizer has credit divisible by Q, with uniqueness for D=1.
+
+**Lemma.** Impose
+
+    1+16x²W²/k²+4R < k,    4x²W⁴/k²+R W² < k,    8R² W² < k,
+    2(t+1)² R² W⁴/k ≤ E < p,         1≤s≤S.                          (9)
+
+Over all direct levels, all Q and all R satisfying these conditions at this p, at most `S E p^{o(1)}` data `(k,t,R)` break. In particular **do not** multiply this bound by the size of the credit interval.
+
+**Proof.** Write the competitor `x=F a v`, `u=a z`, `a=(u,x/F)`, `z≤W`. As in CHARGE §3,
+
+    II: k | v+a z²,          I: k | v−4R a z².
+
+For `v≥k/2` the first inequality in (9) makes I impossible and forces `Fu²=R` in II. For `v<k/2` in II, `a≥k/(2W²)`; hence `Fv²≤(x/a)²≤4x²W⁴/k²`. Multiplying by Fv gives `k|Fv²−R z²`, forcing equality. Then `F=g b²`, `bv=Uz` implies `U|x/g`, impossible.
+
+In I with `v<k/2` put
+
+    j=(4R a z²−v)/k,    m=(Fv²+4R² z²)/k,    n=F j².
+
+Both quotients are integers by the same multiplication. They are positive since `j≥0` and `j=0` would give `R|x`. As in SHOULDER, `m k≤2Fv²` by (9), and
+
+    j F v=(t+1)R z²−m,     n m ≤ 2(jFv)²/k ≤ E.
+
+But `n k=F j(4R a z²−v)≡m mod R`, so
+
+    R | n p−t m,                  Q | n p + m.                        (10)
+
+This version has no extra m on the right of the first divisibility. With n,m fixed (at most `E p^{o(1)}` pairs), the second recovers Q up to divisor-many choices, then s recovers t. Now the first recovers R up to divisor-many choices: `m<p` and `t<p` by (9) and `k≥3` (`2(t+1)²/k<p` and `k<p` suffice), so `np−tm≠0`. All integers here have polynomial size. This proves the lemma.
+
+**Prescribing a factor of the opening debt.** Fix `0<α<1/6`, `Y=p^α`, a subpower cutoff on t, and `r≥1`, `r≤Y`. For all but
+
+    ≪ (1+Y⁸/(p r²)) p^{o(1)}                                        (11)
+
+multiples W of r through Y, **every** integral direct opening `k=(p+4W²)/t` under the cutoff with `(W,x)=1`, `W>1`, has unique unrestricted minimum W at `F=1,u=W`. The `r²` in the denominator is important. Indeed `Q=D=1`, `R=W²`, (9) holds with `E=(Y⁸/p)p^{o(1)}`. In (10) both n and m are units modulo W since `(x,W)=1`, `Fv|x`, `(k,W)=1`, `jk≡−v` and `mk≡Fv² mod W`. Divide n,m by their gcd. For fixed t the reduced pair still satisfies `W²|np−tm`. Count primitive pairs on a dyad `n≍A, m≍B`, `AB≤E` (take lower endpoints). The congruence modulo `r²` makes the determinant of two pairs divisible by `r²`, since `r<p`. Distinct reduced fractions `n/m` in this range have spacing `≥r²/(4B²)` in an interval of length `O(A/B)`. Thus there are `O(1+E/r²)` such pairs. Now use the full `W²` condition and the divisor bound, and sum over dyads and t.
+
+For example, for each `1/7<α<1/6`, **any** `r≍p^{4α−1/2}` leaves at most `p^{o(1)}` exceptions on its multiples. On **every** subpower progression compatible with these multiples and having the opening conditions, the dyad `(Y/2,Y]` has `p^{1/2−3α+o(1)}` such W. For any prescribed r in this range one can actually choose such a progression at each hard p, with a prime `t=p^{o(1)}`, `t≡3 mod 4`, split for `−p`, with `(r,t(t+1)/4)=1`.
+
+**Compatibility detail.** For an arbitrary r do **not** assume the small primes avoid `(t+1)/4`. Put `w=log L`. Require `t≡3 mod 8`, and `t≢−1 mod l` at the odd primes `l|r`, `l≤L²`. Expand by inclusion–exclusion to odd Bonferroni order `2⌈100w⌉+1`, choosing t in `(Z,2Z]` with `Z=exp(w³)`, not necessarily in the smaller band. The split sign and `3 mod 8` have independent main density `1/8`; the excluded primes have factors `1/(l−1)`. By Mertens their sum is `O(log w)` and the product of survival is `≫1/w` (compare with `∏(1−1/l)` using the convergent quotient product). The first omitted term `O((C log w)^j/j!)`, `j=2⌈100w⌉+2`, is negligible. There are `exp(O(w²))` terms, each with log-weighted prime error `O(√Z L²)` by Dirichlet GRH including the split projection. Primes `l|r` above `L²` exclude at most `O(L(Z/L²+1))` integers by counting multiples of l in `t+1`; after multiplication by `O(w³)` this is negligible. Also discard `t|r`. Now prescribe `4W²≡−p mod t` in one orientation and W a unit at every prime of `(t+1)/4`; this gives the claimed progression since `x=k(t+1)/4−W²`. This construction proves the assertion with **subpower** t, not with a guaranteed polylogarithmic t.
+
+These are large prescribed factors in openings, not a way of transferring every such W to another minimum. The `1/6` exponent concerns a family of progressions, not all W in a dyad; at `r=1` (11) gives SHOULDER's `1/7` threshold.
+
+## 8. A strict drop with two exact, unrestricted locks
+
+This separate application illustrates the credit count in (10). For every fixed `0<α<1/12` and all sufficiently large hard p, put `X=p^α`. There are `X^{1−o(1)}` distinct b in `(X,2X)` in the following pairs of unrestricted unique minima:
+
+    k₀=(p+4Q²)/l,   (credit,debt)=(1,Q),
+    k₁=(p+4Q b²)/t, (credit,debt)=(Q,b),  t=4Q−1,  4X<Q<9X,
+    t | p+b²,        Q squarefree.                                   (12)
+
+Both lifts are II and use coefficients `1,Q` and roots `Q,b` respectively. This is a **single** drop, with `Q>2b`. The new exception count extends the direct size test's `1/13` range here (see below); the value of enlarging the scale is methodological, not an ES record.
+
+Take a prime `l≍L⁸`, `l≡3 mod 8`, split for `−p` by the GRH estimate. Put t in one unit class modulo `M=8l rad((l+1)/4)` that forces Q odd and coprime to `(l+1)/4`, `4Q²≡−p mod l`. Indeed at l take one of the opposite roots avoiding `4Q−1=0`. At each odd prime of `(l+1)/4` avoid `Q=0` and `4Q−1=0`. Take `t=Pq` where P is the product of `⌊w²⌋` distinct split primes for `−p` in `(L²⁰,2L²⁰]`, and q is prime, split for `−p`, with `16X<Pq<32X`. Then `P=p^{o(1)}`, `(P,M)=1`, and among q in the required class modulo M there are `p^{α−o(1)}` choices with the sign, uniformly distributed among units modulo P to relative `p^{−α/2+o(1)}` against the common prime main term. This is the GRH estimate in the combined classes, with the p-twist still ramified, followed by partial summation.
+
+We can retain a constant fraction with Q squarefree. For primes `r∤MP`, `r≤p^{α/10}`, the condition `r²|Q` costs `1/φ(r²)` of the common main term plus `p^{α/2+o(1)}` in the count by the same GRH estimate. The sum of main costs is `≤∑_{j≥3}1/(j(j−1))=1/2`; primes dividing MP never divide Q. Above this cutoff the number of possible Q even without primality is `O(X p^{−α/10}+√X)`, by counting multiples. No equidistribution conditional on squarefreeness is needed.
+
+For all but a vanishing fraction of the **original** choices of q, the roots of `−p` modulo t hit `(X,2X)`. Indeed in the uniform choice of root signs, bound the absolute Fourier coefficient at a fixed nonzero frequency by the product of the absolute cosines on the primes of P, dropping the q factor. Each argument is `2π` times that frequency times a fixed unit times `q^{-1}` divided by its prime, by CRT. Over uniform units modulo P its mean is at most `2^{−⌊w²⌋/2}` at any bounded nonzero frequency by independence and the cosine second moment. Use the preceding prime equidistribution, Markov and Erdős–Turán through a sufficiently large **constant** cutoff: the normalized interval has length `X/t>1/32`. This proves the assertion as in [CHARGE](../z129/CHARGE.md) §4. Each b determines t up to divisors of `p+b²`.
+
+At `k₀`, `(Q,x₀)=1` by the prescription at l and `x₀=k₀(l+1)/4−Q²`; CHARGE §3 gives uniqueness since `Q⁸=p^{8α+o(1)}=o(p)`. At `k₁`, `4Q≡1 mod t` gives integrality, and `x₁=QV` with `tV=p+b²`, `(b,V)=1`. Both k are direct by size and parity. Here `R=Qb²`, `W=b`, `D=1`, and the first three inequalities of (9) hold since `k₁≍p/X`, `x₁/k₁≪X`, `R≪X³`; in particular `R²W²≪X⁸`. Take `E=C X^{13}/p` with a sufficiently large constant C in (9). Thus only `O((X^{13}/p)p^{o(1)})` pairs can break, a power saving against the supply: `s=1`, Q and b are determined by t,R. This proves (12). CHARGE's direct size bound instead compares `x₁²R²W⁴/k₁²≍X^{12}` with `k₁≍p/X`.
+
+No local-to-global inference is used: the sign projections in the supplies require a nonsquare p, and (12) uses `4Q−1` and the literal square coefficient 4. The growth rates are asymptotic only, with no conclusion at the restricted-family zeros or for numerator eight; primality is used in (10) and the gcd calculations. The new populations are unpaid and do not supply a divisor at a terminal level.
