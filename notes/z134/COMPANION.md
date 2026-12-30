@@ -8,6 +8,8 @@ Label: PROVED elementary §§1–3. §4 counting additionally relative to the di
 
 Scope: §1's positive test and the reduction in §§2–3 fix p. No claim that a solution must retain any such cofactor. The examples select p last. No improvement to the exceptional set for ES.
 
+Extension (§§6–7): For all even `2≤V≤P^δ` and `m≤P^δ` at once, with an absolute `δ>0`, there is an exact detection theorem for retention of D, with at most `O(P^.51)` exceptional primes per dyad. For retention of the entire `p+V` this gives a limiting finite-set law with a positive probability of **no such V**, even though almost all these primes are soluble. Label: PROVED relative to §§1–4, PNT in fixed progressions and Brun–Titchmarsh; the almost-all solubility comparison also uses Vaughan's exceptional-set estimate. No new ES exceptional-set estimate.
+
 Review: pending.
 
 Triage: METHOD-CX (releasing the cofactor from the first slot need not release it from the lcm).
@@ -139,3 +141,60 @@ They form one reduced class modulo `Q=105·32·τ² q² l² k`. Indeed `k≡2 (3
 Write `p+V=q l T`. The construction gives `(T,Q)=1`: check 3, 5 and 7 using `1+V`, and at k use `2V`. Suppose an original class hits. By complementation some `w≤√(p+V)` dividing `p+V` equals `−1` or `n mod τ`. Write `w=e d` with `e|q l`, `d|T`. Since `(T,q l)=1`, `e d` equals neither −1 nor n as integers, so `d≫τ` for large P. Also `(d,Q)=1`. For fixed e, d is in one of two classes modulo τ. By Brun–Titchmarsh imposing `p≡−V (d)` costs `O(P/(φ(Q)φ(d) log P))` primes for each d, since `Qd≤P^{1/2+o(1)}` and any nonreduced condition contributes nothing. Summing `1/φ(d)≪log log(3d)/d` in these classes for `τ≪d≤2√P` costs `O(log P log log P/τ)=o(1)`. Siegel–Walfisz gives `∼P/(φ(Q) log P)` primes before deletion, so the claimed family exists. Its relative density tends to zero; no uniform supply at p follows.
 
 **Finite illustration.** With `τ=23`, `t=92`, `V=33856`, `k=56687`, `p=2975076315407303521` use `a=6019692114117`, `b=1564`, `h=315928580357993995665157583` in (2). Here `p+V=17·79·3547·696107·897191`. The numerical illustration checks the transfer and two misses, not necessarily every auxiliary residue in the asymptotic construction. Reproducible by trial division on the five factors, testing their 32 divisor products modulo 368, the integer equations (3) and a primality test on p (author used python-flint via uv, not a prime certificate in this note).
+
+## 6. An exact retention test over all small even shifts
+
+Here **drop the square assumption**: V is any positive even integer. Still `mD=p+V`. Use these two tests:
+
+* **Local on m:** there is `d|m` with `4V|d+1` or `4V|d+p`.
+* **Companion:** `4|V` and (1), with `V<k<p`, `k≡3 mod 4`.
+
+For some absolute `0<δ<.001`, outside `O(P^.51)` primes `P<p≤2P`, `p≡1 (4)`, the following equivalence holds **simultaneously** for all `m,V≤P^δ` as above:
+
+    D divides the denominator lcm of some ES solution  iff  at least one test holds.     (9)
+
+For subpower ranges the exceptional count is `P^{1/2+o(1)}`. Note `4V` in the local test, not the weaker `4t` target of §1. The latter suffices at `V=4t²` if we forget retention. For `m=1` the local test never holds: both `1+1` and `1+p` have exact 2-valuation one.
+
+**Sufficiency, no exceptions.** If `d=4FV−1` take (3) in II with `a=V`, `b=(p+V)/d`, `h=1`, `k=a+b`. Indeed `(b,V)=1`, `4Fab=p+k`, and `D|b` (the ordering of a,b is dispensable here). If `4V|p+d`, use (3) in I with `k=d`, `a=1`, `b=V`, `F=(p+d)/(4V)` and `h=(p+V)/d`, so `D|h`.
+
+For the generalized companion test we explicitly require `4|V` since (1) alone need not ensure integrality of `E=V(k−V)/4`. Then (1) gives `E|x²`. Always choose a primitive representation `E=F b²`, `x=F a b`, `(a,b)=1`: put `b=E/(E,x)`, so at each prime of valuations e in E and f in x the exponents in b and a are `(e−f)₊` and `(f−e)₊`. This can use a nonsquarefree F. The proof of (2) and the `s=m b` calculation in §3 now give a payment with the required lcm. In (9) the companion branch is understood to include `4|V`.
+
+**Necessity.** The Type II proof in §2 only needed even V, and forces the first local test. In I with `k≤p^.6`, (5)–(7) also need only even V, up to and including the formula for `p+V` at the end of §3. The case `s=0` gives `d=k` in the second local test, and `s=m b` gives the companion test including `4|V` because `4F b²=V(k−V)` with `k−V` odd. The extra possibility with `A≠V` costs at most `P^{1/2+o(1)}` in the subpower range: here
+
+    A≤(mV)²,      V(p+V)=(k−V)(k−V−A),      k≤ V+A+√(V(p+V)),
+
+and `m,V,A,k` determine p. The pointwise conclusion separating these three possibilities at `k≤p^.6`, and the pointwise Type II conclusion, hold uniformly for `m,V≤P^δ` for some sufficiently small fixed δ. Indeed, otherwise take failures with exponent `1/i` and `P_i→∞`, contradicting the subpower proofs along this sequence. The displayed count for the A-branch then costs `≪P^(.5+7δ)`.
+
+At `k>p^.6` use (8); we do **not** substitute .6 in the `2/3` argument for (7). Here `C≪P^(.4+2δ)`, `F b²≪C²` and `C/M≥4−O(P^{−.2+4δ})` by (8), using `p≥k` and `H/(Mp)≪(C+C²)/P`. Thus `C≥4M` again. The indefinite conics cost `P^(.4+4δ+o(1))` by §4, and at `C=4M` there are `P^{2δ+o(1)}` parameter choices since m,V determine C. Now `H/M≪P^{4δ}` and `p−k≪P^(.5+2δ)`. This proves (9) with the two claimed exception counts. ∎
+
+## 7. A simultaneous obstruction, not just a failed test at one V
+
+Take uniform primes `P<p≤2P`, `p≡1 mod 840`. Keep the δ of §6. The random set of even `V≤P^δ` for which the **entire** `p+V` divides the lcm of some solution converges in total variation to a random finite set. Its probability of being empty is strictly between zero and one. These statements also hold if only `V=4t²` are counted. The witness triple may depend on V.
+
+**Limiting law.** Sample a compatible system of uniform unit residues p, conditioned on `p≡1 mod 840` (CRT measure). For each pair `V,n>0` with `4|V`, `k=V+n≡3 mod 4`, `(V,n)=1`, include V if
+
+    p≡V mod k,          p≡−k mod 2C(V)C(n),                     (10)
+
+where `C(a)=∏_{r^e∥a} r^⌈e/2⌉` over prime powers. This is just the companion test for `m=1` since `k|p−V` and `4Vn|(p+k)²`; for actual primes with `k<p` this forces `(V,n)=1`. We show tightness in **k**, not only in V.
+
+For `K<k≤2K` the sum of the probabilities in (10) is `≪ K^{−1+o(1)}`. The two moduli are coprime, conditioning costs at most `φ(840)`, and `q/φ(q)≪q^o(1)`; also
+
+    ∑_{a≤2K} 1/C(a) ≤ ∑_{d u²≤2K} 1/(du) ≪ log²(2K),
+
+by writing a as a square times a squarefree number. For actual primes the same upper bound, up to an absolute factor, holds when `2K≤P^.2` by Brun–Titchmarsh at modulus `≤2·840·(2K)³` and fixed-AP PNT. For bounded k the limiting law is exact in the limit by the same PNT and CRT.
+
+**Large k.** Even over all V, the number of primes in the dyad with a companion test at any `P^.19<k<p` is `≪P^{.96+o(1)}`. For the upper bound allow either ordering of the two summands of k, using only `k|p²+Vn` and the second congruence in (10). Write
+
+    k=g t²+f u²,       f u²≥k/2,       p+k=2g f t u a,
+
+where g,f are the two squarefree parts. All of `2g f t u` is prime to k. Hence `k|4g f a²+1` and, on multiplying by `u²`,
+
+    k | u²−4g²t²a².
+
+The latter integer cannot vanish since `u=2gta` would give `p+k=fu²<k`. But `g t a≪P/(f u)≪P^.905`. Thus there are `P^{.905+o(1)}` choices for `(g,t,a)`. For each such choice `u` is **not yet fixed**. To avoid a free u in the divisor bound, split as follows. If `t u>P^.04`, first fix `g,f,a` in at most `P^{.96+o(1)}` ways, then take `k|4g f a²+1`, and represent `g t²+f u²=k`. The number of representations is `P^o(1)`, by counting principal ideals of norm `g k` for `g t+u√(−g f)` in the imaginary quadratic field, whose unit group has at most six elements. If `t u≤P^.04`, include u in the first list, costing `P^{.945+o(1)}` choices, and use the nonzero divisor bound above. In either list the data now determine p (in the second list f is recovered from k), giving the stated power saving.
+
+The dyadic sums and the power saving show that the contribution of k above a fixed cutoff T has limiting upper probability `≪T^{−1+o(1)}`, both for (10) and for the prime model by (9). The limiting set is almost surely finite. For any fixed cutoff the test involves only finitely many residues; eventually every such V satisfies the size limit in (9). This proves total variation convergence by truncation.
+
+**Both outcomes.** Nonemptiness has positive probability: freeze any single progression in §5, using only the congruences giving (1). For emptiness condition the limiting system further on p being a square modulo each prime through a large fixed T. This event has positive probability. If `k≤T` all tests fail by the §1 Jacobi argument: the squarefree part F of `Vn/4` is supported at primes through T and `F|x` for every integral representative of the congruences, so `(F/k)=1`, contrary to `k|p²+Vn` and `k≡3 mod 4`. For larger k each pair's probability increases by a factor at most `2^{ω(2kVn)}=k^{o(1)}`: only primes dividing its modulus matter, and each new odd-prime sign costs two. Thus the tail still tends to zero as T increases, even with this conditioning. This proves positive probability of emptiness, including for the larger test over all even shifts. ∎
+
+So a fixed-p argument may benefit from switching between the two shifts. Requiring retention of one *entire* small even shift, however, cannot by itself give a universal strategy, even allowing unrelated payments at distinct shifts.
