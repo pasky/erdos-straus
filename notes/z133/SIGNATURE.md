@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: An auxiliary dyadic twist removes both the extra (H2) and the nonzero-L-anchor alternatives in the z59 fixed-level Waldspurger test on squarefree units; in particular a root number of −1 really does annihilate that whole local square class.
+Result: For signed T1 at fixed positive half-integral weight ≥3/2, even with arbitrary nebentypus mixtures, every nonzero Eisenstein vector is strictly negative on a common positive-density hard prime set for a finite menu; on the hard progression a zero vector leaves only even-order base central zeros for contributing squarefree cusp lines, and a one-sided small-multiplicity charge on strict ES witnesses fails even if required only at squarefree inputs.
 
-Label: PROVED rel. Waldspurger (1981) §§I.1–4 (including the Shimura and Flicker propositions), classical theta transformation, good Hecke formula, newform twists, Deligne and the root-number formula in [WALDS](../../Z59_WALDS.md) §2. No GLN or GRH input.
+Label: PROVED rel. Waldspurger (1981) §§I.1–4 (including the Shimura and Flicker propositions), classical theta transformation, good Hecke formula, newform twists, Deligne and the root-number formula in [WALDS](../../Z59_WALDS.md) §2; §§3–4 also the §3 inputs (Rankin–Selberg, Heath-Brown quadratic large sieve, approximate functional equation, Elsholtz–Tao), Pila curve bound and elementary conic and ideal estimates; §§5–7 also §5 inputs (fixed-level spectral theory, Dirichlet L-functions, PNT, Siegel–Walfisz, Pólya–Vinogradov, Rankin–Selberg with contragredients). No GLN or GRH input.
 
-Scope: A necessary restriction on this source of signed terms. No prime-twist nonvanishing theorem, coefficient sign assertion, or payment at every prescribed prime. No priority claim.
+Scope: Restrictions on this source of signed terms. No prime-twist nonvanishing theorem, prime-only cusp sign assertion, or payment at every prescribed prime. No priority claim. §2 removes the (H2)/anchor qualification in the unit-class test. §§3–4 specifically concern quantitative identities, §§5–7 do not require one.
 
 Review: none.
 
-Triage: BARRIER-SCOPED (merge with WALDS).
+Triage: BARRIER-SCOPED (merge with WALDS, SIGNED and CAT4; includes nonquadratic and coset inputs).
 
 STATUS delta: none.
 
@@ -133,3 +133,159 @@ Hence even allowing every strict solution in every ordering, total positive surv
 where `s=j/2+1/4`. This would give (4), a contradiction. This is not a deduction from absolute multiplicity before cancellation; the hypotheses concern only what is left. For real quadratic-character theta-class mixtures with zero genus contribution on the unit-square class, the cusp input is exactly the regime left by [SIGNED](../../Z60_SIGNED.md) §§2–4 and [CAT4](../z117/CAT4.md) §7. Unary terms cannot affect the contradiction at large squarefree n. If the identity charges `R(n)` instead of strict solutions, the same proof applies with its elementary mean `Σ_{n≤X}R(n)≪X log²(2X)` by `uBC≪X` and divisor summation; do not identify starred terms with strict solutions at arbitrary composites.
 
 **Limit.** The conclusion concerns identities or inequalities on the stated squarefree inputs. It does not exclude a prime-only decoder, a bare support implication with no multiplicity control, a growing level, an unbounded algebraic menu or a differently normalized weight. In particular the unweighted truth of ES at composites gives no such identity. There is no step here inferring a sign on the primes from a sign distribution on squarefree integers.
+
+## 5. Beyond lattice thetas: the full half-integral Eisenstein term
+
+The other potential source is a *signed* combination at fixed level whose main term sees primes and odd squares differently. Here one can handle also nonquadratic characters, without assuming the coset Siegel formula (SWc) of [SIGNED](../../Z60_SIGNED.md) §4.2. The following §§5–7 are independent of (3)–(5). They require signed T1 but no bounds on multiplicity and not even a proposed decoder. Their negative conclusion is **not** a sign theorem about the remaining cusp forms.
+
+**Theorem.** Take any finite menu of holomorphic forms F as in §3, but **not necessarily cuspidal**, weight `κ=h+1/2` with integer `h≥1` possibly different per member, real Fourier coefficients and
+
+    a_{m²}(F) ≤ 0   for every sufficiently large odd m.               (7)
+
+Each member is a form on `Γ₁(N)` in the theta convention, allowing arbitrary nebentypus mixtures at its one weight; take a common N divisible by four. For M any fixed multiple of `8·840·N`, each member has one of two types:
+
+* It has a nonzero Eisenstein vector e defined below. There is a **common** set of primes of positive lower relative density among all primes, inside `1 mod M`, where every such member is strictly negative.
+* `e=0`. On `n≡1 mod M` only a cusp form remains. At squarefree n in this progression, apart from finitely many fixed indices, only components with base central zero of even order at least two can contribute, in the sense of §7.
+
+In particular the first type alone cannot supply a positive term at every large hard prime even with a finite choice of signatures. Compared with [CAT4](../z117/CAT4.md) §7 this includes the weight-`3/2` and higher nonquadratic cases together, but yields a positive-density set rather than eventual negativity on a progression for the joint assertion. It includes fixed coset thetas whenever placed at an integral Fourier index on such a group. Finite support-proxy tests can use both signs in the menu when there is equality at squares. No assertion for sums of different weights *within* one signature, varying levels, arbitrary multipliers or general nonholomorphic forms.
+
+**Inputs.** In addition to the classical transformation and Hecke inputs and §2, we use elementary spectral theory of the weight-κ Laplacian (details below), the quadratic Gauss sum, Dirichlet L-functions including nonvanishing at 1, fixed-AP PNT, Siegel–Walfisz, Pólya–Vinogradov, and for the cusp component test the Rankin–Selberg moments in SIGNED §2 with contragredients. No GLN assumption. The expansion is derived to specify the exact character and unit restrictions; no priority claim for it or for the underlying Eisenstein theory.
+
+### 5.1. Expansion needed on the progression
+
+Put `S={ℓ:ℓ|M}`, `U=(ℤ/M)^×`. Write `L^S` for omission of Euler factors at S. We will have `F=E+H`, H a cusp form at the original level, and constants `e_ξ` indexed by characters of U with `ξ(−1)=(−1)^h`. Take `e_conj(ξ)=conj(e_ξ)` by taking real parts on coefficients, so E,H have real coefficients. The exact formulas on the progression are
+
+    a_n(E)/n^(κ−1) = Σ_ξ e_ξ V_ξ(n),                                  (8)
+    V_ξ(p) = L^S(h,ξχ_p)/L^S(h,ξ),                     p prime,
+    V_ξ(m²) = ∏_{ℓ|m} (1−ξ(ℓ)ℓ^(−h)+ξ(ℓ)²ℓ^(1−2h)),    m squarefree.
+
+The coefficients `e_ξ` can vanish, and `e=0` gives `a_n(E)=0` on the **whole progression**, not just the two displayed cases. We prove (8) next. The term `ξ²` cannot generally be dropped.
+
+### 5.2. Getting the cusp constants into a Fourier series
+
+Treat one nebentypus ψ by diamond decomposition. For reduced `x=a/q`, `q>0`, put `C(x)=lim_{y↓0} y^κ F(x+iy)`, and `C(∞)` the ordinary constant at infinity. Here temporarily F denotes just this component. C is 1-periodic at finite x and `|C(x)|≪q^(−κ)` by the finite cusp charts. Write `r=κ/2`. Work in unitary weight with the function `y^r F(z)`, `z=x₀+iy`. Form, initially for `Re w+r>1`,
+
+    E_w(z) = C(∞) y^(w+r)
+       + y^(w+r) Σ_{x=a/q∈ℚ} C(x) ((z−x)/i)^(−κ) q^(−2w) |z−x|^(−2w).
+
+The branch is in the right half-plane. This absolutely convergent sum has the same transformation law as `y^r F`. Indeed the terms at w zero transform by transport of the principal term at the corresponding rational cusp: in a unimodular chart sending infinity to that cusp this is a constant times `y^r` in unitary slash notation, and the displayed scalar is fixed by the vertical limit. Explicitly the holomorphic factor is a constant times `(qz−a)^(−κ)`; under an integral fractional linear substitution it has the same shape with the primitive pair transformed, and comparing vertical leading terms fixes the scalar (the constant term of F in the chart is independent of real part). The extra factor is the w-th power of the chart height `y/|qz−a|²`. This argument also applies at infinity, without summing at w zero. In any cusp chart the leading term is its corresponding constant times `y^(r+w)`, the rest `O_w(y^(1−r−Re w))` at large y, by summing absolute values over numerators first.
+
+Here are details justifying use at `w=0`, especially at weight `3/2`. The unitary operator
+
+    Δ=−y²(∂ₓ²+∂ᵧ²)+iκ y ∂ₓ,        λ(w)=(r+w)(1−r−w)
+
+satisfies `Δ−λ(0)=L*L` with `L=−iy∂ₓ+y∂ᵧ−r`, by integration by parts in hyperbolic measure (L lowers the weight by two). Use the Friedrichs realization on the finite-area quotient. Its bottom is at least `λ(0)`, and the kernel there consists just of `y^r` times holomorphic cusp forms: the first-order equation is holomorphy after untwisting, and the constant is not square integrable for `r>1/2`. Conversely such cusp forms are in the domain by exponential decay. This part of the spectrum is isolated from the rest since `λ(0)<1/4`. For clarity, compactly supported functions far in a cusp have quadratic form at least `1/4` times their squared norm: separate Fourier modes, including the fixed multiplier shift. The horizontal potential for frequency t is `(2πty)²−2πκty`, nonnegative sufficiently far out uniformly in the discrete frequencies, and the vertical part gives `1/4` by Hardy's inequality. This gives discreteness below `1/4` by compactness on a truncated surface. Indeed an orthonormal sequence in a spectral subspace cut off strictly below `1/4` has vanishing local L² mass by interior H¹ bounds and Rellich compactness. Localize with a smooth partition of squared sum one, into a compact piece and cusp tails. The form error is bounded by the mass on fixed transition strips times a constant, by expanding derivatives, a contradiction. These form bounds pass from compactly supported sections by closure.
+
+Cut off the leading terms in disjoint cusp charts with smooth cutoffs equal to one high in each cusp, zero below, writing the resulting section P(w). Nonzero constants occur only with trivial cusp translation multiplier. Then `R(w)=(Δ−λ(w))P(w)` is compactly supported and orthogonal to the holomorphic cusp kernel for all w: pair by parts, using exponential decay and the zero constant of each such cusp form. Initially `E_w−P(w)` is square integrable and satisfies `(Δ−λ(w))(E_w−P(w))=−R(w)` by the termwise eigenfunction equation. For real w sufficiently large this gives
+
+    E_w = P(w) − (Δ−λ(w))⁻¹ R(w)
+
+with inverse on the complement of that kernel. To see the domain statement directly, in the cusp tails the absolute convergence bound above also holds after one hyperbolic derivative, by termwise differentiation, so the difference is in the form domain by cutting off at growing heights, and its distributional Δ is in L². The formula continues locally analytically along real `w≥0` because `λ(w)<λ(0)` for w positive and the complement has a gap at zero parameter. Local smoothness and extraction of a Fourier coefficient at a fixed height follow by interior elliptic regularity (or first integrate on a compact height interval). At `w=0`, `y^rF−E_0` is in the kernel: it is in the operator domain by the same cutoff argument for `y^r F−P(0)`, and its eigen-equation follows from the formula. Thus `E=y^(−r)E_0` differs from F by a holomorphic cusp form. No claim is made that arbitrary prescribed constants would give a holomorphic series here; the constants came from F.
+
+### 5.3. Good and bad denominator factors
+
+The nth Fourier coefficient (`n>0`) of `E_w` in the initial range is the product of a common archimedean integral and
+
+    Σ_{q≥1} q^(−2w) Σ_{a mod q}* C(a/q) e(−na/q),       e(x)=exp(2πix),
+
+where the star denotes units (one term at modulus one). The integral is `y^(w+r)` times the Fourier transform at n of `(y−iu)^(−κ) |y−iu|^(−2w)` in u. It converges locally around `w=0`, where it is `y^r (2π)^κ n^(κ−1) exp(−2πny)/Γ(κ)` by the gamma integral.
+
+Write `q=b t`, b supported on S and t coprime to M. Split the argument as `A/b+B/t` in reduced parts modulo one. Writing `ε_t=1,i` according as `t≡1,3 mod 4`, the exact transformation is
+
+    C(A/b+B/t) = C(A t²/b) t^(−κ) ψ(t) ε_t^(−2κ) (−B/t),             (9)
+
+where the last parenthesis is Jacobi. To verify (9) take `A′=A t²`, choose the representative A negative and choose a positive multiple J of `8N` with `J≡−(B b²)⁻¹ mod t` (vacuous for t one). A determinant-one matrix mapping the primitive column `(A′,b)` to `(At+Bb,bt)` has bottom row and top-left entry
+
+    c=b²J,    d=t−bJ A′,    u=(1+bJ(At+Bb))/t.
+
+Indeed its top-right entry `(At+Bb−u A′)/b` is integral. The denominator at `A′/b` is t. Thus `ψ(d)=ψ(t)` and `(c/d)=(J/d)=(J/t)=(−B/t)` by reciprocity and the residue of J. The scalar in the theta transformation is `ψ(d) ε_d^(−2κ)(c/d)` and the height change contributes `t^(−κ)` in the leading coefficient. This proves (9).
+
+For unit n the bad sum `Σ_A* C(A/b)e(−nA/b)` vanishes unless `b|M`. Indeed if `v_ℓ(b)>v_ℓ(M)` translate A by `b/ℓ` to A′ (now just for this check). One can send `(A,b)` to `(A′,b)` with lower row `(bJ,1−JA)` by taking
+
+    J≡(A′−A)/(AA′) mod b,      J≡0 mod 8N,
+
+possible by the valuation assumption. The top entries are `1+JA′,(A′−A−JAA′)/b`. All primes of b divide J, d is one modulo 8, and `(bJ/d)=1`; one can take A negative and J positive. The denominator at `A/b` is one and C is unchanged, whereas the exponential changes by a nontrivial ℓ-th root. This argument also works with n multiplied by any unit mod b. Consequently for `n≡1 mod M` the bad sum in (9), after changing A to `At²`, depends only on `t mod M`, via `t^(−2) mod b`. Expand it on U in **even** characters ν. The remaining factors `b^(−2w)` are a finite sum.
+
+Set `H_t(n)=ε_t⁻¹ t^(−1/2) Σ_B* (B/t)e(nB/t)`. It is multiplicative in odd t by CRT and reciprocity, and (9) after replacing B by −B produces precisely
+
+    Σ_{(t,M)=1} ξ(t) H_t(n) t^(−h−2w),      ξ=ψν χ_{−4}^h.           (10)
+
+For `ℓ∤Mn`, the local series is `1+ξ(ℓ)(n/ℓ)ℓ^(−h−2w)` by the Gauss sum (higher powers vanish). At a good prime ℓ of valuation one in n the local polynomial is `1−z²`, `z=ξ(ℓ)ℓ^(−h−2w)`; at valuation two in a square n it is `1+(ℓ−1)z²+ℓ z³`. These follow by summing first over lifts mod ℓ for odd prime powers and using the Ramanujan sum for even powers. The remaining local series for any fixed n are also finite by the same summation.
+
+For continuation to `w=0`, away from the finite set of primes dividing Mn the Euler product is `L(h+2w,ξχ_n)/L(2h+4w,ξ²)` with those primes omitted, using the positive square-class character of n. At h one the numerator character is odd, hence no pole; the denominator is nonzero. Thus (10) continues along the required real segment. Normalize at `n=1` by the nonzero factor `L^S(h,ξ)/L^S(2h,ξ²)`, absorbing this and the archimedean and bad scalars at zero into `e_ξ`. At a prime index p the special factor relative to 1 is `1−z` at ℓ=p, exactly the omission of p in the numerator L-function in (8). At square index with `ℓ∥m` divide the valuation-two polynomial by `1+z` to get `1−z+ℓz²`. This proves (8), also showing why zero e kills every coefficient on that progression. ∎
+
+## 6. Turning the signed square constraints against the prime main term
+
+For one member write
+
+    A=Σ_ξ e_ξ,     R(c)=Σ_ξ e_ξ ξ(c)       (c∈U).
+
+These are real. Use squarefree m made from sufficiently good primes outside S (exclude also all exceptional Hecke primes and all unary support and conductor primes). For a further good prime l tending to infinity with `ml≡±1 mod M`, (7) and (8) imply
+
+    Σ_ξ e_ξ V_ξ(m²) ≤ 0.                                             (11)
+
+Indeed divide by `(ml)^(2κ−2)`; the new Euler factor tends to one, and for `κ>2` the cusp term vanishes by the elementary Fourier bound `a_n(H)≪_H n^(κ/2)`. At weight `3/2` the nonunary part is `O_m(√l+1)` before division, by the Hecke recurrence and Deligne. The possible unary part divided by ml is an odd periodic function of ml: only the scale-one series can contribute. Take the two progressions so ml is ±1 also modulo its period, then average the inequalities. The same choice of excluded primes works for a finite menu.
+
+Thus `A≤0` by m one. If `A=0`, take m a large prime in the class c and multiply (11) by `m^h`. This gives
+
+    h≥2:     R(c)≥0 for every c;
+    h=1:     R(c²)≥R(c),   so R(c²)≥|R(c)| for every c.              (12)
+
+The second assertion uses oddness. For any nonzero e at `h=1,A=0` we have in particular
+
+    Σ_{ξ²=1} e_ξ = avg_{c∈U} R(c²) > 0,                              (13)
+
+by character orthogonality. This also covers a mixture of complex characters for which simple quadratic-character isolation would not apply.
+
+**Primes for `h≥2`.** Choose, for each class c, a distinct prime `q_c∈[Y,2Y]` in that class for large fixed Y. Require all to be inert (`(p/q_c)=−1`). Require p split at every other prime outside S up to `Y³`, and `p≡1 mod M`. These are reduced CRT conditions. Uniformly at such large p, the absolute Euler product in (8) gives
+
+    Σ e_ξ V_ξ(p) = A − 2 Σ_c R(c)/q_c^h + O_{F,M}(Y^(−2h)+Y^(3−3h)).
+
+Here the forced inert ratio is `(1−ξ(q)q^(−h))/(1+ξ(q)q^(−h))`. The error is `o(Y^(−h))`. If e is nonzero and A is zero, some `R(c)>0` by (12) and Fourier inversion. If A is negative nothing further is needed. Thus the main term is strictly negative by a fixed normalized margin, simultaneously for these members, independent of **all further** Legendre prescriptions.
+
+**Primes for `h=1`.** Take a sufficiently small fixed `0<δ<1` and prescribe target vectors
+
+    v_ξ=1−δ  for ξ²=1,       v_ξ=1  otherwise
+
+on the odd characters. By (13) and `A≤0`, `Σ e_ξ v_ξ<0` for each of the finitely many nonzero e at this weight. We need arbitrary fixed accuracy, not convergence in probability to this vector. We show that on a positive proportion of primes the ratios in (8) **approximate this target simultaneously**, even continuing the fixed preliminary prescriptions above.
+
+First use finitely many more signs. The desired truncated products are
+
+    P_Y(ξ)=∏_{ℓ≤Y, ℓ∉S} (1−σ_ℓ ξ(ℓ)/ℓ)⁻¹,       σ_ℓ=(p/ℓ),
+
+where here Y denotes a new cutoff. We can make them arbitrarily close to `v_ξ L^S(1,ξ)` at all odd characters with Y arbitrarily large. Take logarithms, choosing conjugate target logarithms for conjugate characters and real ones for real characters (the L-values there are positive). Beyond an arbitrarily large fixed preliminary cutoff, reached if necessary by any extension, the logarithmic increment is
+
+    Σ_{c∈U} ξ(c) Σ_{ℓ≡c (M)} σ_ℓ/ℓ
+
+up to an arbitrarily small error from squared reciprocal primes; the inner sums refer only to the new primes. Every conjugate-symmetric vector of logarithmic differences is such a Fourier transform of **real** coordinates, extending it by zero on even characters. In each class independently the reciprocal sum diverges and the terms tend to zero. Assign each next sign towards its real target, reaching arbitrary precision and then staying within it. This proves the finite approximation.
+
+**Tail check on primes in the resulting progression.** Fix Y and the chosen signs, and one reduced progression modulo `M∏_{ℓ≤Y,ℓ∉S}ℓ` realizing them. Give its primes in `(X,2X]` equal mass and take X to infinity with this modulus fixed. For each odd ξ,
+
+    limsup E |L^S(1,ξχ_p)−P_Y(ξ)|² ≪ |P_Y(ξ)|²/Y.                    (14)
+
+The constant does not grow with the progression. Here is an elementary verification. Truncate the L-series at `X^(3/4)` by Pólya–Vinogradov, with uniform error `O_M(X^(−1/4) log X)` (the character is nonprincipal; remove the fixed missing primes). Above `T=(log X)^5` the truncated tail has mean square `o(1)` over these primes: majorize its *sum of squares* by that over all integers `X<k≤2X`, replacing `χ_p(n)` by `(k/n)` on the odd n coprime to S. In the expansion, pairs with `mn` square cost
+
+    ≪ X Σ_{a sf} a^(−2) (Σ_{b>√(T/a)} b^(−2))² ≪ X log(2T)/T.
+
+Other pairs cost `O_ε(X^(3/4+ε))` in total by the character bound `O_ε((mn)^(1/2+ε))` and the `1/(mn)` weights. Divide by the progression count `≫_{M,Y}X/log X`.
+
+For `n≤T`, the first and absolute second moments of the truncated sum match to `o(1)` the random model with the fixed signs through Y and independent fair signs at the remaining primes. Indeed expand, using Siegel–Walfisz in moduli bounded by the fixed progression modulus times `T²`; the total absolute coefficient weight is `O_{M,Y}(log²(2T))` and CRT gives precisely those expectations. In this model the Dirichlet series converges at 1 in L² to the corresponding Euler product: write n as a Y-smooth part times the remaining part, and use absolute summability over smooth parts and `Σ_{m,n:mn square}1/(mn)<∞` on the rest. The random Euler tail differs from 1 by `O(Y^(−1/2))` in L², since both its mean and its absolute second moment equal `1+O(Σ_{ℓ>Y}ℓ^(−2))` by independence and expansion of each factor. This proves (14).
+
+Take the accuracy first, then Y sufficiently large for both the approximation and (14). Markov's inequality and a finite union give a fixed positive proportion of primes in that progression with **all** the required approximations and hence all the strict negative margins. If there are no `h=1` members needing control, just use the earlier progression. Finally the cusp part cannot reverse a margin of size `c_F p^(κ−1)` except on `O_F(X^(2−κ))` primes in the dyad, by the ordinary Rankin–Selberg second moment over **all integers**. This is negligible even at `κ=3/2`. This proves the first assertion of §5, not a prime distribution theorem for cusp signs. ∎
+
+## 7. What remains on the hard progression
+
+If `e=0`, project H to `n≡1 mod M`. Call this cusp form J; it still has real coefficients, (7) holds also at indices projected away, and its level has no prime outside S. At weight `3/2` discard unary terms at scales other than one for good unit indices; the scale-one part vanishes by taking good prime squares tending to infinity in opposite classes as in §6, now without a main term. In detail the odd periodic coefficient is nonpositive on every unit class and hence zero. Whatever unary coefficients remain at nonunits have no role below.
+
+Separate J into good components `(φ,ψ)` as in §2, at the common enlarged level. Writing `c_{φψ}` for their coefficients at one and `D_ψ(m)=ψ(m)χ_{−4}^h(m)`, put
+
+    A_{φψ}(1)=1,      A_{φψ}(m)=a_m(φ)−D_ψ(m) m^(h−1)
+
+for good primes m. Fix m equal to one or such a prime. At a fresh good prime l, (7) and the good Hecke formula at `(ml)²` give
+
+    Σ_φ C_φ(m) a_l(φ)/l^(h−1/2) ≤ O_{J,m}(l^(−1/2)),
+    C_φ(m)=Σ_ψ c_{φψ} A_{φψ}(m).
+
+The sum is real: conjugation on Fourier coefficients exchanges the conjugate systems by the Hecke formula and orthogonal decomposition. As in CAT4 §7, weight over l by `log l/l^z`, `z↓1`. The positive part has bounded sum by this inequality; the signed sum stays bounded by standard L-function nonvanishing at one, so the absolute first moment stays bounded. By Deligne so does the second moment. But the coefficient of `1/(z−1)` in the **absolute** second moment is `Σ_φ |C_φ(m)|²`, by the simple diagonal Rankin–Selberg poles and nonvanishing for distinct systems against the contragredient; higher prime powers are bounded. Hence every `C_φ(m)=0`. First take m one, then all good primes m: character independence and Dirichlet give each `c_{φψ}=0`.
+
+All squarefree n on the progression are in the local class of one. Apply §2 to each component. For a contributing line its base central value must vanish, and its base root number must be +1. This proves §5. In particular (3)–(4) apply to this remaining source as soon as its nonunary restriction contributes at one squarefree index, even if its nebentypus mixture arose by projection from coset thetas. ∎
