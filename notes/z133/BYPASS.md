@@ -12,9 +12,11 @@ Result (§§6–8, separate): At the **same** primes one can prescribe both the 
 
 Label: §6 PROVED relative to the internal finite energy and local lemma inputs specified there; §§7–8 PROVED relative to §6, [z111 STEER](../z111/STEER.md) §§2–4 (incl. Elsholtz–Tao, Shiu, Pólya–Vinogradov, Landau–Page, smoothed explicit formula, Mertens, log-free density (7) there and fixed-AP PNT), [z110 FREE](../z110/FREE.md) §1, and also Gallagher (G) and Page–Landau as specified in §8 for arbitrary endpoint pairs. No Gallagher (G) needed for the simultaneous infinite sequence. No improvement of either power 1/4 or 1/3 separately. A chosen sequence of soluble primes, **not** a hit criterion for arbitrary p.
 
+Result (§§9–10): At the same primes as (8) with a longer initial square prescription, every split (14), including every ordinary direct lift of either type, has `P log⁴(2n)>(log f)^{4−γ}` at **each** of its periods, P the product of the two unpaid roots. On a balanced subsequence with `log p≍(log f)^{4+η}`, the two-large-prime condition of §10 holds for every small split in that range. Label: PROVED relative to §§1–4 (atom construction and distortion only), §§6–8, elementary divisor estimates, Pólya–Vinogradov, Chebyshev and Mertens. No (G) required on the balanced subsequence. No Dickson input here.
+
 Review: none.
 
-Triage: RECORD (proposed, internal joint bound only, §§6–8); BARRIER-SCOPED (§§1–5).
+Triage: RECORD (proposed, internal joint bound only, §§6–8); BARRIER-SCOPED (§§1–5,9–10).
 
 STATUS delta: in §1D seven-chart row retain z110's each fixed least nonresidue qualification. Add: “Simultaneously at primes `p≡1 (840)` one can force `H_ES>exp((log p)^κ)`, `J>exp((log p)^λ)` finite for any fixed `0<κ<1/4, 0<λ<1/3`, with arbitrary Legendre signs on `b<q≤c log p` after a sufficiently long square prefix (z133 `notes/z133/BYPASS.md` §§6–8, PROVED rel. §0 incl. z111 STEER transfer, no (G); exact two-endpoint prescriptions in §7's range rel. (G)).”
 
@@ -161,7 +163,7 @@ Work in a finite product of independent uniform prime-adic digits on a fixed uni
 
 In particular `𝔼|B|≤1.03 𝔼B`. Products with the original fixed fibre may also cost its modulus. No norm of the coefficients in this representation is claimed.
 
-**Proof.** Use the local lemma as in [z79 WILD_ES §9.2](../z79/WILD_ES.md): for any deletion of atoms of total x-weight S, avoidance probability increases by a factor at most `exp(4S/3)`. Indeed in every subfamily the conditional probability of an atom given avoidance of any other atoms is `≤x_E`: in the induction first condition on non-neighbours (independent of E) and then pay `∏(1−x)^{−1}≤exp(4ρ s_E/3)=β^{s_E}` for neighbours. Here adjacency means sharing a free prime, and `x_E≤1/4`. This also gives `δ>0` and the deletion bound by multiplication.
+**Proof.** Use the local lemma as in [z79 WILD_ES §9.2](../z79/WILD_ES.md): for any deletion of atoms of total x-weight S, avoidance probability increases by a factor at most `exp(4S/3)`. Indeed in every subfamily the conditional probability of an atom E given avoidance of any other atoms is `≤x_E`: in the induction first condition on non-neighbours (independent of E) and then pay `∏(1−x)^{−1}≤exp(4ρ s_E/3)=β^{s_E}` for neighbours. Here adjacency means sharing a free prime, and `x_E≤1/4`. This also gives `δ>0` and the deletion bound by multiplication.
 
 Order events by **nondecreasing** `l_E`. At event A put `l=l_A`, and on the additional cylinder A let G be avoidance of all earlier events. Its orthogonal independent-digit components `G_U` are defined on the still free digits there, with `m_U=∏_q q^{1+max U_q}` using absolute digit indices starting at zero, omitting empty prime factors. We claim the relative energy bound
 
@@ -274,3 +276,104 @@ Use §6 with maximum log period `2M` and `log(2N+2)≪M` by (10), giving `log D�
 * **Every endpoint pair.** Use (G0),(G1) with their qualifications in [H4_NOT_POLYLOG §5 Lemma 7b](../../H4_NOT_POLYLOG.md), as in z79 §9.3. We detail the interface because some f-digits might still be free. Any primitive real character whose conductor divides `Q′` has relative coefficient ±1. Otherwise an odd first digit in its conductor is free (odd part squarefree and `8|Q′`). Remove events touching that prime. Remaining avoidance F′ is orthogonal to the character. Given `F′=1`, the probability of a removed event is at most its x-weight by the local lemma; their total is at most ρ. Hence the relative coefficient on B has magnitude at most `(.01+ρ/(1−ρ))/.99<1/4` eventually. This is unchanged for a conductor using only a free prime in no event, and applies to the actual Fourier support. With `X=Z^A`, fixed A sufficiently large, z79 §9.3's (G) argument now applies: relative primitive error `<1/100` without an exceptional zero, `<min(1,w)/100` in its presence, `w=(1−β₁)log X` at that zero. The normalised exceptional main term is `≥1−e^{−w}/β₁ ≫min(1,w)` for a fixed character (constant at least 1/3 for large X), or `>1/2` for a free one. The imprimitive correction `O(Z³)` in these units is absorbed using `1−β₁≫1/(√Q′ log²(2Q′))` in the fixed case by Page–Landau. Thus some `p≤X` works, and `p>r₀`. This uses the saving on **both** error terms in (G1), not just an error of constant relative size.
 
 This completes (8). ∎
+
+## 9. Joint debt and period loss at actual primes
+
+This refinement of (8) uses the **same prime**, with a longer initial square prescription. It concerns a concrete menu with all splits, not the cap alphabet of §2. We first specify it at fixed p. Use the three-face notation `r,N,K,C` of §1, and positive `t,h,j`, `r=t²m`, `(hj,m)=1`. Take a split
+
+    A B D = K  on X or Y,        A B D = C  on S,
+    p^e (h/j)² A/B = −1 mod m,       e=−1,0,1 on X,S; e=0 on Y.     (14)
+
+Write `P=t² h j` for the root product here, no longer a profinite unit. Every reduced pair in §1 gives this test at **the same product**: put the p factors of `v/u` into e and use `uv|N`. Every direct lift gives (14) with `P=h` at the direct label, and also at its complementary label when below p, by §1. We can make several different splits representing a given ratio and impose no coprimality between A,B,D. This includes the case `P=1` of every ordinary solution having that x.
+
+Use the following **periods of a split**. On S take `n=m`. On X and Y use **all three rows**, indexed by w. In each row put `i=e+w` on X and 0 on Y, and take `n=4F` if `i=0`, `n=4Fm` otherwise (these are the periods of the actual residue tests after elimination; no primitive-period claim):
+
+|w|F|L′|
+|---|---|---|
+|0|`A B`|`(h/j)² A/B`|
+|1|`B D`|`(h/j)² /(4 B² D)`|
+|−1|`A D`|`4 A² D (h/j)²`|
+
+Indeed eliminate one factor of K using `4K≡p` on X, `4K≡1` on Y, modulo m. Now `p^i L′=−1 mod m`, with `4F|p+mt²` or `4F|pmt²+1` respectively, so this is a §2 atom at the indicated period, with exponent bound J=4 there. On S take `i=e` and `w=0`. This is a necessary test, not an assertion that every atom supplies a reduced pair.
+
+**Theorem.** Fix `0<γ<1`. In (8) one may additionally require that for **every** (14) at `r<p` and **each** of its periods,
+
+    P (log(2n))⁴ > L^{4−γ}.                                         (15)
+
+For this refinement require the signs to be positive through `b=⌊L^{4−γ/4}⌋`, still prescribing arbitrary signs at primes `b<q≤R`. Thus on balanced sequences `M≍L^{(4+η)/(3+η)}`, for any fixed `0<ε<1` and sufficiently small η,γ, every Type II direct lift with complementary label `n′<p` satisfies `h (log(2n′))⁴ > (log p)^{1−ε}`. Use its S test at `m=n′`. For instance a polylogarithmic complementary label requires debt `>(log p)^{1−2ε}` there. This is a **size-constrained-prime** version, not a transfer with p arbitrarily large after the entire prefix as in §1. For X,Y the periods can greatly exceed the label. The result is compatible with actual debt one elsewhere at these same p.
+
+### 9.1. Cost of each family
+
+For each **fixed** `t,h,j` with `t² h j≤L⁴`, consider the individual residue tests above, including the condition `(m,hj)=1`. We count the surviving atoms with repetition, not all choices of the **eliminated** variable. The S atoms are counted by the ordered triples `ABD=(mt²+1)/4`; for the other rows list ordered splits of F into the two indicated factors. Require `(4F,m)=1`, and keep only unit classes. They satisfy (10) with `d=3`, upper bound `Z=exp u`, `L^{γ/9}≤u≤L`, allowing a factor `L^{o(1)}` in the first estimate and `L^{O_a(1)}` in the higher ones. All constants are uniform in the chosen triple. For high moments use (4) with `J=4`, `V=L^5`, `R=Z`, `η=.01` there: at each digit vector the multiplicity of the choices of the two remaining factors is at most `τ(F)`, and on S at most `τ₃((mt²+1)/4)`. Such extra fixed divisor powers are already permitted by the same proof. We give details of the sharper first estimate since excess log powers change (15).
+
+**Restricted divisor mean.** The following form of the Erdős argument (compare [Elsholtz–Tao Thm 7.1](../../sources/elsholtz-tao-1107.1010.pdf), pp. 25–29) is convenient. Take a positive integer-valued integral polynomial Q on a dyad `[X,2X)`, `Q≤X^c` for a fixed c and X large. At an arbitrary allowed set of primes assume the numbers `ρ(q^v)` of roots are bounded by a fixed constant for all powers. Let `τ_*` count divisors supported there. Then
+
+    ∑_{X≤n<2X} τ_*(Q(n)) ≪ X exp(∑_{q≤X allowed} ρ(q)/q).            (16)
+
+To see this, list the allowed prime factors with multiplicity in increasing order. Take the longest initial product D≤X. If none are left or the next prime is `≥√X`, the divisor count is `≪_c τ(D)` and summing all allowed divisors through X by CRT proves the bound for this part. Otherwise `D>√X`; the next prime lies in `(X^{1/(s+1)}, X^{1/s}]` for an integer `2≤s≤log X/log 2`. The loss relative to `τ(D)` is at most `min(2^{c(s+1)},exp(O_c(log X/log₂ X)))`, the second by the ordinary divisor bound. At least half the divisors of D are `≥X^{1/4}` and all are `X^{1/s}`-smooth. Count these by CRT and tilt the harmonic sum over them by `α=min(1/4,s log s/(2 log X))`. Relative to the RHS of (16), before the divisor loss, this costs
+
+    ≪ X^{−α/4} exp(O(√s log s)).
+
+Indeed the quadratic and higher Euler terms are summable at exponent `1−α`; for the first powers use `q^α−1≤α √s log q` and `∑_{q≤x} log q/q≪log x` at `x=X^{1/s}`. In the uncapped range this beats the exponential loss with a summable bound. At the cap it gives `X^{−1/16+o(1)}` uniformly and the second loss suffices even summing over s. This proves (16), with no root-count assumption at forbidden primes.
+
+**Application.** On S the number at m is at most `2τ₃((mt²+1)/4)` since `e=0` is impossible by Jacobi. For `m≤L^{40}` the harmonic sum is `L^{o(1)}` by the divisor bound. For `m∈[X,2X)`, `X≥L^{40}/2`, the product of the two smallest factors is `≤((mt²+1)/4)^{2/3}<X`. Each such product d allows at most one class for m mod d since `t` is a unit there. The dyadic harmonic cost is `≪∑_{d≤X} τ(d)/d≪log²(3X)`; summing gives `≪u³`.
+
+For `i≠0` on X, each triple of two factors and m gives at most one class if `|i|=1`, hence `≪u³`. At `|i|=2` the root count modulo m is bounded by the multiplicative function on odd integers with value `1+χ_D(q)` on every odd prime power `q^v`, where `χ_D(n)=(−4D/n)` is the Kronecker character. Indeed the unit square target is in the squareclass of `−D`, with `(m,2D)=1`. The harmonic sum over m through Z costs
+
+    ≪ u L(1+1/u, χ_D)                                                (17)
+
+by comparison with the Euler product for `ζ(1+1/u)L(1+1/u,χ_D)` (nonnegative prime coefficients, bounded higher-order log errors). Uniformly for `σ>1`, `∑_{D≤Y} L(σ,χ_D)≪Y` for `Y≥1`. On a dyad of size Y truncate at `Y^{2/3}`; Pólya–Vinogradov for these nonprincipal characters gives tail `O(Y^{−1/6+o(1)})` per D. Even indices vanish, squares cost `O(Y)` all together; for each odd nonsquare a the sum over D costs `O(a^{1/2+o(1)})` by Pólya–Vinogradov for `(·/a)`. This is summable with weight `1/a` through that truncation at cost `O(Y^{1/3+o(1)})`. Imprimitive characters cost at most an extra divisor factor by inclusion-exclusion. Thus (17) summed harmonically over D and the other factor gives `≪u³`.
+
+For `i=0` count m as an odd divisor coprime to hj of one of
+
+    A h² + B j²,        4 B² D j² + h²,        4 A² D h² + j².
+
+In each case sum over the two free factors on dyads, counting at most `O(u²)` rectangles. If the larger size `X≤L^{40}` the whole contribution in this range is `L^{o(1)}` by the ordinary divisor bound and harmonic weights. Otherwise (16) applies in that variable, using only primes off `2hj`. The size is `≤X^6` for large L. A linear variable has at most one root per allowed prime power, giving dyadic harmonic cost `O(log X)`. In the quadratic variable roots at allowed primes have count `≤1+χ_D(q)` and lift singly or are absent. The exponential in (16) is `≪(log X)L(1+1/log X,χ_D)` by the Euler comparison of (17), moving the first-power sum from exponent 1 with loss `O(1)` in its log since `∑_{q≤X} log q/q≪log X`. Average over the other variable D in its fixed dyad as above. Thus each large rectangle costs `O(log X)` after harmonic weighting, proving the required first estimate. ∎
+
+### 9.2. Applying §6 at changing periods
+
+Take `H=L^{4−γ}`. For dyadic `1≤B≤H` add the lists of §9.1 for triples `B≤P<2B`, `P≤H`, through log period
+
+    u_B=(L^{4−γ/2}/B)^{1/4}.
+
+This lies in the range of §9.1 and is **below L**, so neither pin in §7 affects these tests. It suffices to exclude these lists: at `P>H` use `n≥2`, and for smaller P exclusion gives `P log⁴(2n)>L^{4−γ/2}`.
+
+Change the initial law of §8 to §4's higher-moment safe path starting with squares through b as above. Use all §2 atoms at this H with `J=4` and additionally all ET,D,P atoms of §7 (the last P denotes the HJ list, not the root product). The same proof applies: (3) and its proof use only `H≤2V` for those moments, now at `V≥b`; (10) gives the same smooth bounds for the extra lists by Rankin as in §3. Since `H≤b^{1−γ/8}` eventually, taking `a>32/γ` in §4 gives the small initial potential. Conditioning the initial square assignment on success costs at most a factor two. Continue by choosing uniformly on the retained sets of prescribed sign (measure ≥1/4), ignoring the sign past R. This again gives (11). The new lists are all covered: at `w=0` on S or X,Y the signed valuations of `A/B` are within those of the product; at `w=±1` on X,Y the exponents of either remaining factor cost at most twice its valuation. Repetition of the same atom does not change this avoidance property. This law is only an aid for selecting initial digits; after the selection all estimates on the fibre are for **uniform** free digits.
+
+For fixed triple the estimates of §9.1 give (12) in the form `≪ u_B³ L^σ` for any fixed `σ>0`, by the same interpolation: `log Y≪_{K,γ} log u_B`, and the loss from the second moment is an arbitrarily small power of L. The aggregate late-load calculation (13) is unchanged with a larger absolute `C₀` since the number of triples is polynomial in L and all fixed multiplicity moments are polynomial in M, independently of K. There are `O(B log(2B))` triples per band. Thus the additional expected envelope, weighted **also** by log period, costs
+
+    ≪ L^σ ∑_B B log(2B) u_B⁴  ≪ L^{4−γ/2+σ} log² L.
+
+Take `σ<γ/4` and also small as in §8. The extra cost for the fixed digits is at most the same estimate up to the factor `1/ρ` and an absolute constant, since periods are at least two. Markov's selection, §6 with the new W and `log(2N+2)≪M`, and §8 therefore give the theorem. In the Type II consequence use `L^{4−γ}≫(log p)^{(4−γ)/(4+η)}` and choose `(4−γ)/(4+η)>1−ε`. ∎
+
+## 10. Two genuinely large prime factors must be used differently
+
+On the balanced subsequence **without (G)** one can additionally force the following. Choose fixed `κ,ζ>0`, `β₀≥0` with
+
+    4(κ+ζ)+β₀ < 1.
+
+Take η,γ sufficiently small in §§7–9. For every (14) at `r≤exp((log p)^κ)`, `P≤(log p)^β₀`, S is impossible and on X or Y at least two distinct primes `s>exp((log p)^ζ)` dividing K have **different normalized digits**
+
+    (v_s(A)−v_s(B))/v_s(K).
+
+One of the two can be taken to occur exactly once in K. This applies to every low-debt direct lift at those k and every low-debt Type I lift with inverse label in that range (Type II complementary labels are excluded). It does not exclude x with arbitrary factors, and does not upper-bound the number of solutions sharing x. The result concerns one chosen sequence; it is not the almost-all, every-solution simple-factor result of [z108 STANDARD](../z108/STANDARD.md).
+
+**Proof.** Increase κ,ζ,β₀ slightly to `k,z,b′` maintaining the strict inequality. Use `R≍L^{4+η}` and choose
+
+    k+z<d< (4−γ)/(4(4+η)) − b′/4.
+
+It is enough to consider `r≤exp(R^k)`, `P≤R^{b′}` and threshold `W₀=exp(R^z)`. We may require that the `W₀`-smooth part of **each** moving K in range is `<exp(R^d)`. Indeed otherwise there is a `W₀`-smooth divisor F with
+
+    exp(R^d)≤F≤exp(R^d+R^z)
+
+by multiplying until first crossing. Add to §9.2's finite selection the unit atoms `p≡−r` or `pr≡−1 mod 4F` for these F and r. They are **not** square-excluding; they need not be added to the safe-path construction. Since `log(4F)<L` for large L they do not involve either pin. From (11) their **total** expected projection envelope is
+
+    ≪ exp(R^k) ∑_F τ(4F)^{O(1)}/F ≪ exp(R^k−R^{d−z}) (log W₀)^{O(1)}.
+
+Here use the formula preceding (12), then Rankin at `1/log W₀` and Mertens. This is smaller than every inverse power of M. Hence with probability tending to one these events are never deterministic true even along the path through Y, and they make negligible contributions to **all** loads and costs. Reserve an additional `ρ/4` in (13) by Markov. The number of added events is `exp(O(R^d))`, within the same log N estimate.
+
+We can also ensure at least one simple prime above `W₀` in every such K. The clean-scale argument of §8 produces `≥X^{.9}` distinct successful primes in `(X,2X)` if its `c₀` is sufficiently small. In fact `μ≥.99 exp(−4∑x_E/3)≥exp(−O(R))` by the local lemma, since `W≪R` and all periods are at least two. Also `log Q′≪R` and `B≤1`, so the positive smoothed sum `≫ X μ/φ(Q′)` gives the claim after dividing by `O(log X)` and choosing `R/log X` small. Without a simple prime above `W₀`, K would be a product of an integer `<exp(R^d)` and a squarefull number. There are `O(√U)` squarefull numbers through U by writing them as `a² b³`. Since `K≤X^{1+o(1)}`, even counting all these products and all r, at most `X^{1/2+o(1)}` input primes are lost (K,r and the face determine p).
+
+If all large primes had the same normalized digit, it would therefore be `w∈{−1,0,1}`. First cancel any gcd of A,B into D, keeping (14) and all digits unchanged. Every prime above `W₀` of K now belongs entirely to the factor eliminated by row w. Hence that row has `F<exp(R^d)`, `n≤4Fm≤4 exp(R^d+R^k)`, violating (15) since `b′+4d<(4−γ)/(4+η)`. The S period is already small without this step. This proves the claimed constraint on actual prime factors, including different digits, not merely a requirement to use an unknown cofactor. ∎
+
+**Remaining issue.** The small-period menu is necessary for the indicated small splits. It is not necessary that some solution have such a split. The constructed input actually has a Type II payment at f; there is no contradiction from nonpayment up to shorter periods. Neither the sign of a first nonresidue nor a two-square approximation provides the missing opposite *divisors* at a prescribed input.
