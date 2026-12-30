@@ -26,17 +26,17 @@ Use [SCALE](../z131/SCALE.md) §1: hard prime `p`, `L=log p`, `w=log L`, `Y=√p
     b=2B,   36|b,    Y<H<2Y,    C=qD,    A=HD,   q∤bA,
     k=b²+q,    x=qA,    p+4A b²=(4A−1)k.                           (1)
 
-Write `A=g λ²` with g squarefree and `r=(b,λ)`. For any chosen fixed `η>0` we may take `λ≤p^η`. At k:
+We can take **A squarefree**. At k:
 
-* The only squarefree coefficients possible, at **any debt**, are `G=g` in II and `G=q` in I.
-* The minimum over all II is `b/r`, attained at credit A by `G=A/r²`, `u=rb`. Every II lift of debt at most b has `Gu²=A b²`.
+* The only coefficients possible, at **any debt**, are `G=A` in II and `G=q` in I. Here `x=qA` itself is squarefree; there is no restriction on G.
+* The minimum over all II is exactly b, attained uniquely at credit A by `G=A`, `u=b`.
 * In I the minimum over all coefficients is exactly
 
       min { z>0 : ∃d|A, (z,A/d)=1, k | 1+4q d² z² }.               (2)
 
-  It is `>p^{1/8−ε}`. Thus the unrestricted minimum exceeds this bound too, taking η sufficiently small. A strict competitor to `b/r` requires (2); I cannot be eliminated by just another Legendre test on k, since `−q≡b² mod k`.
+  It is `>p^{1/8−ε}`. Thus the unrestricted minimum exceeds this bound too. A strict competitor to b requires (2); I cannot be eliminated by just another Legendre test on k, since `−q≡b² mod k`.
 
-This works with SCALE's opening `k₀=(p+4H²)/t` for a split prime `t≍L⁸`: the same small-credit guard gives `W=H/(H,(t+1)/4)` at credit ceiling `L²⁰`, and `W|A`, `W/b≫L²²`. The construction releases A on the next step. At `k₂` the least positive `−p mod 4b` we retain SCALE's sign bank and displayed lifts of credit divisible by b and debt `≤k₂/4<b` (both types separately). We do **not** infer a drop from `b/r` there when `r>1`; nor is the middle II minimum necessarily the minimum over both types. The different restrictions do not give [HUB](../z132/HUB.md)'s chain.
+This works with SCALE's opening `k₀=(p+4H²)/t` for a split prime `t≍L⁸`: the same small-credit guard gives `W=H/(H,(t+1)/4)` at credit ceiling `L²⁰`, and `W|A`, `W/b≫L²²`. The construction releases A on the next step. At `k₂` the least positive `−p mod 4b` we retain SCALE's sign bank and displayed lifts of credit divisible by b and debt `≤k₂/4<b` (both types separately). This gives a strict second drop from the **entire Type II minimum** (not just SCALE's `A|G` restriction). That minimum may still exceed the minimum over both types. The different restrictions do not give [HUB](../z132/HUB.md)'s chain.
 
 The new step is to detect all small **and balanced** divisor squareclasses of A. Mark k by a large product F of split primes; after fixing b modulo F, counting `h|A` by congruences in b alone loses the interval near `h=√A`. In that range **replace H by h in the CM count**, dividing out the content first. The CM packet now upper-bounds forbidden coefficients, not payments. Only after this deletion is it useful to estimate the inverse root problem (2).
 
@@ -62,12 +62,13 @@ With these losses and `M=N^{α+o(1)}`, even extrapolating (4) to powers with the
 
 ## 3. Planting the two sign banks
 
-Choose a sufficiently large absolute constant K, to be fixed after the elementary moment below, and a prime `l₀∈(L^K,2L^K]`. Modify SCALE §3 to take
+Choose sufficiently large absolute constants R, K with `K>R+100`, to be fixed after the elementary moment below, and a prime `l₀∈(L^K,2L^K]`. Modify SCALE §3 to take
 
     q∈(L^{8K},2L^{8K}],   q≡4−p mod 16,   q≡1 mod 3,
-    (q/p)=−1,              q≡l₀−p mod l₀².
+    (q/p)=−1,              q≡l₀−p mod l₀²,
+    l²∤p+q  for primes 5≤l≤L^R.
 
-Then `N≡1 mod 4`, `N≡2 mod 3`, `l₀∥N`, and `−N` splits at 3 and q. Dirichlet GRH gives q by projection onto this unit class and the negative sign: the weighted main term is `≫L^{6K}` and error `O(L^{4K+2})`. Choose t as in SCALE §3 (`t≍L⁸`, `t≡3 mod 4`, `−p,−N` split there). All the fixed-sign prime supplies below use its GRH prime-character estimate, not the CM hypothesis.
+Then `N≡1 mod 4`, `N≡2 mod 3`, `l₀∥N`, and `−N` splits at 3 and q. Dirichlet GRH gives q by projection onto the unit class and the negative sign: before the last restrictions the weighted main term is `≫L^{6K}` and error `O(L^{4K+2})`. Each additional forbidden class costs `1/φ(l²)` of that main term plus the same error. The main losses sum to at most `∑_{j≥5}1/(j(j−1))=1/4` and the errors to `O(L^{R+4K+2})`. Choose t as in SCALE §3 (`t≍L⁸`, `t≡3 mod 4`, `−p,−N` split there). All the fixed-sign prime supplies below use its GRH prime-character estimate, not the CM hypothesis.
 
 Use two disjoint squarefree products:
 
@@ -92,7 +93,7 @@ There is an absolute C₀, independent of K, for which on this B progression wit
 
     ∑ τ(A)² ≪ (X/M₀) L^{C₀} .                                      (6)
 
-Use the block proof of SCALE §5 (4), applied to `A=(B²+N)/q≤p`. Each `j|A`, `j≤p^.1` is prime to `M₀` (at F use `4x≡p`, at q the second digit). The CRT count is `≪Xρ(j)/(M₀j)` where ρ counts roots of `−N`; the same divisor-weighted Euler product costs an absolute log power. Explicitly at primes `ρ(l)≤2`, and for `a≥2`, `ρ(l^a)≤4l^{⌊a/2⌋}`, so the local weighted sum at any fixed divisor power is `1+O(1/l)`. The K choice may now be fixed with `K>C₀+100`. Delete `l₀|B`; the loss in forms is `≪(X/M₀)L^{C₀/2}/√l₀` by (6) and Cauchy, since H divides A. Thus `q l₀` is coprime to A. This is why the extra q prescription is needed: the squareclass of N would otherwise be invisible to F.
+Use the block proof of SCALE §5 (4), applied to `A=(B²+N)/q≤p`. Each `j|A`, `j≤p^.1` is prime to `M₀` (at F use `4x≡p`, at q the second digit). The CRT count is `≪Xρ(j)/(M₀j)` where ρ counts roots of `−N`; the same divisor-weighted Euler product costs an absolute log power. Explicitly at primes `ρ(l)≤2`, and for `a≥2`, `ρ(l^a)≤4l^{⌊a/2⌋}`, so the local weighted sum at any fixed divisor power is `1+O(1/l)`. Fix `R>C₀+100`. Delete `l₀|B`; the loss in forms is `≪(X/M₀)L^{C₀/2}/√l₀` by (6) and Cauchy, since H divides A. Thus `q l₀` is coprime to A. This is why the extra q prescription is needed: the squareclass of N would otherwise be invisible to F.
 
 ## 4. A second CM count
 
@@ -118,15 +119,17 @@ using `∑_{y²|N}1/y≪L`. The errors cost `≪p^{1/2−.98δ+o(1)}` in total, 
 
 ## 5. From signatures to debts
 
-Squarefree reduction of `G=g′a²` replaces `(G,u)` by `(g′,a u)`, preserving `Gu²` and not increasing debt: `a(u,x/G)` divides `(a u,x/g′)`. For squarefree G write `G=q^i e` with `e|A`, `i=0,1`. In I it must have `(G/f)=1` at every f, so `e=1` by (7). The choice `G=1` is impossible as `k≡3 mod 4`. In II it must have `(G/f)=−1`, hence `A/e` is square by (7), giving `e=g`. The choice `qg` is impossible since `x=qgλ²` and `p≡4x mod k` would make `−1` square. This proves the coefficient assertion. Both surviving classes have roots; in I use `−q≡b² mod k`.
+**Squarefree sieve.** It suffices to retain a constant fraction of the original smooth main term in (5), since all §3–4 deletions are little-oh of (5). For `5≤l≤L^R` dividing N we already have `l²∤x`, since `l²∤N`; otherwise `l²|x` requires splitting for `−N`. Primes dividing `9PFq` cannot contribute by construction, nor can 2. At a new split prime apply (3) with `M l²` and the **same test**. For `l²|x` the number of extra triples is `2(3l²−2l)`: two roots for B and `HC≡0 mod l²`, counted by whether H has valuation zero, one or ≥2. The index ratio is `l⁴+l³`, so the main loss is at most `6/l²`. At t use `Mt`; H stays in one unit class modulo t with t lifts, B takes two root classes modulo `t²`, so the main loss is `2/t²` (t pairs originally, `2t` after lifting and an index ratio of `t²`). Even over all odd integers ≥5 the losses sum to `≤6(1/25+∫₂^∞ (2s+1)^{−2}ds)=.84`. The errors are still `≪p^{1/2−δ+o(1)}` in total.
 
-We can delete `λ>p^η` at power cost. For `p^η<λ≤p^.4`, bound by `∑ρ(λ²)(O(X/λ²)+1)` over all B, ignoring the progression. Here `ρ(λ²)≤4^{ω(λ)}(λ,N)` by prime powers, and `∑_{λ≤Z}(λ,N)≤Zτ(N)` by divisor expansion. This costs `≪p^{.5−η+o(1)}+p^{.4+o(1)}`. For `λ>p^.4`, use `B²−mλ²=−N` with `m≤p^.2`. Each m costs `p^{o(1)}` pairs by the ordinary Pell bound. Throughout this proof for `U²−m V²=d≠0` at positive m and polynomial heights, use integer factorization if m is square, otherwise at most `τ(|d|)²` ideals of norm `|d|` in the real quadratic field and `O(log p)` possible unit multiples (as in SCALE §4; the conjugate is polynomially bounded too). No dependence on a lower bound for the regulator other than the absolute one.
+For `L^R<l≤p^.4` not already excluded, count B in the original progression by summing `ρ(l²)(O(X/(M₀l²))+1)`. For primes outside N the root count is at most two. At primes of N it is at most l and there are `O(L)` such primes. The loss is therefore `≪(X/M₀)L^{1−R}+L p^.4` in b, negligible in (5) by (6). For `l>p^.4`, use `B²−m l²=−N` with `m≤p^.2`. Each m costs `p^{o(1)}` pairs by the ordinary Pell bound. Throughout this proof for `U²−m V²=d≠0` at positive m and polynomial heights, use integer factorization if m is square, otherwise at most `τ(|d|)²` ideals of norm `|d|` in the real quadratic field and `O(log p)` possible unit multiples (as in SCALE §4; the conjugate is polynomially bounded too). No dependence on a lower bound for the regulator other than the absolute one.
 
-In II at `G=g` and debt `z≤b`, write `u=d z`, `d|qλ²`. Then
+**Coefficients.** Write `G=q^i e` with `e|A`, `i=0,1`. In I it must have `(G/f)=1` at every f, so `e=1` by (7) and squarefreeness. The choice `G=1` is impossible as `k≡3 mod 4`. In II it must have `(G/f)=−1`, hence `A/e` is square by (7), giving `e=A`. The choice `qA` is impossible since `p≡4x mod k` would make `−1` square. This proves the coefficient assertion. Both surviving classes have roots; in I use `−q≡b² mod k`.
 
-    u²−λ² b²=j k,    u²−(λ²+j)b²=j q,    |j|≤d²+λ².
+In II at `G=A` and debt `z≤b`, write `u=d z`, `d|q`. Then
 
-For `j≠0`, `λ²+j` must be positive and the Pell bound removes `≪p^{5η+o(1)}` b (count λ and j; q is fixed). Take `η<.01`, also if a larger bound was requested. Thus `u=λ b` and the gcd is `λr`; the displayed lift of §1 at credit A has gcd `r²` since `q∤b`. Squarefree reduction proves the assertions also for arbitrary coefficients.
+    u²−b²=j k,    u²−(1+j)b²=j q,    0≤j≤q².
+
+For `j≠0` the Pell bound removes `p^{o(1)}` b (including all j). Thus `u=b` and the gcd is one.
 
 In I we have (2) exactly. If `u=d z≤p^{.75−ε/2}`, put `j=(1+4q u²)/k≤p^{.5−ε+o(1)}`. The equation
 
@@ -144,4 +147,4 @@ The opening uses precisely SCALE §3's calculation at t and §4's ceiling inequa
 
 F1: no negative p-bit at a unit square, nor a split t of class 3 mod 4 there. F2: the factor 4 in (1), the direct-level convention and the square coefficient in the roots are literal; no transport to `8/131,8/241`. F3: prime p is used for the twists and coprimalities, not a criterion at 4545. F4: neither ★, López nor II₁ is supplied at 409, 2521 or 3361. No exclusion of near-square p. Counts fix p throughout; (5) counts only partial lifts. The new sign test is a negative test on coefficients, not a claim that signs select a divisor (FRONTIER §§3–4).
 
-The still-uncontrolled I case for the exact lock is (2) below `b/r`, with `u>p^{.75−ε/2}` and (8) too expensive to sum. A failure of this lock is not a payment; even success would not specify `c|x₂/b` in SCALE §6. No conclusion that a better period exponent alone supplies either event.
+The still-uncontrolled I case for the exact lock is (2) below b, with `u>p^{.75−ε/2}` and (8) too expensive to sum. A failure of this lock is not a payment; even success would not specify `c|x₂/b` in SCALE §6. No conclusion that a better period exponent alone supplies either event.
