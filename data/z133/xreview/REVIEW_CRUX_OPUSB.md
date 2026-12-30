@@ -47,13 +47,13 @@ even endpoint is unique ✓; base matches ↔ unordered (★) hits with `4|even 
 
 **§4.** `S_{i+1}≥16λS_i`, `n_i≥(16λ)^{i+1}−1` ✓. λ≤p^{1/4}: `Σ τ(λ)·log p` ✓. λ>p^{1/4}, i≥2: `n≫p^{3/4}`, k≪p^{1/4}
 fixes x, `S|e|x²` ✓, S strictly increasing in λ at fixed i ✓ ⇒ (11) ✓ (crude; heuristically N(p)=O(1) typically).
-(12): `n_2=1024λ³·4+…` (A₂=1024λ³+192λ²+8λ, A₂(1)=1224 ✓) so i=2 costs `T^{1/3}log T` per dyad, i≥4 `T^{1/5}log²T`,
+(12): `A₂=1024λ³+192λ²+8λ` (A₂(1)=1224 ✓), so `n₂≍4096λ³` so i=2 costs `T^{1/3}log T` per dyad, i≥4 `T^{1/5}log²T`,
 each class `≤P/n` since `n<p` ✓; geometric sum ✓. The edge‑count identity "distinct p‑multiples = 2·#II − base −
 N(p)" ✓.
 
 **§5 controls** all recomputed by hand and/or machine: 8521 (prime, ≡121 mod 840) triples ✓; 679249 (prime,
 ≡529 mod 840) chain `(4,1,−1),(68,16,+1),(1224,289,−1)`, `4895|680405` (=4895·139) ✓, `16·289²−1=4895·273` ✓;
-241 (`u=4,v=2,D=1`, x=69; triple (69,482,33258) verified), 409 (k=59,x=117), 2521 (`−1/p≡44`, `4895…` n=87 | 2697),
+241 (`u=4,v=2,D=1`, x=69; triple (69,482,33258) verified), 409 (k=59,x=117), 2521 (`−1/p≡44`, n=87 | 2697),
 3361 (`−1/p≡20`, 99|3861) ✓. lcm/Dirichlet remark ✓ (gcd(4895,840)=5, residues agree mod 5).
 
 ## 2. Machine replay (EVIDENCE; Python via uv, `ulimit -v 2000000`, each run <45 s, scratch `mktemp -d`)
