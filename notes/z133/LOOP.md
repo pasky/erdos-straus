@@ -4,7 +4,9 @@
 
 Result: At a set of **positive lower density among primes `1 mod 840`**, after removing repeated ordinary p-slots, the marked relaxed Type II graph with **all** errors `|d|≤n^(1/2−ε)` at each label n consists solely of stars and parallel bundles. There can be arbitrarily many arbitrarily large components of **both** kinds with no ordinary payment anywhere on their slots. At unit error, at **every** prime `p≡1 mod 4`, a marked slot with both errors `+1,−1` already pays, but only on the two classical `p+4,4p+1` tests.
 
-Label: PROVED elementary, §§4–6 also relative to PNT in fixed progressions, Brun–Titchmarsh and the standard bound `n/φ(n)≪log log(3n)`.
+**Pointwise loop threshold (§7).** Even without the deletions, at **every** prime in the class the simple marked graph has no cycles up to `d≤5n/8` at each endpoint. At every sufficiently large prescribed prime, raising `5/8` by any fixed positive amount gives `≫p` components carrying a genuine four-cycle with both signs **but no possible payment anywhere in the component even without an error bound**. A vanishing increment suffices too (§7).
+
+Label: PROVED elementary, §§5–6 also relative to PNT in fixed progressions, Brun–Titchmarsh and the standard bound `n/φ(n)≪log log(3n)`; §7 supply uses the classical Weil and Salié sum bounds and the divisor bound.
 
 Scope: `0<ε<1/2` fixed. Positive integral x and p-multiples `pA,pB`, inverse labels mod p retained, error `d=x(4AB−A−B)/p−AB` integral. Mark by the quadratic sign necessary for an ordinary triple. No assertion for other relaxations, Type I, retaining x alone, or moves outside the graph. The density result allows ordinary triples elsewhere and does **not** prove or refute ES. No numerical onset or external priority claim.
 
@@ -146,5 +148,50 @@ Choose primes `n≡3 mod 8` as large as needed in terms of M,Y,ε, independent o
 * Primes `n≡3 mod 8` dividing `p+4` give ordinary solutions by `E=1`. At least `2M` such labels yield at least M distinct unordered solutions.
 
 Each of the three requirements on p occurs often enough simultaneously: for each use a disjoint collection of finitely many prime labels beyond the stated cutoffs. The divisibility is one reduced residue at each prime, of probability `1/(n−1)` under uniform unit measure independently across labels, also conditional on `1 mod 840`. Their expectations can be made arbitrarily large by the divergent reciprocal sum of the primes `3 mod 8` (fixed-AP PNT); each variance is at most its expectation. Thus the union of the three shortfalls has arbitrarily small upper relative density by Chebyshev and fixed-AP PNT, less than the positive lower density in §5. For these fixed labels, take p large after their selection. The distinct chosen small centers give distinct components since the other endpoints exceed the whole finite list. ∎
+
+## 7. Sharp loop threshold at a prescribed prime
+
+Here **do not** count parallel edges as a cycle: collapse to the simple graph on the actual p-slots. Keep the mark. The threshold is for the upper budget on d at **both** endpoints; the supply below even respects the same budget on `|d|`.
+
+**Theorem.** For any prime `p≡1 mod 4`, at `d≤(5/8) min(n,m)` every simple component is a star or two stars joined at their centers. No deletion assumption is needed. Conversely, for any fixed `η>0` and all sufficiently large such primes, at `|d|≤(5/8+η) min(n,m)` at least `≫_η p` different components have a simple four-cycle whose four packets include both error signs. These components are in **different inverse-label classes mod p**, each containing **no ordinary solution**, even allowing arbitrarily large errors and arbitrary moves retaining one p-slot. In particular none of their slots is deleted by §5. More precisely for an absolute K and `C₀≤C≤p^(1/5)/log p` there are `≫p/C²` such components at `η=K/C`.
+
+**Lower exclusion.** Any A has at most one neighbour `B<p`, since `nB≡A mod p`. For `A≥p`, one has `p≤(n+1)/4`, `k≥3`, so `E=(kn−p)/4≥(11n−1)/16`. If `F≥n+1`, then
+
+    d=(EF−A²)/n ≥ (10n−2)(n+1)/(16n) > 5n/8.
+
+But `F=n` is impossible, and there is at most one F in `[1,n)` by (2). Thus every `A≥p` is a leaf in the simple graph; below p there is just a matching and isolated vertices. This proves the claimed structure.
+
+**Supply.** For C in the stated range take
+
+    I={ n≡3 mod 4 : C≤p/n≤2C },
+    J={ n∈I : 1/3≤k_n−p/n≤12/5 for some integer k_n≡3 mod 4 }.
+
+Then `|I|≍p/C` and `|J|/|I|=31/60+O(1/C+C²/p)`. Indeed in `t=p/n` a fraction `(12/5−1/3)/4=31/60` of each period four qualifies. In the length integral with weight `p/t²` there is relative variation `O(1/C)` within each period, and the endpoints cost `O(p/C²)`. Counting one class mod 4 in each interval adds `O(C)` to the count error.
+
+For `U=I` or J count ordered pairs `n∈U, m∈I` with `nm≡1 mod p` and `χ_p(n)=−1`. The count is
+
+    (p−1)|U| |I|/(2p²) + O(√(pC) log²p).                         (7)
+
+Indeed expand both indicators in additive Fourier series modulo p with coefficients normalized by `1/p`. For I the ℓ¹ norm is `O(log p)` by the geometric series and invertibility of 4. For J it is `O(√C log p)`: on the frequency block `L≤|4h|_p<2L` (dyadic L, absolute centered residues) translate by `4r` with `r=max(1,⌊p/(4L)⌋)`. The multiplier `exp(2πi·4hr/p)−1` is bounded away from zero there: the absolute centered frequency times `r/p` lies in `[1/8,1/2]`. The translate differs on `O(Cr)` positions since J is a union of `O(C)` step-four intervals. Thus Parseval bounds the block sum of squared Fourier coefficients by `O(Cr/p)=O(C/L)`. Apply Cauchy and sum blocks. In the complete sum over nonzero t put `n=t`, `m=t⁻¹`, and weight by `(1−χ_p(t))/2`. The zero mode gives the displayed main term. For each other mode the untwisted and quadratic-twisted Kloosterman sums are bounded by `2√p` (Weil and the Salié formula; a single nonzero frequency gives a Ramanujan or Gauss sum). This is an auxiliary average at the prescribed p, not an average of solution counts.
+
+The error is `o(p/C²)` uniformly. By symmetry the count with **both** entries in J is at least twice the `J×I` count minus the `I×I` count. Since `31/60>1/2`, for C₀ sufficiently large this gives `≫p/C²` distinct unordered inverse classes `{n,m}` since each occurs at most twice. Remove **all** classes supporting an ordinary Type II solution. This costs only `O_ρ(p^(1/2+ρ))` classes for any fixed `ρ>0`: in any ordinary solution write `A≤B`; then `kA=x(1+A/B)≤2x<p`. Either `A≤√p` (test `E|A²`) or `k≤√p` (x fixed, `E E_B=x²` by (1) at zero, test divisors); use the divisor bound. This leaves `≫p/C²` classes. No Type I p-slot can have a nonzero label.
+
+For each survivor set `a=(n+1)/4`, `b=(m+1)/4`. Use all four pairs
+
+    (A,B)=(a+i p, b+j p),     i,j∈{0,1}.
+
+They have four distinct slot vertices since n,m are distinct and in `[1,p)`. At each pair put `x=(p+k)/4`, with the following k's in order:
+
+    k₀₀=max(k_n,k_m),    k₀₁=k_n,    k₁₀=k_m,    k₁₁=3.
+
+Writing `N=n+4ip`, `M=m+4jp`, the relation `NM≡1 mod 4p` gives F integral, and `k>max(p/N,p/M)` gives both E's positive. To check the sizes use the exact identity
+
+    16p d = k N M − p(N+M) − 2p − k.                              (8)
+
+At 00 the bracket `k−p/N−p/M−(2p+k)/(NM)` is negative with magnitude `≤2C+2` for large p. Since `max(N,M)≤p/C`, this gives `|d|/min(N,M)<1/4` for large C. At 01 the bracket is positive and `≤12/5`, since `1/3≤k−p/N≤12/5`, `M>4p` and `(2p+k)/(NM)=o(1)`; thus `d/min(N,M)≤3(4+1/C)/20`. Likewise at 10. Finally at 11 we have `4p<N,M≤(4+1/C)p` and k=3, giving a positive error with
+
+    d/min(N,M) = 5/8 + O(1/C)
+
+by (8), absolute constant. These are the required cycles, choosing C first large enough for fixed η, or using the increasing C with K large enough. A p-slot path cannot leave its inverse class by (1), regardless of error; the removal above therefore certifies barrenness on the **whole** unbounded component. ∎
 
 **Gap.** These examples do not eliminate a global weighted identity. They do show that even an arbitrarily large supply surviving the Jacobi mark and deletion, on both sides of zero, can be exhausted by one-axis components without payment on any slot of those components. At unit error the only useful common slot is already an elementary divisor test. For a proof one would have to force a payable axis (at fixed E this needs `E|A²`, similarly for F), use very different edges, or evaluate an invariant that cannot be supported on the barren components. I have no such evaluation at a prescribed prime; the tied divisor has not been forced.
