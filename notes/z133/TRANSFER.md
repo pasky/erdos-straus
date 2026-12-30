@@ -10,9 +10,9 @@ Scope: Exact criterion, not a construction of the required action at arbitrary p
 
 Review: none.
 
-Additional results: §§5–8,10 (PROVED relative to the classical inputs cited there, the low-depth supply in §§7–8 also relative to TWODIC §§1–4 at `be5d0ade6` and the restated sensor argument, §8.1 separately conditional) give compactness with controlled moving auxiliary primes and a finite obstruction for **arbitrary peripheral outer actions extending the specified characters and local geometry**. §10 blocks the TWODIC single-edge displacement for every choice of sensors under its collision hypothesis, via good versus multiplicative elliptic reduction. No GLN or interpolation input needed for that obstruction.
+Additional results: §§5–8,10–11 (PROVED relative to the classical inputs cited there, the low-depth supply in §§7–8 also relative to TWODIC §§1–4 at `be5d0ade6` and the restated sensor argument, §8.1 separately conditional) give compactness with controlled moving auxiliary primes and a finite obstruction for **arbitrary peripheral outer actions extending the specified characters and local geometry**. §§10–11 block the TWODIC single-edge displacement for every choice of sensors under (16), via good versus multiplicative elliptic reduction. For valuation `2^N` at the colliding odd prime Q the obstruction appears by class `O((1+N)² log Q)`. No GLN or interpolation input needed for this obstruction.
 
-Triage: BARRIER-SCOPED for §§7–8,10, NULL for STATUS; interface for LIFT and TWODIC. No priority claim.
+Triage: BARRIER-SCOPED for §§7–8,10–11, NULL for STATUS; interface for LIFT and TWODIC. No priority claim.
 
 STATUS delta: none.
 
@@ -377,3 +377,47 @@ Indeed the extra term on the left before taking coinvariants is `(1−τ^q)v(σ)
 But (16) gives good reduction at `u_S` and multiplicative reduction at `u_w`: the Legendre discriminant is `16U²(1−U)²` and `c₄=16(1−U+U²)` is a unit at the latter place. At the good fibre the trace is an integer of absolute value `≤2q^{j/2}`. At the multiplicative fibre, after at most an unramified quadratic twist the Tate module is an extension with diagonal characters `χ₂,1`; the trace is thus `±(q^j+1)`, even on the indicated product with inertia. The two integers differ and their absolute difference is less than `4q^j`. This contradicts the congruence, proving (17). ∎
 
 The reason local Kummer matching did not suffice is explicit here. At Q the proposed local tangent at s can mimic the seed's abelian characters after filling w, but its projection cannot mimic the fixed **section**: its Frobenius would have to act as if a good Legendre fibre were multiplicative.
+
+## 11. Polynomial depth via odd moments of a transport matrix
+
+**Theorem.** Under the hypotheses of §10, put `r=r₀=v₂(v_q(z₀))` if `v_q(z₀)≠0`. The section is already impossible through class
+
+    b = 3r+1 + ⌈ (2r+2) (1 + ((2r+1)/2) log₂ q) ⌉,           (20)
+
+and the corresponding outer action through class `b+1` by §8. Here log is to base 2. Formula (20) replaces **the entire bound on D** in (17), not just its parameter b. Thus a depth-m TWODIC construction under the collision and matching conditions must have `m ≪ (1+N)² log Q` for the moving-point section. This constrains depth vs. cost, not depth alone: neither Q nor N is bounded in that construction.
+
+**Proof.** Use the path cover of §10.2 at precision b, and for this proof take M in (19) with coefficient exponent `2^b` (not `2^l`). We cannot treat all of M at class b. Instead we use a list of simultaneous quotients, each inexpensive in class. Write `T_S,T_w` for the integral dyadic Tate modules of the good and multiplicative fibres; denote by `ε` the at-most-quadratic unramified twist character in §10.3. By Tate uniformization there is a surjection
+
+    L:T_w → ℤ₂(ε)
+
+with inertia-trivial target. We first choose a basis `e₀,e₁` of `T_S` lifting `P₀=(0,0),P₁=(1,0)` modulo 2. For every path θ, `θe₀,θe₁` reduce to the same named torsion points of the other fibre. The kernel of L mod 2 is the line of `P₁`: the nonsingular reduction of `P₁` at `u_w≡0` places it in the identity component. Over the splitting unramified extension the subgroup with nonsingular reduction in this minimal multiplicative equation is the image of the units in the Tate parametrization. Its 2-torsion is `μ₂`, exactly the mod-2 kernel of the quotient map. In particular `Lθe₀` is odd.
+
+We may scale L by a unit so that simultaneously
+
+    t_θ = Lθe₀ ≡ 1 mod 4         for all θ.                    (21)
+
+Indeed, the geometric transports of a half of `P₀` can differ only by `P₁`. Over the geometric base use the half `R=(a, i a(1−a))`, `a²=U`, `i²=−1`: the tangent passes through `P₀`, and the point for `−a` is `R+P₁` by the addition law. All other halves differ from R by globally constant 2-torsion sections. Thus modulo 4 the columns `θe₀` differ by 0 or `2θe₁`, killed mod 4 by L. This proves (21).
+
+For every odd `1≤m≤2r+1` use the following map from M, with all modules reduced mod `2^b`:
+
+    θ ↦ (Lθ)^m  in  W_m = Sym^m(T_S^∨) ⊗ ℤ₂(ε^m χ₂).
+
+Here the power denotes the homogeneous polynomial on `T_S` given by the m-th power of the displayed linear form. The map is extended linearly on the basis of M; (18) gives equivariance at q, with the cyclotomic factor from the source meridians. Denote the composite on N by `Φ_m`. Inertia acts trivially on the target.
+
+**Class check.** Each `Φ_m` kills `N∩Γ_{b+1}P`. Indeed under conjugation by P on N the map is equivariant for the geometric action on the target by substitution of the inverse transport at S: if `c_w` is a chosen meridian transported along a path `θ₀`, the conjugate by h corresponds to `θ₀ ρ(h)^{-1}` for the geometric monodromy ρ on the source torsion. This action, written J, is the identity mod 2. Extend the map to a crossed homomorphism of P by assigning `Φ_m(c_w)` to that basis generator and zero to the other two. Such an extension exists by freeness, mapping to the finite 2-group formed by the target and the image of J. On N it is an ordinary homomorphism, and agrees with `Φ_m` on every conjugate of `c_w`, hence on N. The semidirect-product map sends `Γ_jP` into pairs with translation divisible by `2^{j−1}` and linear part the identity mod `2^j`. This follows by induction: in a commutator with an arbitrary image, the translation differences gain one power since all linear parts are identity mod 2, and the term acting on an arbitrary translation is divisible by `2^j` from the inductive linear part. The linear commutator is identity mod `2^{j+1}`. This proves the class check. We used the extension solely for this check; only its restriction to N needs Galois equivariance.
+
+**Frobenius check.** Thus applying `Φ_m` to the finite-depth displacement gives a local cocycle with values in `W_m`. On tame inertia its value is killed by `σ−q`, for arithmetic Frobenius σ, exactly as in §10.3 (now without taking coinvariants). Write `A=ρ_S(σ)` on `T_S`. After removing the unit factor q, the operator has determinant of 2-valuation
+
+    ν_m = v₂ det(Sym^m A − ε(σ)^m I).
+
+Indeed the action uses inverse transpose, changing the determinant only by a unit, as is also seen on eigenvalues. The determinant displayed is an integer by the integral Frobenius polynomial, nonzero since all the good-fibre eigenvalue products have absolute value `q^{m/2}>1`. Its absolute value is at most `(1+q^{m/2})^{m+1}`, so `ν_m≤b−3r−1` by (20). The adjugate now shows that the cocycle value on a tame generator vanishes mod `2^{3r+1}`.
+
+**Recovering the sum.** Choose **one** lift in N of the displacement of this tame generator and let `c_θ` be the coefficients of its image in M. This is possible even though M as a whole need not factor through the class-b quotient. All the moments above do factor, so evaluating at `e₀` gives
+
+    ∑ c_θ t_θ^m = 0 mod 2^{3r+1}     (m=1,3,…,2r+1).
+
+For `t≡1 mod 4`, the odd polynomial
+
+    P_r(t) = t ∑_{j=0}^r (−1)^j binom(2j,j) (t²−1)^j / 4^j
+
+is `1 mod 2^{r+1}`. The infinite series without the leading t is `(t²)^{-1/2}` with branch congruent to 1 mod 4: it squares to `1/t²` by the power-series identity, and `v₂(t²−1)≥3` gives both convergence and the asserted branch (the first correction is divisible by 4 and subsequent terms have valuation at least j). The omitted tail has valuation at least `r+1`. Since `2^{2r} P_r` has integer coefficients, the moment congruences imply `∑ c_θ=0 mod 2^{r+1}` by (21). But the sum is the valuation of `z₀` up to a unit, a contradiction. ∎
