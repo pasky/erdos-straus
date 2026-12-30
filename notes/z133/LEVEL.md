@@ -10,6 +10,8 @@ Label: PROVED relative to Dirichlet GRH (external Lean verification reported in 
 
 Result (§6): On a fresh supply retaining §§1,5, at the same k the primes of s generate **exactly** the quadratic kernel at q, and actual squarefree divisors of s hit both classes (3) after projection to **every quotient of that kernel of order ≤exp((log p)^.1)** separately. This includes the whole simultaneous small-prime part specified there. Label: CONDITIONAL on the preceding inputs and additionally Dedekind ERH and the uniform primitive Hecke estimate of [z132 KIT](../z132/KIT.md) §7.2 as stated there (external verification of Dedekind ERH reported in [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1, unrefereed; deductions not formalized), abelian class field theory, Kummer theory, conductor-discriminant and elementary character orthogonality, probability, Brun–Titchmarsh and divisor estimates.
 
+Result: §7 localizes the cancellation on the **full divisor support** (3) to high-order characters in that finite group (same inputs as §6).
+
 Scope: A one-prime orientation and reduction, **not** a payment, debt-one result, proof of ES or lower bound for either type's count of integral solutions. The forced side is I, not both sides as in [z132 SEAM](../z132/SEAM.md) at the smaller `√k` threshold. No assertion that the unrestricted minimum at k is Type I. No effective onset or priority claim. The exponents are numerically vacuous.
 
 Review: none.
@@ -209,3 +211,14 @@ The transform at χ of a uniform divisor of B is `∏_{t|B}(1+χ(t))/2`, with th
 Indeed use Rankin at `1/log S` and Mertens: the log of `∏_{l≤S}(1−l^{-1+1/log S})^{-1}` is `O(log log S)`. Consequently the order of the product of all indicated primary components is at most `q exp(100w L^.08)<J`. Finally the §5 deletion still costs a negligible fraction because `B=p^{o(1)}`. This proves the theorem. ∎
 
 **What this does not exclude.** Even at these p and k, it is not alleged that every *proper* quotient admits the required hit. The result isolates a growing set of quotient checks, at actual levels with a compulsory large letter in one orientation, while (7) survives. Compare [z117 CAT4](../z117/CAT4.md) §9 (all proper quotients, varying p on a designed progression), [z108 POWER](../z108/POWER.md) §7 (other growing boxes, k of order p), and KIT §§4,7 (a different payment group). A route using different levels, a large remaining prime component, or an exact class rather than separate projections is not blocked.
+
+## 7. Exact deficit across the free character
+
+At each k of §6 use **all** the candidate divisors for both orientations of (3). Write `μ` for the law on H of a uniform positive divisor of `s²`, and `μ̂(χ)=E_{z∼μ} χ(z)`. For either target a of (3),
+
+    ∑_{χ∈Ĥ, ord χ>J} μ̂(χ) χ̄(a) = −1 + O(exp(−m/1000)),
+    ∑_{χ∈Ĥ, ord χ>J} |μ̂(χ)|² ≥ K p^{-o(1)}.                          (10)
+
+In particular the first estimate persists under **any** nonnegative probability weights on these k, even allowing the orientation to be chosen after k. Here it is order, not conductor, being cut off.
+
+Indeed the t-factor of the transform now averages powers `0,…,2v_t(s)` of `u=χ(t)`. Pair consecutive powers. At least 2/3 are paired and the pair average has magnitude `≤1−(1−Re u)/4`. Thus by (8) every nontrivial transform through order J has magnitude `≤exp(−m/600)`. The number of characters through J is `≤q(2J²)^{100w}=exp(o(m))` as in §6.2. The full signed Fourier sum is `|H|μ(a)=0` by (3) and §5, proving the first estimate. Parseval gives at least `|H|/τ(s²)` for the full square sum, and `|H|=φ(k)/2≥K p^{-o(1)}`. This proves (10). It is a coherent negative contribution in a positive weighted average **at the prescribed prime**, precisely on an unpaid population. It is not a bound for unrestricted k.
