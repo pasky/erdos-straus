@@ -6,17 +6,21 @@ Result: At **every prime `p≡1 (4)`**, the number of repeated Type II p-slots i
 
 Label: PROVED elementary at fixed p (including the standard divisor bound and polynomial resultant; Type I privacy already in [WINDMILL](../../WINDMILL.md) §2.7). Distribution relative to Brun–Titchmarsh and PNT in fixed progressions. The control progressions in §5 also use Dirichlet's theorem. No external priority claim.
 
-Scope: Ordinary **positive** solutions, not signed triples, bounded-debt lifts, or moves retaining the least denominator. We count each unordered triple once. Each Type II solution has at least one private p-slot; some have exactly one. This does not compare the number of Type I and Type II solutions. It supplies **no** unconditional solution at the prescribed prime.
+Result (§§6–7): Even **signed** Type II has at most two triples per inverse label and a private p-slot per triple. On each hard progression, among **positive** Type II triples the proportion sharing a p-multiple with another triple has order `1/log P` both in mean over primes and in ratio of totals; it is `(log P)^(−1+o(1))` in prime probability.
+
+Label: §6 PROVED elementary. §7 PROVED relative to Brun–Titchmarsh, Bombieri–Vinogradov, PNT in fixed progressions, standard divisor moments, Elsholtz–Tao Thm 1.1 and the internal [R_BELOW_619](../z80/R_BELOW_619.md) §4 (6) with its cited inputs. Ineffective, no external priority claim.
+
+Scope: Ordinary **positive** solutions except §6, not bounded-debt lifts or general moves retaining the least denominator. We count each unordered triple once. Each Type II solution has at least one private p-slot; some have exactly one. This does not compare the number of Type I and Type II solutions. It supplies **no** unconditional solution at the prescribed prime.
 
 Review: none yet.
 
-Triage: NULL for STATUS unless the count refinement is promoted. Matching and positive collision recursion anticipated.
+Triage: RECORD proposed for the statistics only (internal comparison). Matching and positive collision recursion anticipated.
 
-STATUS delta: none.
+STATUS delta: Proposed §1D: Among positive unordered Type II triples at primes on each hard AP, the proportion sharing a p-multiple with another triple, zero if none, is `(log P)^(−1+o(1))` in prime probability on `(P,2P]`, order `1/log P` both in mean and in ratio of totals. The number of repeated p-slots equals the unordered ★ count with `4|endpoint` plus `O_ε(p^(1/7+ε))` at every prime `1 mod 4`. PROVED rel. `notes/z133/CRUX.md` §§0–4,7. No positivity at fixed p.
 
 **Prior comparison (corrected after the first pin).** [WINDSEMI](../z116/WINDSEMI.md) §13 proves at most two positive unordered Type II triples **per inverse label** `[n]={n,n⁻¹} mod p`, one per primitive c parity. A shared p-slot fixes the label by (2), so ordinary privacy follows: two neighbors sharing different p-slots would give three triples in one class. Its §12 (16) gives the same positive doubles by a different recursion; in our notation below its `C=A`, its two multipliers `D,E` are our `b,a` respectively (the smaller divisor `a S` there is `E c²`, the larger differs by `n E`; the two complementary divisors differ by `n D`). Our contribution here is the short joint proof, determinant test, symmetric recurrence with one coefficient λ and the §4 counts, not priority for the ordinary matching or collision list.
 
-[SIGNED_REFACTOR](../../SIGNED_REFACTOR.md) §5 already bounds each Type II p-fibre by **two**, even signed, and gives a factorization-free decoder; its bound for the graph on **triples** allows three-vertex stars. We exclude those stars in the positive graph. Its signed character theorem separates the sign sectors there. [WINDMILL](../../WINDMILL.md) §2.7 already proves Type I privacy. [Invol_topological](../../BRAINSTORM/invol_topological.md) Prop K's elementary uniqueness is for a **pair** of fixed denominators. The option matching in [FLOW](../z120/FLOW.md) §18.1 fixes a split `hv` at a given `q=4hv−1`, not just q. We use its orientation idea in §2. [SMALL](../z131/SMALL.md) §§1,4, [LAST](../z132/LAST.md) §§8–10 and [HINGE](../z132/HINGE.md) §6 study competitors at *unpaid* triples with restrictions on debt, credit or shape, not these pairs of ordinary triples. The present recurrence is an integer descent in the spirit of SMALL §4. [LIFT](../z122/LIFT.md) §§1–4 and its comparison with Liu I §9 concern repeated small **p-free** denominators, not this matching. These comparisons are local to the cited statements.
+[SIGNED_REFACTOR](../../SIGNED_REFACTOR.md) §5 already bounds each Type II p-fibre by **two**, even signed, and gives a factorization-free decoder; its bound for the graph on **triples** allows three-vertex stars. We exclude those stars even in the signed graph (§6). Its signed character theorem separates the sign sectors there. [WINDMILL](../../WINDMILL.md) §2.7 already proves Type I privacy. [Invol_topological](../../BRAINSTORM/invol_topological.md) Prop K's elementary uniqueness is for a **pair** of fixed denominators. The option matching in [FLOW](../z120/FLOW.md) §18.1 fixes a split `hv` at a given `q=4hv−1`, not just q. We use its orientation idea in §2. [SMALL](../z131/SMALL.md) §§1,4, [LAST](../z132/LAST.md) §§8–10 and [HINGE](../z132/HINGE.md) §6 study competitors at *unpaid* triples with restrictions on debt, credit or shape, not these pairs of ordinary triples. The present recurrence is an integer descent in the spirit of SMALL §4. [LIFT](../z122/LIFT.md) §§1–4 and its comparison with Liu I §9 concern repeated small **p-free** denominators, not this matching. These comparisons are local to the cited statements.
 
 |Screen|Where|
 |---|---|
@@ -149,7 +153,7 @@ Moreover, for `P≥Y≥2`, the total number, counted with multiplicity over prim
 
     ≪ P Y^(−2/3) log(2Y).                                        (12)
 
-Thus the number of **distinct p-multiples** on the Type II list equals twice its unordered count minus the number of unordered (10) hits minus `N(p)`. The first correction is at most `R(p)/2` in [FRONTIER](../../FRONTIER.md) §2.1, so at most `O_ε(p^(6801/21497+ε))` relative to the §3 cited z79 bound on R. The new estimate is the *smaller*, nonbase correction, not an upper bound on the full number of ES solutions.
+Thus the number of **distinct p-multiples** on the Type II list equals twice its unordered count minus the number of unordered (10) hits minus `N(p)`. The first correction is at most `R(p)/2` in [FRONTIER](../../FRONTIER.md) §2.1, so at most `O_ε(p^(6801/21497+ε))` relative to the z79 bound on R cited there in §3. The new estimate is the *smaller*, nonbase correction, not an upper bound on the full number of ES solutions.
 
 **Proof.** At index i, `S≥(16λ)^i` and `A≥4λ S`, by (6). In particular `n≥(16λ)^(i+1)−1`. For a double, `n<p` by §2. Thus `i≪log p`. For `i≥6` we have `λ≪p^(1/7)`; counting ordered factorizations harmonically gives `O(p^(1/7) log²(2p))` possibilities in total.
 
@@ -188,3 +192,68 @@ At `p=679249`, `a=b=1,i=2`, the states `(A,S,σ)` are `(4,1,−1),(68,16,+1),(12
 At 241 the static orientation `n=7,u=4` gives `x=69` via (2) (no 8 implication). At 409 the same `n,u` give `x=117`. At 2521 use `n=87,v=44`, so `F=11`, `E=44`; at 3361 use `n=99,v=20`, so `F=5`, `E=125`. These are orientation checks, not predictions on missing lines. No positive input to (4) is asserted at the composite 4545.
 
 The fixed-p exit still requires a genuine `D=0` or a hit in (4) at a moving n. In particular a prime with no Type II triple would automatically have an empty matching. The simplification controls reuse, not the first private denominator. I do not have a dichotomy forcing such a denominator from the failure at another choice of b,g.
+
+## 6. Signed extension: no three-vertex stars
+
+This section alone allows nonzero denominators of either sign. Keep p prime `1 mod 4`. Every signed Type II triple has a private p-multiple, and there are at most two unordered signed Type II triples per inverse label `[n]`. A repeated coordinate inside one triple counts as belonging to just that triple. There is **no** assertion of privacy for all signed Type I triples, and unlike [WINDSEMI](../z116/WINDSEMI.md) §13 the two triples of a signed inverse class need not share an actual p-multiple. E.g. at `p=17` both `x=4, (A,B)=(−20,−5)` and `x=4, (A,B)=(−3,12)` work and have label `{4,13}`.
+
+Take `x,pA,pB` as in §1. The equation gives `0<x≤p/2`, and (1)–(2) hold with signed E,F by identical algebra, so `p∤n m`; a signed Type I p-slot still has zero residue label. Call A centered if `|A|≤(p−1)/2`. At least one of A,B is centered: otherwise `|4−p/x|≤4/(p+1)`, impossible since at `x≤(p−1)/4` the gap is at least `4/(p−1)` and at `x≥(p+3)/4` at least `12/(p+3)`.
+
+For fixed A there is at most one centered partner B by `n m≡1 mod p`. There is also at most one noncentered partner. Indeed then
+
+    |F|=|n B−A|/p ≥ ((4|A|−1)(p+1)/2−|A|)/p > |A|,
+
+so `|E|<|A|` and `4E≡−p mod n` determines E uniquely. A noncentered slot is private, since it can have only centered partners.
+
+Suppose both slots of a triple are shared. They are centered, and at A the alternative partner must be noncentered, giving `e=E_alt` of absolute value `<C=|A|`. For the central triple `f=F` must also have `|f|<C`: otherwise `|E|≤C` and `E≡e mod n` force equality since `2C<|n|`. As in §3, with `M=|n|=4C+σ`, `σ=±1`, we have `e,f|C²`, `M|16ef−1`. This time `ef` may be negative. Put
+
+    Q=(C²−ef)/M,        d=C−4Q,        ef=(4d−σ)Q+d².
+
+Then `Q>0` is integral, `e,f|Q`, and `Q<C/2` by `|ef|≤(C−1)²`. We claim `|f|>2|d|`. For `d≥0` this follows immediately from the last identity and `|e|≤Q`. Otherwise write `h=−d=4Q−C`, so `0<h<2Q`. Hence
+
+    |f| ≥ |ef|/Q ≥ 4h−1−h²/Q > 2h−1.
+
+Thus `Q≥|f|≥2h`; substituting gives `|f|≥(7/2)h−1>2h`, as claimed. Consequently `A/F` is within strictly less than `1/2` of `4ℤ`, since `C=4Q+d`. At B the same argument applies with **the same F**. But `(A+B)/F=k≡3 mod 4` cannot lie at distance `<1` from `4ℤ`. This excludes two shared slots.
+
+At any inverse label there are at most two possible centered quotients, one per residue by the invertibility of 4 modulo p. With no triple joining centered quotients this gives the bound two immediately. If such a triple exists, it uses all available centered quotients (including a possible self-pair), and any additional triple must share one of its p-slots. Privacy and the two-partner bound again give at most two in total. The signed result does not transfer a signed input to positivity; §1's Jacobi obstruction concerns positive receivers only.
+
+## 7. Both p-slots are usually private: the order of the exceptions
+
+Return to positive unordered triples. For primes `P<p≤2P` in any fixed Mordell class modulo 840, let `T(p)` be the number of Type II triples, `J(p)` the number of repeated p-slots there, and
+
+    U(p)=2J(p)/T(p)   if T(p)>0,    U(p)=0 otherwise.
+
+By §2 this counts the proportion of Type II triples that **do not** have both p-slots private. It concerns these specific denominators only; the least denominator may still be shared. For `L=log P` and expectation over the specified primes,
+
+    E U(p) ≍ 1/L,      2 E J(p) / E T(p) ≍ 1/L,
+    J(p)=L^(2+o(1)),   U(p)=L^(−1+o(1))    in prime probability.   (13)
+
+In fact for each `w=w(P)→∞`, the probability of `1/(w L)≤U(p)≤w/L` tends to one. The first expectation in (13) has the same order **conditioned on `T>0`**. The second quantity in (13) is the proportion when sampling uniformly from all Type II solutions on all the primes in question instead of weighting every prime equally. None of these assertions uses a conjecture that Type II always exists. The lower bound on the frequency of sharing is from the base, not from the correction N. Compare [LOWER_TAIL](../z79/LOWER_TAIL.md) §§1–4 on bulk ★ atoms: here we only need the order on a small square box, but impose `4|endpoint`. We give the restricted moment argument to avoid transferring unrestricted conclusions to that subfamily.
+
+**Upper mean.** By (10), `J≤R/2+N`, and `E N≪1` by §4 (subtract two initial intervals, or bound by the mean through `2P` times a bounded factor). The bound `E R≪L²` follows already from [NONCRT_POINTWISE](../z84/NONCRT_POINTWISE.md) §8 and the size of `M₀`; alternatively here is a direct proof. In `p=4u v t−u−v`, `u v t≪P`, so the two smallest letters have product `≪P^(2/3)`. With t largest, use Brun–Titchmarsh on `p≡−u−v mod 4uv`; the sum of `1/φ(4uv)` over these u,v is `O(L²)` by `φ(ab)≥φ(a)φ(b)` and `Σ_{m≤H}1/φ(m)≪log(2H)`. With v largest use `p≡−u mod 4ut−1`, and symmetrically for u largest. Each dyadic box of u,t has bounded sum of `1/φ(4ut−1)`: on fixing the smaller-scale variable and summing the other of scale W, expand `j/φ(j)=Σ_{d|j} μ²(d)/φ(d)` at `j=4ut−1`. Each `d≪W²` costs `O(1+W/d)` values, so the sum of `j/φ(j)` is `O(W)`. Divide by the box product and sum the fixed variable. All periods are smaller than p for large P and any occupied class is reduced. Normalization by the prime count in the chosen AP costs a constant factor. This proves `E J≪L²`.
+
+**Lower count at almost all these primes.** Put `H=P^(1/20)`. Use the ordered rows
+
+    H<a,b≤H^1.1,      840|a,      n=16ab−1,      p≡−4a mod n.
+
+Here n is a unit at 840 and `n≤P^.12` for large P. By §3 these hits give distinct shared slots, not just distinct encodings. Let W be the sum of hit indicators with weights `φ(n)/n≤1`. Thus `W≤J`. For uniform CRT units conditioned on the given AP, its mean is `μ=Σ 1/n≍L²` by harmonic summation. We show `Var W=o(L⁴)`.
+
+For rows `i,j` write `d=gcd(n_i,n_j)`. Their contribution to the second moment is
+
+    φ(d) 1[a_i≡a_j mod d] / (n_i n_j).                            (14)
+
+Fix `Y≥2` and take `M=lcm(1,…,⌊Y⌋)` with all factors at 2,3,5,7 removed. Replace d in the numerator of (14) by `(d,M)`. The resulting total is the second moment of the conditional mean of W given the digits mod M: a single row has conditional expectation
+
+    φ(h) 1[p≡−4a mod h] / n,             h=(n,M).
+
+For fixed M its sum over rows is `(1+o(1))μ` uniformly on unit digits. Indeed the weights `1/n` are uniformly `(1+o(1))/(16ab)`, giving asymptotically uniform mass on pairs of residue classes of a,b modulo M by harmonic summation (the fixed factor 840 is coprime to M). Multiplying these two residues by a unit and its inverse leaves h unchanged and acts transitively on the unit digits p. Thus the main term is constant and equals the unconditional mean. This gives `(1+o(1))μ²` for the modified second moment.
+
+The modification is exact at `d≤Y`. For an upper bound add the **original** contributions at `d>Y`. The diagonal is `O(μ)`. For distinct rows compatibility implies also `b_i≡b_j mod d` since `16a_i b_i≡16a_j b_j≡1 mod d`; hence `d≤H^1.1` by a nonzero difference. Fix four dyads for the four coordinates. There are at most d possible common residue pairs `(a,b) mod d`. At `d≤H` a coordinate of scale Z costs `O(Z/d)` choices, hence after weighting by `d/(n_i n_j)` each d costs `O(1/d²)` in the box. At `H<d≤H^1.1` replace each coordinate cost by `O(H^.1 Z/d)`, so the total over these larger d is `O(H^−.6)`. Summing the `O(L⁴)` boxes and taking `P→∞` then `Y→∞` proves the variance claim.
+
+**Prime transfer.** The first two moments transfer with multiplicative normalization `1+o(1)` and additive error `O_A(L^−A)` for every fixed A. Indeed each row or compatible pair uses one reduced class modulo `840z` with z the period or the lcm, coprime to 840, `z≤P^.24`. The CRT probabilities are `1/φ(z)`; the normalization is PNT on the fixed AP. Multiplicity at z is bounded by
+
+    m_z=(Σ_{d|z} τ(d+1))².
+
+Use ordinary Bombieri–Vinogradov at arbitrary log saving for the maximal dyadic prime error `E(840z)` and Cauchy on `Σ m_z E(840z)`: the trivial `E(840z)≪P/z` suffices for the weighted square factor since `Σ_{z≤P^.24} m_z²/z≪L^C` for an absolute C. Indeed `m_z²≤τ(z)³ Σ_{d|z} τ(d+1)^4`; write `z=d j`, use submultiplicativity, and sum by Cauchy and the standard harmonic divisor moments at `d,d+1,j`. These follow for fixed powers from `τ(m)^k≤τ_{2^k}(m)` and harmonic summation. Incompatible pairs give zero on both measures. This proves the transfer and by Chebyshev `J≥W≫L²` with probability tending to one.
+
+**Conclusion.** [Elsholtz–Tao Thm 1.1](../../sources/lit2026/audit-elsholtz-tao-1107.1010.txt) gives `E T≪L³`, while [R_BELOW_619](../z80/R_BELOW_619.md) §4 (6) gives `T≫L³` off relative probability `O(L^−3)`. The fixed AP and the switch from ordered to unordered cost only constants. Hence `E T≍L³` and `E J≍L²`, giving the ratio of totals. For the mean of ratios, on that good set `U≪J/L³` and elsewhere `U≤1`, so `E U≪1/L`. On a positive proportion both `J≫L²` and `T≪L³` by the lower count and Markov with a sufficiently large constant, giving the other direction. Since `T=0` has probability `O(L^−3)`, conditioning as stated changes this mean by a factor `1+o(1)`. Letting the Markov thresholds grow proves the probability statements. All averaging in this section is over **input primes** or the comparison CRT law; none recovers a lower bound at an individual prime.
