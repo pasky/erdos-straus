@@ -8,7 +8,9 @@ Label: PROVED internally relative to Gauss reduction, Weil–Estermann, Erdős�
 
 Extension (§8): For the growing-length path of [STABLE](STABLE.md) §§1–4,8–9 at `6a5185798` with `a=.05` and `e_R≥L^−.005`, a further whole-debt drop reaches a minimum at `k∈(K,2K]` of scale `K·2^{−(1+o(1))L^.80}` over **all** `x/G≤X_R p^(10^−12)`; a separate opposite-coefficient companion has the same scale. Label: PROVED relative to those additional inputs, including STABLE's uniform mean-value argument and sieve, and Parseval. The intervening full-credit lifts are not minima.
 
-Scope: A strict move to an **exhibited** (§§1–4), or **coefficient-restricted minimizing** (§§5–8), lift at a new level at every sufficiently large hard prime p. A count of (level, gcd, debt) triples, not of distinct debts at the same scale. The progression is the new level's `k≡−p mod 4g`, **not** [SMOOTH](../z132/SMOOTH.md) (Q) or [QUADRATIC](../z132/QUADRATIC.md) (A)/(B). No payment, ES conclusion, effective onset or priority claim.
+Separate unrestricted result (§9): at `K=p^.8`, `K^{1−o(1)}` distinct levels have unrestricted minimum `k·2^{−(1+o(1))log p/(log log p)²}` and transfer an exhibited old prime debt to within an **absolute factor** of that minimum. Label: PROVED relative to Dirichlet GRH, dimension-one and -three sieves, Mertens, PNT, CRT, Hensel, reciprocity and the grouped-switch lemma §8.1. Not from an old minimum or an actual STABLE arrival.
+
+Scope: A strict move to an **exhibited** (§§1–4), **coefficient-restricted minimizing** (§§5–8) or **within a constant of minimizing** (§9) lift at a new level at every sufficiently large hard prime p. A count of (level, gcd, debt) triples, not of distinct debts at the same scale. The progression is the new level's `k≡−p mod 4g`, **not** [SMOOTH](../z132/SMOOTH.md) (Q) or [QUADRATIC](../z132/QUADRATIC.md) (A)/(B). No payment, ES conclusion, effective onset or priority claim.
 
 Review: none.
 
@@ -352,3 +354,70 @@ by counting the smaller factor through `√(2K/Q)`; the rounding `O(√(K/Q))` f
     ≪ 3^{n+1} [(K/(B Q)) L (Z_−/K) 2^{m+1} + K^.995],
 
 negligible in (19). Finally any I lift with `G≤P` and raw root u gives the II full-credit test `k|1+G (2u)²` already counted, proving the remaining raw-root assertion. This proves the theorem. ∎
+
+## 9. A different scale: **unrestricted** minima and a constant-factor transfer
+
+Here the input debt is no longer a minimum. This is separate from §8. The level is long enough to make one cofactor prime; this is what lets us count **all** rivals including the other orientation. Only the grouped-switch lemma of §8.1 is needed from the preceding join. In this application the scalar root-position observation is made first at a fixed divisor of the level, and the remaining number of positions per debt is bounded. This avoids applying any large-discriminant estimate.
+
+**Theorem.** Take `K=p^.8`, `m=⌊L/w²⌋`, and `Z_±=K 2^−m exp(±30m/√w)`. For all sufficiently large hard p there are `K^{1−o(1)}` distinct direct levels `K<k≤2K` with
+
+    Z_− < H(k) ≤ H_r(k) ≤ min(Z_+, C₀ H(k)),                          (20)
+
+where `H(k)` is the **unrestricted minimum**, `H_r(k)` is the minimum over both types subject only to credit divisible by the specified prime r, and `C₀` is absolute. Here `x=B r`, with B fixed across the levels, `B=L^{8+o(1)}`, `r≍p/B`. At one common starting level t these r are exact debts of exhibited Type II lifts of credit 1. Thus the credit requirement transfers the whole old debt, with a decrease by a power; the small incoming level t and **long** lifts at it are essential to this version. We do not show `H_r(k)=H(k)`. Both `H(k)` and `H_r(k)` take `K^{1−o(1)}` distinct values. In particular these are power-many genuine unrestricted minimum debts, individually very far above one even on levels supporting a strict credit step.
+
+### 9.1. Choice and arithmetic
+
+Let D be the product of the first n odd primes, for a sufficiently large **absolute constant** n chosen below. Choose a prime `ℓ∈(L⁸,2L⁸]` with `(p/ℓ)=−1`; set `B=ℓ D`. Choose a prime `t∈(L¹²,2L¹²]`, `t≡3 mod 4`, split for `−p`. Choose a root class `r≡a mod t` for `p+4r²≡0 mod t` with `4Ba−p` nonzero modulo t, possible by the opposite roots. Choose m primes q and a prime `q_*` in `(L³⁰,2L³⁰]`, with
+
+    q≡3 mod 4,       (p/q)=1,      (ℓ/q)=−1,      (s/q)=1   (s|D prime),
+    q_*≡1 mod 4,     (p/q_*)=−1,   (ℓ/q_*)=1,     (s/q_*)=1 (s|D prime).
+
+Let Q be their product. These supplies use the same Dirichlet GRH estimates as before, now choosing Q **after** B. Each nonempty product of the projected characters is nonprincipal by its separate ramified primes, including the character modulo 4. In the last dyad the fixed loss `2^{n+3}` is harmless against the power saving in L even with `log(pB)≪L`. We have `log Q=O(L/w)=o(L)`.
+
+Take r prime as above with
+
+    K<k=4Br−p≤2K,      Q|k,        N=k/Q rough through p^ζ,            (21)
+
+for a sufficiently small absolute `ζ>0`. Then the launch `G=1,u=r` at t has debt r and credit 1 except possibly when `r|(p+t)/4`, which removes at most one r by size. At k use (9), now writing the debt z. Since x is squarefree, exactly one of `G,d,e` contains r. At `q_*`, where B's letters are all square, the following are the only possibilities:
+
+* `r|G`: II, `k|e+d z²`, `de|B`, credit a multiple of r.
+* `r|d`: I, `k|4G e²+p² z²`, `Ge|B`, credit a multiple of r.
+* `r|e`: I, `k|1+4G d² z²`, `Gd|B`, credit a divisor of B.
+
+Indeed if `de|B` then I fails in (9); if `G|B` then II fails in the direct test. In the middle row use `4Gde≡p mod k` in `1+4G d² z²` and multiply by `4Ge²`. All three dividends are independent of r once the indicated small factors are specified. In the last row necessarily `ℓ|G` by the test at any q, hence `d|D`. Such a lift has a full-credit II companion with gcd G and debt `2d z` by the first row's equation (set its e to 1). Consequently **any** minimizing lift either credits r already or gives `H_r(k)≤2D H(k)`. Take `C₀=2D`.
+
+### 9.2. Supply and rank; constants when n is fixed
+
+The number in (21) is
+
+    ≫ K/(B Q t L²),                                                  (22)
+
+with an absolute constant for our fixed sufficiently small ζ, **independent of n** (the onset may depend on n). Indeed the prime r is in a unit class modulo `Q t` in an interval of length `K/(4B)` at height `≍p/B`. At a prime j not dividing `2B Q t` and `j≤p^ζ`, divisibility of N excludes one further unit class on r modulo j, of density `1/(j−1)`. At a prime j of Q it excludes one lift to `j²`, of density `1/j`; at `j|2B t` it is impossible. These exclusions multiply. For each squarefree sieve divisor through `p^.1`, use the GRH log-weighted prime count on the resulting unit progression modulo at most `Q t p^.1`, with error `O(√p L²)` at each endpoint (prime powers absorbed). The total error is negligible compared with the sieved main term. Use the dimension-one lower fundamental lemma with `.1/ζ` sufficiently large, and `∏_{3≤j≤p^ζ}(1−1/(j−1))≫1/L` over primes, then divide by the upper log weight. This gives (22).
+
+Now seek `g|B` of the form ℓ times a product of D-primes, with `−g` square at every prime of N; it already works at Q. At primes of N take the sign columns of the D-primes. Let ν be the vector of valuations of N modulo 2. If any `(s/p)=−1` for `s|D` prime, require full span. Otherwise require span `ν^⊥`. The latter requirement suffices since
+
+    (−ℓ/N)=(−ℓ/k)/(−ℓ/Q)=−(p/ℓ)=1.
+
+Here as before `(s/k)=(p/s)` for every odd prime s dividing x and `(−ℓ/Q)=1`; the same identity gives orthogonality of all the columns to ν in the second case. Thus on success a product as required exists by binary linear algebra.
+
+Failure gives a squarefree divisor `H>1` of N annihilating the columns, chosen different from the divisor corresponding to ν in the second case. In either case `H<N`: in the first case some `(s/N)=−1`. Thus `f=min(H,N/H)` lies in `(p^ζ,√(2K/Q)]`, with the signs `(s/f)` either all positive or prescribed by `(p/s)`. Split f into dyads and write `N=f z`. As in §6, after fixing f modulo 4, admissible classes of f modulo `4Bt` occupy a fraction `O(2^−n)` by reciprocity and CRT. The imposed progression
+
+    Q f z ≡ 4B a−p mod 4B t
+
+fixes z modulo `4Bt` since the right side is a unit. In each class pair both intervals have lengths at least `p^{ζ/2}` before restriction, with product `O(K/Q)`. Impose roughness of f,z and `(p+Qfz)/(4B)` through `p^{ζ/1000}`, skipping primes dividing `2B Q t`. This is necessary since the last integer is r. The dimension-three upper sieve costs at most
+
+    ≪_ζ L^−3 ∏_{s|D prime}(1−1/s)^−3 ≪_ζ L^−3 (log(2n))³.
+
+Indeed at the other primes the local density is `3/j−2/j²` as in §6. Use level `p^{ζ/10}`; counting even all pairs of classes for each test costs a summable power-small relative error by the two lengths, since `Bt=p^{o(1)}`. Mertens and the prime number theorem give the stated bound with constants independent of n; the extra product losses at `ℓ,t,Q` tend to one. The dimension bound is uniform by omitting local factors only where specified. Summing `O(L)` dyads, failure costs at most
+
+    O_ζ(2^−n (log(2n))³ K/(B Q t L²)).
+
+Choose n large enough once and for all to leave at least half the lower bound (22). The change from a full-rank requirement to a parity hyperplane when needed is why D can be **fixed** even as the least nonresidue grows.
+
+### 9.3. Position and multiplicity
+
+With `m=⌊L/w²⌋` the proof of §8.1 applies verbatim (`m≫w²`, `m L^−30=o(1)`, and `2^{O(m)}=p^{o(1)}`). For each g under consideration apply the switches to `1+g z²≡0 mod k`. Count failures in all `k≡−p mod 4B`, `Q|k`, with exact first powers at Q, by periods modulo `4B Q²` as in §8.4. The number over the at most `2^n` choices is `O(2^n K exp(−6m/√w)/(B Q))+p^{o(1)}`, negligible in (22) even before imposing the t class or primality. Hence we have a full-credit II lift of exact debt `≤Z_+` by the first row with `d=g,e=1`.
+
+For the lower bound use all three rows. There are `O_D(1)` small-factor choices. Each corresponding dividend has at most `2^{m+1}` root classes modulo Q by CRT. For `z≤Z_−` this gives at most `2^{m+1}(Z_−/Q+1)` integers z. Each fixes one positive dividend `≤p^5` and hence at most `2^{5/ζ}` rough divisors N, so at most that many k. Thus the deletion is negligible compared with (22), since `m/√w≫log(B t L²)` and `Q=p^{o(1)}`. The same bounded multiplicity per z proves the distinct-value assertions. This proves (20). ∎
+
+This last argument does **not** substitute for (14) at the small receiver of §8: there `log B` can exceed m and x/B is not forced prime. Nor does it start with the actual path of §8: there the preceding b is far smaller than r. A genuine tie between `H_r(k)` and `H(k)` is not proved in the last case.
