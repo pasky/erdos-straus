@@ -4,7 +4,7 @@
 
 Result: Reverse a residual split of `5p+1` and refit the **first** denominator there. A signed divisor test on the reversed credit pays the other orientation’s isolated debt three, without retaining any denominator of that isolated vertex. For arbitrarily large fixed screens and arbitrarily many simultaneous splits, on the affine prime populations in §3 the needed extra divisors occur on a relative-density-one subset under quantitative Dickson; one payment can also be imposed under qualitative Dickson (§2). The WILD tests at all price-five labels fail first.
 
-Extension (§§4–7): For a prime factor Q of the split retained in the paid direct denominator x, with debt three covered in the new credit, **Type I can do more than Type II**. Type II forces `m≥(80Q−7)/3`; Type I forces `Q≤(m+19)²/380−16/19` at `m≥5000`. Both bounds admit equality; at Type I equality, adding just `3Q` to the unpaid direct denominator pays from an unrestricted minimum. In particular this retains the factor Q and covers 3 with both integral slots changed. The new shift is not a reversed square lift. Conditional on Schinzel H this edge has infinitely many examples on the all-one branch with only `5p+1` active through price five and no NF1 payment at any of its negative labels.
+Extension (§§4–7): For a prime factor Q of the split retained in the paid direct denominator x, with debt three covered in the new credit, **Type I can do more than Type II**. Type II forces `m≥(80Q−7)/3`; Type I forces `Q≤(m+19)²/380−16/19` at `m≥5000`. Both bounds admit equality; at Type I equality with `B≥1000` in (12), adding just `3Q` to the unpaid direct denominator pays from an unrestricted minimum. In particular this retains the factor Q and covers 3 with both integral slots changed. The new shift is not a reversed square lift. Conditional on Schinzel H this edge has infinitely many examples on the all-one branch with only `5p+1` active through price five and no NF1 payment at any of its negative labels.
 
 Label: §1 PROVED elementary, using [z132 ISLAND](../z132/ISLAND.md) §§1–3 for the old minimum and isolation, [z127 WILD](../z127/WILD.md) §§2–2.1 for the comparison. §§2–3 CONDITIONAL on the specified affine prime-tuple inputs, plus Dirichlet, CRT, reciprocity, Mertens in fixed progressions and the standard Selberg upper-bound sieve. §§4–6 PROVED elementary (including reciprocity, examples checkable by trial division); §7 prime supply CONDITIONAL on Schinzel H and using CRT and the WILD comparison.
 
@@ -25,7 +25,7 @@ STATUS delta: none.
 |F3 composite controls|The split identity is algebraic; the signs, locks and supply concern primes only. `105,4545` are not in the progression.|
 |F4 restricted|No universal ★, Type A or single-field claim. `409` has the wrong residue mod 5, and `(5p+1)/6` at `2521,3361` is respectively `2101=11·191`, `2801` (prime by trial division); the extra credit test is not automatic. At `2521` neither split meets (9).|
 
-**Interface.** A fixed prime and one split first, then any qualifying divisors of the opposite credit; no averaging in this implication. Input and output have unrestricted minima at their respective levels. The middle reversed representation is a bookkeeping device, not a minimum. This evades [EIGHTH](../z132/EIGHTH.md) §1 and [HINGE](../z132/HINGE.md) §6 by releasing the second denominator and the old credit, not by solving the sharp retaining equation. B2 remains at the fixed-prime divisor test; it is controlled on the stated distribution family only. No near-square restriction on the algebra, no combining primes across levels, no thin-family-to-general inference. The polynomial condition (3) in [FIVE](../z132/FIVE.md) is not used.
+**Interface (§1).** A fixed prime and one split first, then any qualifying divisors of the opposite credit; no averaging in this implication. Under (1) and (3), input and output have unrestricted minima at their respective levels. The middle reversed representation is a bookkeeping device, not a minimum. This evades [EIGHTH](../z132/EIGHTH.md) §1 and [HINGE](../z132/HINGE.md) §6 by releasing the second denominator and the old credit, not by solving the sharp retaining equation. B2 remains at the fixed-prime divisor test; it is controlled on the stated distribution family only. No near-square restriction on the algebra, no combining primes across levels, no thin-family-to-general inference. The polynomial condition (3) in [FIVE](../z132/FIVE.md) is not used.
 
 ## 1. The transfer at one prime
 
@@ -221,7 +221,7 @@ The fixed-input opening in §§4–6 is the `Q|F` branch of (11). It changes typ
 
 ## 8. Simultaneous locks without a planted payment
 
-Now let **any** split be given at the prescribed prime as in §1, with Q prime and m squarefree. Suppose for integer `U≥3` that
+Now let **any** split be given at the prescribed prime as in §1, with Q prime and m squarefree. We do not assume (1). Suppose for integer `U≥3` that
 
     U²<m,       Q≥10⁵ m U⁶.                                          (15)
 
@@ -230,7 +230,7 @@ For **all but at most one** of the integers `y≤U`, `y>0`, `y≡±3 mod 10`, th
     G_y=(m+y²)/20,   x_y=6Q G_y,   k_y=(1+6Q y²)/5,
     F=G_y,    root=6Q y,    gcd=6Q,    quotient 5.                     (16)
 
-The formula is FIVE §1, and directness follows as in (2). The possible exception comes solely from Type I. In particular at the §6 split, for all sufficiently large B and every U satisfying (15) with `U≥5`, there is **no** exception, as the paid Type I level K has `n=114≤6U²` but `114/6=19` is not square. These assertions are about level minima, not graph isolation.
+The formula is FIVE §1, and directness follows as in (2). The possible exception comes solely from Type I. In particular at the §6 split **with m squarefree**, for all sufficiently large B and every U satisfying (15) with `U≥5`, there is **no** exception, as the paid Type I level K has `n=114≤6U²` but `114/6=19` is not square. These assertions are about level minima, not graph isolation.
 
 **Type I rigidity.** In fact among **all** direct `K=4QD−p=(1+nQ)/5` with `1≤n≤6U²`, there is at most one n supporting any Type I lift of debt `z≤U`. No divisibility by 3 required. Use `D=(6m+n)/20<.6m`, and `x=QD=F A V` as in §§5–6. The Type I relation is `tK=4F A² z²+1`. As there, for positive integers W,L,
 
@@ -301,7 +301,7 @@ Here Q is prime, m squarefree as in §8. Take `Q≥200m`.
 
     ≪ (m²/Q) m^{o(1)}.                                                (19)
 
-In particular §11's conclusion still holds for `Q≥m^(2+ε)/U` in place of `Q≥10m²`, as m grows. This includes §6 for `U` a fixed positive fraction of `√m` and small fixed ε; these are strict moves, not a way to enter (13) with the resulting debt.
+In particular §11's conclusion still holds for `Q≥m^(2+ε)/U` in place of `Q≥10m²`, as m grows. This includes §6 when m is squarefree, for `U` a fixed positive fraction of `√m` and small fixed ε; these are strict moves, not a way to enter (13) with the resulting debt.
 
 First rule out a cheaper Type II lift at (16). Repeat §8 with `z<y`, `n=6y²`. We have `k_y>nQ/5`, `D<.6m`, so `Q|F` is still impossible, `h≤2x_y y²/k_y<m`, and `Q|A` still forces `h=5V` as before. If `V=Qv`, write `5A z²=h+iQ` so `5v+i=nh`. Now `i≥0`; zero is the same forbidden equality as in §8. If positive, both i and v are `≤5D y²/Q` (use `A v≤D` and `A≥Q/(5z²)` for v). Thus `5v+i<6y²`, impossible.
 
