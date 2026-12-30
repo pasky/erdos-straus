@@ -6,7 +6,9 @@ Result: At the HUB arrivals a Type I payment covering the preceding debt can kee
 
 Result: Both exponents are sharp at the numerical scales of §§1–2, on **different** input families of genuine unrestricted old minima. This does not claim sharpness on the actual HUB support. The exact inverse test (§3) has one small unconditional example; the prime families (§4) are conditional.
 
-Label: PROVED elementary (§§1–3, application uses only the displayed parameter ranges in [HUB](../z132/HUB.md) §§1,5, not a population lower bound; §3 lock relative to [CHARGE](../z129/CHARGE.md) §3). §4 CONDITIONAL on Schinzel H, relative also to Hilbert irreducibility over the rationals, Hensel, CRT and §3.
+Result: Separately (§5) for a fresh full-credit Type I arrival, retaining its p-slot through to payment forces each side of its cofactor split to release large divisors in the indicated ranges. This uses the complementary divisor, not a sign criterion.
+
+Label: PROVED elementary (§§1–3,5, application uses only the displayed parameter ranges in [HUB](../z132/HUB.md) §§1,5, not a population lower bound; §3 lock relative to [CHARGE](../z129/CHARGE.md) §3). §4 CONDITIONAL on Schinzel H, relative also to Hilbert irreducibility over the rationals, Hensel, CRT and §3.
 
 Scope: At each prescribed prime `p≡1 (4)`, both types use the direct-level convention below. The switch can release old credit and replace every denominator. No bound on a switch with small overlap, no universal ES conclusion. No claim about the other, possibly nondirect, denominator of a Type I payment unless explicitly indicated. §4 engineers p from a payment, not a way of forcing the payment at a prescribed input.
 
@@ -142,3 +144,58 @@ Substitute `I=y(1+(4y−1)T)`: this is an invertible linear change over `ℚ(y)`
 * In (b) `11|y`, so i is an integral polynomial. At L take `y≡1 mod L²` and prescribe i modulo `L²` as a lift of 177 with `4F i²+1≡0 mod L²`. Indeed `44·177²+1≡0 mod 839`, the derivative is a unit, and T is free to prescribe i. Thus B is integral and `p≡−4I S≠0 mod L`. Since `y|F i²`, `A≡1/L mod y` (here `(y,L)=1`), giving `(v,y)=1` and `p≡−1/L mod y`, again as required.
 
 All divisibilities of polynomials here hold coefficientwise because the prescribed moduli divide M. Any other prime exceeds the degree of p and does not divide the leading coefficient (by the formulas, only primes dividing `2 M` can enter the leading coefficients). Hence no fixed prime divisor. Schinzel H supplies infinitely many positive t with p prime. This proves the claim. ∎
+
+## 5. After a successful switch, can the other orientation pay?
+
+This is a different question from §2. Suppose a **fresh** Type I recipient has already been found, say at a small q with full credit (`b=1` in (2)). Drop any assumptions on (1). We test payment after switching while keeping just the newly obtained p-slot, not a slot of the old II lift. No requirement about covering z or the previous debt. Put
+
+    X=(p+q)/4=F i,     a=i z²,      j=(p a+1)/q,      L=j+a,
+    D=X j=(pL+1)/4,    qL=1+4X a,   4/p=1/X+1/(pD)+z²/(F j).          (7)
+
+Assume `z²∤F`, i.e. genuinely unpaid since `(j,z)=1`. Any payment keeping `pD` has to be Type I: `L/D` has denominator prime to p, and if a p-multiple occurs in its two-unit split then both terms' denominators are p-multiples. This would give three such multiples, impossible. Thus by §1 we need the actual factorization
+
+    D=E r s,     r+s=c L.                                             (8)
+
+Both orientations matter: in the following per-factor bounds one is not free to put a large prime into whichever slot is preferred. The new direct denominator may change and (8) need not retain any displayed coefficient.
+
+**Three necessary tests, pointwise.**
+
+1. `4 q² F max(1,5F/z²)>p`.
+2. Put `H_u=X/(X,u)`, `J_u=j/(j,u)`. For **each** `u=r,s`,
+
+       H_u⁴ > p/(20 q a),         J_u⁴ > p a/q³.                       (9)
+
+3. `max(a H_E,4H_E²)≥L` and `J_E²>p a²/q³`.
+
+In particular if `p a≥q³`, no prime factor of j exceeds `j (q³/(p a))^(1/4)`: that prime would have to go in E,r or s. Mere compositeness of j is not enough: `p=577,q=3,X=145,F=29,i=5,z=7` gives `j=47122=2·23561` with the latter factor prime (trial division through 153), violating this condition since `p a>16 q³`. Similarly if `p≥20 q a`, no prime factor of X exceeds `X (20 q a/p)^(1/4)` (test 3 also rules it out in E since `L>p a/q` and `a≥4`). No assumptions on smoothness are made in deriving these tests.
+
+**Proof of 1.** Choose `r≤s`. Then `Y=E r c` is direct, `q′=4Y−p`, `q′L=1+4E r²`. Write `W=E c²≤Y²`. Competing for the same L gives
+
+    (q′ W z²−q F)(p+q)² = F(q′−q)[q(2p+q+q′)−4W],                  (10)
+    q′ W z² ≤ 5 q F.
+
+Indeed compare `4F q L=(p+q)² z²+4F` with `4W q′L=(p+q′)²+4W`, using `4W<p²`. In particular `4W≤20qF/(q′ z²)<qp` by `F<p/2`, `q′≥3`, `z≥2`, so the bracket is positive and `<4qp`. If `q′=q`, then `F=W z²`, excluded. Therefore the integer coefficient on the left has absolute value at least one, whence `p<4q F |q′−q|`. The second part of (10) gives 1.
+
+**Proof of 2.** Name the tested endpoint s (not necessarily larger). For the X overlap write `X=m H`, `s=m J` with `m=(s,X)`. Then `(H,J)=1`, `E r J=H j`, `J|j`. Reducing `4a X=q L−1` gives `L|4a H r−J`. Here `J≤j<L`, and equality to zero is impossible because `(j,a)=1`, `a>1`. Thus `4a H r−J=w L` for **positive** w. Eliminating r gives
+
+    (4a H²−w E J) j = E J(J+a w).
+
+Hence `w E J<4a H²` and `p a/q<j<(4a H²)²+4a² H²≤20 a² H⁴`, proving the first bound of (9).
+
+For the j overlap reset `m=(s,j)`, `j=m J`, `s=m H`. Then `E r H=X J`. Put `Δ=c J−H`; now `r=a c+m Δ`. If `Δ=0`, then `r=a c`, `s=j c`, forcing `a c²|X`, contrary to `z²∤F`. If `Δ>0`, use `q J r=q a H+(1+4X a)Δ` to obtain
+
+    r(q J²−4E H a Δ) = J(q a H+Δ).
+
+Thus `4E H a Δ<q J²`, and `r≥m Δ` implies `j≤J²(1+q a H/Δ)<q²J⁴` using `q≥3`. If `Δ<0`, then `a c>m`, so `c>p/(qJ)`. The denominator `Y=E r c=X J c/H` satisfies `Y<X`, so is direct in **this** orientation. Hence
+
+    j ≤ L−1 ≤ (4Y−p)L−1 = 4E r² < p²/c² < q²J².
+
+These inequalities imply the other bound in (9) in both cases.
+
+**Proof of 3.** Take `r≤s` again. Write `E=m K`, `X=m H`, `m=(E,X)`. Comparing `4a X≡−1≡4E r² mod L` gives `L|a H−K r²` by cancelling m, a unit since `m|D`. Equality `a H=K r²` would give `E r²=X a`, so `(4Y−p)L=q L`, impossible by 1's proof. Since `E r≤D/s≤2D/L<2X`, `K r²<4H²`. This proves the H bound. Now write `E=m K`, `j=m J`, `m=(E,j)`. Then `L|J−4K a r²` as `j≡−a mod L`. Again `J≤j<L` and `(J,a)=1`, so `4K a r²>L`. Thus
+
+    p a/q < L < 4K a r² < p² a/m² < q² J²/a,
+
+using `E r≤Y<p/2`. This proves 3. ∎
+
+**Significance.** At `q,z=p^(.05+o(1))` test 1 excludes rescue for `F≤p^(.5−ε)`, any fixed `ε>0`; (9) tests the two actual factors also when `F` is much larger. These are size and occurrence restrictions on the full-credit route, not a claim that one of them must fail. For example `p=409,q=95,X=126,F=126,i=1,z=6` gives `j=155,L=191,D=19530` and does pay at `(E,r,s,c)=(21,5,186,1)` (not the small-q regime). Even `z|X` would be necessary to cover z at the new credit while keeping `pD`, since `(z,j)=1` and that credit divides D. The estimates need no such coverage. They do not address abandoning `pD` or a first Type I lift already paid.
