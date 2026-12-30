@@ -2,17 +2,19 @@
 
 ## §0
 
-Result: For `F=p+V=mD`, V even and `p^o(1)`, `m≤p^(1/5−ε)`, a payment at **some** `p/4<x≤3p/4` divisible by D is possible iff some `m′|m` is `−1 mod 4V`. All such payments are II. Sections 1–3 classify **all** `p^o(1)`-debt lifts at `k=nD+c` with `n>0`, `|c|=p^o(1)` in this x range, including changes of type, coefficient and gcd. Section 4 gives a different Type I exit at `c=−1`: even an odd character trivial on p and **every** divisor of F can coexist with this exit, at unbounded hard primes with arbitrarily many prescribed split factors.
+Result: For `F=p+V=mD`, V even and `p^o(1)`, `m≤p^(1/5−ε)`, payment at **some** `p/4<x≤3p/4` divisible by D is possible iff some `m′|m` is `−1 mod 4V`, and all such payments are II.
 
 Label: PROVED elementary §§1–3 and §4's exit; the infinite examples in §4 also relative to Dirichlet, quadratic reciprocity, Bombieri–Vinogradov, the classical lower semilinear sieve, upper sieve and Mertens. Comparison with [CHARGE](../z129/CHARGE.md) §3, [GRAFT](../z133/GRAFT.md) §§1–3, [MICRO](../z131/MICRO.md) §5 and [FUSE](../z133/FUSE.md) §1; inverse calculations here are self-contained.
 
-Result/Label §5: CONDITIONAL on [FIBRE](FIBRE.md) `523e83d29` §§1–5 and its §0 inputs: the sparse join there needs only **one** sign divisor of size `≤p^(1/5−ε)` besides its 100λ small primes, with no restriction that its prime factors be small. The sign divisor can use the small primes too. The heights of the varying products, not the fixed multiplier, enter the collision cost. Sibling link resolves on integration.
+Label §5: CONDITIONAL on [FIBRE](FIBRE.md) §§1–5 and all their §0 inputs (base `523e83d29`, terminal correction and review history below): the sparse join at `λ=t²` needs only **one** sign divisor of size `≤p^(1/5−ε)` besides its 100λ small primes; the divisor may use those primes too. This widens the sign budget, not the scope of the bank supply. Even ignoring the sign, either bank hypothesis holds on at most a fraction `≪_C (log x)^{−C}` of hard primes up to x for each fixed C, by FIBRE §6 at `83faf7972` (its necessary small-prime condition still applies here). Sibling links resolve on integration.
 
-Scope: At each sufficiently large prescribed hard p, including near squares; ε positive and fixed. Prime supply in the examples chooses p **last**, not an assertion about FUSE's incidence weights. Neither a payment nor even a sign at a prescribed bank is forced. No effective onset, priority claim or ES conclusion.
+Scope: At each sufficiently large prescribed hard p, including near squares; ε positive and fixed. Section 1 classifies all `p^o(1)`-debt lifts at `k=nD+c` with `n>0`, `|c|=p^o(1)` in this x range; §§2–3 specialize to `c=V` and `c=0`. Section 4's Type I examples at `c=−1` choose p **last** and say nothing about FUSE's incidence weights. Neither a payment nor even a sign at a prescribed bank is forced. No effective onset, priority claim or ES conclusion.
 
-Review: none.
+Review: [Internal hostile cross-lab Opus](../../data/z134/xreview/REVIEW_OPPOSITE_OPUS.md), `9b5e26500` on `930a83fe9` (including `e54d40eb2`), ACCEPT-WITH-FIXES. Checked §§1–4 by hand including the guard, signs, companion criterion and sieve structure; §5's interface to FIBRE `523e83d29`, not the imported proofs. Replayed 104,220 guarded inverse cases, four shared-prime minima, the §4 example and the `r=71` residue construction. No independent verification of the standard sieve inputs or book citation, numerical δ constants, asymptotic uniformity beyond the guard or §3's donor-switch commentary. Post-review edits not independently re-audited.
 
-Triage: BARRIER-SCOPED (affine levels); NULL for forcing.
+Dependency review: FIBRE `523e83d29` was unreviewed at the OPPOSITE review. [Separate Opus review](../../data/z134/xreview/REVIEW_FIBRE_OPUS.md) `30e6ee790` on `5cb0554ea` (including `523e83d29`), ACCEPT-WITH-FIXES, checked the PINCH interface, deletions, pool, Kneser and locks, not the inherited analytic inputs. Compared the imported passages through `83faf7972` below; its thinness proof and other post-review edits were not independently re-audited.
+
+Triage: BARRIER-SCOPED (§§1–3); METHOD-CX (§4: an all-factor quadratic veto on F does not block payment at `c=−1`); NULL (§5).
 
 STATUS delta: none.
 
@@ -37,7 +39,7 @@ Payment is exactly the existence of debt one: in reverse write the last denomina
 
     m′|m,        m′≡−1 mod 4V                                         (2)
 
-for some positive m′. In fact exactly the possible x are `x=(m′+1)(F/m′)/4` with (2); `k=V+F/m′<p` there, and I cannot pay there. In particular this covers either non-p slot of a Type I solution **when in the stated x range**. It does not impose that range on both slots.
+for some positive m′. In fact exactly the possible x are `x=(m′+1)(F/m′)/4` with (2); `k=V+F/m′<p` there, and I cannot pay there. In particular this covers either non-p slot of a Type I solution **when in the stated x range**. It does not impose that range on both slots. Sufficiency here and in §3's `c=0` test uses the classical Elsholtz–Tao Type II parametrization (2013, Prop. 2.7; see [MICRO](../z131/MICRO.md) §5). The point of the inverse is **exclusivity** under the size guard.
 
 **General inverse.** Allow instead `k=nD+c` with integral `n>0`, `|c|=p^o(1)` (zero allowed). First divide m and n by `gcd(m,n)` and multiply D by the same gcd; in the rest of the inverse use the resulting notation, so `(m,n)=1`. Put
 
@@ -106,7 +108,7 @@ this is exactly GRAFT's donor shape at `k=V+(F/m*) y₀²`, not a new sign-free 
 
 ## 3. Opposite targets: sign versus payment
 
-At `c=0` and `V=4g t₀²`, g squarefree, write `b=4g t₀`. By (5) at debt one, II requires `n=1` and `V/4|x²`, i.e. `b|4x`. The latter equivalence follows prime by prime, using squarefreeness of g. Since `4x=(m+1)D−V` and `(D,b)=1`, this is `b|m+1`. Conversely it suffices with `n=1`: take `G=g,u=t₀`. Type I requires `V|x` so adds nothing to existence here. This is the [FUSE](../z133/FUSE.md) §1 orientation `k=F/m`. The other orientation `k=m` for **small m** is not a large-cofactor level: `m≡−p mod b` suffices at that k by the same lift, but no converse for all lifts there is claimed. In the full divisor set the two target tests are equivalent by complementation (`F≡p mod b`), not necessarily on a small sublist.
+At `c=0` and `V=4g t₀²`, g squarefree, write `b=4g t₀`. By (5) at debt one, II requires `n=1` and `V/4|x²`, i.e. `b|4x`. The latter equivalence follows prime by prime, using squarefreeness of g. Since `4x=(m+1)D−V` and `(D,b)=1`, this is `b|m+1`. Conversely it suffices with `n=1`: take `G=g,u=t₀`. Type I requires `V|x` so adds nothing to existence here. This is the [MICRO](../z131/MICRO.md) §5 / [FUSE](../z133/FUSE.md) §1 orientation `k=F/m`: `m≡−1 mod b` suffices here, whereas retaining the large cofactor in x in (2) requires the stronger `m′≡−1 mod 4V`. The other orientation `k=m` for **small m** is not a large-cofactor level: `m≡−p mod b` suffices at that k by the same lift, but no converse for all lifts there is claimed. In the full divisor set the two target tests are equivalent by complementation (`F≡p mod b`), not necessarily on a small sublist.
 
 For `V` even, `A₀=4V`, denote by `[z]` the residue mod 8 and all Legendre signs on odd primes of V, viewed as a binary vector on units (`8|A₀`). Its kernel consists of the unit squares mod `A₀` by Hensel at odd primes and the dyadic square criterion. All prime factors of F are units here. For any list of distinct prime factors, including every affordable prime if desired, **both** sign tests `−1` and `−p` fail on subset products iff one quadratic character χ modulo `A₀` has
 
@@ -128,7 +130,7 @@ with A,a positive. Indeed `A|V+1` in (4), and `4x=A[(an−1)D−a]`. Conversely 
 
     x,       p G n m,      G A m.
 
-For this implication no asymptotic size restriction is needed if k is in range. The shift price `hv` is `mA`, the lift price `Gu=x/A`; the latter can be very large. In fact at `m=nV−A`, `Aa=V+1`, the last condition of (11) is equivalent to
+This sufficiency direction is the standard Type I identity (1); no asymptotic size restriction is needed if k is in range. The shift price `hv` is `mA`, the lift price `Gu=x/A`; the latter can be very large. In fact at `m=nV−A`, `Aa=V+1`, the last condition of (11) is equivalent to
 
     n|p−1,        (p−1)/n ≡ a mod 4.                                 (11a)
 
@@ -146,7 +148,7 @@ Prescribe `D≡−a/(1−an) mod 4n`, a unit class, so that (11) holds. Then `p=
 
 Refine the D class to a unit class mod W, where W is a multiple of `4n` containing all primes of `mV`; retain `mD−V` a unit there. At new primes of `mV` every unit D works since `(m,V)=1`. Count `N<D≤2N` in this progression with p prime. For bad primes l, i.e. `(l/r)=−1`, outside W, the density for `l|D` is `1/(l−1)`: it adds a single reduced prime class at l to the base class mod `mW` for p. This multiplies at squarefree indices. Use the lower semilinear sieve through `z=N^(.5−δ)` at level `N^(.5−δ/2)` for fixed small `δ>0`. The needed sum of absolute remainders is `≪_C N/(log N)^C` for every fixed C by Bombieri–Vinogradov, since the base modulus is fixed and the progression for p exactly enforces integrality and the class of D. The half-dimension product bound follows by Mertens in fixed progressions (with `1+O(1/log u)` relative error on intervals starting at u); the lower function at `1<s=(.5−δ/2)/(.5−δ)<2` is `2√(exp(γ)/(πs)) asinh√(s−1)` (Friedlander–Iwaniec, *Opera de Cribro*, Thm 11.13, as in [G11_OMEGA2](../z83/G11_OMEGA2.md) §7). Hence at least `≫√δ N/(log N)^(3/2)` remain, with constant independent of small fixed δ once N is sufficiently large in terms of δ.
 
-Any bad prime remaining must occur among exactly two bad factors counted with multiplicity, since D has positive sign and `z³>2N`. Write `D=e l l′`, `e≤2N^(2δ)` with only good prime factors, `z≤l≤2N^(.5+δ)` and `l′≥z`. For fixed e,l count l′ with both l′ and `m e l l′−V` prime by the elementary upper sieve, dropping the progression and both sign restrictions on l,l′. Since `(e l,V)=1` on our original set, these two linear forms have two forbidden classes at primes outside `2mVe l` and at least one elsewhere. Thus the count is
+Any bad prime remaining must occur among exactly two bad factors counted with multiplicity, since D has positive sign and `z³>2N`. Write `D=e l l′`, `e≤2N^(2δ)` with only good prime factors, `z≤l≤l′`, hence `l≤√(2N/e)`. The upper count includes `l=l′`. For fixed e,l count l′ with both l′ and `m e l l′−V` prime by the elementary upper sieve, dropping the progression and both sign restrictions on l,l′. Since `(e l,V)=1` on our original set, these two linear forms have two forbidden classes at primes outside `2mVe l` and at least one elsewhere. Thus the count is
 
     ≪ N/(e l log² N) · ∏_{s|e, s prime}(1+C₀/s)
 
@@ -156,7 +158,7 @@ for absolute `C₀` sufficiently large. Indeed the interval length is `N/(e l)�
 
 ## 5. Widening the FIBRE donor: one affordable sign, not an affordable basis
 
-Use exactly [FIBRE](FIBRE.md) `523e83d29` (the dependency pin throughout this section). The two banks may coincide but are not multiplied together at one level. The proof uses its §§2–4 analytic estimates, not the §5 donor lock at a larger height. All statements here are conditional on that note's inputs including PINCH and CHARGE, Dirichlet GRH and §4's adapted [BACKBANK](../z133/BACKBANK.md) §10 using Kummer, Dedekind ERH and the uniform Hecke explicit formula of [KIT](../z132/KIT.md) §7.2. No Hughes input given the banks.
+Use [FIBRE](FIBRE.md) `523e83d29` at its original `λ=t²` and deletion allowance, with the **corrected optional terminal bound** from `5cb0554ea` as clarified at `83faf7972`. The later wider λ range and stronger incidence estimates are not needed: the §2 deletion bounds still suffice, the §§3–4 prime scale U here is the renamed `W₀` there, and the ordinary terminal calculation is unchanged. The two banks may coincide but are not multiplied together at one level. We use FIBRE §§2–4, not its §5 donor lock at a larger height. The join is conditional on all applicable §0 inputs there including PINCH (also §3.1 for the diffuse case), CHARGE, DIRECT §1, Dirichlet GRH, the prime-character estimate, reciprocity, CRT and §4's adapted [BACKBANK](../z133/BACKBANK.md) §10 using Kummer, Dedekind ERH, the uniform Hecke explicit formula of [KIT](../z132/KIT.md) §7.2 and Kneser. No Hughes input given the banks.
 
 ### Statement
 
@@ -179,7 +181,7 @@ For **all** B in Ω off `o(|Ω|/log λ)` exceptions, there is a squarefree divis
     Y^.79 < y < Y^.81,     Y³ < m ≤ m₀ exp(O(t³)) ≤ p^(1/5−ε/2),
     m≡−y² mod A₀B,           (y,A₀B)=1,                               (13)
 
-and a terminal odd subset S with `M=P∏_{q∈S}q≡−1 mod y`. At `k=V+(F/m)y²` the unrestricted minimum y has a lift crediting B, and at a new level the unrestricted minimum b has a lift crediting y. Thus in PINCH §3.1's diffuse case (`I(B)≤114` on its good set), this appends two strict whole moves to the **actual** first arrows at `≫|Ω|/log λ` distinct B, giving `D₁→B→y→b`. This does not impose any sign on the terminal bank. With FIBRE §5's **additional** GRAFT terminal assumptions including its strengthened count `I_b≥t^465` and GRAFT (4), its optional terminal switch remains available in place of b.
+and a terminal odd subset S with `M=P∏_{q∈S}q≡−1 mod y`. At `k=V+(F/m)y²` the unrestricted minimum y has a lift crediting B, and at a new level the unrestricted minimum b has a lift crediting y. Thus in PINCH §3.1's diffuse case (`I(B)≤114` on its good set), this appends two strict whole moves to the **actual** first arrows at `≫|Ω|/log λ` distinct B, giving `D₁→B→y→b`. This does not impose any sign on the terminal bank. With FIBRE §5's **additional** GRAFT terminal assumptions including `I_b≥t^465` and GRAFT §3 (4), its optional terminal switch remains available in place of b. If using the GRAFT incidence result, the count is required **after** removing its absolute μ-exception, not merely on a possibly rare tier before deletion.
 
 ### Proof
 
@@ -201,11 +203,11 @@ FIBRE §3 now applies verbatim with `A=A₀`, root ρ and (14). More explicitly 
 
 This implies an actual (13); the size follows from the unchanged pool. FIBRE §4 covers the whole pool by the terminal bank with probability `1−o(1)`, using fibres in the **separate** terminal alphabet, hence the events intersect. Its assumptions depend on the terminal data and the pool, not on C or the donor height. In particular one may use the same prime at different levels, never twice in one subset.
 
-Finally set `D=F/m`, `G=(m+y²)/(4V)`, `x=GDV`, `d=D`, `v=V`, `u=D y`. Here `k=4x−p=V+D y²`, `p^(4/5+ε/2)≤k<p` by (13) for large p, `k≡3 mod 4`, and `k=v+d y²`. The credit GD is divisible by B by (13); the gcd is d. The last assertion of §2 on squarefree original m applies with ε/2, proving **unrestricted** minimality even if y shares a factor with m. This is where the upper height `1/5−ε` is paid. For the terminal choice M, `H=(M+1)/4` is divisible by g and y: odd products preserve the q-class mod `4g` since its square is 1. Then FIBRE §5's unchanged terminal level `(p+4H²b²/g)/M` has the claimed credit H and minimum b (one may first thin the bank to `log #bank=o(t)`). Under its optional hypotheses use the padding, terminal tag choice and terminal lift in that section instead: they require only that this same pool be covered and `y|H`, not any extra bound on the donor m. This proves §5. ∎
+Finally set `D=F/m`, `G=(m+y²)/(4V)`, `x=GDV`, `d=D`, `v=V`, `u=D y`. Here `k=4x−p=V+D y²`, `p^(4/5+ε/2)≤k<p` by (13) for large p, `k≡3 mod 4`, and `k=v+d y²`. The credit GD is divisible by B by (13); the gcd is d. The last assertion of §2 on squarefree original m applies with ε/2, proving **unrestricted** minimality even if y shares a factor with m. This is where the upper height `1/5−ε` is paid. For the terminal choice M, `H=(M+1)/4` is divisible by g and y: odd products preserve the q-class mod `4g` since its square is 1. Then FIBRE §5's unchanged terminal level `(p+4H²b²/g)/M` has the claimed credit H and minimum b (one may first thin the bank to `log #bank=o(t)`). Under its optional hypotheses use the padding, terminal tag choice and terminal lift in that section instead: they require only that this same pool be covered and `y|H`, not any extra bound on the donor m. Use `t³<log M<t^466` from the padding and block count, **not** the base pin's `t^100` upper bound. This still gives `log M=o(L)`, so the optional terminal level and lock have the sizes checked in FIBRE §5 at `83faf7972`. This proves §5. ∎
 
 ## 6. Gap and screens
 
-The class in (2) is stronger than the negative class mod b when `V=b²/(4g)`. The latter can pay at a different x. Equation (11) bypasses even the all-factor veto, but one would have to find a divisor m for which the **same** D passes the second congruence, not just derive a new sign. No positive lower bound for such a divisor on the **actual** FUSE law, including its extreme tier, is proved. Section 5 buys a larger sign budget; even presence of one good bank there is not proved. None of the per-B exceptional counts is an assertion on a rare tier conditioned after sampling, and no payment at debt one is extracted from the size of the unpaid population.
+The class in (2) is stronger than the negative class mod b when `V=b²/(4g)`. The latter can pay at a different x. Equation (11) bypasses even the all-factor veto, but one would have to find a divisor m for which the **same** D passes the second congruence, not just derive a new sign. No positive lower bound for such a divisor on the **actual** FUSE law, including its extreme tier, is proved. Section 5 buys a larger sign budget; a good bank is not supplied at an arbitrary prescribed prime (compare FIBRE §6's engineered family and thinness result). None of the per-B exceptional counts is an assertion on a rare tier conditioned after sampling, and no payment at debt one is extracted from the size of the unpaid population.
 
 * F1: the inverse alone is an exclusion, not positivity. In §4 a prime `q≡7 mod 8` dividing `p+(2t₀)²` and prime to `2t₀` cannot occur at a unit odd square. The PINCH first launch in §5 also needs a `3 mod 4` split prime for `−p`.
 * F2: the literal 4 in (1), (3), (11), (13) and in the terminal parity is used; no extra evenness prescription or result for 8/131 or 8/241.
