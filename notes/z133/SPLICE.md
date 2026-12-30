@@ -2,15 +2,25 @@
 
 ## §0
 
-Result: Given one KIT bank at `X=(log p)^1000`, a second, highly repeated arrival at `B≍X²` needs only a **quadratic** test on its own prime factors to give two strict whole-debt decreases among unrestricted minima ending at the KIT debt b. Failure has a single squarefree witness `d|B` on which **every** repeated prime has one prescribed adverse sign. At almost all incidences both d and B/d must be large. A bounded-length version keeps all three debts polylogarithmic (§§1,4).
+Result: Given one KIT bank at `X=L^1000`, `L=log p`, a source (1) at `B≍X²` with `I≥10⁶+ω(B)+2` primes `q′≡7 mod 8` and **no** squarefree veto (2) gives two strict whole-debt decreases among unrestricted minima ending at the KIT debt b. A bounded-length version keeps all three debts polylogarithmic (§§1,4). The modified TENSOR law of §5 uses one dyad `(32X²/P₀,64X²/P₀]` with `P₀=L^o(1)` the product of J tags `3 mod 8`. Under the failure hypothesis of the §5 Join, outside μ-mass `o(1)` after tag choice there is a single veto `d|B` against **every** incident q′, with `d>exp(.01J)` and `B/d>exp(.5J)` (both thresholds `L^o(1)`).
 
-Extension (§7): At extreme concentration, one odd quadratic character must be trivial on **all actual prime divisors through a rank-dependent cutoff** of `B²+4pg′`. The simultaneous restriction reaches the subcritical progression law of [SOLID](SOLID.md) §§1–5 (`9be5d09a5`), relative additionally to that note's inputs. Not a contradiction to its class-balance conclusion.
+Extension (§7): Under the respective chain failures one odd quadratic character must be trivial on **all actual prime divisors through the indicated cutoff** of `B²+4pg′`. Row 2 permits an opening debt up to `p^.12`, not a polylogarithmic bound. Section 7.2 uses a **modified** SOLID law: `D_SOL=8J` in SOLID notation, low and high classes 7 and 1 mod 8 respectively, `J₀` tags chosen as in §5. No contradiction to its class-balance conclusion.
 
-Label: CONDITIONAL on [BACKBANK](BACKBANK.md) §§9–11 (`d3012fea6`, including Dedekind ERH and its uniform Hecke input); [DIRECT](DIRECT.md) §7 (`daa9aac62`) and [TENSOR](TENSOR.md) §§8–9 (`f0cc18dc8`) with their §0 inputs for the joined alternative in §5. Also [KIT](../z132/KIT.md) §2 and [CUT](../z132/CUT.md) §§1–2 launch arguments, [CHARGE](../z129/CHARGE.md) §3, Dirichlet GRH and its ordinary prime-character estimate as there, CRT, Hensel, fixed-AP PNT, reciprocity, Erdős–Turán, the dimension-one lower linear sieve, Gram bounds and elementary linear algebra. External GRH checks as reported in KIT; deductions not formalized. Given the destination, no Hughes input; the separate diffuse outcome in KIT §1 needs its §0 inputs, including adaptations of Hughes. Sibling links resolve on integration.
+Labels and inputs:
+
+* PROVED, elementary: §3 and the §2 algebra and locks given (4)–(6) with the stated sizes and coprimalities (CRT, Hensel, reciprocity, binary linear algebra, [CHARGE](../z129/CHARGE.md) §3 at both ends); §4 given §§2–3.
+* CONDITIONAL, §§1–2 assembly and §7.1: on the §1 source hypotheses as applicable, one [KIT](../z132/KIT.md) §1 bank, the Dirichlet GRH prime-character estimate for (5), and [BACKBANK](BACKBANK.md) §§9–11 (`d3012fea6`) with its inputs. The even modulus 4at requires its unsifted law, including Dedekind ERH and KIT §7.2’s uniform primitive Hecke explicit-formula input. The [SEED](SEED.md) §1 use 2 destination (`495db1976`) enters §7 only **if given**.
+* CONDITIONAL, §5: additionally on [DIRECT](DIRECT.md) §7 (`daa9aac62`) and [TENSOR](TENSOR.md) §9 (`f0cc18dc8`) with their §0 inputs; (9)–(10) use sketch-level adaptations of TENSOR §8, KIT §2 and DIRECT §6.2, not full reproofs for the mod-8 and even-J changes. Includes [CUT](../z132/CUT.md) §§1–2 launch arguments, Dirichlet GRH, fixed-AP PNT, Erdős–Turán, the dimension-one lower linear sieve, CRT and Gram bounds.
+* CONDITIONAL, §7.2: on §7.1 and the tag argument of §5, Markov and the sketched adaptation of [SOLID](SOLID.md) §§1–5 (`9be5d09a5`) with its §0 inputs, including TENSOR §§3,7–8 (Kummer theory and the primitive Hecke explicit formula), Mertens, PNT and Bonferroni.
+
+External GRH checks as reported in KIT; deductions not formalized. Given the destination, no Hughes input; the separate diffuse outcome in KIT §1 needs its §0 inputs, including adaptations of Hughes. Sibling links resolve on integration.
 
 Scope: At each sufficiently large prescribed hard prime, for a modified earlier law, not for arbitrary given debts. Two separate products, **never** a product of factors from different shifts. The new middle debt y replaces B, and the original incoming denominators are not retained. No proof that even one repeated arrival passes the sign test; neither payment nor ES. No effective onset or priority claim.
 
-Review: none.
+Review: Internal cross-lab Opus, both ACCEPT-WITH-FIXES. Post-review edits not separately audited.
+
+* [A](../../data/z133/xreview/REVIEW_SPLICE_OPUS.md) `6821a4cdf` on `b953b0e10`: §§1–4, §5 tag deletion exponents and Join, BACKBANK, DIRECT/TENSOR and CHARGE interfaces. Toy replays of the launch, middle identities and minima, and veto duality. Not (9)–(10)’s supply adaptations or the inherited proofs.
+* [B](../../data/z133/xreview/REVIEW_SPLICE_OPUSB.md) `106684116` on `c796700b4`: §7 extension, including the widened sizes, locks, duality, pool deletion, SEED interface and progression deletions. Toy replays of the character identity, duality and lift identities, not minimality. Plausibility check only of the SOLID class changes, not a reproof of its estimates or the inherited analytic inputs.
 
 Triage: NULL (conditional splice and remaining sign obstruction).
 
@@ -56,7 +66,7 @@ More precisely the absent veto is **equivalent** to availability of a product
 
 Here E and S are subsets of the indicated actual primes. Every (4) gives (3) and `G≤L^{2002(|S|+1)}`. In particular **tag rank alone** suffices at bounded length: if there is no squarefree `1<d|B` with `(d/r)` constant, take any `K+1` primes q′, and all three debts in (3) are polylogarithmic. Section 4 gives a different bounded-length test on the full Q.
 
-This change of target is important. A divisor `m|B²+4pg′` is **not** being asked to hit `−1 mod B`. Even a positive solution to (4) is not a payment; it buys freedom to choose y from a reduced progression before spending the other bank. Compare [RESONANCE](RESONANCE.md) §4 (`49e340ed9`), independently using the free h,v shift at activated prices `hv≡1 mod 4`, and [FORCE](../z132/FORCE.md) §1. Here h is even and the normalized price is a multiple of four. The lock below avoids the `D≡2 mod 4` test of RESONANCE.
+This change of target is important. A divisor `m|B²+4pg′` is **not** being asked to hit `−1 mod B`. Even a positive solution to (4) is not a payment; it buys freedom to choose y from a reduced progression before spending the other bank. Compare [RESONANCE](RESONANCE.md) §4 (`49e340ed9`), independently using the free h,v shift at activated prices `hv≡1 mod 4`, and [FORCE](../z132/FORCE.md) §1. Here h is even and the normalized price is a multiple of four. The middle lock is the same argument as RESONANCE §4, excluding zero by `(D,v)=1` and `v>1` instead of `D≡2 mod 4`.
 
 ## 2. Transfer from one long square-class hit
 
@@ -86,7 +96,7 @@ Thus `t|p+4G²`, `g|H`, `y|H` (y odd), and `y²=o(m)`, `G≫m/L^4001`. The three
 
 For the first one `t x₀=p(t+1)/4+G²`, so `D₀=(G,x₀)=(G,(t+1)/4)≤(t+1)/4`. This gives `G/D₀>y`, since `1900K>355000000+4011`. At the last one odd-subset parity gives `M≡−1 mod 4g`; `4H≡1 mod M` and `M|b²+4pg` give integrality. We have `x₁=H V`, `M V=p+(H/g)b²`, `(V,b)=1`. At both ends `k_i=p^{1−o(1)}` are direct and `3 mod 4`, with `x_i/k_i`, the coefficient times the square of the root and the indicated debts all `p^o(1)` (in particular `log M=O(nl)=o(L)`). Thus the two strict size tests of CHARGE §3 hold with squarefree coefficients, and these are unrestricted minima.
 
-For the middle lift, `x=G D v`, `m k=p y²+4G v²`, so `k=p^{1−o(1)}` and `0<k<p`, `k≡3 mod 4`. Indeed `y²=o(m)` and `G v²=p^o(1)`. Since `(y,v)=1` the gcd is D. Multiply `v+D y²≡0 mod k` by `4G D` and use `4x≡p` for the required congruence. This verifies all credits and debts in (3).
+For the middle lift, `x=G D v`, `m k=p y²+4G v²`, so `k=p^{1−o(1)}` and `0<k<p`, `k≡3 mod 4`. Indeed `y²=o(m)` and `G v²=p^o(1)`. Since y is a unit modulo 4a and `v|a`, we have `(y,v)=1`, so the gcd is D. Multiply `v+D y²≡0 mod k` by `4G D` and use `4x≡p` for the required congruence. This verifies all credits and debts in (3).
 
 **Middle lock.** Write `J₁=Gv²`. Then `(y,J₁)=1` by the formula for G and `(y,mv)=1`. For any competitor of debt `z₁≤y` write `x=F c V₁`, coefficient F, gcd c, root `c z₁`. Since `k|V₁+p^δ c z₁²`, `δ=0,1` in II,I respectively (multiply the lift test by `V₁`), we have
 
@@ -114,7 +124,7 @@ Suppose additionally `I≥2^{ω(B)+1}+K`. This holds throughout `I≥L^η` for *
 
     G ≤ L^{2002(K+f+1)},
 
-then **every** nonempty sublist of at most f primes from Q has a veto (2) on that sublist, possibly a different d on each. Indeed lack of a veto on the sublist gives a solution of (8) there of length at most f. Outside that solution there are at most `2^{ω(B)}` different `u_{q′}`, hence at least `K/2` disjoint pairs of equal value for large p. Adjoin that many pairs to the solution for (4), preserving parity and the image in W, and adjust the even tags as before. The upper bound `K+f` here replaces `K+ω(B)+1` if necessary, with identical size estimates in §2. This would give (3).
+then **every** nonempty sublist of at most f primes from Q has a veto (2) on that sublist, possibly a different d on each. Indeed lack of a veto on the sublist gives a solution S′ of (8) there of odd length `j≤f`. If `j≥K`, use it directly. Otherwise, outside S′ there are at most `2^{ω(B)}` different `u_{q′}`, hence at least `(I−j−2^{ω(B)})/2 ≥ (K+1−j)/2` disjoint equal-value pairs. Adjoin exactly `(K+1−j)/2` pairs, giving length `K+1≤K+f` and preserving parity and the image in W. In either case adjust the even tags as before. The upper bound `K+f` here replaces `K+ω(B)+1` if necessary, with identical size estimates in §2. This would give (3).
 
 In particular, under this failure, either some d vetoes the *entire* Q or `dim W≥f`. In the latter case there are at least `2^f−1` different nontrivial d with the constant tag sign, since they are exactly the nonzero elements of the dual of W. This does not infer a single veto from successively larger **fixed** f.
 
@@ -149,7 +159,7 @@ Indeed the first follows by DIRECT §7's one-target assertion: its absolute TENS
 
 ## 6. Gap and screens
 
-The missing input is not rank at a random modulus: (2) involves the actual primes of the *same* shift `4pg′+B²`, all chosen after B in that test. Even a small ambient exception estimate for tag rank must pay `I(B)≪L/l` on this law; `2^J=L^o(1)` does not suffice. The orientation argument for the complement in §5 loses the full number of possible e, and the sign argument for small d has no estimate of occurrence at middle d. We do not exclude (2) at all the needed B. Even its exclusion would not make b equal one. No arithmetic combining m and M into one payment divisor was found.
+The key input to §2 is a sufficiently long divisor of a small shift in the required square class. Repeated primes are one way to build it, not a necessary condition on all such divisors. The missing input is not rank at a random modulus: (2) involves the actual primes of the *same* shift `4pg′+B²`, all chosen after B in that test. Even a small ambient exception estimate for tag rank must pay `I(B)≪L/l` on this law; `2^J=L^o(1)` does not suffice. The orientation argument for the complement in §5 loses the full number of possible e, and the sign argument for small d has no estimate of occurrence at middle d. We do not exclude (2) at all the needed B. Even its exclusion would not make b equal one. No arithmetic combining m and M into one payment divisor was found.
 
 * F1: the split launch at `t′≡3 mod 4`, and the independent signs at t in (5), are unavailable at odd unit squares. No averaging of p, also for near-squares.
 * F2: the literal 4 and its square and the class `4H−1` are used in the three locks. No claim for 8/131 or 8/241 or for an even-coefficient subline.
@@ -158,7 +168,7 @@ The missing input is not rank at a random modulus: (2) involves the actual prime
 
 ## 7. A single field for all affordable prime factors; the SOLID progressions
 
-Here the input field is **not** preassigned and may vary with B. Let `F=B²+4pg′` in §1. We can weaken (1)'s size range to `L^900<q′<L^2001` without changing (3): in §2 replace `1900K` by `900K`, still larger than twice `355000000` with room. We can use a destination from [SEED](SEED.md) §1, use 2 (`495db1976`), **if given** such a bank: keep just n primes from its larger bank. The P condition for BACKBANK and the support-below-Z condition for SOLID hold since SEED's primes of P have size `O(w^120)` and `log P=o(l)`. Neither the Hughes proof nor the stated occurrence dichotomy in SEED is needed given this input.
+Here the input field is **not** preassigned and may vary with B. Let `F=B²+4pg′` in §1. Below F is the shift, not §2’s competitor coefficient; Q and T in §7.1 are a prime set and a cutoff, R there is BACKBANK’s prime product, and J in §7.2 is SOLID’s auxiliary product, not §5’s tag count. We can weaken (1)'s size range to `L^900<q′<L^2001` without changing (3): in §2 replace `1900K` by `900K`, using `900K>355000000+4011` for the first drop and `900K>2·355000000` for `y²=o(m)`. We can use a destination from [SEED](SEED.md) §1, use 2 (`495db1976`), **if given** such a bank: keep just n primes from its larger bank. The P condition for BACKBANK and the support-below-Z condition for SOLID hold since SEED's primes of P have size `O(w^120)` and `log P=o(l)`. Neither the Hughes proof nor the stated occurrence dichotomy in SEED is needed given this input.
 
 ### 7.1. Enlarging the test
 
@@ -191,7 +201,7 @@ with d squarefree dividing B: oddness fixes `j≡1+(d−1)/2 mod 2`, and recipro
 
 ### 7.2. A veto on almost full short progressions
 
-Use the low-low triple law of SOLID §1 with its notation, but take `D_SOL=8J` there instead of `4g₀J`, and a reduced low class `a≡7 mod 8`. Then the high class `a′=−(P₀a)⁻¹ mod D_SOL` is `1 mod 8`. Choose its `J₀` tags by §5 above with `J₀` in place of J in that tag choice (`J₀` is the smallest even integer `≥w^1.18`). Set `g′=g₀`. Only the mod-8 classes of the low and high pools, and not the random root orientation, are being imposed by this change. The proofs of SOLID §§3–5 apply: the new D is prime to the tags, still a multiple of `4g₀J` and of size `exp(O(w log w))`; the ratio of the two reciprocal prime masses is unchanged up to `1+o(1)`. The moduli in its prime projections increase by at most two and both orientations at each prime remain available. Thus the launch and the forced matching of the second moments there hold with the same errors.
+Use the low-low triple law of SOLID §1 with its notation, but take `D_SOL=8J` there instead of `4g₀J`, and a reduced low class `a≡7 mod 8`. Then the high class `a′=−(P₀a)⁻¹ mod D_SOL` is `1 mod 8`. Choose its `J₀` tags by §5 above with `J₀` in place of J in that tag choice (`J₀` is the smallest even integer `≥w^1.18`). Set `g′=g₀`. Only the mod-8 classes of the low and high pools, and not the random root orientation, are being imposed by this change. The proofs of SOLID §§3–5 apply: the new D is prime to the tags, still a multiple of `4g₀J` and of size `exp(O(w log w))`; the ratio of the two reciprocal prime masses is unchanged up to `1+o(1)`. The moduli in its prime projections increase by a factor at most two and both orientations at each prime remain available. Thus the launch and the forced matching of the second moments there hold with the same errors.
 
 Suppose there is no two-drop chain ending at b with the chosen upper cutoff for the opening minimum: use `L^{2001K+C(⌈log(2Y)/log Z⌉+2)}` in the first row, or `p^.12` in the second. This in particular excludes the polylogarithmic SOLID bridge (opening `≤Y^{1+o(1)}`). Except on probability `O(ε)`, `ε=exp(−w^.04)`, under its uniform triple law there is a d satisfying (12) and
 
