@@ -2,21 +2,21 @@
 
 ## §0
 
-Result: At every sufficiently large hard p the strict transfer in [CHARGE](../z129/CHARGE.md) §4 can take incoming debt H in any admissible class modulo `M≤p^.01` and give exact credit H and minimum debt c in any class modulo `D≤exp(.001 J)` (§2). But at almost all primes **neither H nor c can go directly into a Type II payment at any fresh level** for any of these smooth-label constructions, including CHARGE §4 itself (§3). This does not require the receiver to keep a single slot. Section 1 also records the exact smaller-modulus payment test with a changed launch.
+Result: Whole-debt transfers admit prescribed congruences and many distinct prime-label launches, but at almost all primes no smooth-label debt of §2 can be paid in the next step by Type II at a direct level.
 
-Label: §1 PROVED elementary rel. [CHARGE](../z129/CHARGE.md) §3 and [MICRO](../z131/MICRO.md) §5; §2 PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; transfer not formalized), the GRH prime-character estimate as in CHARGE §4, Erdős–Turán, CRT and elementary divisor bounds. §3 PROVED elementary (including divisor bound, Rankin trick; PNT in fixed progressions for relative density). No numerical onset or priority claim.
+Labels and coverage:
+* §§1–2: PROVED elementary for the changed-launch payment test, rel. [CHARGE](../z129/CHARGE.md) §3 and [MICRO](../z131/MICRO.md) §5. At every sufficiently large hard p the strict transfer `(1,H) → (H,c)` admits any admissible H class modulo `M≤p^.01` and any c class modulo `D≤exp(.001 J)`. PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; transfer not formalized), the prime-character estimate, smoothed GRH explicit formula and PNT for the split mass via [DEFECT](../z128/DEFECT.md) §3's projection, Erdős–Turán, CRT and elementary divisor bounds. This adapts CHARGE §4 with `t≍p^.001` instead of `t≤L⁸`.
+* §3: PROVED elementary (divisor bound, Rankin; PNT in fixed progressions for relative density). Outside power-sparse prime exceptions, for all (2), including CHARGE §4, **only the last arrow** from H or c into debt one at **direct** `x=(p+k)/4, 0<k<p` is barred, without requiring any retained slot. For H this covers both types; for c, all Type II and only Type I representations `x=Guv` with `v≥P^.15`. Type I with only `v<P^.15` (`Gu≫P^.85`) is not excluded. Neither are non-direct slots, intermediate smooth arrows followed by other transfers, or all [CUT](../z132/CUT.md) starts.
+* §4: PROVED elementary, adapting [HINGE](../z132/HINGE.md) §2 and using [FREESLOT](FREESLOT.md) §1 (`aa71c0fd3`). A single divisor (4) with `b²/(4g)<n≤p^.12` suffices for a transfer from minimum b, even if both factors of N are prime.
+* §5: At fixed p the b lacking many distinct prime-label launches (distinct levels) have relative count `≪(log X)^−70` in each indicated progression. PROVED rel. Dirichlet GRH as in §2, Mertens, reciprocity, CRT and CHARGE §3; compatibility paragraph also rel. CUT §2 (5) with its inputs.
+* §6: Off (9) every direct Type II payment accepts every divisor `1<b≤2p^.06` of its credit, changing both integral slots; also Type I with `v≥P^.15`, not asserted for smaller v. PROVED rel. Bombieri–Vinogradov, Mertens, divisor moments, CRT and the CHARGE lock, not GRH, with [SCARCITY](../z128/SCARCITY.md) §1's cited [EXTREME](../z80/EXTREME.md) moment for Type I.
+* §7: With CUT's polylog-scale planting, off the stated prime exceptions a successful signed ratio needs a prime beyond `exp((log X)^A)` for each fixed A separately; for a single successful divisor both it and its complement do. PROVED rel. Brun–Titchmarsh, Mertens, Stirling and Rankin. Not an exclusion on concentrated banks under their occurrence hypothesis.
 
-Scope: In §2 both minima unrestricted **at their own levels**. The second lift is not paid. No prescription of an arbitrary integer H, of either level, or of a measured size decrease over all levels. In §3 the excluded payments include in particular the §1 test and its `4b` version on CHARGE §4, not on all [CUT](../z132/CUT.md) starts. The negative theorem allows a power-sparse set of prime exceptions. No ES conclusion.
+Scope: Minima unrestricted **at their own levels**, not over levels. Section 2's second lift is unpaid. Sections 4–6 supply launches, not a paid receiver at fixed p. They may choose the launch after the receiver. Section 5 does not control sparse payers; §6 varies p and is not better ES coverage. No ES conclusion, effective onset or priority claim.
 
-Result: A dual lock turns a **single** FREESLOT divisor with `b²/(4g)<n≤p^.12` into an exact transfer from a minimum b, even if both factors of N are prime (§4). At fixed p in any one progression the b lacking many independent prime-label launches have relative count `≪(log X)^−70`, `X<b≤2X`, `X≥(log p)^1000` in §5's ranges. This does not control sparse payers there. Varying p instead, off (9) every paid Type II credit can receive any of its divisors `1<b≤2p^.06` from an unrestricted minimum with neither old integral slot kept (§6).
-
-Label: §4 PROVED elementary, adapting [HINGE](../z132/HINGE.md) §2 and using [FREESLOT](FREESLOT.md) §1 at `aa71c0fd3`. §5 PROVED rel. Dirichlet GRH as in §2, Mertens, reciprocity, CRT and [CHARGE](../z129/CHARGE.md) §3 (compatibility paragraph also rel. [CUT](../z132/CUT.md) §2 (5) with the inputs there). §6 PROVED rel. Bombieri–Vinogradov, Mertens, divisor moments, CRT and the CHARGE lock, not GRH, using [SCARCITY](../z128/SCARCITY.md) §1's cited [EXTREME](../z80/EXTREME.md) moment for its additional Type I coverage. No effective onset.
-
-Scope: §§4–6 supply launches but **not** the paid receiver at fixed p. Even where all receivers are handled, eligibility is by numerical divisibility of a credit, not a prescribed predecessor, a minimum over levels or iteration to payment. The lifts can be chosen after the receiver. Section 6 is an almost-all incidence theorem, not better ES coverage.
-
-Result/Label (§7): With only CUT's polylog-scale planting, outside the stated exceptional set of primes a successful signed ratio requires a prime beyond `exp((log X)^A)` for every fixed A (one A at a time); for a single successful divisor, both it and its complement do. PROVED rel. Brun–Titchmarsh, Mertens, Stirling and Rankin's trick. Not an exclusion on concentrated banks under their occurrence hypothesis.
-
-Review: none yet.
+Review: Two hostile cross-lab Opus reviews, both ACCEPT-WITH-FIXES in their respective scopes.
+* [A](../../data/z133/xreview/REVIEW_ROUTE_OPUS.md) (`eafbf603b`) at `cd5d25f0f`: §§0–3, §2 at exponent level; replayed §1 identities, §2 cosine factors and four toy launches (capped search, not the lock), §3 Type II counting identities. Did not rederive GRH, DEFECT's projection or the CHARGE lock; FREESLOT read only through §1.
+* [B](../../data/z133/xreview/REVIEW_ROUTE_OPUSB.md) (`7b28e7e78`) at `42246a4bc`: §§4–7, their §0 entries and screens, not a re-review of §§1–3. Replayed 60 dual and 60 prime-label launches with exhaustive minimum checks at toy sizes, plus reciprocity. No separate verification of CUT's `4R` variant, the inherited FREESLOT lock, EXTREME moment or §7's `g=3,7` application. Neither review tested asymptotic ranges or priority. These post-review clarifications were not separately audited.
 
 Triage: BARRIER-SCOPED (routing whole debts from smooth labels; small-factor ratios at CUT); partial transfer otherwise NULL.
 
@@ -24,7 +24,7 @@ STATUS delta: none.
 
 |Screen|Where|
 |---|---|
-|F1 odd squares|No split launch prime `t≡3 mod 4` for `−p` at an odd unit square.|
+|F1 odd squares|No split launch prime `t≡3 mod 4` for `−p` at an odd unit square. In §4 at `p=n₀²`, `b=16g a′`, `(n₀,b)=1`, N is `n₀²+(8a′)²` or `n₀²+2(8a′)²`. Its prime factors are respectively 1 mod 4 or 1,3 mod 8, so no divisor s is `−1 mod 4g`. In §5 at a unit square `(−p/q)=−1`, hence `R_q=0`.|
 |F2 numerator eight|No numerator-eight supply at 131,241: (4) would even pay `64g/p` and is a hypothesis; the launches alone do not pay.|
 |F3 composites|Prime p enters the sign, coprimality and reverse count. No assertion at 4545.|
 |F4 restricted|Not a construction of ★, López or II₁; no such prediction at 409,2521,3361.|
@@ -44,7 +44,7 @@ Use the CUT notation with `g=1` or 2, `4g|b`, `b≤p^.06`,
 
     z=b/(4g),      N=p+4g z²=p+b²/(4g),     N≡p mod b.
 
-The receiver test suggested by FREESLOT is: if `16g|b` and `r|N`, `r≡−p mod 4b`, then take `k′=r`, `x′=(p+r)/4`, `G′=16g,u′=b/(16g)`, exact credit b. Indeed `N=p+4G′u′²`, `b|x′`, and `r<p` since `N≡p mod 4b`, so `N/r≡−1 mod 4b`. This pays the whole b at a CUT arrival of debt b. It cannot be the unpaid arrival's own direct level.
+The receiver test of the parallel z133 note [FREESLOT](FREESLOT.md) §1 (3) at `aa71c0fd3` is: if `16g|b` and `r|N`, `r≡−p mod 4b`, then take `k′=r`, `x′=(p+r)/4`, `G′=16g,u′=b/(16g)`, exact credit b. Indeed `N=p+4G′u′²`, `b|x′`, and `r<p` since `N≡p mod 4b`, so `N/r≡−1 mod 4b`. This pays the whole b at a CUT arrival of debt b. It cannot be the unpaid arrival's own direct level.
 
 If allowed to change the launch, **modulus b suffices**: this uses the classical Type II test of MICRO §5. Take any `m|N, m≡−1 mod 4g`, `m≤p^.06`, for example `m=Pq` from CUT (1). At
 
@@ -65,7 +65,7 @@ with arbitrary a and positive M,D. There are direct levels with (exhibited credi
     (1,H) → (H,c),        m=4H−1=p^(.05+o(1)),
     m exp(−.001J)<c<2m exp(−.001J),       m|4p+c².                 (1)
 
-In particular the receiving label m is in the preassigned unit class `4v−1 mod 4M`. One may insist on `16|c` for the FREESLOT test, or use other fixed factors. Neither prescription is itself a payment. Compare [FAN](../z130/FAN.md) §1 (a different incoming-credit prescription and preparation for another arrow) and [HUB](../z132/HUB.md) §1 (progression **after** a strict drop, more control on size and multiplicity).
+In particular the receiving label m is in the preassigned unit class `4v−1 mod 4M`. One may insist on `16|c` for the `g=1` test of [FREESLOT](FREESLOT.md) §1 (3) (`aa71c0fd3`), or use other fixed factors. Neither prescription is itself a payment. Compare [FAN](../z130/FAN.md) §1 (a different incoming-credit prescription and preparation for another arrow) and [HUB](../z132/HUB.md) §1 (progression **after** a strict drop, more control on size and multiplicity).
 
 **Launch prime.** Take a prime `p^.001<t≤2p^.001`, `t≡3 mod 8`, split for `−p`, coprime to M and with `f=(t+1)/4` coprime to M. Indeed among the indicated primes require `t≢−1 mod r` for odd prime factors r of M. Inclusion–exclusion with the GRH prime-character estimate gives log-weighted main term
 
@@ -90,7 +90,7 @@ For distinct draws take all CRT roots j of `(a+D j)²≡−4p mod m`, with unifo
 
 Both levels are direct since `4H≡1 mod m`, `m,t≡3 mod 4` and both numerators are `p+o(p)`. At the first `(H,x₀)=(H,f)=1`. At the second `x₁=H V`, `m V=p+H c²`, hence `(c,V)=1`. Both locks follow from CHARGE §3 (2), since `x/k≤p^(.05+o(1))`, `R≤p^(.20+o(1))`, `W≤p^(.05+o(1))` and `k≥p^(.95−o(1))`; the larger left side is `≤p^(.70+o(1))`. In particular `H/c>exp(.001 J)/8` eventually exceeds one. ∎
 
-## 3. Smooth-label arrivals cannot force a fresh Type II payment
+## 3. The last arrow from a smooth label: direct Type II and a Type I range
 
 **Theorem.** For primes `P<p≤2P` discard at most `P^(1−.049/22+o(1))` inputs. Simultaneously for **every**
 
@@ -163,15 +163,15 @@ The threshold `s>B` is real for this particular dual lift: `s≤B` makes `k₀>p
 
 An alternative leaves the integer N. It supplies **unsmooth prime** labels without even a supplied divisor, but only off a quantified loss in the space of debts. We vary the squarefree coefficient and the quotient together; limiting these to one fixed choice would give only bounded expected multiplicity in the prime band used here.
 
-**Theorem.** Fix p as above and put `L=log p`. Let `L^1000≤X≤p^.06`, `l=log X`. Take **any** one residue class modulo `A≤X^.1`. Except at
+**Theorem.** Fix p as above and put `Lₚ=log p`. Let `Lₚ^1000≤X≤p^.06`, `l=log X`. Take **any** one residue class modulo `Mᵦ≤X^.1`. Except at
 
-    O((X/A) l^−70)                                                    (5)
+    O((X/Mᵦ) l^−70)                                                   (5)
 
-integers b of this class in `(X,2X]`, there are `≫l^(2/3)/(log l)^(1/3)` different prime complementary labels q giving an unpaid II lift of **unrestricted minimum debt b**. The lifts depend only on p,b (choices need not be unique). Hence **any** direct lift of smaller debt with credit divisible by such a b receives a strict whole-debt transfer. When it is paid, neither integral slot need be kept. In particular this works for the independently specified class (4) off (5), even when neither §4 hypothesis has been checked. The prehistory of an earlier arrival at b need not be kept.
+integers b of this class in `(X,2X]`, there are `≫l^(2/3)/(log l)^(1/3)` distinct prime complementary labels q at distinct levels giving an unpaid II lift of **unrestricted minimum debt b**. The lifts depend only on p,b (choices need not be unique). Hence **any** direct lift of smaller debt with credit divisible by such a b receives a strict whole-debt transfer. When it is paid, neither integral slot need be kept. In particular use the b-class `16g|b` of (4) (`Mᵦ=16g`). Off (5), if a paying n in (4) is supplied, neither additional divisor hypothesis of §4 is needed. The progression theorem does not supply n. The prehistory of an earlier arrival at b need not be kept.
 
 For the sizes below, q is prime in `(Q,Q²]` where
 
-    Q=max(L⁵, exp(K (l log l)^(1/3))),      T=l^100,                  (6)
+    Q=max(Lₚ⁵, exp(K (l log l)^(1/3))),     T=l^100,                  (6)
 
 for a sufficiently large absolute constant K; in particular `Q≤X^.005` eventually. The launches are not required to have **credit** larger than b: here it is smaller.
 
@@ -185,21 +185,21 @@ Write `d=(q+1)/(4G h)`, `u=d b`, `k₀=(p+4G u²)/q`. Then `k₀` is integral, `
 
     V=k₀ h−d b²,      qV=p h+d b²,      (V,b)=1.
 
-Thus the credit is `Gd` and the debt b. For CHARGE §3 (2), `R≤Q⁴ b²`, `x₀/k₀≤Q²`, `W=b`, so the left sides are `O(Q¹² b⁸)=o(k₀)`. The denominator triple is `x₀,p(q+1)/4,pG V h/b²`, the last nonintegral by squarefreeness and coprimality. At a paid receiver x₀ cannot occur by the lock; selecting a q avoiding the at most three second-slot coincidences proves the slot claim. There is no requirement that q divide N. The same lock and slot check hold below in §6 with `b≤2p^.06, Q=p^o(1)`.
+Thus the credit is `Gd` and the debt b. For CHARGE §3 (2), `R≤Q⁴ b²`, `x₀/k₀≤Q²`, `W=b`, so the left sides are `O(Q¹² b⁸)=o(k₀)`. At a given level the equality case of CHARGE §3 fixes `Gu²` among minimizers, hence also `q=(p+4Gu²)/k₀`; distinct q give distinct levels. The denominator triple is `x₀,p(q+1)/4,pG V h/b²`, the last nonintegral by squarefreeness and coprimality. At a paid receiver x₀ cannot occur by the lock; selecting a q avoiding the at most three second-slot coincidences proves the slot claim. There is no requirement that q divide N. The same lock and slot check hold below in §6 with `b≤2p^.06, Q=p^o(1)`.
 
 ### 5.2. Counting the available classes
 
-Keep only h free of primes `≤T`, with `(h,A)=1`. At each prime `Q<q≤Q²` not dividing A form the pairs `G,h` as above with `4G h|q+1`. Let `R_q` count the residues of b modulo q satisfying the middle condition of (7) for some pair. For each pair, `(G/q)=1` by reciprocity from `q≡−1 mod 4G`. Thus when `(-p/q)=1` there are two classes per pair; otherwise none. All the classes are distinct since the products `G h²≤Q^.09` are different for different pairs. Ignore `(b,h)=1` for the moment. With `μ=∑ R_q/q` we obtain
+Keep only h free of primes `≤T`, with `(h,Mᵦ)=1`. At each prime `Q<q≤Q²` not dividing `Mᵦ` form the pairs `G,h` as above with `4G h|q+1`. Let `R_q` count the residues of b modulo q satisfying the middle condition of (7) for some pair. For each pair, `(G/q)=1` by reciprocity from `q≡−1 mod 4G`. Thus when `(-p/q)=1` there are two classes per pair; otherwise none. All the classes are distinct since the products `G h²≤Q^.09` are different for different pairs. Ignore `(b,h)=1` for the moment. With `μ=∑ R_q/q` we obtain
 
     μ ≫ (log Q)²/log l,          R_q≤2Q^.06.                          (8)
 
-Indeed for fixed G,h the sum of `1/q` on the indicated split progression **before** deleting prime factors of A is `≫1/φ(4G h)`. By GRH the log-weighted sum through `y∈[Q,Q²]` has main term `y/(2φ(4G h))` and error `O(√y L²)`, projecting onto the progression and using ramification at p. The relative error is `O(Q^(−.44) L²)=o(1)`; use dyadic intervals or partial summation. Deleting primes of A from the whole sum costs `O(l Q^−.94)`. The odd squarefree G contribute `≫log Q` harmonically, by the elementary squarefree count. For h the harmonic sum is `≫log Q/log T`. To see this take the full reciprocal Euler product over `T<r≤Q^η` prime with `r∤A`, for a sufficiently small fixed η. Its size is `≍log Q/log T` by Mertens since `∑_{r|A,r>T}1/r≪l/T`. In the normalized product measure the expected log of the integer is `∑ log r/(r−1)≤2η log Q` eventually, so at least half the mass has `h≤Q^.03` by Markov. This proves (8).
+Indeed for fixed G,h the sum of `1/q` on the indicated split progression **before** deleting prime factors of `Mᵦ` is `≫1/φ(4G h)`. By GRH the log-weighted sum through `y∈[Q,Q²]` has main term `y/(2φ(4G h))` and error `O(√y Lₚ²)`, projecting onto the progression and using ramification at p. The relative error is `O(Q^(−.44) Lₚ²)=o(1)`; use dyadic intervals or partial summation. Deleting primes of `Mᵦ` from the whole sum costs `O(l Q^−.94)`. The odd squarefree G contribute `≫log Q` harmonically, by the elementary squarefree count. For h the harmonic sum is `≫log Q/log T`. To see this take the full reciprocal Euler product over `T<r≤Q^η` prime with `r∤Mᵦ`, for a sufficiently small fixed η. Its size is `≍log Q/log T` by Mertens since `∑_{r|Mᵦ,r>T}1/r≪l/T`. In the normalized product measure the expected log of the integer is `∑ log r/(r−1)≤2η log Q` eventually, so at least half the mass has `h≤Q^.03` by Markov. This proves (8).
 
 ### 5.3. The loss is on the same measure
 
-Count b uniformly in the chosen progression interval, of length in integers `Y≍X/A`. Let S be the sum of the residue indicators over q. For even r, compare `E(S−μ)^r` with the same moment of independent Bernoulli variables of means `R_q/q`. In any nonconstant term, each tuple of indicators has average equal to the independent one up to at most `∏ R_q /Y` over distinct q present, by CRT and interval rounding (repetitions collapse before counting). Hence the error in the whole comparison is at most
+Count b uniformly in the chosen progression interval, of length in integers `Jᵦ≍X/Mᵦ`. Let S be the sum of the residue indicators over q. For even r, compare `E(S−μ)^r` with the same moment of independent Bernoulli variables of means `R_q/q`. In any nonconstant term, each tuple of indicators has average equal to the independent one up to at most `∏ R_q /Jᵦ` over distinct q present, by CRT and interval rounding (repetitions collapse before counting). Hence the error in the whole comparison is at most
 
-    (μ+∑ R_q)^r/Y ≤ (4Q^2.06)^r/Y.
+    (μ+∑ R_q)^r/Jᵦ ≤ (4Q^2.06)^r/Jᵦ.
 
 For the independent centered sum Z and `|t|≤1`, `E exp(t Z)≤exp(μ t²)` by `exp(t)−1−t≤t²`. Applying this at `±√(r/μ)` and bounding the even coefficient by the hyperbolic cosine gives `E Z^r≤r! exp(r)(μ/r)^(r/2)` for `r≤μ`.
 
@@ -207,11 +207,11 @@ Take the largest even `r≤.40 l/log Q`, so `r≥80` eventually. The comparison 
 
     (4e² r/μ)^(r/2) + O(X^−.06) ≪ l^−70.
 
-Indeed for `r≥100 log l` this is immediate; otherwise `log Q≥.40 l/(r+2)` gives `r/μ≪(log l)^4/l²`. The lower bound on r follows from (6) (if `Q=L⁵` then `.40 l/log Q≥80`).
+Indeed for `r≥100 log l` this is immediate; otherwise `log Q≥.40 l/(r+2)` gives `r/μ≪(log l)^4/l²`. The lower bound on r follows from (6) (if `Q=Lₚ⁵` then `.40 l/log Q≥80`).
 
-Finally for a hit class belonging to h, the fraction in that class with a given prime factor `r′|h` dividing b, measured against **all** b, is at most `1/(qr′)+1/Y` since `(q r′,A)=1`. Each h has `O(l)` prime factors and all exceed T. Thus the mean number of bad hits is `O(l μ/T+l Q^2.06/Y)`, and except on a fraction `O(l^−70)` fewer than `μ/4` hits are bad. This proves (5) with `≫μ` usable q. ∎
+Finally for a hit class belonging to h, the fraction in that class with a given prime factor `r′|h` dividing b, measured against **all** b, is at most `1/(qr′)+1/Jᵦ` since `(q r′,Mᵦ)=1`. Each h has `O(l)` prime factors and all exceed T. Thus the mean number of bad hits is `O(l μ/T+l Q^2.06/Jᵦ)`, and except on a fraction `O(l^−70)` fewer than `μ/4` hits are bad. This proves (5) with `≫μ` usable q. ∎
 
-**Compatibility with CUT.** For example take precisely the Ω and incidence count (5) of CUT §2, also allowing `16g|b` instead of `4g|b` by multiplying its R by 4 (an invertible multiplier in the root calculation; the lengths and counts change only by constant factors). Its common progression modulus is `X^o(1)`. Our (5), summed over the classes, loses `O(|Ω| l^−70)` possible b. This costs `O(|Ω| l^−63)` incidences at multiplicity `<⌈l^7⌉`. At higher multiplicity each such b already has `≥⌈l^7⌉` distinct valid launches of debt b from CUT itself, at `m=Pq`. Thus off `o(1)` in that **incidence** measure every b has many choices of launch. One can also just exclude `m=n` collisions with (4) in those original incidences: `b|(m+1)/4`, `m≤64X` permits at most 17 values of b per q; the number of q is `O(X/(P l))=o(|Ω|/l)` by `2^J/R→∞` in CUT's notation. This last deletion preserves the preceding strict drop. None of the losses is known to be small compared with the measure of **paid** b at this p.
+**Compatibility with CUT.** Take Ω and the incidence count [CUT §2 (5)](../z132/CUT.md), also allowing `16g|b` instead of `4g|b` by replacing its R by `4R`. The extra 4 is a unit at the odd label, so it only permutes the unit multipliers in the cosine bound. The normalized root interval is now at least `1/(256R)`, still much longer than CUT's discrepancy, and the number of roots per retained q and the size of Ω both change by bounded factors. The common progression modulus `Mᵦ` is `X^o(1)`. ROUTE (5), summed over the classes, loses `O(|Ω| l^−70)` possible b. This costs `O(|Ω| l^−63)` incidences at multiplicity `<⌈l^7⌉`. At higher multiplicity each such b already has `≥⌈l^7⌉` distinct valid launches of debt b from CUT itself, at `m=Pq`. Thus off `o(1)` in that **incidence** measure every b has many choices of launch. One can also just exclude `m=n` collisions with (4) in those original incidences: `b|(m+1)/4`, `m≤64X` permits at most 17 values of b per q; the number of q is `O(X/(P l))=o(|Ω|/l)` by `2^J/R→∞` in CUT's notation. This last deletion removes incidences, not individual levels from a retained incidence. Each surviving pair keeps CUT's strict drop `(1,H) → (H,b)` from `k₀` to `k₁`: the same t and `m=Pq` still work and `H=(m+1)/4>4b`. Thus if (4) is available at that b, §4's first bullet attaches payment to the actual `k₁` lift. None of the losses is known to be small compared with the measure of **paid** b at this p.
 
 ## 6. Actual Type II receivers, not just unweighted b
 
@@ -223,11 +223,11 @@ Here we vary p; the conclusion attaches launches to **every** Type II payment on
 
 primes `P<p≤2P` in the hard classes, the following holds simultaneously for every direct Type II payment of credit C and every divisor `1<b≤2p^.06` of C. There are `≫ (log P)^(2/3)/(log log P)^(1/3)` prime-label launches (7) at unrestricted minimum b; hence the entire b goes into that payment, with both old integral slots changed. In fact one gets these launches for every such b dividing the paid direct x, whether or not the particular credit covers b. The result also holds for direct Type I payments with `v≥P^.15` in §3's notation. No prescribed old launch is promised.
 
-**Counting on each progression.** Write `L=log P, Q=exp(K(L log L)^(1/3)), T=L^100`, with a sufficiently large fixed K. Let p vary over a linear progression `p=αj+β` in an interval of at least `P^.08` consecutive j's, `0<|α|≤P^5`, with b fixed `1<b≤3P^.06`. Count even composite p for the upper bound. In §5.2 replace the deletion `q|A` by `q|α b`, and require `(h,b)=1` from the start. At each q the class for **p** with `q|b²+4G p h²` is now a **single** class per pair, giving a single class for j. They are distinct by the same products `G h²`. There is no split test needed. Again
+**Counting on each progression.** Reserve `G,u,v,k` for the payment of §3. Denote the launch pair of (7) by `G₀,h₀` and its prime by q. Write `L=log P, Q=exp(K(L log L)^(1/3)), T₀=L^100` with a sufficiently large fixed K; `T₀` replaces the roughness cutoff T of §5.2. Let p vary over a linear progression `p=αj+β` in an interval of at least `P^.08` consecutive j's, `0<|α|≤P^5`, with b fixed `1<b≤3P^.06`. Count even composite p for the upper bound. In §5.2 replace the deletion `q|Mᵦ` by `q|α b`, and require `(h₀,b)=1` from the start. At each q the class for **p** with `q|b²+4G₀ p h₀²` is now a **single** class per pair, giving a single class for j. They are distinct by the same products `G₀ h₀²`. There is no split test needed. Again
 
     μ≳(log Q)²/log L ≫ L^(2/3)/(log L)^(1/3).
 
-For this lower bound, even without Dirichlet GRH, use Bombieri–Vinogradov on each dyad of q up to moduli `4Q^.06`. With multiplicities `≤τ(d)` at modulus d, the summed maximal count error on a dyad `(y,2y]` is `≪_A y/(log y)^A` for any fixed A: Cauchy with ordinary BV at a larger saving and `∑_{d≤4Q^.06} τ(d)² y/d≪ y log⁴ y` using trivial count and main-term bounds. Partial summation or bounding `1/q≥1/(2y)` on the dyads gives the required harmonic lower bound as in (8). Deletions cost `O(L Q^−.94)` and the argument for the h-sum works with b instead of A. In §5.3 take the largest even `r≤.02 L/log Q`; now `r≍L^(2/3)/(log L)^(1/3)`, and the CRT comparison costs `O(P^−.03)`. Enlarging K as necessary, the same moment bound shows that the fraction missing `μ/2` launches is `O(exp(−c₂ L^(2/3)/(log L)^(1/3)))` for an absolute `c₂>0`. The arithmetic in §5.1 is used only when p really is a prime in range.
+For this lower bound, even without Dirichlet GRH, use Bombieri–Vinogradov on each dyad of q up to moduli `4Q^.06`. With multiplicities `≤τ(d)` at modulus d, the summed maximal count error on a dyad `(y,2y]` is `≪_B y/(log y)^B` for any fixed B: Cauchy with ordinary BV at a larger saving and `∑_{d≤4Q^.06} τ(d)² y/d≪ y log⁴ y` using trivial count and main-term bounds. Partial summation or bounding `1/q≥1/(2y)` on the dyads gives the required harmonic lower bound as in (8). Deletions cost `O(L Q^−.94)` and the argument for the `h₀`-sum works with b instead of `Mᵦ`. In §5.3 take the largest even `r≤.02 L/log Q`; now `r≍L^(2/3)/(log L)^(1/3)`, and the CRT comparison costs `O(P^−.03)`. Enlarging K as necessary, the same moment bound shows that the fraction missing `μ/2` launches is `O(exp(−c₂ L^(2/3)/(log L)^(1/3)))` for an absolute `c₂>0`. The arithmetic in §5.1 is used only when p really is a prime in range.
 
 **Passing through the actual receivers.** Use §3's dyadic boxes and the same free variable w. Keep `b|x` by writing `b=b₀ b₁`. In the first case of §3, `b₀|A, b₁|w`; in the last case, `b₀|G u, b₁|tw−u`, where `(t,b₁)=1`. For fixed other coordinates and fixed b-factors these are one progression mod `b₁` on w, and p is a nonconstant affine function on it with slope `≤P^5` in absolute value. Count on the full dyadic w interval; since `W≫P^.15` and `b₁≤3P^.06`, its length in progression indices is `≫P^.09` (rounding harmless). Thus the exception count just proved is charged to `O(W/b₁)` positions. We must sum these volumes with only log-power losses, not a `P^o(1)` bound.
 
@@ -239,7 +239,7 @@ In the last case there is no k-divisor cost. Summing `1/b₁` costs `O(L)`, and 
 
 Unlike [BACKBANK](BACKBANK.md) §7 (`aff767eaa`), this permits **signed ratios**, and takes the smaller planted prime counts of CUT §2, not BACKBANK's much richer population. The conclusion is weaker: large factors are still free.
 
-Put `L=log P, X=L^1000, l=log X, w=log l`. For each fixed `A>0` and all but
+Put `L=log P, X=L^1000, l=log X, w=log l`. In this section A is a fixed positive exponent (not the product in §3) and Y a smoothness cutoff. For each such A and all but
 
     ≪_A (P/L) exp(−c w(log w)²)
 
@@ -247,7 +247,7 @@ primes `P<p≤2P` the following holds simultaneously. Take `X/100<z<4X`, `1≤a�
 
     u≡−v or −pv mod z,
 
-then **uv has a prime factor exceeding `Y=exp(l^A)`**. At the CUT §2 scale, `b=4g z`, `g=1,2`, `N=p+4g z²`, the planted product alone supplies the small prime factors (the dyadic change in w is `o(1)`; CUT uses `Z=10w`, primes in `(Z³⁰,2Z³⁰]`, and `⌈10⁹ Z log Z⌉` of them). For a winning divisor `n≡−1 or −p mod b` this applies **separately** to n and `N/n`, by taking `v=1` and using `N≡p mod z`. Thus even adjoining all factors through Y to the q bank (`A>1`) cannot force such a payment generically. For the variant `b=2g z, g=3,7`, z odd, `N=p+g z²`, apply the ratio statement directly to signed ratios on `x=N/4` at modulus `g z²` when the same planting holds. No occurrence of CUT's concentrated alternative outside the exceptions is inferred.
+then **uv has a prime factor exceeding `Y=exp(l^A)`**. At the CUT §2 scale, `b=4g z`, `g=1,2`, `N=p+4g z²`, the planted product alone supplies the small prime factors (the dyadic change in w is `o(1)`; CUT uses `Z=10w`, primes in `(Z³⁰,2Z³⁰]`, and `⌈10⁹ Z log Z⌉` of them). For a winning divisor `n≡−1 or −p mod b` this applies **separately** to n and `N/n`, by taking `v=1` and using `N≡p mod z`. Thus even adjoining all factors through Y to the q bank (`A>1`) cannot force such a payment generically. For the variant `b=2g z, g=3,7`, z odd, `N=p+g z²`, when the same planting holds, reduce a signed ratio of divisors of `x=N/4` giving `−1` or `−p mod g z²` to coprime terms and then reduce the congruence modulo z. These terms divide N, so the same prime-factor requirement applies. No occurrence of CUT's concentrated alternative outside the exceptions is inferred.
 
 **Proof.** Write `U=exp(l^(A+3))`. Discard first primes with any such N having a Y-smooth divisor exceeding U. A prefix of that divisor's prime factors has product `U<d≤U Y`. For fixed a,z,d, Brun–Titchmarsh costs `≪P/(L φ(d))` since `d=P^o(1)`, `(d,az)=1` whenever it occurs. For `s=1/log Y`, Rankin's trick bounds the d-sum of `1/φ(d)` by
 
