@@ -12,6 +12,8 @@ Result (§§5–6): At each sufficiently large hard prime, for any prescribed pr
 
 Scope: Absolute upper bounds on **distinct incoming debts**, followed by a fixed-p comparison. No lower bound on payment incidence; even one discarded b could pay. The Type I comparison does not simply pass to the thinner distinct terminal debts c. The companion construction is a **different** population: two parallel paths each of two strict drops, not three consecutive drops. No ES conclusion.
 
+Result (§7): On the surviving terminals, among all strict moves keeping **any one** denominator with quotient `h≤X^θ` and debt change of affine height `≤X^β`, `θ+6β<1`, only that half-debt companion is possible; it cannot cover a. Label: PROVED relative to §§1,5–6 and the elementary divisor bound.
+
 Review: none.
 
 Triage: BARRIER-SCOPED (next credit on HUB).
@@ -248,3 +250,36 @@ apart from the rounding errors. Multiplying by W above and summing proves (12) s
 At a remaining good label, reciprocity and negative bit put `−p` in the target hyperplane. Hence at least `2^{.003w−O(1)}` squarefree products e of M-primes of a give `−pe` square modulo `n_s`, by the column surplus and odd-prime lifting. Products below `exp(w^{3/2})` use `O(√w)` of at most `100w` primes and number `L^{o(1)}`. Keep any larger e.
 
 Finally use §4 with `ρ=.549`, `γ=.376`, `δ=.001`, `A=20` (failure exponent). The required `⌊.549w⌋` switches above its fixed floor `L^B` exist after deleting μ-mass `O(L^−2)`: the primes of M below that floor have reciprocal mass `O_B(1)`, so having even `.0005w` of them on a label costs arbitrary log powers by unordered lists. The transfer is COVER §2's CRT count. Specify the product J of the switched primes and e, each with `O(w)` prime factors and disjoint. The conditions `e|a`, `J|n_s` with exact first powers on J cost at most `1/(eJ)` in the residue model modulo `eJ²`. The second digits there make `n_s/r mod r` independent uniform units at primes of J, so the orientation changes for the roots of `y²≡−pe mod n_s` have the §4 law. Sum `1/(eJ)≤1` with total `≤∏_{r∈M}(1+1/r)^2≤L^{2+o(1)}` over the lists, and then over s. Rounding over `p^{o(1)}` choices and classes is negligible. Thus the failure costs `O(L^−16)` in μ without conditioning on any earlier choice. The y-interval has length `X L^−.005/2≥n_s L^−.376`. Apply (7) with D=1 to avoid the primes dividing Has and the extra list. This proves (9) and the companion loss. ∎
+
+## 7. Sharpness against affine changes on the terminals
+
+Fix `θ,β≥0` with `θ+6β<1`. In (9) discard at most `O(X^{1−η})` a for some η>0 depending on these constants. At **every** remaining terminal of §6 (including any of the permitted s, e and chosen y), consider a next direct lift of either type in §1 notation, with quotient h and debt z. Assume
+
+* one denominator of its rational triple equals any one of the old denominators;
+* `0<z<c`, `h≤X^θ`, and for integers `1≤Q≤X^β`, `|T|,|U|≤X^β` one has `Q z=T c+U` (here T is a slope numerator, not a lift type).
+
+Then its triple is exactly the companion in §5 at `k₋`, with `z=c/2` and maximum credit `as/e`. In particular **no** such step can again cover a. Starting at that companion there is **no** strict move of the same kind at these bounds (replace c by `c/2` in both the inequality and the relation). The classification survives fixed constant multiples in the height and quotient bounds. With `θ>0` and `β>0` the half-debt move itself is included for all large p. For zero intercept alone one may take `θ+4β<1`.
+
+**Only the second slot can work.** Put `C=as`, `d=C/e`, `n=4C−1`. First discard all C admitting an ES solution containing pC. The fraction `n/(pC)` is reduced; the classical split criterion as in [EIGHTH](../z132/EIGHTH.md) §5 supplies `r t|C` and `n|p t+r`, since without p the factors sum to at most `C+1<n`. With `F=C/(rt)` the three divisibilities of (2) hold with d there equal to r, h=t and z=1. Hence at most `X^{2/3+o(1)}` such C, and each fixes a up to divisor-many choices. At either starting triple the direct x admits no ES completion by the CHARGE lock. Thus neither integral slot can be the new third slot (that would be integral), nor can they exchange roles since the direct one is below p. The same x cannot strictly drop, by the unrestricted minimum. In the upper triple the rational third slot `p e V/c²` has reduced denominator exactly `c²`, by `(c,eV)=1`; the analogous lower one has reduced denominator `y²` since the credit-d representation has `F=d, h=e, v=eV−y²` and `(y,C)=1`. Sharing it requires the old debt to divide z, precluding strict decrease. This leaves pC only.
+
+**Elimination.** A new I lift sharing pC in the second position would have `n k=p(1+4F d′² z²)` by §1 (`d′` its gcd), impossible since `n,k<p`. A new II lift has
+
+    C=F d′ h,       n | z²+4p F h²,        n | c²+4pe.
+
+For the first congruence multiply `n k=p+4F d′² z²` by `4Fh²`. We can write `Fh²≡B/D mod n` at either
+
+    (B,D)=(Fh²,1)     or     (h,4d′).
+
+In particular `D` is a unit. Substituting the relation and eliminating c gives
+
+    n | [D U²+4p(Q² B−D T² e)]² + 16pe D² T² U².                     (13)
+
+Use the first pair if `F≤d′`, the second otherwise. At each h it costs `≤X^{1/2+o(1)}/√h` choices of the smaller factor since `F d′=C/h`. The e range costs `X^{o(1)}`. If the integer on the right is nonzero it has only `X^{o(1)}` divisors. Hence these cases cost at most
+
+    X^{(1+θ)/2 + 3β + o(1)}
+
+values of a since `a|C`. Omit one β for zero intercept. This is a fixed-p deletion even when all the coefficients are chosen adversarially. It also handles a move from the lower companion by doubling Q and U in the test on c.
+
+The integer cannot vanish at `T=0`. Otherwise vanishing requires `U=0`, `Q²B=D T² e`. Reduce the positive ratio `T/Q=z/c` to lowest terms. Then `Q>T` and `Q|c`. The first pair is impossible since `Q²|e` and e is squarefree. In the second pair `Q² h=4 d′ T² e`. Thus `Q²|4 d′ e`. Since `c=2y` and `(y,2C)=1`, necessarily `Q=2`, `T=1` and `h=d′e`. Consequently `F d′²=C/e=d`, so `k=(p+4d y²)/n=V`, the half-debt companion. Its first two slots determine the third. There is no strict move left starting from that companion under the stated tests. ∎
+
+This controls a different aspect from [LAST](../z132/LAST.md) §§8–10 (whole components at special splits of `p+16`, with p varying), [SMALL](../z131/SMALL.md) §2 (all smaller debts under a small-debt hypothesis), or [FREE](../z131/FREE.md) §6 (small projective changes). Here c and C are both `X^{1+o(1)}`. The shorter of F and d′ is what allows an affine test even when the new coefficient itself is not small. No restriction is proved here for arbitrary debt changes, very large h, or a move sharing none of the denominators.
