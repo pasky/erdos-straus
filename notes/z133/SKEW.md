@@ -4,9 +4,9 @@
 
 Result: At each sufficiently large hard prime p, with least nonresidue ℓ, there is a direct Type II lift at **shift price** `hv≪_ε min(ℓ^(1+θ+ε),p^(θ+ε))`, `θ=1/(4√exp(1))`. Relative to Dirichlet GRH one can use `hv≪ℓ log²(2ℓ)` and require 3 in the credit. More generally one can prescribe an incoming credit divisor `D≤p^(1/3−ε)` with a cost depending on its radical. These are lifts, **not** unrestricted minima or payments. In the inverse-five residual, a Type II payment keeping the exact gcd of the reversed orientation needs at least the price of the first INVERSE example (§4).
 
-Result: §§5–7 remove **all** gcd and credit requirements except `Q|x`. For a prime `Q≥47` in `5p+1=6Qm` on the residual, a Type II payment at any such direct x requires `3m≥44Q+169` (attained); there is also a divisor-size bound for composite Q. On balanced prime pairs `m=Q+L` with fixed sufficiently large gap, even Type I retention costs power sparsity. Conditional simultaneous traps have no payment of either type at **any** direct x sharing even one prime of Qm, despite a separate ★ hit.
+Result: §§5–7 remove **all** gcd and credit requirements except `Q|x`. For a prime `Q≥47` in `5p+1=6Qm` on the residual, a Type II payment at any such direct x requires `3m≥44Q+169` (attained); there is also a divisor-size bound for composite Q. On balanced prime pairs `m=Q+L` with fixed sufficiently large gap, even Type I retention costs power sparsity. Conditional simultaneous traps have no payment of either type at **any** direct x sharing even one prime of Qm, despite a separate ★ hit. §8 strengthens the traps to two actual unrestricted minima three, also excluding Q,m in **any slot** of a Type II payment.
 
-Label: §§1,4–5 PROVED elementary (including reciprocity), §5's sharpness example EVIDENCE via trial division. §2 PROVED rel. Burgess, Mertens, Brun–Titchmarsh (BT), effective Linnik and CRT; §3 PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; transfer not formalized), its classical smooth prime-character estimate, Mertens, Hensel, the divisor bound and CRT. §6 PROVED rel. elementary ideal arithmetic in quadratic fields and the divisor bound. §7 prime supply CONDITIONAL on quantitative Schinzel H, also Dirichlet, CRT and reciprocity.
+Label: §§1,4–5 PROVED elementary (including reciprocity), §5's sharpness example EVIDENCE via trial division. §2 PROVED rel. Burgess, Mertens, Brun–Titchmarsh (BT), effective Linnik and CRT; §3 PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; transfer not formalized), its classical smooth prime-character estimate, Mertens, Hensel, the divisor bound and CRT. §6 and §8 counts PROVED rel. elementary ideal arithmetic in quadratic fields and the divisor bound. §§7–8 prime supply CONDITIONAL on quantitative Schinzel H, also Dirichlet, CRT and reciprocity.
 
 Scope: §§1–5 at prescribed p, §6 exception **count** on a polynomial locus, §7 constructed primes. No strict drop or general ES conclusion, no effectivity or priority claim.
 
@@ -218,7 +218,7 @@ Fix any positive integer N and price cutoff `J≥5` integral. There are, subject
 2. At every `x` with `0<4x−p≤2p` and `(x,Qm)>1` there is **no** ES completion of either type. In particular neither orientation of INVERSE (2), even allowing all A,B in its (3), is a paid receiver. Nor can one move x within this range and retain even one of Q,m. Every least denominator of every ES solution is coprime to Qm.
 3. There is a separate ★ hit.
 
-No old unrestricted minimum is assumed or asserted. In particular the balanced regime is outside `9·10000 Q⁵≤p` used for ISLAND in INVERSE §1. We do not exclude x coprime to Qm receiving the previous debt.
+No old unrestricted minimum is needed here. In particular the balanced regime is outside `9·10000 Q⁵≤p` used for ISLAND in INVERSE §1. Section 8 will supply both minima separately. We do not exclude x coprime to Qm receiving the previous debt.
 
 **Construction.** We adapt [INVERSE §2](INVERSE.md)'s inactivity and label screens to two growing primes. Take all primitive pairs `(a,b)` of positive integers with `ab≤J`, except `(5,1)`, in a set S. For an integer L to be fixed, take as polynomials in Q the list
 
@@ -238,3 +238,36 @@ between successive squares for L large since `5b≠a`. For the two quarters they
 To check item 1, each shift in S factors as `a+b` times its large prime, all of positive Legendre sign at p since `a+b≤2J`, p has the prescribed small digits and `χ_p(ap+b)=χ_p(b)=1`. In contrast `χ_p(Q)=χ_p(m)=−1` by reciprocity. An NF1 payment at price ≤J needs a divisor `q≡−1 mod 4ab` since `p≡1` there. Nonprimitive pairs reduce to primitive by cancelling the common factor, prime to q. At the primitive pairs such a q is negative by the sign calculation of [FORCE §1](../z132/FORCE.md); at `5p+1` it is impossible modulo 5. At any price the negative labels of `5p+1` are `Q,m` times `1,2,3,6`; modulo 4 only Q and m can serve as NF1 divisors. For Q we need `X₀≡5Y₀ mod Q` with `X₀Y₀` dividing `(Q+1)/4` (II) or `(p+Q)/4` (I). In II, equality over the integers is impossible modulo 5; a nonzero difference requires `5Y₀>X₀` and `Y₀>Q/5`, hence `X₀=1`, `5Y₀=Q+1`, also impossible. In I, by the quarter-prime condition the possible ratios modulo Q are `1,−1/20,−20`, all different from 5 for large Q. The argument at m is identical. ∎
 
 The exclusion in item 2 uses whole prime factors of a **specific inverse shift**, not all negative primes at p, not other slots, and not arbitrary paid triples. It is not a statement about every individual Q in the progression: §6 explicitly discards a power-size exceptional set before the conditional supply is used.
+
+## 8. Two actual minima, and all Type II slots
+
+In §7 we can impose both further conclusions below. These are **joint** with §7. We count additional exceptions in §6's setting with X sufficiently large for the same fixed signed L, then again apply the same quantitative Schinzel H lower bound after imposing the progression. We also take both Q and m prime, to allow reversal.
+
+### 8.1. Both inverse-five minimum debts are three
+
+Take `n=54`, `k=(54Q+1)/5`, `T=6(m+9)/20`, so `x=Q T`, `T=(.3+o(1))Q`, `3∥T`. The full-credit Type II lift in [INVERSE (2)](INVERSE.md) uses `G=T/6, d=6Q, v=1, h=5, y=3`. It is unpaid since `3∤G`. Section 7 excluded payments at x. It remains to exclude **every** debt two at this k, regardless of type or credit. Write `x=FAB`, root `2A`, gcd A, so B is odd.
+
+In Type II we would have `4A+B=h k` by (1). If `Q|F`, then `4A+B≤4T+1<k`. If `Q|A`, put `A=Q u`, `5B=h+iQ`, `20u=54h−i`. A negative i gives `u>54Q/20>T`; zero would make `10|h` and B even. For positive i, i is even, so `T≥uB≥2Q/5`, impossible. Finally if `Q|B`, put `B=Q u`, `20A=h+iQ`, `5u=54h−i`. A negative i is again too large in magnitude to allow `u≤T`; zero forces `B=216Q A` although `9∤T`. At positive i, `iu≥40` by (8)'s concavity, implying `T≥uA≥2Q`.
+
+In Type I the same calculation as (9), now from `k|16F A²+1`, gives `16T²=w(ik+c)`, with positive i,w and the same three offsets. As n is fixed and k grows, `iw≪X`; fix the smaller. In §6.2 the two divisibilities now have right sides `4(iC−30c)²` and `4C²−100n²wc`. The only new nonvanishing check, at `c=n` in the latter, follows from `n∤2C` since `n=54` and `(n,C)|6`. Thus at most `X^(1/2+o(1))` Q need discarding, also after interchanging Q and m.
+
+This proves unrestricted minimality at both levels, **not** isolation in a graph of rational denominators. In particular the incoming debt in the two orientations really is three even though neither level permits an integral receiver.
+
+### 8.2. No Type II denominator contains Q or m
+
+After §7 the only way a Type II solution can retain Q in any denominator is via the quotient h. Indeed at its least denominator x we have `x=F A B`, `A+B=h k`, with coprime A,B, and the p-slots are `pFAh,pFBh` by the exact split. Take `A≤B`; we already have `Q∤x`. If `h=Qt`, then `B=ktQ−A≥ktQ/2`, giving `FAkt≪X`. The equation is
+
+    6Q²+(6L−20F A k t)Q + 20F A²+5k−1=0.                            (12)
+
+We count by fixing the three smallest of F,A,k,t; their product is `≪X^(3/4)`, giving `X^(3/4+o(1))` choices. The remaining variable and Q have `X^o(1)` possibilities in all cases:
+
+* Leaving t out, Q divides the nonzero constant `20F A²+5k−1` and then t is fixed.
+* Leaving k out, `4F A t Q−1` divides `5p+20F A²` by (12), so divides `6+6L(4F A t)+(20F A²−1)(4F A t)²`, nonzero modulo four. This fixes Q up to divisor factors and then k.
+* Leaving F out, `ktQ−A=B` divides `5p+5k`, hence divides `6A²+6L A kt+(5k−1)(kt)²`. If this vanished, `A/(kt)` in lowest terms would be a root of `6z²+6Lz+5k−1=0`. Coprimality follows from `(A,B)=1`, so `kt|6`, forcing `k=3`. But `3z²+3Lz+7` has nonsquare discriminant `9L²−84` for these L. Thus again use the divisor bound; F follows from x.
+* Leaving A out, complete the square in (12):
+
+      (6Q+3L−10Fkt A)² = 20F(5Fk²t²−6) A² − 60Fkt L A + 9L²−6(5k−1).
+
+  The leading coefficient is positive and the discriminant is `80F[54L²+6(5Fk²t²−6)(5k−1)]>0`. Apply the elementary conic count of §6.3.
+
+This proves the exclusion for Q after the indicated deletion, and likewise for m. The proved claim here does not concern a nonleast Type I denominator.
