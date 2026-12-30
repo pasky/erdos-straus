@@ -4,11 +4,11 @@
 
 Result: At a prescribed large hard prime, an extra bank on `b²+q` leaves only A in Type II and q in Type I at SCALE's middle level (exact Type II minimum, unrestricted minimum `>p^{1/8−ε}`). Separately, a new exception bound for unrestricted locks charges the credit to a divisor count; factoring the opening debt gives a density-one lock through every fixed exponent below 1/6, even within subpower progressions.
 
-Label: CONDITIONAL on (CM) in §2 (the split-residue estimate of [SCALE](../z131/SCALE.md) §2 with subpower support and test norms and translated strips), relative also to Dirichlet GRH as in SCALE §0, its standard prime-character estimate, the order class number formula, quadratic reciprocity, quadratic ideal factorization, divisor bounds, Mertens, PNT and SCALE §§3–5 as specified. The counting-to-debt deductions are not formalized. The GLN comparison is a budget, not adoption of an external result.
+Label: CONDITIONAL on (CM) in §2 (the split-residue estimate of [SCALE](../z131/SCALE.md) §2 with subpower support and test norms and translated strips), relative also to Dirichlet GRH as in SCALE §0, its standard prime-character estimate, the order class number formula, quadratic reciprocity, quadratic ideal factorization, divisor bounds, Mertens, PNT and SCALE §§3–5 as specified. Section 6 also uses Elsholtz–Tao Prop. 1.7 for the Type II upper bound. The counting-to-debt deductions are not formalized. The GLN comparison is a budget, not adoption of an external result.
 
 Label (§§7–8 separately): PROVED elementary (including the divisor bound) for §7 (9)–(11), relative to Mertens and the upper linear sieve for (12); relative also to Dirichlet GRH, its prime-character estimate, CRT, PNT, reciprocity, Erdős–Turán and [CHARGE](../z129/CHARGE.md) §3 for the §7–8 supplies. No CM assumption there.
 
-Scope: A new population at fixed p. Exact minimum **within Type II** over all its coefficients at the middle level, not an unrestricted lock there or at the first or last level. No theorem on a prescribed arrival; no ES lower bound. No effective onset, priority claim or independent audit of the analytic inputs.
+Scope: New populations at fixed p. In §§1–6 the exact minimum is **within Type II** over all its coefficients at the middle level, not an unrestricted lock there or at the first or last level. Sections 7–8 use different levels. No theorem on a prescribed arrival; no ES lower bound. No effective onset, priority claim or independent audit of the analytic inputs.
 
 Review: none.
 
@@ -150,6 +150,12 @@ The opening uses precisely SCALE §3's calculation at t and §4's ceiling inequa
 F1: no negative p-bit at a unit square, nor a split t of class 3 mod 4 there. F2: the factor 4 in (1), the direct-level convention and the square coefficient in the roots are literal; no transport to `8/131,8/241`. F3: prime p is used for the twists and coprimalities, not a criterion at 4545. F4: neither ★, López nor II₁ is supplied at 409, 2521 or 3361. No exclusion of near-square p. Counts fix p throughout; (5) counts only partial lifts. The new sign test is a negative test on coefficients, not a claim that signs select a divisor (FRONTIER §§3–4).
 
 The still-uncontrolled I case for the exact lock is (2) below b, with `u>p^{.75−ε/2}` and (8) too expensive to sum. A failure of this lock is not a payment; even success would not specify `c|x₂/b` in SCALE §6. No conclusion that a better period exponent alone supplies either event.
+
+**Cost of selecting the last correction.** On the population of §5 one can retain `p^{1/2−o(1)}` distinct b with `exp(Ω(L^.75))` available squarefree sign corrections `g₂|P` for each type at `k₂`, yet **at most one** such correction can pay by SCALE's `c|V`, `V=x₂/b`, even considering both types. This does not exclude that one choice.
+
+Indeed exclude `k₂<p^.45` and `ω(k₂)>⌊L^.75⌋/2` before picking one b per surviving level. The latter exclusion costs `≪(X/P)L^{O(1)} 2^{−⌊L^.75⌋/2}` levels by the divisor first moment in this progression (use the block argument of (6) on k₂, coprime to `4P`), negligible by §5. Full sign rank gives the multiplicity by rank-nullity; for each correction the `a≤3` lift is available. At most `p^{2/5+o(1)}` b at fixed p can have **any** paid Type II lift with credit divisible by b: it gives a Type II triple with direct denominator divisible by b, so use Elsholtz–Tao Prop. 1.7 and the divisor bound. The same count excludes all appearances of `pA` in a paid triple for these fixed p,q: `4A−1=(p+b²)/q` is prime to p, so subtracting `1/(pA)` forces a second p-multiple, and A recovers b.
+
+For I, put `G=g₂ a²`. If `c|V`, write `v=V/c`; then `k₂|1+4G(bc/G)²` implies `k₂|p²+4Gv²` by `p≡4bcv mod k₂`. For `c≥p^.2` there are `v≤p^{.3+o(1)}`, only `p^{o(1)}` choices of G, then divisor-many `k₂` and b. For smaller c we have `k₂|G+4b²c²`, so two successes would give `k₂|G₁c₂²−G₂c₁²`. This forces equality by size and thus identical squarefree parts. All these exclusions fit §5's count. The difficulty at this p is precisely selecting the possible exception, or escaping the prescribed lift.
 
 ## 7. A different lock count: recover the credit before the complementary label
 
