@@ -4,13 +4,15 @@
 
 Result: At each sufficiently large hard prime, on `≥X exp(−O(w²))` distinct end debts of BEND's **two** strict whole drops, almost every `j≤exp(c₀ w²/(log w)³)` has the following property. Existence of **any** Type II lift at the complementary label `4cj−1` suffices for a third strict whole drop at unrestricted minima, with a choice of short interval and next class. The sign test for existence has **no** nontrivial small annihilator through `X^{c₁/(log w)³}`. A restricted correction version can repeat for a growing number of rounds, conditional on signs only (§1).
 
-Label: PROVED relative to [BEND](BEND.md) §§1–4 at `ef7026559` and its §0 inputs (including Dirichlet GRH, external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815v1) proof internals through the adaptations there, both unrefereed), [PRIMITIVE](../z131/PRIMITIVE.md) §1, [CHARGE](../z129/CHARGE.md) §3, the classical GRH prime-character estimate, reciprocity, CRT, Hensel, Mertens, PNT, Bonferroni and elementary moments. Pre-z133 sources at `64dabdfcc`. No INTERSECT, SIDESTEP or new signed estimate. Actual continuation beyond two drops CONDITIONAL on an available successful Jacobi test at each such step. No re-audit of the inherited inputs, effective onset, formalization or priority claim.
+Label: PROVED relative to [BEND](BEND.md) §§1–4 at post-review pin `70d8cff89` and its §0 inputs (including Dirichlet GRH, external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815v1) proof internals through the adaptations there, both unrefereed), **including correctness of BEND's adaptation at the new multiplier range `S=⌊exp(2Z)⌋`** (PRIMITIVE reviews covered `S=L²`, not this change), [PRIMITIVE](../z131/PRIMITIVE.md) §1, [CHARGE](../z129/CHARGE.md) §3, the classical GRH prime-character estimate, reciprocity, CRT, Hensel, Mertens, PNT, Bonferroni and elementary moments. Pre-z133 sources at `64dabdfcc`. No INTERSECT, SIDESTEP or new signed estimate. Actual continuation beyond two drops CONDITIONAL on an available successful Jacobi test at each such step. No re-audit of the inherited inputs, effective onset, formalization or priority claim.
 
 Scope: Prescribed p throughout, including near squares. The selection is **before** the third-step sign test. Almost every multiplier means in the integer interval, not among signs of either parity. No third strict move forced, no unrestricted minimum over levels, no payment or ES.
 
-Review: none.
+Review: Internal cross-lab Opus ACCEPT-WITH-FIXES at `6b5a8d9c3` ([report](../../data/z133/xreview/REVIEW_COLUMN_OPUS.md) `16f9c0640`; sibling note and review links resolve on integration). Checked §§0–5, including §§1–5 line by line: BEND interface, transfer and lock, both CRT moments, PRIMITIVE spacing handoff and large-g reduction, backwards readiness induction. Replayed 3,092 lifts at 60 toy labels, 1,502 position identities (593 passing the lock inequalities; no competitor enumeration), and parameter logs. Did not re-prove BEND §§2–4 internals, Hughes adaptations, PRIMITIVE §1 or GRH inputs, or check asymptotic onset, priority or formalization. These fixes have not been independently re-reviewed.
 
-Triage: NULL (partial descent). Proposed FRONTIER §7: on the BEND power-scale two-drop population, one compatible Type II label among nearly all multipliers through `exp(Ω(w²/(log w)³))` suffices for a third strict drop. Besides total parity, only annihilating divisors between `X^{Ω(1/(log w)³)}` and the square root need testing.
+BEND had two Opus ACCEPT-WITH-FIXES reviews at `ef7026559` ([A](../../data/z133/xreview/REVIEW_BEND_OPUS.md) `5d2824f86`, [B](../../data/z133/xreview/REVIEW_BEND_OPUSB.md) `0684223cf`; coverage in BEND §0). COLUMN uses credit `bs` only for BEND's **displayed unreduced minimizer**, as clarified at `70d8cff89`.
+
+Triage: NULL (partial descent). Proposed FRONTIER §7: at `X=p^.04` on the selected BEND two-drop population, COLUMN §1 (2) replaces BEND §5 (7) for **listed j only**, nearly all multipliers through `exp(Ω(w²/(log w)³))`. Further strict whole drops are CONDITIONAL on a successful test at each step. For the third, besides `(n/p)=−1`, only annihilating divisors between `X^{Ω(1/(log w)³)}` and `√n` need testing. When the columns span the valuation-parity hyperplane only that bit remains; neither genericity of this span on these arrivals nor a successful sign is proved.
 
 STATUS delta: none.
 
@@ -36,7 +38,7 @@ All logs natural. For a sufficiently large fixed constant B put
 
     H_i=⌈B 3^i w²/z_i⌉,     U_i=X^{1/(3H_i)}.
 
-Uniformly `z_i≥w^1.8`, `H_i≤w^.3`, `Y_i=X^{1−o(1)}` eventually. In particular `U₁=X^{Ω(1/(log w)³)}`. All constants, including those in BEND, are chosen independently of p.
+Uniformly `z_i≥w^1.8`, `H_i≤w^.3`, `Y_i=X^{1−o(1)}` eventually: `log z_R/log w→1.9` and `log H_R/log w→.1`. These comparisons require scales far beyond even BEND's opening constraint. The correction `.1 log(10¹⁰)/log log w` from the factor `10¹⁰` alone is of order `.1` at `log log w≈23`; even at `w=10^3000` both power comparisons fail (review R3). This is not an onset estimate. In particular `U₁=X^{Ω(1/(log w)³)}`. All constants, including those in BEND, are chosen independently of p.
 
 At `0<k<p`, `k≡3 mod 4`, `x=(p+k)/4`, minimize over both types `T₀=1,p` and all positive integral lifts
 
@@ -82,7 +84,7 @@ Fix a stage, abbreviate `z=z_i, J=J_i, δ=δ_i, U=U_i, H*=H_i, D=D_i`. First cho
 
     ∑_{f≤U} 1/f ≤ exp(−1000z),                                         (3)
 
-where f ranges over odd squarefree integers `>1` with `(r/f)=1` at every `r|D` prime. Through `exp(10⁶ z log z)` use independent uniform draws in the dyad. Each nonsquare test costs probability at most `.51` per draw for large p by the GRH log-weighted prime-character error `O(z¹⁰ log²(2 z²⁰ f))` and partial summation for the nonprincipal character modulo f. Thus expected harmonic weight `≪ z log z·.51^⌈10⁴z⌉` and repeat probability `o(1)` suffice. Above that bound, `log D≤220000 z log z`. Counting periods modulo `4D` by reciprocity costs `O(2^−⌈10⁴z⌉)` per dyad; the `O(L)` dyads cost negligibly since `z≫w`. This proves (3). The sizes also give `log A₁≤.01Z`, `log A_{i+1}≤.01 z_i` uniformly by geometric summation.
+where f ranges over odd squarefree integers `>1` with `(r/f)=1` at every `r|D` prime. Through `exp(10⁶ z log z)` use independent uniform draws in the dyad. Each nonsquare test costs probability at most `.51` per draw for large z by the GRH log-weighted prime-character error `O(z¹⁰ log²(2 z²⁰ f))` and partial summation for the nonprincipal character modulo f. Thus expected harmonic weight `≪ z log z·.51^⌈10⁴z⌉` and repeat probability `o(1)` suffice. Above that bound, `log D≤220000 z log z`. Counting periods modulo `4D` by reciprocity costs `O(2^−⌈10⁴z⌉)` per dyad; the `O(L)` dyads cost negligibly since `z≫w`. This proves (3). The sizes also give `log A₁≤.01Z`, `log A_{i+1}≤.01 z_i` uniformly by geometric summation.
 
 For any integer c in the stage dyad call j bad here if some f of (3) divides `n_j=4cj−1`. We claim that more than `δ J/2` bad j occur at
 
@@ -90,7 +92,7 @@ For any integer c in the stage dyad call j bad here if some f of (3) divides `n_
 
 integers c. A single first moment would not pay for the arrival loss. The moduli f need not be pairwise coprime.
 
-**Overlap deletion.** At any c and any squarefree `Q≤X` there are `o(δJ)` multipliers j with `(n_j,Q)>J`. For a prime `r|Q`, `r>exp(3w)`, divisibility costs at most `J/r+1` choices. The union has proportion `O((log X)(exp(−3w)+1/J))=o(δ)`. Otherwise a gcd exceeding J has a divisor d supported on primes `≤exp(3w)` in `[√J,J]` by taking successive factors, since `exp(3w)<√J` eventually. Each d costs at most `2J/d` choices. The harmonic tail over all such squarefree d is at most
+**Overlap deletion.** At any c and any squarefree `Q≤X` there are `o(δJ)` multipliers j with `(n_j,Q)>J`. For a prime `r|Q`, `r>exp(3w)`, divisibility costs at most `J/r+1` choices. There are at most `log Q/(3w)` such primes, so the union has proportion `O((log X)(exp(−3w)+1/J))=o(δ)`. Otherwise a gcd exceeding J has a divisor d supported on primes `≤exp(3w)` in `[√J,J]` by taking successive factors, since `exp(3w)<√J` eventually. Each d costs at most `2J/d` choices. The harmonic tail over all such squarefree d is at most
 
     J^(−1/(6w)) ∏_{r≤exp(3w) prime}(1+r^(−1+1/(3w)))
       ≤ exp(−z/(6w)+O(log w)) = o(δ)
@@ -105,7 +107,7 @@ Continue at one stage. Use the primes
 
     𝓡=(exp(L^.1),exp(L^.2)],     K=⌊.02w⌋.
 
-Except on `X exp(−Ω(w³))` c, at most `δJ/2` multipliers lack K primes of 𝓡 dividing `n_j` exactly once. Indeed any square at such a prime for any j costs `O(J(X exp(−L^.1)+exp(L^.2)))` c, by counting progressions. For `t=⌈w²⌉` distinct multipliers the union of their hit classes at prime r in 𝓡 has size t since `r>J`. Let N count the hit primes. In the complete independent model the mean of `2^−N` is `∏(1−t/(2r))≤exp(−(.05+o(1))wt)` by Mertens. On the interval, upper Bonferroni through an even order near `100wt` gives the same upper bound up to negligible error: the independent remainder is at most `(.2wt)^m/m!` at the first omitted order m by the reciprocal prime sum; the total rounding cost before normalization is `exp(O(w³ L^.2))` by CRT. If all t fail then `N≤Kt`, costing `≪X exp(−.03wt)` by Markov off the squares. Count ordered t-tuples in both directions as in (4), losing at most `(4/δ)^t=exp(o(wt))`, proving the claim.
+Except on `X exp(−Ω(w³))` c, at most `δJ/2` multipliers lack K primes of 𝓡 dividing `n_j` exactly once. Indeed any square at such a prime for any j costs `O(J(X exp(−L^.1)+exp(L^.2)))` c, by counting progressions. For `t=⌈w²⌉` distinct multipliers the union of their hit classes at prime r in 𝓡 has size t since `r>J`. Let N count the hit primes. The t classes are disjoint at each `r>J`, and `2^−N=∏_r(1−½·1_{hit at r})` is bounded above by its even-order truncation by the sign of the Taylor remainder of `(1−x)^N` at `x=½` about zero. In the complete independent model the mean of `2^−N` is `∏(1−t/(2r))≤exp(−(.05+o(1))wt)` by Mertens. On the interval, upper Bonferroni through an even order near `100wt` gives the same upper bound up to negligible error: the independent remainder is at most `(.2wt)^m/m!` at the first omitted order m by the reciprocal prime sum; the total rounding cost before normalization is `exp(O(w³ L^.2))` by CRT. If all t fail then `N≤Kt`, costing `≪X exp(−.03wt)` by Markov off the squares. Count ordered t-tuples in both directions as in (4), losing at most `(4/δ)^t=exp(o(wt))`, proving the claim.
 
 For the remaining labels we use PRIMITIVE §1 with parameter z, bank D, `K≥10⁵ log z`, and `r₁,…,r_K` the marked primes. In its notation, the **penultimate** probability bound, before coarsening to `T^−300`, is
 
