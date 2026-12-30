@@ -10,6 +10,8 @@ Label: §1 PROVED elementary, using [z132 ISLAND](../z132/ISLAND.md) §§1–3 f
 
 Scope: In §§2–3 each screen and list of split factors is fixed **before** the primes grow. The pointwise bounds §§4–5 require the prescribed factor in x (not necessarily in the credit); no global optimum. Section 6’s sharp example is itself a special polynomial locus, not the general mechanism of §1. Not a criterion proved for arbitrary residual inputs, not an exclusion of other ES payments or of longer HJ walks, not a prime-counting improvement for ES. No general B2 shortcut.
 
+Extension (§8, PROVED elementary): At a **prescribed** split with Q prime, m squarefree, `U²<m, Q≥10⁵m U⁶`, all the inverse-five debts `y≤U`, `y≡±3 mod 10` attain unrestricted minima, except possibly one. A Type I payment in the range at another level eliminates even that exception. For `Q≥10m²` all those y through `√m` work with no exception. Section 9 (PROVED relative to the smooth character estimate under Lean-checked Dirichlet GRH as in z84 LIT_SCOUT; unrefereed) obtains `≫U/log U` distinct starts making a strict move on such splits when `U≥log³m` and m grows; no prime-tuple assumption, no generated divisor assumption, no power-factor-drop claim. Section 10 gives a fixed-length chain into §6 conditional on Schinzel H.
+
 Review: none.
 
 Triage: NULL (positive conditional partial transfer).
@@ -216,3 +218,55 @@ Substitution gives unit values for the whole list at each place, including the d
 Just as in §2 only `5p+1` is active through price five. No other shift of price ≤5 can give NF1: even when p need not equal 1 modulo 16, at price 4 an odd divisor `f≡−p mod 16` has `f≡3 mod 4`, hence `(−4/f)=−1`. At Q and m, WILD leaves only the Type I test `X≡5Y` with `XY|(p+Q)/4` or `XY|(p+m)/4`, at that respective modulus. Modulo m the factors B and U give `19/10,−1/38`; no product with exponents in `{−1,0,1}` equals 5 in ℚ (the negative factor must be omitted). This excludes equality modulo all large m too. Modulo Q consider `2^e R^f T^g` with the same exponent range. The product RT equals `−1/40` modulo Q, and R is a nonconstant affine expression in B. For `f=g` one gets `2^e(−1/40)^g`, never 5. Otherwise equality would give a nonconstant power of R, exponent `±1,±2`, equal to a fixed nonzero rational modulo Q. In `ℚ[B]/(5B²−16)` neither R nor its square is rational (both have nonzero linear term after reduction), so clearing denominators gives a linear remainder `cB+d` with `c≠0`. It is nonzero and of size `<Q` for large B, impossible. This excludes every negative label as claimed. ∎
 
 The fixed-input opening in §§4–6 is the `Q|F` branch of (11). It changes type while retaining Q as a factor, even though no Type II payment with this factor and credit can exist at these sizes. Reaching equality is restrictive: the sharp input itself is a polynomial locus. No argument here forces an arbitrary residual split onto this locus, or supplies the divisor in (3) at that split.
+
+## 8. Simultaneous locks without a planted payment
+
+Now let **any** split be given at the prescribed prime as in §1, with Q prime and m squarefree. Suppose for integer `U≥3` that
+
+    U²<m,       Q≥10⁵ m U⁶.                                          (15)
+
+For **all but at most one** of the integers `y≤U`, `y>0`, `y≡±3 mod 10`, the following full-credit lift has unrestricted minimum y:
+
+    G_y=(m+y²)/20,   x_y=6Q G_y,   k_y=(1+6Q y²)/5,
+    F=G_y,    root=6Q y,    gcd=6Q,    quotient 5.                     (16)
+
+The formula is FIVE §1, and directness follows as in (2). The possible exception comes solely from Type I. In particular at the §6 split, for all sufficiently large B and every U satisfying (15) with `U≥5`, there is **no** exception, as the paid Type I level K has `n=114≤6U²` but `114/6=19` is not square. These assertions are about level minima, not graph isolation.
+
+**Type I rigidity.** In fact among **all** direct `K=4QD−p=(1+nQ)/5` with `1≤n≤6U²`, there is at most one n supporting any Type I lift of debt `z≤U`. No divisibility by 3 required. Use `D=(6m+n)/20<.6m`, and `x=QD=F A V` as in §§5–6. The Type I relation is `tK=4F A² z²+1`. As there, for positive integers W,L,
+
+    W L K=4D² z²+C W,
+
+where `(W,L,C)` equals `(F(V/Q)²,t,1)` for `Q|V`, `((F/Q)V²,j,−n)` for `Q|F`, or `(FV²,l,n²)` for `Q|A`. Here `t=5+jQ` in the last two cases and `l=(j+5n)/Q` in the last, as in §6. Put `J=n W L`. Since `K−n²>nQ/6`, we obtain
+
+    J/z² ≤ 24D²/Q < 9m²/Q,
+    Q J/z²=(6m+n)²/20+(5C−L)W/z².                                   (17)
+
+The last summand has magnitude at most `6n² WL/z² ≤54n m²/Q`. Consequently `|Q J/z²−(9/5)m²|≤2mn`. For two competitors the rational values `J/z²` then differ by at most `24m U²/Q<1/U⁴`, forcing equality. Comparing (17) again, the two squared terms divided by 20 differ by at most `648 U²m²/Q<.6m`, so n too must be identical. This second comparison uses the positive linear coefficient in n.
+
+**Type II at (16).** Consider a competing `x_y=F A V` with `z<y`, so `V+A z²=h k_y`. If `Q|F`, the left side is at most `D(1+z²)<k_y`. Otherwise `h≤2x_y U²/k_y≤6m U²<Q`, and if `Q|A` we have `h≡5V mod Q`, whereas if `Q|V` we have `h≡5A z² mod Q`. The right sides are ≤`5D U²<Q`, forcing equality. The first gives `G_y z²=F y² V²`, the second `G_y=F y² A² z²`. Every prime of y occurs in `G_y` with exponent at most one (squarefree m, `y` coprime to 10). Hence the first forces `y|z`, and the second is impossible. This proves the theorem.
+
+**Longer range when `Q≥10m²`.** Then all `y²<m` in (16) attain their unrestricted minima without (15). Indeed the Type II argument just uses `Q>6m y²`, and in Type I `n=6y²<6m` still gives `K−n²>nQ/6` for `m>18`; hence the first bound of (17) contradicts `J/z²≥n/z²≥6`. For `m≤18` the only allowed m is 11, and `n=54`, `Q≥1210` gives `K−n²>0` though not necessarily `>nQ/6`. In this case `D=6`, `z≤2` gives `4D² z²≤576<K−n²` already. ∎
+
+## 9. Strict moves at the given split
+
+Assume (15), or the last case of §8 with any `U²<m`. Let m grow, `U≥(log m)³`. Then at this **one** split there are `≫ U/log U` distinct y in (16) with a strict whole-debt move to another (16) of smaller minimum, relative to Dirichlet GRH as in §0. The number of distinct arrivals is `≫ U/log m`. Primality of Q and the squarefree residual support remain inputs; these conditions are not claimed for every active shift.
+
+Take a prime `U/4<q<U/3`, `q≡1 mod 10`, `(−m/q)=1`. We have `≫U/log U` such primes. Indeed `(−m/q)=(q/m)` by reciprocity. The odd squarefree `m≡3 mod 4` is coprime to 10; the Jacobi character times any character mod 10 is nonprincipal. Insert a fixed nonnegative smooth bump supported inside `(1/4,1/3)` on the q/U scale. The standard smooth GRH explicit formula gives `O(√U log(2mU))` error in each von Mangoldt sum, also for the main term against just the mod-10 projector (cf. [SKEW §3](SKEW.md)); prime powers and the primes dividing m contribute `O(√U log U+log m)`. These are `o(U)` in this range. Thus the two projectors have a positive main term, giving the count.
+
+Start at `y=3q`. For a representative `0<r<q` of a root of `−m mod q`, one of
+
+    r, r+q, r+2q, q−r, 2q−r, 3q−r
+
+is `±3 mod 10`. Indeed for `r mod 10` the first three cover `{3,7},{2,6},{1,5}` and the other three cover `{8,4},{9,5},{0,6}`. Choose any such z. Then `z<3q`, `q|G_z`, so **the next full credit `6QG_z` contains the preceding debt `3q`**. The first and second denominators both change (and the quotient stays five). One exceptional level from §8 costs at most one start and `O(log m/log U)` q as arrivals: at a fixed z all these q divide `m+z²<2m`. This is `o(U/log U)`; the same multiplicity bound gives the number of distinct arrivals. Thus the comparison is between actual unrestricted minima. There is no lower bound for the ratio beyond strictness.
+
+Without GRH the six-residue step and its exception count apply to any supplied set of such q. If there is no exceptional y, even one q suffices. For example `q=3^(2a)` with `a≥1` works as a composite substitute when `m≡2 mod 3`, `3q≤U`: the unit square roots lift by Hensel, and for `q≡−1 mod 10` negating all residues in the table gives the same conclusion. This last assertion is not a prime-count estimate. None of these strict moves forces the terminal divisor.
+
+## 10. Several moves into the Type I payment
+
+Under the same Schinzel H input as §7, for any **fixed** j one may reach (13) by a chain of j strict whole-debt moves, keeping that section's WILD controls. Only the last move changes type. This is a separate programmed family, not a way to choose the next root on an arbitrary arrival.
+
+Take `j≥1`, `y_j=3`. Choose primes `y_i≡3 mod 10` backwards for `i=j−1,…,1`, each sufficiently large compared with all later ones and the primes of §7. Require
+
+    B ≡ (19−y_{i+1}²)/10 mod y_i.
+
+This prescribes `m≡−y_{i+1}² mod y_i`. All §7 prime polynomials may be kept units: at the first new center `B=1` (successor 3) their values are nonzero rationals (`Q=−11/19`, `m=−9`, `p=115/19`, and the four in (14) are nonzero). At every later center B is negative with large magnitude, avoiding the finite set of roots of the same polynomials. Choose each new prime by Dirichlet beyond all prime divisors of the nonzero numerators and denominators there. Thus the §7 admissibility argument still applies and we obtain arbitrarily large prime inputs. Since `Q≍m²`, (15) holds eventually with `U=max(5,y₁)` fixed, and §8 gives every old minimum (16) on the list. Each new prescription supplies `y_i|G_{y_{i+1}}`. Finally `3|3QB` in (13). This proves the assertion. **The completion does not depend on the chain**, and the fixed-list supply does not iterate §9.
