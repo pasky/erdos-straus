@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: At a prescribed large hard prime, an extra bank on `b²+q` leaves only A in Type II and q in Type I at SCALE's middle level (exact Type II minimum, unrestricted minimum `>p^{1/8−ε}`). Separately, a new exception bound for unrestricted locks charges the credit to a divisor count; a prescribed factor extends the sparse-exception opening range to every fixed exponent below 1/6 on that progression.
+Result: At a prescribed large hard prime, an extra bank on `b²+q` leaves only A in Type II and q in Type I at SCALE's middle level (exact Type II minimum, unrestricted minimum `>p^{1/8−ε}`). Separately, a new exception bound for unrestricted locks charges the credit to a divisor count; factoring the opening debt gives a density-one lock through every fixed exponent below 1/6, even within subpower progressions.
 
 Label: CONDITIONAL on (CM) in §2 (the split-residue estimate of [SCALE](../z131/SCALE.md) §2 with subpower support and test norms and translated strips), relative also to Dirichlet GRH as in SCALE §0, its standard prime-character estimate, the order class number formula, quadratic reciprocity, quadratic ideal factorization, divisor bounds, Mertens, PNT and SCALE §§3–5 as specified. The counting-to-debt deductions are not formalized. The GLN comparison is a budget, not adoption of an external result.
 
-Label (§§7–8 separately): PROVED elementary (including the divisor bound) for §7's exception bounds, relative also to Dirichlet GRH, its prime-character estimate, CRT, PNT, Mertens, reciprocity, Erdős–Turán and [CHARGE](../z129/CHARGE.md) §3 for the §7–8 supplies. No CM assumption there.
+Label (§§7–8 separately): PROVED elementary (including the divisor bound) for §7 (9)–(11), relative to Mertens and the upper linear sieve for (12); relative also to Dirichlet GRH, its prime-character estimate, CRT, PNT, reciprocity, Erdős–Turán and [CHARGE](../z129/CHARGE.md) §3 for the §7–8 supplies. No CM assumption there.
 
 Scope: A new population at fixed p. Exact minimum **within Type II** over all its coefficients at the middle level, not an unrestricted lock there or at the first or last level. No theorem on a prescribed arrival; no ES lower bound. No effective onset, priority claim or independent audit of the analytic inputs.
 
@@ -197,7 +197,25 @@ For example, for each `1/7<α<1/6`, **any** `r≍p^{4α−1/2}` leaves at most `
 
 **Compatibility detail.** For an arbitrary r do **not** assume the small primes avoid `(t+1)/4`. Put `w=log L`. Require `t≡3 mod 8`, and `t≢−1 mod l` at the odd primes `l|r`, `l≤L²`. Expand by inclusion–exclusion to odd Bonferroni order `2⌈100w⌉+1`, choosing t in `(Z,2Z]` with `Z=exp(w³)`, not necessarily in the smaller band. The split sign and `3 mod 8` have independent main density `1/8`; the excluded primes have factors `1/(l−1)`. By Mertens their sum is `O(log w)` and the product of survival is `≫1/w` (compare with `∏(1−1/l)` using the convergent quotient product). The first omitted term `O((C log w)^j/j!)`, `j=2⌈100w⌉+2`, is negligible. There are `exp(O(w²))` terms, each with log-weighted prime error `O(√Z L²)` by Dirichlet GRH including the split projection. Primes `l|r` above `L²` exclude at most `O(L(Z/L²+1))` integers by counting multiples of l in `t+1`; after multiplication by `O(w³)` this is negligible. Also discard `t|r`. Now prescribe `4W²≡−p mod t` in one orientation and W a unit at every prime of `(t+1)/4`; this gives the claimed progression since `x=k(t+1)/4−W²`. This construction proves the assertion with **subpower** t, not with a guaranteed polylogarithmic t.
 
-These are large prescribed factors in openings, not a way of transferring every such W to another minimum. The `1/6` exponent concerns a family of progressions, not all W in a dyad; at `r=1` (11) gives SHOULDER's `1/7` threshold.
+**All W in a subpower progression.** In fact the exceptional count for `1<W≤Y=p^α`, fixed `0<α<1/6`, `t≤T=p^{o(1)}`, in **any one** class modulo `M=p^{o(1)}`, is
+
+    ≪_α (Y/M) (1/w + log(MT)/L) = o(Y/M).                           (12)
+
+This controls failure of the implication in (11): the opening must be direct, integral and coprime as specified there. One can therefore take a class ensuring these conditions for a particular t, or count W with **some** failure up to T, not count pairs. This is a fixed-p bound, not an average over p. Compared with SHOULDER the gain is the range, not a power saving on the whole dyad.
+
+To see (12), take `0<δ<min(α/10,1−6α)` fixed. Before the sum over `t≤T`, the `p^{o(1)}` in the proof of (11) can be bounded by `exp(C L/w)` times a fixed power of T, by the usual maximal divisor bound and `E≪T³Y⁸/p`. In particular after that sum the bound is at most
+
+    exp(C L/w) T^C (1+Y⁸/(p r²))
+
+for some absolute C. Take `η=10(C+1)(1/w+log(MT)/L)`, eventually `<δ`. Discard `W≤ηY`, costing `O(ηY/M)` sites. All but `O_α(ηY/M)` sites have a prime divisor `l∈(p^η,p^δ]`: use the dimension-one upper linear sieve on the progression at level `Y^{1/2}` (sifting ratio `α/(2δ)>5`). These primes exceed M, so local densities are `1/l`, with rounding errors at most one per squarefree product, total `O(Y^{1/2})`; the density product is `O_δ(η)` by Mertens. For each remaining W take `r=W/l`, then
+
+    η Y/p^δ ≤ r ≤ Y/p^η.
+
+Summing (11) over **all integers** in this range, without charging the number of possible l again, bounds the remaining exceptions by
+
+    ≪ exp(C L/w) T^C (Y/p^η + Y⁷ p^δ/(η p)) = o(η Y/M).
+
+The first term uses the definition of η, and the second uses `6α+δ<1`. This proves (12). There is no assertion at every W, at the endpoint `1/6`, or that every such debt can be transferred to a smaller one.
 
 ## 8. A strict drop with two exact, unrestricted locks
 
@@ -205,7 +223,7 @@ This separate application illustrates the credit count in (10). For every fixed 
 
     k₀=(p+4Q²)/l,   (credit,debt)=(1,Q),
     k₁=(p+4Q b²)/t, (credit,debt)=(Q,b),  t=4Q−1,  4X<Q<9X,
-    t | p+b²,        Q squarefree.                                   (12)
+    t | p+b²,        Q squarefree.                                   (13)
 
 Both lifts are II and use coefficients `1,Q` and roots `Q,b` respectively. This is a **single** drop, with `Q>2b`. The new exception count extends the direct size test's `1/13` range here (see below); the value of enlarging the scale is methodological, not an ES record.
 
@@ -215,6 +233,6 @@ We can retain a constant fraction with Q squarefree. For primes `r∤MP`, `r≤p
 
 For all but a vanishing fraction of the **original** choices of q, the roots of `−p` modulo t hit `(X,2X)`. Indeed in the uniform choice of root signs, bound the absolute Fourier coefficient at a fixed nonzero frequency by the product of the absolute cosines on the primes of P, dropping the q factor. Each argument is `2π` times that frequency times a fixed unit times `q^{-1}` divided by its prime, by CRT. Over uniform units modulo P its mean is at most `2^{−⌊w²⌋/2}` at any bounded nonzero frequency by independence and the cosine second moment. Use the preceding prime equidistribution, Markov and Erdős–Turán through a sufficiently large **constant** cutoff: the normalized interval has length `X/t>1/32`. This proves the assertion as in [CHARGE](../z129/CHARGE.md) §4. Each b determines t up to divisors of `p+b²`.
 
-At `k₀`, `(Q,x₀)=1` by the prescription at l and `x₀=k₀(l+1)/4−Q²`; CHARGE §3 gives uniqueness since `Q⁸=p^{8α+o(1)}=o(p)`. At `k₁`, `4Q≡1 mod t` gives integrality, and `x₁=QV` with `tV=p+b²`, `(b,V)=1`. Both k are direct by size and parity. Here `R=Qb²`, `W=b`, `D=1`, and the first three inequalities of (9) hold since `k₁≍p/X`, `x₁/k₁≪X`, `R≪X³`; in particular `R²W²≪X⁸`. Take `E=C X^{13}/p` with a sufficiently large constant C in (9). Thus only `O((X^{13}/p)p^{o(1)})` pairs can break, a power saving against the supply: `s=1`, Q and b are determined by t,R. This proves (12). CHARGE's direct size bound instead compares `x₁²R²W⁴/k₁²≍X^{12}` with `k₁≍p/X`.
+At `k₀`, `(Q,x₀)=1` by the prescription at l and `x₀=k₀(l+1)/4−Q²`; CHARGE §3 gives uniqueness since `Q⁸=p^{8α+o(1)}=o(p)`. At `k₁`, `4Q≡1 mod t` gives integrality, and `x₁=QV` with `tV=p+b²`, `(b,V)=1`. Both k are direct by size and parity. Here `R=Qb²`, `W=b`, `D=1`, and the first three inequalities of (9) hold since `k₁≍p/X`, `x₁/k₁≪X`, `R≪X³`; in particular `R²W²≪X⁸`. Take `E=C X^{13}/p` with a sufficiently large constant C in (9). Thus only `O((X^{13}/p)p^{o(1)})` pairs can break, a power saving against the supply: `s=1`, Q and b are determined by t,R. This proves (13). CHARGE's direct size bound instead compares `x₁²R²W⁴/k₁²≍X^{12}` with `k₁≍p/X`.
 
-No local-to-global inference is used: the sign projections in the supplies require a nonsquare p, and (12) uses `4Q−1` and the literal square coefficient 4. The growth rates are asymptotic only, with no conclusion at the restricted-family zeros or for numerator eight; primality is used in (10) and the gcd calculations. The new populations are unpaid and do not supply a divisor at a terminal level.
+No local-to-global inference is used: the sign projections in the supplies require a nonsquare p, and (13) uses `4Q−1` and the literal square coefficient 4. The growth rates are asymptotic only, with no conclusion at the restricted-family zeros or for numerator eight; primality is used in (10) and the gcd calculations. The new populations are unpaid and do not supply a divisor at a terminal level.
