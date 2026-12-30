@@ -8,11 +8,15 @@ Label: PROVED relative to elementary divisor estimates, Mertens, quadratic recip
 
 Scope: Ordinary primes. After ℓ, T, choose p arbitrarily large, **not** polynomially bounded in T. The prime examples already have ★ elsewhere. In particular no obstruction to an unrestricted low-debt solution, and no proof or disproof of ordinary ES.
 
+Result (§§6–8, separate): At the **same** primes one can prescribe both the first seven-chart ET period f and the least positive rational height g of a negative HJ word of length at most three, `g>f` in the range of §7, for log-prime budget `≪_η(log f)^(4+η)+(log g)^(3+η)`. The tool is a multiscale minorant costing the **sum of mass times log period**, plus maximum log period times log of the number of events. This also answers the two-size question in [z79 WILD_ES §8](../z79/WILD_ES.md) in this range.
+
+Label: §6 PROVED relative to the internal finite energy and local lemma inputs specified there; §§7–8 PROVED relative to §6, [z111 STEER](../z111/STEER.md) §§2–4 (incl. Elsholtz–Tao, Shiu, Pólya–Vinogradov, Landau–Page, smoothed explicit formula, Mertens, log-free density (7) there and fixed-AP PNT), [z110 FREE](../z110/FREE.md) §1, and also Gallagher (G) and Page–Landau as specified in §8 for arbitrary endpoint pairs. No Gallagher (G) needed for the simultaneous infinite sequence. No improvement of either power 1/4 or 1/3 separately. A chosen sequence of soluble primes, **not** a hit criterion for arbitrary p.
+
 Review: none.
 
-Triage: BARRIER-SCOPED (prefixes of the three tests; profile obstruction).
+Triage: RECORD (proposed, internal joint bound only, §§6–8); BARRIER-SCOPED (§§1–5).
 
-STATUS delta: none.
+STATUS delta: in §1D seven-chart row retain z110's each fixed least nonresidue qualification. Add: “Simultaneously at primes `p≡1 (840)` one can force `H_ES>exp((log p)^κ)`, `J>exp((log p)^λ)` finite for any fixed `0<κ<1/4, 0<λ<1/3`, with arbitrary Legendre signs on `b<q≤c log p` after a sufficiently long square prefix (z133 `notes/z133/BYPASS.md` §§6–8, PROVED rel. §0 incl. z111 STEER transfer, no (G); exact two-endpoint prescriptions in §7's range rel. (G)).”
 
 |Screen|Check|
 |---|---|
@@ -142,3 +146,131 @@ For two growing roots use Dirichlet approximation to find positive `a,b≤2√q`
 with `δ=2` if a,b both odd, 1 otherwise. All solutions have the same slope modulo q except if both entries vanish. Take `1≤j≤b` initially, then increment `(h,j)` by `(a,b)`. For each odd prime s dividing C remove at most two classes of the increment, including none for an entry with zero step modulo s since the determinant is a unit. At 2 if `2|C` or `δ=2`, require both entries odd: this costs one class by the choice of δ. For any interval of `L=2·10^{ω(C)+1}` consecutive increments, inclusion-exclusion has error at most `3^{ω(C)+1}` against main term at least `L/3^{ω(C)+1}`; the same reasoning suffices for the one-entry choice. Use the interval starting at `⌈log q⌉`. Thus `j≤b q^{o(1)}<q` and `h≪(q/b) q^{o(1)}`. Neither vanishes modulo q, and their gcd divides δq, hence is 1. The product and growth assertions follow. ∎
 
 The square coefficient buys a rational approximation at one label. Paying both roots is precisely what this construction does not achieve: `hj=1` would make the final two fractions units, and the adverse profiles already exclude a product saving by any fixed power. Neither changing which old denominator is retained nor switching to the inverse face evades the **conditional** prefix obstruction. Counts or iterative minima with both labels outside it are untouched.
+
+## 6. A multiscale minorant for the real-prime question
+
+The all-period obstruction above relies on p chosen **after** the cutoff. Can one separate the costs of actual searches at several different scales of the very same p? First we make the ordered-square method pay **each event's own log period**. Notation here is independent of §§1–5.
+
+Work in a finite product of independent uniform prime-adic digits on a fixed unit fibre; an initial string (possibly empty) may already be fixed at each prime. Use prefix cylinders E each prescribing one class mod `n_E≥2` (its absolute period), omitting contradicted tests. Put `l_E=log n_E≤L`, `L≥1`, `s_E` the number of primes with free digits used, `x_E=β^{s_E} Pr(E)` with `β>1`, `ρ=(3/4)log β≤1/4`. Assume no deterministic event and each prime has total incident x-weight at most ρ. Let F be the indicator of avoiding all N events, `δ=𝔼F`, and
+
+    W=∑ x_E l_E.
+
+**Lemma.** On the fibre there is a real linear combination B of cells using only the event primes, with `B≤F`, `𝔼(F−B)≤.01δ`, and each cell of modulus at most D where
+
+    log D ≪ W + L log(2N+2).                                          (6)
+
+In particular `𝔼|B|≤1.03 𝔼B`. Products with the original fixed fibre may also cost its modulus. No norm of the coefficients in this representation is claimed.
+
+**Proof.** Use the local lemma as in [z79 WILD_ES §9.2](../z79/WILD_ES.md): for any deletion of atoms of total x-weight S, avoidance probability increases by a factor at most `exp(4S/3)`. Indeed in every subfamily the conditional probability of an atom given avoidance of any other atoms is `≤x_E`: in the induction first condition on non-neighbours (independent of E) and then pay `∏(1−x)^{−1}≤exp(4ρ s_E/3)=β^{s_E}` for neighbours. Here adjacency means sharing a free prime, and `x_E≤1/4`. This also gives `δ>0` and the deletion bound by multiplication.
+
+Order events by **nondecreasing** `l_E`. At event A put `l=l_A`, and on the additional cylinder A let G be avoidance of all earlier events. Its orthogonal independent-digit components `G_U` are defined on the still free digits there, with `m_U=∏_q q^{1+max U_q}` using absolute digit indices starting at zero, omitting empty prime factors. We claim the relative energy bound
+
+    ∑_U 2^{log(m_U)/(2l)} ‖G_U‖²₂  ≤  δ β^{s_A} exp(C W/l)           (7)
+
+with an absolute constant C. Merely applying the bound 1 in [POINTWISE_OMEGA11](../../POINTWISE_OMEGA11.md) Lemma 1.1 would restore the cost `L∑ x_E`.
+
+Here are the precise imported steps. In that proof put `λ_q=2^{log q/(2l)}`; use digit increments `b_i=λ_q^{i+1}−λ_q^i`, except at the **first** remaining free digit where the increment is `λ_q^{i+1}−1`. For any outcome z under the extra conditioning, form the hypergraph of supports on free digits of the true earlier events. A remaining edge E has weight `w_E=∏_{i∈E}(1+b_i)≤2^{l_E/l}≤2`: after the initial increment each factor is at most `λ_q²`, since `λ_q^{v_q(n_E)}≤√2` at each used prime. By the filtration calculation in OMEGA11 Lemma 1.1 up to `G′_F≤𝔼 Q`, then the **matching** bound of [POINTWISE_OMEGA10](../../POINTWISE_OMEGA10.md) Thm 3.4, the left hand side of (7) is at most
+
+    𝔼_{z|A} ∏_{E∈𝒟(z)} (w_E−1)
+
+for **any** disjoint matching of these true events, chosen after seeing z. Specifically the filtration bounds the energy by the expectation of the sum of squared alternating cover counts weighted by the products of the b's, using at most one tail per prime before adding the other nonnegative summands. Thm 3.4 applies pointwise to this sum, with weights `1+b_i`; there is no global choice of a matching required. These steps allow repeated or empty edges, as well as primes whose first free digit has changed on A.
+
+Take a maximal prime-disjoint matching of true earlier events among just those using no free prime of A. These are untouched by conditioning. For a fixed possible matching 𝒟, all its events must hold, and all earlier events disjoint in primes from 𝒟 and A must fail. These requirements on the matching and its exterior are independent, also on A. The latter avoidance has unconditional probability at most
+
+    δ exp(4W/(3l)) β^{s_A + ∑_{E∈𝒟}s_E},
+
+by deleting A and the later events (cost `≤W/l` by ordering) and the earlier neighbours including the matching. No conditional probability estimate on an earlier neighbour **of** A was assumed. Since `w_E−1≤l_E/l` by convexity, summing over the matchings costs in addition at most
+
+    ∏_E (1+x_E l_E/l) ≤ exp(W/l).
+
+This proves (7). The argument does not drop the avoidance factor δ when conditioning.
+
+Finally for the ith indicator `I_i` truncate its corresponding G on that cylinder to `log m_U≤τ=C′(W+L log(2N+2))` (empty family trivial). Extend the truncation `u_i` by ignoring digits fixed on the cylinder. By (7), for sufficiently large absolute C′ its squared conditional error **times the probability of the cylinder** is at most `.01δ/(N+1)^3`, since `Pr(A)β^{s_A}=x_A≤1/4`. Use the ordered-square expression of [H4_NOT_POLYLOG](../../H4_NOT_POLYLOG.md) Lemma 5,
+
+    B=1−∑_i I_i (1−∑_{j<i} I_j u_j)².
+
+At the first true event the subtracted term is one, so `B≤F`; later subtractions are squares of sums of earlier errors on their cylinders. Cauchy and summation cost at most `N²` times the sum over j of `Pr(I_j=1)` times the conditional squared error, proving the mean estimate. Each component is a combination of cells mod `m_U`, so the resulting log level is at most `3L+2τ`. ∎
+
+## 7. Prescribing two different search minima
+
+Write `H_ES(p)` for the least period in **any** of the seven Elsholtz–Tao charts of [z78 WILD_ES §6](../z78/WILD_ES.md), using their actual periods and both orientations. Write `J(p)` for the least `max(U,V)` over positive integers U,V with `p∤V`, `a≡U/V mod p`, `1≤a<p`, `(a/p)=−1`, and HJ length of `p/a` at most three ([z110 FREE §1](../z110/FREE.md), ceiling divisions). `A_min(p)` is the least such a with length exactly three, all digits at least two ([z79 WILD_ES §9](../z79/WILD_ES.md)). Empty minima are infinite. These are three different definitions, in particular `J≤A_min`. In §7 the function J is not §2's alphabet parameter. No lower bound on *arbitrary* ES grammars is meant.
+
+**Theorem.** Fix `0<η<1`. For any sufficiently large primes
+
+    f≡−1 mod 24,   g≡7 mod 8,   f<g,   L=log f,   L<M=log g≤L²,
+    R = L^{4+η} + M^{3+η},
+
+there is a prime `p≡1 mod 840` with
+
+    H_ES(p)=f,          J(p)=A_min(p)=g,          log p ≍_η R.        (8)
+
+One may prescribe **arbitrary** Legendre signs `(q/p)` at primes `b<q≤R`, with squares through b, for any sufficiently large fixed absolute b. The bound for every pair uses (G) as in §8. Without (G) all these conclusions hold for an unbounded sequence with `M≍L^{(4+η)/(3+η)}`. In particular for any fixed `0<κ<1/4, 0<λ<1/3` a single infinite sequence achieves `H_ES>exp((log p)^κ)`, `J>exp((log p)^λ)` finite, with arbitrary prescribed signs through `c log p` after the square prefix, for some constant `c=c(κ,λ)>0`. Take η sufficiently small and use (8).
+
+**Significance.** This is the two-size question posed in z79 WILD_ES §8, with a restricted choice of residue classes for the endpoints and the stronger **rational** height on the HJ side. The individual powers are the old ones, not improved; the earlier every-fixed-least-nonresidue clause down to 11 of FREE is **not** asserted jointly here. At `M≈L^(4/3)` the single-width budget based on `M` times the sum of the two mass bounds would be `L^(13/3+o(1))`, not `L^(4+o(1))`. A terminal digit `p≡−1 (f)` as in STEER would itself give `J≤f` by a negative length-two word. Checking `STATUS.md` §1D and the cited notes and searching the repository I found no previous simultaneous statement at these exponents; no external priority inference.
+
+**Endpoints and their interference.** Prescribe
+
+    p≡−2/3 mod f,               p≡−2 mod g.                         (9)
+
+At f use the II2 chart `a=2, c=3, d=(f+1)/24`, `f=4acd−1`, `p≡−4a²d mod f`. Concretely `B=(pc+a)/f` gives `4aBcd=pc+a+B`; thus `aBd,pacd,pBcd` are actual denominators. At g use `u=2, t=(g+1)/2, v=(p+2)/g`; `p=tuv−u−v`, `p/g=[v,t,u]` in the HJ convention. For `p>2g²` the word is interior, and `(g/p)=(−2/g)=−1`. This gives the upper bounds; the payment at f is not being read as a short HJ word.
+
+Forbid all the ET atoms of period n below f and the following two lists of unit atoms, retaining only residues negative in Jacobi symbol at the odd part of n:
+
+    D:   2≤n<g,     p≡−u mod n,    u|n+1;
+    P:   n=xy≥2,    p≡−x−y mod n,  1≤x,y<g,  (x,y)=1.
+
+They exclude every competing positive fraction of height `<g`: this is [FREE §1](../z110/FREE.md) with the actual separate cutoffs. Namely reduce the fraction. A unit denominator or numerator gives D using the HJ recursion (inversion reverses the word); otherwise `(V,U)` is a record of the lattice `y≡ax mod p`, since `UV<p` and a distinct dominating point would give an impossible determinant. The records are precisely the HJ rays between the axes. Thus this must be the sole internal record of a length-three word, `p=Va−U`, `a=tU−1`, giving P. Reciprocity at `p≡1 (8)` gives the sign at the odd part since `(a/p)=(UV/p)`. None of the tested periods is divisible by g, **including P**, even though its periods can exceed g. The use of four to decode negative HJ words does not give an 8-decoder; the two upper bounds in (8) already use actual positive integer data for four or an HJ expansion, with no transfer to 131 or 241. No near-square or composite extrapolation is being made.
+
+Some HJ periods are divisible by f, but the **total unconditioned harmonic mass** of those compatible with (9) is `≪ M²/f²`. In D, `u≡2/3`, `(n+1)/u≡3/2 mod f`, so both variables lie in classes with least positive representative `≫f`; sum their reciprocal weights up to g using `1/n≤2/(n+1)`. In P one variable is divisible by f, the other `2/3 mod f`; use the same estimate, allowing both orientations. This second factor of `1/f` is essential for fixing the f-digit. There is no assumption of independence between ET and HJ solutions.
+
+**Finite illustration only (EVIDENCE).** `f=23,g=31,p=5806081` gives the two equalities by the same tests. Replay: test p by trial division through 2410. It is 1 mod 840 and satisfies (9); the even ET periods below f (`4,8,12,16,20`) see a unit square, the odd ones `n=4acd−1<23` have no `(a,c,d)` with `n|p+4a²d` (loop over `acd≤5`). For D loop `2≤n<31`, `u|n+1`; for P loop `1≤x,y<31`, `(x,y)=1`, `n=xy>1`. Keep negative n by `n^((p−1)/2)≡−1 mod p`: no indicated congruence. This does not check the asymptotic sieve.
+
+## 8. Transfer on the same fibre
+
+Here are details of the selection and prime transfer for (8). They identify the changes needed to [STEER §§2–4](../z111/STEER.md); using its headline result with an extra digit of measure `1/(f−1)` would not be justified.
+
+**Mass inputs.** For either family count the indexed unit atoms with period n by `N_n`. Use size t equal to L on ET, `2M` on D,P. The bounds needed are
+
+    ∑_{n≤exp t} N_n/n ≪ t^d (log t)^C,        d=3 (ET), d=2 (D,P),
+    ∑_{n≤exp t} N_n^a/n ≪_a t^{O_a(1)}         (a≥1 fixed).            (10)
+
+ET uses [z78 WILD_ES §6.2](../z78/WILD_ES.md) with its stated inputs including ET Prop. 1.4 and the twisted root mean. For D,P use `N_n≤τ(n+1)+τ(n)` and harmonic divisor moments. Both infinite menus have these bounds under arbitrary truncation, and no atom contains a unit square (ET Prop. 1.6 as used in z78 §6; D,P by the sign filter).
+
+Take `β=1+1/log M`, `ρ=(3/4)log β`, `Y=M^K` with a sufficiently large fixed K. Draw full coordinates through Y from the safe law of [BLIND §§2–3](../z111/BLIND.md) for the union using (10), as in STEER §2. Explicitly start through b with square units and `1 mod 840`, conditioned on initial potential at most one (probability ≥1/2 in those classes for b sufficiently large). Continue by drawing uniformly on the good branches of the prescribed sign, available with ambient measure ≥1/4; beyond R ignore the signs. This applies also to the full D and P lists without the final cutoffs. The law avoids every atom supported through Y. On any modulus d supported there the probability of a specified unit class is
+
+    ≪ 8^{ω(d)} / φ(d).                                               (11)
+
+The constant includes the absolute 840 conditioning. We use `Y>R` and `Y<f` eventually. On the prime f itself fix (9) only to the **first** digit. At g the pin (9) is disjoint from all tested moduli.
+
+**Projection bounds.** For every atom E of modulus n (including f-multiples) put
+
+    Z_E=β^{ω(n)}/φ(n) · ∏_{q^v∥n, q≤Y} ∑_{i=0}^v φ(q^i) [chosen class agrees with E mod q^i].
+
+For any number of fixed digits at each prime through Y (initial segments of the chosen path), before the pins (9) `Z_E` bounds the weight `x_E` in §6 on the **uniform** fibre, since the current depth clipped at v is one of the summands. For f-multiples delete incompatible atoms, and use `(f−1) Z_E` as envelope on the rest. Write `Z′_E` for the resulting envelopes. This handles arbitrarily deep f-powers. Let `n_Y` be the Y-smooth part. For either list of (10) the f-free contribution satisfies, for fixed arbitrarily small `σ>0`,
+
+    𝔼 ∑ Z′_E (1+log n_Y) ≪_{K,σ} t^{d+σ}.                            (12)
+
+Indeed (11) gives the harmonic weight multiplier
+
+    V_n=β^{ω(n)} (n/φ(n)) (1+log n_Y) ∏_{q^v∥n, q≤Y} (1+8v).
+
+Its fixed positive moments in harmonic measure through `exp t` are `≤t^{1+o(1)}`: use `n/φ(n)≪log(3t)` by Mertens, `1+log n_Y≪(log Y)τ(n_Y)`, then Euler products. The primes through Y cost `(log Y)^{O(1)}` at a fixed moment and those above Y have first prime coefficient `1+O(1/log M)`. Here `log M≤2 log L`. Apply Hölder to `N_n^{1−a} N_n^a V_n` with exponents `1/(1−a),2/a,2/a` for sufficiently small fixed `a>0`, using (10). For compatible f-multiples use the same argument with `a=1/4` and replace the first sum of (10) by `O(M²/f²)` from §7. Even after multiplying by `f−1` their entire expected envelope with this weight is `≪ M^{O(1)}/√f=o(ρ²)`. Thus **every** load contribution from these terms together can be made `≤ρ/2` at once, including at the f-tail.
+
+For f-free terms one also has
+
+    𝔼 ∑_{q>Y} (∑_{E:q|n_E, f∤n_E} Z_E)² ≪_K M^{C₀}/Y,               (13)
+
+with `C₀` independent of K, as in STEER §3 (5). To check this, at two moduli n,m expand the two products in the envelopes and apply (11) to compatible lcm digits. With `V_n` as above, the cost is `≪V_n V_m (n_Y,m_Y)/(nm)`; on each shared prime, two prescribed depths cost at most an extra `q^{min(i,j)}`. For fixed `q>Y` and `q|n`, `∑_{m≤exp(2M), q|m}(n_Y,m_Y)/m≪M τ(n)/q` by expanding the gcd into totients. Use `2ab≤a²+b²` on `N_n V_n,N_m V_m`, `ω(n)≪M` and (10) with Cauchy. This proves (13).
+
+Take `K>C₀+10`, increasing it also past 10. Markov gives one path with (12)'s bounds simultaneously up to constants, f-part at most `ρ/2`, and all loads above Y bounded by ρ. Start a uniform fibre with both pins in (9) and the first digits through R (modulo 8 at 2). Whenever a prime through Y has load `>ρ`, fix its next digit along that path. As in STEER every new `log q` is chargeable to `ρ^{−1} log q` times the envelopes of its incident events. The process terminates; no event can become deterministic true, by the safe path for f-free terms, and by the `<1` total envelope otherwise. The final fixed modulus Q has `log Q≪_η R`: the preload costs `O(R)` by Chebyshev, the added digits cost `O_η(ρ^{−1}(L^{3+σ}+M^{2+σ}))` by (12), and `σ<η`. The §6 mass satisfies
+
+    W ≪_η L^{4+σ} + M^{3+σ} ≪_η R.
+
+Use §6 with maximum log period `2M` and `log(2N+2)≪M` by (10), giving `log D≪_η R`. The weight estimate, not the mere availability of a sparse profile, is what puts the two searches on one prime budget.
+
+**Prime selection.** Append `p≡1 mod r₀` at a prime `exp R<r₀<2exp R` by Bertrand. This affects no event. Put `Q′=Q r₀`, `Z=Q′D`; then `log Z≍_η R`. We recall the exact interfaces of [z79 WILD_ES §§8,9.3](../z79/WILD_ES.md) and STEER §4. Extend B by zero off the fixed fibre in the full unit group of the lcm of all cell and fixed moduli. Its mean is `μ/φ(Q′)`, `μ=𝔼B>0` on the fibre. Its Fourier coefficients have absolute values at most `1.03μ/φ(Q′)`. Only conductors through Z occur, since each summand depends on a cell of combined modulus at most Z; each primitive inducer occurs at most once in the group. Primes above Z are units of this lcm. Use the lcm including every event modulus, so the positive value at a prime entails (8)'s arithmetic conditions. All event moduli are at most `g²<exp R`, so this does not change `log(lcm)≪Z` or the primitive conductor bound.
+
+* **Subsequence.** On unbounded clean scales U the input of STEER §4 (equivalently [z120 RECIPROCITY §3 (3)](../z120/RECIPROCITY.md)) gives, for fixed sufficiently large A, `X=U^A` and a nonnegative smooth bump on `(1,2)` of integral I, the sum over primitive characters of conductor through U of the absolute errors of the smoothed prime-log sums from `[principal] I X` less than `I X/5`. This is relative to their zero-free, explicit-formula and log-free density inputs. Choose L and M through the primes f,g in their fixed progressions with `L∼(c₀ log U)^{1/(4+η)}`, `M∼(c₀ log U)^{1/(3+η)}` by fixed-AP PNT. For sufficiently small fixed `c₀` we have `Z≤U`. The coefficient bound gives a positive sum and `X<p<2X`, as required. No information at every scale is inferred.
+* **Every endpoint pair.** Use (G0),(G1) with their qualifications in [H4_NOT_POLYLOG §5 Lemma 7b](../../H4_NOT_POLYLOG.md), as in z79 §9.3. We detail the interface because some f-digits might still be free. Any primitive real character whose conductor divides `Q′` has relative coefficient ±1. Otherwise an odd first digit in its conductor is free (odd part squarefree and `8|Q′`). Remove events touching that prime. Remaining avoidance F′ is orthogonal to the character. Given `F′=1`, the probability of a removed event is at most its x-weight by the local lemma; their total is at most ρ. Hence the relative coefficient on B has magnitude at most `(.01+ρ/(1−ρ))/.99<1/4` eventually. This is unchanged for a conductor using only a free prime in no event, and applies to the actual Fourier support. With `X=Z^A`, fixed A sufficiently large, z79 §9.3's (G) argument now applies: relative primitive error `<1/100` without an exceptional zero, `<min(1,w)/100` in its presence, `w=(1−β₁)log X` at that zero. The normalised exceptional main term is `≥1−e^{−w}/β₁ ≫min(1,w)` for a fixed character (constant at least 1/3 for large X), or `>1/2` for a free one. The imprimitive correction `O(Z³)` in these units is absorbed using `1−β₁≫1/(√Q′ log²(2Q′))` in the fixed case by Page–Landau. Thus some `p≤X` works, and `p>r₀`. This uses the saving on **both** error terms in (G1), not just an error of constant relative size.
+
+This completes (8). ∎
