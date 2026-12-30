@@ -12,6 +12,8 @@ Result: §§4–5 supply the multiplier-prime variant, at the larger input cost 
 
 Label: §4 PROVED relative to MESH, [MANY](../z131/MANY.md) and [INTERSECT](../z131/INTERSECT.md) (1), and the adaptations in §4; §5 CONDITIONAL also on the TAIL §3 supply estimates as adapted and their inputs including INTERSECT (9) and [SIDESTEP](../z131/SIDESTEP.md) (4). These take Hughes arXiv:2612.15815v1 **proof internals as adapted**, not the published statement, and Dirichlet GRH as above, both unrefereed. Use the corrected pins and dependencies in THREE §2 and each note's §0, including the classical prime and character estimates, CRT, elementary moments, PNT, lower linear sieve, bounded differences, Mertens, Stirling, prime-band determinant estimates, Cauchy, and the [COVER](../z131/COVER.md) and MANY spacing arguments.
 
+Result: §§6–7 give four strict moves CONDITIONAL on two open distinct-shift signed moments (11), of orders `O(log w)` and `O((log w)²)`, relative to HUB §§1–4, TAIL §3, the adaptations below and their inputs as above. No (Q), TAIL (10) or (11) conclusion is inferred from GRH or two-shift cancellation. Neither (11) is HUB (5) as stated.
+
 Scope: At fixed sufficiently large hard prime p, upper bound for repeats of unfinished lifts, not payment, a minimum across levels, or ES. No numerical onset or priority claim.
 
 Review: none.
@@ -185,3 +187,77 @@ Use the deletion of §§1–2 and the cap (4) on the unit-weight supply (7). Pro
 **distinct c with that extension available**. We may choose one history per distinct c. All decimal comparisons here follow for example from `.69314718<log 2<.69314719`, `1.09861228<log 3<1.09861229` by the series `log y=2∑_{i≥0}((y−1)/(y+1))^{2i+1}/(2i+1)` with 40 terms and the geometric tail.
 
 The `α=.455` support and `α=.113` support are not being intersected. In the latter the repetition cost is larger but (9) can pay for *every* allowed multiplier correction at once. Neither is a bound for distinct final z with arbitrary columns.
+
+## 6. Two distinct-shift hypotheses instead of a root-discrepancy hypothesis
+
+This application uses **different** launch and intermediate supplies from §4. Keep the medium set, j₀, bands and `Z₀` fixed as in §§1,4. The following two rows refer to independent estimates on a uniform parent B, not an estimate conditional on the parent having been reached. Use the same p. Choose banks `D_i` of `m_i` distinct primes from `(w²,2w²]` before sampling, allowing overlap. Put `D₃=1`. For the two rows set
+
+    i   parent interval     m_i                                  k_i (even)                   β_i
+    1   (X,2X)              ⌊.002 w/log w⌋                       2⌈300 log w⌉                  .131
+    2   (X/4,X/2)           ⌊.00001 w/(log w)²⌋                  2⌈200000 (log w)²⌉           .494
+
+In row i take B uniformly on the integers in the parent interval divisible by `D_i`. Write `m=m_i`, `S=2^{w−m/3}`, `S/2<s≤S`, `n_s=4Bs−1`. For row 1 use only the §4.1 subfamily at `α=.357`, including the choice of r(s) prime, and set `g=r(s)d` for `d|D₁`. For row 2 use all s in the dyad and `g=d` for `d|D₂`. The row 1 product option works too with the corresponding change in the hypothesis, replacing w² in sieve losses below by `w^{2C+5}` and the powers of w in thresholds by larger fixed powers.
+
+Use the indicators of HUB §6 at these parameters. Namely `I_s` requires no hits in `n_s` through S. On `(S,Z₀]`, `M_{sg}` requires exactly the P and A lists of (1), **all** hits to exponent one and split for `−pg`, no other hits. Write
+
+    Y_s=I_s 1[∃ allowed g at s : M_{sg}=1],
+    E_s=Y_s [(log q_s) 1[q_s prime] (1−(n_s/p))/c_Z − 1],
+    c_Z=∏_{l≤Z₀ prime} (1−1/l)⁻¹,   q_s=n_s/(PA) when Y_s=1,
+    a_s=∑_{g at s} Pr_ind(M_{sg}=1),       T=S max_s a_s.             (10)
+
+Take `E_s=0` when `Y_s=0`; `q_s` is independent of which successful g is used. Here `Pr_ind` uses the independent uniform digits mod `l²` for one integer at primes in `(S,Z₀]`. There is **no** pair of marked primes in `(X^.18,X^.19]`. The two open inputs are the one-sided bounds, with ordered sums,
+
+    𝔼_B ∑_{s₁,…,s_{k_i} distinct} E_{s₁}⋯E_{s_{k_i}} ≪ L^{−β_i} T^{k_i}      (11)
+
+in rows 1 and 2, respectively. All estimates are asymptotic with absolute implicit constants, or fixed constants for the explicit choices of subfamilies. It suffices to have the two bounds for one pair of banks at each p. These signed moments involve simultaneous prime tests on many rough cofactors and high-degree character twists at p; there is no proposal here to prove them. At odd squares with all labels units the negative bit is absent: the analogous `E_s=−Y_s` together with the same unsigned supply would contradict (11).
+
+**Consequence in either row.** Except on parent proportion `≤L^{−β_i+o(1)}`, the parent admits a multiplier s in the indicated family, a corresponding g and a child C in the interval scaled down from the parent interval by 4, with
+
+    D_{i+1}|C,     n_s=P A q_s | C²+4pg,     q_s prime.              (12)
+
+This is enough to state the compatibility interface independently of (11). The arithmetic is exactly §1 with `B,s,g,C`: `g|Bs`, `k=(p+4(Bs)²C²/g)/n_s`, exhibited credit `Bs`, unrestricted minimum debt C; the size bounds and CHARGE check work uniformly on all these fixed-factor intervals.
+
+### 6.1. Unsigned and spacing costs
+
+We justify the changes from HUB §6. The same arguments work for any of the two indicated moment orders, always `k=k_i=O((log w)²)`. In both rows
+
+    T=2^{2m/3+o(m)},     min_s a_s ≥ (1−o(1)) max_s a_s.
+
+For the first estimate compare §4.2 (now omitting the Q-pair mark and requiring exact powers). For the second, in the independent formula factor out the same no-hit product through `Z₀` above S; relative weights for the selected prime hits are exactly `1/l`. In each block or band, each harmonic sum over splitting primes is half the unfiltered sum up to `O(L^−100)` uniformly by GRH and partial summation, since all primes exceed `L^{10⁹}` and the conductor has log `O(L)`. The deleted factors have total reciprocal mass `O(L^{3−10⁹})`. The block sums are `≫hw` and band sums `≫1` by Mertens. Replacing elementary symmetric sums by powers divided by factorials has negligible relative error even after all blocks, by the repeated-draw union bound. Double-split means for two d's at one s are `≤2^{−2w+o(m)}` as in §4.2.
+
+Condition on the residue through S, including `D_i`. Except on proportion `O(L^−100)`, at least `≫S/w²` s survive `I_s`: (8) in row 1, MANY §4 in row 2. At any j distinct survivors, `1≤j≤k`, the joint success probability for the `Y_s` is
+
+    (1+O(L^−.6)) ∏_s a_s + O(L^{−20k}).                              (13)
+
+For detail, CRT replacement by independent prime digits of B uses the union-of-hit-primes subset inversion of SIDESTEP §2, here at `t′=⌈w^{3/2}⌉` and with `≤2kw` total expected hits. Its error `≪(1+3^{t′})(2kw)^{t′}/t′!` is `o(L^{−20k})`, and the number and heights of the terms are `Z₀^{O(t′)} exp(O(t′ log k))=X^{o(1)}` even using full second digits. The conditioned period `exp(O(S))=X^{o(1)}` fits. At primes above S all j label hit classes are distinct. For fixed g per label compare disjoint exact lists to independent **labels**: the no-hit product ratio is `1+O(k²/S)`, and used primes cost a further `1+O(k²w/L^{10⁹})`. Colliding lists in the independent comparison cost relatively `O(k²w²/L^{10⁹})` by weighted draws given their quotas. Sum over g-tuples; a second successful d at one label has relative cost `≤k 2^m 2^{−w+o(m)}` by the double-split bound. These errors fit (13). This proof does not use independence of giant primes.
+
+Put `N=∑Y_s` locally, `M₁=∑_{I_s=1} a_s`. As in HUB §6 compare to independent Bernoulli variables of means `a_s` on the surviving s's. By (13) the price in the centered moment of order k is `≪L^−.6(2T)^k(1+o(1))+O(L^{−10k})`: expand with all signs positive and use the raw model moment `≤(T+k)^j` for `j≤k` by exposing one more position. In the centered model only partitions with no singleton contribute, giving `≤exp(O(k log k)) T^{k/2}`. Since `M₁≫T/w²` on the good sieve event, Markov at `M₁/2` gives
+
+    N≫T/w² off probability ≤L^{−min(.6,γ_i)+o(1)},      𝔼 N^{k/2}≤L^{o(1)} T^{k/2},
+    γ₁=.4 log 2,       γ₂=(4/3) log 2.
+
+Here `(k/2)log T=(γ_i+o(1))w`, and the raw moment statement does not require the good sieve event.
+
+For a successful multiplier call it defective if some successful g fails MANY §5's covering on the exact medium hits at length `2^{−w+m/6}`, with switches rescaled by `D_{i+1}⁻¹`. Given the disjoint lists the second digits at exact hits are independent and uniform among nonzero values: at each used prime the one hit is on a single label, and the other labels impose no second-digit tests there. Thus for specified g's the extra cost per defective label is `≤exp(−c m log w)` for an absolute `c>0`, by the same spacing proof as §4.2. The CRT truncation and joint upper bound in (13) **before** subtracting overlaps give the product of those costs times `O(∏ a_s)`, plus `O(L^{−20k})`. Consequently except on probability `O(L^−2)`, at most `T/w⁸` successes are defective. Indeed take factorial moment `j=⌈(log w)²⌉≤k`: after summing, Markov costs `≪(2w⁸ exp(−c m log w))^j+O(S^j L^{−20k})`, sufficient even in row 2 where `m log w=o(w)`. This is why a fixed factorial order need not suffice in that row.
+
+### 6.2. One-sided passage
+
+Write `U=C₀ w²√N`, `S₁=∑E_s`, with `C₀` large enough that `∑|E_s|^j≤U^j` for `j≥2` by Mertens. Pointwise the ordered distinct sum in (11) is at least
+
+    ½ S₁^k − exp(O(k² log k)) U^k.
+
+Indeed use inclusion-exclusion by cycle partitions exactly as in HUB §6: each permutation with j fixed points contributes at most `|S₁|^j U^{k−j}` in absolute value. For `|S₁|≥√(2k!) U` the nonidentity terms together cost at most half the identity; otherwise use the displayed error. Since `k² log k=o(w)` and `γ_i>β_i`, (11) and the raw moment give `𝔼 S₁^k ≤L^{−β_i+o(1)} T^k`. Thus `|S₁|<T/w³` off probability `≤L^{−β_i+o(1)}`. If there is no nondefective success with prime cofactor and negative bit, then `S₁≤−N+O(w² T/w⁸)` off the spacing exception, a contradiction on the good events. For such a success the giant prime splits since `(g/n_s)=1` and all the small factors split. The grid guarantee puts a root in the child interval divisible by `D_{i+1}`: `log D₂≤(.00002+o(1))w/log w < (m₁/7) log 2` and `D₃=1`. This gives (12). ∎
+
+## 7. A four-arrow join
+
+Under (11) and the stated inputs, at each sufficiently large p there are Type II minimizing lifts with
+
+    (1,H) → (H,b) → (bs,c) → (cj,z) → (zi,a),
+    H>4b,    X<b<2X,   X/4<c<X/2,    X/16<z<X/8,
+    (X/16)L^−.00005<a<(X/8)L^−.00005.                                (14)
+
+Use HUB §1 at `B=D₁`, zero class, `Z=1`. This gives at least `X L^{−.134−o(1)}` distinct b with the first arrow. Row 1 loses only `X L^{−.135+o(1)}` since `D₁=L^{.004+o(1)}`. Restrict to unit weights on `X L^{−.134+o(1)}` such b, selecting one (12) per b. This is precisely §1's AP pool, giving `≥X L^{−.49146−o(1)}` distinct c with `D₂|c`. Row 2 loses only `O(X L^{−.494+o(1)})` of them. Choose one history per distinct c, and one row-2 output z per history.
+
+At z use the final free-column test (9), now at scale `X/16`, with the incoming coefficient `e|D₂` fixed in each application. The same argument applies: keep `Z₀=X^{1/w²}` and the original medium set, so all determinant lengths remain `p^{.05+o(1)}` with the same short-factor and overlap checks. In TAIL §3 the arc bound `n L^{−log 2+.0001/3}` is less than `(X/16)L^−.00005` for a final label `n=4zi−1`, `i≤L^{log 2−.0001}`, eventually. The final coefficient is a squarefree divisor of z; the credit and unrestricted lock are as in §5. Inverting row 2 uses the proof of (4) **without** a residue class price, i.e. `≤L^{Δ+o(1)}` histories per `(z,e)` after `O(X L^−10)` deletions. Indeed `e|D₂` gives `L^{o(1)}` choices, its label has the §1 profile and giant prime, and the incoming cap is now one per c. The exceptional set bounds in (9) summed against this multiplicity cost `≤ X L^{−.4999+o(1)}` by `Δ≤I`, removing `I>3` as in §5. These losses are negligible against the distinct c supply. Thus (14) holds even with `≥X L^{−.49146−o(1)}` distinct c, not necessarily distinct z or a. All four arrows are strict eventually.
+
+This avoids both the open progression test on the root at one giant prime and the different-correction estimate for freely varying columns. Its price is in (11). In particular at row 1 we have **changed** the signed sums by selecting multipliers and twisting the local tests by r(s); HUB §6 (5) does not give (11). The two new inputs or a supply with the same outputs are missing. No strict step to debt one follows.
