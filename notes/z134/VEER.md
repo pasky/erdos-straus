@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At one prescribed prime, on either shift `p+R` or `pR+1`, a repeated-factor Type II path funds a terminal Type II or Type I payment respectively unless an odd dyadic character is constant along the path **and** the successive ratios at the funded cuts increase binary rank modulo sign. In particular at most `ω(R)−1` such cuts can survive. The payment credits the entire last debt, even if it did not occur in the dependency.
+Result: At one prescribed prime, on either shift `p+R` or `pR+1`, a repeated-factor Type II path funds a terminal Type II or Type I payment respectively unless an odd character of 2-power order modulo R is constant on the normalized roots **and** the successive ratios at the funded cuts increase binary rank modulo sign. In particular at most `ω(R)−1` such cuts can survive. The payment credits the entire last debt, even if it did not occur in the dependency.
 
-Further result: Under a miss at prescribed credit divisor b, on **all three faces** the actual signed divisor ratios representing roots of `−M mod R` admit prime prices charging each representative at least one with total squared cost at most `ω(R)` (§6, separate costs for each M and face). A violation appends payment to any incoming debt b, without any prehistory or height restriction on the representatives.
+Further result (§6): Under a miss at prescribed credit divisor b, on **each of the three faces**, no list of `s+1` signed divisor ratios representing roots of `−M mod R` fits the product budget, repetitions allowed (`s=ω(R)`, sharpened by the actual sign rank). A fitting list appends payment to b without any prehistory or root-height restriction. The equivalent price and quadratic load inequalities (7)–(8) are a strictly weaker fractional corollary, separately for each M and face.
 
-Label: PROVED elementary (§§1–4,6). For the interpretations at unrestricted minima use [PUSH](../z132/PUSH.md) §1 and [HINGE](../z132/HINGE.md) §2; for the sharp block examples (§5) also Dirichlet and CRT. Internal only, no priority claim.
+Label: PROVED elementary (§§1–4,6). For the interpretations at unrestricted minima use [PUSH](../z132/PUSH.md) §1 and [HINGE](../z132/HINGE.md) §2; for the prime examples (§§5–6) also Dirichlet and CRT. Internal only, no priority claim.
 
 Scope: A common factor `m` and **actual** divisor budget on one of two specified shifts, no pooling across shifts. Nonminimal representatives allowed; §4 gives sufficient conditions for minima throughout. The rank veto is exact for two recombinations, not for the unrestricted divisor test. No guarantee of the hypotheses at every prime, no ES conclusion outside the test.
 
-Review: none (director to arrange).
+Review: Internal hostile cross-lab [Opus](../../data/z134/xreview/REVIEW_VEER_OPUS.md) `33c23a4e8`, ACCEPT-WITH-FIXES on the combined note at `2a3a645c8` (not `17376cade` separately). Main deductions §§1–6 by hand, HINGE/PUSH at the interfaces; replays of 288 randomized §2–3 instances, the §5 block example and its payment (not minimality), and 1,639 toy §6 face outputs at b=1. No fresh proof audit of HINGE/PUSH/STABLE, no §4 converse or §7 comparison review, no STABLE specialization replay, no priority check. These fixes including the §6 strictness example not separately reviewed.
 
 Triage: NULL (prescribed-prime sufficient test on a restricted population).
 
@@ -23,7 +23,7 @@ STATUS delta: none.
 |F3 composites|Prime p in the direct range and slot tests. No assertion for 4545.|
 |F4 restricted|We require no ★, López or particular single-field solution. No claim for those tests at 409,2521,3361.|
 
-**Gap first.** For ES it would suffice at the given p to have even *one* of the dependencies below with enough valuation budget. We do not obtain that supply. The threshold `ω(R)+1` refers to funded roots, **not** to the number of roots of a congruence, levels, lifts, or histories. We send ratios of adjacent debts into a group of exponent two and read them back as ratios of *actual divisors*, not just products of quadratic signs. No estimates over p enter this implication, even near squares. The last operand is the opposite-residue test of [LAST](../z132/LAST.md) §§1,3; the unpaid levels need not themselves admit *any* completion.
+**Gap first.** For ES it would suffice at the given p to have even *one* of the dependencies below with enough valuation budget. We do not obtain that supply. The threshold is `s=ω(R)` funded **cuts** (e.g. `s+1` roots with every cut funded), **not** a count of roots of a congruence, levels, lifts, or histories. We send ratios of adjacent debts into a group of exponent two and read them back as ratios of *actual divisors*, not just products of quadratic signs. No estimates over p enter this implication, even near squares. The last operand is the opposite-residue test of [LAST](../z132/LAST.md) §§1,3; the unpaid levels need not themselves admit *any* completion.
 
 ## 1. Payment before the path
 
@@ -121,7 +121,7 @@ In X the inequality reads `d(m−y_i²)>2R`, in Y `d(m−y_i²)>2`. The Type II 
     k_i=(v+d y_i²)/h=4G_i d v−p,   x_i=G_i d v,    u_i=d y_i,
     credit G_i d,    debt y_i.
 
-Indeed `h v=R`, `p h+v=m d`; expanding gives the identity for `k_i`, with (6) exactly the upper direct bound. Since `(m,R)=1`, every `y_i` is a unit modulo R, giving the claimed gcd. Also `p+4G_i u_i²≡4G_i d(v+d y_i²)≡0 mod k_i`. Conversely these are precisely the Type II lifts at the given h,v with common gcd d, by the congruence `k_i h=v+d y_i²` that defines the quotient. A common shift after cancelling `g=(h,v)` can be used if the **reduced** quotient or uncredited factor is 1: since `(y_i,v)=1`, `g|d`; replace `(h,v,d,G_i)` by `(h/g,v/g,d/g,g²G_i)`. This keeps `x_i,k_i,y_i` and increases credit by g. Apply the hypotheses to the resulting data, not to the old d.
+Indeed `h v=R`, `p h+v=m d`; expanding gives the identity for `k_i`, with (6) exactly the upper direct bound. Since `(m,R)=1`, every `y_i` is a unit modulo R, giving the claimed gcd. Also `p+4G_i u_i²≡4G_i d(v+d y_i²)≡0 mod k_i`. Conversely, for a Type II lift with this h,v and common gcd d, `x_i=G_i d v` and `h k_i=v+d y_i²` give `hp+v=4hG_i d v−h k_i+v=d(4R G_i−y_i²)`. Thus `m=(hp+v)/d` is common and the direct range gives (6). A common shift after cancelling `g=(h,v)` can be used if the **reduced** quotient or uncredited factor is 1: since `(y_i,v)=1`, `g|d`; replace `(h,v,d,G_i)` by `(h/g,v/g,d/g,g²G_i)`. This keeps `x_i,k_i,y_i` and increases credit by g. Apply the hypotheses to the resulting data, not to the old d.
 
 **Normalization.** All `y_i` have the same parity. Put `e=1` if odd and `e=2` if even. Then
 
@@ -137,17 +137,17 @@ are integers: odd debts give m odd and `4|d`, even ones give `4|m`. We have (2).
 
 For each s take a squarefree `R≡3 (4)` with s prime divisors, one `3 mod 4` exceeding `2^{2(s+3)}`, the others `1 mod 4`. Take an odd `t₀≡2 mod R`; then its order modulo H exceeds `s+3`, by reducing `2^{2j}−1` at the large prime. Use H-sign vectors `σ_i` with zero bit at that prime; on the other `s−1` places take first zero, then each standard basis vector. These s vectors are affinely independent even modulo global sign. One can add a further vector with zero bit at the large prime (even a repeated vector). Choose distinct primes `y_i>7` representing `t₀ σ_i` modulo R in strictly decreasing order, choosing from the end by Dirichlet. Choose a prime `m>y₁²` with `m≡−t₀² mod 4R`.
 
-In Y impose `p≡1 mod 840`, `Rp≡−1 mod m` and `Rp≡−1 mod y_i` to valuation exactly one in `Rp+1` at the `y_i`. These are compatible reduced classes by CRT (take m also above 7). There are arbitrarily large prime p, treating the labels as fixed. For them (6) holds since `d=(Rp+1)/m` grows; (3) and all cuts hold by distinctness, and the Y minimum conditions hold since no `y_i|m`. The first s roots admit **no** signed block hit together with M by §3; with the additional root the theorem pays on the same path. This is optimal only on the block budget: other divisors of N are completely free. No period lower bound is inferred.
+In Y impose `p≡1 mod 840` (a Mordell-hard class; only `1 mod 8` is needed for the test), `Rp≡−1 mod m` and `Rp≡−1 mod y_i` to valuation exactly one in `Rp+1` at the `y_i`. These are compatible reduced classes by CRT (take m also above 7). There are arbitrarily large prime p, treating the labels as fixed. For them (6) holds since `d=(Rp+1)/m` grows; (3) and all cuts hold by distinctness, and the Y minimum conditions hold since no `y_i|m`. The first s roots admit **no** signed block hit together with M by §3; with the additional root the theorem pays on the same path. This is optimal only on the block budget: other divisors of N are completely free. No period lower bound is inferred.
 
 For explicit smaller parameters use
 
     R=195=3·5·13,     m=414131,       (y₁,y₂,y₃,y₄)=(643,397,163,97).
 
-These m and debts are primes (trial division through 643 suffices); `G_i=(1061,733,565,543)`. Here `t₀=7` gives the four sign patterns with first bit zero, and order 6 modulo H (order 12 at 13). Thus **no three** of these roots can pay on the signed block budget with m, even with arbitrary signs and omissions. For all four the σ-product is +1. The cut `j=3`, `J={1,3}` gives
+These m and debts are primes (trial division through 643 suffices); `G_i=(1061,733,565,543)`. Here `t₀=7` gives the four sign patterns with first bit zero, and order 6 modulo H (order 12 at 13). For at most three roots `6>n+2`, so §3 rules out every signed block hit with m: any nonempty even subset would be a pair with different images modulo global sign. For all four `6=n+2`, so the §3 iff does **not** apply. Instead their σ-product is +1 and §2 directly at the cut `j=3`, `J={1,3}` gives
 
     U=643·163·97=10166473,    V=414131·397=164410007,    t=895264.
 
-Consequently for any `p≡1 mod 840` satisfying the Y divisibilities above, `N/V` covers 97 and the §1 triple pays; the minimum claims apply for sufficiently large such p. In this example `t₀` need only be the reference root in §3, not necessarily the first one: ratios of roots belong to H. The 5 and 13 signs are invisible to Legendre tests on these ratios.
+Consequently for any `p≡1 mod 840` satisfying the Y divisibilities above, `N/V` covers 97 and the §1 triple pays; the sufficient minimum test requires `p≥m^{1/.06}` (order `10^94` here) and p sufficiently large. In this example `t₀` need only be the reference root in §3, not necessarily the first one: ratios of roots belong to H. The 5 and 13 signs are invisible to Legendre tests on these ratios.
 
 ## 6. A pointwise test with arbitrary incoming debt and arbitrary root heights
 
@@ -161,21 +161,23 @@ Here **change the budget**. Fix any b (including 1), and allow M and all root re
 
 **Output rule.** A positive ratio `w≡−1 mod R` with `b B(w)|Z` gives a direct payment with credit divisible by b. In Y use (1) on orienting with the smaller term first. In X if no p occurs in `B(w)` do the same, using `(b,p)=1`. Otherwise write the two terms as `pU,V` and set `A=(p+R)/(4UV)`, `t=(pU+V)/R`. The direct lift at R is I with `G=A,u=U`: indeed `R|1+4AU²` by multiplying by the unit V, and its triple is `AUV,pAUt,AVt`. In S the two terms must include p, else their sum is at most `(R+1)/4+1<R`. Write them as `U,pV`, `A=(R+1)/(4UV)`, `t=(U+pV)/R`. The triple is `AUt,pAUV,pAVt` from II with `G=A,u=U`: `k=4AUt−p=(p+4AU²)/R` is below p since `4AU²≤(R+1)²/4<p(R−1)`. In both new cases `b|A` and the credit is `AU`. This is just the elementary opposite-divisor reading, not the supply. For the square control keep p as a single letter as at the prime input: it would itself be a square, and each odd prime l of `R+1` has `(-R/l)=1`, with `2|(R+1)/4` again requiring `R≡7 (8)`. No separate use of factors of a composite p is authorized by the prime proof.
 
-**Price test.** A miss for this rule implies the following simultaneously for all `M,D` with `b B(M) D|Z`, D a positive integer. Neither M nor the root set needs to be chosen independently of p. Write
+**List exclusion.** A miss for this rule implies the following simultaneously for all `M,D` with `b B(M) D|Z`, D a positive integer. Neither M nor the root set needs to be chosen independently of p. Write
 
     ℛ = {r∈ℚ_{>0}: B(r)|D,  r²≡−M mod R},   a_l(r)=|ν_l(r)|,   d_l=ν_l(D)
 
-for primes l dividing D; all denominators here are units modulo R. Then there are nonnegative real prices `λ_l` such that
+for primes l dividing D; all denominators here are units modulo R. No list of more than `s=ω(R)` members of ℛ, **repetitions allowed**, has `∏ B(r)|D`. On any nonempty subfamily one can replace s by
 
-    Σ_l d_l λ_l² ≤ s,        Σ_l a_l(r) λ_l ≥ 1  for every r∈ℛ,       (7)
+    1 + dim span{ class(r/r′) : r,r′ in the subfamily } in H/⟨−1⟩.
 
-where `s=ω(R)` as before. Equivalently for **every probability law** on ℛ,
+**Price test (weaker corollary).** Write ℛ and s for the chosen family and its bound, including the subfamily variant. There are nonnegative real prices `λ_l` such that
+
+    Σ_l d_l λ_l² ≤ s,        Σ_l a_l(r) λ_l ≥ 1  for every r∈ℛ.       (7)
+
+Equivalently for **every probability law** on the family,
 
     Σ_l (𝔼 a_l(r))²/d_l ≥ 1/s.                                      (8)
 
-Both bounds hold also on **any nonempty subfamily**, with s replaced by
-
-    1 + dim span{ class(r/r′) : r,r′ in the subfamily } in H/⟨−1⟩.
+By scaling, (8) bounds the total mass `Σ_r w_r` of any nonnegative fractional weights by `√s` when `Σ_l (Σ_r w_r a_l(r))²/d_l≤1`. This is a quadratic load bound, not the ordinary linear fractional matching problem.
 
 For example at squarefree D the summands are the squares of the actual incidence probabilities `Pr(l|B(r))`. A violation gives an honest payment crediting b. This applies just as well when b is a minimum at another level as when it is a deliberately long or partially credited debt. One must reserve b in `b B(M) D|Z`; unlike §2 this version does not recover its cost by orienting the path.
 
@@ -184,6 +186,8 @@ For example at squarefree D the summands are the squares of the actual incidence
 Give l exactly `d_l` distinct slots. After choosing r from the law, choose uniformly an `a_l(r)`-subset of its slots, independently across l. In the finite graph of these nonempty selections join two vertices if their slot sets are disjoint. A clique has size at most s by the list exclusion. Thus two independent selections meet with probability at least `1/s`: for the maximum edge probability over vertex laws one can take support on a clique (for two nonadjacent positive-weight vertices merge them into the one with larger neighbour mass, never decreasing the edge probability); on a clique use Cauchy. But the expected size of the intersection is exactly the left side of (8). This proves (8).
 
 Equation (7) implies (8) by Cauchy. Conversely the empty family needs no prices besides zero; otherwise minimize the left side of (8) over the compact simplex, with value f and means `u_l` at a minimizer. Mixing this law with an infinitesimal positive mass at any r gives `Σ_l u_l a_l(r)/d_l≥f` by the one-sided derivative. Hence `λ_l=u_l/(f d_l)` works at cost `1/f≤s`.
+
+**Strict loss.** In X take `R=11, M=29, b=1` and D a product of four distinct primes above 29, each `2 mod 11`. These budgets occur for arbitrarily large prime `p≡1 mod 840`, `p≡−11 mod MD` by CRT and Dirichlet. Each pair of the four primes has product `4 mod 11`, a root of `−M≡5`. Thus two disjoint pairs violate list exclusion (`s=1`). Yet no root uses fewer than two slots: the empty and singleton residues `1,2,6` are not roots. Prices `1/2` at each prime satisfy (7), even on every subfamily. Hence (7)–(8) cannot replace list exclusion without loss.
 
 **Join after a supplied long root.** At any direct level `R<p`, write `x=(p+R)/4=Gdv`, `u=dy`, with a lift of type T. Multiplication by v gives `R|v+(p/T)d y²`. Thus in X take `M=v/((p/T)d)` and, for any incoming `b|G`, take `D=G/b`. Indeed `b B(M) D|px` even without reducing the fraction for M first. This includes the full-credit levels of [STABLE](../z133/STABLE.md) with `v=1,d=g`. The *integer y need not divide anything*. Seek signed ratios supported by D representing the same square, after any changes of signs or representatives. Even just two representatives `r,r′≡y mod R` with `B(r) B(r′)|D` pay by `r r′/M`, including when neither equals the original y. If only a distribution is supplied, (8) applies with the dimension of its actual signs. A failure at the prescribed credit b forces (7) for every such choice of M; there is no assertion of one common price vector as M varies.
 
