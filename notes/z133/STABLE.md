@@ -12,6 +12,8 @@ Extension (§§8–9): The adaptive chain of §§1–4 can have length `≍log l
 
 Join (§§10–12): With a shorter adaptive length (still growing), the **actual arrival** of §§8–9 permits a further strict full-credit move to the least debt among lifts of both types with smooth `dv`, on a preassembled list of active shifts. Label: PROVED relative to those inputs, also the elementary divisor bound `τ(n)≤exp(O(log n/log log n))`. No earlier solution is needed; no unrestricted minimum is asserted at the join.
 
+Extension (§13, same label plus the elementary mean divisor bound): In a variant of the join every sufficiently cheap lift, hence any debt-one payment at this level, must use a prime outside the previous debt and Q in its reduced ratio, as well as a reduced product of size `>k^{1/2−o(1)}` off the planted bank. No payments at other levels are excluded.
+
 Scope: At fixed p, not over primes. The invariant is for a selected subset, not arbitrary prescribed debts. Only numerical divisibility is carried; no fixed denominator or cumulative credit. Not an iteration of unrestricted minima, payment, or ES.
 
 Review: none.
@@ -369,3 +371,77 @@ choices. Different h give different b. Thin this stage by requiring at least `X/
 This counts each history only through its actual state, **not** assuming that the h remaining on a particular progression are typical. The backward viability calculation in §9 and the launch still hold without change to their bounds. The new last-stage threshold exceeds `p^{e_R/2}` eventually since `log P=o(e_R L)`. This proves the join.
 
 **Remaining issue.** The extra arrow is from a selected last lift to a guarded least representative, not a way of supplying an unrestricted minimum at an arbitrary input. In particular it need not restore the long progression needed for §2, nor can one ask for `c=1` in the interval I. The bound excluding cheap competitors is useful only before a large factor of `W=b V` can enter `dv`. A debt-one lift or an exit at a different direct level still requires new divisor information.
+
+## 13. A large factor outside the preceding debt is necessary for a cheap lift
+
+**Stronger variant of §10.** Retain that theorem, changing the choice of f and P as below. There is an absolute `β>0` such that, at each offered receiving level k of (18), take **any** lift of either type with
+
+    debt z ≤ exp(β n/4),     x=F d v,    d=(u,x/F),       k|v+αd z².
+
+Reduce `d/v` to lowest terms, then remove all powers of primes dividing `Q P` in numerator and denominator. Call the resulting fraction `A/H`. Necessarily
+
+    (i)  A H has a prime not dividing b,
+    (ii) A H > T := X/(P exp(.02n)).                                  (21)
+
+In particular (i) requires a prime of V larger than `exp(γ₁n)` **outside** the support of the incoming debt and Q, even allowing repeats of those primes in V. And `log T/log k=1/2+o(1)`; the factor `P` lost here has log of order `L^.70`, not of order n. At debt one the same assertions apply to **every** representation by a lift at this x. In particular these are restrictions on any ES solution using this direct denominator via CHARGE §3. They do not exclude ES at p or payment at other x. The following proof uses a sum over possible denominators A,H of a reduced ratio, *not* an upper bound on the number of unrestricted lifts counted with their multiplicities.
+
+### 13.1. A prime in the receiving level invisible to every bank letter
+
+Use `0<β<min(.0001,γ₁/5)` (first fix γ₁ sufficiently small for §11). Instead of §6's f take
+
+    exp(β n)<f≤2exp(β n),     f prime,    f≡1 mod 8,
+    (Q/f)=1,      (p/f)=−1.
+
+The §6 prime-character argument still applies. Require **every** prime in P to be 1 modulo f. This costs a factor `f−1` in the prime main term of §10.1 but leaves enough primes: the new modulus log is `O(n L)` and the GRH error per progression and sign pattern stays `O(√U (n L)²)`. Choose f **after** the list of shifts, avoiding their product (`O(n L)` excluded primes). Thus twists at f cannot cancel any nonempty product of the shift characters: each has an odd-valuation factor outside f. The signs at the large primes of h in §10.2 do not use f. All class requests have `D<f`. The marker primes in §11 are now below f, the period `N₀≤exp((β+o(1))n)` replaces `exp(o(n))` and `f|N₀`; fix a single such progression per j and request. The unit test at f is unchanged. The discrepancy proof still holds: `N₀` has all prime factors below the factors of b, and `|I|/(bN₀)≫exp(−.003n)`, so the same sieve and lower bound
+
+    ≫ 2^n |I|/(X N₀ n²)                                               (22)
+
+apply. All deletions below are relative to the integer dyad of h; large P makes the normalization in the second deletion important.
+
+Since `Q∥x` and each prime of P is 1 modulo f, we have for any such lift
+
+    H Q^u₁ + α A Q^u₂ z² ≡ 0 mod f,      u₁,u₂∈{0,1},    u₁+u₂≤1.       (23)
+
+Indeed `f|k` and `(k,x)=1`, so all cancellations are legitimate. If `A H=1`, type I fails at f by the signs; in II the dividend is positive and less than f by the z bound. Thus `A H>1`.
+
+### 13.2. Retaining all the old primes, even to new powers
+
+Suppose all primes in `A H` divide b. Then they divide h by definition. For an ordered factorization of h into r prime factors with multiplicity as in §10.2, `A/H` is a product of the r primes to integer powers of absolute value `≤1/ρ` since `A H≤x<p`. At least one power is nonzero. We may choose one index of occurrence for any repeated prime and set all its other powers to zero. Test all such exponent vectors and the choices in (23). Once the primes in every other position are fixed, (23) requires the prime in the selected nonzero position to lie in at most `1/ρ` classes modulo f: it specifies a nonzero signed power in the field. This remains an upper bound if any required coincidences among positions are dropped. No prime in h equals f by roughness.
+
+Count even integers in each dyadic position as an upper bound, using the residue count for the selected position; its size is `≥p^ρ/2≫f`. Thus per box the fraction of total box volume used is `O(1/(ρf))` per test. Summing over the same boxes as in §10.2, the exponent vectors (`exp(O(w^.1 log w))`), the two types, the Q-exponents, and z, we discard at most
+
+    (X/P) exp(−.6β n)
+
+values of h for large p. This gives (i) at the remaining arrivals, independent of j and c.
+
+### 13.3. Short ratios using any new primes
+
+Fix j and a class request. Count candidate c, not h, before testing that a particular `b=P h` divides `m_j+c²`. Require `c∈I` in the fixed class modulo `N₀`, and `P|m_j+c²`. Each potentially bad c with `1<A H≤T` has `A H|W`, so
+
+    A H | m_j+c²,        (A H,P N₀)=1,
+
+because we removed the P factors, and W is a unit at every prime of `N₀`. All primes of `A H` exceed `exp(γ₁n)>f²`. We retain only possible A,H with `(A H,m_j)` arbitrary; the root count modulo `A H` may **not** be bounded by `2^{ω(A H)}` without a further restriction. We give that restriction next.
+
+First remove c with `r|c` for any prime `r|m_j` with `r≤T`. Since `(m_j,P)=1`, such r do not divide P. At primes of `N₀` the unit condition for W rules out `r|c` when `r|m_j`, since `(m_j,4j)=1`. For the other r, a global residue count using `P N₀ T≤|I|` and the `2^n` roots modulo P would pay an inverse power of Y for small r, insufficient against the earlier bank costs. Instead use the extra class freedom **inside the root spacing estimate** for the small r.
+
+For `r≤exp(.001n)` charge such c directly at each h via (20) with `u=r`, before taking (22). The relative loss against (22) is `≪ n² L/Y^σ + n² L exp(−.017n)=o(1)`, since `Y^σ≥L²⁰` and `ω(m_j)≪L`. Thus (22) holds with these excluded in every request. For `exp(.001n)<r≤T` the preceding global residue count now costs
+
+    ≪ (2^n |I|/(P N₀)) L exp(−.001n).
+
+These are paid for along with the main deletion below. We may henceforth assume `(A H,m_j)=1`: otherwise a common prime divides c as well.
+
+For each candidate pair A,H the CRT count for c in I with the required conditions is now at most
+
+    ≪ (2^n |I|/(P N₀)) · 2^{ω(AH)}/(A H),
+
+since all the primes of `A H` are odd, and `P N₀ A H≤|I|` absorbs rounding. For fixed α, z and Q-exponents in (23), the sum of the last weights over A,H is `O(L⁴/f)`. Indeed at least one component is nontrivial, say A; for fixed H it lies in one unit class mod f. On `f²<A≤T` in that class,
+
+    ∑ 2^{ω(A)}/A ≤ ∑ τ(A)/A ≪ L²/f.
+
+In the divisor sum write `A=d₁ d₂`, double the terms with `d₁≤d₂` as an upper bound. Then `d₂>f`, and for fixed `d₁` the harmonic sum over this one class is `O(L/f)` by full periods or dyads. The other component H uses `∑_{H≤T}τ(H)/H≪L²`. The reversed case is identical. Summing over z and the bounded discrete choices in (23), including the deletion with large r, costs at most
+
+    (2^n |I|/(P N₀)) exp(−.6β n)
+
+bad c. Each c is linked to at most `2^{2/ρ}` possible h, since `h|m_j+c²<p²` and h is rough through `p^ρ`. Remove h losing at least half the lower bound (22). Dividing by (22), and summing over all n shifts and `Y^{2σ+o(1)}` requests, we lose at most `(X/P) exp(−.4β n)` values of h. The remaining c satisfy (21) and still number `≥exp(.5n)` for each eligible request.
+
+Finally both h deletions are `o((X/P) exp(−L^.34))`; the §12 inverse and viability proof applies literally. This proves (21). The bound is on the reduced ratio, not the size of its individual fresh primes beyond the stated roughness. In particular no lower bound for a divisor count or payment at a prescribed prime is inferred.
