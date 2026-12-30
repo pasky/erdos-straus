@@ -12,9 +12,11 @@ Result/Label (§§7–8): PROVED, elementary (period interpretation via Elsholtz
 
 Result/Label (§§9–12, separate): CONDITIONAL on the §0 analytic inputs above and, for the application, the actual KIT §1 bank and [HOP](HOP.md) §§1–2 at `8b49e6278`. For each such bank, **every reduced progression of polylogarithmic modulus** has polylogarithmic receivers on which the bank covers the entire group by one-use products. Hence an exhibited HOP debt can be credited in full in a transfer to the KIT minimum b. Neither HOP lift must minimize. For moduli with no prime factor `≤(log log p)^100`, in particular at HOP's receiver, only **Dirichlet** GRH is needed given the bank, with the upper and lower linear sieves. Uses the prime-fibre idea of [DIRECT](DIRECT.md) §2 at `fd1fde549`, with a common pool of small letters and a sieve variant; sibling links resolve on integration. Not a result on the multiplicity of DIRECT §5's earlier locked population.
 
+Result/Label (§§13–17): At every sufficiently large hard p, a variant of the [HOP](HOP.md) §7 long descent of **unrestricted minima**, with each partial credit exceeding the square root of the preceding debt by a power, admits a final **whole** transfer. The last partial exponent is `.5005` rather than `.525`. §14–16 supply and §13's separate HOP §6 join PROVED rel. Dirichlet GRH, HOP §§1–7 at `05aa09888` (only the applicable parts), CHARGE §3, CRT, Cauchy, Hölder, Erdős–Turán–Koksma, elementary differencing, rational additive Weil and interval completion. §13 needs one KIT bank; §14–16 do not. §17A ending at `Y/(log Y)^10` CONDITIONAL also on the internal Hughes proof adaptations of CUT §§2–4 as specified there; **no bank assumption**. §17B ending at `b≍L^1000` CONDITIONAL instead on one KIT §1 bank, Dedekind ERH and the §0 uniform input, via DIRECT's prime-fibre method as adapted here, no Hughes given the bank. Distinct from strict whole coverage at **all** steps or termination at one.
+
 Review: none.
 
-Triage: NULL (pointwise partial payment and exhibited bridge); §§7–8 BARRIER-SCOPED.
+Triage: NULL (pointwise partial payment, exhibited bridge and terminal whole transfer); §§7–8 BARRIER-SCOPED.
 
 STATUS delta: none.
 
@@ -349,3 +351,114 @@ The number in (14) exceeds `L^3000/t` for large p. This proves §9. ∎
 Directly deleting the exceptional set in DIRECT §1 from a class modulo k would cost the full k in density, and k can be much larger than the saving there. Here we pay instead for a **common** set of small primes with no near character and use different divisors of it for each requested class. The output (10) never uses a letter twice.
 
 The theorem supplies neither a density of distinct locked earlier debts in DIRECT §5 nor a good (10) for a prescribed earlier debt. In the HOP application the intermediate level can precede the choice of c, and any positive integer in a reduced class suffices for that lift. In DIRECT §5 one must instead have `P₀q′|c²+4pg′` with `P₀q′>16c`; (14) gives no representative of such small height relative to its modulus. The large class modulus and the height are tied again. These distinctions apply also near squares. The bank may be absent, and the AP statement alone is insensitive to the numerator and to squares. The HOP and KIT uses require the negative split primes and the coefficient 4 as in §0, and do not supply a restricted ES hit at any of the control inputs.
+
+## 13. Ending HOP's repeated split by a whole transfer between minima
+
+First a direct application of §9 at a **different** receiver from k there. Here and below HOP refers to `05aa09888`. Keep one KIT bank as in §9, and take HOP §6's k, `d_*`, n and `A=(n+1)/4`, so `L²⁰<n≤2L²⁰` is prime split for `−p`, every prime dividing k exceeds `L^100`, and `−1/d_*` is a unit square at k. Fix C with `kn≤L^C`, let `U=L^{50000(C+3000)}` and choose j maximal with `(4A)^{j+1} U≤p^.06`. Thus `j≫L/log L`. By §9, since kn is rough, one can take y in `(L^3000,U]` with
+
+    n|y²+4p,      k|1+d_* c²,     c=(4A)^{j+1} y,
+
+and a one-use (10) with `m≡−1 mod y`. The first two requirements specify a reduced class after choosing a root orientation at each modulus; `(4A,k)=1`.
+
+In HOP §6 (14) use `y_i=(4A)^i y`, `0≤i≤j`. In displayed credit and debt the resulting chain is
+
+    (1,H_old) → (x,c) → (A,y_j) → ... → (A,y) → (H,b),
+    p^{.06−o(1)}≤c≤p^.06,          H=(m+1)/4.                          (15)
+
+Indeed the first link is HOP §1 and the next levels are `K_i=(p+4A² y_i²)/n` with `G=1`, `u=A y_i`, exact gcd A by `n x_i=A(p+A y_i²)` and `(p,y_i)=1`. Integrality follows from `4A≡1 mod n` and the root at n. These levels satisfy HOP's §4 lock bounds (`n≤p^.06`, `A y_i≤p^.08`, debt `>1`). Hence the successive partial transfers credit A each time and attain unrestricted minima, though the displayed c at k is not asserted minimal. The last move is §9 from y, now a genuine strict whole link between unrestricted minima. No prescribed old labels have been varied after reading an unknown minimum. Choosing the terminal y is essential, not a transfer law for given y.
+
+## 14. A fresh descent with a whole terminal move
+
+Here the initial two lifts without a minimality assertion are **not used**. We obtain a long path entirely at unrestricted minima. We give two terminal moves; one does not require the bank alternative at all. The new input is **density of reachable labels** via a pair of inverse arcs (§15), followed by an upper moment on the *same* terminal debts (§16). A lower bound just for the number of paths would not suffice.
+
+Use [HOP](HOP.md) §7's notation
+
+    L=log p,   t=log L,   M₀=p^.02,   M_{i+1}=M_i^.995,
+    R=max{i:M_i≥L^10000},      M=M_R,     W=M^.94,      Y=W^1.885.
+
+In particular `R∼t/|log .995|`, `M<L^{10000/.995}`, `L^17000<Y<L^18000`. We keep the original scales through label `m_R`, changing its factorization. The new successive Type II minimum debts and exhibited credits are
+
+    (F₀,y₀) → ... → (F_R,y_R) → (F,y) → (F_end,z),
+    F_i=(m_i+1)/4 ≍ M_i,    y_i≍M_i^1.885     (0≤i<R),
+    F_R≍M,       y_R≍M^1.878,     F≍W,       Y<y<2Y.                 (16)
+
+Every arrow is a strict debt decrease; `F_{i+1}|y_i`, `F_{i+1}>y_i^.525` for `0≤i<R`. On the extra partial arrow `F|y_R`, `F>y_R^.5005` since `.5005·1.878<.94`. Finally **`y|F_end`**, with
+
+* A. `Y/(log Y)^10 < z < 2Y/(log Y)^10`, `F_end/y≤(log Y)^20`, under CUT's §3 inputs (including Hughes adaptations), or
+* B. `z=b∈(L^1000,2L^1000)` from any one actual KIT §1 bank, conditional as in §0. Here only `F_end=p^o(1)` is asserted as an upper size bound.
+
+**Quantifiers.** These are separately chosen paths. For all sufficiently large prescribed hard p, A gives a path. B is for each such p and each one supplied bank, with a path allowed to depend on the bank. It does not assert existence of a bank, nor that the same y works for every bank. In both, `M=M_R` is determined before constructing the path. There is no invocation of a fixed-index estimate at a growing index: all prefix steps use HOP's uniform lower cutoff on their label scales, and only the final two transitions require the changed estimates below. There is no claim of continuation from any prescribed terminal label or debt. No earlier partial credit is required to persist, and no lower bound for a minimum across levels is intended.
+
+Alternatively one may **fix the terminal scale**, even choosing any real `L^10000≤M≤L^{10000/.995}` separately at each p: work backwards by `M_{i−1}=M_i^(1/.995)` starting at M until the next such value would exceed `p^.02`. Then `p^.0199<M₀≤p^.02`, `R∼t/|log .995|`, with (16) read using this M₀. Indeed HOP §7's initial split-prime estimates apply throughout that interval for M₀, its upper lock bounds use only `M₀≤p^.02`, and every subsequent inequality uses the scale recursion and the same lower cutoff. In particular with `M=L^10000`, `Y=L^17719` exactly. This does not keep `M₀=p^.02` simultaneously.
+
+**Construction through F.** Through `m_{R−1}` use HOP §7 with no additional prescriptions. Take `m_R` a product of **three** split primes for `−p`, respectively `1,1,3 mod 4`, in dyads of lower endpoints `M^.25,M^(1/3),M^(5/12)`. After fixing the preceding label and any one root there, at least `M^.87` distinct such products settle `y_{R−1}=F_R s_{R−1}` in HOP's range, `F_R=(m_R+1)/4`. To check this change in HOP §7.2, use the product of the last two primes instead of the second prime there. These products are distinct, in `(M^.75,4M^.75]`, and number `≫M^.75/(log M)²` by the separate class and splitting GRH estimates. Indeed at each prime dyad of lower endpoint V used for these last two split labels, `√V≫L^3` so the log-weighted `O(√V L²)` error suffices. The two-prime products and the first prime are units at the old label by the exponent gaps. Write `U=M^.25`, `V=M^.75`. The Cauchy step of HOP (20) enlarges to **all** integers in this longer second interval at constant extra cost, and the same pole check works as `2U<M_{R−1}^.25`. The loss of an extra logarithm after normalizing does not affect HOP's relative `O(M_{R−1}^−.118)` at `D=1` or the discrepancy `O(M_{R−1}^−.115)`. Thus the arc of relative length `≫M_{R−1}^−.11` gives the asserted count, since `.995−.11>.87`. See also the first-moment calculation below. Let 𝓜 be this set, `N=|𝓜|`. For each `m∈𝓜` fix any one root `r_m²≡−4p mod m`.
+
+Take the next label `n=4F−1` to be a product of two split primes in dyads `W^.25,W^.75`, respectively `1,3 mod 4`. We must settle `y_R=F s_R` where
+
+    M^.938<s_R≤2M^.938,       s_R≡r_m F^−1 mod m.                   (17)
+
+This arc has length `≍M^−.062` in the unit circle. For each m at least `≫W M^−.062/(log M)²` distinct F work. Indeed, put `U=W^.25,V=W^.75`. For each frequency `1≤j≤M^.07` the relevant phase is `4j r_m (a b+1)^−1 mod m`, with `a,b` in the two prime sets; j is a unit at m. Nonunits `ab+1` remove at most `O(U(V/M^.25+1))` pairs. Cauchy in b and extending the outer sum to all integers in its dyad bound the squared sum by
+
+    ≪ V(U V+U² √M log M).
+
+On the off-diagonal the completed b-phase at each of the **three** primes of m has distinct simple poles since `2U<M^.25`; the rational additive Weil bound, CRT and interval completion give the displayed error as in HOP. Dividing by the squared pair count and taking the square root gives `≪(log M)³(U^−.5+M^.25 V^−.5)`, with powers `−.1175,−.1025`. Erdős–Turán through `M^.07` now suffices. The resulting labels determine their ordered pair of prime factors uniquely.
+
+At each of the indicated levels, including the eventual terminal n and its y with `y²≡−4p mod n`, the actual lift is HOP §7's: for label `m_i=4F_i−1`, root `y_i`, use coefficient one, `u=F_i y_i` and `K_i=(p+4u²)/m_i`; likewise for n. Integrality uses `4F_i≡1 mod m_i`, and the gcd is exactly `F_i` since `m_i x_i=F_i(p+F_i y_i²)`. The labels are `3 mod 4`, between 1 and `p^.06`, and `u≤p^.08`, so HOP's §4 bounds apply to CHARGE. The changes in (16) preserve the uniform bounds on these quantities and the strict decreases (`1.885/.995>1.878>.94·1.885`). Choosing a root for the current label does not change the already settled debts at preceding labels. This also applies to the choice of y at n.
+
+## 15. The pair of arcs: many distinct reachable terminal labels
+
+For each integer F in `(W/4,2W]` count `J(F)` of the m in 𝓜 for which (17) holds, requiring `(F,m)=1`. We claim
+
+    ∑_F J(F)² ≪ W N² M^−.124.                                        (18)
+
+Over this F interval a single m has `O(W M^−.062)` successes, by completing the inverse phase for each nonzero frequency through `⌊M^.126⌋`. The sum is `O(√M log M)` for these frequencies: inversion gives a rational phase with a simple pole, and each frequency is smaller than every prime of m. Nonunits take value zero. Thus Erdős–Turán applies on the remaining `≍W` integers. Pairs `m,m′` sharing a prime (including equal labels) number `O(N M^.75)` by ordinary integer counting per fixed m. With the single bound they contribute acceptably since `N≥M^.87`.
+
+For coprime m,m′ we prove that the two-dimensional discrepancy on the `≍W` values of F prime to `m m′`, for the two coordinates `r_m F^−1/m, r_{m′} F^−1/m′` (inverses taken separately), is `o(M^−.124)`. Use Erdős–Turán–Koksma through `⌊M^.126⌋` in both variables. A single active frequency uses the previous bound with at most `O(W M^−.25+1)` further deletions. With both frequencies nonzero, CRT gives a phase `e_{mm′}(a F^−1)` with `(a,mm′)=1`, writing `e_v(x)=exp(2πi x/v)`.
+
+Factor `mm′=D Q` with D the product of the two primes in the `M^(1/3)` dyad, so `D≍M^(2/3)` and `Q≍M^(4/3)`. Let f be the phase extended by zero off this F interval and on nonunits. With `H=⌊W/D⌋` we have
+
+    |∑ f|²/W² ≪ 1/H + (1/H) ∑_{j=1}^{H−1} |∑_F f(F+jD) overline(f(F))|/W.
+
+Indeed sum H translates by multiples of D and use Cauchy over a support of length `O(W)`. The fraction of j sharing a prime with Q is `O(M^−.25)`, counted trivially. For each other j the D-phase cancels; dropping its unit restriction costs `O(W M^(−1/3)+1)`. Over the interval of overlap the remaining Q-phase is a unit multiple of
+
+    (F+jD)^−1 − F^−1 mod Q,
+
+zero-weighted at poles. The poles are distinct and simple at every prime of Q even after any linear twist. Weil and completion give `O(√Q log Q)`. As `1/H,√Q/W ≪ M^{2/3−.94}`, each normalized two-frequency sum is `O(M^−.125)` after the square root. The `O(log² M)` loss in discrepancy still gives the required little-oh. Hence each coprime pair contributes `O(W M^−.124)` to (18), proving the claim.
+
+By Cauchy, (18) and the §14 lower bound summed over 𝓜, the number of **distinct** reachable n of the required two-prime shape satisfies
+
+    #𝒩 ≫ W/(log M)^4.                                                (19)
+
+We used unrestricted integer F only in the upper bound. In particular no independence of the arcs after filtering for split primes has been assumed.
+
+## 16. Counting the same terminal debts
+
+For each `n∈𝒩` fix one path to n as above, and one root `a_n²≡−4p mod n`. A terminal arrival is any `Y<y<2Y` with `y≡a_n mod n`, counting the pair `(n,y)` once. Write `I(y)` for the number of such labels. For any one progression `y≡v mod B` with `B=Y^o(1)`, in particular `B=1`, we have
+
+    ∑ I(y) ≫ (Y/B)t^−4,         ∑ I(y)^(4/3) ≪ Y/B,                (20)
+
+summing on this progression. Indeed B is smaller than every prime in the labels; CRT gives the first assertion by (19). For the second let `U_j(y)` count all prime divisors of `y²+4p` in the respective dyads `W^.25,W^.75`. Then `I≤U₁ U₂`. The fourth moment of `U₁` and second moment of `U₂` are `O(Y/B)`: expand, group repetitions, and for each distinct list use at most two roots per prime. The modulus of the prime list is `O(W)` or `O(W^1.5)` respectively, and still shorter than Y after multiplying by B. The harmonic prime costs per dyad are bounded. Apply Hölder with exponents 3 and `3/2`.
+
+Consequently deleting a relative fraction δ of the progression costs `O((Y/B) δ^.25)` incidences, **including** selection of the path. With `B=1`, if we require y free of primes `≤t^10000`, the lower bound in (20) loses at most a factor `O(log t)`: at each n apply the lower linear sieve at level `t^100000` with densities `1/l` at sieving primes l, using Mertens. None divides n, the initial progression has length `≍Y/W`, and the `O(1)` remainders per modulus sum to a negligible amount.
+
+## 17. Last transfer on the actual path
+
+### A. Without the bank hypothesis
+
+Apply the **proof** of [CUT](../z132/CUT.md) §§2–4 at `X_CUT=Y`, with `T=(log Y)^10`. Use one of its progressions in Ω as the progression in (20); in particular `B=Y^o(1)`. We use neither CUT's arrival count nor its dichotomy. The applicable conclusion from its §3 and the first part of §4 is that off relative mass `O(T^−1.98)` on this progression, there exists `1≤s≤T²` giving the final unrestricted Type II lift with credit `y s` and debt in `(Y/T,2Y/T)`. The adaptation here is only to the base scale: `L^17000<Y<L^18000`, so `l=log Y≍t`, `w=log l`, `L≤x^.0011` at the large-prime GRH use `x≍Ysu` of CUT §3. Every other comparison there between K, bands, U, B and T uses just l and w. In particular `4su B≤U⁴`, `log B≤4·10¹⁰ log T (log log T)²<log U` eventually; the conductor with the p-twist remains nonprincipal, all auxiliary moduli are `p^o(1)`, and §4's CRT costs `B Y^{−1+o(1)}` and rank-test cost `O(T^−8)` retain the same savings. This imports the cited Hughes proof internals and adaptations, not just theorem statements.
+
+For clarity, the selected root there is `z²≡−4p e a² mod (4ys−1)`, with `G=e a²|ys`, e squarefree, `(a,z)=1`. Set `d=ys/G`, `u=dz`, level `(p+4Gu²)/(4ys−1)`. Then `x=ys V`, `(4ys−1)V=p+d z²`, `(z,V)=1`. Reduction to e and root au keeps the debt z by `(au,x/e)=ad`, giving the unrestricted lock as in CUT §4. The deleted fraction costs `O((Y/B)t^−4.95)` by (20), less than the actual incidence lower bound. This proves ending A.
+
+### B. With one KIT bank
+
+We need coverage at rough y in (20), not at the specially factored c of §9. We give the adaptation of DIRECT §§2–4 at this Y, using the simpler order split of §10. Among `Y<y<2Y` free of primes `≤Z=t^10000`, at most `O(Y t^−80)` fail to have (10) covering all units modulo y. Indeed remove those sharing a bank prime (cost `O(Y n_A/X^.9)` with `n_A=|𝒜|`), or divisible by the square of a prime `>Z` (cost `O(Y/Z)`). P has only prime factors below Z in KIT §1: they are at scale `(log log X)^{36}` up to constant factors. For a miss, the odd-subset Fourier estimate at the end of §11 forces a near character (11), since `log Y=O(t)` and `n_A` exceeds every fixed power of t. Sample `h=⌈t^12⌉` distinct bank primes as in §10; (12) holds with probability `1−o(1)` for a fixed such character and sign. It remains to bound failures of the sampled test for each fixed sample.
+
+If a local order exceeds `J₀=⌊t^100⌋`, write `y=d l` at that prime l. In each dyad `U<l≤2U`, `Z≤U≤2Y`, and at fixed `d≤2Y/U`, the largest-fibre collision argument of §10 gives `O(t^13 U/J₀)` possible l (now absolute counts, no prime-density division). It applies unchanged: the largest fibre has `≥2^(h−1)/d>U²` products, bank primes dividing y were removed, and the sign disappears on even subsets. Sum over d and `O(t)` dyads for a cost `O(Y t^−86)`.
+
+For the remaining characters charge the nonempty support of the primitive conductor by the product of its primes' reciprocal dyad endpoints, times `2Y` for multiples. For j ordered prime factors in dyads of lower endpoints `U_i≥Z` drop distinctness and the size restriction before expanding the nonnegative weight of §10, keeping sampled primes excluded. For any nonconstant frequency its local sum divided by `U_i` is `≤t^−4000` by the proof of (13): `log(2U_i)=O(t)`, and deleting the `h` sample primes now possibly in the dyad costs at most `O(J₀² h log(2U_i))` in log weights. The constant-frequency cost per factor is `≤2J₀²`. Since there are `O(t)^j` ordered dyad lists and `j=O(t)` at worst, the total after division by `2Y` is bounded by the sum over `1≤j≤O(t)` of
+
+    (C t)^j (t^(−4000j) + 2^−h (2J₀²)^j) = O(t^−3999)
+
+in aggregate (C absolute), allowing a constant factor for signs and the lower bound on the weight. Doubling these bounds for the sampling step proves the claimed exception estimate. Its cost by (20) at `B=1` is `O(Y t^−20)`, smaller than `≫Y/(t^4 log t)` rough incidences. Use a single actual (10) with `m≡−1 mod y` and §9's last transfer with y in place of c. This proves B. ∎
+
+**Limit.** Neither version credits all earlier factors of the path. They give a genuine last whole-debt step after many strict partial steps, not an iteration of the last step. The new first-moment and pair estimates only vary labels and roots with p fixed. Negative split primes and the Type II coefficient four enter here as in §0; no further prediction on near squares, the control inputs or numerator eight is made.
