@@ -16,7 +16,9 @@ Main strengthening (§§8–10): On the same size of b-population at a different
 
 Extension (§11): On the selected levels **every** lift has `credit/b > exp(.001 w L^.5)` if b divides the credit. At subpower multiples the squarefree kernel of the coefficient must use many actual outside letters. With a shorter first drop the HUB b and hence A can be squarefree, making the interval minimizer unique.
 
-Label: §§8–11 PROVED relative to the inputs of §§1–5, and [MATCH](MATCH.md) §4 at `013465381` including its [ONETAG](ONETAG.md) input, plus the elementary maximal divisor bound. Not a minimum over arbitrary credits. No assertion that this restriction can be iterated. Screens as above.
+Application to [CROSS](CROSS.md) §1: The old HUB uncredited factor can simultaneously have only `exp(O(L^.982))` overlap with the entire new first denominator, new debt, and product on the new Type I complementary pair, even allowing both orientations of a refit (§12).
+
+Label: §§8–12 PROVED relative to the inputs of §§1–5, and [MATCH](MATCH.md) §4 at `013465381` including its [ONETAG](ONETAG.md) input, plus the elementary maximal divisor bound. Not a minimum over arbitrary credits. No assertion that this restriction can be iterated. Screens as above.
 
 Review: none.
 
@@ -367,3 +369,52 @@ There is only one b-divisor choice now (the E convolution), and no division by (
 Here are the changes in the HUB supply. In its profiled P use a prime floor `L^C` with C sufficiently large for MATCH §4, instead of `L²⁰`. This only costs `O_C(1)` reciprocal mass in the first block; use HUB's original larger lists for its multiplicity upper bounds. The orientation count still exceeds `.68w` since `Jℓ/w>.4729` eventually in HUB's notation. At each P take `⌊.68w⌋` of the orientations in HUB §2. Use MATCH §4 at `ρ=.68`, `γ=.17`, `δ=.145`, `A=40` there. The interval for `b/(Pq)` has length `λ≥L^−.16/64≥L^−.17`. The grid law transfers just as in HUB: before the extra t test the split q give uniform units mod P with power-small relative error in the prescribed class mod `4g`, so the bad fraction `O(L^−40)` fits the `≫w^−4` supply. Fix all other orientations; their translation may be arbitrary.
 
 First take b coprime to all primes through `w²` by MATCH (7), keeping `≫2^{⌊.68w⌋}λ/log w` roots per cube. For `w²<r≤L^.14`, MATCH (6) with multiplier `r²` bounds the count divisible by `r²` by `O(2^{⌊.68w⌋} λ/r²)`; indeed `λ/r²≥L^−.46` eventually and all these moduli are coprime to Pq. The sum costs `O(1/w²)` relative to `2^{⌊.68w⌋}λ`. Thus HUB §2's lower bound loses only `L^{o(1)}`. Finally the b divisible by any `r²` with `r>L^.14` number `O(X L^−.14+√X)`, fitting the deletion in HUB §1 jointly with ours. This proves the variant. It does not assert squarefreeness at the stronger `Z=L^.47` of the unrestricted b application.
+
+## 12. CROSS on the selected support
+
+At an actual arriving HUB b let W be the **old uncredited factor** (`v` in [CROSS](CROSS.md) §1 at `9659e33aa`), so `(W,b)=1`. In fact take any one `1≤W≤p` coprime to b, after b but before j. We can make the choices of §8 with
+
+    (W, x z D) ≤ exp(O(L^.982)),     (z,D)=1,                         (16)
+
+where `D` denotes the new second denominator divided by p. This uses the **exhibited** `z∈(X L^−.82,2X L^−.82)`, not the interval minimum. There is no upper bound asserted for all possible choices. Here and below parentheses between two integers denote their gcd.
+
+Indeed, for `v=V/F`, `x=A v` and `A=GB`, write the exact factors of CROSS (2) as
+
+    k h=v+p B z²,      k t=1+4A B z²,     D=A h=(p t+1)/4.
+
+These follow by multiplying (15) by v and using `4x≡p mod k`, then substituting. In particular `(z,x)=1` implies `(z,h)=1` by the first equality. Therefore no lift can retain `pD` as second slot and credit even one prime of z. Without this coverage condition, any integral refit retaining `pD` requires an actual split
+
+    D=E r s,      r+s=c₀ t,
+
+by the two-unit test on the reduced fraction `t/D`. Both orientations are covered by (16): the **joint** overlap with `E r s` is small. This is not a proof of nonexistence of such a split.
+
+**Choosing j.** Over any set S of available indices, `∏_{j∈S}(W,x_j)≤W (J−1)!`, where `x_j=bV_j`. For each prime power dividing W there are at most `1+⌊(J−1)/(prime power)⌋` hits, by `(W,b)=1`. Since `J≤L^.95` and `|S|≥L^.018`, some j gives `log(W,x_j)≪L^.982`. We may choose the column prescriptions of §8 and (9) after j.
+
+**Choosing z.** We give details because the other factor h is **not free**, even after the level and credit have been chosen. Use the same grid event as §10; in MATCH §4 choose the upper multiplier exponent `J₀≥3` there sufficiently large. Require its large-prime assertion §4.2 also for each grid with one coordinate deleted. This costs only `O(w)` times its failure probability by that proof: the bound `≪8^m (L^−J₀+w L^−C)` still applies with `m−1` coordinates instead of m, taking `J₀,C` sufficiently large, and still fits §10's union bound. The assertion used is at most two cube members in a single residue mod any prime `r>L^J₀` coprime to the product of the selected orders. It depends only on the changes of coordinates, not on the origin or unit status of the cube members (MATCH §4.2 uses their differences).
+
+Let P be the product of the m selected primes of k, `m=⌊ρ′w⌋` from §10. Freeze all other root orientations. Then
+
+    z=z₀+(k/P)u,     0≤z₀<k/P,     0≤u<P.
+
+The `H=2^m` values `u/P` are a translate of the same subset sums. The target interval in u has relative length `λ=X L^−.82/k` (it stays inside `[0,P)` for large p since `k/P=o(X L^−.82)`). We have `Hλ≫L^.03` and `L^(−γ′−.004)/λ≪L^−.029`, by `ρℓ−σ>.856`. Use the `≫Hλ/log w` roots there with `(z,x)=1` from MATCH (7).
+
+For `W=p` the bound is immediate: x,z are smaller than p and `p∤D`. Otherwise, for any prime power `r^e|W`, the condition `r^e|z` at these roots gives at most one class of u modulo `r^e` or is impossible (z is a unit at k). The test `r^e|h` requires
+
+    v+p B z² ≡ 0 mod r^{e+ν_r(k)}.
+
+Here `(v,B)=1` by the exact M-powers, `r≠p` since `W<p`, and a factor of v is impossible by `(z,x)=1`. Thus in possible cases there are at most four unit z-classes, including powers of 2. Each fixes one class of u modulo `r^e` by the displayed affine formula, even when r divides k. If `r|P`, each actually fixes a class modulo `r^{e+1}` since `r∤k/P`.
+
+For `r∤P`, `r>L^J₀`, at most two u per such class occur by the large-prime assertion. For `r|P`, freeze also the orientation at r, so `u=u₀+r u′` in standard representatives. The fixed class modulo `r^{e+1}` fixes `u′ mod r`. Use the one-coordinate deletion at modulus `P/r` for `u′/(P/r)` with unchanged other shifts. Summing the two orientations again costs `O(1)` roots.
+
+Finally for `r≤L^J₀` (thus `r∤P`) reduce to the largest `r^d≤L^J₀` with `d≤e`. Then `r^−d≤r^−e+L^{−J₀/2}`. MATCH (6), by inverting `r^d` modulo P and enlarging short arcs, bounds the count in each class by
+
+    ≪ H ( λ/r^d + L^(−γ′−.004) ).
+
+Thus the mean of `log(W,z)+log(W,h)` over the coprime roots is
+
+    ≪ (log w) [ ∑_{r≤L^J₀ prime} log r/(r−1) + L ( L^−.029 + 1/(Hλ) ) ]
+    ≪ L^.972,
+
+by summing over powers with weight `log r`. Choose one such root at or below the mean. As `A|x` this proves (16).
+
+**Full-credit contrast.** For §1 with `c≍X L^−.84` the second denominator cannot be retained in any integral solution even without coverage. In CROSS (7) the coefficient is `G=p^{o(1)}`, the gcd is `x/G`, and `k,c=p^{.05+o(1)}`. Thus the p-slot `p x(1+p(x/G)c²)/k` has size `p^{4.05+o(1)}`. This is already too big: in any sorted integral triple the first denominator is `≤3p/4`, the second at most twice p times the first by the positive residual, and the third at most p times their product. This is the small-coefficient regime, not the credit A of (16).
