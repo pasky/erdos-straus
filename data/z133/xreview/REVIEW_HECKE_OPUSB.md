@@ -65,7 +65,7 @@ The replay was one Python process, below 45 s and 2 GB, run in `mktemp -d` scrat
 
 **F5 (form).**
 * §1's toy cites "(★)" without defining it in the note. Add a pointer (the ★ family, `notes/z81/LIT.md` §1 F4).
-* The toy has `H=1` and so never exercises `H|U`. Optionally add a toy with `H>1`. I found one by replay: `p=89, m=3, ℓ=2, H=2, U=2, F=15, A=B=8 (a=b=1), k=23, C=4, X=28`, then `k′=7, X′=24=U(ℓk′−U)`. This is exact for `4/89=1/24+1/356+1/1068`.
+* The toy has `H=1` and so never exercises `H|U`. Optionally add a toy with `H>1`. I found one by replay: `p=89, m=3, ℓ=2, H=2, U=2, F=15, A=B=8 (a=b=1), k=23, C=4, X=28`, then `k′=7, X′=24=U(ℓk′−U)`. This is exact for `4/89=1/24+1/356+1/2136` (third denominator `pℓX′/U`).
 * `Review: none` should point to the review files once they are committed.
 
 **Minor.**
