@@ -8,13 +8,15 @@ Result §§7–8: Fix even **one** such bank. At a different `Y=X²` earlier lau
 
 Result §9: Outside `Y n^{−1+o(1)}` Z-rough candidate moduli, it suffices to cover one divisor `≤n^55` with a reserved subbank; all other prime components can be corrected one at a time with the remaining primes. Applies at multiplicity `≤n^.9` in §8, but the residual coverage is **not** known on that law.
 
+Result §10: Even **many disjoint banks**, with near-maximal total mass in any positive-density prime pool, can simultaneously miss `−1` on `≫(Y/n) l/(log n log Z)` candidate moduli for the fixed-P rule (3) if one drops the common-b divisibility requirement. This exceeds `Y/n`; it is not an obstruction to a reduction leaving a small divisor, to spending the tags separately, or to actual banks.
+
 Label: CONDITIONAL on the applicable KIT §§1–2,7.1 inputs (including Dirichlet GRH) and Dedekind ERH, classical Kummer and abelian class field theory, conductor-discriminant and the explicit formula for primitive finite-order Hecke characters (§3 derives the degree dependence). For the reports of external Lean checks of GRH see [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 and [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1; unrefereed; deductions not formalized. Also unique factorization, CRT, Hensel, finite Fourier analysis and Kneser's addition theorem (§9). The GLN discussion is a separate comparison, not an adopted input.
 
 Scope: At a single sufficiently large hard prime in the **banks** outcome. No claim that this outcome occurs; without the extra low-multiplicity input of §8 no full-group hit or new unconditional chain. §§7–8 also use the lower linear sieve, fixed-AP PNT, Mertens and Erdős–Turán as in KIT §2, not Hughes; the alternative diffuse branch in KIT additionally uses adaptations of Hughes. No effective onset, priority claim or ES conclusion.
 
 Review: none.
 
-Triage: NULL (partial restriction and conditional bridge).
+Triage: NULL (partial restriction and conditional bridge); §10 METHOD-CX for an abstract strengthening only.
 
 STATUS delta: none.
 
@@ -254,3 +256,25 @@ After summing orders and dyads and including `2U/F`, the cost is `≤U n^{−2+o
 If a prime coordinate z of v is active in the annihilator of H (some character there is nontrivial at z), at least half its characters are nontrivial at z by the subgroup property. A uniform character there therefore has expected log conductor at least half the log of the product of the active primes. That product is `<n^40<v`, so at least one coordinate is inactive. By finite duality H contains the whole unit factor at that z. The product of the block images is invariant under H and nonempty. Every choice in it is realized with the **same residue mod u** by construction. Thus we can vary z alone as claimed.
 
 **Summing and recursing.** For each u and dyad of v, at most `U n^{−1+o(1)}` exceptional v were found, each affecting `≤2Y/(u U)` multiples B of uv. The harmonic sum over u, dyads and reservoirs cost only `V^{O(1)}=n^o(1)`. Remove their union. Starting at d=B, apply the assertion with a fresh reservoir and replace d by `d/z`. This takes fewer than `4V` reservoirs. Stop once `d≤n^55` and there is no prime `>n^6` left. At each step the residue mod `d/z` used by this reservoir is fixed, so adjust the requested target there by its inverse. Upon returning from the smaller problem the choice at z can be made last. All reservoirs use even subsets, so starting with an odd subset of the reserve gives exactly the translated-image conclusion. ∎
+
+[DIRECT](DIRECT.md) §6 (`68806a906`) uses precisely this translated-image form with separately chosen even subsets of the common tag primes. That is a **change from (3)**. It is not affected by the example below. Sibling link resolves on integration.
+
+## 10. Exact `1/n` and many disjoint banks: a model limitation
+
+Even at a single large prime modulus `v≍Y`, §9's present counting budget is larger than `Y/n`. To have more than Y distinct even subset products per block needs `h≫log Y` primes, so even one reservoir would have `J≪n/log Y` disjoint blocks. The size-only bound on the number of such prime divisors per difference costs `O(h log X/log Y)`. This explains a loss in the estimate, **not** a lower bound for actual exceptions. Summing such charges over many disjoint banks does not itself help: different differences can have common prime divisors.
+
+The next construction shows a genuine limitation for the **fixed P** form (3) on ambient moduli. Retain the §7 scales, and take any KIT §1 tag product P (in particular odd squarefree, prime factors `<Z`, `log P≪w^1.2(log w)²`). In the dyad `(Q,2Q]` of §1, `Q=32X/P`, start with **any** pool of primes of size at least a fixed positive fraction of the full prime count. One can partition all but a vanishing fraction of this pool into disjoint banks of n primes, for which **every bank** misses the target `−1 mod B` in (3) at **every** B in one common exceptional set of size
+
+    ≫ (Y/n) · l/(log n log Z)                                        (10)
+
+among Z-rough `B∈(Y,2Y]`. Even restricted to the `D₀` fixed unit classes modulo P₀ of §8 one gets (10) times `D₀/P₀`. Here `l/(log n log Z)→∞`. Thus uniform `O(Y/n)` for (3) does not follow from overlap or disjointness and prime-pool density, even if one asks only for **some bank** and only for this one target. No common b with `Pq|b²+4pg` throughout a bank is supplied; this condition is dropped. No claim concerns the empirical μ, §9's reduction to `d_*`, or the variable-tag labels of DIRECT §6.
+
+**Proof.** Put `t=⌊.05l/log n⌋` and take a power of two `t²≤r<2t²`. Choose t distinct primes
+
+    2n<z<4n,        z≡1+r mod 2r,       P an r-th power modulo z.
+
+For existence, use a smooth nonnegative fixed weight of positive integral supported in `(2,4)` on `z/n`, times `log z`. At the prescribed progression the power test is `r⁻¹∑_{s|r}∑_{ord θ=s mod z} θ(P)` by orthogonality. For `s=1` the progression contributes, after the division by r, a main term `≍n/(r φ(2r))` by Dirichlet GRH. For `s>1` apply §3 with `A_a` replaced by P and the rational twists from projecting the progression modulo `2r`. At an odd prime dividing P its valuation is one and both s and the twist conductor are powers of two, so the nontriviality argument is unchanged. The conductor bound has `∑log q_t` replaced by `log P` and `log P₀` by `log(2r)`, and no omitted prime lies in the support. Thus (4) applies with `U=n`, weight as above, and bound `O(√n s V^4)` (only the log-conductor and omitted-prime checks use any of the former scale assumptions). The absolute coefficients of the progression projection sum to 1. Since `r,V=n^o(1)`, even the sum of these errors is `n^{1/2+o(1)}`, sufficient after dividing by the maximum individual weight `O(log n)`. If `P=1`, simply omit the power test.
+
+At each selected z the 2-part of the order of `−1/P` is exactly 2, since `v₂(z−1)=v₂(r)` and P has odd order. Only `2/r` of the unit classes have order not divisible by 4. In the **whole** Q-dyad the prime proportion in these classes is `O(1/r)` by Dirichlet GRH per class: even the sum over `≤4n` classes costs `O(n√Q log²(Qn))` beyond the logarithmic-integral terms, negligible. Remove from the pool every q failing the order requirement at even one z. This loses `O(t/r)=o(1)` relatively. Partition what remains by unit class modulo the product M of the selected primes. Within each class make as many n-element banks as possible. The remainder costs `≤nM≤n(4n)^t≤X^.06`, negligible. At any selected z every odd subset of one bank has product equal to an odd power of the common class, hence of order divisible by 4. It cannot equal `−1/P`. This proves simultaneous failure on every B divisible by at least one selected z.
+
+In one prescribed unit class mod P₀ the count of Z-rough multiples of z in the dyad is `≫Y/(P₀ z log Z)`. Indeed `z>Z`, `(z,P₀)=1`, and the dimension-one lower linear sieve on the resulting progression, omitting primes dividing P₀, has densities `1/a` at the other primes a, level `Y^.2`, and total rounding error `O(Y^.2)`; the lower product follows by Mertens. Pair intersections even without sieving cost in total `O(t²(Y/(P₀ n²)+1))`, negligible. Sum the first two inclusion-exclusion terms over the classes. The unrestricted case is identical with modulus 1. ∎
