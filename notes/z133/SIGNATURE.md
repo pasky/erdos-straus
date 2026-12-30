@@ -228,16 +228,16 @@ These are real. Use squarefree m made from sufficiently good primes outside S (e
 
 Indeed divide by `(ml)^(2κ−2)`; the new Euler factor tends to one, and for `κ>2` the cusp term vanishes by the elementary Fourier bound `a_n(H)≪_H n^(κ/2)`. At weight `3/2` the nonunary part is `O_m(√l+1)` before division, by the Hecke recurrence and Deligne. The possible unary part divided by ml is an odd periodic function of ml: only the scale-one series can contribute. Take the two progressions so ml is ±1 also modulo its period, then average the inequalities. The same choice of excluded primes works for a finite menu.
 
-Thus `A≤0` by m one. If `A=0`, take m a large prime in the class c and multiply (11) by `m^h`. This gives
+Thus `A≤0` by m one. If `A=0`, take m a large prime in the class c and multiply (11) by `m^h`. By (8) the result is `−R(c)+m^(1−h) R(c²)≤0`. Hence, letting m tend to infinity,
 
     h≥2:     R(c)≥0 for every c;
-    h=1:     R(c²)≥R(c),   so R(c²)≥|R(c)| for every c.              (12)
+    h=1:     R(c²)≤R(c),   so R(c²)≤−|R(c)| for every c.             (12)
 
-The second assertion uses oddness. For any nonzero e at `h=1,A=0` we have in particular
+Indeed at h one the same bound at −c has right side `R(−c)=−R(c)` by oddness. For any nonzero e at `h=1,A=0`, character orthogonality and Fourier inversion give
 
-    Σ_{ξ²=1} e_ξ = avg_{c∈U} R(c²) > 0,                              (13)
+    Σ_{ξ²=1} e_ξ = avg_{c∈U} R(c²) ≤ −avg_{c∈U}|R(c)| < 0.           (13)
 
-by character orthogonality. This also covers a mixture of complex characters for which simple quadratic-character isolation would not apply.
+This also covers a mixture of complex characters for which simple quadratic-character isolation would not apply.
 
 **Primes for `h≥2`.** Choose, for each class c, a distinct prime `q_c∈[Y,2Y]` in that class for large fixed Y. Require all to be inert (`(p/q_c)=−1`). Require p split at every other prime outside S up to `Y³`, and `p≡1 mod M`. These are reduced CRT conditions. Uniformly at such large p, the absolute Euler product in (8) gives
 
@@ -247,9 +247,9 @@ Here the forced inert ratio is `(1−ξ(q)q^(−h))/(1+ξ(q)q^(−h))`. The erro
 
 **Primes for `h=1`.** Take a sufficiently small fixed `0<δ<1` and prescribe target vectors
 
-    v_ξ=1−δ  for ξ²=1,       v_ξ=1  otherwise
+    v_ξ=1+δ  for ξ²=1,       v_ξ=1  otherwise
 
-on the odd characters. By (13) and `A≤0`, `Σ e_ξ v_ξ<0` for each of the finitely many nonzero e at this weight. We need arbitrary fixed accuracy, not convergence in probability to this vector. We show that on a positive proportion of primes the ratios in (8) **approximate this target simultaneously**, even continuing the fixed preliminary prescriptions above.
+on the odd characters. Then `Σ e_ξ v_ξ = A + δ Σ_{ξ²=1} e_ξ`. This is strictly negative by (13) if `A=0` and e is nonzero. When `A<0` it stays strictly negative for sufficiently small δ by continuity. The same δ works for the finite menu. We need arbitrary fixed accuracy, not convergence in probability to this vector. We show that on a positive proportion of primes the ratios in (8) **approximate this target simultaneously**, even continuing the fixed preliminary prescriptions above.
 
 First use finitely many more signs. The desired truncated products are
 
