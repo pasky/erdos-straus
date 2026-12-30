@@ -4,6 +4,8 @@
 
 Result: Given one KIT bank at `X=(log p)^1000`, a second, highly repeated arrival at `B≍X²` needs only a **quadratic** test on its own prime factors to give two strict whole-debt decreases among unrestricted minima ending at the KIT debt b. Failure has a single squarefree witness `d|B` on which **every** repeated prime has one prescribed adverse sign. At almost all incidences both d and B/d must be large. A bounded-length version keeps all three debts polylogarithmic (§§1,4).
 
+Extension (§7): At extreme concentration, one odd quadratic character must be trivial on **all actual prime divisors through a rank-dependent cutoff** of `B²+4pg′`. The simultaneous restriction reaches the subcritical progression law of [SOLID](SOLID.md) §§1–5 (`9be5d09a5`), relative additionally to that note's inputs. Not a contradiction to its class-balance conclusion.
+
 Label: CONDITIONAL on [BACKBANK](BACKBANK.md) §§9–11 (`d3012fea6`, including Dedekind ERH and its uniform Hecke input); [DIRECT](DIRECT.md) §7 (`daa9aac62`) and [TENSOR](TENSOR.md) §§8–9 (`f0cc18dc8`) with their §0 inputs for the joined alternative in §5. Also [KIT](../z132/KIT.md) §2 and [CUT](../z132/CUT.md) §§1–2 launch arguments, [CHARGE](../z129/CHARGE.md) §3, Dirichlet GRH and its ordinary prime-character estimate as there, CRT, Hensel, fixed-AP PNT, reciprocity, Erdős–Turán, the dimension-one lower linear sieve, Gram bounds and elementary linear algebra. External GRH checks as reported in KIT; deductions not formalized. Given the destination, no Hughes input; the separate diffuse outcome in KIT §1 needs its §0 inputs, including adaptations of Hughes. Sibling links resolve on integration.
 
 Scope: At each sufficiently large prescribed hard prime, for a modified earlier law, not for arbitrary given debts. Two separate products, **never** a product of factors from different shifts. The new middle debt y replaces B, and the original incoming denominators are not retained. No proof that even one repeated arrival passes the sign test; neither payment nor ES. No effective onset or priority claim.
@@ -153,3 +155,50 @@ The missing input is not rank at a random modulus: (2) involves the actual prime
 * F2: the literal 4 and its square and the class `4H−1` are used in the three locks. No claim for 8/131 or 8/241 or for an even-coefficient subline.
 * F3: primality enters (5), the gcds and the locks; no extension to 105, 4545 or other composites.
 * F4: neither ★, López nor II₁ is produced. No restricted prediction at 409, 2521 or 3361.
+
+## 7. A single field for all affordable prime factors; the SOLID progressions
+
+Here the input field is **not** preassigned and may vary with B. Let `F=B²+4pg′` in §1. We can weaken (1)'s size range to `L^900<q′<L^2001` without changing (3): in §2 replace `1900K` by `900K`, still larger than twice `355000000` with room. We can use a destination from [SEED](SEED.md) §1, use 2 (`495db1976`), **if given** such a bank: keep just n primes from its larger bank. The P condition for BACKBANK and the support-below-Z condition for SOLID hold since SEED's primes of P have size `O(w^120)` and `log P=o(l)`. Neither the Hughes proof nor the stated occurrence dichotomy in SEED is needed given this input.
+
+### 7.1. Enlarging the test
+
+Let `r_B=ω(B)+2`. More generally than (1), let Q consist of `≥K+r_B` primes in the indicated widened interval, of class `7 mod 8`, dividing F. We do not need tags for the deterministic assertion. Choose **either** of these cutoffs, with the corresponding bound on the opening size:
+
+| cutoff T | upper bound for G in (3) |
+|---|---|
+| `L^C`, fixed `C≥2001` | `L^{2001K+C r_B}` |
+| `p^(.11/r_B)` | `p^.12` |
+
+In the second row, replace the `log G` bound in (3) with the table bound; y has the same polylogarithmic range in both. The first row still gives `log G≪_C l²/w^1.1`. In each row if **no** such chain exists, there are `i∈{0,1}` and a squarefree divisor `d|B` such that
+
+    (−2^i d / z) = 1      at every prime z≤T dividing F.             (12)
+
+In particular `d>1` and `(d/q′)=−1` on all of Q. This includes arbitrary additional small prime factors, not just those in the source law. If `P₀|F` with tags as before, then `(d/r)=(−1)^{1+i}` at every tag r. Conversely, (12) obstructs **all** products supported on these primes that are `−square of a unit mod 4h v`, not just long products or products of fixed parity. It need not obstruct an unrelated choice of shift.
+
+**Proof.** In the elementary 2-group
+
+    (ℤ/8)^× × ∏_{z|B, z prime} {±1}
+
+take the vectors of all prime divisors of F through T, using the residue at 8 and the Legendre symbols on the right. All are units and the list contains Q (also in the second row because `r_B=O(l)`). If the vector of −1 belongs to their span, reserve a basis from the list, use K primes of Q outside the basis, then add a subset of the basis to reach −1. The resulting m has at most `K+r_B` prime factors, `m|F`, `m>L^(900K)` and `−m` a unit square modulo `4h v`; all factors in the product are distinct. Its size in the first case is at most the table bound, and in the second case `m≤L^{2001K}p^.11≤p^.12`. This is a sign correction with an actual bounded number of primes, not independent choices of products at each prime of B.
+
+The proof of §2 works with this m. In (5) the square test still has `√Δ+m<p`, the conductor log is `O(L)`, and deleting prime factors of am is harmless. Avoid factors of m at the BACKBANK choice of y by excluding the product of those primes of m lying in its drawing pool: there are `O(l)` forbidden primes and the probability that any enters the common pool R is `O((log L)^7 l (log log L)²/(log L)^10000)=o(1)` using the prime pool counts in BACKBANK §§10–11. This is a deletion before fixing R, as in BACKBANK §11, **not** an invocation of its fixed-height avoidance bound with m as the forbidden integer. In the first row the remaining estimates of §2 are unchanged. In the second row the opening CHARGE lock has `x₀/k₀=p^o(1)`, its larger left side `≤p^{.96+o(1)}` and `k₀=p^{1−o(1)}`. At k we have `k≥p^.88`, `x/k≤p^.12`, `J₁≤p^{.12+o(1)}`. Thus the large-`V₁` competitor bound becomes `F_comp c²≤p^{.24+o(1)}` and the large-c one `F_comp V₁²≤p^{.48+o(1)}`, writing `F_comp` for the competitor coefficient. The largest dividend used for a size comparison there is `≤p^{.48+o(1)}`; the zero exclusions are identical. In particular no restriction was made on intermediate competitors at k. The last lock is unchanged.
+
+If the target is not in the span, separate it by a linear functional. This gives a character which is **odd** on −1 and trivial on the listed primes. On odd units it has the form
+
+    χ(u)=(u/d)(−1/u)^j(2/u)^i=(−2^i d/u),
+
+with d squarefree dividing B: oddness fixes `j≡1+(d−1)/2 mod 2`, and reciprocity gives the last identity (Jacobi symbols). This proves (12), its stated consequences by the prime classes, and the converse by multiplicativity. ∎
+
+### 7.2. A veto on almost full short progressions
+
+Use the low-low triple law of SOLID §1 with its notation, but take `D_SOL=8J` there instead of `4g₀J`, and a reduced low class `a≡7 mod 8`. Then the high class `a′=−(P₀a)⁻¹ mod D_SOL` is `1 mod 8`. Choose its `J₀` tags by §5 above with `J₀` in place of J in that tag choice (`J₀` is the smallest even integer `≥w^1.18`). Set `g′=g₀`. Only the mod-8 classes of the low and high pools, and not the random root orientation, are being imposed by this change. The proofs of SOLID §§3–5 apply: the new D is prime to the tags, still a multiple of `4g₀J` and of size `exp(O(w log w))`; the ratio of the two reciprocal prime masses is unchanged up to `1+o(1)`. The moduli in its prime projections increase by at most two and both orientations at each prime remain available. Thus the launch and the forced matching of the second moments there hold with the same errors.
+
+Suppose there is no two-drop chain ending at b with the chosen upper cutoff for the opening minimum: use `L^{2001K+C(⌈log(2Y)/log Z⌉+2)}` in the first row, or `p^.12` in the second. This in particular excludes the polylogarithmic SOLID bridge (opening `≤Y^{1+o(1)}`). Except on probability `O(ε)`, `ε=exp(−w^.04)`, under its uniform triple law there is a d satisfying (12) and
+
+    exp(.01J₀)<d,       exp(.5J₀)<B/d.                               (13)
+
+At **every low prime incident at B**, `(d/s)=−1`; at **every high prime incident there**, `(d/r)=1`. This uses the same d even for the additional factors of (12). Moreover outside an `O(√ε)` fraction of the root progressions in SOLID §1, these claims hold on all but an `O(√ε)` fraction of their rough members. The progression conclusion is not that d is constant there.
+
+Indeed the low multiplicity `≥Z^.05` in SOLID eventually exceeds `K+r_B`, and its primes lie in the widened range. Use all these primes as Q in §7.1. For (13) use the §5 Gram argument: `log d≤.01J₀` still costs `O(w^1.18)` in log conductor, the same pool is long enough, and the union bound with `J₀` works. In this application delete the one possible exceptional d by deleting a fixed prime `z>Z` dividing it. For each low pair `s,s′` we have `M=P₀ss′≍Y/U²`, where `U=exp(w^1.14)`. The four root pairs at `s,s′` and the `2^J₀` orientations at P₀ give that many classes mod M. If `z|M` then `z|B` is impossible. Otherwise in each class at most `Y/(Mz)+1` members are divisible by z, against `≫U²/log Z` rough members by SOLID §5. This costs `O((log Z)(1/z+1/U²))=o(ε)` relatively even if z is above the sieve range. For `e=B/d≤exp(.5J₀)` use the two-orientation-vector argument in §5 here, giving at most eight classes mod M per e, each with `O(U²)` members. The relative cost is `O((log Z) exp(.5J₀)/2^J₀)=o(ε)`. This is a calculation on the actual low-pair law with the complete root classes; no count of d's after the sample has been ignored. Markov and the bounded ratio of the rough progression sizes give the last assertion.
+
+**Remaining issue.** For a fixed d one could partition the prime pools by `(d/s)` before testing balance. This is not a partition fixed in advance for (12). Even in one good progression every such d can be different: a d in (13) cannot divide two of its members, since it is prime to M and `exp(.01J₀)>4U²` eventually. The same holds for the complements B/d. Thus the coherence of the obstruction over **all factors at one B** has not been made coherent over different B's. This also distinguishes a signed partition depending on the whole B from a fixed orientation at each low prime. I do not have a contradiction to SOLID's concentration or a new smaller Y from SEED.
