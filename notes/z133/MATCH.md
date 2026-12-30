@@ -6,6 +6,8 @@ Result: At fixed p, outside `o(X L^−.13)` integers `X<b<2X`, every Type I lift
 
 Label: PROVED relative to the elementary divisor bound, CRT, Mertens, Chebyshev and Stirling, adapting [FLIP](../z131/FLIP.md) §3's pivot and packing method. Application relative also to [HUB](../z132/HUB.md) §§1–5 with its §0 inputs, including Dirichlet GRH and Hughes v1 proof internals as adapted there (unrefereed). Repository inputs at `64dabdfcc`. No effectiveness or priority claim.
 
+Result (§4): Near the entropy limit with fixed slack, CRT switches give relative counts in every arc and simultaneous coprimality exclusions against **any** `O(w²)` primes chosen after the switch data. Label: PROVED relative to elementary moments, Sperner's inequality, Mertens, CRT and the three-row idea in [ONETAG](ONETAG.md) §5 (`1f8b93247`); the grid assertion is separate from the arithmetic transfer.
+
 Scope: Absolute upper bounds on **distinct incoming debts**, followed by a fixed-p comparison. No lower bound on payment incidence; even one discarded b could pay. The Type I comparison does not simply pass to the thinner distinct terminal debts c. No ES conclusion.
 
 Review: none.
@@ -107,3 +109,51 @@ For orientation-specific retention the obstruction is even simpler, independentl
 The tests differ from [FORCE](../z132/FORCE.md) §1: its shift price is `hv` at our output, not `Az=Fu` or `C=hA`. For example at `A=X^{1+o(1)}` one automatically has `hv≥v=x/A=p^{.95+o(1)}` in the sense of a lower power bound. In particular neither (2) nor (3) uses a controlled list of active low-price shifts. [FREE](../z131/FREE.md) §§1–5 rules out large overlaps of the **new level k** with old cofactors such as `c²+4pe` at almost all distinct odd COSINE landings. Here there is no assumption on that gcd or on sharing an old label, no oddness requirement, and a different cost cutoff. The Type I comparison is at the first b, not at FREE's landing. HINGE §6's rigidity has neither our deletion nor our price range and also needs nesting. No strengthening of those results on their full domains is meant.
 
 The unrestricted next level is still free. No test above precludes larger credits, the opposite payment type where its own cost allows it, or a single exceptional b. These populations consist of unpaid arrivals, not an average of ES solutions.
+
+## 4. A reusable root sieve at fixed slack
+
+This gives more than existence in one selected progression (compare [COVER](../z131/COVER.md) §§1–3). **All** the exclusions below may depend on the CRT shift, including one induced by large primes outside the model. The relative count is useful at small primes; for large primes [ONETAG](ONETAG.md) §5 has a much simpler separation argument than a many-row rank test, and we give its version here.
+
+Fix `ρ,γ,δ,A>0`, `γ+2δ<ρ log 2`. Take `m=⌊ρw⌋` distinct prime orders `t_i≥L^B` for a sufficiently large **fixed** B depending on the parameters. Let `U_i` be independent, uniform on the **nonzero** grids of these orders. The statements below hold off probability `O(L^−A)`.
+
+**Arcs.** For every integer `1≤j≤L^J`, J fixed with B also sufficiently large in terms of J, form the subset sums of the `j⁻¹ U_i` (inversion on each individual grid). For every arc of length `λ≥L^(−γ−2δ)` the count among `2^m` subsets is
+
+    (1+O(w^−10)) 2^m λ.                                              (6)
+
+Translations cost nothing. Endpoints may be chosen either way.
+
+**Arithmetic reading.** Suppose that n is an integer `≤p^2`, that these primes divide n exactly once, and that actual integer roots in `[0,n)` run through one CRT cube, with all other digits fixed. Require that the roots are units modulo n and that the normalized orientation changes are the `U_i`, as in COVER (2). In the probability statement, n, the translation, and the other digits may depend on the shifts; the sufficient good event is on the grids alone. In particular no independence of the other local root conditions is required. Then for any interval I in `[0,n)` of length `nλ` with `λ≥L^−γ`, any `D≤L^δ`, `(D,n)=1`, and **any** list of at most `O(w²)` primes not dividing D, one can take a root in I divisible by D whose quotient by D is coprime to the entire list. More generally one can take the root in any class modulo D and avoid divisibility by the list. There are
+
+    ≫ 2^m λ / (D log w)                                               (7)
+
+such roots. Here we may take J a sufficiently large fixed constant depending on the parameters, then B large in terms of J. The constants for sufficiently large L may depend on the implied list-size constant.
+
+### 4.1. Proof of the arc estimate
+
+For fixed j the grids retain their law. First use independent Haar shifts on the circle. Fix an arc of length `λ≥L^(−γ−2δ)/2`, put `H=2^m` and take the centered sum of its indicators over the **nonzero** binary rows. For its qth moment, q even and fixed even if very large, consider a q-tuple of rows as a binary matrix with rank d over the reals. The corresponding product of centered indicators has mean of magnitude at most `(2λ)^d`: any d independent rows have independent uniform circle sums (the integer map on tori is onto), and the other factors are bounded by 1. Its mean is zero if any row is outside the span of the others, by independence from all of them (equivalently, no character relation can involve this row).
+
+There are `O_q(1)` possible column spaces, and a d-dimensional space contains at most `2^d` binary columns by coordinate projection. Thus after normalizing by `(H λ)^q`, the total for `q−d≥K` is `O_q((H λ)^−K)` for any fixed K. In the remaining nonvanishing tuples there is a row relation with all coefficients nonzero: the space of relations is not contained in any one coordinate hyperplane, hence not in their finite union. Complementing the binary entries at negative coefficients reduces the allowable columns to subsets with equal weighted sum for strictly positive weights. They form an antichain, of size `≤binom(q,⌊q/2⌋)≤C 2^q/√q` by Sperner. Combining with the previous column bound, for `q−d<K` we gain the extra factor `(C 2^K/√q)^m` over `2^{md}`.
+
+So the normalized moment saves any fixed power of L: first choose K large using `H λ≥L^{ρ log 2−γ−2δ+o(1)}`, then q large in terms of K and the desired saving. To return to the grids couple each Haar shift to the nonzero grid with error `≤2L^−B`. A nonzero row sum is Haar-uniform before rounding, so the error on each product mean is `O_q(mL^−B)` by the endpoint test. After normalization the total error is `O_q(mL^−B λ^−q)`, small enough by the last choice of B. Markov at relative error `w^−10` costs `L^{o(1)}`. Use a union bound over j and both endpoints on a fixed mesh of step `≤L^(−γ−2δ−1)` with `O(L^{γ+2δ+1})` points, then sandwich arbitrary arcs. Add the zero row at unit cost. This proves (6).
+
+### 4.2. Large moduli
+
+For all primes `r>L^J` coprime to n, at most **two** cube roots can lie in the same class modulo r. This assertion costs `O(L^−A)` in the grid law, for J and B sufficiently large. Here “cube roots” means members of the CRT cube, not roots of a cubic equation.
+
+Indeed fix three distinct binary rows. Group the differing coordinates by the singleton row, writing `B_i` for the product of the orders at which row i is the singleton. At least two groups are nonempty; permute so `B₂,B₃>1`. If the three integers agree modulo r, both `(y₂−y₁)/(rn)` and `(y₃−y₁)/(rn)` have distance to zero at most `1/r`. Modulo one these fractions are sums `Z₁+Z₂, Z₁+Z₃`: divide the differences by r by modular inversion on n and use the orientation changes with signs. Group 1 contributes equally in both. At fixed r the Z are independent, with a uniform reduced numerator over the corresponding `B_i` by CRT (zero at empty group). This necessary event can be tested using only the selected grids with `r∤∏t_i`, regardless of unobserved divisibility or translation outside them.
+
+The first sum has a uniform reduced numerator over `B₁B₂>1`. Since zero is excluded, its probability of lying within `1/r` is `O(1/r)` without a rounding term, as `B_i/φ(B_i)≪1`. Given both first groups the other test costs `O(1/r+1/B₃)`. Union over at most `8^m` ordered triples and primes `L^J<r≤p²` costs
+
+    ≪ 8^m (L^−J + w L^−B)
+
+by Mertens. This proves the claimed adaptive bound. It is the difference trick in ONETAG §5 with a fixed outside orientation, without a prime-distribution step.
+
+### 4.3. Exclusions
+
+For an integer `j≤L^J` coprime to n the roots in I in any specified residue modulo j are counted by (6) on a translated arc of length `λ/j`, via `y=v+j u`. The arc for u is the reduction modulo n of `(I−v)/j`; for unit-modulus j=1 take I itself. There is no rounding in this correspondence. Even when `λ/j<L^(−γ−2δ)` the count is
+
+    ≪ H (λ/j + L^(−γ−2δ))
+
+by enlargement. Ignore list primes dividing n (all roots are units). To impose the D-class and avoid every remaining list prime through `w⁴`, take upper and lower Bonferroni at consecutive orders near `100 log w`. Every product f tested satisfies `f=exp(O((log w)²))≤L^δ`; apply (6) at `j=D f` with the simultaneous class. The main terms are the independent product model with scale `Hλ/D`: the truncation error relative to this scale is `≤(O(log log w))^i/i!` at order i by Mertens, and the summed errors from (6) are `O(w^−10 ∏_{r≤w⁴}(1+1/r))=O(w^−10 log w)` in the same units. The surviving fraction is `≫1/log w` by Mertens.
+
+For larger primes `w⁴<r≤L^J/D` use the upper bound at `j=Dr`. The loss relative to `Hλ/D` is `O(w²(w^−4+L^−δ))`. For `L^J/D<r≤L^J` ignore the D-condition and use the upper bound at j=r instead; the relative loss is `O(w²(L^{2δ−J}+L^−δ))`. For `r>L^J` use §4.2, losing only `O(w²)` individual roots. This proves (7). For the divisibility prescription one can even avoid **all** primes in the list on `y/D`, including primes dividing D: for squarefree product f the test `f|y/D` is simply `Df|y`, and for the largest primes `r>D` this distinction disappears. ∎
