@@ -4,7 +4,9 @@
 
 Result: For **each** bank of [KIT](../z132/KIT.md) §1 one odd subset realizes any requested class in the **full unit group**, outside a small exceptional set of candidate receivers (§§1–4); among the new earlier incidences of §5, either a strict bridge exists or nearly all the mass is at multiplicities above `exp(w^1.03)`. No bound forcing the first alternative.
 
-Label: CONDITIONAL on the applicable inputs of KIT §§1–2,7.2 including Dirichlet GRH, Dedekind ERH, uniform primitive Hecke explicit formula there, Kummer and abelian class field theory, the dimension-one lower linear sieve, Erdős–Turán, Mertens, PNT, reciprocity, CRT and [CHARGE](../z129/CHARGE.md) §3. External Lean checks of GRH reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 and [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1 (unrefereed; deductions not formalized). No Hughes input **given** the bank. No effective onset.
+Result §6: Spending also an even number of the common primes in P, one actual odd subset in the enlarged bank covers any one prescribed class in the full group except on an earlier incidence mass `≤n^{−δ+o(1)}` at multiplicity `≤n^{1−δ}`, for any fixed `0<δ<1`. This uses a special P admissible at the original KIT destination, and the incoming law of [TENSOR](TENSOR.md) §8 **conditioned away from at most 16 fixed primes** (retaining `1−o(1)`), not §5. It fills TENSOR §9's small residual test **with the extra primes**, not with its listed reserve alone. The higher multiplicity alternative remains open.
+
+Label: CONDITIONAL on the applicable inputs of KIT §§1–2,7.2 including Dirichlet GRH, Dedekind ERH, uniform primitive Hecke explicit formula there, Kummer and abelian class field theory, the dimension-one lower linear sieve, Erdős–Turán, Mertens, PNT, reciprocity, CRT and [CHARGE](../z129/CHARGE.md) §3; §6 additionally on TENSOR §§7–9 (`4fa180a40`, including §3's degree-sensitive Hecke bound and Kneser's theorem), Bessel/Gram and Hoeffding. External Lean checks of GRH reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 and [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1 (unrefereed; deductions not formalized). No Hughes input **given** the bank. No effective onset.
 
 Scope: At one sufficiently large prescribed hard prime, for a modified earlier supply at `Y=X²`, not KIT §2's original P′. Not simultaneous in the banks. This is not a full-group hit on the original sparse KIT law, a pointwise proof of two strict drops without a multiplicity alternative, or an integral exit. No ES conclusion or priority claim.
 
@@ -118,3 +120,53 @@ Write `I(B)` for the multiplicity in these pairs. The B occupy D₀ classes modu
     (Y D₀/P₀) exp(w^1.03−w^1.035)
 
 incidences by (2). Thus if even an `exp(−w^1.03)` fraction of the earlier incidence mass has this multiplicity cap, **each** bank has a bridge (1), with a possibly different B. Without that assumption, failure for even one bank requires all but `o(exp(−w^1.03))` of the earlier incidences to have higher multiplicity. This is a true unresolved alternative: the size bound `I(B)≪L/l` is much larger. The law and cap are not the ones in KIT §6. Even if the assumption holds, the result gives a link ending at the chosen b, not debt one.
+
+## 6. Spend the common primes on the small residual
+
+Here **change the earlier supply** to TENSOR §§7–9 (`4fa180a40`), again `Y=X²` but now `Z=exp(w^1.1)` and
+
+    P₀=∏_{j=1}^{⌈10⁵ w^1.1⌉} r_j,       w^40<r_j≤2w^40,
+    D₀=2^⌈10⁵ w^1.1⌉,         P₀=n^o(1).
+
+Let μ₀ be its earlier incidence law, I(B) the multiplicity; these use the same conditions as §5 with these new parameters and are independent of the destination bank draw. There are `≫Y D₀/(P₀ l²)` incidences. Use μ for μ₀ conditioned on B avoiding the fixed set ℰ of at most 16 primes selected in §6.1 (cost `o(1)` by §6.2). Use KIT §1's concentrated case, choosing its small prime product P **as below before** running its dichotomy. Write `a=w^1.2`, `j₀=⌈10⁹ a log a⌉` and `R=a^30`. These are KIT's destination parameters, not the earlier ones. Put `P=P_fix P_var` with `P_fix` equal to 1 if `j₀` is even and to a single tag prime otherwise. For each bank A use the actual labels
+
+    m=P_fix ∏_{r∈E} r ∏_{q∈S} q,
+    E⊆{r:r|P_var, r prime}, |E| even,       S⊆A, |S| odd.          (8)
+
+All r tags in P are in the same class mod 8. Thus `∏_{r∈E}r≡P_var≡1 mod 4g`, so (8) satisfies the same `m≡−1 mod 4g` and `m|b²+4pg` as (1). In particular this is a **single odd subset** off `P_fix`, with its additional parity constraint; it is not a request for the entire P to remain in the label. The transfer at `m≡−1 mod B` is exactly §1. No B-dependent changes to the earlier or destination activation are necessary.
+
+**Claim.** For any fixed `0<δ<1`, uniformly for each resulting A,
+
+    μ{I(B)≤n^{1−δ} and (8) misses some unit mod B} ≤ n^{−δ+o(1)}.   (9)
+
+Therefore if the earlier low-multiplicity mass is `≥n^{−δ/2}`, a bridge `H′→B→b` with `B/b>X/2` holds for each such bank. Even any list of up to `n^{δ/3}` banks can use one common earlier incidence, with separate last labels. The implication uses an actual count in that measure, not the crude bound `I(B)≪L/l`, which is insufficient. We claim no occurrence of the bank outcome or of this low-multiplicity condition.
+
+### 6.1. Choice of P
+
+Start with primes r in `(R,2R]` of class `3 mod 8`. At each such r exactly one of `−p,−2p` is a square. Thus for one `g∈{1,2}` the subpool C split for `−pg` contains at least half the primes of this class. Let 𝒟 be the nonprincipal primitive Dirichlet characters of conductors `d≤n^55` with no prime divisor `≤Z`. Their unit vectors on the **whole** class of primes, with the normalized counting inner product, have pairwise inner products `o(1)` uniformly. Indeed distinct primitives have nonprincipal quotient on the odd modulus given by the lcm, even on twisting by any character mod 8. Apply Dirichlet GRH with `log(d d′ R)=O(a)` at length R, and divide by the fixed-AP PNT count. No estimate at conductor p on this short prime interval is used.
+
+There are at most 16 characters ψ in 𝒟 with `|avg_C ψ|>1/2`. Otherwise take 17 of them. The squared projections of the indicator of C, of mean `c≥1/2`, onto these unit vectors sum to more than `17 c²/4`, whereas the Gram operator bound is `(1+o(1))c`. Call these at most 16 characters exceptional. For each choose one prime divisor of its conductor. Let ℰ denote the resulting set of at most 16 primes, all `>Z`.
+
+Draw `2⌊j₀/2⌋` primes independently and uniformly in C. By Hoeffding on the real and imaginary parts, the probability of empirical mean of modulus `>3/4` for any particular nonexceptional character in 𝒟 is `≤4 exp(−c₁ j₀)` with absolute `c₁>0`. There are `≤n^110` characters under test, `j₀/log n→∞`, and repetitions cost `O(j₀² log R/R)=o(1)`. Fix distinct primes passing all tests as `P_var`, and if necessary one more unused member of C as `P_fix`. This gives the prescribed KIT product: same count and dyad, same splitting requirement, and the class restriction on r adds no condition on the later q beyond KIT's own `Pq≡−1 mod 4g`. Its proof uses that split product after fixing it; `R` is the lower endpoint of its prime dyad.
+
+For **every** divisor `d≤n^55` of a Z-rough B avoiding ℰ, the products over even E attain every unit mod d. Indeed at each nonprincipal character the inducing primitive belongs to 𝒟 and is nonexceptional, so the modulus of the empirical mean is at most `3/4` (all tags are units modulo d). The even-subset Fourier coefficient is the **sum** of the two products in §2, here over `P_var`, so is at most `2 exp(−2⌊j₀/2⌋/16)`. The sum over these characters is less than one for large p. For `d=1` use the empty subset. The subsets can differ with d; §6.2 asks for one d only.
+
+### 6.2. The last choice and its cost
+
+Use TENSOR §9. Fix a reserve in A of size `⌊n/3⌋`, and one prime `q_*` in it. Outside an exception of at most `Y n^{−1+o(1)}` candidate B that section gives a divisor `d_*|B`, `d_*≤n^55`, and a unit translate modulo `d_*` of the reserve's odd-subset image whose **entire inverse image** is covered by odd subsets of A. Here one can also discard any B sharing a bank prime as in that proof. In particular for some unit c modulo `d_*` all units mod B reducing to `c q_*` are covered. Given a unit target t modulo B, for B avoiding ℰ choose even E by §6.1 so that
+
+    t/(P_fix ∏_{r∈E}r) ≡ c q_* mod d_*.
+
+The left side is an actual unit modulo B. Hence there exists **one** odd S with that residue modulo B, giving the target by (8). This does not multiply two subsets on the same primes.
+
+One additional deletion is required. For each `z∈ℰ`, we have `Z<z≤n^55` and `z∤P₀`. Without any multiplicity restriction,
+
+    μ₀{z|B} ≪ l(1/z+Z^−900)=o(1).                                 (10)
+
+Indeed the discrepancy argument in TENSOR §8 on the whole earlier q′ dyad applies at this **one** `d=z` even beyond its sieve range: `z<q′` and the multiplier z still permutes units modulo P₀. Count roots in the interval scaled by `1/z` before the other tests and divide by the supply, just as in KIT §2 (2). This proves that our conditioning to define μ retains `1−o(1)` of the law; `I(B)` on retained B is unchanged. The conditioning is material for (9) since (10) need not be `o(n^{−δ})`. Equivalently, on the unconditioned law include `gcd(B,∏_{z∈ℰ}z)=1` in the event of (9) and the mass hypothesis following it. This conditioning depends only on the common choice of g and tag pool, not on A, b or a later Fourier obstruction.
+
+At multiplicity `≤n^{1−δ}` the TENSOR exception then costs at most
+
+    O(Y n^{−δ+o(1)} / (Y D₀/(P₀ l²))) = n^{−δ+o(1)}.
+
+This proves the claim with the stated conditioning. The same holds for any finite list with the union cost. Even for a successful bridge the new credit H merely contains B, not necessarily H′, and the debt b remains unpaid. ∎
