@@ -1,20 +1,24 @@
-# PERIOD — a hybrid marked CM period at one integer
+# PERIOD — hybrid sums over marked CM sets at one integer
 
 ## §0
 
-Result: An exact signed sum of smooth CM periods detects paid Type II states; on certain d=1 bands the full projection through principal indices `p^.04` gives an explicit positive main term at every sufficiently large prime `p≡1 (4)`, but the remaining indices can cancel it entirely (§9).
+Result: An exact signed sum of `P_q f_q` over marked CM sets detects integral Type II witnesses; relative to Lean-checked Dirichlet GRH, on certain d=1 bands the projection through principal indices `p^.04` gives an explicit positive main term at every sufficiently large prime `p≡1 (4)`, but the remaining indices cancel it up to `O(p^(−.009))` on a density-one set of these primes in the log-thin test (§9.1).
 
 Label: PROVED (elementary §§1–3,5–7 including Poisson; §8 relative to BV, BT, Siegel–Walfisz, Mertens and PNT; §9 relative to Dirichlet GRH, explicit formula and Mertens, §9.1 also BT and PNT); Assessment for the spectral implications. Dirichlet GRH: external Lean checks as cited in §9, unrefereed, deduction not formalized.
 
-Scope: The identities and (4), (7), (9), (10) keep p fixed; the falsifiers §§8,9.1 average over p. The sharp `H^(1/2+o(1))` auxiliary modulus × transverse frequency scale of §3 concerns a universal one-sided **scalar** test with positive counting-measure mass and polynomial budgets, not estimating the periods or arithmetic minorants valid only on the actual CM set. No ES positivity or new lower tail proved.
+Scope: The identities and (4), (7), (9), (10) keep p fixed; the falsifiers §§8,9.1 average over p. Their CM points sit high in a cusp: at hits in §8, `k=e≪(log log X)^(1/4)`, `a≍p^(1/4)`; even the power shifts of §9 are small compared with `√p`. They do not test bulk windows `e≍√p`. These are congruence-marked sets, not a toric-period formula for L-values. The sharp `H^(1/2+o(1))` auxiliary modulus × transverse frequency scale of §3 concerns a universal one-sided **scalar** test with positive counting-measure mass and polynomial budgets, not arithmetic minorants valid only on the actual CM set. No ES positivity or new lower tail proved.
 
-Review: none.
+Review: cross-lab Opus, all ACCEPT-WITH-FIXES (pre-fix pins, no separate review of the edits below).
+
+* [A](../../data/z133/xreview/REVIEW_PERIOD_OPUS.md) `636e0c98e` on `a22b91b54`: §§1–3 by hand, (2) at five H, bounded matrix/Type II and square checks, §4 F4 controls and (3) at nine prime/parameter pairs; no spectral estimates.
+* [B](../../data/z133/xreview/REVIEW_PERIOD_OPUSB.md) `cd02604db` on `a22b91b54..7e13fd711`: §§5–8 by hand (P, (6), (7), Z), sampled local orbits at 2,3,5, complete local averages in selected cases at 2,3 and numerical taper checks. See report §2 for ranges and exclusions.
+* [C](../../data/z133/xreview/REVIEW_PERIOD_OPUSC.md) `06601b17f` on `7e13fd711..d2e78d6e8`: §§9–9.1 including the S-variant, L and the two aggregates by hand, taking P as input; sampled local means and the e-sum residue at two primes and 13 M (numerical check of the coefficient, not in P's parameter range). No end-to-end numerical check of (4), Lean audit or priority claim.
 
 Triage: BARRIER-SCOPED / NULL for ES.
 
 STATUS delta: none.
 
-The geometry is that of [POINTWISE_TYPEII_SPECTRAL](../../POINTWISE_TYPEII_SPECTRAL.md) §§1–2,4,8–9 and [z90 BRIDGE](../z90/BRIDGE.md) §§1–3. The new step tried against B3/B6 is to stay at one discriminant per d and pay for much less archimedean resolution by summing **different** congruence covers, without thickening the p variable. This is a form of the divisor-switching delta method. The signed sum has geometric support exactly on paid states. No statement about GLN is assumed; in particular this is not an application of an eigenvalue bound in place of a microscopic equidistribution theorem.
+The geometry is that of [POINTWISE_TYPEII_SPECTRAL](../../POINTWISE_TYPEII_SPECTRAL.md) §§1–2,4,8–9 and [z90 BRIDGE](../z90/BRIDGE.md) §§1–3. The new step tried against B3/B6 is to stay at one discriminant per d and pay for much less archimedean resolution by summing **different** congruence covers, without thickening the p variable. Formula (2) is the Duke–Friedlander–Iwaniec δ-identity, not new. The contributions here are its transfer to the marked sets on `Γ(4cdq)`, a hybrid one-sided optimality lemma, and the projection calculations and tests below. External priority unchecked. Only integral witnesses survive the signed sum. No statement about GLN is assumed; in particular this is not an application of an eigenvalue bound in place of a microscopic equidistribution theorem.
 
 ## 1. Transfer and the marked residual
 
@@ -30,7 +34,7 @@ Primitivity means `gcd(A,B,C)=1`. We have `d|C`; define the integer
 
     k=e,     x=dab=(n+k)/4,       4/n = 1/x + 1/(n c d a) + 1/(n c d b).
 
-This is payment (debt one), not an incoming descent hypothesis. At a prime it is direct: `k≤a+b≤2ab` gives `k≤n`, with equality only if `d=a=b=c=1`, `n=2`; hence `x<n`. Conversely a positive `4abcd=a+b+nc` gives the matrix just displayed, primitive since `2cB=A+1`. Summing unrestricted c,d counts unnormalized ordered quadruples; `g=gcd(a,c)` divides b, and dividing a,b,c by g and multiplying d by `g²` is the usual normalization, with at most `τ(d_normalized)` preimages per normalized tuple. We do not require primitivity of the tuple. The moving divisor in B2 is still `A | 4c²dn+1`, `A≡−1 (4cd)`.
+All three denominators are integral; no incoming descent hypothesis is needed. For `n≠2` the level is direct: `k≤a+b≤2ab` gives `k≤n`, with equality only if `d=a=b=c=1`, `n=2`; hence `x<n`. Conversely a positive `4abcd=a+b+nc` gives the matrix just displayed, primitive since `2cB=A+1`. Summing unrestricted c,d counts unnormalized ordered quadruples; `g=gcd(a,c)` divides b, and dividing a,b,c by g and multiplying d by `g²` is the usual normalization, with at most `τ(d_normalized)` preimages per normalized tuple. We do not require primitivity of the tuple. The moving divisor in B2 is still `A | 4c²dn+1`, `A≡−1 (4cd)`.
 
 **F1 already in the marked packet, not only after projection.** `χ_{−4d}(A)=(−d/A)=−1` by the congruence (Kronecker character modulo `4d`). For odd `n=m²`, any prime `ℓ|A` is odd and prime to d. If `(−d/ℓ)=−1`, then `v_ℓ(B²+dm²)=2 min(v_ℓ(B),v_ℓ(m))` (no cancellation in the tie). As `ℓ|A` this forces `ℓ|B`, hence `ℓ∤C` by primitivity, so `v_ℓ(A)` is even. This contradicts the character. In particular there is no square-packet main term to rescue. For a prime p, if `p∤A`, one has `(p/A)=−1` from `B²≡−dp (A)`. At a hit coprimality is automatic, but we have not inserted a level p to impose it off the hit.
 
@@ -47,9 +51,9 @@ Take `H=max(16,Y)`, `T=√H`. Let `w≥0` be smooth supported in `(1,2)` with po
     1_{r=0} = (1/Z) Σ_{1≤q≤2T, q|r} Ψ_q(r/H),
     Ψ_q(s) = Φ(s) [w(q/T) − w(|s|T/q)].                           (2)
 
-For nonzero r in the support, the second sum cancels the first by `q↔|r|/q`; for zero only the first remains. Thus even the sign of a surviving contribution is exact after summing q. For each q the s-derivatives of order j are `≪_j V_q^j`, `V_q=max(1,T/q)`; the support has length `O(1/V_q)` and the L² norm is `O(V_q^(−1/2))`. In particular `q V_q ≤ 2T`.
+This is the rescaled Duke–Friedlander–Iwaniec δ-symbol identity (*Invent. Math.* 112, 1993; see also Heath-Brown, *A new form of the circle method, and its application to quadratic forms*, *J. reine angew. Math.* 481, 1996). For nonzero r in the support, the second sum cancels the first by `q↔|r|/q`; for zero only the first remains. Thus even the sign of a surviving contribution is exact after summing q. For each q the s-derivatives of order j are `≪_j V_q^j`, `V_q=max(1,T/q)`; the support has length `O(1/V_q)` and the L² norm is `O(V_q^(−1/2))`. In particular `q V_q ≤ 2T`.
 
-Here is the classical period precisely, so neither the class of the split vector nor a missing marking is implicit. Use any nonnegative `W∈C_c^∞(ℝ)` in the t coordinate, fixing a height band. Set `L_q=4cdq`, `Γ=Γ(L_q)` projected to `PSL₂(ℤ)`. In the set of matrices in §1 satisfying `q|r(Q)`, take one representative of every Γ-orbit under change of basis. Call this finite list `𝒞_q`; finiteness follows from binary reduction and finite index. The conditions are invariant because the matrix entries are fixed modulo `L_q` and primitivity is invariant. For a seed f on ℍ set
+Here is the sum over marked CM sets precisely, so neither the class of the split vector nor a missing marking is implicit. We do not decompose the marks into ray-class characters or invoke Waldspurger. Use any nonnegative `W∈C_c^∞(ℝ)` in the t coordinate, fixing a height band. Set `L_q=4cdq`, `Γ=Γ(L_q)` projected to `PSL₂(ℤ)`. In the set of matrices in §1 satisfying `q|r(Q)`, take one representative of every Γ-orbit under change of basis. Call this finite list `𝒞_q`; finiteness follows from binary reduction and finite index. The conditions are invariant because the matrix entries are fixed modulo `L_q` and primitivity is invariant. For a seed f on ℍ set
 
     P_q f(z)=Σ_{γ∈Γ} f(γ z),      ℒ_q(f)=Σ_{Q∈𝒞_q} P_q f(z_Q).
 
@@ -59,7 +63,7 @@ Each term is a CM evaluation on a congruence cover (a marked packet, not asserte
 
 The RHS is nonnegative, and strict positivity pays at n. No condition on `q` being coprime to the discriminant. These auxiliary levels and the bases on each cover are the only summations besides the freely chosen c,d and height bands. For large Y the u derivatives have the bounds above, with t derivatives costing only W. For example `y∂_{x_0}=∂_u`, `y∂_y=∂_t−u∂_u`, so in the bounded u range the same derivative accounting works in the hyperbolic frame **on the seed**. This says nothing for free about lags of t, packet size, overlap in the periodization or level loss. The family has `L_q V_q ≪ cd√H`, not an estimate of the analytic conductor of any unspecified L-function.
 
-## 3. Sharp scalar barrier, including one-sided amplification
+## 3. Sharp scalar barrier, including one-sided minorants
 
 Can one instead use arbitrary residue weights at each auxiliary modulus, with both very small levels and very smooth tests? The following estimate does not need them to be positive, nor to give equality (2).
 
@@ -77,14 +81,18 @@ with the **same fixed B** for all k. Suppose F is real, `F(r)≤0` for all `r≠
 
 since each nonzero coefficient is nonpositive. But `ξ=1/(2M)` has circle distance at least `1/(2M)` from all `a_j/q_j`. Summing by differences k times gives an upper bound for the absolute value of `O_k(H^(1+B) (MV/H)^k)`: the k-th difference of a sampled profile has size at most `H^(−k)||F_j^(k)||_∞`, over `O_k(H)` terms, and each summation costs `O(M)`. For `MV≤H^(1−ε)` take fixed `k>(1+2B)/ε`, a contradiction. Both M and V are at most `max_j q_j V_j`. ∎
 
+For a growing `H≤Y`, expressing this in u-frequency units `Ω_j=YV_j/H` gives `(max q_j)(max Ω_j)≥Y^(1−ε)` and `max_j q_jΩ_j≥Y^(1/2−ε)`. Thus shrinking H does not evade the barrier. This is the same point-mass uncertainty principle as [Z53_HYPKLOOST](../../Z53_HYPKLOOST.md) Thms B(b), C(b); the distinction here is the hybrid modulus × real smoothness form at fixed p on the per-matrix residual r. No priority claim.
+
 Formula (2), expanding each divisibility test by all additive characters, attains the two scales up to constants. The sharpness is for the **auxiliary** levels, not the baseline mark `4cd`. This restricts a method of moving analytic complexity, not a proof via the actual spectrum: the true local distribution of r need not be counting measure. Nor does it rule out a signed test with nonpositive counting-measure mean and positive correlations with that distribution.
 
 ## 4. Screens and missing input
 
 * F1: see §1. At `p=m²+j` merely having a small j gives no positivity. The congruence `B²≡−d(m²+j) (A)` is retained, not replaced by a squarefree mean.
 * F2: the output uses 4 in (1). For numerator eight one may restrict d to be even, by absorbing the extra factor two into d; the unrestricted family is not that restriction. No claim at `8/131,8/241`, nor for the even subfamily at the zeros in `FRONTIER.md` §4.
-* F3: no positivity at composites including 4545. F4: at 409 the c=1 sum vanishes in every band, at 2521 the a=1 route misses, at 3361 the d=1 packet never pays. The identity requires none of those subfamily lower bounds. See `FRONTIER.md` §§2.4,4 for the restricted-family checks.
+* F3: at the odd nonsquare `n=4545` the RHS of (3) vanishes for every c,d and band (`FRONTIER.md` §2.4, CONV-II census). So §1 alone, including the quadratic sign at coprime A, cannot give threshold-free positivity; a prime-only argument would need more. F4: at 409 the c=1 sum vanishes in every band, at 2521 the a=1 route misses, at 3361 the d=1 packet never pays. The identity requires none of those subfamily lower bounds. See `FRONTIER.md` §§2.4,4 for the restricted-family checks.
 * B1–6: no fixed finite selection, small-prime cover, signed reflection, local-global step, or estimate averaged over p. The count after dividing by Z has no power multiplicity from the auxiliary q. What is missing is a lower bound for a signed sum **before** cancellation in (3), for some c,d and band or jointly over them. A matching heuristic main term or absolute bounds on individual cusp periods would not by themselves be that assertion.
+
+**Spectral cost (Assessment, not a bound for individual bands).** For fixed c,d and height band, let N count marked matrices with `|r|<H`. With roughly uniform residuals the expected target is of order `N/H` (heuristically `1/(cd)` per unit-length band up to local factors), versus an absolute-value budget of order `N/T` in (2)–(3): on this model each lobe selects order-one divisors per matrix on average before dividing by Z. Thus one needs cancellation by a factor `T=(p/d)^(1/4)` when `H=Y`. The transverse frequency falls from Y to at most `√Y`, but the level rises from `4cd` to as much as `8cd√Y`. Compare the fixed-discriminant Weyl-sum saving `D^(1/4)` under Lindelöf *before* level and Sobolev losses ([POINTWISE_TYPEII_SPECTRAL](../../POINTWISE_TYPEII_SPECTRAL.md) §4.4). No known or conditional estimate is shown here to give the required total saving.
 
 ## 5. R2: the full low-cover contribution in a moving window
 
@@ -95,6 +103,8 @@ Here there is an actual calculation with (3), including cancellation between q. 
 Write `𝒟` for (3) summed with weights `U(c/R)`. At a hit, `A≍p/E`, `c≍R`, `B=2a≍T`, `e=C=(p+B²)/A≍E`, so `e≡3 (4)`, `a|x=(p+e)/4`. This is a genuine subwindow (there is no immediate mismatch between the height cutoff and the claimed arithmetic). Weights can be bounded by one; in particular this is **not** a power amplification of each payment. Compare [z84 GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§2,6–8,14 for the fragility of this single-field family.
 
 For each positive integer M, project the Poincaré kernel in every summand to the part invariant by `Γ(2M)` and write `𝒟_M` for the resulting sum. Use the common cover of principal level `lcm(4cq,2M)` if necessary and **average**, not sum, over the corresponding finite deck subgroup. Thus this includes **all** archimedean modes on that subspace, not merely a cut at a Laplace eigenvalue or the contribution of the constant eigenfunction. It is an orthogonal projection by finite-group averaging; no equidistribution estimate is used.
+
+**Geometry of this projection.** Invert the CM point: `−1/z_Q=(B+i√p)/e`. In the support below its height `√p/e≥√p/(20E)` is much larger than `2M` when `ME≤T p^(−σ)`. At fixed e each B-progression modulo `2eM` runs over the translates of one point by the horizontal period `2M` on that cover. The Poisson step in §6 keeps only the horocycle zero frequency up to a rapidly decreasing error. Thus despite the absence of an archimedean spectral cutoff, the evaluation is a cusp constant-term and local-density calculation, not control of cuspidal mass in the compact part.
 
 **Theorem P (PROVED, elementary including Poisson summation).** Uniformly for `ME≤T p^(−σ)` with any fixed `σ>0`, put `ρ(e)=#{z mod e : z²≡−p (e)}`, `I_U=∫U(t) dt/t`. For every ε>0,
 
@@ -175,16 +185,16 @@ with g supported on squarefree m prime to `2Mq` and `|g(m)|≪_η m^(−1+η)`. 
 
 using `R=T³/E`. The `e`-sum `Σ ρ(e)/e≪p^o(1)` is absorbed by taking smaller ε; `ρ(e)≤2^ω(e)` here by Hensel and `e<p`.
 
-Finally for fixed c in the integral and fixed e use `dB=2H ds/(1−B/(ce))`. Only the increasing branch in `|B|≤3H` is used: `ce≍p/T`, and at its endpoints `|s|>1`. Set
+Finally for fixed c in the integral and fixed e use `dB=2H ds/(1−B/(ce))`. Only the increasing branch in `|B|≤3H` is used: `ce≍p/T`, and at its endpoints `|s|>1`. The other branch near `B=2ce` is excluded by V since it would require `A≍c²e≫p/E` with a power gap. Set
 
     G(s)=Φ(s) V(AE/p)/(1−B/(ce)),
-    F(x)=[w(x) ∫ G(s)ds − ∫ G(s)w(|s|/x)ds]/x             (x>0).
+    F(v)=[w(v) ∫ G(s)ds − ∫ G(s)w(|s|/v)ds]/v             (v>0).
 
-The `C^j` norms of G are bounded independently of c,e,p for each fixed j, by implicit differentiation in `B/H`. Moreover `G(0)=V(E/e)+O(1/H)` since there `B≪T`. F extends smoothly from the right to 0 with uniformly bounded derivatives (substitute `s=xt`), is supported in `[0,2]`, and
+The `C^j` norms of G are bounded independently of c,e,p for each fixed j, by implicit differentiation in `B/H`. Moreover `G(0)=V(E/e)+O(1/H)` since there `B≪T`. F extends smoothly from the right to 0 with uniformly bounded derivatives (substitute `s=vt`), is supported in `[0,2]`, and
 
-    ∫_0^∞ F(x)dx=0,    F(0)=−2G(0) I_w,     I_w=∫_0^∞ w(t)dt.
+    ∫_0^∞ F(v)dv=0,    F(0)=−2G(0) I_w,     I_w=∫_0^∞ w(t)dt.
 
-The integral vanishes by Fubini with `t=|s|/x`. Thus the q-sum after pulling out `2H` is
+The integral vanishes by Fubini with `t=|s|/v`. Thus the q-sum after pulling out `2H` is
 
     (1/T) Σ_m λ(m) Σ_{j≥1} F(mj/T)
        = (1/T) [ G(0) I_w 𝔅(M,e) + O_η(T^(−1+η) M^(1+η)) ].
@@ -216,11 +226,11 @@ with absolute `c₀>0`. In particular the weights on **all** principal indices m
 
     Σ_{n≤J} γ(n),      γ(n)=Σ_{m|n} (m/n) α(m).
 
-At 2 all `γ(2^j)=1_{2^j|x}` are nonnegative by the same recurrence below with `u=0`; powers of p are beyond J. At odd ℓ write `r=1/ℓ`, `u=b_0−1=1/[ℓ(ℓ+χ_ℓ)]`. If `ℓ|e`, `γ(ℓ^j)=r^(j−1)(r−u/b_0)>0`. Otherwise, for `j≥1`,
+At 2 all `γ(2^j)=1_{2^j|x}` are nonnegative by the same recurrence below with `u=0`; powers of p are beyond J. At odd ℓ write `r_ℓ=1/ℓ`, `u=b_0−1=1/[ℓ(ℓ+χ_ℓ)]`. If `ℓ|e`, `γ(ℓ^j)=r_ℓ^(j−1)(r_ℓ−u/b_0)>0`. Otherwise, for `j≥1`,
 
-    b_0 γ(ℓ^j) = 1_{ℓ^j|p+e} − u(1−r)r^(j−1).
+    b_0 γ(ℓ^j) = 1_{ℓ^j|p+e} − u(1−r_ℓ)r_ℓ^(j−1).
 
-This follows by substituting the finite sum in (4), or using `b_0 γ(ℓ^j)=b_j−b_{j−1}+r b_0 γ(ℓ^(j−1))`. Negative prime-power entries at each prime have total absolute size at most u. Each n splits uniquely into its prime powers with positive entries and those with negative entries (omit zero terms). For every fixed positive part through J, the total possible adverse multiplier from **nonempty** negative parts is at most
+This follows by substituting the finite sum in (4), or using `b_0 γ(ℓ^j)=b_j−b_{j−1}+r_ℓ b_0 γ(ℓ^(j−1))`. Negative prime-power entries at each prime have total absolute size at most u. Each n splits uniquely into its prime powers with positive entries and those with negative entries (omit zero terms). For every fixed positive part through J, the total possible adverse multiplier from **nonempty** negative parts is at most
 
     ∏_{ℓ odd}(1+1/[ℓ(ℓ−1)])−1 ≤ exp(Σ_{k≥3}1/[k(k−1)])−1 = exp(1/2)−1 < 1.
 
@@ -234,9 +244,9 @@ This estimate only overcounts after imposing coprimality and the cutoff. The emp
 * `𝒟_1^Σ ≫ log log λ`, and simultaneously `𝒟_M^Σ>0` for every `M≤p^(.24)`;
 * `𝒯_J^Σ ≫ (log log λ)/log(2J)` simultaneously for `1≤J≤p^(.12)`.
 
-These exponents are only convenient strict inequalities. This is a falsifier of positivity transfer from the indicated projections, **not** absence of d=1 solutions at other scales. In particular it cannot be used to replace a pointwise calculation by an average over p. All pointwise formulas preceding this section keep p fixed.
+This is purely asymptotic: the prime set in the projected-mass proof below is empty until `log log X≥33⁴>10⁶`, already beyond any feasible numerical check of Z; this is not an onset bound. The exponents are only convenient strict inequalities. This is a falsifier of positivity transfer from the indicated projections, **not** absence of d=1 solutions at other scales. In particular it cannot be used to replace a pointwise calculation by an average over p. All pointwise formulas preceding this section keep p fixed.
 
-**Proof: the missing divisor.** A payment in these windows would give `x=(p+e)/4=ab` where `e≡3 (4)`, `1≤e≤20λ^(1/4)` and `a≍X^(1/4), b≍X^(3/4)`, with absolute range constants. It suffices to rule out even such factorizations for most p. This is the shifted-prime multiplication-table phenomenon; compare Ford, *The distribution of integers with a divisor in a given interval*, Thm 6, for a fixed shift ([PARITY_AUDIT](../../PARITY_AUDIT.md) A4). Here a weak elementary argument gives the requisite **uniformity in e**.
+**Proof: the missing divisor.** A payment in these windows would give `x=(p+e)/4=ab` where `e≡3 (4)`, `1≤e≤20λ^(1/4)` and `T/8<a<T/2`, `b≍X^(3/4)` for all sufficiently large X, by the compact supports inside `(1,2)` and `a=(A+1)/(4c)`. It suffices to rule out even such factorizations for most p. This uses the classical Erdős–Tenenbaum multiplication-table argument with the elementary Turán–Kubilius second moment, applied to shifted primes; compare Ford, *The distribution of integers with a divisor in a given interval*, Thm 6, for a fixed shift ([PARITY_AUDIT](../../PARITY_AUDIT.md) A4). The only possible novelty in this part is the **uniformity in e**; priority unchecked.
 
 For fixed such e let `ω_0(n)` count distinct primes `ℓ≤X^(1/40)`, `ℓ∤2e`, dividing n. On primes `p≡1 (4)` the mean of `ω_0(p+e)` is `μ_e+o(1)`, `μ_e=Σ_ℓ 1/(ℓ−1)=(1+o(1))λ`, and its mean square deviation from `μ_e` is `O(λ)`. Indeed expand one and two indicators and apply Bombieri–Vinogradov at the moduli `4ℓ,4ℓℓ′` for distinct primes, all `≪X^(.05)`, with at most two ordered pairs per such product and a reduced class in every case. The diagonal costs `O(λ)`. One can take arbitrary fixed log-power saving in these summed progression errors. Primes dividing `2e` remove `o(λ)` even by their number. The expected number of these ℓ with `ℓ²|p+e` is `O(1)` by Brun–Titchmarsh. Hence off relative `O(1/λ)` exceptions we have `ω_0(p+e)≤1.2λ` and at most `.2λ` repeated small primes.
 
@@ -248,17 +258,18 @@ by Brun–Titchmarsh applied to `p≡−e (4m)` (a nonunit class is impossible h
 
 **Proof: available projected mass.** Use just primes `ℓ≡3 (4)`, `11≤ℓ≤λ^(1/4)/3` for e. The windows cover these with `Σ_j V(E_j/ℓ)≫1`. On this set `ρ(ℓ)=1+(−p/ℓ)`. The weighted character sum `Σ_ℓ (−p/ℓ)/ℓ` has bounded mean square over the prescribed primes p, separately on each hard class as well: the diagonal converges and the off-diagonal main terms vanish by CRT, with negligible errors by Siegel–Walfisz at moduli `840ℓℓ′` (or `4ℓℓ′`). Thus by Mertens and Chebyshev the nonnegative weighted root sum in (4), (7) is `≫ log log λ` off a relative `o(1)` set. Every `𝔅(M,e)≥φ(M)/M≫1/log(2M)` by its factors and Mertens. Apply (4), (7), with a fixed σ and sufficiently small ε; all accumulated errors are power small uniformly in the stated ranges, with **no** union bound over levels needed. ∎
 
-**Reading.** The complement to the joint taper in (7) must cancel at least that much in Theorem Z. This complement includes the unretained proportion of lower modes as well as higher modes; no localization of the negative mass to newly ramified cuspidal representations is asserted. In particular (4) is not a two-sided prediction of (3). The power-size family of c near `p^(3/4)/E` has been used to take real and finite averages under the projection, not to manufacture copies of a hit.
+**Reading (Assessment).** Z tests positivity transfer only for the high-cusp windows of §5. It is a multiplication-table obstruction to inferring a divisor from a positive local-density prediction, not evidence about cancellation of cuspidal or Hecke spectral mass in bulk windows with `e≍√p`. The complement to the joint taper in (7) must cancel at least that much in Theorem Z. This complement includes the unretained proportion of lower modes as well as higher modes; no localization of the negative mass to newly ramified cuspidal representations is asserted. In particular (4) is not a two-sided prediction of (3). The power-size family of c near `p^(3/4)/E` has been used to take real and finite averages under the projection, not to manufacture copies of a hit.
 
 ## 9. R3: all low principal modes at power shifts, without a taper
 
-Now sum over the actual free shifts e in a whole power band, **at prescribed p**. The resulting average of the valuation factors in (4) has a useful cancellation: its main term is independent of M, even when M is allowed to be a power of p. Use the same `d=1` setup as §5. In this section only, one may replace `R=p/(ET)` by `R=p/(E S)` for any `4≤S≤T`. Indeed `c≤2R<p`, the derivative bounds in §6 use only `(A+1)/c=O(T)` on support and `ce≫p/T` in the integrals, and the c completion error only improves. The true band now has `a≍S`. We can also allow U and V depending on p with every fixed-order derivative (including order zero) bounded by a fixed power of `log p` depending on the order; the errors in §§5–6 use only finitely many such bounds for fixed σ,ε and absorb the losses.
+Now sum over the actual free shifts e in a whole power band, **at prescribed p**. The resulting average of the valuation factors in (4) has a useful cancellation: its main term is independent of M, uniformly for M up to a fixed power of p subject to the size condition below. Use the same `d=1` setup as §5. In this section only, one may replace `R=p/(ET)` by `R=p/(E S)` for any `4≤S≤T`. Indeed `c≤2R<p`, the derivative bounds in §6 use only `(A+1)/c=O(T)` on support and `ce≫p/T` in the integrals, and the c completion error only improves. The true band now has `a≍S`. We can also allow U and V depending on p with every fixed-order derivative (including order zero) bounded by a fixed power of `log p` depending on the order; the errors in §§5–6 use only finitely many such bounds for fixed σ,ε and absorb the losses.
 
 **Theorem L (PROVED relative to Dirichlet GRH, externally Lean-checked as in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed, deduction not formalized; also §5 and standard Dirichlet explicit formula).** Let `χ=χ_{−4p}`, `I_V=∫ V(t)dt/t`,
 
-    𝔐_p(U,V)=(2/π²) 𝔅(1,e) I_U I_V L(1,χ)                         (8)
+    𝔅_p := ∏_{ℓ odd, ℓ≠p} (1+1/[ℓ(ℓ+χ_ℓ)]),
+    𝔐_p(U,V)=(2/π²) 𝔅_p I_U I_V L(1,χ).                          (8)
 
-(`𝔅(1,e)` is independent of e). Whenever `ME≤T p^(−σ)` as in P,
+Here `𝔅_p=𝔅(1,e)` and `1≤𝔅_p≤∏_{ℓ odd}(1+1/[ℓ(ℓ−1)])`. Whenever `ME≤T p^(−σ)` as in P,
 
     𝒟_M = 𝔐_p(U,V) + O_ε(p^ε [ME/T + E^(−1/2)]).                  (9)
 
