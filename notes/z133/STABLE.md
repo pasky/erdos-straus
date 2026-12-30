@@ -42,9 +42,13 @@ Thus `a_i>.99a`, `X_i/K_{i−1}=p^e_i` for `i>0`. In powers such as `p^a_i` the 
     k_i=4b_i V_i−p ∈ (K_i,2K_i],     x_i=b_i V_i,
     credit = x_i,      debt = b_{i+1} ∈ (X_{i+1},2X_{i+1}].            (2)
 
-Thus the full preceding debt divides the next credit, and `b_i/b_{i+1}>p^(δ_i/2)/2`. At step i the level `k_i` and the incoming `b_i` are fixed **before** choosing its type; either type works. For either choice there are at least `p^(e_{i+1}/2)` distinct next debts with the same continuation guarantee at the subsequent steps. One can choose among `≥K₀/(B L¹⁶)` initial levels `k₀` (B below). No assertion that all these levels have different `b₀` is needed. The `k_i` increase strictly; the launch level exceeds them all.
+Thus the full preceding debt divides the next credit, and `b_i/b_{i+1}>p^(δ_i/2)/2`. At step i the level `k_i` and the incoming `b_i` are fixed **before** choosing its type; either type works. For either choice there are at least `p^(e_{i+1}/2)` distinct next debts with the same continuation guarantee at the subsequent steps. One can choose among `≥K₀/(B₀ L¹⁶)` initial levels `k₀` (banks below). No assertion that all these levels have different `b₀` is needed. The `k_i` increase strictly; the launch level exceeds them all.
 
-**Interface.** Use a fixed squarefree bank B, with one prime `Q` of negative sign at p, and `n=⌈100(R+1)w⌉` other odd primes, all below `L^30`. We have `B=p^o(1)`. The arrivals are states `(k_i,b_i,V_i)` of (2) with `B|b_i`; `b_i/B`, `V_i` and `k_i` have no prime factors through `p^ρ_i`, `ρ_i=η_i/s` for a sufficiently large absolute constant s. We thin the states backwards in §4. At any retained state, for either `α=p/T`, a product g of at most `⌈1/ρ_i⌉` bank primes makes `−αg` square at every prime of `k_i`. Use **any** such g and any one root class
+**Interface.** Use a squarefree bank `B_i` fixed in advance at each stage, with one common prime `Q` of negative sign at p and `n_i` other odd primes, all below `L^30`. Use
+
+    n₀=⌈100(R+1)w⌉,     n_{i+1}=⌈100 w n_i⌉       (0≤i<R−1).
+
+Thus `log B_i≤31 w n_i=O_R(w^{i+2})`. The arrivals are states `(k_i,b_i,V_i)` of (2) with `B_i|b_i`; `b_i/B_i`, `V_i` and `k_i` have no prime factors through `p^ρ_i`, `ρ_i=η_i/s` for a sufficiently large absolute constant s. We thin the states backwards in §4. At any retained state, for either `α=p/T`, a product g of at most `⌈1/ρ_i⌉` bank primes makes `−αg` square at every prime of `k_i`. Use **any** such g and any one root class
 
     1+αg c² ≡ 0 mod k_i.                                              (3)
 
@@ -56,7 +60,7 @@ Indeed `4x_i≡p mod k_i` gives the original congruence, and the gcd is exact. T
 
 ## 2. A real reciprocal estimate from each root class
 
-At stage i abbreviate `X=X_i, K=K_i, e=e_i, η=η_i, δ=δ_i`. Put `q=1` if `i=0`; otherwise take **any** preceding level `K_{i−1}<q≤2K_{i−1}` coprime to B, rough through `p^ρ_{i−1}`. Fix any unit class `z mod q` (no restriction at 1). We count states
+At stage i abbreviate `X=X_i, K=K_i, e=e_i, η=η_i, δ=δ_i, B=B_i`. Put `q=1` if `i=0`; otherwise take **any** preceding level `K_{i−1}<q≤2K_{i−1}` rough through `p^ρ_{i−1}`, thus coprime also to the new B. Fix any unit class `z mod q` (no restriction at 1). We count states
 
     b=B m ∈ (X,2X],      m≡z mod q,     K<k=4BmV−p≤2K,               (4)
 
@@ -66,7 +70,7 @@ requiring all `m,V,k` rough through `p^ρ_i`. Uniformly the count is
 
 This also applies after an arbitrary root choice (3) at q, by taking `z≡c/B mod q`. The following proof gives the needed uniformity in the short progression, not just for unconditioned b.
 
-For `1≤A,J≤p^η` put m in one further class modulo A, and V in one class modulo J. Here `(q,A)=1`. Write `N=X/(B q A)=p^{e+O(η)+o(1)}`. The count before roughness is
+For `1≤A,J≤p^η` with `(q,A)=1` put m in one further class modulo A, and V in one class modulo J. All sieve moduli A below satisfy this because `ρ_i<ρ_{i−1}` at `i>0`. Write `N=X/(B q A)=p^{e+O(η)+o(1)}`. The count before roughness is
 
     K log 2/(4Bq A J) + O(N p^(−18η)).                              (6)
 
@@ -86,7 +90,7 @@ This uses `r∤p` and counts `4BmV≡p` only on units. They multiply by CRT. Thr
 
 ## 3. Global sign deletion and inverse bound
 
-Choose Q the least nonresidue, `Q≪L²` by the GRH bound, necessarily odd. Take the other n bank primes distinct in `(L²⁰,2L²⁰]`. Write `P=B/Q`. In the entire state space at stage i, with **no** incoming root condition, the number of states where the Legendre columns of B at the distinct prime divisors of k fail to span the full binary space is
+Choose Q the least nonresidue, `Q≪L²` by the GRH bound, necessarily odd. At each stage abbreviate `n=n_i, B=B_i`, take the other n bank primes distinct in `(L²⁰,2L²⁰]`, and write `P=B/Q`. The supply follows from the prime number theorem for each fixed R. In the entire state space at stage i, with **no** incoming root condition, the number of states where the Legendre columns of B at the distinct prime divisors of k fail to span the full binary space is
 
     ≪ (K_i/B) L 2^(−n).                                              (7)
 
@@ -96,19 +100,19 @@ With full span, at most `⌈1/ρ_i⌉` columns suffice for any target since `k_i
 
 ## 4. Viability and launch
 
-At `R−1` retain all full-span states. For any choice of type, g and root class in §1, take `B|c` in the last dyad; CRT gives `≫X_R/(B K_{R−1})` choices. For `i=R−2,…,0` retain a full-span state only if **for every** allowed type, g and root class it has at least
+At `R−1` retain all full-span states. For any choice of type, g and root class in §1, take `B_{R−1}|c` in the last dyad; CRT gives `≫X_R/(B_{R−1} K_{R−1})` choices. For `i=R−2,…,0` retain a full-span state only if **for every** allowed type, g and root class it has at least
 
-    K_{i+1}/(B K_i L⁴)
+    K_{i+1}/(B_{i+1} K_i L⁴)
 
 retained child states at `i+1`, meaning (3) holds for the child's `b_{i+1}`. Different child states of a given parent have different `b_{i+1}` since the interval for V in (4) has length below 1. The displayed threshold exceeds `p^{e_{i+1}/2}` eventually by (1), as does the last-stage CRT bound.
 
-Let `U_i` count discarded states, normalized by `K_i/B`. By (5) with `q=k_i`, for a failure at full span some choice has `≫K_{i+1}/(B K_i L³)` discarded children. Count these edges using the inverse bound of §3. Hence, with the last term omitted at `R−1`,
+Let `U_i` be the number of discarded states divided by `K_i/B_i`. By (5) with `q=k_i`, for a failure at full span some choice has `≫K_{i+1}/(B_{i+1} K_i L³)` discarded children. There are `U_{i+1} K_{i+1}/B_{i+1}` discarded children in the entire stage, each of inverse multiplicity `L^{o(1)}` by §3. Thus there are `≪U_{i+1} K_i L^{3+o(1)}` such failures, **before** normalization. With the last term omitted at `R−1`,
 
-    U_i ≪ L 2^(−n) + L^{3+o(1)} U_{i+1}.
+    U_i ≪ L 2^(−n_i) + B_i L^{3+o(1)} U_{i+1}.
 
-It follows that `U₀=o(L^−16)` by the chosen n. This backwards thinning does not use independence after any selection.
+The factor `B_i` here is essential (omitted in the first pin, where a common bank would not work). Backward induction gives `U_i≤exp(−.5 n_i)`: the first term is negligible at that scale, and `log B_i−.5 n_{i+1}≤−19 w n_i`. Thus `U₀=o(L^−16)`. This thinning does not use independence after any selection.
 
-Finally choose a prime `t∈(L¹²,2L¹²]`, `t≡3 mod 4`, `t≡1 mod Q`, `(−p/t)=1`. This uses the GRH prime-character bound in the progression: the main log weight `≫L¹²/Q` dominates `O(L⁸)` since the twist ramified at p is nonprincipal. At stage 0 restrict `m` to one unit class modulo t with `t|p+4(Bm)²`, possible as `(t,B)=1`. We have `≫K₀/(Bt L³)` states even then. Indeed apply §2 with `q=t=p^o(1)` instead of 1, omitting t from the sieve. The progression estimate is unchanged for the remaining tests, since `N=p^{e₀+O(η₀)+o(1)}` still holds. Also `t∤m`; to exclude `t|Vk` use the two forbidden classes of V modulo t and (6) alone with `A=1,J=t`, costing `O(K₀/(Bt²))`, negligible. Since `t≤2L¹²`, removing the discarded states still leaves at least `K₀/(B L¹⁶)` states. For each k there are only constantly many states by §3; hence even the number of different k exceeds that bound eventually. At any such retained initial state `b₀=B m`, roughness of m and the bank choices give `(b₀,(t+1)/4)=1`. Set
+Finally set `B=B₀` and choose a prime `t∈(L¹²,2L¹²]`, `t≡3 mod 4`, `t≡1 mod Q`, `(−p/t)=1`. This uses the GRH prime-character bound in the progression: the main log weight `≫L¹²/Q` dominates `O(L⁸)` since the twist ramified at p is nonprincipal. At stage 0 restrict `m` to one unit class modulo t with `t|p+4(Bm)²`, possible as `(t,B)=1`. We have `≫K₀/(Bt L³)` states even then. Indeed apply §2 with `q=t=p^o(1)` instead of 1, omitting t from the sieve. The progression estimate is unchanged for the remaining tests, since `N=p^{e₀+O(η₀)+o(1)}` still holds. Also `t∤m`; to exclude `t|Vk` use the two forbidden classes of V modulo t and (6) alone with `A=1,J=t`, costing `O(K₀/(Bt²))`, negligible. Since `t≤2L¹²`, removing the discarded states still leaves at least `K₀/(B L¹⁶)` states. For each k there are only constantly many states by §3; hence even the number of different k exceeds that bound eventually. At any such retained initial state `b₀=B m`, roughness of m and the bank choices give `(b₀,(t+1)/4)=1`. Set
 
     k_*=(p+4b₀²)/t,      x_*=(p+k_*)/4.
 
