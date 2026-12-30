@@ -8,6 +8,8 @@ Label: PROVED relative to Dirichlet GRH (external Lean verification reported in 
 
 Scope: Jointly engineered levels. **Neither displayed lift is asserted to minimize.** The minimum values at the levels fall strictly, but the smaller one need not absorb the larger one. No iteration from given data or ES conclusion. The huge numerator of the opening rational error, and the large new credit, are permitted here. The terminal debt prescription is modular, not an individual target. No priority claim.
 
+Additional result (§4): One complementary label and one fixed second denominator support `≫log p/log log p` strict **partial** drops between unrestricted direct minima, from power scale to polylogarithmic debt. Each new root equals the preceding minimum debt and its gcd removes a factor of that debt exactly. Label: PROVED relative to the elementary lock [CHARGE](../z129/CHARGE.md) §3 and the GRH inputs above. Separate population for the moment; compare the single-label moves of [SMALL](../z131/SMALL.md) §§1–3,6. No claim that all of an old debt enters a single credit or that the last debt is paid.
+
 Review: none.
 
 Triage: NULL (prescribed-prime partial transfer).
@@ -110,3 +112,30 @@ Consequently the loss relative to (5) is `O_{γ,η}(2^{-n})` per bank. Take m su
 ## 3. What remains
 
 At v=1, II, small d, the last congruence is `k|1+d c²`, with `d|P`, exact debt c and `h=(1+d c²)/k`. The bank is composed of primes split for `−p`, but the terminal claim is only a choice of a square root and its lifts. Even when `d|x` this does not put c into the budget of x. The level `(2)` does not retain an integral slot by design; no cancellation of the factor `c²` in (1) is forced. Polylogarithmic shift price and debt alone also do not imply the retained-slot and nested-credit hypotheses of [HINGE](../z132/HINGE.md) §6. The proof does not transfer from an arbitrary incoming minimum, nor supply divisors for an independent accepting criterion at this same p.
+
+## 4. A repeated split, with no new root-location test
+
+This second result uses a different parameterization. Start at the **last** lift. Take positive `G₀,d₀,y₀` with `4|d₀`, both `G₀,d₀/4` squarefree, and
+
+    A=G₀d₀,      n=4A−1,      n|4G₀ p+y₀²,      y₀>1.               (8)
+
+These are the conditions at an arriving Type II lift of quotient h=1 (with the stated factor restrictions). Define for j increasing **backwards** from the end
+
+    G_{j+1}=d_j/4,     d_{j+1}=4G_j,     y_{j+1}=d_j y_j,
+    u_j=d_j y_j,       R_j=G_j u_j²,     k_j=(p+4R_j)/n.              (9)
+
+Then `G_j d_j=A`, coefficients and gcds alternate with period two, and
+
+    R_{j+1}=4A R_j,      y_{j+2}=4A y_j,      k_{j+1}=k_j+4R_j.     (10)
+
+Suppose `n≤p^.06` and retain all j with `u_j≤p^.08`, assuming the first such j exists. For sufficiently large p, every k_j retained is a direct level and
+
+    x_j=(p+k_j)/4=A V_j,    n V_j=p+d_j y_j²,    k_j=V_j+d_j y_j².
+
+Indeed `4G_j d_j≡1 mod n` and (8) give integrality at j=0, then (10) at all j. The formulae follow by substitution; `R_j≤p^.22` and `n>1` give `k_j<p`. We have `(y_j,V_j)=1` by primality and size, so the displayed lift `G_j,u_j` has exact credit A and debt y_j. The second denominator `pA` is the same at every step. By [CHARGE](../z129/CHARGE.md) §3 (2) these are **unrestricted minimum debts** at their respective levels: the coefficient is squarefree, `x_j/k_j≤n`, `k_j≥p^.94`, and the two left sides are `O(p^.44)` and `O(p^.88)` respectively. The second exponent uses `.12+2·.22+4·.08=.88`.
+
+Read (9) **forwards**, from `j+1` to j. The old debt `y_{j+1}` is literally the new raw root `u_j`; the exact gcd d_j removes a factor of it, at least four and dividing the new credit. Even the lift prices `A y_j` strictly fall. This is the first position `R′=R/(4A)` of SMALL §2, here used at every step without assuming the size cutoff in that classification. It is not a transition from arbitrary minima: (8) and the repeated product in the earlier debts are designed jointly. In particular a prime factor of y₀ not dividing A is never credited.
+
+**Polylogarithmic end at every sufficiently large hard p.** There is a prime `L²⁰<n≤2L²⁰`, `n≡15 mod 32`, split for `−p`, with `B=(n+1)/16` squarefree. Indeed project onto this progression and sign by Dirichlet GRH as in §2. For each odd prime `l≤L²`, imposing `l²|B` costs the fraction `1/φ(l²)` of the main term by the same estimate, with log-weighted error `O(L¹²)` per l. The sum of fractions is at most `∑_{i≥3}1/(i(i−1))=1/2`. Larger squares cost `O((L²⁰/L²+L¹⁰) log L)` in log weight, counting integers, and B is odd. This proves existence.
+
+Use `G₀=1,d₀=4B`. Choose any unit root of `−4p mod n` for y₀. Given **any** class modulo `M≤L^F` coprime to n (meaning `(M,n)=1`, F fixed), one can take y₀ in that class with `1<y₀≤2nM` by CRT. Then (9) has `≫log p/log log p` steps. At the largest retained j, `u_{j+1}=d_{j+1}u_j>p^.08`, hence `y_j>p^.08/(4A)` by (10), and the terminal minimum is polylogarithmic. This includes choosing y₀ divisible by any fixed power of A, but not an arbitrary individual y₀. At the same n, paying at `pA` still asks for positive `v w|A` with `n|p v+w`, exactly SMALL §1 (3) at t=1. The repeated lifts do not give that pair. The sign supply fails at unit squares as in F1; the arithmetic uses 4 throughout and has no implication on the other screens.
