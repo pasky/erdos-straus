@@ -2,15 +2,16 @@
 
 ## §0
 
-Result: The full Type II detector has an exact signed sum of smooth CM packet periods, exchanging the transverse shell for auxiliary levels; the maximal **auxiliary modulus × transverse frequency scale** needed to detect zero in the remaining scalar residual of length H is `H^(1/2+o(1))` in the linear class of §3.
+Result: An exact signed sum of smooth CM periods detects paid Type II states; in a growing family of windows even positive contributions from all individual principal covers through a power of p and a joint harmonic taper coexist with no hit at almost all primes (§8).
 
-Label: PROVED (elementary §§1–3); Assessment for the spectral implications.
+Label: PROVED (elementary §§1–3,5–7 including Poisson; §8 relative to BV, BT, Siegel–Walfisz, Mertens and PNT); Assessment for the spectral implications.
 
-Scope: One prescribed p, no p-average. The lower bound on complexity is for a universal one-sided **scalar** test with positive counting-measure mass and polynomial budgets, not for estimating the periods or for arithmetic minorants valid only on the actual CM set. No ES positivity or new lower tail proved.
+Scope: The identities and (4), (7) keep p fixed; the falsifier §8 averages over p. The sharp `H^(1/2+o(1))` auxiliary modulus × transverse frequency scale of §3 concerns a universal one-sided **scalar** test with positive counting-measure mass and polynomial budgets, not estimating the periods or arithmetic minorants valid only on the actual CM set. No ES positivity or new lower tail proved.
 
 Review: none.
 
 Triage: BARRIER-SCOPED / NULL for ES.
+
 STATUS delta: none.
 
 The geometry is that of [POINTWISE_TYPEII_SPECTRAL](../../POINTWISE_TYPEII_SPECTRAL.md) §§1–2,4,8–9 and [z90 BRIDGE](../z90/BRIDGE.md) §§1–3. The new step tried against B3/B6 is to stay at one discriminant per d and pay for much less archimedean resolution by summing **different** congruence covers, without thickening the p variable. This is a form of the divisor-switching delta method. The signed sum has geometric support exactly on paid states. No statement about GLN is assumed; in particular this is not an application of an eigenvalue bound in place of a microscopic equidistribution theorem.
@@ -84,3 +85,167 @@ Formula (2), expanding each divisibility test by all additive characters, attain
 * F2: the output uses 4 in (1). For numerator eight one may restrict d to be even, by absorbing the extra factor two into d; the unrestricted family is not that restriction. No claim at `8/131,8/241`, nor for the even subfamily at the zeros in `FRONTIER.md` §4.
 * F3: no positivity at composites including 4545. F4: at 409 the c=1 sum vanishes in every band, at 2521 the a=1 route misses, at 3361 the d=1 packet never pays. The identity requires none of those subfamily lower bounds. See `FRONTIER.md` §§2.4,4 for the restricted-family checks.
 * B1–6: no fixed finite selection, small-prime cover, signed reflection, local-global step, or estimate averaged over p. The count after dividing by Z has no power multiplicity from the auxiliary q. What is missing is a lower bound for a signed sum **before** cancellation in (3), for some c,d and band or jointly over them. A matching heuristic main term or absolute bounds on individual cusp periods would not by themselves be that assertion.
+
+## 5. R2: the full low-cover contribution in a moving window
+
+Here there is an actual calculation with (3), including cancellation between q. I use `d=1`, `p≡1 (4)` prime, `H=√p`, `T=p^(1/4)`, and fixed nonnegative smooth `U,V` supported in `(1,2)` with positive integrals. Take
+
+    E≥1,      R=p/(E T),       W(t)=V(E exp(−t)/√p)=V(AE/p) at z_Q.
+
+Write `𝒟` for (3) summed with weights `U(c/R)`. At a hit, `A≍p/E`, `c≍R`, `B=2a≍T`, `e=C=(p+B²)/A≍E`, so `e≡3 (4)`, `a|x=(p+e)/4`. This is a genuine subwindow (there is no immediate mismatch between the height cutoff and the claimed arithmetic). Weights can be bounded by one; in particular this is **not** a power amplification of each payment. Compare [z84 GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§2,6–8,14 for the fragility of this single-field family.
+
+For each positive integer M, project the Poincaré kernel in every summand to the part invariant by `Γ(2M)` and write `𝒟_M` for the resulting sum. Use the common cover of principal level `lcm(4cq,2M)` if necessary and **average**, not sum, over the corresponding finite deck subgroup. Thus this includes **all** archimedean modes on that subspace, not a cut at a Laplace eigenvalue or the contribution of the constant eigenfunction. It is an orthogonal projection by finite-group averaging; no equidistribution estimate is used.
+
+**Theorem P (PROVED, elementary including Poisson summation).** Uniformly for `ME≤T p^(−σ)` with any fixed `σ>0`, put `ρ(e)=#{z mod e : z²≡−p (e)}`, `I_U=∫U(t) dt/t`. For every ε>0,
+
+    𝒟_M = I_U Σ_{e≡3 (4)} (ρ(e)/e) V(E/e) 𝔅(M,e)
+           + O_ε(p^ε ME/T).                                          (4)
+
+The implied constants may depend on the fixed smooth functions and σ. For odd primes ℓ other than p let `χ_ℓ=(−p/ℓ)`. With `r_ℓ=1/ℓ`, `x=(p+e)/4`,
+
+    𝔅(M,e) = ∏_{ℓ≠p} b_{ℓ,v_ℓ(M)}(e),
+    b_{ℓ,0} = 1+1/[ℓ(ℓ+χ_ℓ)]    (ℓ odd),      b_{2,0}=1,
+    b_{ℓ,ν} = 1                                           (ν≥1, ℓ|e),
+              (1−r_ℓ) Σ_{i=0}^{ν−1} 1_{ℓ^i|x} + 1_{ℓ^ν|x}   (ν≥1, ℓ∤e).
+
+In particular every factor is positive. At the added levels one sees the valuations of the *actual* `p+e`, not just the discriminant. Formula (4) is for each M even chosen after p; §7 also evaluates the sign of a **joint** sum of exact-level projections. This does not control their complement.
+
+### 5.1. Unfolding the projection
+
+Use all integral matrices of determinant p as in §1 but retaining only `A≡3 (4), B` even; call this set 𝒜. They are automatically primitive, and 𝒜 is `Γ(2)`-stable by direct substitution. In the unfolding the finite mark to average is
+
+    1_{4cq | 2cB−A−1}.                                                 (5)
+
+Indeed this is precisely the remaining mark of §2 on 𝒜. The projection replaces it by the probability of (5) after `Q↦gᵀ Q g`, with g uniform in the image of `Γ(2M)` modulo `4cq`. To see this directly, expand the projected kernel as an average of `P_q f_q(gz_Q)`. Each summand runs over the same list of matrices transformed by the inverse change of basis: the principal subgroup in `P_q` is normal, and the change is by a bijection on 𝒜. Inversion does not affect the averaging law. This description uses **no** assumption that the Heegner points themselves are evenly distributed.
+
+By CRT and surjectivity of `SL₂(ℤ)` onto `SL₂(ℤ/N)` (elementary matrices over each local factor), the probabilities factor. At 2 with M odd the lifts have `A` uniform in `−1 mod 4` and B uniform even, independently. Indeed diagonalize by a shear trivial mod 2. For the resulting diagonal `A₀,C₀` both `3 mod 4`, any desired leading coefficient `3 mod 4` is achieved by a first column `(x,y)` with x odd and `y=0` or 2: choose y to match modulo 8, then take the square root of the unit `1 mod 8`. Extend to a basis trivial mod 2 and shear by an even multiple to fix B. The last entry is forced by the determinant. Thus the 2-factor of (5) is `2^(−v₂(cq))` in this case.
+
+For `ν=v₂(M)≥1` the lifts fix A modulo `2^(ν+2)`, B modulo `2^(ν+1)` by substitution. They run uniformly over all such pairs: the diagonal matrices with upper left entry `1 mod 2^(ν+1)` realize all permitted A (squares of such units fill `1 mod 2^(ν+2)` by lifting one digit at a time); a shear changes B freely by multiples of `2^(ν+1)`. Thus, for `i=v₂(c), j=v₂(q), h=min(ν,i+j)`, the 2-factor multiplied by `2^(i+j)` is
+
+    D₂ = 2^h 1_{2^h|c(B/2)−(A+1)/4}.
+
+This also holds for `ν=0`.
+
+At an odd `ℓ|cq` (so `ℓ≠p` for large p here), with `i=v_ℓ(c), j=v_ℓ(q), ν=v_ℓ(M)`, the law modulo `ℓ^(i+j)` is uniform among determinant-p matrices **agreeing with Q modulo `ℓ^min(ν,i+j)`**. At the first power with ν=0, nonsingular binary forms of prescribed determinant over the finite field are one `SL₂` orbit: diagonalize, represent a prescribed nonzero first entry by intersection of the two translated/scaled square sets (sizes `(ℓ+1)/2`), then extend the basis and shear. For each further lift the trace-zero first variation `X↦Xᵀ Q+QX` is onto the determinant tangent space by `X=Q^(−1)S/2` for a symmetric tangent S. Such infinitesimal basis changes lift in `SL₂` by the local elementary-matrix description. This proves transitivity and uniformity. Normalize each local probability by multiplying by `ℓ^(i+j)` and call it `D_ℓ`; for `i+j=0` it is 1. Thus the total probability is `(∏_{ℓ≠p} D_ℓ)/(cq)`, with the division by `cq` made only once.
+
+### 5.2. The two finite averages
+
+Eventually we average c in complete residue classes, and B over `B²≡−p mod e`, `B` even, modulo `2eM`, where `e=C≡3 mod 4` and `A=(p+B²)/e`. Here and below a local average over c means the uniform law including all valuations, not a unit average. If `ρ(e)=0` there is no contribution. These B laws separate by CRT (for odd `ℓ|eM` one takes B to precision `v_ℓ(e)+ν` to determine A modulo `ℓ^ν`; at 2 take `B/2 mod 2^ν` to determine `(A+1)/4 mod 2^ν`). Write `d_{ℓ,j}` for the complete mean of `D_ℓ` for fixed j. The following calculations also give the size and period controls needed in §6.
+
+* **Odd ℓ, ν=0.** At `i≥1` the mark gives a unit `A=2cB−1`, hence `D_ℓ=1/(1+χ_ℓ/ℓ)`. The denominator uses the `ℓ²+ℓχ_ℓ` determinant-p matrices modulo ℓ (count separately `A=0`), with each lift multiplying their number by `ℓ²`. At `i=0,j≥1`, put `N=4c²p+1`. The mark gives the equation `A(4c² C−A−2)=N` modulo `ℓ^j`, with B forced. Counting by `v_ℓ(A)` gives
+
+      D_ℓ = [(1−r_ℓ) Σ_{k=0}^{j−1} 1_{ℓ^k|N} + 1_{ℓ^j|N}] / (1+χ_ℓ/ℓ).
+
+  For `k≥1` there are `1+χ_ℓ` roots for c modulo `ℓ^k`, all units. Including the `ℓ|c` case gives
+
+      d_{ℓ,0}=1−χ_ℓ/[ℓ(ℓ+χ_ℓ)],    d_{ℓ,j}=b_{ℓ,0}    (j≥1).
+
+* **Odd ℓ, ν≥1.** If `i+j≤ν` the normalized weight is `ℓ^(i+j)` times the indicator on Q. Beyond ν it is `ℓ^ν` times the mod-`ℓ^ν` indicator whenever A is a unit or `ℓ|c` (a miss at ℓ is included here): the determinant allows free A,B lifts at a unit A. The exceptional `A≡0 (ℓ)`, c unit case may depend on c modulo `ℓ^j`, but B is then a unit and `A+1` a unit. For `j>ν` its mean over **all** c is 1, by fixing each lifted matrix first and solving for c; no nonunit c contributes. This is the same mean as that of the mod-`ℓ^ν` formula. In particular for `j≥ν` the complete c-average at fixed Q is
+
+      ℓ^k 1_{ℓ^k|A+1},      k=min(ν,v_ℓ(B)).
+
+  If `ℓ|e`, B is a unit. Otherwise B is uniform and `ℓ^k|A+1 ⇔ ℓ^k|p+e` since `ℓ^k|B`. This gives `d_{ℓ,j}=b_{ℓ,ν}` for all `j≥ν`.
+
+  For all j, `d_{ℓ,j}≪(ν+2)²` with an absolute constant. Indeed for `j<ν`, each `i≤ν−j` contributes at most `ℓ^k` to the c-average at fixed Q: solve the one linear congruence, dropping the exact valuation condition on c. The remaining i together are bounded in the same way using modulus `ℓ^ν`. Average `ℓ^k` over B to get at most `1+ν`. The same argument bounds the mean at fixed B by `O((ν+2)ℓ^k)`, and the pointwise weight for `j≤ν` by `ℓ^ν`.
+
+* **At 2** use the displayed `D₂`. The variable `B/2` is uniform modulo `2^ν`. At `j≥ν` the c-average at fixed Q is `2^k 1_{2^k|(A+1)/4}`, with `k=min(ν,v₂(B/2))`. Since `e(A+1)/4=x+(B/2)²` and e is odd, averaging gives exactly `b_{2,ν}`. The bound `O((ν+2)²)` at smaller j follows by the same valuation split as at odd primes with `B/2` in place of B.
+
+Consequently, for the completed mean `d(q)=∏_{ℓ≠p} d_{ℓ,v_ℓ(q)}`, write
+
+    d(q)=Σ_{m|q} λ(m),     Σ_m λ(m)=𝔅(M,e),
+    Σ_m |λ(m)| m^(1−η) ≪_η M^(1+η)           (0<η<1).               (6)
+
+Indeed take local differences in j (`d_{ℓ,0}` as the zeroth coefficient); away from M only the first difference can be nonzero, of size `O(ℓ^(−2))`. At primes of M the differences stop at ν with polynomial costs in ν, absorbed by the divisor bound. The absent p-factor has zeroth coefficient one and nothing else.
+
+## 6. Completing the marked periods
+
+We justify the replacement by `d(q)` and then evaluate the remaining signed sum. From the support of V and `|r|<H` one has `|B|≤3H` and `E/3≤e≤20E` for large p. The matrix in 𝒜 is now given exactly by
+
+    e≡3 (4),   B even,   B²≡−p (e),   A=(p+B²)/e.
+
+For fixed `c,q,e` put `s=(B/2−(A+1)/(4c))/H`, viewing B as real for integration. The coefficient from (5), apart from `1/(cq)`, depends only on B modulo `2eM` and is bounded by a fixed power of p (even the trivial `cq` suffices). The seed `V(AE/p)Ψ_q(s)` is supported in `|B|≤3H`, with derivatives of order j bounded by `O_j(T^(−j))`, since `V_q≤T`, `H=T²`, `(A+1)/c=O(T)` on support. On each admissible progression modulo `2eM` Poisson summation therefore replaces its sum by the integral divided by `2eM` with total error `O_N(p^(−N))` for any fixed N, **including** after summing all other parameters. Indeed `(2eM)/T≪p^(−σ)` and all counts and prefactors are polynomial. There are `Mρ(e)` progressions, hence a prefactor `ρ(e)/(2e)` and the finite B-average of §5.2.
+
+For c, the factors at primes dividing qM after this B-average form a nonnegative function periodic modulo `K=[M,q]` (lcm), because the formulas in §5.2 need at most `max(ν,j)` digits. Its mean is the corresponding product of `d_{ℓ,j}`, at most `p^o(1)` by §5.2. The remaining factors on c are
+
+    ∏_{ℓ|c, ℓ∤2Mq} (1+χ_ℓ/ℓ)^(−1) = Σ_{m|c} g(m),
+
+with g supported on squarefree m prime to `2Mq` and `|g(m)|≪_η m^(−1+η)`. Take the p-factor as 1 since `c<p`. In the variable `c/R` the seed times U has bounded first derivative: the varying part of r and its derivative are `O(T)` while `Ψ_q` is tested at scale at least `1/T` in s. For each `m≤2R`, summing over multiples of m with the periodic factor and measure `1/c`, the elementary progression-to-integral error is `O(p^o(1) K/R)`: do this on each class modulo K and sum the **nonnegative** coefficients. The integral multiplier is its period mean divided by m. Summing with g, and bounding the tail `Σ_{m>2R}|g(m)|/m`, gives the full multiplier `d(q)` with error `O_ε(p^ε Mq/R)`. After integration over B and summing q this costs at most
+
+    ≪_ε p^ε (H/Z) Σ_{q≤2T} q^(−1) Mq/R  ≪_ε p^ε ME/T,
+
+using `R=T³/E`. The `e`-sum `Σ ρ(e)/e≪p^o(1)` is absorbed by taking smaller ε; `ρ(e)≤2^ω(e)` here by Hensel and `e<p`.
+
+Finally for fixed c in the integral and fixed e use `dB=2H ds/(1−B/(ce))`. Only the increasing branch in `|B|≤3H` is used: `ce≍p/T`, and at its endpoints `|s|>1`. Set
+
+    G(s)=Φ(s) V(AE/p)/(1−B/(ce)),
+    F(x)=[w(x) ∫ G(s)ds − ∫ G(s)w(|s|/x)ds]/x             (x>0).
+
+The `C^j` norms of G are bounded independently of c,e,p for each fixed j, by implicit differentiation in `B/H`. Moreover `G(0)=V(E/e)+O(1/H)` since there `B≪T`. F extends smoothly from the right to 0 with uniformly bounded derivatives (substitute `s=xt`), is supported in `[0,2]`, and
+
+    ∫_0^∞ F(x)dx=0,    F(0)=−2G(0) I_w,     I_w=∫_0^∞ w(t)dt.
+
+The integral vanishes by Fubini with `t=|s|/x`. Thus the q-sum after pulling out `2H` is
+
+    (1/T) Σ_m λ(m) Σ_{j≥1} F(mj/T)
+       = (1/T) [ G(0) I_w 𝔅(M,e) + O_η(T^(−1+η) M^(1+η)) ].
+
+Indeed the trapezoidal rule gives the inner sum `−F(0)/2+O(min(1,m/T))` (for large spacing just bound directly), so (6) applies. Using `Z=T I_w+O_N(T^(−N))` by Poisson gives (4), with `η` chosen small in terms of ε. ∎
+
+In particular the positive archimedean coefficient comes from an **endpoint term after cancellation**, not the sum of absolute masses of the two lobes.
+
+## 7. A simultaneous taper across finite conductors
+
+A positive projection for each M is not by itself positivity of their span. Here is a joint version. For each `(c,q)` the orthogonal projections `P_M` onto `Γ(2M)`-invariants on a common principal cover satisfy `P_M P_N=P_gcd(M,N)`; the local groups are nested at each prime, by CRT. Thus the differences
+
+    P_m^* = Σ_{M|m} μ(m/M) P_M
+
+are mutually orthogonal projections: locally take successive differences in the nested chain, then multiply over primes. Level here refers only to the **principal congruence filtration**, not to the arithmetic conductors of newforms. Write `𝒟_m^*` for the corresponding contribution. On the original `Γ(4cq)` kernel a common cover can be taken separately for each finite sum. Let `H_j=Σ_{k≤j}1/k` and take integer `J≥1`.
+
+**Corollary (PROVED).** For `E J²≤T p^(−σ)`, the weighted joint contribution
+
+    𝒯_J = Σ_{m≤J} [H_{⌊J/m⌋}/H_J] 𝒟_m^*
+
+satisfies
+
+    𝒯_J ≥ (c₀ I_U/H_J) Σ_{e≡3 (4)} (ρ(e)/e) V(E/e)
+             − O_ε(p^ε E J²/T)                                      (7)
+
+with absolute `c₀>0`. In particular the weights on **all** principal indices m through `√J` are bounded below by an absolute positive constant.
+
+**Proof.** The total error follows by summing (4) over divisors and m. For the main coefficient of a fixed e, put `b_j=b_{ℓ,j}` at each prime other than p. After factoring out `𝔅(1,e)≥1` the exact-level coefficients form a multiplicative function α with `α(ℓ^j)=(b_j−b_{j−1})/b_0` for `j≥1` (zero at powers of p). The numerator with the harmonic weights is
+
+    Σ_{n≤J} γ(n),      γ(n)=Σ_{m|n} (m/n) α(m).
+
+At 2 all `γ(2^j)=1_{2^j|x}` are nonnegative by the same recurrence below with `u=0`; powers of p are beyond J. At odd ℓ write `r=1/ℓ`, `u=b_0−1=1/[ℓ(ℓ+χ_ℓ)]`. If `ℓ|e`, `γ(ℓ^j)=r^(j−1)(r−u/b_0)>0`. Otherwise, for `j≥1`,
+
+    b_0 γ(ℓ^j) = 1_{ℓ^j|p+e} − u(1−r)r^(j−1).
+
+This follows by substituting the finite sum in (4), or using `b_0 γ(ℓ^j)=b_j−b_{j−1}+r b_0 γ(ℓ^(j−1))`. Negative prime-power entries at each prime have total absolute size at most u. Each n splits uniquely into its prime powers with positive entries and those with negative entries (omit zero terms). For every fixed positive part through J, the total possible adverse multiplier from **nonempty** negative parts is at most
+
+    ∏_{ℓ odd}(1+1/[ℓ(ℓ−1)])−1 ≤ exp(Σ_{k≥3}1/[k(k−1)])−1 = exp(1/2)−1 < 1.
+
+This estimate only overcounts after imposing coprimality and the cutoff. The empty negative part is present and the positive parts include 1. Hence `c₀=2−exp(1/2)` works. ∎
+
+## 8. Positive projected sums can coexist with an empty growing window
+
+**Theorem Z (PROVED relative to Bombieri–Vinogradov, Brun–Titchmarsh, Siegel–Walfisz and fixed-AP Mertens/PNT; ineffective).** Take primes `X<p≤2X`, `p≡1 (4)`, and `λ=log log X`. Choose V positive on `[1.1,1.6]` and take the sums of §5, §7 over `E=(4/3)^j`, `0≤j`, `E≤λ^(1/4)`, denoted by a superscript `Σ`. For a relative density tending to one of these primes, also within each fixed Mordell class,
+
+* `𝒟^Σ=0`, i.e. **none** of the windows pays;
+* `𝒟_1^Σ ≫ log log λ`, and simultaneously `𝒟_M^Σ>0` for every `M≤p^(.24)`;
+* `𝒯_J^Σ ≫ (log log λ)/log(2J)` simultaneously for `1≤J≤p^(.12)`.
+
+These exponents are only convenient strict inequalities. This is a falsifier of positivity transfer from the indicated projections, **not** absence of d=1 solutions at other scales. In particular it cannot be used to replace a pointwise calculation by an average over p. All pointwise formulas preceding this section keep p fixed.
+
+**Proof: the missing divisor.** A payment in these windows would give `x=(p+e)/4=ab` where `e≡3 (4)`, `1≤e≤20λ^(1/4)` and `a≍X^(1/4), b≍X^(3/4)`, with absolute range constants. It suffices to rule out even such factorizations for most p. This is the shifted-prime multiplication-table phenomenon; compare Ford, *The distribution of integers with a divisor in a given interval*, Thm 6, for a fixed shift ([PARITY_AUDIT](../../PARITY_AUDIT.md) A4). Here a weak elementary argument gives the requisite **uniformity in e**.
+
+For fixed such e let `ω_0(n)` count distinct primes `ℓ≤X^(1/40)`, `ℓ∤2e`, dividing n. On primes `p≡1 (4)` the mean of `ω_0(p+e)` is `μ_e+o(1)`, `μ_e=Σ_ℓ 1/(ℓ−1)=(1+o(1))λ`, and its mean square deviation from `μ_e` is `O(λ)`. Indeed expand one and two indicators and apply Bombieri–Vinogradov at the moduli `4ℓ,4ℓℓ′` for distinct primes, all `≪X^(.05)`, with at most two ordered pairs per such product and a reduced class in every case. The diagonal costs `O(λ)`. One can take arbitrary fixed log-power saving in these summed progression errors. Primes dividing `2e` remove `o(λ)` even by their number. The expected number of these ℓ with `ℓ²|p+e` is `O(1)` by Brun–Titchmarsh. Hence off relative `O(1/λ)` exceptions we have `ω_0(p+e)≤1.2λ` and at most `.2λ` repeated small primes.
+
+For integers `m≍Y_0` with `Y_0=X^(1/4)` or `X^(3/4)`, at most `O(Y_0/λ)` have `ω_0(m)<.8λ`: the same variance proof with densities `1/ℓ` has total rounding cost `O(X^(.05))` in the second moment sum. The prime count arising from such a bad factor m in the indicated ranges is at most
+
+    ≪ (X/log X) Σ_{bad m} 1/φ(4m) ≪ X/(√λ log X)
+
+by Brun–Titchmarsh applied to `p≡−e (4m)` (a nonunit class is impossible here), then Cauchy and `Σ_{m≍Y_0} (m/φ(m))²≪Y_0`. The last bound follows by expanding the Euler factors as `1+O(1/ℓ)` and counting multiples. Outside both exceptional sets a product `ab` would have `ω_0(ab)≥1.6λ−.2λ`, impossible. Summing over the allowed e still costs `o(X/log X)` primes.
+
+**Proof: available projected mass.** Use just primes `ℓ≡3 (4)`, `11≤ℓ≤λ^(1/4)/3` for e. The windows cover these with `Σ_j V(E_j/ℓ)≫1`. On this set `ρ(ℓ)=1+(−p/ℓ)`. The weighted character sum `Σ_ℓ (−p/ℓ)/ℓ` has bounded mean square over the prescribed primes p, separately on each hard class as well: the diagonal converges and the off-diagonal main terms vanish by CRT, with negligible errors by Siegel–Walfisz at moduli `840ℓℓ′` (or `4ℓℓ′`). Thus by Mertens and Chebyshev the nonnegative weighted root sum in (4), (7) is `≫ log log λ` off a relative `o(1)` set. Every `𝔅(M,e)≥φ(M)/M≫1/log(2M)` by its factors and Mertens. Apply (4), (7), with a fixed σ and sufficiently small ε; all accumulated errors are power small uniformly in the stated ranges, with **no** union bound over levels needed. ∎
+
+**Reading.** The complement to the joint projection in (7) must cancel at least that much in Theorem Z. This complement includes the unretained proportion of lower modes as well as higher modes; no localization of the negative mass to newly ramified cuspidal representations is asserted. In particular (4) is not a two-sided prediction of (3). The power-size family of c near `p^(3/4)/E` has been used to take real and finite averages under the projection, not to manufacture copies of a hit.
