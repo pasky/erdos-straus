@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: At a prescribed large prime, the two forms in [HINGE](../z132/HINGE.md) §1 are exhaustive **without exceptional primes** at small shift price **and** debt. In the original paid orientation, releasing just a factor two replaces HINGE's short ★ by a different short Type II test (§3); the other form loses almost the entire old credit. The small-credit geometry of [HUB](../z132/HUB.md) instead has the explicit test in §4.
+Result: At a prescribed large prime, the two forms in [HINGE](../z132/HINGE.md) §1 are exhaustive **without exceptional primes** at small shift price **and** debt. In the original paid orientation, releasing just a factor two replaces HINGE's short ★ by a different short Type II test (§3); the other form loses almost the entire old credit. The small-credit geometry of [HUB](../z132/HUB.md) instead has the explicit tests in §§4–6. In particular swapping the paid orientation there works only at power-exceptionally many primes, even without the profile or incoming path.
 
-Label: PROVED, elementary relative to [EIGHTH](../z132/EIGHTH.md) §5 and HINGE §§1–2 (base `64dabdfcc`, algebra only), CRT and Dirichlet for §3's separation examples, the divisor bound for §4. No use of EIGHTH's exceptional set or of the analytic supply to prove the tests.
+Label: PROVED, elementary relative to [EIGHTH](../z132/EIGHTH.md) §5 and HINGE §§1–2 (base `64dabdfcc`, algebra only), CRT and Dirichlet for §3's separation examples, the divisor bound and elementary root counting for §§4–6. No use of EIGHTH's exceptional set or of the analytic supply to prove the tests.
 
 Scope: Positive integral lifts at selected levels at the **same** prime. Counts of incompatible choices or exact maps, not a population theorem supplying a paid level. The separation is from ★ with the same sum and from any preassigned finite sum bound, not from all ★ through a growing bound. No ES proof or disproof.
 
@@ -109,6 +109,8 @@ Vanishing in I forces `w²|V` since `(w,y)=1`, and so `w|D`, impossible (`w≥3`
 
 Every dividend compared with k in these two cases has absolute value `<k`: the largest scale ratio is `O(E⁵ w⁷ Y/p)≤O(p^{.70+.12+.12−1})`. Thus only II and `Y|E z²` are possible, forcing `y|z` by the valuation property. This proves minimality. ∎
 
+**Swapped variant.** At swapped loss `m′≤p^.02` the criterion is exactly (6) with `y|F b` replacing `y|F a`, and `m′=a m` (m is now auxiliary). Indeed `(b,at)=1` by reduction and `b=tk′−a`; in both rows `h|t`, so `(C/h,F b)=F`. Thus the strict row still costs more than `p/Z²`, and in the equal row we can use the same proof since `m≤m′`. Even permission to ask only `y|x′` does not relax the low-height size classification in §2, which assumed no coverage at all.
+
 **Separation.** For any fixed integer `B≥1` there are infinitely many primes `p≡1 (840)` passing (6) with `m=2` but no ★ with sum w, nor with sum at most B. Take M divisible by 840 and every `4ij` for `i+j≤B`. Fix an odd prime `a>M` coprime to M with `a≡−1 mod M`. By Dirichlet choose a prime b arbitrarily large with `b≡−2−a mod 2M`; this is a unit class. Then `w=(a+b)/2≡−1 mod M`. Require `w>2aM+1`, `F=2M u`, and let `p=8M a b u−w` run over primes with u coprime to every prime through w. This is possible by CRT and Dirichlet: `(8Mab,w)=1`; at each other prime up to w avoid at most the two classes killing u or p. All bounds in (6) hold eventually. A ★ with `i+j=w` needs `ij|F a b`, hence `ij|2M a` since `i,j<w<b`. But `ij≥w−1>2Ma`. For `i+j≤B`, `p≡1 mod 4ij` is incompatible with `p≡−i−j mod 4ij` since `1+i+j<4ij`. This is not a separation from ★ with **all** sums `≤p^.06`.
 
 ## 4. An interface for small C and original orientation
@@ -124,3 +126,58 @@ In HUB §5's notation take `C=bs`, `y=c`, `e|b` the product of primes above `L²
     n=4bs−1 | 1+64pe u²,                                          (8)
 
 by multiplying the root condition by `16u²`. Hence at **each** fixed p there are only `p^{o(1)}` candidate b, even before requiring the earlier H: count e,u, then n by the divisor bound, then `bs=(n+1)/4`. This is an upper bound on the same distinct-b population as HUB, not on all possible payment methods. The number can be too small to force by a deletion-tolerant count of `X L^−.13` arrivals. With `e=g` and `u≤L`, the profiled input in [TAIL](../z132/TAIL.md) §§1–2 even forbids (8) since n must have a prime in the medium set omitting the factors of that integer. The restriction `u≤L` matters if one only assumes `s≤L` in TAIL (1).
+
+## 5. Original orientation with arbitrary e
+
+Keep `h=1`, `C=ed`, `p∤C n`, `1<C<p/4`. Again require `y|C`, `u=C/y`, but impose only `n>1024 u⁵`, **not** an upper bound on e. Then an original-orientation payment retaining `pC` and covering y exists iff
+
+    16e|y       or       [ d|4u² and 4|d y ].                         (9)
+
+**Proof.** By (2) we need `at|C, t|u, n|tY−4e a`. Using `4C≡1 mod n` and `y=C/u` this last congruence is equivalent to `n|t d−16u² a`. Put `a/d=A/B` in lowest terms; `AB|C` since `a,d|C`. We have `n|t B−16u² A`.
+
+* Equality `t B=16u² A` gives `a=t y/(16eu)`, hence `16e|y`, and §4 proved sufficiency.
+* If `t B−16u² A≥n`, then `C/B<t`, `A≤C/B`. Multiply the congruence by `4C/B` to get `n|t−64u² A(C/B)`. The dividend is negative with magnitude `<64u⁴<n`, impossible.
+* If `16u² A−t B≥n`, then `C/A<16u²`, `B≤C/A`. Multiply by `C/A` to get `n|t B(C/A)−4u²`. Both terms are `<n`, so necessarily `t d C/a=4u²`.
+
+In the last case let `U=u/t`. Then `a=d y/(4U)` and `F=C/(at)=4U²/d`. Conversely any `U|u` with `4U|d y`, `d|4U²` gives the requested split by these formulas and `t=u/U`, since `tY=4e a`. Reduction of the ratio if needed only raises the credit. Such U exists iff the bracketed conditions in (9) hold: use the least U with `d|4U²`, whose prime exponents are `max(0,⌈(v_ℓ(d)−v_ℓ(4))/2⌉)`. These fit `4U|d y` by the displayed conditions, including at 2. ∎
+
+At fixed p and `C,y=X^{1+o(1)}`, `X=p^.05`, (9)'s second branch leaves only `X^{o(1)}` candidate C: `d≤4u²`, `n|d+16pu²` by (8). Even with arbitrary e the **whole** test `y|C` leaves `≤X^{1/2+o(1)}` candidate C: fix u and the smaller of e,d, then use (8) or `n|d+16pu²`. This last count does not need (9).
+
+## 6. Swapped orientation: there must be a large fresh divisor, with one exception
+
+Use `h=1`, `C=ed`, `C,y=X^{1+o(1)}`, `y<C`, `X=p^.05`. These are scale bounds (e.g. any fixed log-power tolerances), uniform over the allowed choices. No prescribed incoming chain, profile or minimality is required. Keep `pC` but ask for coverage by the **other** paid credit. Here is a pointwise test on the supplied data. For each `C=Fat`, `(a,t)=1`, put
+
+    g=(y,F),   z=y/g,    f=F/g,     D=fat=C/g.
+
+Then the exact condition is `nz|pt+a`: this gives (2) with `z|b`, equivalent to `y|F b`. In particular `(z,D)=1`, and the root condition `n|y²+4pe` implies
+
+    n | z²−64e a³ f² t,        n | d z²−16a³ f² t.                  (10)
+
+Indeed `n|tY−4e a`; multiply by `(4D)²`, use `4Dg≡1 mod n` and divide by t. Multiplication by d gives the second. Conversely on the given start the first congruence alone implies `n|pt+a`, so the remaining condition is the divisibility of the actual quotient by z, not just another sign. `k′<p` follows as in §4.
+
+**Subpower corrections**, `e=X^{o(1)}`, as for HUB §5. Uniformly at each p every such payment must have
+
+    z≥X^{1/3−o(1)}.                                                (11)
+
+Moreover among primes `P<p≤2P` at most `P^{.975+o(1)}` admit **any** such payment, even varying C, e and y. Hence this proposed join cannot work at each sufficiently large hard prime.
+
+**Proof.** The first dividend in (10) is nonzero: equality and `(z,D)=1` force `a=f=t=1`, `z²=64e`, contradicting `y<C`. Since `D=z C/y=z X^{o(1)}`, its absolute size is at most `X^{o(1)} z³`, proving (11).
+
+Now count across the dyad, using `X=P^.05` in scale estimates. For `Z≤z<2Z`, the number of tuples `(C,e,a,t,y)` before imposing `nz|pt+a` is at most
+
+    X^{o(1)} min(X,Z²).                                             (12)
+
+For the first bound, given C, the divisors e,a,t cost `X^{o(1)}` and `tY≡4e a mod n` allows at most `2^{ω(n)}` roots modulo n since n is odd and all factors are units. Each has `X^{o(1)}` possible lifts in range. For the other bound, choose z and `D≤Z X^{o(1)}`, then its factorization `D=fat` and e. The first nonzero dividend in (10) gives only divisor-many choices for n, and `g=C/D` and y are fixed. Every candidate gives at most one class of p modulo nz since `(t,nz)=1`. As `nz≪X^{2+o(1)}`, the number of possible p is at most
+
+    P X^{o(1)} min(1/Z,Z/X) ≤ P X^{−1/2+o(1)}.
+
+Sum over logarithmically many dyads. The count used all integers in each class and gives no information about solubility by other means. ∎
+
+**Growing e.** Even allowing arbitrary `e|C`, either
+
+* `z≤4`, `d z²=16a³ f² t`, `Y=16e R′`, `k′=v−4R′` (the strict form), or
+* `z≥X^{1/6−o(1)}`, and only `P^{.9875+o(1)}` primes in the dyad can admit this second alternative.
+
+Indeed the first dividend remains nonzero. Vanishing of the second forces `z²|16` by `(z,D)=1`, and `dY=16C R′` since `R′=F a²`. Subtraction of `p+4R′` from `nv=p+dY` then gives the strict form. Otherwise use the dividend in (10) corresponding to the smaller of e,d (at most `X^{1/2+o(1)}`), giving the bound on z. In (12) one may still count e by divisors once C is fixed; the other bound becomes `X^{1/2+o(1)} Z²` by choosing the smaller of e,d before n and the indicated nonzero dividend. This gives `P X^{o(1)} min(1/Z,Z/√X)≤P X^{−1/4+o(1)}`. In the strict alternative there are just `X^{o(1)}` candidate C per p: `D=X^{o(1)}` so a,t are subpower, then `n|pt+a`.
+
+**One fixed p, either orientation.** Even without coverage, only `X^{2/3+o(1)}` values of C in this range admit a payment retaining `pC`: choose the two smallest of F,a,t, whose product is at most `X^{2/3+o(1)}`, and use one of `n|pt+a`, `n|4pFt²+1`, `n|p+4F a²` to recover n at divisor cost. The two latter tests follow from `4Fat≡1 mod n`. Each `C=bs` leaves divisor-many HUB parameters b. Thus allowing the swapped orientation still selects a power-small subpopulation before testing coverage. Neither this bound nor the dyadic exception estimates exclude any particular prime.
