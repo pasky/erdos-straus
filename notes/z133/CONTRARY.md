@@ -4,9 +4,11 @@
 
 Result: At almost every large auxiliary prime ℓ, **every** positive rational nonsquare cell representative of height at most `ℓ^(1/10⁹)` gives a point avoiding all seven Elsholtz–Tao families on the one-prime line (§§2–4, relative to abc). At the representative `2` even the joint direct/inverse determinant stays of order ℓ on an arbitrarily long ordinary prefix (§1).
 
-Label: PROVED. §1 elementary and CRT, quadratic reciprocity, Dirichlet, fixed-progression PNT and Linnik; §§2–3 elementary plus the box reduction and quadratic ideal counts as indicated; §4 relative to [z99 ENDPOINT](../z99/ENDPOINT.md) §§1–3, hence ordinary integer abc at one fixed exponent (external Lean check reported there, unrefereed; transfer not formalized). No priority claim or effective onset.
+Result (§§5–7, **different profiles**): For almost all large least nonresidues ℓ (among primes), and any bound T chosen after ℓ, there are soluble primes p with every negative trial `q≤T` having `D(q)≫ℓ/log⁴ℓ`. **The same bound for every negative divisor q of every `ap+b` with `ab≤T`, even the remote divisors, is CONDITIONAL on affine Dickson.** Unconditionally any low-D exception on those shifts needs a prime `>p^(1/(10000K))` on each side (`K=∑_{a≤T}⌊T/a⌋`). All these constructions avoid all seven ET periods through T; under Dickson also all three whole denominator faces through T.
 
-Scope: A counterexample to a method at **soluble** primes, not a prime failure. The rational-point assertion is about designated points, not positive measure on the line nor an entire finite-depth cylinder. It does not settle ℓ=17. The simultaneous ordinary search is a prefix, not a global minimum or an exclusion on every divisor at every small shift. No proof of ES, even for large primes.
+Label: PROVED. §1 elementary and CRT, quadratic reciprocity, Dirichlet, fixed-progression PNT and Linnik; §§2–3 elementary plus the box reduction and quadratic ideal counts as indicated; §4 relative to [z99 ENDPOINT](../z99/ENDPOINT.md) §§1–3, hence ordinary integer abc at one fixed exponent (external Lean check reported there, unrefereed; transfer not formalized). §§5–7 relative to quadratic reciprocity, PNT, divisor bounds, CRT, Dirichlet, [Z66_UCOVER](../../Z66_UCOVER.md) Theorem T including the ET sextuple bounds, ET Prop. 1.9 as in [z126 WILD](../z126/WILD.md) §8, and for §7's unconditional power support additionally the sieve of [z132 FORCE](../z132/FORCE.md) §4.2 (Bonferroni, Mertens, PNT, Bombieri–Vinogradov); §7's full exclusions additionally CONDITIONAL on qualitative Dickson as specified. §§5–7 do not use abc. No priority claim or effective onset.
+
+Scope: A counterexample to a method at **soluble** primes, not a prime failure. The rational-point assertion is about designated points, not positive measure on the line nor an entire finite-depth cylinder. It does not settle ℓ=17. The §1 ordinary search is a prefix. §7 extends it in a different construction to all divisors at any prescribed finite set of shifts under Dickson. This is not a global lower bound on D at the ordinary prime. None of the exponents in §7 is uniform for a growing T relative to p. No proof of ES, even for large primes.
 
 Review: none
 
@@ -117,3 +119,97 @@ The coefficient `V²−4u` must be positive since `Vab>βa²+αb²`. For a squar
 Take `X<ℓ≤2X`. Use integer abc as in [z99 ENDPOINT](../z99/ENDPOINT.md) (1), with `δ=1/100000` and any fixed constant K there. Its (2) gives `ℓ^L` or `ℓ^k ≤(10000ℓuK)^600≤X^602` for all large X uniformly through `W=(2X)^(1/10⁹)`. In particular `L≤602`. The stopping proof in §2 gives no P hit since the upper bound there is at most `6 W^(4+8L)=o(X)`. For Q each exceptional ℓ requires one of the sparse F counted in §3, and each F is a power of at most one prime. Thus for all but `O(X^.05)` primes in this dyad, **every** positive rational of height at most `ℓ^(1/10⁹)` that is nonsquare modulo ℓ gives a sterile point. For one fixed rational, the exceptional prime count is only `exp(O_{α,β}(√log X))`. Without abc the latter two estimates hold as exclusions through the indicated finite ceiling `X^602` only. In particular for the point `1/2` at `ℓ≡3 mod 8` we obtain the simultaneous ordinary obstruction of §1 at all but the stated exceptional primes. Asymptotic only; no tested small ℓ falls under this onset.
 
 This controls prescribed rational square-mimicking data rather than proving a solution at one p. A genuine contradiction from simultaneous failure must still distinguish the prefix from the full arithmetic, including at near-squares. No transfer from large counts averaged over p or ℓ to a particular exceptional prime is used.
+
+## 5. Both ends of a rational shift at one p
+
+Start over with the same determinant D on **any** integer `q>1` negative at p; allow even `q>p`. All arithmetic in this paragraph holds at the prescribed prime. For positive `a,b` with `q|ap+b` we have
+
+    ar ≡ b mod q,     bs ≡ a mod q.
+
+If `q>max(a,b)` either `ar=b`, `bs=a`, or `ab(1+Dq)>q²`. Thus a trial at price `ab≤T` with `D≤H` and `q>2T(H+1)` comes from **one of just two** contacts:
+
+    r≤T,  q m=p+r,                 m+pD≡0 mod r;                     (5a)
+    s≤T,  q m=ps+1,                m+D≡0 mod s.                      (5b)
+
+Here the complement `(ap+b)/q` is respectively `am` or `bm`. The congruences follow from `qD=rs−1`. This reduction is exact; it keeps the actual factors and orientations. For example, as soon as `(1+Dq)³<q⁴` the least price `ab` at q is `min(r,s)`: these two prices are available and anything smaller is ruled out by the same strict inequality `ab(1+Dq)>q²`. Compare [z127 WILD](../z127/WILD.md) §§1,3's activation by a negative divisor at either orientation and the large second determinant-two trial. Controlling the small trials alone does **not** control the large ones.
+
+The next construction makes both (5) expensive when m is bounded, at the same time as all bounded q. This is a separate choice of the one-prime digit from §1; there is no assertion at a prescribed ℓ or at a prescribed p. Write
+
+    X<ℓ≤2X,   ℓ prime,   H=⌊X/(log X)^4⌋,
+
+with X sufficiently large, and take a one-prime profile π with component `g∈ℤ_ℓ^×` nonsquare mod ℓ, 1 elsewhere. We require g irrational over ℚ, just to keep every affine valuation finite. Write `ε(n)=(−1)^v_ℓ(n)` for the eventual sign of a fixed n at primes tending to π (realized by agreement on 8 and all odd primes dividing n, by reciprocity).
+
+**Profile lemma.** For all but `o(X/log X)` choices of ℓ one can take π sterile for the seven ET families, with all three exclusions below, at once. All letters in the tests other than g and π are ordinary positive integers except `0≤D≤H`. Brackets of profinite units mean least positive residues.
+
+* No `q>1` with `ε(q)=−1` has `D(q)≤H`, using π in both residues.
+* No `r,m` have `m | π+r`, `r | m+πD`, `ε(rm)=−1`.
+* No `s,m` have `m | πs+1`, `s | m+D`, `ε(m)=−1`.
+
+The signs in the last two tests are necessary at (5): `(p+r)/m` has sign `χ(rm)` and `(ps+1)/m` has sign `χ(m)` for `χ=(·/p)`. A divisibility against π always means a congruence, not an integer factorization of π. In fact for a proportion `1−o(1)` of the auxiliary primes, the exclusions hold for normalized relative Haar measure `1−o(1)` among their nonsquare components. In §7 we only need existence.
+
+### 5.1. Counting the first digits for all three tests
+
+Discard `g≡−1 mod ℓ`. This excludes `D=0`: in the first test `r=s=1` implies `q|π+1`; in the last two tests coprimality from the first condition forces `r=1` or `s=1`, respectively, and the negative m would divide `π+1`. In each remaining test write `Z=ℓ^j` where j is odd positive as determined below.
+
+**Small-label test.** Here `q=Z t`, `ℓ∤t`. As in [z126 WILD](../z126/WILD.md) §6 write `r+1=ta`, `s+1=tb`. Then
+
+    t a b − a − b = D Z,       g≡−r mod Z.
+
+Positivity and `ta,tb≥2` give `tab≤6DZ` since the sum of their reciprocals, strictly less than 1, is at most `5/6`. At `j=1`, pooled over all `ℓ∈(X,2X]`, there are only `O(XH log² X)` triples by harmonic summation. The positive integer `tab−a−b≤2XH<X²` determines at most one such prime, hence each triple costs at most one first digit in the pool.
+
+**Remote, ℓ in m.** In the second test `(r,m)=1`, so ℓ occurs in precisely one of the two, to an odd exponent. In the third test `(s,m)=1` and ℓ occurs in m. In either case here write `m=Z b`, `ℓ∤b`, and write t for r or s. We have `b|t+1`, `t|m+D`. Thus for positive n,k,c,
+
+    t+1=bn,    kt=Z b+D,    c=kn−Z,    bc=D+k.                       (6)
+
+The digit g is prescribed modulo Z: `−t` or `−1/t`, respectively. We have `k≤3Z` as `b≤t+1` and `D<Z`, hence `kn≤5Z`. For `j=1` count k,n with `kn≤10X`, then `D≤H` and positive `c|D+k`; b,t,Z are fixed. The cost is `O(XH log² X)`. Indeed it is at most a constant times
+
+    X ∑_{k≤10X} (1/k) ∑_{D≤H} τ(D+k).
+
+On each dyadic k interval of scale K the double sum **without** `1/k` is `O(KH log X)` by fixing the shorter variable, then summing the divisor function up to `O(max(K,H))`.
+
+**Remote, ℓ in r.** Only (5a) is relevant. Write `r=Z b`, `ℓ∤b`. Now `m|r+1`, `b|D+m`, `g≡−m/D mod Z` (`D<ℓ`). Introduce positive integers
+
+    mn=Z b+1,   kb=D+m,    c=kn−Z,    cb=Dn+1,    cm=DZ+k.            (7)
+
+At `c≤Z` count k,n with `kn≤2Z`, then D and `c|Dn+1`. All other parameters including Z are fixed. For `j=1` the analogous sum with n weighted by `1/n` and inner divisor function `τ(Dn+1)` still costs `O(XH log² X)`. In a dyad `n∼N`, the unweighted double sum costs `O(NH log X)`: fix the shorter-scale variable and count divisors through `O(√(NH))` by the hyperbola bound. Each divisor imposes at most one residue class on the larger variable, so the rounding costs at most `O(min(N,H)√(NH))=O(NH)`.
+
+If `c>Z`, then `m<D+k/Z≤D+(D+m)/Z`, so `m≤2D`. At level one fix `D,m` and `b|D+m`. Since `Z b≡−1 mod m`, Z lies in one residue modulo m, costing `O(X/m)` choices. The sum is `O(XH log² X)` by `∑_{D≤H}τ(D+m)≪H log X` for these m. This last case cannot be dropped just because r is a direct shift: it is r, not m, that carries the sign here.
+
+### 5.2. The remaining digits
+
+The total first-digit bound `O(XH log² X)=o(X²/log X)` gives the required density statement there by PNT and Markov. For `j≥3` work at each ℓ; the cost of a digit modulo Z among the nonsquare components is at most `2/φ(Z)`. At fixed D the small-label test has `O_η((DZ)^(1/3+η))` possibilities for each `η>0`. Fix the smallest of t,a,b: fixed t leaves `(ta−1)(tb−1)=tDZ+1`; fixed a leaves `b(ta−1)=DZ+a`; fixed b similarly.
+
+The two remote tests together have `O_η(Z^(.5+η))` possibilities for fixed D. In (6) choose the smaller of k,n. At fixed k use `c|D+k`; at fixed n use `bn−1|Z+Dn` by multiplying `kt=Zb+D` by n. In (7) for `c≤Z` fix the smaller of k,n again and use `c|DZ+k` or `c|Dn+1`. For `c>Z` use `m≤2D≤2Z^(1/3)` and `b|D+m`. All divisor estimates use polynomial-size dividends. Consequently, taking e.g. `η=.01`, the measure lost over all odd `j≥3` is `O(∑ H Z^(−.49))=o(1)`. Independently the seven families cost `o(1)` for each ℓ by [Z66_UCOVER](../../Z66_UCOVER.md) Theorem T, also after restricting to nonsquares. Irrational g loses no measure. This proves the profile lemma.
+
+## 6. From a profile to an actual obstruction
+
+Fix any ℓ and π supplied by §5. For **each** positive integer T, select a finite progression through π imposing all periods through T, `1 mod 840`, the signs through ℓ, and enough further digits as follows. In this section the letters `a,b` refer to the shifts `ap+b`, not the split of `X,Y` in §1.
+
+Let `K=∑_{a≤T}⌊T/a⌋` and take a fixed large cutoff `B>max(2K+2,840,T,ℓ)`. The part of `ap+b` supported through B is required to be
+
+    S_{a,b}=(a+b)_{ℓ′} ℓ^{v_ℓ(ag+b)},      ab≤T,                      (8)
+
+where the subscript removes all factors of ℓ. This is possible by the choice of π: all primes of `a+b` are ≤B and every indicated valuation is finite. Let `S_*` be the largest of these finitely many numbers. In (8) the exponent and hence `S_*` are fixed **independently** of any further increase of B. Increase B to exceed `S_*`. Prescribe enough digits of π to fix the two residues and the sign for every `q≤max(T,S_*)`, both congruences and all signs for `1≤m≤S_*`, `1≤r,s≤T`, `D≤H` in the profile lemma, and the valuations in (8). All these tests use only primes through B. Take the progression modulus M supported on all primes through B with sufficiently high exponents. Every sufficiently large prime p in the progression has the stated least nonresidue and avoids the tested periods.
+
+**Actual factor test.** For each `a,b` with `ab≤T`, let `q>1` be a negative divisor of `ap+b`. If **either** q or `(ap+b)/q` is supported through B, then `D(q)>H`.
+
+Indeed a small-supported q divides `S_{a,b}` and §5's first test applies. With small-supported complement, `q≥p/S_*` is greater than `2T(H+1)` eventually; apply (5). In the direct case `m=(ap+b)/(aq)` is a divisor of `S_{a,b}`, so (5a) would contradict the second profile exclusion, and likewise in the inverse case using the factor b and the third exclusion. This includes all `q>p` arising in the tests, since such q have bounded complement. No products of factors from unrelated shifts were used. The arithmetic tests can be run also near squares; no near-square representation is required or guaranteed for the constructed p.
+
+**All three reduced numerators.** We can simultaneously impose the following further restriction. If an ES solution contains any of
+
+    X_k=(p+k)/4,      p Y_k=p(pk+1)/4,       p(k+1)/4,     k≤T, k≡3 mod 4,
+
+then for the remaining sum `k/N` with `N=pX_k, Y_k, p(k+1)/4` respectively, write `N=uvw`, `k|u+v` by reducing the ratio of the two remaining denominators. **At least two of `u,v,w` must contain a prime above B other than p.** In particular the static case is impossible. To check the criterion, if the denominators are `g u,g v` with `(u,v)=1`, `k g u v=N(u+v)` and `(N,k)=1` imply `k|u+v`, `uv|N` by coprimality; conversely the denominators are `w u(u+v)/k,w v(u+v)/k`.
+
+For the proof use the polynomial obstruction of [z126 WILD](../z126/WILD.md) §8. If at most one of the three factors contains such a prime, then remove the known p from its specified slot (once if present). The other factors, apart from the one chosen residual slot, divide the fixed small part given by (8) or the fixed static integer. Hence all three factors are in finite polynomial lists, including the remaining factor by exact quotient against constants after removing p. This gives a finite list of polynomial triples in p, valid as a candidate list also if B increases with the prescriptions of (8). Each nonidentity can work at only finitely many p. A polynomial identity with eventual positivity has integral values on a union of residue classes modulo a fixed common coefficient denominator. None of these classes can agree with π: otherwise one gets a primitive progression solvable by polynomials, whose large primes lie in finitely many ET classes by ET Prop. 1.9. Refine through π to avoid those classes and use Dirichlet, a contradiction. Increase B and refine through π to exclude every such triple. The lists have not grown, so this is not circular.
+
+## 7. Two extensions beyond fixed small factors
+
+Still for each **fixed** ℓ,π,T as above, choose `R>T` integral, then a fresh prime `f≡−1 mod 4R` larger than B and every `|aR−b|` in (8), and impose `p≡−R mod f`. This is a reduced class, disjoint in support from M. The shift forms are units there since `aR>b`. It plants a separate ★ solution `p=4RCV−R−V`, `C=(f+1)/4`, `V=(p+R)/f` for all large p.
+
+* **Unconditional.** For `≫_{ℓ,π,T} P/(log P)^(K+1)` primes `P<p≤2P` as P grows, both §6 tests hold with the cutoff for prime factors raised from B to `p^(1/(10000K))`. Use [FORCE](../z132/FORCE.md) §4.2 with `P` for its X, `Mf` for its fixed progression modulus, and the coprime pairs `ab≤T` here. At each prime `B<q≤(2P)^(1/(10000K))` other than f exclude all residues causing a divisibility of some `ap+b`: at most K reduced classes, `K/(q−1)≤1/2`. The bin truncations and BV errors there apply unchanged, enlarging B for the Mertens bound before choosing f. Common factors of a,b are below B. On this sifted set no factor from the new range occurs in any tested integer; p itself is separate in the three faces. This is a statement on actual inventory, not on all divisors having one particular size. The onset need not be controlled as T increases.
+* **Conditional on qualitative Dickson.** Require simultaneous primality of p and the stripped forms `(ap+b)/S_{a,b}` for the coprime pairs. They are distinct in slope-to-constant ratio. After increasing the prime powers in M as needed they are affine integral on the progression parameter, their values units at all primes through B and f. Outside this support every prime exceeds the number of forms and divides none of their slopes, so the system is admissible. Dickson supplies infinitely many simultaneous primes. A common factor of a,b only multiplies the fixed part. Now **every** divisor split in §6 has one side small-supported, and in the three faces at most one factor can contain the single remaining prime outside the fixed support and p. Thus `D(q)>H` for **every negative divisor of every tested shift**, and no solution contains any of the displayed denominators. Also `D(q)>H` for `q≤T` by the progression. All constructions are at soluble primes.
+
+For the conditional construction one may even require that **all five** numbers `q,r,s,v=(p+r)/q,u=(ps+1)/q` exceed T at *any* negative trial with `D≤H`, not just on the chosen shifts. The identities `u=sv−D`, `r u=pD+v` follow by multiplication. First apply the construction with a larger fixed cutoff: D zero is ruled out by the shift `p+1`; `q≤T` is excluded as above. If `u≤T` then `s≤T+H`, and if `r` or `s` is bounded we use the appropriate shift `p+r` or `ps+1`. Finally `v≤T` places r and u on `pD+v`, with price `≤HT`. For all these finitely many shifts, one of r,u in this last split is at most its fixed part in (8), so either r or s is bounded in terms of T,H and π. Choose the larger cutoff from these fixed parts in advance, since (8) is independent of it. This proves the assertion. It extends [z126 WILD](../z126/WILD.md) §§8–9's method for fixed faces and fixed letters at determinant one to a growing range of determinants, with an unconditional two-sided prime-support version in the shift coordinates.
+
+**Remaining gap.** At a prescribed prime the character and the existence of an active shift do not put its negative label into either of the paid classes. At the constructed primes, price and the least letter can escape simultaneously. To get a contradiction by this route one still needs to force a small determinant with an actual paid ratio, or a different hit elsewhere. The lower bounds are on selected soluble inputs, not lower bounds deduced from ES failure itself. No descent or genuine payment at a hypothetical counterexample has been proved.
