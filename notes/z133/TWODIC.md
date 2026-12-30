@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: At one prescribed prime, a geometric marked curve at 2, the signs and every valuation-zero test of the proposed pro-2 criterion can all be met by a global outer action through class four, **also at the numerator-eight failures**.  Label: PROVED rel. the classical inputs below; interpretation for the GLN route: Assessment.
+Result: At one prescribed prime, a geometric marked curve at 2, the signs and every valuation-zero test of the proposed pro-2 criterion can all be met by a global outer action through class four, **also at the numerator-eight failures**; on the hard primes and both controls the completed difference classes can even come from full local sections prime by prime.  Label: PROVED rel. the classical inputs below; interpretation for the GLN route: Assessment.
 
-Scope: All odd primes p > k, k = 4 or 8. Finite ramification set depending on the construction, not bounded in terms of the proposed `4p^8` cutoff. Actual pro-2 nilpotent quotients (no exponent cutoff), not yet an action on the free pro-2 group. No pointwise ES or restricted-family positivity claimed.
+Scope: All odd primes p > k, k = 4 or 8 (§§1–4); §5 adds a local condition for k=4, p≡1 mod 8 and for `8/131, 8/241`, on the Kummer data only. Finite ramification set depending on the construction, not bounded in terms of the proposed `4p^8` cutoff. Actual pro-2 nilpotent quotients (no exponent cutoff), not yet an action on the free pro-2 group. No pointwise ES or restricted-family positivity claimed.
 
 Review: none.
 
@@ -16,7 +16,7 @@ Inputs: Dirichlet's theorem in progressions; Kummer theory, local Tate and Poito
 
 **Interface.** Write `w=k/p`. Use finite labels `0,1,w,r,s,R=1+r,S=1+s` and `∞`, and take `t=(r,s−r,w−s)`. Class at ∞ below means the real place when referring to signs, the eighth label when referring to marks. We supply the following at the **same p**, with no averaging:
 
-* A rational seed, used as the geometric curve at 2. All nonzero finite differences have dyadic valuations in `[-1,3]`, each `v₂(t_i)≤0`. Two actual integer denominators x and y; the third rational denominator has **one** numerator defect `Q^E` in its reciprocal (`E=32` through §3, **512** in §4).
+* A rational seed, used as the geometric curve at 2. All nonzero finite differences have dyadic valuations in `[-1,3]`, each `v₂(t_i)≤0`. Two actual integer denominators x and y; the third rational denominator has **one** numerator defect `Q^E` in its reciprocal (`E=32` through §3, 512 in §4, **8192** in §5).
 * A continuous outer action of `G_{ℚ,Σ}(2)` on `F₇/Γ₅F₇` with the eight peripheral generators sent to conjugates of their cyclotomic powers. Here Γ is the closed lower central series and Σ some fixed finite set for this action. At 2 the action agrees with the marked geometric one. At infinity all signs are the seed signs. The difference Kummer classes satisfy `K(w)=κ(k/p)`, `K(1−w)=κ(1−k/p)`, `K(R−r)=K(S−s)=0`. For each q and i, **either** `v_q(t_i)=0` **or** `v_q(1−t_i)−v_q(t_i)=0` in ℤ₂. Here `v_q` of a difference means the inertia valuation of its Kummer class, not an assertion that the class comes from a rational number.
 * The new step is §2: exact interpolation of the displacement **and its nonabelian local matching at 2** by a single cocycle in a filtered Tate lattice, followed in §4 by the nonlinear odd-weight lift. This avoids paying the tied divisor only at low weight. The arbitrary finite auxiliary set is chosen **after** the seed and lattice; there is no passage to varying-Σ limits. No descent minimality, incoming debt state, or claims on the number of winners. A direct decoder for honest solutions remains `k/p = 1/x + 1/y + 1/z` from the three differences **only if** they are rational with the indicated global classes and signs. At a fixed first slot x, obtaining both remaining integers still requires `(dy−px)(dz−px)=(px)²` with positive factors `≡−px mod d`, `d=kx−p`.
 
@@ -102,3 +102,51 @@ lies in `8L₃`. Indeed the class-two power formula gives the sixteenth power of
 On `U=B∪A` the obstruction is locally zero. At Q and every a in A, `H²(G_v,L₃)` is killed by 8 by `v₂(v²−1)=3` and local duality. At every other place of U the original T-class is zero, so a local lift exists as a coboundary. The second line of (2) gives a global cocycle lift. Since y is identically zero at 2, the lifted restriction there is an `L₃` cocycle; subtract a global `L₃` cocycle with this restriction class by the first line of (2), and then a coboundary so the restriction is exactly zero. The new section still passes all the Kummer and sign tests and really agrees at 2. By the commutator argument of §3 the point-pushing outer action now descends to `F/Γ₅F`, as claimed. This step includes the new noncommuting brackets with two occurrences of the displaced puncture; a metabelian truncation retaining only one such occurrence would not give the result.
 
 **Where the argument changes.** At the next central layer, weight four, dyadic matching expects a rank-one local constraint per Lie coordinate: the mod-2 proof of surjectivity in (2) used odd weight essentially. Even before questions of varying support, multiplying the displacement by a large 2-power does not kill a nonzero ℚ₂-valued obstruction. The bad valuation pair at Q from §1 is still present. No full lift or GLN hypothesis follows.
+
+## 5. Even the local tangential **Kummer** constraints can be met
+
+For this section assume `k=4, p≡1 mod 8`, or `(k,p)=(8,131),(8,241)`. The unmodified §1 choice need not comply with the stronger cusp tests from odd-prime covers. We now arrange, **simultaneously** with §4, that the Kummer data of our action at every place agree with those of some **full local section** for the moving mark. They are the seed's on `B∖{Q}`. For Q and A we use tangential sections; outside `B∪A` we use unramified sections. We do not assert that the higher local restrictions of our global nilpotent section agree with those particular full sections. In particular this does not assert local extendibility of the entire class-four action.
+
+### 5.1. Congruences and split sensors
+
+In §1 take `E=8192`. For `z=0,1,r,R,s` put `h_z=(S−z)/(w−z)`. We require
+
+    (i)  h_z square at Q for z≠s;   (g/Q)=−1;
+    (ii) H=ℚ(√h_z : z=0,1,r,R,s) disjoint from ℚ(μ_{2^∞});
+    (iii) every sensor a in A split in H, a≡3 mod 8.
+
+Here (i) is **not** splitting in H: `h_s=xy/Q^E`, with `xy≡(ph)²/g mod Q`, so `h_s` is a nonsquare at Q. It would be wrong to assume that Frobenius at Q is a limit of the chosen sensor Frobenii.
+
+To arrange (i),(ii), first use that the odd factors of `p+k` and `p−k` are independent modulo squares: the two numbers are coprime odd nonsquares (for k=4 they are `5 mod 8`; for k=8 the pairs are `139,123` and `249,233`). Choose two distinct odd primes outside `2p(p²−k²)`, one to divide `ph+1` exactly once and the other `ph−1` exactly once. Impose these by CRT on `g=kh−1` modulo their squares (the required classes of g are nonzero). Choose g by Dirichlet as in §1, larger than `p+k`; it divides neither `ph±1` as `kh≡1 mod g`. Now the four rational numbers
+
+    h₀=(p+k)/k,    h₁=k/(k−p),    ph+1,    1−ph
+
+have independent odd squareclasses, avoiding g. By quadratic reciprocity prescribe Q≡3 mod 8 in a reduced progression making them all squares modulo Q. Indeed, once Q mod 8 is fixed, signs at odd primes dividing the numbers are free by CRT, and the four parity vectors on those primes are independent. At g require `Q^E≡−p/k` as in §1, choosing the root with `(Q/g)=+1` (the two roots are opposite and g is 3 mod 4). This gives `(g/Q)=−1`. At Q the reductions of `h_r,h_R` are `ph+1,1/(1−ph)` because `w−s=t₃` reduces to zero. This proves (i), provided Q avoids the finitely many bad constants.
+
+For (ii) use the exact equalities
+
+    h_s=ph x/Q^E,    h_r=(ph+1)x/[h(kx−p)],    h_R=x/[h((k−p)x−p)].
+
+View `x=(ph+Q^E)/g` as a polynomial in Q. Require three new distinct odd primes respectively to divide `x, kx−p, (k−p)x−p` exactly once, with each avoiding the other two values and all fixed constants and earlier moduli. This is possible: clearing g, the three polynomials have nonzero constant terms and simple, pairwise disjoint roots in characteristic zero (for the last constant use `(k−p)h−g=1−ph`). Each has roots modulo infinitely many primes by Schur's theorem on prime divisors of polynomial values, and outside finitely many primes these roots are simple, nonzero and disjoint. Prescribe a root with a nonroot lift modulo the corresponding prime square. The three resulting odd valuation rows on `h_s,h_r,h_R` have rank three and vanish on `h₀,h₁`. Hence all five are independent even modulo `⟨−1,2⟩` and squares, proving (ii) since the only quadratic subfields of the dyadic cyclotomic tower have classes `−1,2,−2`. All prescriptions on Q are simultaneous by CRT and Dirichlet. In particular the polynomial congruences impose no bounded-size or least-prime requirement.
+
+### 5.2. Finite-index Chebotarev by polynomial interpolation
+
+Enlarge B to include the ramification of H. In the case `m=2` of §2 we can impose (iii) at the expense of replacing `2^{C₂}=16` by **256**. Take A stabilizing the intersection over the restricted set of sensors. Equation (1) holds by exactly the same proof for elements fixing H and with `χ₂≡3 mod 8`. For any f with `χ₂(f)=λ≡3 mod 8`, not necessarily fixing H, take `f₀∈G_B` fixing H with the same cyclotomic image λ by (ii). Put `d=f f₀⁻¹` and `f_n=d^n f₀`. The even-index `f_n` fix H. On D, `(d−1)²=0`, so `d^n` is linear in n and
+
+    c(f_n)= n c(d) + binom(n,2)(d−1)c(d) + d^n c(f₀)    (n≥0).
+
+The D-valued expression `P_n=(f_n−λ^{-1})c(f_n)` is therefore polynomial of degree at most three in the sense of integral binomial polynomials. It vanishes for even n since `(f_n−λ^{-1})(f_n−1)=0` on D and (1) applies to these n. The identity
+
+    16 P₁ = 5 P₀ + 15 P₂ − 5 P₄ + P₆
+
+holds on integral binomial polynomials of degree at most three, hence also with torsion coefficients. Thus `16(f−λ^{-1})c(f)=0`. A coboundary does not change this equation. As in §2, `8c` is locally cohomologous at Q to a homomorphism valued in `D₀`. On this group `f−λ^{-1}` acts by a scalar of valuation 1. Applying the new equation to every `Fτ` as before gives the desired annihilator `8·16·2=256`. This proves the restricted interpolation **without** an assumption on Frobenius at Q in H.
+
+### 5.3. Assembling the local conditions
+
+Lift `2κ(Q)` locally in T, interpolate with multiplier 256, then multiply by 16 as in §4 to handle the nonlinear lift. The resulting correction has localization `8192 κ(Q)` at Q, zero at `B∖{Q}` and possibly new support on A. The §4 proof is unchanged. For all odd primes `v≡3 mod 8`, a unit is trivial in completed Kummer theory precisely when it is a square on reduction (principal units are uniquely 2-divisible and `v₂(v−1)=1`).
+
+* At Q compare to the tangent at **s**, with value 1 for the parameter `u−s`. For `z=0,1,r,R`, the ratio `(S−z)/(s−z)` reduces to `h_z`, hence gives equal Kummer values. The difference `S−s=1` is as required. At w, `s−w=−Q^E/(xy)` and `(−xy/Q)=+1` by (i), whereas `S−w` is a unit reducing to 1. The corrected Kummer value is therefore exactly `κ_Q(s−w)`.
+* At a sensor a compare to the tangent at **w**, choosing its parameter class equal to the corrected class of `S−w`. For every other finite deleted z the values agree because of (iii) and because the `h_z` are units there (all bad reduction was included in B). Arbitrary **completed** parameter classes are allowed here: start with a unit tangent and twist the tangential section by a cocycle in cusp inertia `ℤ₂(1)`; projection to the `u−w` Kummer tower gives precisely this correction. All other `u−z` are units at that cusp and unchanged. This works even for exponents outside ℤ and is not an assertion of an ordinary tangent vector with that valuation.
+* Outside `B∪A` the displacement is unramified, but its local Kummer class need **not** vanish on Frobenius. The same issue would arise already in §1 if unramified and trivial were conflated. The local restriction of the global section here factors through the unramified quotient in the split arithmetic extension based at S. It lifts to a full unramified local section: choose a lift of the displacement of Frobenius to Π and take the homomorphism from `Ẑ` given by this lift paired with Frobenius (the action is unramified by good reduction), then inflate. At `B∖{Q}` the Kummer data agree with the seed.
+
+Thus all **ramified** Kummer tests which follow from local cusp normalization are met, not by vanishing of one product `E·κ` but by actual local equality of the completed classes. The global action is still only through class four. The full local sections just exhibited need not be geometric points at odd primes. In particular, §1's ordinary Q-adic additive impossibility has not been removed.
