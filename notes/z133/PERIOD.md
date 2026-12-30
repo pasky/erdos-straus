@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: An exact signed sum of smooth CM periods detects paid Type II states; in a growing family of windows even positive contributions from all individual principal covers through a power of p and a joint harmonic taper coexist with no hit at almost all primes (§8).
+Result: An exact signed sum of smooth CM periods detects paid Type II states; on certain d=1 bands the full projection through principal indices `p^.04` gives an explicit positive main term at every sufficiently large prime `p≡1 (4)`, but the remaining indices can cancel it entirely (§9).
 
-Label: PROVED (elementary §§1–3,5–7 including Poisson; §8 relative to BV, BT, Siegel–Walfisz, Mertens and PNT); Assessment for the spectral implications.
+Label: PROVED (elementary §§1–3,5–7 including Poisson; §8 relative to BV, BT, Siegel–Walfisz, Mertens and PNT; §9 relative to Dirichlet GRH, explicit formula and Mertens, §9.1 also BT and PNT); Assessment for the spectral implications. Dirichlet GRH: external Lean checks as cited in §9, unrefereed, deduction not formalized.
 
-Scope: The identities and (4), (7) keep p fixed; the falsifier §8 averages over p. The sharp `H^(1/2+o(1))` auxiliary modulus × transverse frequency scale of §3 concerns a universal one-sided **scalar** test with positive counting-measure mass and polynomial budgets, not estimating the periods or arithmetic minorants valid only on the actual CM set. No ES positivity or new lower tail proved.
+Scope: The identities and (4), (7), (9), (10) keep p fixed; the falsifiers §§8,9.1 average over p. The sharp `H^(1/2+o(1))` auxiliary modulus × transverse frequency scale of §3 concerns a universal one-sided **scalar** test with positive counting-measure mass and polynomial budgets, not estimating the periods or arithmetic minorants valid only on the actual CM set. No ES positivity or new lower tail proved.
 
 Review: none.
 
@@ -94,7 +94,7 @@ Here there is an actual calculation with (3), including cancellation between q. 
 
 Write `𝒟` for (3) summed with weights `U(c/R)`. At a hit, `A≍p/E`, `c≍R`, `B=2a≍T`, `e=C=(p+B²)/A≍E`, so `e≡3 (4)`, `a|x=(p+e)/4`. This is a genuine subwindow (there is no immediate mismatch between the height cutoff and the claimed arithmetic). Weights can be bounded by one; in particular this is **not** a power amplification of each payment. Compare [z84 GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§2,6–8,14 for the fragility of this single-field family.
 
-For each positive integer M, project the Poincaré kernel in every summand to the part invariant by `Γ(2M)` and write `𝒟_M` for the resulting sum. Use the common cover of principal level `lcm(4cq,2M)` if necessary and **average**, not sum, over the corresponding finite deck subgroup. Thus this includes **all** archimedean modes on that subspace, not a cut at a Laplace eigenvalue or the contribution of the constant eigenfunction. It is an orthogonal projection by finite-group averaging; no equidistribution estimate is used.
+For each positive integer M, project the Poincaré kernel in every summand to the part invariant by `Γ(2M)` and write `𝒟_M` for the resulting sum. Use the common cover of principal level `lcm(4cq,2M)` if necessary and **average**, not sum, over the corresponding finite deck subgroup. Thus this includes **all** archimedean modes on that subspace, not merely a cut at a Laplace eigenvalue or the contribution of the constant eigenfunction. It is an orthogonal projection by finite-group averaging; no equidistribution estimate is used.
 
 **Theorem P (PROVED, elementary including Poisson summation).** Uniformly for `ME≤T p^(−σ)` with any fixed `σ>0`, put `ρ(e)=#{z mod e : z²≡−p (e)}`, `I_U=∫U(t) dt/t`. For every ε>0,
 
@@ -248,4 +248,56 @@ by Brun–Titchmarsh applied to `p≡−e (4m)` (a nonunit class is impossible h
 
 **Proof: available projected mass.** Use just primes `ℓ≡3 (4)`, `11≤ℓ≤λ^(1/4)/3` for e. The windows cover these with `Σ_j V(E_j/ℓ)≫1`. On this set `ρ(ℓ)=1+(−p/ℓ)`. The weighted character sum `Σ_ℓ (−p/ℓ)/ℓ` has bounded mean square over the prescribed primes p, separately on each hard class as well: the diagonal converges and the off-diagonal main terms vanish by CRT, with negligible errors by Siegel–Walfisz at moduli `840ℓℓ′` (or `4ℓℓ′`). Thus by Mertens and Chebyshev the nonnegative weighted root sum in (4), (7) is `≫ log log λ` off a relative `o(1)` set. Every `𝔅(M,e)≥φ(M)/M≫1/log(2M)` by its factors and Mertens. Apply (4), (7), with a fixed σ and sufficiently small ε; all accumulated errors are power small uniformly in the stated ranges, with **no** union bound over levels needed. ∎
 
-**Reading.** The complement to the joint projection in (7) must cancel at least that much in Theorem Z. This complement includes the unretained proportion of lower modes as well as higher modes; no localization of the negative mass to newly ramified cuspidal representations is asserted. In particular (4) is not a two-sided prediction of (3). The power-size family of c near `p^(3/4)/E` has been used to take real and finite averages under the projection, not to manufacture copies of a hit.
+**Reading.** The complement to the joint taper in (7) must cancel at least that much in Theorem Z. This complement includes the unretained proportion of lower modes as well as higher modes; no localization of the negative mass to newly ramified cuspidal representations is asserted. In particular (4) is not a two-sided prediction of (3). The power-size family of c near `p^(3/4)/E` has been used to take real and finite averages under the projection, not to manufacture copies of a hit.
+
+## 9. R3: all low principal modes at power shifts, without a taper
+
+Now sum over the actual free shifts e in a whole power band, **at prescribed p**. The resulting average of the valuation factors in (4) has a useful cancellation: its main term is independent of M, even when M is allowed to be a power of p. Use the same `d=1` setup as §5. In this section only, one may replace `R=p/(ET)` by `R=p/(E S)` for any `4≤S≤T`. Indeed `c≤2R<p`, the derivative bounds in §6 use only `(A+1)/c=O(T)` on support and `ce≫p/T` in the integrals, and the c completion error only improves. The true band now has `a≍S`. We can also allow U and V depending on p with every fixed-order derivative (including order zero) bounded by a fixed power of `log p` depending on the order; the errors in §§5–6 use only finitely many such bounds for fixed σ,ε and absorb the losses.
+
+**Theorem L (PROVED relative to Dirichlet GRH, externally Lean-checked as in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed, deduction not formalized; also §5 and standard Dirichlet explicit formula).** Let `χ=χ_{−4p}`, `I_V=∫ V(t)dt/t`,
+
+    𝔐_p(U,V)=(2/π²) 𝔅(1,e) I_U I_V L(1,χ)                         (8)
+
+(`𝔅(1,e)` is independent of e). Whenever `ME≤T p^(−σ)` as in P,
+
+    𝒟_M = 𝔐_p(U,V) + O_ε(p^ε [ME/T + E^(−1/2)]).                  (9)
+
+For example at **every sufficiently large p** in our prime domain, for `p^.10≤E≤p^.14`, `J=⌊p^.04⌋`,
+
+    |𝒟_1−𝔐_p(U,V)| + Σ_{2≤m≤J} |𝒟_m^*|  ≪ p^(−.009).              (10)
+
+This controls the **entire** contribution at each principal index, after summing c,q and the height test, not absolute values inside those contributions. It is not a bound for the unprojected count. For fixed U,V as in §5 the projected sum through J is `≫1/log log p`. For example, summing over dyadic E in that range and dyadic S from `p^.10` to T gives a projected sum `≫log²p/log log p` with bounded multiplicity in the underlying weighted detector: the supports of V and U select at most one E then one S for each witness. This is a main term on a projection, not a record claim or a lower bound for Type II.
+
+**Proof.** In (4) the ℓ-factor at `ℓ^ν||M` is a sum of a constant `1−1/ℓ`, the term `(1/ℓ) 1_{ℓ|e}`, and the terms `1_{ℓ^j|x}` for `1≤j≤ν` with coefficients `1−1/ℓ` for `j<ν`, 1 for `j=ν`. This uses `e<p` on support; the only primes in M are prime to p. Thus in expanding the product we have `p^o(1)` terms with bounded coefficients. Each term imposes `g|e` for odd squarefree g, and `e≡−p mod 4t`, where `(g,4t)=1`, `gt|M`; the latter includes `e≡3 (4)`. Extend each expanded term to all positive integers e with the same smooth weight. Use normalized character orthogonality at `4t` (the sum of absolute coefficients is one).
+
+For a character ξ modulo `4t` the Dirichlet series of `ρ(e) ξ(e)` is
+
+    L(s,ξ) L(s,ξχ) / L(2s,ξ²).
+
+Indeed at an odd `ℓ≠p` the local positive-power counts are `1+χ_ℓ`; at p they are 1 for exponent one and zero above it. At each `ℓ|g` restricting to positive exponents multiplies the series by `(1+χ_ℓ)z/(1+χ_ℓ z)`, `z=ξ(ℓ)ℓ^(−s)`. Insert Mellin inversion for `V(E/e)/e` and shift the series variable to `Re s=1/2+η` for fixed small η. The integrated error per normalized character is `≪_η E^(−1/2+η) p^η` (arbitrarily small powers are meant). Indeed the denominator is bounded on inversion by absolute convergence, finite modifications cost `p^o(1)`, and Dirichlet GRH gives Lindelöf to the right of that line uniformly in conductor. For clarity, for a primitive nonprincipal character of conductor f, on a disc about `2+iv` of radius `3/2−η/2` the analytic log is `O_η(log(2f(2+|v|)))` by Borel–Carathéodory using radius `3/2−η/4`, the zero-free half-plane and the polynomial bound by summing periods. On radius `1/2` it is bounded by the Euler product. Three circles at `3/2−η` gives a strictly sublinear power of this logarithm. Principal ζ on the integration line needs only a polynomial bound in v. Imprimitive Euler factors in this strip cost at most `O_η(1)^ω(4tp)`; the Mellin transform has arbitrary fixed power decay with polylogarithmic losses. These bounds justify the shift and the claimed error, reducing η first if needed.
+
+Only principal ξ gives a pole at 1: the p-component of `ξχ` cannot cancel. Without local restrictions except `e≡3 (4)`, the residue times the Mellin weight is
+
+    (1/2) (1−1/2) L(1,χ) I_V / [(1−2^(−2)) ζ(2)]
+      = (2/π²)L(1,χ) I_V.
+
+To average the remaining factors at this residue, local conditions at distinct primes multiply by CRT and Euler products. For an odd `ℓ|M` the residue share on `ℓ∤e` is the reciprocal of `1+(1+χ_ℓ)/(ℓ−1)`, namely `(ℓ−1)/(ℓ+χ_ℓ)`; among units the classes are uniform by the principal character. Thus the share on `ℓ^j|x` is `ℓ^(1−j)/(ℓ+χ_ℓ)` for `j≥1`. At 2 the share on `2^j|x` is `2^(−j)`, conditional on `e≡3 (4)`. Substitution gives **mean `b_{ℓ,0}` at every depth ν**. This proves (9) by (4). Möbius inversion cancels the common term identically for `m>1`; summing the errors costs `≪_ε p^ε(E J²/T+J/√E)`, proving (10). Finally `L(1,χ)≫1/log log p` is the standard GRH lower bound: the explicit formula `Σ_{ℓ≤y}χ(ℓ)log ℓ≪√y log²(2py)` over primes allows truncation of the prime sum in `log L` at `(log p)^6` with bounded error by partial summation; apply Mertens. ∎
+
+### 9.1. A direct high-level cancellation test
+
+**Corollary (PROVED relative to L and Brun–Titchmarsh/PNT).** Take primes `X<p≤2X`, `p≡1 (4)`, set `E=X^(1/8), S=T`, and choose `V(v)=V₀((v−3/2) log X)` with `V₀` a fixed nonnegative smooth bump supported in `(−1,1)` with positive integral. Keep U fixed. The following holds for a relative density tending to one, also inside each Mordell class:
+
+    𝒟=0,     Σ_{m>⌊p^.04⌋} 𝒟_m^* = −𝔐_p(U,V) + O(p^(−.009)),
+    𝔐_p(U,V) ≫ 1/(log p log log p).
+
+Here **no low modes have been left in the remainder** for this filtration. For each `(c,q)` the kernel is already invariant under `Γ(4cq)`, and its exact principal indices in §7 divide `2cq` by the local projection identities. Their full sum is the identity on that kernel. Hence (10) gives the second assertion on every miss.
+
+Indeed at a hit `a≍X^.25` and `E/e=3/2+O(1/log X)` by `A=(p+4a²)/e`. For each such pair `a,e`, `p≡−4a²−e (4ae)` by §1, a unit class whenever a hit occurs since `4ae<p`. By Brun–Titchmarsh these possibilities cost
+
+    ≪ (X/log X) Σ_{a,e} 1/φ(4ae) ≪ X/log²X.
+
+The a sum of `1/φ(a)` is bounded and the e sum is `O(1/log X)`: expand `n/φ(n)=Σ_{d|n} μ²(d)/φ(d)` and count multiples on the indicated intervals. This proves the claimed scarcity. The window still has power-sized choices of both e and a; the logarithmic thinning was used only to make the exception statement density one. With fixed sufficiently small width h instead, the same proof costs `O(h X/log X)`, leaving a positive relative density of misses even with fixed smooth weights. ∎
+
+**Aggregate consequence, with selection after p.** Keep the logarithmically thinned V. Take *all* dyadic `X^.11≤E≤X^.13`, `X^.11≤S≤X^.24`, so (10) applies. The same proof, now with `a≍S` and `4ae≪X^.37`, bounds the relative proportion of primes hitting each band by `O(1/log X)`, uniformly. Thus at almost every such p the fraction of bands with a hit is `o(1)` by Markov. On the **remaining bands**, selected using actual emptiness, the total projected main is `≫log p/log log p` and the sum over `m>⌊p^.04⌋` is its negative up to `O(p^(−.009)log²p)`. For fixed small h instead, at least half the bands are empty on a positive relative proportion of primes, with projected main on those bands `≫_h log²p/log log p`. This shows the cost of allowing arbitrary subcollections in a uniform signed estimate; it does not estimate the sum over all bands together.
+
+**Where this leaves the one-prime problem.** A positive joint low-level term is genuinely available. Controlling the remaining principal indices **from below after adding many windows**, or bypassing them, is the missing step. Treating them as a uniformly tiny perturbation in every cell is false by §9.1. Neither a Ramanujan bound for each representation nor (10) supplies their signed sum. Undoing the projections in the present chart restores `a | (p+e)/4` with `4a²≡−p mod e` and the matching sizes: B2. I have no estimate at that last step and no ES proof.
