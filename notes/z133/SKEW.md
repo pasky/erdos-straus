@@ -2,17 +2,21 @@
 
 ## §0
 
-Result: At each sufficiently large hard prime p, with least nonresidue ℓ, there is a direct Type II lift at **shift price** `hv≪_ε min(ℓ^(1+θ+ε),p^(θ+ε))`, `θ=1/(4√exp(1))`. Relative to Dirichlet GRH one can use `hv≪ℓ log²(2ℓ)` and require 3 in the credit. More generally one can prescribe an incoming credit divisor `D≤p^(1/3−ε)` with a cost depending on its radical. These are lifts, **not** unrestricted minima or payments. In the inverse-five residual, a Type II payment keeping the exact gcd of the reversed orientation needs at least the price of the first INVERSE example (§4).
+Result: At each sufficiently large prime p in the six Mordell classes `1,121,169,289,361,529 mod 840`, with least nonresidue ℓ, there is a direct Type II lift at **shift price** `hv≪_ε min(ℓ^(1+θ+ε),p^(θ+ε))`, `θ=1/(4√exp(1))`. Relative to Dirichlet GRH one can use `hv≪ℓ log²(2ℓ)` and require 3 in the credit. More generally one can prescribe an incoming credit divisor `D≤p^(1/3−ε)` at shift price `≪ℓ min(D,rad(D) log(2D)) 2^ω(D) log²(2ℓD)` under the same GRH input. These are lifts, **not** unrestricted minima or payments. In the inverse-five residual, a Type II payment keeping the exact gcd of the reversed orientation needs at least the price of the first [INVERSE](INVERSE.md) example (pin `3616e78e8`, §4 below).
 
-Result: §§5–7 remove **all** gcd and credit requirements except `Q|x`. For a prime `Q≥47` in `5p+1=6Qm` on the residual, a Type II payment at any such direct x requires `3m≥44Q+169` (attained); there is also a divisor-size bound for composite Q. On balanced prime pairs `m=Q+L` with fixed sufficiently large gap, even Type I retention costs power sparsity. Conditional simultaneous traps have no payment of either type at **any** direct x sharing even one prime of Qm, despite a separate ★ hit. §§8–9 strengthen the traps to two actual unrestricted minima three, also excluding Q,m in **any slot** of a Type II payment and all denominators `≤p^(7/6−ε)` for either type.
+Result: §§5–7 remove **all** gcd and credit requirements except `Q|x`. For a prime `Q≥47` in `5p+1=6Qm` on the residual, a Type II payment at any such direct x requires `3m≥44Q+169` (attained); there is also a divisor-size bound for composite Q. On balanced prime pairs `m=Q+L` with fixed sufficiently large gap, even Type I retention costs power sparsity. Conditional simultaneous traps have no payment of either type at **any** x with `0<4x−p≤2p` sharing even one prime of Qm, including every possible least denominator with that property, despite a separate ★ hit. §§8–9 strengthen the traps to two actual unrestricted minima three, also excluding Q,m in **any slot** of a Type II payment and all denominators `≤p^(7/6−ε)` for either type.
 
-Label: §§1,4–5 PROVED elementary (including reciprocity), §5's sharpness example EVIDENCE via trial division. §2 PROVED rel. Burgess, Mertens, Brun–Titchmarsh (BT), effective Linnik and CRT; §3 PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; transfer not formalized), its classical smooth prime-character estimate, Mertens, Hensel, the divisor bound and CRT. §6 and §§8–9 counts PROVED rel. elementary ideal arithmetic in quadratic fields and the divisor bound. §§7–9 prime supply CONDITIONAL on quantitative Schinzel H, also Dirichlet, CRT and reciprocity.
+Label: §§1,4–5 PROVED elementary (including reciprocity), §5's sharpness example EVIDENCE via trial division. §2 PROVED rel. Burgess, the Burgess–Vinogradov least-nonresidue bound, Mertens, Brun–Titchmarsh (BT), Linnik, quadratic reciprocity and CRT (variant of [z127 LEAST §2](../z127/LEAST.md) with test primes restricted to `3 mod 4`); §3 PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; transfer not formalized), its classical smooth prime-character estimate, Mertens, Hensel, the divisor bound and CRT. §6 and §§8–9 counts PROVED rel. elementary ideal arithmetic in quadratic fields and the divisor bound. §§7–9 prime supply CONDITIONAL on quantitative Schinzel H, also Dirichlet, CRT and reciprocity.
 
-Scope: §§1–5 at prescribed p, §6 exception **count** on a polynomial locus, §7 constructed primes. No strict drop or general ES conclusion, no effectivity or priority claim.
+Scope: §§1–5 at prescribed p, §6 exception **count** on a polynomial locus, §7 constructed primes. §§8–9 impose further simultaneous conditions by power-saving deletions on §7's locus under the same conditional supply; §9 deletes at most `X^(1−3ε+o(1))` further exceptions per dyad for fixed `0<ε<1/6`. No exclusion of Type I Q/m-slots above `p^(7/6−ε)` (test (14) open). No strict drop or general ES conclusion, no effectivity or priority claim.
 
-Review: none.
+Review: Cross-lab hostile Opus, all ACCEPT-WITH-FIXES. Review fixes here, including the §5 parity correction and full six-case argument, not separately re-audited.
 
-Triage: NULL (partial lift); §§4–7 BARRIER-SCOPED (inverse-factor retention).
+* [A](../../data/z133/xreview/REVIEW_SKEW_OPUS.md) `50c03acaa` at `44baded82`: §§1–4 by hand, bounded replays of §2.2, §3 and §4's exact-gcd and B tests, not the asymptotic thresholds.
+* [B](../../data/z133/xreview/REVIEW_SKEW_OPUSB.md) `d506bd655` at `15a3fabb2`: §§5–8 and associated §0 by hand, including admissibility but not the quantitative H input. Replayed §5 examples, small cases and 867 subthreshold splits, §8.1 on six balanced instances, §§5–6 across the stated x range on two; §8.2 by hand only. Identified the two §5 proof errors corrected below.
+* [C](../../data/z133/xreview/REVIEW_SKEW_OPUSC.md) `17052d9d7` at `5664fa628`: §9 and associated §0, including the uses of §§6.1,6.3,6.4,7,8.2 (not a fresh review of §§1–8 or ideal-count uniformity). Symbolic identities, bounded (13) search and limited (14) converse replay; no trap-supply check.
+
+Triage: NULL (partial lift); §§4–9 BARRIER-SCOPED (inverse-factor retention).
 
 STATUS delta: none.
 
@@ -23,7 +27,7 @@ STATUS delta: none.
 |F3 composite controls|Primality is used in the sign and factor tests. No result for 105,4545.|
 |F4 restricted primes|No universal payment, in particular none on ★, Type A or a single field at 409,2521,3361. At 2521 the inverse-five factorization is `5p+1=6·11·191`; see §4.|
 
-**Screen.** This bypasses [z132 FORCE](../z132/FORCE.md)'s small-price obstruction for *lift existence* by letting the quotient respond to the uncredited factor and using the **whole** shift as divisor. In contrast with activation alone we solve the moving square congruence including its 2-part and enforce the height cutoff. Under Dickson a constant multiple of ℓ cannot suffice even for this relaxed task (FORCE §§1–3). Not a B2 bypass at debt one: the same choices must then satisfy an extra divisibility, not a local sign. No near-square restriction. No signed reflection, cross-shift pooling or inferred population of payments.
+**Screen.** §§5–9 concern residual prime splits, with simultaneous traps only on a constructed locus; no prediction for 8/131, 8/241 or the composite controls 105,4545. The lift construction bypasses [z132 FORCE](../z132/FORCE.md)'s small-price obstruction for *lift existence* by letting the quotient respond to the uncredited factor and using the **whole** shift as divisor. In contrast with activation alone we solve the moving square congruence including its 2-part and enforce the height cutoff. Under Dickson a constant multiple of ℓ cannot suffice even for this relaxed task (FORCE §§1–3). Not a B2 bypass at debt one: the same choices must then satisfy an extra divisibility, not a local sign. No near-square restriction. No signed reflection, cross-shift pooling or inferred population of payments.
 
 ## 1. The transfer at one p
 
@@ -86,14 +90,14 @@ suffices (take a sufficiently large absolute constant). In `φ(M)/δ` a prime `r
 
 ## 4. What moves if one keeps the reversed gcd?
 
-Use the residual of [INVERSE §1](INVERSE.md): `5p+1=6Qm`, `Q,m≡11 mod 20`, every prime of Qm equal to 1 modulo 5. Thus no divisor of `5p+1` is 4 modulo 5. The reversed orientation uses `d=6Q`. Consider **any** Type II payment of debt one at a direct level with that exact gcd, allowing every quotient h and uncredited factor v, with no slot-retention condition. Then
+Use the residual of [INVERSE §1](INVERSE.md) at `3616e78e8`: `p≡1,121,361 mod 840`, `5p+1=6Qm`, `Q,m≡11 mod 20`, every prime factor of Qm equal to 1 modulo 5. This section's algebra also works for the other three Mordell classes given the same factorization hypotheses. Thus no divisor of `5p+1` is 4 modulo 5. The reversed orientation uses `d=6Q`. Consider **any** Type II payment of debt one at a direct level with that exact gcd, allowing every quotient h and uncredited factor v, with no slot-retention condition. Then
 
     k=(6Q a+1)/5,       a≡9 mod 20,      1≤a<m,
     v=hk−6Q,            v | (m+a)/20.                                (4)
 
 Indeed `6Q|x`, so `5k−1=20x−(5p+1)` is a positive multiple `6Qa`, and `(m+a)/20=x/(6Q)` is integral. Conversely (4) with `v,h>0` gives (1) at `G=(m+a)/(20v)` and debt one. The bound `a<m` is equivalent here to `k<p` since `6Q(m−a)>2`. Its credit contains 3.
 
-Thus `hv≥v≥(24Q+1)/5`, with equality only at `h=1,a=9`: precisely the first divisor test of INVERSE. In particular `m+9≥96Q+4` is necessary, since `(m+a)/20≥(6Qa+1)/5−6Q` and `a≥9`. More generally, if any factor `B|5p+1` divides the new gcd d then `B|h−5v` by `d|hp+v`; at debt one this difference cannot be zero. Otherwise `d=v(5k−1)`, giving `5p+1=(20Gv²−1)(5k−1)` with a forbidden divisor. Thus `max(h,5v)≥B`. If instead `B|v`, then `B|h−5d y²`, and equality to zero forces `y=1` since `(h,y)=1`, then `v=d(5k−1)` and the same contradiction with d in place of v. In particular for `v=ℓ|5p+1` and `h<ℓ`, a whole-shift lift with `d=1` has `5y²≥ℓ+h`. This explains why short-price square roots need not be short enough to pay the old three.
+Thus `hv≥v≥(24Q+1)/5`, with equality only at `h=1,a=9`: precisely the first divisor test of INVERSE. In particular `m+9≥96Q+4` is necessary, since `(m+a)/20≥(6Qa+1)/5−6Q` and `a≥9`. More generally take `B>1` dividing `5p+1`. If `B|d` then `B|h−5v` by `d|hp+v`; at debt one this difference cannot be zero. Otherwise `d=v(5k−1)`, giving `5p+1=(20Gv²−1)(5k−1)` with a forbidden divisor. Thus `max(h,5v)≥B` **at debt one**. If instead `B|v`, then `B|h−5d y²`, and equality to zero forces `y=1` since `(h,y)=1`, then `v=d(5k−1)` and the same contradiction with d in place of v. Hence `max(h,5d y²)≥B` **at every debt**. In particular for `v=ℓ|5p+1` and `h<ℓ`, a whole-shift lift with `d=1` has `y≥√((ℓ+h)/5)` while payment in (1) requires `y²|G`.
 
 At `2521`, `Q=11,m=191` have `m+9=200<1060=96Q+4`, so even with variable h this exact-gcd form fails. This is not a veto on the `3a,b` test of INVERSE or on arbitrary changes of gcd. ∎
 
@@ -127,7 +131,7 @@ Here i is integral, and nonzero by the same forbidden divisor. If `i<0`, then `h
 
 For `i>0`, `ui≥4(n−4)/5`: by concavity of `i(nh−i)/5` one need only test `nh−5` and the lower endpoints `4,3,2,1` for `h=1,2,3,≥4`, since `i≡−h mod 5`. This proves (7) strictly at `n≥34` by (8), and at `n=14` the same conclusion follows if `Fui≥24` since `Q≥47`.
 
-It remains to consider `n=14, Fui<24`. From (8) and odd Q we have `B≡u mod 2`, so `Fu` is even since `T=FuB` is even. For `i≥5` one has `ui≥14h−5` by concavity. Thus `h=1,u=1,i=9,F=2`; but this gives `m=12Q−1` and `5p=(12Q+1)(6Q−1)`, impossible at a prime p. For `i=1,2,3,4` we must have `h=5−i` (the next admissible h already gives `ui≥25`). Directly from (8) the four respective u are `11,8,5,2`. The cases are:
+It remains to consider `n=14, Fui<24`. From (8) and odd Q we have `B≡u+h mod 2`. Thus **for even h** we have `Fu` even, since `T=FuB` is even. For `i≥5` concavity gives `ui≥14h−5` on `5≤i≤14h−5`, so `h≤2`. The only admissible triples `(h,i,u)` with `ui<24` here are `(2,23,1)` and `(1,9,1)`. The former forces `F=1`, contradicting parity of Fu. In the latter case `F=1` would give `6m=36Q−10`, impossible modulo 3; `F=2` gives `m=12Q−1` and `5p=(12Q+1)(6Q−1)`, impossible at a prime p. For `i=1,2,3,4` we must have `h=5−i` (the next admissible h already gives `ui≥25`). Directly from (8) the four respective u are `11,8,5,2`. The cases are:
 
 * `i=1` gives `F=2` and equality in (7).
 * `i=2` gives `F=1`, `3m=32Q+41`, `5p=64Q²+82Q−1`. Substitution `Q=1+5t` gives `p≡4 (5)`.
@@ -276,13 +280,13 @@ This proves the exclusion for Q after the indicated deletion, and likewise for m
 
 Fix `0<ε<1/6`. On the **same traps**, after deleting a further `O_ε(X^(1−3ε+o(1)))` exceptions per dyad, no denominator of **either** type up to `p^(7/6−ε)` contains Q or m. We give the additional count and the exact remaining large-slot test. Unlike a count over an ambient distribution of primes, this is a deletion on the polynomial family of §7 itself. It still requires that section's quantitative H supply.
 
-By symmetry it suffices to treat a denominator x divisible by Q with `2p<k=4x−p`, `x≤p^(7/6−ε)`. It cannot contain p since `pQ≫p^(3/2)`. Thus `(k,px)=1`, and the same two-unit test of §6 applies. We need only handle I. Put `Y=X^(1/3−2ε)` for the remainder of this section. We have `X≪n≪XY`, `T≍n` in (5) with no former upper bound on n. Section 6.1 and (9) are unchanged; in particular `n<k`. Outside cancellation we have `iw≪n/X≪Y`. Fixing both i,w costs `X^o(1)` solutions per pair by §6.3, hence at most `Y X^o(1)` overall.
+Sections 6–7 already treat `0<k≤2p`. By symmetry it suffices to treat a denominator x divisible by Q with `2p<k=4x−p`, `x≤p^(7/6−ε)`. It cannot contain p since `pQ≫p^(3/2)`. Thus `(k,px)=1`, and the same two-unit test of §6 applies. We need only handle I: in II one would have `k≤A+B≤AB+1≤x+1` in the notation of §5, impossible here. Put `Y=X^(1/3−2ε)` for the remainder of this section. We have `X≪n≪XY`, `T≍n` in (5) with no former upper bound on n. Section 6.1 and (9) are unchanged; in particular `n<k`. Outside cancellation we have `iw≪n/X≪Y`. Fixing both i,w costs `X^o(1)` solutions per pair by §6.3, hence at most `Y X^o(1)` overall.
 
 In cancellation we have `i≪n/X≪Y`. As in §6.4, `r=iQ−5n>0` (now use `i≪n/X`), `r≡2 mod 4`, `rw≪n≪XY`. There are `O(Y√(XY))=O(X^(1−3ε))` choices for i and the smaller of r,w. For fixed i,w again use §6.3; for fixed i,r the only possible obstruction to the §6.4 divisor count is
 
     6r(r+iL)=i(30+i).                                                (13)
 
-**Unit check.** Put `D=9L²+6`, positive nonsquare, `z=6r+3Li`. Then (13) yields
+**Unit check.** The letters D and s (discriminant parameter and exponent), and a,b in the unit calculation, are local to this paragraph; they are unrelated to the earlier credit and conic variables or the split in (14). Put `D=9L²+6`, positive nonsquare, `z=6r+3Li`. Then (13) yields
 
     z²=D i²+180i,    U=D i+90,    U²−D z²=90².
 
