@@ -10,7 +10,9 @@ Result (§6): Outside at most `P T^{o(1)}(T^{−1/6}/log P+(log P)/T)` primes pe
 
 Result (§7): For every large S and suitable `G,s` primes of order S, the same no-slot transfer at `K=2s+9G` from minimum `6G` coexists with `H_ES>S^2.01` in all seven charts at infinitely many hard primes. No improvement as a function of p.
 
-Label: §7 PROVED relative to §4, the Elsholtz–Tao chart and unit-square inputs as in [z78 WILD_ES](../z78/WILD_ES.md) §6 and [z111 BLIND](../z111/BLIND.md) §2, CRT, Dirichlet, fixed-AP PNT, elementary divisor and root counts; §6 PROVED relative to Brun–Titchmarsh, PNT, the divisor bound and the elementary totient bound;  §4 PROVED elementary relative to [HINGE](../z132/HINGE.md) §2; §5 PROVED relative also to CRT, Dirichlet, PNT in fixed progressions, Brun–Titchmarsh and the elementary squarefree sieve. §2 PROVED elementary; §3 PROVED relative to van der Corput differencing, the second derivative test and Erdős–Turán. The application to real unpaid minima uses [HUB](../z132/HUB.md) §1 or [COSINE](../z131/COSINE.md) §1 with their §0 inputs, including Dirichlet GRH and for COSINE Hughes v1 internals as adapted, unrefereed. No independent review of those inputs here.
+Result (§8): For `(h,v)>1` the only alternative to §4 uses the same reduced shift; at old shift price `≍T` this costs at most `(P/log P) T^{−1/4+o(1)}` primes per dyad regardless of ★.
+
+Label: §7 PROVED relative to §4, the Elsholtz–Tao chart and unit-square inputs as in [z78 WILD_ES](../z78/WILD_ES.md) §6 and [z111 BLIND](../z111/BLIND.md) §2, CRT, Dirichlet, fixed-AP PNT, elementary divisor and root counts; §§6,8 PROVED relative to Brun–Titchmarsh, PNT, the divisor and totient bounds, §8 also CRT, elementary root counting, Dirichlet and HINGE §2 for its example; §4 PROVED elementary relative to [HINGE](../z132/HINGE.md) §2; §5 PROVED relative also to CRT, Dirichlet, PNT in fixed progressions, Brun–Titchmarsh and the elementary squarefree sieve. §2 PROVED elementary; §3 PROVED relative to van der Corput differencing, the second derivative test and Erdős–Turán. The application to real unpaid minima uses [HUB](../z132/HUB.md) §1 or [COSINE](../z131/COSINE.md) §1 with their §0 inputs, including Dirichlet GRH and for COSINE Hughes v1 internals as adapted, unrefereed. No independent review of those inputs here.
 
 Scope (§§1–3): Reusing a large divisor on a **p-slot label**, not arbitrary changes of level, gcd of the denominators themselves, or two payments using disjoint labels. No requirement of coverage, nesting, minimization or small outgoing shift price. The exceptional set need not be empty; the result does not exclude dedicated choices within it, other intersections, or Type I. No ES conclusion.
 
@@ -22,12 +24,12 @@ STATUS delta: none.
 
 |Screen|Where|
 |---|---|
-|F1 odd squares|No positivity argument. The actual supply needs a prime `3 mod 4` split for `−p`, impossible at an odd unit square.|
+|F1 odd squares|In §§1–3 no positivity argument. The actual supply needs a prime `3 mod 4` split for `−p`, impossible at an odd unit square.|
 |F2 numerator eight|The label is `4FHD−1`, with four used also in the parity exclusions. Nothing inferred for `8/131,8/241`.|
 |F3 composites|Primality in passing from direct lifts to the factorizations; no assertion of supply at 4545.|
 |F4 restricted|An exclusion for one reuse mechanism, no restricted success predicted at 409,2521,3361.|
 
-All sampling and deletions in §§1–3 fix p, also near squares. The surviving exact branch has an actual divisor test, not just a reciprocity sign. No lower bound for that tied test is supplied. For §§4–5, F1: the progressions use `p≡−9G mod s`, where `(−9G/s)=−1` by the choices and reciprocity. F2: the old square is exactly `4GA` and direct levels use numerator four. F3: primality and the prescribed progressions are essential. F4: the positive examples prescribe a Type II payment, not a universal line at the control primes. The same scopes hold for §7, where at least one of the s,G digits must be nonsquare: `(−9G/s)(−2s/G)=−1` by the chosen prime classes. §6 is an upper bound only.
+All sampling and deletions in §§1–3 fix p, also near squares. The surviving exact branch has an actual divisor test, not just a reciprocity sign. No lower bound for that tied test is supplied. For §§4–5, F1: the progressions use `p≡−9G mod s`, where `(−9G/s)=−1` by the choices and reciprocity. F2: the old square is exactly `4GA` and direct levels use numerator four. F3: primality and the prescribed progressions are essential. F4: the positive examples prescribe a Type II payment, not a universal line at the control primes. The same scopes hold for §7, where at least one of the s,G digits must be nonsquare: `(−9G/s)(−2s/G)=−1` by the chosen prime classes. §6 and §8 give upper bounds only; §8’s example supplies a separate ★ in a prime progression.
 
 ## 1. Which orientation is new?
 
@@ -266,3 +268,54 @@ Now check the table:
 * **II3.** Both in `4ad` would give `K≡e mod sG` and both in e would give `K≡4a²d mod sG`, both impossible by size. For the split use the preceding notation with `r|ad,l|e`. Again `e=μl`. If `a=a₀r`, then `l|4a₀²rd−λ` gives a nonzero dividend at fixed r. If `d=d₀r`, then `l|4a²d₀−λ` is impossible since `λ=2` or 9.
 
 The counts are `≤S^{1+.52+.01+o(1)}` pairs in total. Thus for almost every pair there is a choice of residue digits with no hits: the expected one-prime incidences tend to zero and the two-prime pairs were removed absolutely. Fix those digits. Take a fresh prime `q>T` with `q≡3 mod K`, imposing `p≡−K mod q` as in §5. CRT and Dirichlet yield infinitely many p. We have `16·3·G·s·q|p+K`, and the same (9) gives the transfer, since `A<W`, `T` is fixed before p grows and all §4 size conditions eventually hold. Finally, ★ with both variables `≤S^1.004` would trigger II1 at period `≤4S^2.008<T`; a Type II payment in (2) has `r=4F H D−1` and `p≡−4FD² mod r` by `r V=H p+D`, hence triggers II2 at period r if r is small. ∎
+
+## 8. The nonprimitive alternative is also sparse
+
+There is one way out of the proof of (8) if the old `(h,v)=1` is dropped. It gives a short, paid Type II label. In particular it cannot systematically supply the complementary branch to §6 at power-growing **old shift price** either, irrespective of whether ★ holds. The payment's K need not be small in this alternative.
+
+**Theorem.** Suppose instead `g=(h,v)>1`, with `hv,y≤p^.06` and all the other requirements of §4. In a dyad `P<p≤2P` at `T≤hv<2T` there are at most
+
+    (P/log P) T^{−1/4+o(1)}                                         (17)
+
+such primes. The arithmetic and count only require that the new credit be a multiple of the old one; the count does not exploit `y|FD`.
+
+**Algebra.** The proof of §4, with its size parameter `p^.06`, requires `Hv=hV` here: otherwise the same argument forces `h=1`. Since `(h,y)=1`, `g|d` in (1). Put
+
+    h=g a,    v=g b,    d=g d₀,    M=ab,    H=t a,   V=t b,
+    FD=Cw,    j=t w,    W=j b,    g/2<j<2g,   j≠g.
+
+The integer t exists by `(a,b)=1`. Now (10) gives
+
+    D=t d₀ L,   L=y²+4GgM(j−g)>0,    t L|Gg w,    (L,g)=1.
+
+Thus `L|G j`, excluding `j>g` since then `L>4Gg M`. Consequently the **other** paid p-slot label satisfies
+
+    m=4Gg²M−y²=4Gg M j−L,        m d₀=a p+b,
+    4F H V−1=m/L≡−1 mod 4M,      m<g y².                          (18)
+
+Indeed `F=Ggw/(tL)`; the last bound uses `y²−L=4Gg M(g−j)`. This is a label on the same reduced shift `ap+b`, not generally a short ★. Also `m≍GT` since `L≤Gj` and `j>g/2`. By (18), `m<g p^.12≪P^.15`, so fixed data for `m,a,b` cost `≪(P/log P)(GT)^{o(1)}/(GT)` primes by Brun–Titchmarsh: the class modulo m is reduced by the displayed equation and `(a,b)=1`, `p>m` (incompatible classes can simply be dropped).
+
+**Counting the data.** Write
+
+    r=(G,L)=(G,y²),    G=r E,     L=r l,    y=r z,   l|j.
+
+Here r is squarefree: a prime square dividing r would allow exactly the debt reduction used in §4. Then
+
+    r z²=l+4E g M(g−j),     z≪√(ET/r),     g² M≍T.                     (19)
+
+We count `g,M,j,r,E,l,z` with weight `(GT)^{o(1)}/G`, including divisor costs for `a,b` with product M. No multiplicity from t is needed, since (18) determines the tested progression without it.
+
+* For `l≤(GT)^{1/4}`, fix r and take a dyad `E≍U` starting at 1. Given `l≪(rUT)^{1/4}` and `z≪√(UT/r)`, factor the **positive** integer `(r z²−l)/4` in (19) as `E g M(g−j)` at cost `(rUT)^{o(1)}`. The weight sum for this r and dyad is therefore
+
+      ≪ T^{3/4} r^{−5/4} U^{−1/4} (rUT)^{o(1)}.
+
+  Even with these divisor losses the sum over r and dyads U is `≪T^{3/4+o(1)}`: bound each subpower by a sufficiently small fixed power, then take that power to zero. This also covers G very large compared with T.
+* Otherwise `G≪T` since `l|j<g≪√T`. Write `j=u l`; then `u≤g T^{−1/4}` and
+
+      r z² ≡ 4E g² M mod Λ,          Λ=4E g M u−1 ≫ E√T.
+
+  With `r,E,g,M,u` fixed, the right side is a unit. Thus r must be a unit as well, and there are at most `2^{ω(Λ)}` root classes, each containing boundedly many z by (19). Each z determines l. All parameters are polynomially bounded in T here. The `g,M,u` count is `≪∑_{g≪√T}(T/g²)g T^{−1/4}≪T^{3/4} log(2T)`. Summing the `1/(rE)` weight costs only logarithms.
+
+The two estimates and the progression bound give (17). ∎
+
+**Example where the branch is real.** Take arbitrarily large primes `p=239d₀−10≡1 mod 840` with `11|d₀`, possible by Dirichlet and CRT. Use `G=1,h=3,v=30,d=3d₀,y=11`, `k=121d₀+10`, `x=90d₀`. Here `g=3,a=1,b=10`, and `t=1,w=j=2,L=1` give `F=6,H=1,V=10,D=d₀`, `K=d₀+10`. The credit `6d₀` covers both `3d₀` and 11. The old minimum is 11, **not** with a unique minimizing lift: the same denominators have `G′=9,h′=1,v′=10,d′=d₀,y′=11`. Apply the proof of HINGE §2 at these latter data: in the large-V case `11²|9` is impossible; in the large-gcd case `11²|9z²` still gives `11|z` for the competing debt. These are the only squarefreeness uses before uniqueness, and its size and coprimality hypotheses otherwise hold for large p. The payment does not retain the **larger** old credit `9d₀`. It is itself a classical ★ at the large K, consistent with (18).
