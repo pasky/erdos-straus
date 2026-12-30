@@ -4,13 +4,15 @@
 
 Result: At each sufficiently large hard prime, for `K=p^a`, `.4≤a≤.5`, one can select `K p^{-o(1)}` direct levels `k∈(K,2K]` with an actual prime `r|x=(p+k)/4`, `r>k p^δ`, dividing the coefficient of **every** Type I lift and of **no** Type II lift, both types present. All integral exits at this x are exactly two classes on the **same residual support** `Div((x/r)²)` (§1). Even `x/r<k p^{-δ}` is possible with `k<√p`. The classes themselves are not forced.
 
-Label: PROVED relative to Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the GRH prime-character estimate, Mertens, the classical semilinear sieve with signed Rosser remainder specified in §3, Vaaler, Vaughan's identity, van der Corput differencing and second-derivative test, reciprocity, CRT and Hensel. No GLN result is assumed.
+Result (§5): For `a=.5−δ` almost all the **selected levels at that p** have neither class hit. In fact no new direct level retaining r, hence none retaining any of the old I coefficients, has debt `≤p^δ` in either type. Even the growing signed boxes and additional rational multipliers in §5 cannot pay.
+
+Label: PROVED relative to Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the GRH prime-character estimate, Mertens, the classical semilinear sieve with signed Rosser remainder specified in §3, Vaaler, Vaughan's identity, van der Corput differencing and second-derivative test, reciprocity, CRT and Hensel. §5's deletion uses only elementary counting and the divisor bound. No GLN result is assumed.
 
 Scope: A one-prime orientation and reduction, **not** a payment, debt-one result, proof of ES or lower bound for either type's count of integral solutions. The forced side is I, not both sides as in [z132 SEAM](../z132/SEAM.md) at the smaller `√k` threshold. No assertion that the unrestricted minimum at k is Type I. No effective onset or priority claim. The exponents are numerically vacuous.
 
 Review: none.
 
-Triage: NULL (partial payment test at one p).
+Triage: BARRIER-SCOPED (retaining the large compulsory prime).
 
 STATUS delta: none.
 
@@ -106,3 +108,28 @@ Now in II choose a divisor g of B making `−pg` a square at all prime divisors 
 ## 4. Spectral comparison and scope
 
 [POINTWISE_SPECTRAL](../../POINTWISE_SPECTRAL.md) §§3–5 gives width of order `1/p` already in its first tube. Increasing the width by a factor H averages over offsets of order H in the *input*, not the free character. In [TTL](../../EXCEPTIONAL_TYPEI_LOGLOG.md) §§5–6 the even characters modulo a sieve modulus Q are combined at level `4dQ²`; even deleting the exceptional spectrum leaves the separated-packet and box costs, e.g. the factor `Q (#Λ)^{1/2} (A√d)^{1/2}` in its displayed bound. The variable there called `cB−A` ranges through integers; the congruence in TTL is not a prescription of its exact value. [HN](../../paper/es-typei-heegner-note.tex) §§6,9 and [z132 GLN](../z132/GLN.md) §§1–3 do not give a one-point extraction here. Instead §2 averages over auxiliary divisors before choosing the free level k, not over p. It treats an ordinary interval discrepancy at a fixed p with phases `R/d`, not a modular hyperbola restricted by the height of a second coordinate. The thick target (2) retains many candidates but counts **no** solutions by itself. After the character split, a new bound placing an actual divisor in either class (3) at one of these k would still be needed. No such bound follows here from uniform temperedness.
+
+## 5. The forced side can block the last move
+
+Take `a=.5−δ` in §§1–3. The following holds after deleting `o(K/(Bq L²))` of the selected k at each p. Write `E=⌊L^{δ/20}⌋`. For **every** integer `p/4<x′≤p^{1+δ/4}` with `r|x′`, put `k′=4x′−p`. Then there is no congruence
+
+    ∏_{l|p x′} l^{j_l} ≡ −A/C mod k′,
+    |j_l|≤ E v_l(p x′),    A,C positive integers, AC≤p^δ, (C,k′)=1,      (7)
+
+where l runs over primes. Also, at every direct `x′` divisible by r, **every** lift in either type has debt `>p^δ`. In particular none of these `x′`, even the slightly larger ones of (7), can occur in an integral solution. This is not a claim about still larger denominators containing r. No product of letters from different x's is tested.
+
+**Proof.** Write `x′=r s′`. As `r≥p^{.5+3δ}`,
+
+    s′≤p^{.5−11δ/4},    (r,s′)=1,   p∤x′,   (k′,px′)=1.
+
+Replace r by `p/(4s′)` modulo k′ in (7). For fixed `s′,A,C` and all the digits this requires k′ to divide the numerator of a **strictly positive** rational (add `A/C` to the product after substitution) of numerator at most `p^{O(E)}`. Now k′ determines x′ and hence r; that prime determined the original k. The number of digits lists is `≤p^{δ/20+o(1)}` since it is at most `(2E+1)^{ω(s′)+2} τ(s′)`, and `ω(s′)≤(1+o(1))L/log L` by the factorial bound. There are `O(p^δ L)` choices of A,C.
+
+An integer `N≤p^{O(E)}` has at most `p^{δ/5+o(1)}` divisors up to `4p^{1+δ/4}`: use Rankin at `σ=δ/8`, giving
+
+    (4p^{1+δ/4})^σ ∏_{l|N}(1−l^{-σ})^{-1}.
+
+The log of the product is `O_σ(1+ω(N)^{1−σ})=o(L)` by summing even over the first `O(E L)` integers starting at two. Thus the total deletions for (7) are at most `p^{.5−3δ/2+o(1)}`, negligible as claimed. This extends the omitted-digit argument of [z108 POWER](../z108/POWER.md) §7 to a forced **individual** prime and to all realignments retaining it in the stated range. The use of large but arbitrary k′ divisors here does not require the roughness used for the selected k.
+
+Apply (7) also in the separate range `A=h², C=1, 1≤h≤p^δ` (same number of choices up to logs and same height, hence same deletion estimate). Any lift there with debt h would give `v/(α d)≡−h² mod k′` by (1) with x′ in place of x, within the signed box even at `E=1`. For an integral completion, the §1 two-unit split uses only `p∤x′` and `(k′,px′)=1`, so gives (7) at `A=C=1`. This proves both exclusions. ∎
+
+Thus on these k the switch from II to I can always be made locally but **every possible I credit contains the same factor blocking cheap terminal retention**. The conclusion persists if a sequence of steps keeps r in the credit throughout. It says nothing against releasing r before the last move, or about I lifts at arbitrary other levels.
