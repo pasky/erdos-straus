@@ -8,7 +8,7 @@ Label: CONDITIONAL on [z132 SMOOTH](../z132/SMOOTH.md) §1 (Q), or alternatively
 
 Separate result (§§5–7): A single signed collision budget for longer multipliers would sustain `Θ(log p)` strict drops from scale `p^.05` to `p^ε` for any fixed `0<ε<.05`, without another sign test at an arriving state. The cuts cost additively. Label: CONDITIONAL on (W),(F) below, **both open**. The deductions use only [z131 HARMONIC](../z131/HARMONIC.md) §2, CHARGE §3, elementary counting, Mertens, Stirling and Dirichlet GRH; no signed determinant stack for this result. The sender fixed-label fixed-correction bound and the receiver triple bound are PROVED without (W),(F) (§6); the receiver same-correction second moment additionally uses (W), not (F). No implication from (Q) or TAIL (10) is claimed.
 
-Extension (§8): By changing the quotas, the multiplier family and both open tests, the telescoping conclusion would reach `(log p)^1000` up to a bounded factor. The signed test now uses only pairs at **different giant primes**. Label: CONDITIONAL on (W′),(F′) and, for the mass and common-prime estimates, the indicated inputs (Dirichlet GRH, Mertens, Stirling and elementary counting); no p-average or signed determinant. In particular (W′) reaches a much more severe discriminant regime than (Q). No implication between the two pairs of open tests claimed.
+Extension (§8): By changing the quotas, the multiplier family and both open tests, the telescoping conclusion would reach `(log p)^1000` up to a bounded factor, or any fixed exponent `>4` with the tests continued that far. The signed pair test now uses only **different giant primes**. Label: CONDITIONAL on (W′),(F′), or just (E),(F′) via §8.5, and the indicated inputs (Dirichlet GRH, Mertens, Stirling, Brun–Titchmarsh and elementary counting); no p-average or signed determinant. In particular (W′) reaches a much more severe discriminant regime than (Q). No implication between the two pairs of open tests claimed.
 
 Scope: At each sufficiently large **prescribed** prime in the six Mordell classes. Minima over both types, all lifts and all credits at the indicated direct levels only. Not a minimum over levels, not a transfer from an arbitrary state, not density of paid levels, not debt one, not ES. No effective onset. In particular positive useful r alone requires enormous w.
 
@@ -336,7 +336,7 @@ Restoring the subset count and including identical edges, the weight at common b
 
     M_i T^{(2−1.2)log 2+o(1)}.                                       (20)
 
-No GRH input at a product depending on the arriving history has been used. In both (19),(20) the normalized weights lose at most powers of W when compared to counting edges first.
+No GRH input at a product depending on the arriving history has been used. In both (19),(20) the edge weights and the comparison of unweighted counts to `M_i` cost at most powers of W.
 
 ### 8.4. Telescoping and limits
 
@@ -353,4 +353,33 @@ The path and cut proof of §7 now applies verbatim. This proves the theorem. ∎
 
 For scale, even the discarded equal-q mixed pairs are rare. If z receives via `g,t` and sends via `s′` with the same q, then `q|1+64pgt²(s′)²` by (14). At fixed multiplier and P data on both edges there are `O(L/T)` such q, each determining the entering b, hence at most one z by `4zs′−1=P′q` and at most two final roots (q exceeds the interval length). The choices of multiplier and P data cost `Y^{o(1)}` in total, so this gives `≤Y^{.001+o(1)}` mixed pairs before normalization using `Y≥L^{1000}`. This does not treat the distinct-giant term.
 
-The two new tests fix p throughout. They are **not proved** here. Already (W′) with `k₁=d=1` asks for a distribution of lifted roots far beyond the translated-grid range, and (F′) requires control of a signed difference, not just separate upper bounds of the expected order for pair counts. These inputs are proposed to isolate the missing terms for a sustained transfer, not as standard conjectures. Neither the tied exit at a small debt nor a lower bound for paid levels follows.
+### 8.5. Only one signed linear test of root positions before (F′)
+
+In fact (W′) can be replaced by one *pooled* lower estimate per scale, with no test of a c-prime apart from the necessary gcd condition in (14). Use the actual P,g,t,h,q of §8.1 before seeing c, so q lies in the `k₁=1` class and `b=(Pq+1)/(4s)`. Define
+
+    C = #{g′|s of the specified form with every prime of P split for −p g′}
+        + #{h′∈ℕ : h/2<h′≤2h, h′|b h},
+    R_q = #{Y/4<c≤Y/2 : (c,t)=1, Pq|c²+4pgt²},
+    μ_q = Y 2^J (1+(−pg/q)) φ(t)/(4P q t).
+
+The symbol at q is Legendre; `μ_q` is the continuous count (length times exact density by CRT), not an asymptotic at a given q. All sums here are over these tags including q at fixed Y. It suffices to have
+
+    ∑ a(b) (1−C/T^.60) (R_q−μ_q) ≥ −(1−T^−.01) ∑ a(b) μ_q.          (E)
+
+This test permits the loss of almost all of the continuous comparison, but penalizes realizations with numerous candidate companions **before** checking any of those companions' roots.
+
+Indeed, without any root-location estimate,
+
+    M₀′=∑ a(b) μ_q=Y T^{D+o(1)},      ∑ a(b) C μ_q≤M₀′ T^{.8 log 2+o(1)}.
+
+For fixed `g,t,h,P` the sum of `μ_q` on the `k₁=1` progression is `≍Y λ(P)/(T φ(4s))` by Dirichlet GRH and Mertens: `φ(t)/t∼1`, `log Q∼T`, and the `−pg` twist is ramified at p after projection. The dyadic log-weighted error `O(√Q log²(p Q Z^{10}))` is negligible compared with `Q/φ(4s)` by `Q≥Y≥L^{1000}`, `s=Y^{o(1)}`. The upper bound with additional `k₁|b` uses just Brun–Titchmarsh when compatible, as `4s k₁=Y^{o(1)}`. These comparisons give exactly the harmonic sums of §§8.2–3: the h′ term costs `≤T^{.5 log 2+o(1)}` relatively by the companion calculation (also `2h≤Z` eventually), the g′ term `≤T^{.8 log 2+o(1)}` by both split tests including the identical choice. This proves the displays; it also shows by the same upper arguments with `R_q` in place of `μ_q` that (W′) would imply (E), using `M_i/M₀′≥T^{-o(1)}` from (18).
+
+Consequently (E) yields
+
+    M_i − T^−.60 ∑ a(b) C R_q ≥ ½ T^−.01 M₀′.
+
+In particular `M_i≥Y T^{D−.01−o(1)}` and the total weight of same-q pairs on either side is at most `2 M_i T^.60`: for each base edge the number of possible companions is bounded by the appropriate term of C, by the uniqueness proofs in §8.3, and their weights are at most 2. Thus the missing positive terms times `Y_i` in §8.4 are `≤(T_i^*)^{−D+.61+o(1)}≤(T_i^*)^−2.06`, still summable with the factor `(T_i^*)^1.05`. This proves the same conclusion under (E),(F′). Neither estimate requires a joint positional bound for two roots at one giant.
+
+**Onset in the auxiliary variable.** In §8 any fixed `α>4` may replace 1000, requiring the corresponding open tests through the changed m. The q-sum comparison just used still has relative error `≪L² Y^{−1/2+o(1)}=o(1)` uniformly. The optional discarded mixed-pair count becomes `Y^{1/α+o(1)}`, and the minimum local logarithm remains `≫log L`; nothing else in the estimates depends on 1000. This is not a uniform assertion as α approaches 4.
+
+The new tests fix p throughout. They are **not proved** here. Already (W′) with `k₁=d=1` asks for a distribution of lifted roots far beyond the translated-grid range, and (F′) requires control of a signed difference, not just separate upper bounds of the expected order for pair counts. These inputs are proposed to isolate the missing terms for a sustained transfer, not as standard conjectures. Neither the tied exit at a small debt nor a lower bound for paid levels follows.
