@@ -4,11 +4,11 @@
 
 Result: Two large parts of shifted integers can enter the **whole denominator lcm** of a payment only at one of the explicit joins in §2. Distinct shifts with a common prime in their reduced numerators forbid all these joins. In particular two distinct same-debt HUB shifts `p+dᵢc²` cannot both keep their uncredited factors anywhere across an ES triple, even allowing a power-sized loss, either type, no credit constraint and no retained slot.
 
-Label: PROVED elementary, §4's examples also relative to CRT, Dirichlet and [CHARGE](../z129/CHARGE.md) §3. The application in §3 is pointwise given the displayed sizes; the optional supply of *unpaid* pairs is relative to [PAIR](../z133/PAIR.md) §5 and its §0 inputs (including Dirichlet GRH and Hughes as adapted, unrefereed). No distribution theorem for payments.
+Label: PROVED elementary with the restricted exponent ranges in §2. The application in §3 is pointwise given the displayed sizes. [PAIR](../z133/PAIR.md) §5 is cited for comparison only, not for simultaneous supply of distinct shifts. No distribution theorem for payments.
 
-Scope: Prescribed sufficiently large primes `1 mod 4`. The bound is on the part of a **product** carried into an lcm, not a ban on all uses of two factorizations. A Type I payment can actually join different coprime debts (§4); there p is selected last. No mechanism forcing such a pair at given p. No ES conclusion, effective onset or priority claim.
+Scope: Prescribed sufficiently large primes `1 mod 4`. The bound is on the part of a **product** carried into an lcm, not a ban on all uses of two factorizations. No mechanism forcing an allowed join at given p. The inverse-through-two-shifts test differs from retaining one shift in [COMPANION](COMPANION.md). No ES conclusion, effective onset or priority claim.
 
-Review: none
+Review: Interrupted draft `a8b8e583f` received [Opus A](../../data/z134/xreview/REVIEW_STITCH_OPUS.md) `35c92c42c`, **HOLD**: Type II accepted with a clarification, Type I omitted the `{q,1/L}` branch and did not justify `K=0`; advertised application and examples not in that draft. Director revision restores the missing branch, narrows the unconditional ranges, supplies the b-divisibility argument and §3, and drops the unfinished examples. See §2 for A’s counterexample.
 
 Triage: BARRIER-SCOPED (cofactor recycling; compare [CROSS](../z133/CROSS.md) §2 and [RELABEL](../z133/RELABEL.md) §§1–3).
 
@@ -17,7 +17,7 @@ STATUS delta: none
 |Screen|Check|
 |---|---|
 |F1 odd squares|At an accepted Type I direct level q the sign `(F/p)=−1` is necessary (§1). The upper bound is not a positivity argument.|
-|F2 numerator eight|The joins use `4X=p+q`, and §4 takes `4F=st` without requiring `8F=st`. No inference at 131 or 241 for numerator eight.|
+|F2 numerator eight|The joins use `4X=p+q` and `4F b²=st` in one case, not an extra factor of two. No inference at 131 or 241 for numerator eight.|
 |F3 composites|Primality in the split and unit tests. No assertion for 4545.|
 |F4 restricted|Neither type, ★, López nor any field is presumed universal, including at 409, 2521 or 3361.|
 
@@ -38,11 +38,11 @@ These are the three denominators by substitution. With z=1 the two rows exhaust 
 
 Write `M=Xj`. The lcm of all the denominators at payment divides `pM`, also true of the *numerators* of the three denominators reduced as rationals at general z. We allow all of M. No credit requirement or prescription of old slots is involved.
 
-Take two shifts `s=B₁/A₁`, `t=B₂/A₂` in lowest terms, `s≠t`, and put
+Take two **positive** shifts `s=B₁/A₁`, `t=B₂/A₂` in lowest terms, `s≠t`, and put
 
     P=(A₁p+B₁)(A₂p+B₂)=D p²+S p+R,      H=(P,M),    C=P/H.         (2)
 
-Thus `D=A₁A₂`, `S/D=s+t`, `R/D=st`. In our ranges `p∤P`. If `Vᵢ|(Aᵢp+Bᵢ)` then the **lcm** of the parts of `V₁,V₂` present in the new denominator lcm divides H. If the parts must be available with their joint multiplicities, their product divides H instead. We study large H, not large pairwise overlaps with any preassigned slot.
+Thus `D=A₁A₂`, `S/D=s+t`, `R/D=st`. In our ranges `p∤P`. If `Vᵢ|(Aᵢp+Bᵢ)` then the **lcm** of the parts of `V₁,V₂` present in the new denominator lcm divides H. If `V₁V₂|M` is required, then `V₁V₂|H`. We study large H, not large pairwise overlaps with any preassigned slot.
 
 ## 2. A two-shift test at one p
 
@@ -51,21 +51,21 @@ Suppose `Aᵢ=p^o(1)`, `Bᵢ≤p^{sᵢ+o(1)}`, `z≤p^{δ+o(1)}` with fixed
     .10≤sᵢ≤.20,     σ=s₁+s₂,     0≤δ≤.05,
     0<γ≤.20,        γ+σ+2δ≤.50.
 
-Upper exponents only: small constants are allowed. For every fixed `ε>0`, at sufficiently large p, if
+For I additionally assume **either** `3γ+2σ+4δ≤1` **or** `s₁=s₂=.15, δ=0, γ≤.18`. Upper exponents only: small constants are allowed and one may use `.10` for smaller exponents. For every fixed `ε>0`, at sufficiently large p, if
 
     H ≥ p^{2−γ+ε},                                                     (3)
 
 then the following alternatives are necessary. Interchange s,t freely.
 
 * **II:** `s=q` and `t=q+4F i² Z` or `t=q+4F b²/Z`.
-* **I:** either `L=(p+s+t)/(st)` where `L=(1+4F i² Z)/q`, or one of
+* **I:** with `L=(1+4F i² Z)/q`, either `{s,t}={q,1/L}`, or `L=(p+s+t)/(st)`, or one of
 
       q=s,      4F b²= Z t(s−t),
       q=s+t,    4F b²= Z st.                                        (4)
 
-In particular if `(B₁,B₂)>1` then `H≤p^{2−γ+o(1)}`. A common prime ℓ divides both reduced numerators and neither denominator. In II it would divide q as well as `Fi` or `Fb`, impossible by `(q,X)=1`. In I the L alternative would give `R L=Dp+S`, impossible mod ℓ. Either row of (4) gives `ℓ|q,4F b²`; yet `q|p² Z+4F b²` and `(q,pZ)=1` by (1).
+In particular if `(B₁,B₂)>1` then `H≤p^{2−γ+o(1)}`. A common prime ℓ divides both reduced numerators and neither denominator. In II it would divide q, hence not z by (1) and `(b,z)=1`, and so divide `4F i` or `4F b`, impossible by `(q,X)=1` and q odd. In I a reduced `1/L` has numerator one, and the L alternative would give `R L=Dp+S`, impossible mod ℓ. Either row of (4) gives `ℓ|q,4F b²`; yet `q|p² Z+4F b²` and `(q,pZ)=1` by (1).
 
-**Exact exits.** At `z=1` these short lists can be tested without assuming a solution. In II take `q=s`, `t−s=4F i²`, `4Fi|p+q`, `q|p+4F i²`. In I (4) require `4F b|p+q`, `q|p²+4F b²`. In both keep q direct and the parameters integral, and use (1): in II multiply `b+i` by `4Fi`, in I multiply `b+p i` by `4F b`, both units at q. In the other I case require L a positive integer `3 mod 4`, `ij | (pL+1)/4`, `L|i+j`; then `F=(pL+1)/(4ij)`, `b=(i+j)/L` give (1) with `q=4F i b−p` (order i,j to make X smaller). These are classical split tests; check retention separately if desired. Neither a large uncredited cofactor alone nor this reduction supplies the necessary divisors.
+**Exact exits.** At `z=1` these short lists can be tested without assuming a solution. In II take `q=s`, `t−s=4F i²`, `4Fi|p+q`, `q|p+4F i²`. In I (4) require `4F b|p+q`, `q|p²+4F b²`. In both keep q direct and the parameters integral, and use (1): in II multiply `b+i` by `4Fi`, in I multiply `b+p i` by `4F b`, both units at q. For the first I case at `q,1/L` require `q L=1+4F i²` and `4Fi|p+q`, exactly the Type I test at this q, putting `b=(p+q)/(4Fi)`: multiply `b+p i` by `4Fi` modulo q. The missing branch really occurs (Opus A): for `p≡5 (8)` large, `q=3,F=2,i=1,L=3,j=(3p+1)/8,b=(p+3)/8` give `P=32M` at the two shifts `3,1/3`; neither (4) nor the linear relation for L holds. For that linear relation instead require L a positive integer `3 mod 4`, `ij | (pL+1)/4`, `L|i+j`; then `F=(pL+1)/(4ij)`, `b=(i+j)/L` give (1) with `q=4F i b−p` (order i,j to make X smaller). These are classical split tests; check retention separately if desired. Neither a large uncredited cofactor alone nor this reduction supplies the necessary divisors.
 
 ### Proof in II
 
@@ -114,7 +114,14 @@ The bracket is negative; hence `4F b q a≪J` and `b,q≪J≤p^{.5−ε/2+o(1)}`
 
     K=4D F b q a−J=0.
 
-Indeed `K P=J[(2Dq−S)p+Dq²−R]+D C E[R−q(Dp+S)]`. Since `E q≪J b`, one has `|K|≪p^{o(1)} J(q+p^.20+b)/p=o(1)` (use `C E q=C·4F b q·b` with the sharper `4F b q≪J/C` if available). We detail this estimate below.
+Indeed `K P=J[(2Dq−S)p+Dq²−R]+D C E[R−q(Dp+S)]`. The bound is
+`|K|≪p^{o(1)} J(q+p^.20+C b/a)/p`, since `E q≪J b/a` and `R≪p^{.40+o(1)}`. The first two terms are small by the strict margin in J. For the last term the first extra range uses `C J b/a≪C J²≤p^{3g+2σ+4δ+o(1)}=o(p)`.
+
+**Director repair in the second range.** Now `C≤p^.18`, `J≤p^{.48+o(1)}`. If q equals a shift, `R/q≤p^{.15+o(1)}`, so `b/a≪J/q≤p^{.33+o(1)}`. Otherwise (7) gives `b|aP`, and `p≡−q mod b` gives
+
+    b | a (A₁q−B₁)(A₂q−B₂),    b/a ≤ p^o(1) (q+p^.15)².
+
+At `q≤p^.16` this costs at most `p^{.32+o(1)}`, and at larger q use `b/a≪J/q` for the same bound. Thus `C J b/a≤p^{.99+o(1)}`. This proves K=0 in both stated ranges.
 
 With `K=0`, (8) gives
 
@@ -126,3 +133,16 @@ Positivity forces `S≪D q`, so `R≤S²/(4D)≪D q²`. Also `q≤p^{o(1)} max(p
         = R Z (Dq−S)(Dq²−S q+R) / [q(Dp+S)−R].                      (10)
 
 The right side is `≪p^{o(1)} R Z q²/p=o(1)` by `σ+2δ+2g+σ+2δ<1` and `σ+2δ≤.50`. The left side is integral. Thus `q=s+t` or `q=s,t`; substitution gives (4). ∎
+
+## 3. Two arrivals at the same debt
+
+Take any two Type II lifts of the [HUB](../z132/HUB.md) §5 form as written in [PAIR](../z133/PAIR.md) §5 (5). All that is needed is
+
+    nᵢVᵢ=p+dᵢc²,      nᵢ=p^{.05+o(1)},      1<c≤p^{.05+o(1)},
+    dᵢ≤p^{.05+o(1)},    d₁≠d₂,     (Vᵢ,c)=1.
+
+Here c is the arriving debt and Vᵢ is the uncredited factor (the first denominator divided by the credit). Distinct corrections alone are not substituted for distinct dᵢ. Use `Aᵢ=1,Bᵢ=dᵢc²` in (2), and **z=1** at the proposed payment, not z=c. Since the numerators share c, §2 with γ=.18 gives `H≤p^{1.82+o(1)}` for either type. Yet `(V₁,V₂)|d₁−d₂`, so
+
+    lcm(V₁,V₂) ≥ p^{1.85−o(1)}.
+
+Thus in the denominator lcm at least a factor `p^{.03−o(1)}` of that joint lcm must be missing, even allowing reassignment among all slots. No such restriction is asserted on the payment's existence or on its use of one cofactor alone.
