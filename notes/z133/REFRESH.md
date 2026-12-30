@@ -8,6 +8,8 @@ Label: CONDITIONAL on [z132 SMOOTH](../z132/SMOOTH.md) §1 (Q), or alternatively
 
 Separate result (§§5–7): A single signed collision budget for longer multipliers would sustain `Θ(log p)` strict drops from scale `p^.05` to `p^ε` for any fixed `0<ε<.05`, without another sign test at an arriving state. The cuts cost additively. Label: CONDITIONAL on (W),(F) below, **both open**. The deductions use only [z131 HARMONIC](../z131/HARMONIC.md) §2, CHARGE §3, elementary counting, Mertens, Stirling and Dirichlet GRH; no signed determinant stack for this result. The sender fixed-label fixed-correction bound and the receiver triple bound are PROVED without (W),(F) (§6); the receiver same-correction second moment additionally uses (W), not (F). No implication from (Q) or TAIL (10) is claimed.
 
+Extension (§8): By changing the quotas, the multiplier family and both open tests, the telescoping conclusion would reach `(log p)^1000` up to a bounded factor. The signed test now uses only pairs at **different giant primes**. Label: CONDITIONAL on (W′),(F′) and, for the mass and common-prime estimates, the indicated inputs (Dirichlet GRH, Mertens, Stirling and elementary counting); no p-average or signed determinant. In particular (W′) reaches a much more severe discriminant regime than (Q). No implication between the two pairs of open tests claimed.
+
 Scope: At each sufficiently large **prescribed** prime in the six Mordell classes. Minima over both types, all lifts and all credits at the indicated direct levels only. Not a minimum over levels, not a transfer from an arbitrary state, not density of paid levels, not debt one, not ES. No effective onset. In particular positive useful r alone requires enormous w.
 
 Review: none.
@@ -276,3 +278,79 @@ All edges here are taken before conditioning on a chain or on earlier cuts, **wi
 by Cauchy twice and `m=O(L)`, `#V_i=Y_i`. At any stage the reached intermediate debts carry incoming probability at least the previous normalized retained weight. Their outgoing probability is no smaller than this minus the total-variation distance on that dyad. Every outgoing edge there can be taken from some retained history by (14); only the debt has to agree, not a key, profile, label or slot. Remove the next cut and iterate this additive inequality. Starting with θ=1 proves the claim. ∎
 
 This is a way of **not** proving distinctness estimates on a progressively conditioned population. It does not derive (F) by comparing independent copies of root positions, or permit harmonic pooling of actual divisors from different shifts. In particular an elementary count using `(n,n′)|gt²−g′t′²` on the receiver side still has to place two roots in an interval shorter than either label, and says nothing about the mixed term. No estimate here forces a terminal hit even if the remaining tests held for every fixed ε.
+
+## 8. Moving the scales to polylog and removing **all** equal-giant pairs
+
+This version uses open estimates further down the scale. It is not a substitution of a decreasing ε in §7. On the sender side we can now afford **all** repeated factorizations of a label. On the receiver side we leave different giants at one key in the open estimate: uniformly bounding the *number* of giant factors of `c²+4pgt²` by a constant is no longer available.
+
+### 8.1. Statement and new weights
+
+Keep `Y₀,Y_i,V_i` and the arithmetic (14), stopping at the largest m with `Y_m≥L^{1000}`. Replace the filters in §5 by the following, local to `Y=Y_i`:
+
+    T=log Y,   W=log T,   A=T exp(−3 W^.98),   Z=exp(A),
+    j_g=⌊W⌋,   j_t=j_h=⌊W/2⌋,   J=⌊1.2 W⌋.
+
+* For each of `g,t,h`, use one large prime from `(Z^{1/3},Z^{1/2}]` and exactly `j_g,j_t,j_h` respectively small primes from `(T^{100},Z^{1/(4W)}]`.
+* P contains exactly J primes from `(T^{100},exp(T exp(−5W^.98))]`, each split for `−pg`. All the listed factors across P,g,t,h are distinct. No bands or earlier omission sets. The q in `n=Pq` is prime. Use `a(b)` of §5 with T in place of L.
+
+Thus `Z^{1/3}<g,t,h≤Z^{.75}`, `P≤Z^{o(1)}`, `q≥Y Z^{1−o(1)}` and `q=Y^{1+o(1)}`. In particular q is unique and larger than `2Y Z^.75`, not just a fixed power of Y. The factors are `p^{o(1)}` apart from q, uniformly, so the exact transfer in §5 and its unrestricted lock are still valid. These are all Type II steps, releasing old credit and not preserving any slot by requirement.
+
+**(W′).** Use (W) with these parameters, T in place of L on the right, `1≤k₁≤Z`, still `Q=4Ys/P` and `λ(P)=2^J/P`. As before only upper bounds are needed when `d k₁>1`. This tests q **larger** than Y and goes down to `Y≍L^{1000}`. While `q≥L^{1000}` still leaves room for the GRH prime count with the p twist and class modulus `Y^{o(1)}`, no root-location bound on this scale is inferred from that fact. In particular, near the bottom p is much larger than every fixed power of q.
+
+Define `M_i,u_i,v_i` by the actual weights as in §§6–7. For two measures `a_i,b_i` among `u_i,v_i` write `[a_i,b_i]_{≠}` for the sum of products of the normalized edge weights at the same `z∈V_i` **restricted to `q≠q′`**, using the respective incident edges in each measure. Put `T_i^*=log Y_i`. Assume one further signed estimate, an upper bound only:
+
+    ∑_{1≤i<m} (T_i^*)^1.05 Y_i ([u_i,u_i]_{≠}+[v_i,v_i]_{≠}−2[u_i,v_i]_{≠}) ≪ 1.  (F′)
+
+**Conditional theorem.** Under (W′),(F′) at this p, for all sufficiently large such p, there are `m−1=(.05L−1000 log L)/log 4+O(1)` strict whole-debt decreases among unrestricted minima with terminal debt in `[L^{1000},8L^{1000}]`. The cut conclusion of §7 holds with loss `O((log L)^−.025)` plus the stated edge cuts. The endpoint scale is comparable to [z132 CUT](../z132/CUT.md) §1's small scale; the conclusion gives no particular congruence, bank, or subset product there.
+
+### 8.2. Supply
+
+Uniformly over the scales under (W′), write `R(x)=x(1−log x)` and
+
+    M_i=Y T^{D+o(1)},   D=R(1)+2R(.5)+R(1.2)−1 > 2.674.              (18)
+
+To prove this, the same count as §6 reduces the mass up to `T^{o(1)}` to
+
+    (Y/T) ∑_{g,t,h,P} 2^J/(g t h P),
+
+with the displayed filters. Indeed the loss to `(c,t)>1` is relatively `≪W T^−100` by (W′), and the weight and totient ratios cost powers of W. No mark chosen using the current path occurs.
+
+First sum the P primes *without* the split test and the small primes of g,t,h with reciprocal weights. The two ranges have respective harmonic mass `W+o(W)` by Mertens. Thus a quota `⌊xW⌋` costs a factor `T^{R(x)+o(1)}` by ordered choices and Stirling. Requiring all choices distinct changes the combined sum by relative `o(1)` by the prime floor (even for overlapping ranges). Now take the large primes. For t,h these have constant positive harmonic mass. For g, write `g=g₀ l` with l its large prime. For each divisor prime of P the condition on l takes exactly half the unit classes since `p g₀` is a unit. The combined cost is `2^−J`, canceling the numerator above. This uses only GRH on **auxiliary characters modulo P**, not a prime-count estimate at conductor p on the P-primes: by `P=Z^{o(1)}` and `l>Z^{1/3}`, the GRH discrepancy for each reduced progression is relatively `O(Z^{−1/6+o(1)})` on the harmonic range by partial summation. The same holds for any union of such classes. Repeated large primes are negligible by size, even before accounting for the `2^−J` factor. This proves (18).
+
+### 8.3. Equal giants on the two positive terms
+
+On the receiver side, fix `c,q`. For every edge there `q|c²+4pgt²`, and `gt²<q`. Thus `gt²` is fixed and by squarefreeness of g so are g and t. Next `P≡−1/q mod 4gt`, `P<gt`, so P is unique. The one-P companion estimate of §6 applies using (W′) with `k₁≤Z`: at fixed base h one needs `h/2<h′≤2h`, `h′|b h`, hence `k₁=h′/(h,h′)` and the harmonic cost `≪τ₀(h)`. Now `τ₀(h)≤T^{.5 log 2+o(1)}`. The *unnormalized* weight of all ordered pairs at common c and common q is therefore at most
+
+    M_i T^{.5 log 2+o(1)}.                                             (19)
+
+This applies to the receiver of an edge from scale Y; at an intermediate dyad use the preceding scale for this bound.
+
+On the sender side, fix b,q. Necessarily `4b s≡1 mod q`, so `s<q` is fixed, hence n and P. Moreover for a fixed choice of `g|s` there is at most one edge. Indeed `q|(t′c−tc′)(t′c+tc′)` for two such edges by (14); `t′c+tc′≤Y Z^.75<q`, so `t′c=tc′`. Both fractions are reduced by (14), hence c,t,h agree. The number of other g′ choices is bounded by the subset count `2^{j_g+j_t+j_h+3}`. **This bound alone is too large**; we charge joint splitting at P without making any equidistribution assertion at an arriving b.
+
+For fixed `g,t,h,P` we can upper bound the count of base edges admitting a companion with different g′ by counting **all** its edges once for each subset `g′|s` with `g′≠g`, of the required form with one large prime, satisfying both split tests at P. Indeed each such g′ contributes at most one companion at the given b,q. The count of base edges is `≪(Y/T) T^{o(1)} 2^J/(g t h P)` by (W′). The harmonic sum over the double tests saves a further factor `2^−J T^{o(1)}` per subset compared to the mass calculation in §8.2. To see the indexing precisely, order the small primes within each of g,t,h and divide by their factorials, fixing a subset of positions among these and the three distinguishable large-prime slots.
+
+* If g′ uses a different large prime, the two class requirements at P fall on two independent large-prime variables. Sum as in §8.2 at each variable, dropping distinctness of the large-prime values for an upper bound. This costs `2^{−2J}` instead of `2^−J`.
+* If g′ uses the same large prime l, write `g′=g′₀ l`. The positive odd `g₀g′₀` is nonsquare since the small primes are distinct and the subsets differ. At fixed small-prime choices first restrict P by `(g₀g′₀/r)=1` at all primes `r|P`. This costs `2^−J T^{o(1)}` on the P mass: the character is nonprincipal of conductor at most `4Z²`, and on `r>T^{100}` GRH and harmonic summation cost `O(T^{−50} T²)` in the bias, with negligible additional error from the excluded small-prime choices. Thus the split mass is at most `(W+o(W))/2` before powering and factorial division. Then sum the common l with the first split test as in §8.2. **The p-character has canceled** in the comparison between g and g′.
+
+Restoring the subset count and including identical edges, the weight at common b,q of all ordered pairs is at most
+
+    M_i T^{(2−1.2)log 2+o(1)}.                                       (20)
+
+No GRH input at a product depending on the arriving history has been used. In both (19),(20) the normalized weights lose at most powers of W when compared to counting edges first.
+
+### 8.4. Telescoping and limits
+
+In the expansion of `∑(u_i−v_i)²` one may discard the negative equal-q term for an upper bound. The two missing positive terms multiplied by `Y_i` are at most
+
+    (T_i^*)^{−D+.8 log 2+o(1)} ≤ (T_i^*)^−2.11
+
+by (18)–(20), since the neighboring scales differ by 4 and `D−.8 log 2>2.119`. Thus after weighting by `(T_i^*)^1.05` and summing they are `o(1)`: the `T_i^*` are spaced by `log 4`, ending above `1000 log L`. From (F′) and Cauchy,
+
+    ∑_{1≤i<m} ∑_z |u_i(z)−v_i(z)|
+       ≪ (∑_{1≤i<m} (T_i^*)^−1.05)^{1/2} ≪ (log L)^−.025.
+
+The path and cut proof of §7 now applies verbatim. This proves the theorem. ∎
+
+For scale, even the discarded equal-q mixed pairs are rare. If z receives via `g,t` and sends via `s′` with the same q, then `q|1+64pgt²(s′)²` by (14). At fixed multiplier and P data on both edges there are `O(L/T)` such q, each determining the entering b, hence at most one z by `4zs′−1=P′q` and at most two final roots (q exceeds the interval length). The choices of multiplier and P data cost `Y^{o(1)}` in total, so this gives `≤Y^{.001+o(1)}` mixed pairs before normalization using `Y≥L^{1000}`. This does not treat the distinct-giant term.
+
+The two new tests fix p throughout. They are **not proved** here. Already (W′) with `k₁=d=1` asks for a distribution of lifted roots far beyond the translated-grid range, and (F′) requires control of a signed difference, not just separate upper bounds of the expected order for pair counts. These inputs are proposed to isolate the missing terms for a sustained transfer, not as standard conjectures. Neither the tied exit at a small debt nor a lower bound for paid levels follows.
