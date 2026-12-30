@@ -6,6 +6,8 @@ Result: At each sufficiently large hard prime, for any fixed R one has R strict 
 
 Label: PROVED relative to Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the GRH prime-character estimate and least-nonresidue bound, quadratic reciprocity, [CHARGE](../z129/CHARGE.md) §3, van der Corput differencing and second-derivative test, Erdős–Turán, Mertens, lower fundamental lemma in dimension three, CRT and Hensel. No Hughes, (Q), Selberg or prime-values hypothesis. No effective onset or priority claim.
 
+Result (§§5–7, separate): At each sufficiently large hard prime a full-credit II transfer cuts the debt from `p^{1−o(1)}` to `p^o(1)` with the **least** debt at the receiving level among both types subject to smoothness of the product of the gcd and uncredited factor. Its inverse shift is active with no small primes on the negative complementary divisor. The small debt can be prescribed in compatible classes after the shift. Label: PROVED relative to the same prime, reciprocity and sieve inputs, CRT and an elementary complete quadratic character sum. The cofactor input here is a lifted debt, **not** a minimum or an output of §§1–4.
+
 Scope: At fixed p, not over primes. The invariant is for a selected subset, not arbitrary prescribed debts. Only numerical divisibility is carried; no fixed denominator or cumulative credit. Not an iteration of unrestricted minima, payment, or ES.
 
 Review: none.
@@ -117,3 +119,83 @@ Finally set `B=B₀` and choose a prime `t∈(L¹²,2L¹²]`, `t≡3 mod 4`, `t�
     k_*=(p+4b₀²)/t,      x_*=(p+k_*)/4.
 
 This is a direct level since `t≡3 mod 4`, `p≡1 mod 4`, `4b₀²=o(p)`. Then `t x_*=p(t+1)/4+b₀²`, so `(x_*,b₀)=1`. The lift `T=p,G=1,u=b₀` has credit 1 and debt `b₀`. By CHARGE §3 it is the unique unrestricted minimizer there: `x_*/k_*=p^o(1)` and both left sides of its (2) are `≤p^{8a+o(1)}=o(k_*)`.
+
+## 5. A different boundary: activation with a guarded least representative
+
+Here the real reciprocal iteration is replaced by a single large cofactor. This lets us program a last direct level by an **ordinary progression**. The nontrivial point is to force minimality against a specified set of competitors there, while keeping a preselected active shift. A long chain of unconstrained lifts would not do that.
+
+Use the same p,L,Q as in §3. The letters below are local to §§5–7. Set
+
+    e=ν₂(1+Q),      B=2^e Q,      M=4B rad(B),       χ=(·/p).
+
+There are absolute constants `σ,γ>0` and `C₀≥30000` such that the following holds for `L^C₀ ≤ Y ≤ exp(L^.8)` at sufficiently large p. Use **any** prime `L^9<q≤Y^.005`, `q≡−p mod 4Q`, and either unit root
+
+    1+Q r² ≡ 0 mod q,       A_q=−p+4B r ≠ 0 mod q.                    (8)
+
+There is always an orientation satisfying the inequality, since `q∤8Bp` and `(Q/q)=(−q/Q)=(p/Q)=−1`. Such q exist, e.g. by the GRH progression estimate on `(L^60,2L^60]`.
+
+**Shift.** There is a prime `Y<l≤2Y` with
+
+    j=2^e l,      jp+1=Q m,       χ(m)=−1,      m free of primes ≤Y^σ.  (9)
+
+Thus `jp+1` is active in the sense of [FORCE](../z132/FORCE.md) §1, even after removing Q: in particular m has a prime of negative sign exceeding `Y^σ`. This j depends on (8). Fix also an auxiliary prime `L⁸<f≤2L⁸` as in §6. **After** these choices prescribe any `D≤Y^σ`, `(D,2Qqf)=1` and class a with `(m+a²,D)=1`, for example `a=0`.
+
+**Receiving level.** Put `u₀=log Y`, `Z=exp(10⁴ u₀ log u₀)`. There is
+
+    Z<c≤2Z,    c≡a mod D,    c odd,
+    k=(1+Q c²)/j,    x=(p+k)/4=B W,    (W,B)=1,
+    W≡r mod q,       W free of primes ≤k^γ,      (c,p x j)=1.         (10)
+
+In particular k is a direct level, and `k,c=p^o(1)` with `√k<c<k^.51`. For fixed power Y of L one has `log k ≪ w log w` (`w=log L`). We have a whole-debt transfer of full-credit Type II lifts
+
+    level q:    x_q=(p+q)/4,   G=x_q/Q,  d=Q,   debt W,
+    level k:                      G=x/Q,    d=Q,   debt c.             (11)
+
+Here `W=p^{1−o(1)}` is deliberately nonminimal at q. The outgoing coefficient contains the whole of W, and the receiving lift has quotient j: `k j=1+Q c²`. Indeed (8), (10) give both congruences (3). The corresponding triples are unpaid: at full credit `x=Gd`, `kj=1+d c²`, use
+
+    4/p=1/x+1/(p j x)+c²/(p G j).
+
+In (10) the last term is reduced; for the first row of (11) use `W²>x_q`, `(W,p)=1` and `(W,(1+QW²)/q)=1`. Neither row keeps the earlier denominators by requirement.
+
+**Guard.** For any competing lift at k write `x=F d v`, `d=(u,x/F)`, debt `z=u/d`, so `(z,v)=1`. Among **both** types with all primes of `dv` at most `k^γ`, c is the least possible debt. In particular this holds among all lifts paying W in their credit with `d≤k^γ`: their uncredited v must divide B. Any cheaper lift paying W needs a prime `>k^γ` of W in its gcd. This is not an unrestricted minimum. In (9) the actual square-class divisor is `m=4jG−c²` by `x=GQ`; the test gives no `m≡−1 mod 4j`. The change from partial to integral payment still needs an additional argument.
+
+**Optional preceding whole transfer.** One can first choose a prime `q₀∈(L¹⁶,2L¹⁶]`, `q₀≡−p mod 4Q`, then a prime `q∈(L⁶⁰,2L⁶⁰]` as in (8) with `q≡−p+2B s mod 2B q₀`, where `1+Q s²≡0 mod q₀`, orientation chosen as in (8). These are reduced classes; `4Q|2B`. The GRH errors `O(√X L²)` in the log-weighted counts at scales `X=L¹⁶,L⁶⁰` are negligible since `Q≪L², B≪L⁴`. At `q₀` a full-credit II lift with gcd Q has debt `W₀=(p+q)/(2B)` since `W₀≡s mod q₀`. Then `W₀|x_q` and `W₀/W>3/2` eventually. Again this is not a minimal start.
+
+## 6. Programming the shift and the small-prime guard
+
+Choose `f≡1 mod 8` as in §5 with `(Q/f)=1` and `(p/f)=−1`. The signs are independent of each other and the mod 8 characters since p,Q are distinct odd primes. Projection and the GRH log-weighted prime error give such f (error `O(L⁶)` against mass `≫L⁸`).
+
+Put `C=(1+Q)/2^e`, `A=−p+4B t`, for t a unit modulo `rad(B)` chosen below. Choose l in the reduced class
+
+    l≡C A⁻¹ mod M,       2^e l≡ A_q⁻¹ mod q.                         (12)
+
+At Q we have `C≡2^(−e)`, and C is odd. The class at M gives `l≡−C/p mod 4Q`, so `(−Q/l)=1`: the odd quadratic character `(-Q/·)` on units mod `4Q` takes `−1` at `−1`, `+1` at C since `−Q≡1 mod C`, and `−1` at p. At q, `jp+1≡4B r/A_q ≠0`. Since j is even, m is odd. At Q we have `jp+1≡−Q+4B t j mod Q²` by `Q²|M`. Choose t so `4B t j/Q ≠1 mod Q`: the value of `j mod Q` is already fixed independently of t, so at most one unit is forbidden. Thus `Q∥jp+1` and `(A+p)/(4B)` is a unit at both 2 and Q.
+
+For any other prime `s≤Y^σ`, divisibility of m by s excludes one unit class of l modulo s. The densities `1/(s−1)` have dimension one and multiply by CRT. Apply the lower fundamental lemma through level `Y^.1` for sufficiently small absolute σ (`0<σ<.01`), with Mertens. Indeed the log-weighted prime main term on (12) is `Y/φ(Mq)`, `Mq≤Y^.02`, and the aggregated error `O(Y^.1 √Y L²)` from GRH is negligible even after a log loss. Take `C₀≥max(30000,20/σ)` so `Y^σ≥L²⁰`. This proves (9), since `χ(m)=χ(Q)=−1`.
+
+Now start c in the classes
+
+    c≡1 mod 2^e M,      c≡0 mod q,       c≡a mod D,
+    1+Q c²≡0 mod l f.                                                (13)
+
+Use either root independently at l and f; they exist by (12) and the f signs. The moduli are coprime. Thus `k=(1+Q c²)/j` is integral, `k≡A mod M`, `k≡A_q mod q`, `f|k`. In particular `W=(p+k)/(4B)` is a unit at 2,Q and `W≡r mod q`. Its identity
+
+    W=(m+c²)/(4·2^e j)
+
+shows it is also a unit at the primes of D. At f it is a unit by `f|k`.
+
+For the guard, every lift at k satisfies `k|v+α d z²`, `α=1` in II and p in I, by multiplying the original lift congruence by v. We need only consider `d v|B` once W is rough. Type I is then impossible at f as `−p d v` is a nonsquare there. In II suppose `z≤c` and write `a′=(v+d z²)/k`; then `1≤a′≤Y³` by (10), `d,v≤B` and `j≤Y²`. Necessarily
+
+    z²=(a′ Q c²+a′−v j)/(j d).                                      (14)
+
+If `a′=v j`, then `d z²=v Q c²`. As c is odd this gives `ν₂(d)≤ν₂(v)` and hence `d≤v Q` by `d|B`. Thus `z≥c`. This is why the power of two in j and odd c were retained.
+
+## 7. Deleting all nonproportional competitors
+
+Take `N=⌈100 u₀⌉` distinct auxiliary primes `s∈(u₀²,2u₀²]` avoiding all moduli in (13). This is possible by PNT since the product of those moduli has log `O(u₀)`. For each such s choose c uniformly and independently modulo s, excluding at most two values so `s∤m+c²`. For a given triple `d v|B, a′≤Y³, a′≠v j`, the right hand side of (14) is a quadratic with nonzero leading and constant terms except at `o(u₀)` of these primes: the product `a′ Q (a′−v j)j d` is nonzero of absolute value `≤Y^{10}`. At each good prime the probability of a square (including zero) is at most `.6` eventually. Indeed the sum of the Legendre symbol of `A₁ c²+A₀` over c is `−(A₁/s)` for nonzero coefficients (count pairs of given nonzero product after factoring a difference of squares), with at most two zeros, and we excluded at most two digits. There are fewer than `Y⁴` triples. Hence some simultaneous choice excludes every nonproportional triple. This proves the guard subject to the roughness below.
+
+All prescriptions now specify a single progression of period `P<exp(1000 u₀ log u₀)=Z^.1`, fixing one root at each prime in the last condition of (13). Along it W is integral and quadratic. At primes dividing P other than l it is already a unit, by construction. At l the step in c contains exactly one l; the linear coefficient of W as a polynomial of the progression index is a unit mod l by `(c,l)=1`, and the quadratic coefficient is zero there. At every other prime W is quadratic with unit leading term and has at most two roots. Thus a dimension-two lower sieve through level `Z^.2`, cutoff `Z^τ` for sufficiently small absolute `τ>0`, gives `≫Z/(P log² Z)` choices, by Mertens and the lower fundamental lemma. Indeed the local densities are less than one (2 already handled); CRT rounding costs at most `∑_{s≤Z^.2}2^{ω(s)}≪Z^.2 log Z` summed over squarefree test moduli. Take `γ=τ/3`: then `k≤Z³`, as required. Also `k> Z²/Y²` and `Y=Z^o(1)` give the claimed comparability with c; k is below p by `log Y≤L^.8`.
+
+Finally remove `r′|c` for any prime `r′|m`: such primes exceed `Y^σ`, do not divide P (at q use (12), at l use `Qm=jp+1`), and there are `O(L)` of them. This costs `O(L(Z/(P Y^σ)+1))`, negligible since `Y^σ≥L²⁰` and `log Z=o(L)`. Then `(c,x)=1` by (13) and `4·2^e j W=m+c²`; also `(c,j)=1`. This proves (10) and the transfer.
+
+**Boundary.** The new step is the simultaneous exclusion (14) for a moving list of *actual* smaller debts via finitely many local tests chosen after j; it does not depend on the heuristic frequency of primes in the factorizations of W. It only handles smooth `dv`, not all divisors of W. Even at full credit, paying at this same level would require some `d′|x` with `1+α d′≡0 mod k`; the argument forces a large prime of W in such a `d′` but does not produce it. A negative prime on m need not be a divisor in a payment class.
