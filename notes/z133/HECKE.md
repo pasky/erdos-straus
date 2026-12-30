@@ -6,11 +6,15 @@ Result: An unramified framed `T_p` segment can fund the **same prescribed factor
 
 Label: §§1,4 elementary PROVED (including the divisor bound); §§2–3 CONDITIONAL on (R) there and standard spectral decomposition, also relative to PNT, Dirichlet GRH as in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 (external Lean check reported, unrefereed; transfer not formalized) for the supply of negative m. No adoption of GLN. Uniform for sufficiently large primes, no numerical onset.
 
-Scope: All choices at the prescribed p. This gives **partial** divisibility and a real approximation for a change of **both** old slots, not a CHARGE lift before the repair, not a minimum or a decrease, not a paid exit. The terminal family is restricted. No priority claim.
+Scope of §§1–4: All choices at the prescribed p. This gives **partial** divisibility and a real approximation for a change of **both** old slots; no CHARGE lift asserted before the repair, no minimum or decrease, no paid exit. The terminal family is restricted. No priority claim.
+
+**Second result, §§5–7.** At each such p and each input `H,m,ℓ` of (1), at a different scale, one can start with a genuine Type II lift crediting H exactly, then reach **either** funded factor exactly or approximate **both** within relative `O(p^−.08)`, keeping the static denominator `pC`, H on both integral slots, and the paid projection m. One prescribed split prime is left to test after C is fixed. Nevertheless, for almost every resulting static C (counting at this p) **no** standard lift at that second slot has debt `≤p^.225`. At the genuine starting lift we can simultaneously exclude every lift of debt `≤p^.08` at its direct slot, with no restriction on the other slot or credit. In particular neither integral denominator there can be in **any** ES solution.
+
+Label: §§5–7 PROVED relative to Dirichlet GRH as above (classical prime-character bounds), Weil for prime Kloosterman sums and elementary inputs including divisor counts. Independent of (R) or GLN. The path uses positive integral determinant-p matrices and boundedly many exact divisibility moves, not exclusively square lifts. Not an exclusion of other q's, of paths not keeping the static slot, or of solutions elsewhere.
 
 Review: none.
 
-Triage: NULL (partial payment / gap).
+Triage: §§1–4 NULL (partial payment / gap), §§5–7 BARRIER-SCOPED (two separate slot exclusions at prescribed p, in spite of accessibility).
 
 STATUS delta: none.
 
@@ -111,3 +115,91 @@ At these sizes `F/m≍p^.54` whereas (6) only gives `a+b+4ℓ Hm ab ≪p^.98/(Hm
 |F2 numerator eight|The `4ℓU−1` and the paid divisor in (5) are for four; no extra even multiplier or conclusion for 8/131 or 8/241.|
 |F3 composites|Prime p is the unramified index and the sign input; no inference for 105, 4545 or other composites.|
 |F4 restricted|The prospective payment lies in `II₁`, which can miss even at primes such as 3361. No exit asserted there or at 409 or 2521. The estimates are uniform near squares, not for bounded p.|
+
+## 5. From a genuine lift, keeping a single split prime unpaid
+
+For this and the following sections change the range of F, **not** the arithmetic (1)–(5). This gives room both for an individual-F approach to the factor targets and for the direct-slot exclusion. We no longer impose the extra digits of §3. Use positive integral matrices of (2) as states with F fixed, `k=(p+4AB)/F` integral and direct (`3 mod 4` and `0<k<p`). Thus every state still gives (3). An edge is any one of:
+
+* add a signed multiple of `HF` to A or B, adjusting k to keep the determinant (a row or column shear);
+* for a prime `r∈[p^.06,2p^.06]`, `r≡1 mod m`, with `r|A`, replace `(A,B)` by `(A/r,rB)` or traverse such an edge backwards. This is conjugation `M → diag(1/r,1) M diag(r,1)`, integral on the indicated domain.
+
+Require both ends to be states. At these sizes `r∤HF`. These are **not** claims of invariance of the set of CHARGE lifts, or of the fixed residue class in §3. The second move changes a factorization without changing the rational triple; the first generally changes its first and last slots.
+
+**Theorem.** For every sufficiently large prime `p≡1 (8)` and every H,m,ℓ as in (1), take **all** primes q satisfying
+
+    F=m q ∈ [p^.8,2p^.8],      F≡−1 mod 4Hℓ,       (−p/q)=1.         (8)
+
+There are `≫p^.72/(H log p)` of them. At each, `C=(F+1)/4=ℓ U` with `H|U`, `U≍p^.74`. Items 1–3 hold at the **same** F for every q in (8); item 4 further restricts q.
+
+1. There are `≥p^(.1−o(1))/H` genuine direct Type II states `A=B=T=Hh` of exact credit H and debt h (exhibited lift, not asserted minimal), with
+
+       √(pF)/4 < T < √(pF)/3,        k_T=(p+4T²)/F,     X_T=(p+k_T)/4.
+
+2. Every state of (2) at this F can be reached from any other in at most 260 edges. In particular from **each** state in 1, one can attain `A=U` or `B=U` separately. The test for `(U,U)` is exactly `q|4pℓ²+1`. The q in that test is split and the m condition has been met by the actual funded pair `Uℓ=C`.
+3. There are `≫p^.398` states simultaneously satisfying
+
+       p^.66 < A−U, B−U < 2p^.66.                                    (9)
+
+   These give distinct left `SL₂(ℤ)` cosets of determinant-p matrices at fixed F. They also give `≥p^(.398−o(1))` different direct X at that F. Here `k,k′≍p^.68`, `k−k′≪p^.60`; these states are not claimed to be the genuine lifts in 1. This support statement uses Weil rather than (7).
+4. Apart from `o(#q)` of (8), **every** direct lift retaining `pC` as its second slot has debt `>p^.225` (any positive coefficient, no credit restriction, both types). At each of the retained q, after a further deletion of `o(#q)` if necessary, one can take at least half the states in 1 so that **every** lift at `k_T` has debt `>p^.08` (arbitrary second slot, both types). There are `≥p^(.82−o(1))/H²` distinct such `X_T` over q. Neither `pC` nor such `X_T` occurs in an ES solution.
+
+The lower bounds are on **different** populations than in §§2–3. In particular we do not multiply counts from those sections with these. The large counts of states are not counts of the still-missing classes, and a failure on most of these orbits, even with no change of p, is not a failure on all of them.
+
+**Supply and genuine states.** For (8) use the progression `q≡−1/m mod 4Hℓ` with the independent sign, by the GRH prime-character estimate as in §2. The dyadic scale is `p^(.78+o(1))`, the modulus `≪p^.111`; the twist is ramified at p. The main term in log weight is `≫p^.72/H`, error `≪p^.39 log²p`, proving the lower bound. Now `U²≡−p/4 mod m` by (1),(2). Prescribe `T=Hh≡U mod m` and either root `T²≡−p/4 mod q`, possible by (8). This gives one class of h modulo F. Take the interval in 1 and impose `(h,C/H)=1`. There are `≍p^.1/H` progression places before sieving; no prime of `C/H` divides F. Inclusion–exclusion costs `2^ω(C/H)=p^o(1)` in rounding and the surviving fraction is `≥2^−ω(C/H)=p^−o(1)`. Thus we have at least the stated supply. The resulting k is `3 mod 4` with `p/4<k_T<p/2` for large p. Since `X_T=k_T C−T²` and `(T,k_T)=1` by primality and `T<p`, `(T,X_T)=(T,C)=H`. So these give true Type II lifts of coefficient 1, root T, and credit H. Their second slot is `pC` by (3). In particular (3) can start inside the usual square-root budget even though we allow nonsquare products on the path.
+
+## 6. The integral orbit and its support
+
+**Reduction.** One can decrease A and B independently to their representatives in `[1,HF]` by the first edge, keeping all entries positive, k integral and nonincreasing. Within (2), A and B are units at F by the determinant, and in that box their values are uniquely determined by the single unit `A mod q`: the m-digit is fixed, H divides both, and `B≡−p/(4A) mod q`. Conversely every such unit gives a state by CRT, satisfying the m part of the determinant by (1). Indeed `k≤p/F+4H²F<p` for large p. The residue `3 mod 4` follows since `p≡1 mod 4` and `F≡−1 mod 4`.
+
+For a prime r as in §5, first change A by adding `e HF` with `0≤e<r` so it is divisible by r. Apply the conjugation and reduce the enlarged B to its representative. There are at most three edges: `(A+e HF)/r≤HF`. Throughout, the two entries remain multiples of H and equal U modulo m (use `r≡1 mod m`). At no point does their product exceed `r(HF)²`, so `k≤p/F+4rH² F≪p^.962<p`. This realizes division by r on `A mod q` in the reduced box. Taking A or B equal to U individually is possible there because `(U,F)=1` and `U<HF`.
+
+**Bounded routing.** Use all primes r of §5 with uniform probability. For any nonprincipal multiplicative character ψ mod q the absolute mean `|E ψ(r)|` is `≤p^(−.01+o(1))`: the denominator is `≫p^.06/(m log p)` and expanding the progression modulo m, the twisted prime count is `≪p^.03 log²p` by Dirichlet GRH since every twist still has the q component. The logarithm of the conductor is `O(log p)`; no cancellation over a p range. By character orthogonality the product of 80 independent draws hits **every** prescribed unit mod q, since `q p^(−.80+o(1))=o(1)` bounds the relative error. Repetitions are permitted; crucially, at **each** division the r factor is actually supplied by the preceding integral shear, and the product bound is reestablished before the next step. This is not a claim that the initial divisor bank contains such products. Including reduction at each end and reversing the final reduction costs at most 244 edges. The bound is for reachability, not for sampling one path uniformly among all edges.
+
+**Both legs at once to precision (9).** Write `A=U+Hm a, B=U+Hm b`. In the prescribed intervals the ranges of a,b each have length `J=p^.66/(Hm)≫p^.589`. They give (2); the remaining condition is exactly `AB≡−p/4 mod q`. The count is
+
+    (q−1) J²/q² + O(√q log²q).
+
+Indeed expand the two progression indicators in additive characters mod q. The normalized ℓ¹ norms of their Fourier coefficients are `O(log q)` by the geometric series and `(Hm,q)=1`, and the inverse permutation contributes a Kloosterman sum bounded by `2√q` at every nonzero frequency pair, including the axes. The endpoint rounding at the zero pair is absorbed. The main term is `≫p^.398` vs `p^(.39+o(1))`. All pairs have A and B smaller than F and give direct k in the stated range by size. At fixed F the kernel line mod p determines B using the row `(2B,F)` and `B<p`, then A by its reduction mod F since `(B,F)=1`. Distinct states here thus give distinct left cosets already at level one. For the direct X count, X and F determine the integer product AB exactly, hence the factor pair up to `p^o(1)`. Across different F we only assert this bound on multiplicity for the ordered pair `(X,C)`, not for unmarked Hecke cosets.
+
+**Example (EVIDENCE, arithmetic only, outside the size prescriptions).** At `p=1008114241≡1 mod 840`, use `H=2,m=11,ℓ=2,q=29,F=319,C=80,U=40`. A genuine lift has `T=141874`, `k_T=255551855`, `X_T=315916524`. The pairs
+
+    (141874,141874) → (238,141874) → (238,238)
+     → (37880,238) → (40,225386) → (40,172)
+     → (11524,172) → (172,11524) → (172,40)
+
+use shears by multiples of 638 and the primes 947 and 67, both `1 mod 11`. Check primality by trial division and directness at each pair using `k=(p+4AB)/319`. The target `(40,40)` fails at 29. Neither starting integral slot has an ES completion: enumerate `y z|80` for `319|p z+y`, and `y V|315916524` for `255551855|V+α y` with both α below. Both tests give empty lists. These are the debt-one screens of §7, not a numerical verification of its thresholds.
+
+## 7. Two exclusions among the same genuine starts
+
+For clarity the standard lift notation at an arbitrary direct level d is now
+
+    X=(p+d)/4=G y V,     u=y h,     (V,h)=1,
+    d z=V+α y h²,        α=1 (II) or p (I).
+
+These are the equations of [ISLAND](../z132/ISLAND.md) §1 with renamed letters. The credit is `Gy`, debt h, second slot `pGyz`; this includes unrestricted coefficients and positive lifts (multiply the defining congruence by V). We need only necessary conditions for the two counts.
+
+**Static.** At `pGyz=pC` we have `F V=p z+α y h²`, excluding I since `F,V<p`. To count any occurrence with `h≤Z=p^.225`, strip the fixed product `Hℓ` from `Gyz=C`, writing
+
+    G=G₀G₁,   y=y₀y₁,   z=z₀z₁,   G₀ y₀ z₀=Hℓ.
+
+Such an assignment exists by prime valuations, with `p^o(1)` choices. Two of `G₁,y₁,z₁` have product `≪(p^.74/H)^(2/3)`. Fix that pair, in `≤(p^.74/H)^(2/3) p^o(1)` ways including the choice of which pair. All three of G,y,z are now determined mod m, since `4Gyz≡1 mod m`. Thus `p z+y h²≡0 mod m` leaves at most two classes of h. Finally, depending on the pair, F divides one of the known **positive** integers
+
+    (y,z): p z+y h²;   (G,y): p+4G y² h²;   (G,z): 4G p z²+h².
+
+The latter tests follow by multiplying the first by `4Gy,4Gz` respectively. Each leaves only divisor-many F. The number of q lost is at most
+
+    p^o(1) (p^.74/H)^(2/3) (1+Z/m) = o(p^.72/(H log p));
+
+indeed the ratio up to subpowers is `≤p^(.74·(2/3)+.205−.72+.051/3)≤p^−.004`. This counts against the actual primes of (8), not against possible real values of C.
+
+An ES solution retaining `pC` would split `F/(pC)` and force `F|p z+y` with `y z|C` by [SMALL](../z131/SMALL.md) §1: the two coprime summands in the divisor test cannot both use only C, since `C+1<F`. This is already covered by the same count with `h=1` (whether or not a direct level was specified).
+
+**Direct.** For any `d` with `H|X`, count the existence of a lift of either type with `h≤p^.08`. Strip H from `G y V` in the same manner. Fix the two smallest remaining factors, costing `≤(p/H)^(2/3) p^o(1)` choices. With h and α also fixed we now have, according to which pair was fixed,
+
+    (y,V): d | V+α y h²;   (G,y): d | p+4α G y² h²;   (G,V): d | 4G V²+α p h².
+
+These follow by multiplying by `4Gy,4GV` and using `4G y V≡p mod d`. Thus at most `p^(.08+o(1))(p/H)^(2/3)` direct d are bad in this sense. This also covers any ES solution at X, by splitting `d/(pX)`: there must be a pair with `yV|X` and `d|V+α y`, up to exchange.
+
+Over (8), after the static deletion, the count in §5 item 1 is at least `p^(.82−o(1))/H²`. For each such d the multiplicity in this count is `≤p^o(1)`: indeed `4T²≡−p mod d`, `T<d` since `d>p/4` while `T≪p^.9`, and there are at most `2^ω(d)` roots; T fixes F and q. Thus the direct deletion is negligible even as a count of the constructed states: the ratio is at most `p^(.08+2/3−.82+4·.051/3+o(1))=o(1)`. Moreover the number of q where it deletes more than half of item 1 is negligible, by the uniform lower bound `p^(.1−o(1))/H` per q. This proves §5 item 4.
+
+**Meaning.** There is only one remaining split prime in the test (4), the funded pair passes at m, and both legs can actually be routed, separately exactly and jointly to relative precision `O(p^−.08)`. Despite this, even *other* choices of both factors at that static slot cannot pay on the retained population. An argument using §6 cannot infer that q divides the right integer from any of those support statements. This does not exclude using a special q discarded in §7 or changing the static slot. The two large costs at `X_T,pC` refer to unrestricted competitors retaining one specific slot in its specified role, not to the minimum over levels. All screens of §4 apply; the elementary upper counts alone, unlike (1),(8), need no nonresidue supply.
