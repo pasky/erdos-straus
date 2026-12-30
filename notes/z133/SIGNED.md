@@ -6,7 +6,7 @@ Result: Two one-sided estimates (A) below, at b and at c, would give four strict
 
 Label: CONDITIONAL on (A) and the stated inputs. The one-arm transfer (§2) is elementary. The unsigned and spacing estimates (§3) are PROVED relative to [z132 HUB](../z132/HUB.md) §6's unsigned estimates and adaptations below, [z131 MANY](../z131/MANY.md) §§3–5, and [COLLISION](COLLISION.md) §4.1 (`959d362a8`, links on integration): Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Mertens, PNT, Stirling, CRT, elementary moments, lower linear sieve, bounded differences and the cited spacing argument. §4 also uses HUB §§1–4, COLLISION §§1–2 and [z129 CHARGE](../z129/CHARGE.md) §3 with their inputs (including Brun–Titchmarsh and [z131 REACH](../z131/REACH.md) §2). The fourth drop additionally assumes [z132 TAIL](../z132/TAIL.md) §3's adaptation, **including** [z131 INTERSECT](../z131/INTERSECT.md) (9) and [SIDESTEP](../z131/SIDESTEP.md) (4), Hughes arXiv:2612.15815v1 proof internals and Dirichlet GRH there, unrefereed. Earlier waves at `64dabdfcc`. No adoption or independent review of these inputs here. The first three drops in this conditional deduction do not use those determinant inputs. Neither HUB (5) nor TAIL (10) is assumed.
 
-Additional result: §5, CONDITIONAL on the **unmasked** SIDESTEP §5 (4) and its inputs (including the adaptation of Hughes and Dirichlet GRH), the normalized left side of (A) is `≤O(w²/T)`; §6, PROVED rel. §3 and elementary finite-field linear algebra, an artificial conditional sign law still costs `≫1/T` with even exact pairwise independence. It quantifies how many shifts one would need if using only conditional low-order laws of this kind. Not a barrier to exploiting the actual arithmetic of the signs.
+Additional result: §7 gives an upper bound **`O(w/T)`** for the normalized positive part in (A), via a band sieve for the reciprocal orientation count and a bounded signed comparison. CONDITIONAL on the **unmasked** case of INTERSECT (1) (at its stated band parameters) and the §3 inputs, including the adaptations of Hughes and Dirichlet GRH as above. It needs neither INTERSECT (9) nor SIDESTEP (4). A separate prime-arm argument (§5) gives `O(w²/T)` conditional instead on the unmasked SIDESTEP (4) and its inputs. §§6,8, PROVED rel. §3, the unsigned part of §7 and elementary finite-field linear algebra: an artificial conditional sign law still costs **`≫w/T`** with even exact pairwise independence. It quantifies how many shifts one would need if using only conditional low-order laws of this kind. Not a barrier to exploiting the actual arithmetic of the signs.
 
 Scope: At fixed sufficiently large p, unrestricted minima per chosen level, not over levels. No payment, iteration to one, or ES claim. Ineffective and numerically vacuous (`w^.98=o(w/(log w)^4)` is used). The one-arm estimate is OPEN, not a quoted consequence of a two-point estimate or of GRH. No comparison of difficulty or novelty claimed.
 
@@ -170,4 +170,103 @@ Let `J` denote the expectation on the left of (A), now over a and these signs. U
 
 we have `J/T≥exp(−(j/2)log T−O(j))` eventually. In particular this violates (A); for pairs `J≫1`. The two-point comparison in §5 is compatible with the model to its stated precision: conditionally independent fair signs at the two prime remainders kill every term in the unweighted pair expansion with a twisted prime, and the two untwisted comparisons are unchanged. Sign changes have not modified any unsigned law. This gives a model floor for using only such laws, not a lower bound for J at the actual integer. At the COLLISION §6 parameters the necessary scales in this model are `log w` and `(log w)²` respectively. The test (A) avoids explicit prime tuples but **not** the need for information beyond those pairwise data.
 
-**Gap.** A fixed-p comparison for one prime arm after weighting by `U_s` with the full saving in (A) has not been proved here. The other rough factors are not inputs to the m-, band- or cofactor coefficients at a fixed pair in §5. Conditioning only on the small-prime digits in (3) loses those rough-factor tests.
+## 7. A sharp two-point scale via reciprocal orientation weights
+
+Use either parameter set in §§1–4. Here we give a different route, using the **unmasked** case of INTERSECT (1), with the twist by `−pg` as there, but **not** the single-prime comparison of SIDESTEP. We prove
+
+    𝔼_a N exp(−τ B) ≪ w,                                            (7)
+
+and hence `𝔼_a [∑_s (Y_s−P_s) U_s]₊ ≪ w` by `U_s≤e^τ exp(−τ B)`. In particular (1) holds with exceptional proportion `O(w^{d₀+1}/T)` in place of `L^{−A+o(1)}`, `d₀=2,1` in the respective rows, by the lower bound on N in §5. This is still only `L^{−o(1)}`. In this section we use just §5's elementary estimate `𝔼 N≪T/w^{d₀}`, not its prime comparison. In either row, the survivor count `≫S/w^{d₀}` in §3 and (3) also imply `𝔼 N≫T/w^{d₀}`.
+
+The reason for changing weights is that if `Q_s` has h distinct primes, a fair-sign model gives probability `2^{−h}` of splitting, rather than a constant. Keeping this factor avoids a high-moment loss on rough cofactors. To see the saving at the diagonal we need not just an upper mean but a concentrated **lower** bound of the right order for the resulting unsigned sum.
+
+### 7.1. A two-sided unsigned calculation
+
+Fix a residue in the period through S as in §3, and write `M=∑_{s:I_s=1} a_s^*`, with `M≤2T`. The following estimates apply also with the maximum convention for T. Let
+
+    h_s=ω_{>Z₀}(n_s),    J_s=binom(ω_𝒬(n_s),2),    𝒬=(X^.18,X^.19] on primes,
+    W_{sg}=I_s M_{sg} J_s,     C=∑_{s,g} W_{sg} 2^{−h_s}.
+
+Here `ω` counts distinct primes. The pair count is bounded by an absolute constant; its role is in the determinant length in §7.2. We prove, uniformly conditional on this residue,
+
+    𝔼 C ≪ M/w + O(L^−20),      𝔼 ∑_s Y_s 2^{−h_s} ≪ M/w + O(L^−20),
+    Pr(C<c M/w) ≪ w/M    when M≫T/w^{d₀},                           (8)
+
+for some fixed `c>0`. The first line holds with the `O(L^−20)` terms added to the bounds; if `M=0` the sums vanish. The estimates on nontrivial M refer to the full conditional interval, not to an arriving set.
+
+**Band polynomials.** On each label use the primes in `(Z₀,X^δ]`, `δ=.0001`. Subdivide into the nonempty intersections with `(X^{δ/2^{j+1}}, X^{δ/2^j}]`, `j≥0`; there are `O(log w)` bands here, distinct from the earlier K bands. Let `b_j` count hits in band j. There are at most `2/δ` prime factors of `n_s` above `X^δ` since `n_s<X²`. Therefore
+
+    2^{−2/δ} ∏_j 2^{−b_j} ≤ 2^{−h_s} ≤ ∏_j 2^{−b_j}.
+
+Take `r_j=40+2j`, and put
+
+    u_j=∑_{a=0}^{r_j} (−1/2)^a binom(b_j,a),    e_j=2^{−r_j−1} binom(b_j,r_j+1),
+    U=∏ u_j,       H=U−∑_j e_j ∏_{i≠j} u_i.
+
+By Bonferroni, `0≤u_j−2^{−b_j}≤e_j` (apply to independent fair choices on the hits). By telescoping, `H≤∏2^{−b_j}≤U`. H need not be positive. **Per monomial** of H or U the product of tested primes is at most
+
+    X^{δ ∑_{j≥0}(41+2j)2^{−j}} = X^.0086.                            (9)
+
+Thus the lower polynomial sees a constant fraction of the full rough log-log mass without consuming the two-label period budget.
+
+In the independent-digit model for one label let `μ_j=∑_{l in band j}1/l≤1` eventually by Mertens. For `t=r_j+1` the second moment obeys
+
+    𝔼 e_j² ≤ 4^{−t} ∑_{a=0}^t μ_j^{t+a}/((t−a)! a!²)
+           ≤ (μ_j(1+μ_j)/4)^t / t! .
+
+Indeed two t-subsets with `t−a` common hits have two private sets of size a. The mean of `2^{−b_j}` is `∏(1−1/(2l))≥1−μ_j/2≥1/2`. The sum of `‖e_j‖₂` is below `.01` by the displayed factorial bound (`≤∑_{t≥41}2^{−t/2}` suffices). Thus by independence, the product of upper means differs from the product of true means by at most a fixed factor, and the total relative loss in the lower mean is at most `.02`. Also
+
+    ‖H‖₂ ≤ (∏ ‖u_j‖₂) (1+∑ ‖e_j‖₂/‖u_j‖₂),
+    ‖u_j‖₂ ≤ ‖2^{−b_j}‖₂+‖e_j‖₂.
+
+Since the reciprocal mass from `Z₀` through `X^δ` is `2 log w+O(1)`, this proves
+
+    𝔼 H ≍ 𝔼 U ≍ 1/w,        𝔼 H² + 𝔼 U² ≪ w^{−3/2}.                 (10)
+
+For the second bound use `𝔼 4^{−b_j}=∏(1−3/(4l))`. Absolute fourth moments are at most `w^{O(1)}` by `|H|+U≤O(1+log w)(3/2)^{∑b_j}` and the Euler product.
+
+**Transfer and variance.** In any one- or two-label unsigned moment with `M_{sg}` and U or H evaluated on each label, optionally with its `J_s`, we may pass to the joint independent-prime-digit model at absolute error `O(L^−100)` per term. This includes squaring one label. Here are details concerning the longer moduli:
+
+* Expand U,H and any `J_s` exactly. For each polynomial (9) gives at most `O(1+log w) X^.0086` terms: the selected subset determines its squarefree product, and there are at most `O(1+log w)` choices of the distinguished band. Coefficients in each expansion are bounded by one before grouping. Four anchor primes cost `X^.76` terms. All these moduli are disjoint from the period through S and from the medium and original band primes.
+* Use the Boolean subset inversion in §3 for the remaining small tests, through `Z₀`, with truncation `⌈w^{3/2}⌉`. Multiply its positive error majorant by `∏ O(1+log w)(3/2)^{∑ b_j}` only **in estimating the model mean**. For the actual transfer bound each polynomial instead by its absolute coefficient expansion (same support (9)), leaving `J_s` positive. The absolute expansions are bounded pointwise by that exponential majorant and have model moments `w^{O(1)}`. Anchor counts have bounded model moments by their bounded total reciprocal mass. Both ranges are independent of the small tests in this model; thus the inversion error is still smaller than `L^−100` by any fixed log power. CRT rounding for both the polynomial calculation and error majorant is `X^{−1+.76+.0172+o(1)}` in total in the conditional progression. This uses the `X^{o(1)}` list and period counts of §3, and handles repeated primes by testing the intersection of their required classes.
+* For distinct s,u the digit model above S factors between labels up to absolute error `O(1/S)` in each of these moments. In the small part the total variation bound is `O(∑_{l>S}1/l²)=O(1/S)` since hits at the two labels are disjoint, also when the second digits are recorded on hits. In the new bands the corresponding error `O(1/Z₀)` in variation costs `O(w^{O(1)}/√Z₀)` on the expectations by coupling and Cauchy with the fourth moments, negligible. The anchor terms obey the same comparison or one can use their expanded moments. Within each label these three ranges are independent in the model. In particular the anchor mean tends to `log(.19/.18)²/2>0`.
+
+For the conditional sum `C_H=∑_{s,g} W_{sg} H(n_s)`, the independent mean is `≍M/w` by (10). Its variance on the interval is
+
+    ≪ M/w + S 4^m · O(1) + O(L^−90)
+
+if one only uses the absolute `O(1/S)` two-label error. That estimate alone is useless. In the **small part use instead** the relative no-hit and list comparison in §3 before summing over g: the joint probability of the two indicated small tests, conditional on `I_s=I_u=1`, differs from the product by relatively `O(L^−.6)`, by disjointness and the weighted-draw calculation for fixed corrections. This improves the off-diagonal error to `O(M² L^−.6)+O(L^−90)` by (10) and the negligible new-band and anchor errors. The diagonal is `O(M/w)+O(L^−90)`: the same-g part uses (10) and the bounded anchor second moment, and for different d at one s the double-split probabilities summed over all choices cost `≤L^{−log 2+o(1)}`. This last cost is absorbed for `M≫T/w^{d₀}`. Consequently the lower tail in (8) follows by Chebyshev and `C≥2^{−2/δ} C_H`, taking account of the fixed constant. The upper means in (8) use U with or without the anchors, summing over d even in the existential test. This proves (8).
+
+### 7.2. Bounded signed variables
+
+Let `b_{sg}` indicate that every prime above `Z₀` dividing `n_s` splits for `−pg`, and use
+
+    R=∑_{s,g} W_{sg} (b_{sg}−2^{−h_s}),       Z=C+R=∑_{s,g} W_{sg} b_{sg}.
+
+The off-diagonal of `𝔼 R²` at distinct s,u is `O(L^−30)` **without** conditioning on period residues. This uses MANY §2 (3) with one change: multiply each `R_{sg}−1` there by `2^{−h_s}`, since here `b_{sg}=2^{−h_s} ∏_{l|n_s, l>Z₀}(1+(−pg/l))`. In particular there is still no principal term in the expansion on the distinguished side. We spell out the inputs:
+
+* In the expansion at the first label, for each prime `k′>Z₀` of that label the coefficient on `n_s/k′` is now `2^{−1−ω_{>Z₀}(n_s/k′)} C_g(n_s/k′)` in MANY's notation, bounded by one. This is exact off squares above `Z₀`. Even on squares the expanded sum is bounded by `O(w²)` using the number of these prime divisors. Their exceptional probability `O(D S/Z₀)` per s by counting multiples is negligible, also after allowing bounded anchor counts. On the other label the entire centered factor has absolute value at most one and depends only on the remaining cofactor after removing the bands.
+* Use the unmasked case of INTERSECT §1 (1), with `mk′=u n_s`, `mk′+u−s=s n_u=A′ h′` and the `4suD` class separation, here m local. Test the small parts through `Z₀` in the m coefficient on the first side and on `A′,h′` on the second, including exact powers as in COLLISION §4.2. Its band weight on `A′` is the product of the fixed split indicators for the second correction. The first prime `k′` has twist `(−pg/k′)` for the **fixed** correction at s. Split inside and outside 𝒬, adding to the first anchor count the number of other anchor primes if `k′∈𝒬` as in MANY. Thus at least one anchor remains on `m/u`. The variant allowing repeated primes at a square costs the same negligible error.
+* The lengths are `≥X^.18/2` and `≥Z₀/2`, with product `≍Xsu`, in the determinant window. Coefficients, sharp interval separation and summation costs obey MANY §2's bounds: in particular `4suD≤L³`, `g≤L`, the two bank choices together cost `4^m=L^{o(1)}` with m here the bank size, and the finite rescaling of the second interval affects neither the dyadic range nor Perron. The `L^{−200}` saving in (1) more than covers these factors and the two s sums, exactly as there. This comparison needs neither an observation on the incoming profile nor a prime-minus-rough term.
+
+For the same-label terms use boundedness rather than the high cofactor moments of MANY. Except on the double-split event of §5, each nonzero label has only one g, so the diagonal is bounded by `O(𝔼 Z+𝔼 C)`. The double-split error is negligible by the same Cauchy argument with `N⁴` as in §5 (all coefficients here bounded and at most `2^m` choices). Now `𝔼 C≪T/w^{d₀+1}` by (8) and `𝔼 M≪T/w^{d₀}` by §5's survivor upper bound. With `𝔼 Z≤𝔼 C+(𝔼 R²)^{1/2}` this gives
+
+    𝔼 R² ≪ T/w^{d₀+1}.                                             (11)
+
+In particular no first moment asymptotic for the actual all-split count has been assumed.
+
+### 7.3. On the same row measure
+
+To prove (7), keep good period residues with `M≫T/w^{d₀}`. The discarded residues cost negligibly by §3's sieve and Cauchy with `𝔼 N²≪T²`. Likewise remove the double-split event. On each good residue `𝔼 (N−M)²≪ M` conditionally by (3), with the comparison and absolute errors absorbed. Hence rows with `N>2M` cost `O(1)` in conditional expected N by `N≤2(N−M)²/M` there.
+
+On the rest charge failures of `C≥cM/w` by (8), at conditional expected cost `O(w)` in N. If `|R|≥cM/(2w)`, bound `N≤2M≪ w² R²/M`, of unconditional expected cost `O(w)` by (11) and `M≫T/w^{d₀}`. Otherwise `Z≥cM/(2w)`, so `B≫M/w` by the bounded anchor count and absence of double splits. This gives `τ B≫w^{6−d₀}`; the resulting `2M exp(−τ B)` is negligible since `log T=o(w)`. This proves (7). ∎
+
+## 8. Matching the two-point model cost
+
+The model in §6 can achieve `J≫w` for `j=2`, keeping all its stated pairwise independence. Draw all artificial signs **except** the one distinguished sign on each active label independently first. Let F be the number of active labels having no inert sign yet. Then
+
+    𝔼 F = 2𝔼 ∑_s Y_s 2^{−h_s} ≪ T/w^{d₀+1}
+
+by (8) and §5's survivor upper bound. Now run the §6 field construction only on these F distinguished signs, conditionally, drawing the others independently. Given all first-round signs, the entire set of distinguished signs still has independent fair law on any pair, so the pairwise law of complete labels is unchanged. With probability bounded below we have both `N≫T/w^{d₀}` and `F≪T/w^{d₀+1}`, by §3 and Markov. On those rows the conditional chance of `B=0` is at least `1/(4 max(1,F))`, giving `J≫w` after subtracting the negligible negative contributions as in §6. All estimates used in this lower construction are unsigned. The signed off-diagonal in §7.2 is exactly zero in this model by pairwise independence. Thus even the normalized scale `w/T` of (7) cannot be improved using only the two-label sign laws of this model.
+
+**Gap.** The one-arm notation should not hide the strength of the mask. For example `𝔼 N exp(−τB)` is already bounded by `𝔼 [N 1_{B≤T/w⁶}]+O(T/L)`, by `τ=w⁷/T` and the first moment of N. Conversely (1) forces a lower-tail conclusion near this scale given (A). The rough factors on the other shifts are not inputs to the fixed-pair coefficients in §§5,7. No proof of the required saving at the actual integer or activation of the fourth arrow without it is claimed.
