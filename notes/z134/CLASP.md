@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: Simultaneously for all primitive `hp+v`, `hv≤X^.001`, outside `O(X^.998)` primes `X<p≤2X`, a solution sharing a prime `>X^(5/12)` in **any denominator**, or sharing a divisor `>X^.95` in their lcm, requires one of the exact coincidences (2) below. For `h,v≡1 (4)` this requires the NF1 payment on that very shift. For `h>v` in these classes, even a prime `>X^.45` shared with any NF1 modulus forces it. In particular on balanced inverse-five residuals one can exclude even the last large Type I slot of [SKEW §9](../z133/SKEW.md) with a power saving over **pairs** `Q,m`. Under §4's prime hypothesis, both unrestricted minimum debts three and arbitrarily long initial shift exclusions coexist with this all-slot veto and a disjoint ★ hit.
+Result: Simultaneously for all primitive `hp+v`, `hv≤X^.001`, outside `O(X^.998)` primes `X<p≤2X`, a solution sharing a prime `>X^(5/12)` in **any denominator**, or sharing a divisor `>X^.95` in their lcm, requires one of the exact coincidences (2) below. For `h,v≡1 (4)` this requires the NF1 payment on that very shift. For `h>v` in these classes, even a prime `>X^.45` shared with any NF1 modulus forces it. On balanced inverse-five residuals, even allowing the last large Type I slot of [SKEW §9](../z133/SKEW.md), the number of bad **pairs** `Q,m∈(Y,1.1Y]` is `O(Y^1.996)` (unconditional upper bound; no lower bound for the pair family; no power saving asserted on SKEW's fixed-gap locus). Under §4's prime hypothesis, both unrestricted minimum debts three and arbitrarily long initial shift exclusions coexist with this all-slot veto and a disjoint ★ hit.
 
-Label: §§1–3 PROVED relative to the Elsholtz–Tao prime parametrization as in [z78 WILD_ES §6](../z78/WILD_ES.md), quadratic reciprocity and the elementary divisor bound. §5 EVIDENCE: one exact finite replay including all-slot and NF1-modulus exclusion at `1,354,779,721`, no independent check yet. §4's simultaneous prime supply CONDITIONAL on the quantitative bivariate Schinzel hypothesis stated there; also CRT, Dirichlet and quadratic reciprocity. The algebra of the two minima uses [SKEW §§7–8](../z133/SKEW.md) and [PUSH §1](../z132/PUSH.md) as credited below. No effectivity or priority claim.
+Label: §§1–3 PROVED relative to the Elsholtz–Tao prime parametrization as in [z78 WILD_ES §6](../z78/WILD_ES.md), quadratic reciprocity and the elementary divisor bound. §5 CERTIFIED only at `p=1,354,779,721`, for the two primes Q,m, activation through price five, both debt minima, all-slot and NF1-modulus exclusions and the displayed ★; the NF1 exclusion on inactive shifts uses the elementary sign argument below. Both engines and coverage are specified in §5. §4's simultaneous prime supply CONDITIONAL on the quantitative bivariate Schinzel hypothesis stated there; also CRT, Dirichlet and quadratic reciprocity. The algebra of the two minima uses [SKEW §§7–8](../z133/SKEW.md) and [PUSH §1](../z132/PUSH.md) as credited below. No effectivity or priority claim.
 
 Scope: All positive triples of both types, including p-slots of unbounded relative height. The exceptional set can contain a prescribed prime. The trap varies both factors; **not** a deletion estimate on SKEW's fixed gap, nor a deduction of its prime supply from a one-variable hypothesis. No exclusion of unrelated payments or proof or disproof of ES.
 
-Review: none.
+Review: cross-model hostile Claude Opus, [REVIEW_CLASP_OPUS](../../data/z134/xreview/REVIEW_CLASP_OPUS.md) at `04a634424`, ACCEPT-WITH-FIXES on note and script `5ec693cb8`. §§1–4 and §5 reductions checked by hand, author script replayed and the fixed-prime claims independently checked (report §§1–3 and Appendix; §5 below). Type I parametrization taken from TRYHARD/ET; no independent SKEW audit, prime-supply verification, numerical check of the asymptotics or positive controls for reviewer parts E/F. Review fixes here not separately re-audited.
 
 Triage: BARRIER-SCOPED (reuse of factors of active shifts).
 
@@ -17,15 +17,15 @@ STATUS delta: none.
 |Screen|Check|
 |---|---|
 |F1 odd squares|The incidence estimate is an upper bound at primes. The activation in §4 requires negative signs at Q and m, impossible for a coprime odd square.|
-|F2 numerator eight|The exact exclusions use `e,f≡3 (4)` where indicated and the ties `4acd−1,4acd−p`; the separately planted ★ need not have an even coefficient after dividing out four. No payment claim at 8/131 or 8/241.|
+|F2 numerator eight|The exact exclusions use `e,f≡3 (4)` where indicated and the ties `4acd−1,4acd−p`. In §5 the ★ coefficient `5103` is odd. No payment claim at 8/131 or 8/241.|
 |F3 composite zeros|The denominator list uses primality of p, not available at 105 or 4545. No assertion about their representations.|
 |F4 restricted primes|No universal ★ or López assertion (409,2521); both types without the single-field restriction are counted (3361). At 2521 the inverse-five factors `11,191` are not in the balanced asymptotic construction; see the actual Type II retention in SKEW §5.|
 
-**Exit tested.** Given a negative divisor of `hp+v`, it would suffice to find an NF1 divisor on the shift. Failing that, can one still force a payment at the given p using at least one of the negative prime factors in some denominator, even after changing both slots and type? The obstruction below applies even with the whole negative divisor list available at a *first* activation (§4). It uses the actual common divisor on one input; there is no exchange of large factors between shifts or inference of a class from the sign alone. Counting over inputs is only for the obstruction. The argument does not require separation from a square.
+**Exit tested.** At the soluble prime in §5 every solution avoids all negative prime factors of the first active shift in every denominator and NF1 modulus. Counting over inputs is only for the obstruction; there is no exchange of large factors between shifts, inference of a class from the sign alone or required separation from a square.
 
 ## 1. Exact coincidences
 
-Take `X<p≤2X` prime, `p≡1 (4)`. For any solution use the usual positive Elsholtz–Tao coordinates `a,b,c,d,e`, `a≤b`, `a+b=ce`, with `a,b,c` pairwise coprime:
+Take `X<p≤2X` prime, `p≡1 (4)`. For any solution use the usual positive Elsholtz–Tao coordinates `a,b,c,d,e`, `a≤b`, `a+b=ce`, with `a,b,c` pairwise coprime ([TRYHARD §2](../z113/TRYHARD.md)):
 
 ```
        equation                  denominators
@@ -48,7 +48,7 @@ Take `N=hp+v`, `(h,v)=1`, `hv≤X^.001`. Call the following **coincidences** (al
  I     va=hc,       ve=h,        hf=v,        hvf=v²+4dh²c².           (2)
 ```
 
-**Theorem.** Outside `O(X^.998)` primes in this dyad, for **every** such shift and **every** solution, if `gcd(N,pabcd)` has a prime `>X^(5/12)` or exceeds `X^.95`, that solution has a coincidence. In II even a prime `>X^.01` suffices.
+**Theorem.** There is an exceptional set `E_X` of primes in this dyad with `|E_X|≤X^.998` for sufficiently large X. For `p∉E_X`, for **every** such shift and **every** solution, if `gcd(N,pabcd)` has a prime `>X^(5/12)` or exceeds `X^.95`, that solution has a coincidence. In II even a prime `>X^.01` suffices.
 
 For `h,v≡1 (4)` only the first entry in either row is possible: reduce the others modulo four. By primitivity the first entry sets `(a,c)=(v,h)` in II and `(a,c)=(h,v)` in I. Thus the respective factorizations are
 
@@ -60,7 +60,7 @@ These are actual NF1 payments ([TRYHARD §2](../z113/TRYHARD.md)). In particular
 
 ## 2. Counting the overlaps
 
-We exclude (2) and count primes with a remaining overlap. Work first with h,v fixed and dyadic boxes of coordinates of (1). Capital letters A,B,C,D,E,K denote scales of a,b,c,d,e,f, respectively. All numbers used as divisibility targets have polynomial size in X. Throughout `X^o(1)` pays for divisor choices of nonzero integers, dyadic subdivisions and constant factors. A modulus Q below is any **divisor** of N, not necessarily prime. It is coprime to `hpv`. When counting choices of Q through a specified other nonzero multiple we do not need to sum independently over the interval of Q.
+We exclude (2) and count primes with a remaining overlap. Work first with h,v fixed and dyadic boxes of coordinates of (1). In §2 only, A,B,C,D,E,K denote scales of a,b,c,d,e,f, respectively. In §2.3 W is a residue numerator, not a scale. All numbers used as divisibility targets have polynomial size in X. Throughout `X^o(1)` pays for divisor choices of nonzero integers, dyadic subdivisions and constant factors. A modulus Q below is any **divisor** of N, not necessarily prime. It is coprime to `hpv`. When counting choices of Q through a specified other nonzero multiple we do not need to sum independently over the interval of Q.
 
 ### 2.1 Type II
 
@@ -139,7 +139,7 @@ This proves the theorem: all the per-shift costs are `≪X^(.991+o(1))`, and the
 
 ### 2.5 Even the NF1 moduli
 
-**Extension.** For `h>v`, `h,v≡1 (4)`, enlarge the exceptional set within the same bound. Suppose a **prime** `Q>X^.45` divides N and one of the two NF1 moduli of a solution, namely `4dcu−1` in II or `4dcu−p` in I for `u=a,b`. Then (3) already holds on N for that solution. These moduli include the NF1 divisors with arbitrary positive coprime parameters in [TRYHARD §2](../z113/TRYHARD.md), by its reconstruction and both orders of the legs in (1). We again count in the absence of (2).
+**Extension.** For `h>v`, `h,v≡1 (4)`, enlarge the exceptional set within the same bound. Suppose a **prime** `Q>X^.45` divides N and one of the two NF1 moduli of a solution, namely `4dcu−1` in II or `4dcu−p` in I for `u=a,b`. Then outside the enlarged exceptional set the solution has a coincidence (2), hence (3) on N. These moduli include the NF1 divisors with arbitrary positive coprime parameters in [TRYHARD §2](../z113/TRYHARD.md), by its reconstruction and both orders of the legs in (1). We again count in the absence of (2).
 
 **II.** Write w for the other leg. Since `4dcu−1 | pc+u`, we have
 
@@ -151,7 +151,7 @@ If `C≥X^.01` and `u=a`, fix a,d and use the third condition for Q. The first t
 
     Q | 4hdv a²−(he−v)².
 
-This right side is nonzero modulo any prime dividing h. For each such Q the second condition gives at most two classes of c. Use `EC≪B` and recover `b=ce−a`. Both costs are `≪X^(.99+o(1))`.
+Since `h>v≥1` and `(h,v)=1`, there is a prime dividing h, and the right side is nonzero modulo every such prime. For each such Q the second condition gives at most two classes of c. Use `EC≪B` and recover `b=ce−a`. Both costs are `≪X^(.99+o(1))`.
 
 **I.** We have `Q|vu−hc` since the modulus divides `pu+c`, and `Q|4dh²c²+v²` by substituting the two residues. For `C≥X^.01` fix a,d,e as in §2.2. If `u=a`, choose Q among divisors of f. If `u=b`, then `Q|(ve−h)c−va`, so
 
@@ -237,16 +237,18 @@ Additionally choose a fixed integer `R>J` and a sufficiently large prime `P>B`, 
 
 Every remaining prime exceeds the total degree and divides none of the leading coefficients of the substituted forms, so the product cannot vanish everywhere modulo it. Before substitution the nonlinear polynomials up to scalar are `u Qm+w`, `uw≠0` by exclusion of `(h,v)` and primitivity. All are irreducible over the rationals by primitivity in one variable over the polynomial ring in the other, and pairwise nonproportional by the distinct shift ratios (including ratio zero for p). Invertible rational affine substitution preserves these properties; admissibility excludes content. Apply the hypothesis with `Y<Q,m≤1.1Y`, delete the diagonal and the pairs of §3 and, for inverse five, §3.1. The deletions have smaller order than the assumed supply.
 
-For every other listed primitive shift, the factors of `a+b` have positive sign, as does the full shift since `χ(b)=1`. Thus the single remaining prime has positive sign too. With `p≡1 mod 4ab`, either NF1 hit there would need a divisor `Z≡−1 mod 4ab`, giving `χ(Z)=(−ab/Z)=−1` by reciprocity. Common factors of a,b in any nonprimitive hit can simply be cancelled as Z is coprime to them. On the active shift apply §3, including §2.5's stronger conclusion on all multiples of the negative labels. This proves all assertions. ∎
+For every other listed primitive shift, the factors of `a+b` have positive sign, as does the full shift since `χ(b)=1`. Thus the single remaining prime has positive sign too. With `p≡1 mod 4ab` as arranged here, either NF1 hit there would need a divisor `Z≡−1 mod 4ab`, giving `χ(Z)=(−ab/Z)=−1` by reciprocity. For the separate finite example where this congruence on p fails at `ab=4`, it suffices that either required class for Z is `3 mod 4` (see §5). Common factors of a,b in any nonprimitive hit can simply be cancelled as Z is coprime to them. On the active shift apply §3, including §2.5's stronger conclusion on all multiples of the negative labels. This proves all assertions. ∎
 
 ## 5. One ordinary prime, without the prime-tuple assumption
 
-**EVIDENCE (single engine).** The assertions 1–3 of §4, with `J=5`, `(h,v)=(5,1)`, occur at
+**CERTIFIED (one input only).** The assertions 1–3 of §4, with `J=5`, `(h,v)=(5,1)`, occur at
 
     p=1354779721 ≡1 (840),      Q=33391,    m=33811,
     5p+1=6Qm,      p=4·12·5531·5103−12−5531.
 
-Replay [scripts/z134_clasp.py](../../scripts/z134_clasp.py):
+Here `p≡1 (4ab)` for `ab=1,2,3,5`, so inactivity excludes NF1 as in §4. For `ab=4` we have `p≡9 (16)`, not 1. But either NF1 class `Z≡−1,−p (16)` is `3 mod 4`. Hence `Z|ap+b` would give `χ(Z)=(−ab/Z)=(−4/Z)=−1` by reciprocity, also impossible on an inactive shift. This sign deduction, not an exhaustive NF1 search on inactive shifts, completes the exclusion through price five.
+
+Author's Python engine [scripts/z134_clasp.py](../../scripts/z134_clasp.py) at `5ec693cb8`, replayed unchanged by Opus:
 
 ```
 ulimit -v 850000; timeout 90 uv run --offline --no-project python -B scripts/z134_clasp.py
@@ -261,5 +263,7 @@ The engine checks primality and activation by trial division and Euler's criteri
 * I with `q|b`: then `a=5c+s q`. Zero s forces `(a,c)=(5,1)` and `f≡4 (5)` dividing `5p+1`, impossible. Enumerate `s c≤2p/(3q)` for positive s, or `|s|a≤10p/(3q)` for negative s, using `acd≤2p/3`. Run d through the least-slot interval, require `ef=4da²+1`, `b=ce−a≥a`, `q|b`.
 
 The additional `moduli` test uses §2.5: `q|100dc²+1` in I, `q|20du²−1` in II, with u either leg. Enumerate `dc≤2p/3` or `du≤p/2` by fixing the smaller coordinate and solving the linear or square congruence in the larger (`q≡3 mod 4`); then use (1) in the least-slot interval. In II the upper cutoff `abd≤p/2` follows from `e≤2ab`. These tests use no asymptotic threshold.
+
+**Independent coverage.** Opus wrote and ran a separate Python engine `indep.py` (source in the [review Appendix](../../data/z134/xreview/REVIEW_CLASP_OPUS.md), `04a634424`, results in its §3). For this p alone, part A used deterministic Miller–Rabin, factorization and Jacobi symbols for primality, the split, signs and primitive activations through five, and checked ★. For **both** q, C checked coprime divisor pairs at every multiple of q in `(p/4,3p/4]`; D checked the II `q|c` range `e≤p/q` by divisor pairs where q does not already divide x; E reordered the I `q|b` progression loops and checked zero s separately. F used a square-root table and tested the two NF1 moduli in both types; G enumerated root classes modulo k and checked debts 1–3 for every coefficient in both types at both levels. No forbidden hits, and a Type II debt-three lift at each level. The independent enumeration checks the conclusions, not every intermediate count in the author's engine.
 
 **Gap.** Even on the first active product the two orientations need not give a new divisor in the required class, or force any of their negative primes into a paid denominator. In §4 the separate solution uses a larger price and avoids those primes. The count proves no restriction at a single hypothetical ES failure, where there are no paid denominators to count. The missing positive step is to force a fresh payment when all these links fail, not merely to find a fresh negative factor.
