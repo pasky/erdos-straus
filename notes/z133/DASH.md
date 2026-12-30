@@ -2,15 +2,20 @@
 
 ## §0
 
-Result: At each hard prime as the least nonresidue ℓ grows, the whole-debt link to both shapes in [FALL](FALL.md) §5 can be made with complementary labels `n≤ℓ^{5/2+o(1)}`, `m=ℓ^{4+o(1)}` instead of `ℓ^{3+o(1)}`, `ℓ^{5+o(1)}`, **if only the second label must contain ℓ**. The first is chosen before the second. Both direct minima are unrestricted. A dichotomy at the same prime p replaces one progression search by a primitive binary norm in a prescribed genus.
+Result: Relative to Dirichlet GRH, every hard prime p with least nonresidue `ℓ≥ℓ₀` admits the Type II whole-debt link of [FALL](FALL.md) §5 between unrestricted direct minima, with complementary labels `n≤ℓ^{5/2+o(1)}`, `m=ℓ^{4+o(1)}` for g prescribed as in §1. The first label n is chosen before m. If no prime `q∈(ℓ,Y₀]` has `(q/p)=−1`, a primitive norm gives `(n,m)=ℓ`; otherwise n contains such a q and `(n,m)=1`. Here `Y₀=ℓ^{3/2}R` with R as in §1.
 
-Label: PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the classical GRH prime-character estimate and least-nonresidue bound, PNT, divisor bound, Mertens, CRT, quadratic reciprocity, Hensel, Erdős–Turán and [z129 CHARGE](../z129/CHARGE.md) §3. Uses the sampler and terminal arithmetic of FALL §§5–6 (compared at `8e5b3c8a8`); details of the size change below.
+Label: PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the classical GRH prime-character estimate and least-nonresidue bound, PNT including fixed progressions, divisor bound, elementary maximal order bound for ω, Mertens, CRT, quadratic reciprocity, Hensel, Erdős–Turán and [z129 CHARGE](../z129/CHARGE.md) §3. Uses the sampler and terminal arithmetic of FALL §§5–6 (compared at `a7d4abc1f`); details of the size change below.
 
-Scope: A strict drop at two jointly constructed direct levels, **not ES or payment**. No transfer from arbitrary arrivals. The opening label may have factors above ℓ; in §§1–4 the second has only primes below ℓ besides ℓ itself. No effective onset, priority claim or bound for the minimum over levels. In particular linked debts are `o(log p)` for growing `ℓ≤(log p)^{1/4−ε}`; this does not assert such debts for all large p.
+Scope: A strict drop at two jointly constructed direct levels, **not ES or payment**. As `ℓ₀` grows these primes have relative density tending to zero among hard primes (CRT and PNT in fixed progressions). The bounds are uniform as ℓ grows for the allowed g,D; no bounded-ℓ claim here (compare FALL §8). No transfer from arbitrary arrivals. The opening label may have factors above ℓ; in §§1–4 the second has only primes below ℓ besides ℓ itself. No effective onset, priority claim or bound for the minimum over levels. In particular linked debts are `o(log p)` for growing `ℓ≤(log p)^{1/4−ε}`; this does not assert such debts for all large p.
 
-Extension (§§5–7): If g is chosen **after** the second label, the same drop and both shapes are available at `m≤ℓ^{13/4+o(1)}`, hence at linked debts `o(log p)` for growing `ℓ≤(log p)^{4/13−ε}`. All prime factors of `m/ℓ` still have positive sign, but need not be below ℓ. Label: PROVED rel. the above inputs plus the fundamental lemma of the sieve in bounded dimension and Weil–Estermann for Kloosterman sums. Screening as in §§1–4. This extension supplies many admissible sign corrections before the b's, not the last divisibility `w|J`.
+Extension (§§5–7): If g is chosen **after** the second label, the same drop and both shapes are available at `m≤ℓ^{13/4+o(1)}`, hence at linked debts `o(log p)` for growing `ℓ≤(log p)^{4/13−ε}`. All prime factors of `m/ℓ` still have positive sign, but need not be below ℓ. Label: PROVED rel. the above inputs including GRH character selections modulo `4ℓ` for B and `4B` for P, plus the fundamental lemma of the sieve in bounded dimension and Weil–Estermann for Kloosterman sums (citation at (9)). Screening as in §§1–4. This extension supplies many admissible sign corrections before the b's, not the last divisibility `w|J`.
 
-Review: none.
+Comparison: With only m required to contain ℓ, these bounds supersede FALL §5's linked exponents `(3,5)`. For the larger label the gap from 2 to 5 narrows to 2 to 4 with prescribed g, or 2 to 13/4 with adaptive g. This does not improve the standalone exponent or assert a coprime link when no second negative is known. FALL §7's exclusions through `ℓ^{2−ε}` are compatible: one may take `0<ε<1/2` there (hence also exclude any smaller cutoff), so that the constructed sign profile has no second negative through Y₀ and lies in the shared branch.
+
+Review: Cross-lab hostile Opus, both ACCEPT-WITH-FIXES. Corrections incorporated, not separately re-audited. No asymptotic-scale or priority check; external GRH and CHARGE §3 used at their interfaces.
+
+* [A](../../data/z133/xreview/REVIEW_DASH_OPUS.md) `ad3943b0b` on `b09c49574`, §§1–4: transfer, lock inequalities, norm, both branches, sampler, positions and deletion; FALL mixing at interface. Toy replay of 300 norms (widened A range) and six chains across both branches with altered support and b range, including the lock tests, not the asymptotic supply.
+* [B](../../data/z133/xreview/REVIEW_DASH_OPUSB.md) `7c3c03e1c` on `83864fa26`, §§5–7: sign gap, bank choices, (9) via standard Estermann, sieve and rank deletion, adaptive root law and composite-g transfer; §§1–4 spot checks only, no reproof of the fundamental lemma. Replayed (9) at four moduli and 26 toy sign instances (25 adaptive corrections and exact transfers, before the theorem's deletion; not the size or lock range).
 
 Triage: NULL for STATUS (pointwise partial link).
 
@@ -40,9 +45,9 @@ After **both labels are fixed**, there are at least `E^{600}` choices b in each 
     standard:  b=4gz,   z=4D w,   w odd,
     signed:    b=2gz,   z odd.                                         (2)
 
-Here is the arithmetic transfer, to make its scope explicit. At `k≡3 mod 4`, `0<k<p`, `x=(p+k)/4`, a direct lift has `F|x`, `k|T+4Fu²`, `T=p` (II) or `1` (I), credit `F(u,x/F)` and debt `u/(u,x/F)`. With gcd h and `x=FhV` the congruence becomes `kc=V+(p/T)h(u/h)²` for some positive integer c. Thus
+Here is the arithmetic transfer, to make its scope explicit. At `k≡3 mod 4`, `0<k<p`, `x=(p+k)/4`, a direct lift has `F|x`, `k|ϑ+4Fu²`, `ϑ=p` (II) or `1` (I), credit `F(u,x/F)` and debt `u/(u,x/F)`. With gcd h and `x=FhV` the congruence becomes `kc=V+(p/ϑ)h(u/h)²` for some positive integer c. Thus
 
-    4/p = 1/x + 1/(p F h c) + (u/h)²/(T F V c).
+    4/p = 1/x + 1/(p F h c) + (u/h)²/(ϑ F V c).
 
 Use (1)–(2) at the following two II levels:
 
@@ -55,7 +60,7 @@ All expressions are integral by `4Gd≡1 (n)` and `4H≡1 (m)`. All parameters o
 
 These debts are minima over both types and **all** lifts at their respective k's, by CHARGE §3 (2) with the squarefree coefficients: `x_i/k_i`, the squared root times its coefficient, and the debt are all `p^o(1)` whereas the right side is `p^{1−o(1)}`. The whole old debt divides the new credit. No slot retention is required.
 
-The standard branch gives `m|p+4gz²`, the signed one `m|(p+gz²)/4`, at exact ℓ-valuation one of the indicated integer. Each integer has positive χ since `g<ℓ`, yet `χ(m)=−1` since all primes of `m/ℓ` are below ℓ. Thus a further negative prime `>ℓ` occurs in **each actual integer**, not necessarily in a useful class. As in FALL §5, on the standard branch keeping the second slot `pH` one can use `k₂=(p+4gz²)/m`, `x₂=16gD V`, `mV=pJ+D w²`, coefficient `16g`, root `D w`. The gcd is `D(w,J)` since `(w,mp)=1`. This displayed lift covers the entire b iff `w|J`, when it pays. Otherwise it only reduces to `w/(w,J)`; the squarefree coefficient g with root `4D w` has the same debt by oddness of w, so again this is a minimum. This last test, **not** the existence of the b's, is a tied divisor condition. There is no proof it can be met here.
+The standard branch gives `m|p+4gz²`, the signed one `m|(p+gz²)/4`, at exact ℓ-valuation one of the indicated integer. Each integer has positive χ since every prime of g is below ℓ, yet `χ(m)=−1` since `ℓ∥m` and all primes of `m/ℓ` have positive χ (below ℓ here; see (7) for the extension). Thus a further negative prime `>ℓ` occurs in **each actual integer**, not necessarily in a useful class. As in FALL §5, on the standard branch keeping the second slot `pH` one can use `k₂=(p+4gz²)/m`, `x₂=16gD V`, `mV=pJ+D w²`, coefficient `16g`, root `D w`. The gcd is `D(w,J)` since `(w,mp)=1`. This displayed lift covers the entire b iff `w|J`, when it pays. Otherwise it only reduces to `w/(w,J)`; the squarefree coefficient g with root `4D w` has the same debt by oddness of w, so again this is a minimum. This last test, **not** the existence of the b's, is a tied divisor condition. There is no proof it can be met here.
 
 ## 2. A small primitive norm in a ramified progression
 
@@ -68,19 +73,19 @@ In particular the upper bound is uniform for our g,D. We make **no** assertion t
 
 Choose a prime `√G<A≤2√G` with `A≡α (8)` (fix any odd representative for α) and `(A/r)=(α/r)` at each odd prime `r|G`. Indeed the independent characters for those signs and the progression mod 8 give a proportion `1/(4·2^{ω(G)})=G^{−o(1)}` by CRT and the divisor bound. The expansion as a sum of characters has absolute coefficient sum one. The GRH prime log-weight error `O(G^{1/4}log² G)` for nonprincipal terms is smaller than the main term by a power; the principal term uses PNT, dropping divisors of `2G`. Hence `ψ_G(A)=1` by reciprocity and `Aα` is a square unit mod `4G` by CRT and Hensel. Choose
 
-    B²≡−G mod A,    |B|<A/2,       Z²≡Aα mod 4G,    4G<Z<8G.
+    β²≡−G mod A,    |β|<A/2,       Z²≡Aα mod 4G,    4G<Z<8G.
 
 Use the primitive integral form
 
-    Q(x,y)=A x²+2Bxy+((B²+G)/A)y² = ((Ax+By)²+Gy²)/A.
+    𝒬(x,y)=A x²+2βxy+((β²+G)/A)y² = ((Ax+βy)²+Gy²)/A.
 
-In this genus the singular congruence has become a **linear equation**: choose even `0≤y₀<2A` with `By₀≡Z mod A` and take `y=y₀+2At`, `x=(Z−By)/A`. Then `M=Q(x,y)≡α mod 4G` for every integral t.
+In this genus the singular congruence has become a **linear equation**: choose even `0≤y₀<2A` with `βy₀≡Z mod A` and take `y=y₀+2At`, `x=(Z−βy)/A`. Then `M=𝒬(x,y)≡α mod 4G` for every integral t.
 
-Impose `(x,y)=1` and `(M,ℓgD)=1` by avoiding at most two classes at each odd prime of `ZℓgD`. Indeed a common prime of x,y divides Z and it suffices to keep y nonzero there, except at A where x varies by the unit step `−2B`. At a prime of `ℓgD` the test `Z²+G y²≠0` excludes at most two residues and already excludes y zero if the prime divides Z. Such primes differ from A by size. At two, Z is odd and M is odd. With s distinct odd primes in this list, inclusion–exclusion on `1≤t≤2·9^s` has main term at least `2·9^s/3^s` and rounding error at most `3^s`. Thus a choice exists with `t≤exp(O(l/log l))=R^{o(1)}` by the elementary maximal order bound for ω. Since `A≈√G` (within a factor two), the formula for M gives (3)'s size from `Z>4G` and `y≪√G R^{o(1)}`. Finally every prime divisor r of M is odd and coprime to G. At `r≠A`, y is a unit mod r by primitivity and `Q=0 mod r`; hence `−G` is a square at r. At `r=A` this was imposed. This proves (3).
+Impose `(x,y)=1` and `(M,ℓgD)=1` by avoiding at most two classes at each odd prime of `ZℓgD`. Indeed a common prime of x,y divides Z and it suffices to keep y nonzero there, except at A where x varies by the unit step `−2β`. At a prime of `ℓgD` the test `Z²+G y²≠0` excludes at most two residues and already excludes y zero if the prime divides Z. Such primes differ from A by size. At two, Z is odd and M is odd. With s distinct odd primes in this list, inclusion–exclusion on `1≤t≤2·9^s` has main term at least `2·9^s/3^s` and rounding error at most `3^s`. Since `Z<8G=ℓ^{1+o(1)}`, the elementary maximal order bound for ω gives `s≤ω(ZℓgD)=O(l/log l)`. Thus a choice exists with `t≤exp(O(l/log l))=R^{o(1)}`. With `√G<A≤2√G`, the lower bound in (3) follows from `Z>4G` and the upper from `Z<8G` and `y≪√G R^{o(1)}`. Finally every prime divisor r of M is odd and coprime to G. At `r≠A`, y is a unit mod r by primitivity and `𝒬=0 mod r`; hence `−G` is a square at r. At `r=A` this was imposed. This proves (3).
 
 ## 3. Dichotomy at the fixed input
 
-Set `Y₀=ℓ^{3/2}R`. In both cases we provide G and an odd M, `(M,2GℓgD)=1`, `M≤Y₀ R^{o(1)}`, with
+Set `Y₀=ℓ^{3/2}R`. In both cases we provide G and an odd M, `(M,2GℓgD)=1`, `M≤2Y₀R=2ℓ^{3/2}R²`, with
 
     n=M or ℓM,    4G|n+1,    ψ_G(r)=χ(r) for every prime r|n.          (4)
 
@@ -90,9 +95,9 @@ Thus `−4pG` is a unit square at every prime of n. Choose an H₀ modulo M with
 
 in addition to `ℓ|m` and the shape conditions. In the shared case the missing congruence at ℓ is enforced by G itself.
 
-**A second negative exists.** If `ℓ<q≤Y₀` is prime with `χ(q)=−1`, choose a prime `G∈(l¹⁰,2l¹⁰]` coprime to `2gD` with `ψ_G(q)=−1`. This uses the same GRH sign selection as §1 with modulus q of log size `O(l)`. Choose a prime `r∈(R,2R]` with `r≡−1/q mod 4G`, excluding divisors of `gD`. The GRH progression error `O(√R log²(4G R))` is negligible compared with `R/φ(4G)`. Now `r<ℓ`, so `χ(r)=1=ψ_G(r)` by the chosen progression. Take `n=M=qr`. The opening **need not contain ℓ**.
+**A second negative exists.** If `ℓ<q≤Y₀` is prime with `χ(q)=−1`, choose a prime `G∈(l¹⁰,2l¹⁰]` coprime to `2gD` with `ψ_G(q)=−1`. This uses the same GRH sign selection as §1 with modulus q of log size `O(l)`. Choose a prime `r∈(R,2R]` with `r≡−1/q mod 4G`, excluding divisors of `gD`. The GRH progression error `O(√R log²(4G R))` is negligible compared with `R/φ(4G)`. Now `r<ℓ`, so `χ(r)=1=ψ_G(r)` by the chosen progression. Take `n=M=qr≤2qR≤2Y₀R=2ℓ^{3/2}R²`. The opening is coprime to ℓ and (5) makes `(n,m)=1`.
 
-**No such negative.** Take G by CRT with `64pG≡−1 mod ℓ`, `G≡1 mod 2gD`, `ℓ≤G≤5gDℓ`. Then `ψ_G(ℓ)=−1`, so `α=−1/ℓ mod 4G` meets §2. Use (3) and set `n=ℓM`. In this case every prime of M has positive χ since `M≤Y₀`, `(M,ℓ)=1` and no second negative exists in range. This proves (4). Since `4H≡1 mod ℓ`, the prescribed G gives `H²+4pG≡0 mod ℓ`. Thus in either case (5) suffices for (1).
+**No such negative.** Take G by CRT with `64pG≡−1 mod ℓ`, `G≡1 mod 2gD`, `ℓ≤G≤5gDℓ`. Then `ψ_G(ℓ)=−1`, so `α=−1/ℓ mod 4G` meets §2. Use (3) and set `n=ℓM=ℓ^{5/2}R^{o(1)}`; by (5) and `ℓ∥m` we have `(n,m)=ℓ`. In this case every prime of M has positive χ since `M≤Y₀`, `(M,ℓ)=1` and no second negative exists in range. This proves (4). Since `4H≡1 mod ℓ`, the prescribed G gives `H²+4pG≡0 mod ℓ`. Thus in either case (5) suffices for (1).
 
 The split at `Y₀` matters: the norm controls χ only in the absence of another negative prime. Conversely a different negative prime, even without any specified residue, is enough for the independent opening.
 
@@ -105,7 +110,7 @@ Impose `m≡−1 mod 64gD` and (5). For any prescribed unit class of Q modulo P 
     2/φ(64gD M P) · ∏_{r|a, r prime}(1−1/(r−1))
         + O(2^{ω(a)} (l³/√Y)^4).                                    (6)
 
-Indeed `64gD,M,P,rad(a)` are pairwise coprime and a odd. Each divisor prime of a forbids one unit class for Q. Modulo `64gD` the required class has `ψ_g=1` since `ψ_g(ℓ)=−1`; there is no other condition from that character. For any resulting modulus the probability of one such allowed class is `2/φ(modulus)+O((l³/√Y)^4)`: in multiplicative orthogonality the principal character and `ψ_g` are identically one on the sample, every other mean on one prime is `O(l³/√Y)` by GRH (project by `ψ_g`, use partial summation; all moduli polynomial in ℓ and the sample has size `≫Y/log Y`). This proves (6) by inclusion–exclusion. The error is `ℓ^{−3/2}R^{−5+o(1)}` by the divisor bound, whereas the main term is `≥ℓ^{−3/2}R^{−1−o(1)}` by §3 and Mertens. Thus choices exist, and **conditional** on the requirements Q mod P has point probabilities `(1+o(1))/φ(P)` uniformly. We have (1), including the gcd condition by (5).
+Indeed `64gD,M,P,rad(a)` are pairwise coprime and a odd. Each divisor prime of a forbids one unit class for Q. Modulo `64gD` the required class has `ψ_g=1` since `ψ_g(ℓ)=−1`; there is no other condition from that character. For any resulting modulus the probability of one such allowed class is `2/φ(modulus)+O((l³/√Y)^4)`: in multiplicative orthogonality the principal character and `ψ_g` are identically one on the sample, every other mean on one prime is `O(l³/√Y)` by GRH (project by `ψ_g`, use partial summation; all moduli polynomial in ℓ and the sample has size `≫Y/log Y`). This proves (6) by inclusion–exclusion. The error is `ℓ^{−3/2}R^{−5+o(1)}` by the divisor bound, whereas the main term is `≥ℓ^{−3/2}R^{−2−o(1)}` by `M≤2Y₀R` and Mertens. Thus even in the independent case the error is negligible. In both cases `m=ℓPQ=ℓ⁴R^{10+o(1)}=ℓ^{4+o(1)}`. Choices exist, and **conditional** on the requirements Q mod P has point probabilities `(1+o(1))/φ(P)` uniformly. We have (1), including the gcd condition by (5).
 
 Finally use the uniform roots of `b²≡−4pg mod m` (each factor admits unit roots by the signs of ℓ and the primes of PQ). For `(B,v)=(32gD,16gD)` or `(4g,2g)` consider the representatives `z′/m∈[0,1)` with `z′≡(b−v)/B mod m`. For each frequency `1≤i≤E^{20}` the absolute Fourier coefficient is at most
 
@@ -129,7 +134,7 @@ Use §3 with auxiliary parameter 1 in place of its g (that part never requires i
 
     X=M^{3/4}R¹⁰,      Z=exp(l^.98),      s=⌈l^.1⌉.
 
-We have `M≥ℓ`, `M≤ℓ^{3/2}R^{1+o(1)}`. In the shared case `2X<Y₀`; in the independent case `M≤2Rq` so `2X<q`. Thus **every** prime through `2X`, except ℓ, has positive χ. This is the reason to use two factors of size X rather than an arbitrary integer of size `X²`.
+We have `ℓ≤M≤2Y₀R=2ℓ^{3/2}R²`. In the shared case `M=ℓ^{3/2}R^{o(1)}`, hence `2X<Y₀` and `m=ℓ^{13/4}R^{20+o(1)}` by (7). In the independent case `qR<M=qr≤2Rq` so `2X≤2^{7/4}q^{3/4}R^{43/4}<q`, since `q>ℓ` and `R=ℓ^{o(1)}`. Here (7) gives `m=ℓq^{3/2}R^{43/2+o(1)}≤ℓ^{13/4}R^{23+o(1)}`. Thus **every** prime through `2X`, except ℓ, has positive χ. This is the reason to use two factors of size X rather than an arbitrary integer of size `X²`.
 
 Choose a bank B consisting of the product of s distinct primes `h≡3 mod 4` in `(l¹⁰,2l¹⁰]`, avoiding divisors of `2GDM` and with **both** signs `(h/ℓ)` present (GRH as in §1). Choose `J₀=⌈1000√l⌉` distinct primes r in
 
@@ -147,7 +152,7 @@ The congruences are one unit class `Q≡γ mod C`, `C=64BD M=M R^{o(1)}`. All re
 
 ### Counting in progressions
 
-We use this standard elementary consequence of Weil–Estermann. If u and v run over two intervals of consecutive indices on progressions of unit step modulo c (that is, each step is coprime to c), of cardinalities U,V, the count `uv≡β mod c` for any unit β is
+We use this standard consequence of the composite-modulus Weil–Estermann bound (T. Estermann, *On Kloosterman's sum*, Mathematika **8** (1961), 83–86). If u and v run over two intervals of consecutive indices on progressions of unit step modulo c (that is, each step is coprime to c), of cardinalities U,V, the count `uv≡β mod c` for any unit β is
 
     UV φ(c)/c² + O((√c+(U+V)/c)c^{o(1)}).                            (9)
 
@@ -163,7 +168,7 @@ For odd f coprime to B let `v(f)=((h/f))_{h|B prime}`, a sign vector with compon
 
     v(Q)=e.
 
-We can discard all pairs for which **any** divisor `1<f<Q` has `v(f)∈{1,j,e,je}`, with loss `o(X²/(C l⁴))`. By taking a complement we need only `Z<f≤2X`. Reciprocity restricts f to at most `8·2^{−s}φ(B)` classes modulo B, allowing both odd classes modulo four. We give the count since the cost of the large divisors is different from the cost of testing each f separately.
+We can discard all pairs for which **any** divisor `1<f<Q` has `v(f)∈{1,j,e,je}`, with loss `o(X²/(C l⁴))`. By taking a complement we need only `Z<f≤2X`. Reciprocity restricts f to at most `4·2^{−s}φ(B)` classes modulo B: changing the odd class of f modulo four multiplies the profile by j, which preserves the forbidden set. We give the count since the cost of the large divisors is different from the cost of testing each f separately.
 
 * Through `f≤M^.4` we have `f<X²/C` eventually. With `(f,C)=1`, the number of Q is `O(X²/(Cf))` by CRT; nonunits at C do not occur. In each dyad the harmonic sum over the allowed f is `O(2^{−s})` by counting periods (`Z>B`). Hence this loss in integers Q is `O(l 2^{−s} X²/C)`.
 * On a dyad `F<f≤2F` with `M^.4/2≤F≤2X` write `Q=f t`, `1≤t≤4X²/F`. Once f's class modulo B is specified, t's class is fixed by γ. Apply (9) to the two progressions with step B modulo `C/B=64DM`. Their cardinalities are `O(F/B)` and `O(X²/(FB))`; the larger is `O(M^{1.1}R^{20})` and hence the error costs `√M R^{o(1)}` even summed over all classes and dyads. The main term per dyad summed over the permitted classes is `O(2^{−s}X²/C)`. This upper bound counts arbitrary t and f without any restriction on their factorization.
