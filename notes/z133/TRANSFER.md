@@ -10,9 +10,9 @@ Scope: Exact criterion, not a construction of the required action at arbitrary p
 
 Review: none.
 
-Additional results: §§5–6 (PROVED relative to the classical inputs cited there) give compactness even with controlled moving auxiliary primes, and a finite metabelian obstruction for a point-pushing construction. No GLN input needed for these results.
+Additional results: §§5–7 (PROVED relative to the classical inputs cited there, §7 also relative to TWODIC §§1–4 at `be5d0ade6` and the restated sensor argument) give compactness even with controlled moving auxiliary primes and a finite obstruction **despite simultaneous local Kummer matching and a class-four outer action**. No GLN input needed for these results.
 
-Triage: NULL for STATUS; interface for LIFT and TWODIC.
+Triage: BARRIER-SCOPED for §7, NULL for STATUS; interface for LIFT and TWODIC.
 
 STATUS delta: none.
 
@@ -176,3 +176,85 @@ The displacement fixes the second character; the new first coordinate has valuat
     (p+k)/k,   k/(k−p),   y+1,   1/(1−y)        mod Q,         (11)
 
 since `S≡1+w`, `r≡w−1/y`. These are necessary tests when Q avoids the numerators and denominators, not sufficient conditions on a section. Fix k=4 or 8, p>k, and choose the seed g larger than `p+k`. One may arrange **failure** of the finite test for arbitrarily large Q. Keep `kQ^{32}≡−p mod g`, `Q≡3 mod 8`. For k=4 take `( (p−4)/Q )=+1` in Legendre notation; then `4/(4−p)` is a nonsquare. For k=8 take `( (p+8)/Q )=+1`; then `(p+8)/8` is a nonsquare. Each extra prescription is attainable by QR and CRT (positive odd integer prime to g; impose at its odd prime factors the matching signs), then Dirichlet. This excludes a lift of **that displacement** even to the displayed finite metabelian quotient of the moving-point group. It is not a no-go for arbitrary peripheral outer actions, another seed or moving several characters. No ES conclusion follows.
+
+## 7. A higher obstruction even when every local Kummer test is met
+
+**Theorem (point-pushing only).** Take either `k=4`, p prime `≡1 mod 8`, or `(k,p)=(8,131),(8,241)`. Use [TWODIC](TWODIC.md) §§1–4 at `be5d0ade6`, with its inputs (including Tate and Poitou–Tate duality, Chebotarev, Kummer theory, the étale dictionary and free pro-2 facts), and §5's interpolation idea with the sensor change below. There are a rational seed, a finite ramification set and a tuple of global completed difference classes satisfying (1)–(2) and the sign and local requirements in this precise sense:
+
+* A section of the moving-point group through geometric class three induces an outer action through class four, with **exact** seed matching at 2. At each place all the difference classes agree with the Kummer data of some **full local section**. We do not require that these local sections give the higher coordinates of the constructed global section.
+* There is **no** global moving-point section through geometric class `d=8,912,967` with these same difference classes and with restriction at 2 geometrically conjugate to the seed section at that depth. This holds regardless of which intermediate lifts are used or which extra primes are allowed. Thus there is no such section at all depths either, without invoking GLN.
+
+This is not a no-go for all choices of the classes, all seeds, an arbitrary outer action (even one with the same abelian data), or a local matching notion allowing arbitrary automorphisms in place of conjugacy of sections. The positive construction and the obstruction apply **at the same p**, including the numerator-eight controls. For k=4 the restriction to `1 mod 8` is just for squareclasses below. The seed uses a nonresidue and does not apply at odd squares. These are not assertions about prime lines, 4545, or ES failures.
+
+### 7.1. Choice of arithmetic data
+
+Write `w=k/p`, `E=65536`. Use TWODIC §1's prime g, `h=(g+1)/k=2h′`, `h′(p−k)≡1 mod 4`, `(p/g)=−1`; prime `Q≡3 mod 8` with `k Q^E≡−p mod g`; and
+
+    y=ph,   x=(y+Q^E)/g,   r=1/x,   s=r+1/y,   S=1+s,   R=1+r.
+
+Thus `w−s=Q^E/(xy)`. The moving point on `V=ℙ¹−{0,1,∞,w,r,s,R}` starts at the rational S. For `z=0,1,r,R,s` put `h_z=(S−z)/(w−z)`, and let
+
+    M=ℚ(√w,√(1−w),√h_z : z=0,1,r,R,s).
+
+Arrange the four Q-tests (11) to be square, `(g/Q)=−1`, and the seven displayed radicands independent modulo squares and `⟨−1,2⟩`. Here are details because the first two ratios in (11) are only **reductions** of `h₀,h₁`, not rational identities.
+
+* `p±k` are coprime odd nonsquares (at k=4 they are `5 mod 8`; check directly for the two k=8 cases). As in TWODIC §5 choose g greater than `p+k` using Dirichlet and CRT, forcing `y+1` and `y−1` each to have a separate odd prime factor of multiplicity one outside `2p(p²−k²)`. Use two distinct primes greater than `p+k` and prescribe h modulo their squares; the resulting classes of g are reduced. The parity and symbol restrictions on g use only 2 and p. Also g does not divide `y±1`, since `kh≡1 mod g`. We can thus impose all four Legendre signs (11) by QR and CRT in the choice of Q, independently of `Q≡3 mod 8` and the requirement modulo g. Of the two opposite roots at g choose `(Q/g)=+1`, giving `(g/Q)=−1` since both primes are 3 mod 4.
+* In the variable x the four ratios `h₀,h₁,h_r,h_R` have respectively a private zero, zero, pole, pole at
+
+      −y/(y+1),   −y,   1/w,   1/(w−1).
+
+  Indeed their numerators and denominators follow by substituting `S=1+1/x+1/y`; for instance `h_R=x/[y((w−1)x−1)]`. Also `h_s=xy/Q^E`. The four entries and 0 are distinct and none equals `y/g` (in particular `1/w=y/(g+1)`). Impose private simple odd divisibility at these five x-values in turn, using five new primes avoiding all fixed constants, earlier moduli, denominators and nonzero differences. After substituting `x=(y+Q^E)/g` and clearing denominators, each linear condition gives a nonconstant polynomial in Q with nonzero constant and simple roots in characteristic zero. Schur's theorem on prime divisors supplies infinitely many candidate primes; outside finitely many exceptions the roots mod the chosen prime are nonzero and simple. Prescribe a root with a nonroot lift modulo its square. These are compatible reduced classes for Q; finish by Dirichlet, avoiding finitely many bad values. The first four valuations isolate the respective ratios and the fifth detects `h_s` after those have been eliminated. Finally `w,1−w` are independent modulo `⟨−1,2⟩` and squares by p and the odd nonsquare `p−k` prime to p. This proves the claimed independence.
+
+### 7.2. Sensors that agree on squares but disagree upstairs
+
+Choose `α=√S`, `β=√w`, `γ=√(1−S)`, `δ=√(1−w)` in M; they are independent quadratic directions by §7.1 (`S=w h₀`, `1−S=(1−w)h₁`). Put
+
+    U=(α−1)/(β−1),       L=M(√U).
+
+Changing α to `−α` changes U by the square of `γ/(α−1)`; changing β to `−β` changes it by the square of `(β−1)/δ`. Hence L is normal over ℚ. U is **not** square in M: independent sign changes of α and γ could not commute on its square root, since the former multiplies the root by `±γ/(α−1)` and the latter only changes its sign or fixes it. The same calculation shows that `Gal(L/ℚ)` is nonabelian. Its order-two kernel over M is central, equals its commutator subgroup and has nonidentity element ε; the whole group has exponent dividing 4. In particular L is disjoint from the dyadic cyclotomic tower: its maximal abelian subextension M is, by §7.1 and the quadratic subfields of that tower.
+
+Take all auxiliary sensors a outside the old finite set B (enlarge it for L and all bad primes) subject to
+
+    a≡3 mod 8,     Frob_a(L/ℚ)=ε.                               (12)
+
+Thus every `h_z` is square at a, as required in TWODIC §5, **but** for either choice of each root in `𝔽_a`,
+
+    (±√S−1)/(±√w−1)   is nonsquare.                           (13)
+
+Indeed the different choices change the ratio by squares in the split residue field; exclude all collisions. This is a finite Frobenius condition, not an independence assumption about a chosen sensor.
+
+### 7.3. Why the actual PT construction still works
+
+Use TWODIC §2 with its §3 module T and `m=2`; here we record the change to §5.2 so that (12) is paid for. In its notation `D=Hom(T,μ_{2^∞})` has trivial divisible submodule `D₀` and quotient a sum of `(ℚ₂/ℤ₂)(−1)`. To interpolate at Q and vanish at `B∖{Q}` it suffices to kill the restrictions at Q of classes `c∈H¹(G_B,D)` trivial at the chosen sensors. By the Artinian and closedness arguments of TWODIC §2 we may take finitely many sensors A attaining the common kernel for **all** (12). By Chebotarev and centrality, for every f in that clopen set of `G_B` we have `c(f)∈(f−1)D`. Here `G_B` is the full restricted Galois group, and this section uses a cocycle representative.
+
+For arbitrary f with `χ₂(f)=λ≡3 mod 8` take `f₀` satisfying (12) with that **same** λ, possible by the disjointness just proved. Set `d₀=f f₀^{-1}`, `f_j=d₀^j f₀`. Then `f_{4j}` satisfies (12), and `(d₀−1)²=0` on D. The cocycle formula
+
+    c(f_j)=j c(d₀)+binom(j,2)(d₀−1)c(d₀)+d₀^j c(f₀)
+
+makes `P_j=(f_j−λ^{-1})c(f_j)` a polynomial of degree at most three in the integral binomial basis, with coefficients in D. It vanishes on `j=0,4,8,12` since `(f_j−λ^{-1})(f_j−1)=0`. Lagrange interpolation gives `128 P₁=0` (the denominators divide `4³·i!·(3−i)!` before cancellation, `0≤i≤3`, so after multiplying by 128 the coefficients are 2-integral; the identity on the four binomial polynomials works also on torsion). This assertion is unchanged by a coboundary.
+
+As in TWODIC §2, `8c` is locally cohomologous at Q to a homomorphism into `D₀`: the unramified cohomology on the quotient vanishes, and inertia invariants in its H¹ are killed by `Q²−1` of 2-valuation 3. Apply the last interpolation identity to this representative on Frobenius and its products with inertia. The factor `1−λ^{-1}` on `D₀` has valuation one, so `8·128·2=2048` kills the restriction of c. Therefore start with the local lift of `2κ(Q)` to T, interpolate with multiplier 2048 and then multiply the cocycle by 16 as in TWODIC §4. This gives exactly `E=65536` and does not change the §4 odd-weight lift: all sensors still have `v₂(a²−1)=3`.
+
+In particular the only difference class changed is `K(S−w)`, by a global `z₀` with `v_Q(z₀)=E`, zero localization at 2 and the other old places, and possible further valuations only at A. At Q the new value is `κ_Q(s−w)` since `xy≡y²/g` and `(−g/Q)=+1`; the other classes match the tangent at s with parameter 1 by (11). At a sensor take the tangent at w with the indicated completed parameter since the other ratios split. At the other old places use the seed, and at remaining unramified places lift Frobenius, as in TWODIC §5.3. This verifies simultaneous **local Kummer** matching. The old `t₃=w−s` has valuation E at Q, so (2) uses its second disjunct there; at the new primes it is a unit. The ordinary first two denominators already work. The prescribed match at 2 of the global section is exact up to geometric conjugacy by the odd-weight lift.
+
+### 7.4. The projection is rigid
+
+Let `Π=π₁(V̄,S)^(2)` and let `Π₀` denote the geometric group after filling in w. Use the seed sections as splittings throughout. Here is a general observation at finite or infinite lower-central depth: **a section with the seed's abelian classes and its restriction at 2 is the seed up to conjugacy**. This applies to the projection to `Π₀` since the changed difference disappears. More precisely, assume agreement up to geometric conjugacy locally at 2. Conjugate globally by that geometric element to make the agreement literal. If the displacement cocycle is zero through degree `j−1`, its next component is an ordinary 1-cocycle in a sum of `ℤ₂(j)` by the free lower-central graded description and split punctures. At `j=1` it is a coboundary by equality of the Kummer classes; the primitive is fixed by the local group at 2, hence zero. For `j≥2` the cocycle kills every odd inertia: wild inertia contributes nothing and Frobenius forces `(q^j−q)` times the tame value to vanish in a torsion-free lattice. It therefore factors together with the cyclotomic action through the maximal pro-2 group unramified off 2 and infinity. The local group at 2 surjects there by the Frattini criterion (`−1,2` independent over `ℚ₂`), so the cocycle is zero. This proves the assertion by induction. We use the usual integral graded description for free pro-2 groups: ordinary basic commutators span each closed lower-central quotient over `ℤ₂` by collection and density; their leading Magnus terms are independent by the free Lie basis theorem.
+
+### 7.5. Contradiction already at finite depth
+
+At least one sensor a has
+
+    v₂(v_a z₀) ≤ 16.                                           (14)
+
+Indeed the local zero at 2 gives `E log₂ Q + ∑_{a∈A}(v_a z₀) log₂ a=0`, with the **2-adic logarithm** killing signs, by the finite-support global Kummer description. This follows also by factoring each finite-precision rational representative into primes. All these logarithms have valuation two since their arguments are `3 mod 8`. With `E=2^16` this proves (14).
+
+Suppose the asserted high section exists, and restrict to that a. Lift it to the cover `Y²=T₀` of V in its affine coordinate `T₀`, with base `Y=α=√S` over `ℚ_a`. This means the displacement is in the index-two subgroup H of Π cut out by the `T₀` coordinate mod 2: the seed lifts and its Kummer class for `T₀` has not changed. The deck group has order two, so the geometric pro-2 group of the cover is H (take cores). By §7.4, after filling in w the lifted displacement projects to zero, at the available depth, using the same lift of the seed. Paths to the local base may be chosen compatibly with the seed splitting. This forces the character of `Y−1` on the lifted section to be the **actual** `κ_a(α−1)` through the needed finite precision, because this function is a unit on the cover even after filling in w. In particular we are not free to change the section to the tangent at w once this projected coordinate is tested.
+
+For each sign `β′=±√w` project on this cover to the three-punctured line with
+
+    t=(Y−β′)/(1−β′),      1−t=(1−Y)/(1−β′).
+
+The second class is the class of `(α−1)/(β′−1)`, a unit nonsquare by (13). Take `n=18`, `N=2^n`. The argument of §6 in `P/(H_N′ H_N^{2^{n−1}})`, for the free rank-two P and second-coordinate kernel `H_N` mod N, now forces the first valuation to vanish mod `2^{n−1}`: all orbit lengths are divisible by `2^{n−1}`. Adding for both signs gives `v_a K(S−w)=0 mod 2^{17}` by `(Y−β)(Y+β)=T₀−w` and the denominators being units. The seed is a unit at a, so this contradicts (14).
+
+**Depth check.** All cover operations just used factor through the indicated quotient, not just through the full group. The rank-two test quotient has order `2^b`, `b=n+(n−1)(N+1)=4,456,483`, by the rank `N+1` of `H_N`. The kernel of the map from H to this test quotient has index at most `2^b` in H, and intersecting it with its conjugate by a representative of `Π/H` gives a normal subgroup of Π of index at most `2^{1+2b}`. Hence it contains `Γ_{d+1}Π` for `d=1+2b` by nilpotence of finite 2-groups. The same argument for the filled-in cover and the single `Y−1` character mod N needs only `1+2n≤d`. Thus the test and the claimed equality of the second character are valid on the finite-depth section: projecting a kernel from Π under filling w lands in `Γ_{d+1}Π₀`. The local geometric maps and the character kernels used for the tests are preserved by the Galois action via their rational local base points. No optimality of d is intended. ∎
