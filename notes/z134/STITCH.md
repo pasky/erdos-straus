@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: Two large parts of shifted integers can enter the **whole denominator lcm** of a payment only at one of the explicit joins in §2. Distinct shifts with a common prime in their reduced numerators forbid all these joins. In particular two distinct same-debt HUB shifts `p+dᵢc²` cannot both keep their uncredited factors anywhere across an ES triple, even allowing a power-sized loss, either type, no credit constraint and no retained slot.
+Result: Two large parts of shifted integers can enter the **whole denominator lcm** of a payment only at one of the explicit joins in §2. Distinct shifts with a common prime in their reduced numerators forbid all these joins. Pointwise for two same-debt HUB shifts `p+dᵢc²`, `d₁≠d₂`, sizes as in §3: at an ordinary ES triple (`z=1`, either type) the retained part of the uncredited factors’ joint lcm is `≤p^{1.82+o(1)}` against `lcm(V₁,V₂)≥p^{1.85−o(1)}`, forcing loss of at least a factor `p^{.03−o(1)}` without any credit or slot constraint.
 
 Label: PROVED elementary with the restricted exponent ranges in §2. The application in §3 is pointwise given the displayed sizes. [PAIR](../z133/PAIR.md) §5 is cited for comparison only, not for simultaneous supply of distinct shifts. No distribution theorem for payments.
 
 Scope: Prescribed sufficiently large primes `1 mod 4`. The bound is on the part of a **product** carried into an lcm, not a ban on all uses of two factorizations. No mechanism forcing an allowed join at given p. The inverse-through-two-shifts test differs from retaining one shift in [COMPANION](COMPANION.md). No ES conclusion, effective onset or priority claim.
 
-Review: Interrupted draft `a8b8e583f` received [Opus A](../../data/z134/xreview/REVIEW_STITCH_OPUS.md) `35c92c42c`, **HOLD**: Type II accepted with a clarification, Type I omitted the `{q,1/L}` branch and did not justify `K=0`; advertised application and examples not in that draft. Director revision restores the missing branch, narrows the unconditional ranges, supplies the b-divisibility argument and §3, and drops the unfinished examples. See §2 for A’s counterexample.
+Review: Interrupted draft `a8b8e583f` received [Opus A](../../data/z134/xreview/REVIEW_STITCH_OPUS.md) `35c92c42c`, **HOLD**: Type II accepted with a clarification, Type I omitted the `{q,1/L}` branch and did not justify `K=0`; advertised application and examples not in that draft. Director revision restores the missing branch, narrows the unconditional ranges, supplies the b-divisibility argument and §3, and drops the unfinished examples. See §2 for A’s counterexample. [Opus B](../../data/z134/xreview/REVIEW_STITCH_OPUSB.md) `fd9fd2e37` checked all of the repaired `70cea7db9`, including §3 against PAIR’s displayed sizes, by hand (not the supply of pairs or integrality of general rational denominators); **ACCEPT-WITH-FIXES**. Wording changes not separately re-audited. COMPANION link resolves on integration.
 
 Triage: BARRIER-SCOPED (cofactor recycling; compare [CROSS](../z133/CROSS.md) §2 and [RELABEL](../z133/RELABEL.md) §§1–3).
 
@@ -17,7 +17,7 @@ STATUS delta: none
 |Screen|Check|
 |---|---|
 |F1 odd squares|At an accepted Type I direct level q the sign `(F/p)=−1` is necessary (§1). The upper bound is not a positivity argument.|
-|F2 numerator eight|The joins use `4X=p+q` and `4F b²=st` in one case, not an extra factor of two. No inference at 131 or 241 for numerator eight.|
+|F2 numerator eight|The joins use `4X=p+q` and `4F b²=Z st` in one case, not an extra factor of two. No inference at 131 or 241 for numerator eight.|
 |F3 composites|Primality in the split and unit tests. No assertion for 4545.|
 |F4 restricted|Neither type, ★, López nor any field is presumed universal, including at 409, 2521 or 3361.|
 
@@ -29,7 +29,7 @@ Fix a prime `p≡1 (4)`. Use positive integers and any direct `0<q<p`, `q≡3 (4
 
     X=(p+q)/4=F i b,      Z=z²,      (b,z)=1.
 
-Allow a lift of debt z with root `i z`, credit `Fi`. The exit is **z=1** in either row:
+A lift here has coefficient F and root `i z` satisfying `q|T+4F(iz)²`, with `T=p` in II and `T=1` in I. Multiplying by b and using `4X≡p mod q` gives exactly the corresponding condition in (1). Its gcd `(iz,X/F)=i` gives debt z and credit `Fi`. A slot is one displayed denominator; retaining it would mean keeping its value. A payment is an integral triple, supplied by **z=1** in either row; at `z>1` the last displayed denominator can be rational.
 
     II: q j=b+i Z       →     X, p F i j, p F b j/Z,
     I:  q j=b+p i Z     →     X, p F i j,   F b j/Z.                 (1)
@@ -51,7 +51,7 @@ Suppose `Aᵢ=p^o(1)`, `Bᵢ≤p^{sᵢ+o(1)}`, `z≤p^{δ+o(1)}` with fixed
     .10≤sᵢ≤.20,     σ=s₁+s₂,     0≤δ≤.05,
     0<γ≤.20,        γ+σ+2δ≤.50.
 
-For I additionally assume **either** `3γ+2σ+4δ≤1` **or** `s₁=s₂=.15, δ=0, γ≤.18`. Upper exponents only: small constants are allowed and one may use `.10` for smaller exponents. For every fixed `ε>0`, at sufficiently large p, if
+For I additionally assume **either** `3γ+2σ+4δ≤1` **or** `s₁=s₂=.15, δ=0, γ≤.18`. The second range is chosen for §3; its b-divisibility argument below uses `a>0` and q different from both shifts. Upper exponents only: small constants are allowed and one may use `.10` for smaller exponents. For every fixed `ε>0`, at sufficiently large p, if
 
     H ≥ p^{2−γ+ε},                                                     (3)
 
