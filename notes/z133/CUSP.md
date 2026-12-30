@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: For the **full-credit, small-gcd Type II** switch of [z131 DILATE §2](../z131/DILATE.md), the actual progression in the level admits a power-saving position count at fixed p. A locked-start family can pay the multiplicity to use this count, losing arbitrarily small log powers. This controls local profile deletions, not arbitrary exceptional sets.
+Result: At every sufficiently large hard prime, for any fixed `A>0` and arbitrarily small fixed exponent slack, a whole-debt drop from an unrestricted minimum reaches a level `k≍p^.05` whose minimum over **all lifts with `x/G≤p^δ`** is `k (log p)^(−A+O(slack))` (§§5–7). Separately, on a denser family using [z131 DILATE §2](../z131/DILATE.md), we can transfer local profile deletions to actual linked triples (§§1–4), not arbitrary exceptional sets.
 
-Label: PROVED internally relative to Gauss reduction, Weil–Estermann, Erdős–Turán, Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; transfer not formalized), its classical character bounds, Mertens, CRT and [CHARGE](../z129/CHARGE.md) §3, [FLIP](../z131/FLIP.md) §§2–4 and [COVER](../z131/COVER.md) §1 with their applicable inputs (including iterated van der Corput). No GLN spectral claim used. Scale comparisons are Assessment.
+Label: PROVED internally relative to Gauss reduction, Weil–Estermann, Erdős–Turán, Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; transfer not formalized), its classical character bounds, Mertens, CRT and [CHARGE](../z129/CHARGE.md) §3, [FLIP](../z131/FLIP.md) §§2–4 and [COVER](../z131/COVER.md) §1 with their applicable inputs (including iterated van der Corput). Additionally §§5–7 use the dimension-three lower and upper fundamental lemma, PNT, Hensel and reciprocity. No GLN spectral claim used. Scale comparisons are Assessment.
 
-Scope: One strict move to an **exhibited**, not necessarily minimizing, lift at a new level at every sufficiently large hard prime p. A count of (level, gcd, debt) triples, not of distinct debts at the same scale. The progression is the new level's `k≡−p mod 4g`, **not** [SMOOTH](../z132/SMOOTH.md) (Q) or [QUADRATIC](../z132/QUADRATIC.md) (A)/(B). No payment, ES conclusion, effective onset or priority claim.
+Scope: One strict move to an **exhibited** (§§1–4), or **coefficient-restricted minimizing** (§§5–7), lift at a new level at every sufficiently large hard prime p. A count of (level, gcd, debt) triples, not of distinct debts at the same scale. The progression is the new level's `k≡−p mod 4g`, **not** [SMOOTH](../z132/SMOOTH.md) (Q) or [QUADRATIC](../z132/QUADRATIC.md) (A)/(B). No payment, ES conclusion, effective onset or priority claim.
 
 Review: none.
 
@@ -142,3 +142,110 @@ At a given g discard k sharing any of the exceptional primes in the hypothesis w
 Expand a bounded Boolean event by subset inversion through degrees `<T=⌈1000w⌉`. With H the number of hits, the coefficients at size i have modulus `≤2^i`; truncation is exact below H=T and otherwise the error is at most `(1+3^T) binom(H,T)`, by counting sublists of each T-subset. The model T-subset expectation per k is at most `(4w)^T/T!` by Mertens since the modified model is independent with some marks suppressed. The actual T-subset sum transfers to it by the same list estimate. Even after multiplying by `1+3^T` both errors fit (7), using (3)'s ambient upper bound or (5) for the model. Finally in this model suppression changes the independent probability at any k by `≤3∑_{r|k,r∈𝓜}1/r≪L^−19`. Restoring the exceptional cases proves (7). ∎
 
 For example mark `c≡0` and `c²+4pf≡0` for one `1≤f≤L` chosen per g; exceptions divide `1−4pfg`, nonzero and of log size `O(L)`. In any fixed finite partition in `(log log r)/w` the count of distinct hits for each polynomial separately is within `εw` of its block width times w on all but a negligible share of linked triples, for every fixed ε>0. Indeed the means have this normalization up to `o(w)` by Mertens and the GRH weighted prime bound for the nonprincipal twist ramified at p (partial summation from `L²⁰`); ordinary exponential moments of independent indicators give `L^−δ` tails for some `δ(ε)>0`. The same conclusion holds simultaneously for `L^{o(1)}` such keys by union. This reaches the actual multiplying-prime range beyond a uniform-in-translate spacing test, but with a different switch, not the old label.
+
+## 5. A log-scale minimum, allowing **all** large coefficients
+
+The next application uses the actual position estimate to control competitors, not just the multiplicity or a profile. Its family differs from §1's and from the long representatives in [STABLE](STABLE.md). Use the same `p,L,w,X` and direct conventions but not (1)–(2). The marker idea comes from [SEAM](../z132/SEAM.md) §§2–4. Here we retain **both** the markers and the complementary roughness in the position count. A loss of even one fixed log power there would spoil arbitrary precision in the exponent.
+
+**Theorem.** There are absolute `ρ,δ>0` such that, for every fixed `A>0, 0<ε<A` and sufficiently large hard prime p, there are `X^{1−o(1)}` distinct direct levels `X<k≤2X` with these properties:
+
+* For some `X p^ρ<b≤X p^{2ρ}`, b is the unique unrestricted minimum debt at `k₀=(p+4b²)/t` for a prime `t∈(L⁸,L¹⁶]`, with Type II credit 1. We have `k=4b⌈p/(4b)⌉−p`, `x=b V`.
+* At k minimize over **both types, all credits and all lifts**, subject only to `x/G≤p^δ`. The minimum h satisfies
+
+      X L^(−A−ε) < h ≤ X L^(−A+ε).                                    (8)
+
+  Every lift in this range of coefficients is Type II and covers b in its credit; in particular this is a strict whole-debt transfer **at every such minimizer**. The upper endpoint can even be attained as an upper bound by a full-credit lift. Thus (8) holds separately for that further restricted minimum too.
+
+* The lower bound remains true for **every** direct Type I lift with `G≤p^δ` and `(u,x/G)=1`, after replacing the lower endpoint in (8) by half that endpoint. Indeed such a lift of debt z gives the full-credit II test `k|1+G (2z)²`. No claim for unrestricted debts in I or II.
+
+In particular the price of moving to this small discriminant is a real coefficient restriction: the theorem does **not** minimize even over all full-credit lifts with arbitrary gcd. The second level is far below the initial level. The quantity compared with h in (8) is the new level size, not b. The free exponent A is fixed before p; it cannot be chosen to make the right side bounded.
+
+**Arithmetic.** Write `x=G d e, u=d z, (z,e)=1`. Multiplying by e as in DILATE §1 shows that the direct lift condition is exactly
+
+    II: k|e+d z²,          I: k|e+p d z².                               (9)
+
+All divisors of x are units at k. We construct fixed odd squarefree products Q and B and use
+
+    Q|k,       x=B b v,       V=Bv,        b,v,k/Q rough through p^δ.   (10)
+
+Rough means no prime divisor at most the cutoff. Thus every `de=x/G≤p^δ` divides B if `B≤p^δ`, as will hold, and `Gd=x/e` covers b. On the other hand **all** `de|B` are allowed for the comparison; dropping `(z,e)=1` only increases the count of rivals.
+
+Put `C=100+10A`, `J=2C`. Choose `m=⌊A w/log 2⌋` primes q in `(L^C,2L^C]`, `q≡3 mod 4, (p/q)=1`, and one further prime `q_*` there, `q_*≡1 mod 4, (p/q_*)=−1`. Let Q be their product. Choose distinct primes for B in `(L^J,2L^J]` as follows:
+
+* one prime `r₀` negative in Legendre sign at every q and positive at `q_*`;
+* `n=⌈√w⌉` reserve primes r positive at every prime of Q and with `(p/r)=−1`.
+
+These choices exist by the GRH log-weighted prime bound and PNT. For B expand the projectors, with log main term `≫L^J/2^{m+2}` versus error `O(L^{J/2+2})` since the conductor divides `4pQ` and every nonempty twist is nonprincipal by the separate ramified primes. Here `log(BQ)=O_A(w²)`. At `q_*` every `de|B` is a square, excluding I in (9). At Q the candidate `d=g,e=1` passes the II sign test for every g consisting of `r₀` times a product of the reserve primes. For `k/Q` we arrange full reserve rank below.
+
+## 6. Supplying the marked level
+
+Take `ρ=10^−12`. Take δ sufficiently small in terms of ρ that the dimension-three lower fundamental lemma at level `p^ρ` and cutoff `p^δ` gives at least half the sieve main term. All constants in this section may also depend on these absolute choices.
+
+**Reciprocal count.** Use disjoint dyads `D<b≤2D` wholly in `(X p^ρ,X p^{2ρ}]`; there are `≍L` such dyads in a doubling sequence. For each `a,j≤p^{3ρ}` and one pair of classes of b modulo a and v modulo j, the count
+
+    X<k=4B b v−p≤2X
+
+in the dyad is
+
+    X log 2/(4B a j) + O((D/a)p^(−100ρ) + X/(B D)).                   (11)
+
+Indeed difference the two floors for v. The harmonic sum over b gives the displayed main term and second error term. In either endpoint fractional part the phase before a constant translation is `(p+iX)/(4B j b)` for `i=1,2`. For frequencies `1≤u≤p^{200ρ}`, the size `F=u(p+iX)/(4B j D)` has `18.99<log F/log N<19.01` for `N=D/a`. As in FLIP §2.1 the twentieth derivative in the progression index has constant sign and magnitude comparable to `F N^−20`. After 18 positive-shift differences through `N^.01`, the second derivative has size comparable to this times the product of the shifts, between `N^−1.02` and `N^−.80` for large p. The second-derivative test and 18 iterations of the normalized van der Corput inequality save at least `N^{.01/2^{18}}` up to constants, greater than `p^{1000ρ}`. Erdős–Turán then gives discrepancy `O(p^{−100ρ})`, as needed. In particular v is unique if present, and `Bv=⌈p/(4b)⌉` since `2X<4b`.
+
+**Launch and sieve.** Take primes t as in (2) split for `−p`, with reciprocal sum `≍1` as in §3. For each choose one root class for b and impose `t∤v k`. These conditions are disjoint in prime support from B and Q. In addition require `Q|k`, with exponent one at each prime of Q, and the roughness in (10). For each t the count in this dyad is
+
+    ≫ X/(B Q t L³).                                                  (12)
+
+Indeed, modulo Q take b a unit and solve for v, costing `φ(Q)/Q²≍1/Q`. The restriction at t costs `≍1/t`, since at most two v-classes are forbidden. For each other prime `l≤p^δ`, the excluded density for `l|b v (k/Q)` under the Q conditions is
+
+    3/l−2/l²  for l∤2BQ,    2/l−1/l² for l|2B,    1/l for l|Q.
+
+The last entry imposes exponent one by excluding the unique bad second digit of v for each lift of the b digit. CRT multiplies the local densities. For a squarefree sieve divisor `s≤p^ρ` all tests are on two variables modulo `t Q² s≤p^{ρ+o(1)}`; even using all such pairs of classes and summing over s, (11)'s errors total at most
+
+    p^{3ρ+o(1)}(D p^(−100ρ)+X/(BD)),
+
+negligible against (12). The excluded densities are less than one including at 2 and 3. Mertens and the dimension-three lower sieve give (12). With two distinct t the same count is `≪X/(B Q t t′ L³)` by the upper sieve with both local conditions and the same error argument; the local product is `≍L^−3` since the changing primes dividing `t t′ B Q` have bounded total reciprocal mass. Cauchy, using also the one-t upper bound, gives `≫X/(B Q L³)` distinct b per dyad with at least one t. For these b the roughness supplies `(b,(t+1)/4)=1`. Thus the launch level is direct and the same CHARGE §3 lock as in §1 applies, since `b⁸≤p^{.4+16ρ}` and `x₀/k₀=L^{O(1)}`.
+
+Summing the dyads recovers a factor L. At any one k, b divides `x/B=b v`, with at most `2^{1/δ}` choices by roughness. Hence we have at least
+
+    ≫ X/(B Q L²)                                                      (13)
+
+**distinct k**. Keeping the same dyad for b and k in this construction would not recover the extra L.
+
+**Rank.** Write `N=k/Q`. Full rank of the reserve columns `(r/l)` at the distinct prime divisors l of N fails at `o(X/(B Q L²))` of these levels. Indeed by reciprocity `(r/k)=(p/r)=−1` for the reserves, and `(r/Q)=1`; thus a nonempty squarefree divisor H annihilating all the columns cannot be N. Put `f=min(H,N/H)`. Then `p^δ<f≤√(2X/Q)`, and `(r/f)` is either +1 for all n reserves, or −1 for all of them. No coprimality of H and its complement is needed.
+
+On one dyad `U<f≤2U`, enlarge the range for `z=N/f` to `1≤z≤2X/(QU)`. We require `Q f z≡−p mod 4B`; of the pairs of classes modulo `4B`, at most `O(B 2^−n)` are possible by reciprocity on f at the reserve primes, with z then determined. Both interval lengths exceed `p^{δ/2}`. Besides these classes, f,z and `(p+Qfz)/(4B)` must be rough. Impose this only up to `Z=exp(L/w²)`, skipping primes of `2B Q`. At each other prime the excluded density is `3/l−2/l²`. Upper Bonferroni through an even order just above `100w` costs at most `O(w⁶/L³)` of the class-pair volume: the first omission in the independent model is at most `(4w)^j/j!` at that order j, and Mertens gives the displayed product bound. All moduli, terms and residue-pair counts are `p^{o(1)}` against the two power lengths, so rounding adds a power-small relative error. Thus even after `O(L)` dyads the count is
+
+    ≪ X w⁶ 2^−n/(B Q L²) = o(X/(B Q L²)).
+
+This explains why we can keep the number of reserve letters **sublinear** in w. Dropping roughness in this deletion could require enough extra letters to affect the later position count.
+
+**Attaining the upper endpoint of (8).** For surviving k choose g as above by full rank on N to make `−g` a square at all prime divisors of k, then lift. At fixed g and fixed choices of orientations away from the m primes q, the CRT switches on those m primes have the form in §3 with `z_q` a root of `1+g z_q²≡0 mod q`. On the digits of b,v modulo `Q²`, conditional just on the exact first powers in k, these shifts are independent uniform nonzero grids: `k/q mod q` is an invertible affine function of v's second digit given b. Apply COVER §1 with `m=⌊(A/log 2)w⌋` and arc exponent `A−ε/2`. Its grid-size hypothesis holds since `C>2A+(A−ε/2)+2`. The failure probability is `O(L^−10)` uniformly in the translate. Charge the failure by (11) in the pairs of classes modulo `Q²`, imposing the exact first powers but no roughness or t. This costs `O(X L^−10/(BQ))` per dyad per g plus power-small errors. There are `2^n=L^{o(1)}` g choices and `O(L)` dyads, negligible against (13). Thus one can take a positive z below `X L^{−A+ε}` since its normalized interval length is at least `L^{−A+ε}/2`. This is a DILATE lift: `G=x/g, u=g z`, full credit, debt z. Here and below the upper bound is attained in the sense `z≤X L^{−A+ε}`, not equality with a real endpoint.
+
+## 7. Suppressing all smaller rivals in the coefficient range
+
+Fix `de|B`. In (9) II use the Gram matrix
+
+    [ k    d z ]
+    [ d z  d H ],       k H=e+d z²,
+
+of determinant `D₀=d e`. The proof of (4) applies unchanged to the z interval with no z-class condition, substituting `B′=d z` for the off-diagonal entry and imposing `B′≡0 mod d`. Indeed `k` is a unit at `D₀`, so this condition forces divisibility of the last entry by d and `z mod k` runs through exactly the roots of (9) II. Their number is `ρ_{D₀}(k)` by multiplication by `e⁻¹` modulo k. The length in the off-diagonal is multiplied by d, the period by the same d. For any one k-class modulo `p^{o(1)}` contained in `k≡−p mod 4B`, the count with `0<z≤Z₀=X L^(−A−ε)` is therefore
+
+    Z₀ ∑_k ρ_{D₀}(k)/k + O(X^.995).                                   (14)
+
+We must keep the `L^−2` in (13) on this upper bound. Sieve k in (14) with `k=Q N`, imposing roughness of N and `U=(p+Q N)/(4B)` only through `Z=exp(L/w²)`, skipping primes of `2B Q`. The desired count is bounded by the corresponding nonnegative even Bonferroni majorant of order just above `100w`, transferable by (14) at total error `X^{.995+o(1)}`. Indeed a term specifying divisibility by each chosen prime in N or U is one class modulo a divisor of `4B Q` times the product of the chosen primes, all `p^{o(1)}`. It remains to estimate the main term **after recombining** the majorant. We may now bound `1/k≤1/X` and
+
+    ρ_{D₀}(Q N) ≤ 2^{m+1} ρ_{D₀}(N) ≤ 2^{m+1} τ_χ(N),
+    χ=(−4D₀/·),     τ_χ(N)=∑_{l|N} χ(l).
+
+These are nonnegative on the odd N here. The hyperbola calculation for this weight is as follows. Put `T=4B`; N is in the unit class `a=−p/Q mod T`. At a sieve prime r the exclusion `r|N U` is `N≡0 or −p/Q mod r`, the second being one unit. For a squarefree product s of tested primes, the weighted sum on `X/Q<N≤2X/Q` with all these exclusions met (at least one of the two residues per prime) is
+
+    (X/(Q T)) (1+χ(a)) L(1,χ) ∏_{r|s} β(r) + O(X^{.5+o(1)}),
+    β(r)=1−(1−2/r)(1−χ(r)/r).                                        (15)
+
+To see this, first require the complementary condition at each prime of any subproduct u of s. This gives `∏_{r|u}(r−2)` unit classes modulo Tu. For each unit class the hyperbola proof of (5), now subtracting the overlap exactly, gives the displayed main coefficient with T replaced by Tu and the L-value multiplied by `∏_{r|u}(1−χ(r)/r)`. In detail at an endpoint W, the two halves through `√W` give the harmonic sum of the induced character times `W(1+χ(a))/(Tu)`, with total progression rounding `O(√W)`. Replacing the sum by the L-value costs `O(√W)` by periodicity modulo Tu. The overlap contributes `O(√W)` since counting the other factor gives a constant term times a partial sum of the nonprincipal induced character of length `√W` (bounded by Tu), plus `O(√W)` rounding. Inclusion-exclusion over u gives (15).
+
+Here `0≤β(r)≤3/r`. The product `∏_{r≤Z, r∤2BQ}(1−β(r))` is `≤L^{−2+o(1)}`: Mertens treats `1−2/r`; for `1−χ(r)/r` use the GRH prime bound and partial summation above `L²⁰`, and the trivial `O(log w)` harmonic cost below. Removing the primes dividing `B Q` costs `o(1)` in log. The L-value in (15) is `L^{o(1)}` as in (5), since χ is nonprincipal and has conductor `≤4B`. The Bonferroni truncation error for the model product is negligible by the same factorial bound as in §6, and the summed errors in (15) are `X^{.5+o(1)}`. Thus the number of rivals for this d,e is at most
+
+    O((Z₀/X) 2^{m+1} X L^{−2+o(1)}/(B Q)) + O(X^{.995+o(1)}).
+
+Since `2^m≤L^A` and `3^{ω(B)}=L^{o(1)}`, the sum over all `de|B` is `o(X/(B Q L²))`. Delete the corresponding levels from (13). This proves (8) and the theorem. ∎
