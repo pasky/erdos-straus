@@ -2,21 +2,29 @@
 
 ## §0
 
-Result (§§1–4): At each sufficiently large hard prime, for any fixed R one has R strict **power-factor** whole-debt drops at **exhibited** lifts; the first debt is an unrestricted minimum, the subsequent lifts have **full credit** and are **not** minima. Every surviving arrival before the last drop has many continuations even if its next type is specified there. All levels after launch can lie below `p^ε` for any fixed ε>0.
+Result (§§1–4): At each sufficiently large hard prime, for any fixed R one has R strict **power-factor** whole-debt drops at **exhibited** lifts. The launch debt is an unrestricted minimum; every subsequent lift has **full credit** and is **not** minimal. Reducing the same root up to sign would drop farther, but the long lift supplies the next progression. At each surviving arrival one may choose the type, any allowed g and any of its root classes at the already fixed level; each choice still gives many continuations. All levels after launch can lie below `p^ε` for any fixed ε>0. Write `L=log p`, `w=log L` throughout.
 
-Label: PROVED relative to Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the GRH prime-character estimate and least-nonresidue bound, quadratic reciprocity, [CHARGE](../z129/CHARGE.md) §3, van der Corput differencing and second-derivative test, Erdős–Turán, Mertens, lower fundamental lemma in dimension three, CRT and Hensel. No Hughes, (Q), Selberg or prime-values hypothesis. No effective onset or priority claim.
+Label: PROVED relative to Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the GRH explicit-formula prime-character estimate and least-nonresidue bound (Ankeny), PNT, quadratic reciprocity, [CHARGE](../z129/CHARGE.md) §3, van der Corput differencing and second-derivative test, Erdős–Turán, Mertens, lower fundamental lemma in dimension three, CRT and Hensel. No Hughes, (Q), Selberg or prime-values hypothesis. No effective onset or priority claim.
 
-Result (§§5–7, separate): At each sufficiently large hard prime a full-credit II transfer cuts the debt from `p^{1−o(1)}` to `p^o(1)` with the **least** debt at the receiving level among both types subject to smoothness of the product of the gcd and uncredited factor. Its inverse shift is active with no small primes on the complementary divisor of negative character. The small debt can be prescribed in compatible classes after the shift. Label: PROVED relative to the same prime, reciprocity and sieve inputs, CRT and an elementary complete quadratic character sum. The cofactor input here is a lifted debt, **not** a minimum or an output of §§1–4.
+Result (§§5–7, separate): At each sufficiently large hard prime a full-credit II transfer cuts the debt from `p^{1−o(1)}` to `p^o(1)`. With `Q` the least nonresidue and `e=ν₂(1+Q)`, this is the least debt over both types **only under the guard** `dv|2^e Q` (gcd d, uncredited factor v), equivalently all prime factors of `dv` are `≤k^γ`. No unrestricted minimality is asserted; `(d,v)=(2Q,2)` ties `(Q,1)` when `e≥2`. For `L^C₀≤Y≤exp(L^.8)` the complementary divisor of negative character in (9) has no prime `≤Y^σ` (at least `L²⁰` but only `k^o(1)`). The new debt c can be prescribed after the shift in compatible classes modulo `D≤Y^σ=c^o(1)`. The cofactor input is a lifted debt, **not** a minimum or an output of §§1–4. Label: PROVED relative to Dirichlet GRH (Q and primes q, f, q₀ and l, including progression tests at level `Y^.1`), PNT, Mertens, reciprocity, lower fundamental lemma in dimensions one and two, CRT and an elementary complete quadratic character sum. No effective onset; numerically vacuous.
 
-Extension (§§8–9): The adaptive chain of §§1–4 can have length `≍log log log p`, still with last debt much larger than one. Alternatively for fixed R **all** levels after launch and all debts may be at most `exp((log p)^{1−c_R})` with explicit `c_R>0`. Label: PROVED relative to the same arithmetic and sieve inputs, using an elementary classical Vinogradov mean-value argument below instead of the repeated differencing. Not asserted for unrestricted minima after launch.
+Extension (§§8–9): The adaptive chain of §§1–4 can have length `⌊log w/(2 log 12)⌋ ≫ log log log p`; (15) itself caps R at `O(log w)`, not a bound for other methods. Alternatively for fixed R **all** levels after launch and all debts may be at most `exp(L^{1−c_R})` with explicit `c_R>0`. The step factors exceed `exp(L^.93)` but need not be fixed powers when R grows or a tends to zero; the initial count weakens to `≥(K₀/B₀) exp(−L^.05)` levels. The last debt is still much larger than one. Label: PROVED relative to the §§1–4 arithmetic and sieve inputs, using a classical Vinogradov mean-value argument below instead of repeated differencing. Not asserted for unrestricted minima after launch.
 
-Join (§§10–12): With a shorter adaptive length (still growing), the **actual arrival** of §§8–9 permits a further strict full-credit move to the least debt among lifts of both types with smooth `dv`, on a preassembled list of active shifts. Label: PROVED relative to those inputs, also the elementary divisor bound `τ(n)≤exp(O(log n/log log n))`. No earlier solution is needed; no unrestricted minimum is asserted at the join.
+Join (§§10–12): For `e_R≥w^−.1` the **actual arrival** b permits a further full-credit drop by a factor `≍exp(.002n)`, `n=⌈L^.35⌉`, on a preassembled list of active shifts. Here `R≤(1+o(1))log log w/log 12` (order `log log log log p` attained); all debts exceed `p^{w^−.1}`. Neither §9 example with `exp(L^{1−c_R})` debts or `≫log log log p` length is covered. At the join, c uniquely minimizes among just the three shapes `dv|Q`, i.e. `(1,1),(Q,1),(1,Q)` over both types, equivalently `G∈{x,x/Q}` or `dv` supported on primes `≤exp(γ₁n)`. No unrestricted minimum is asserted. Label: PROVED relative to the §9 path (including CHARGE §3 and the §8 Vinogradov argument), Dirichlet GRH (Q, f, l and conductors up to `exp(O(L^1.35))` in §§10.1–2), lower fundamental lemma in dimensions one to three, Erdős–Turán, PNT, Mertens, reciprocity, CRT, Hensel, the §7 character sum and `τ(n)≤exp(O(log n/log log n))`. No effective onset; numerically vacuous.
 
-Extension (§13, same label plus the elementary mean divisor bound): In a variant of the join every sufficiently cheap lift, hence any debt-one payment at this level, must use a prime outside the previous debt and Q in its reduced ratio, as well as a reduced product of size `>k^{1/2−o(1)}` off the planted bank. No payments at other levels are excluded.
+Extension (§13, same label plus the elementary mean divisor bound): In a variant of the join, after thinning h and c (still `≥exp(.5n)` choices of c per retained request), every lift of debt `z≤exp(β n/4)` for absolute β>0, `n=⌈L^.35⌉`, hence any debt-one payment at that x, needs a prime outside b and Q in its reduced ratio and a reduced product `>k^{1/2−o(1)}` off the planted bank. A single prime of V above T outside b can meet both size and support conditions (21). This does not exclude payment, here or at other levels.
 
 Scope: At fixed p, not over primes. The invariant is for a selected subset, not arbitrary prescribed debts. Only numerical divisibility is carried; no fixed denominator or cumulative credit. Not an iteration of unrestricted minima, payment, or ES.
 
-Review: none.
+Review: Cross-lab hostile Opus, internal. Links are to review commits; the reviewed author pin is specified separately.
+
+* At `b6ba9dc87`, [A](../../data/z133/xreview/REVIEW_STABLE_OPUS.md) `0e7e5b9db` **REJECT** and [B](../../data/z133/xreview/REVIEW_STABLE_OPUSB.md) `751cee313` **HOLD**: §§1–4 checked by hand with lift, reciprocity and other toy checks. The fixed-bank argument dropped B in §4 and proved only R=1. At the repair `85b81ec76`, [C](../../data/z133/xreview/REVIEW_STABLE_OPUSC.md) `056423c7f` **ACCEPT-WITH-FIXES**: line-by-line re-audit of §§1–4 including the missing parent-bank cost and growing banks for arbitrary fixed R, with toy lifts, densities, reciprocity, launch minima and parameter checks. The rejected common-bank recursion is not used.
+* [D](../../data/z133/xreview/REVIEW_STABLE_OPUSD.md) `f9df4059f` at `0a59f1d55`: §§5–7 and their §0 claims by hand, FORCE activation definition, 12 toy transfers and exhaustive guarded comparisons including ties, not §§1–4.
+* [E](../../data/z133/xreview/REVIEW_STABLE_OPUSE.md) `7b49926e9` and [F](../../data/z133/xreview/REVIEW_STABLE_OPUSF.md) `6834976fb` at `88a5d4474`: §§8–9 and the §0 extension line by line, including (16), (17), and the uniform recurrence, with exponent and Newton/Hensel replays. E spot-checked reused §4; F checked §§1–4 interfaces and the CHARGE launch at exponent level. Neither audited §§5–7.
+* [G](../../data/z133/xreview/REVIEW_STABLE_OPUSG.md) `21413d4a1` at `6a5185798`: §§10–12, §0 join, §9 closing edit and reused pieces of §§4,6,7,9, including the three-shape guard, (20) and §12 normalization; 14 toy replays including the Fourier product and guarded competitors. Not §§1–3 or §8.
+* [H](../../data/z133/xreview/REVIEW_STABLE_OPUSH.md) `45d8d9b8c` at `989e93841`: §13 and its §0 line, the reused congruences, §11 spacing and sieve margins, §12 loss and CHARGE debt-one reading, not the rest of §§1–12. Replays included (23), the lift congruence, signed powers and the divisor weight.
+
+D–H all **ACCEPT-WITH-FIXES**. No reproof of the external inputs or CHARGE, asymptotic-scale computation, formalization or priority audit. Later edits including `dab8415db` and these fixes not separately re-audited.
 
 Triage: NULL (pointwise partial transfer).
 
@@ -29,7 +37,7 @@ STATUS delta: none.
 |F3 composites|Prime p used for the signs and gcds. No prediction at 4545.|
 |F4 restricted|Not even an integral solution, much less ★, López or II₁ at 409,2521,3361.|
 
-All sampling, also at near squares, fixes p. The large counts are of **debts greater than one**, not of solutions. We beat the inverse multiplicity cost of [DILATE](../z131/DILATE.md) §§2–3 by roughness on both sides, a small menu of corrections, and a real reciprocal estimate on each *lifted* progression. The long progression is paid for by giving up minimality. No control of a final divisor in its tied class (FRONTIER B2).
+All sampling, also at near squares, fixes p. The large counts are of **debts greater than one**, not of solutions. We cover the inverse multiplicity cost of [DILATE](../z131/DILATE.md) §§2–3 by growing the sign banks forward, using roughness on both sides, a small menu of corrections and a real reciprocal estimate on each *lifted* progression. The long progression is paid for by giving up minimality. No control of a final divisor in its tied class (FRONTIER B2).
 
 ## 1. Statement
 
@@ -56,7 +64,7 @@ Thus the full preceding debt divides the next credit, and `b_i/b_{i+1}>p^(δ_i/2
 
     n₀=⌈100(R+1)w⌉,     n_{i+1}=⌈100 w n_i⌉       (0≤i<R−1).
 
-Thus `log B_i≤31 w n_i=O_R(w^{i+2})`. The arrivals are states `(k_i,b_i,V_i)` of (2) with `B_i|b_i`; `b_i/B_i`, `V_i` and `k_i` have no prime factors through `p^ρ_i`, `ρ_i=η_i/s` for a sufficiently large absolute constant s. We thin the states backwards in §4. At any retained state, for either `α=p/T`, a product g of at most `⌈1/ρ_i⌉` **distinct** bank primes makes `−αg` square at every prime of `k_i`. Use **any** such g and any one root class
+Thus `log B_i≤31 w n_i=O_R(w^{i+2})`, with `log B_i≍w n_i` for §3's prime choice. These banks are `p^o(1)`, **not** `L^o(1)`. The arrivals are states `(k_i,b_i,V_i)` of (2) with `B_i|b_i`; `b_i/B_i`, `V_i` and `k_i` have no prime factors through `p^ρ_i`, `ρ_i=η_i/s` for a sufficiently large absolute constant s. We thin the states backwards in §4. At any retained state, for either `α=p/T`, a product g of at most `⌈1/ρ_i⌉` **distinct** bank primes makes `−αg` square at every prime of `k_i`. Use **any** such g and any one root class
 
     1+αg c² ≡ 0 mod k_i.                                              (3)
 
@@ -82,11 +90,11 @@ For `1≤A,J≤p^η` with `(q,A)=1` put m in one further class modulo A, and V i
 
     K log 2/(4Bq A J) + O(N p^(−18η)).                              (6)
 
-Indeed for each m difference the two floors for V. The sum of the unrounded lengths is the displayed main term with error `O(K/(XJ))` by integrating `1/m` on the progression. For either rounding error take frequencies `1≤h≤p^(20η)` and the phase, up to translation,
+For each m the count of V in its class is the difference of the floors at the two endpoints after rescaling by J and translating. The sum of the unrounded lengths gives the displayed main term by integrating `1/m` on the progression, with error `O(K/(XJ))` absorbed by `O(N p^(−18η))` since `N≥p^{e−η−o(1)}`. For either rounding error take frequencies `1≤h≤p^(20η)` and the phase, up to translation,
 
     f(t)=h(p+jK)/(4JB(m₀+q A t)),      j=1,2,
 
-where `m=m₀+q A t` runs over the progression in range. Its derivative of order `D=⌊(1−a_i)/e+.5⌋+1` has constant sign and magnitude comparable to `F N^(−D)`, with `F=h p/(J X)` (constants may depend on a,R). Apply `D−2` van der Corput differencings with positive shifts at most `H=⌊p^{e/(100D)}⌋`. On every resulting interval the second derivative has magnitude comparable to `F N^(−D)` times the product of those shifts, by repeated integration. In particular it lies between `p^(−1.55e)` and `p^(−.4e)` for large p: `D−(1−a_i)/e∈[.5,1.5]`, `N≥p^{e−η−o(1)}`, `N≤p^{e+o(1)}`, and `(D+21)η<.001e`.
+where `m=m₀+q A t` runs over the progression in range. Its derivative of order `D=⌊(1−a_i)/e+.5⌋+1` has constant sign and magnitude comparable to `F N^(−D)`, with `F=h p/(J X)` (constants may depend on a,R; the derivative varies by a factor at most `2^{D+1}` on the progression interval). Apply `D−2` van der Corput differencings with positive shifts at most `H=⌊p^{e/(100D)}⌋`. On every resulting interval the second derivative has magnitude comparable to `F N^(−D)` times the product of those shifts, by repeated integration. In particular it lies between `p^(−1.55e)` and `p^(−.4e)` for large p: `D−(1−a_i)/e∈(.5,1.5]`, `N≥p^{e−η−o(1)}`, `N≤p^{e+o(1)}`, and `(D+21)η<.001e`.
 
 The ordinary second-derivative bound (`≪N√λ+1/√λ` at magnitude comparable to λ) thus saves at least `p^(.18e)` relative to N. Iterating the normalized van der Corput inequality, each squared bound costing `O(1/H)` plus a constant times the next bound, saves at least `p^(100η)` eventually: `e/(100D·2^(D−2))>100η`. The shifted intervals have length `N+O(DH+1)`. Erdős–Turán gives discrepancy `O(p^(−19η))`, enough for summing the fractional parts and proving (6).
 
@@ -98,17 +106,17 @@ This uses `r∤p` and counts `4BmV≡p` only on units. They multiply by CRT. Thr
 
 ## 3. Global sign deletion and inverse bound
 
-Choose Q the least nonresidue, `Q≪L²` by the GRH bound, necessarily odd. At each stage abbreviate `n=n_i, B=B_i`, take the other n bank primes distinct in `(L²⁰,2L²⁰]`, and write `P=B/Q`. The supply follows from the prime number theorem for each fixed R. In the entire state space at stage i, with **no** incoming root condition, the number of states where the Legendre columns of B at the distinct prime divisors of k fail to span the full binary space is
+Choose Q the least nonresidue, `Q≪L²` by the GRH bound, necessarily odd. At each stage abbreviate `n=n_i, B=B_i`, take the other n bank primes distinct in `(L²⁰,2L²⁰]`, and write `P=B/Q`. The supply follows from the prime number theorem for each fixed R. In the entire state space at stage i, with **no** incoming root condition, the number of states where the bank vectors `((r/l))_{l|k prime}` for primes `r|B` fail to span `𝔽₂^{ω(k)}` (encode +1 by 0 and −1 by 1) is
 
     ≪ (K_i/B) L 2^(−n).                                              (7)
 
 Indeed `(r/k)=(−k/r)=(p/r)` for every `r|B` prime, by reciprocity and `k≡−p mod 4B`; in particular `(Q/k)=−1`. A missing direction gives a nontrivial squarefree `h|k` with `(r/h)=1` throughout B. Thus `h<k` even at nonsquarefree k. Put `f=min(h,k/h)`; it lies between `p^ρ_i` and `√(2K_i)`. The signs `(r/f)` on the n primes of P are all +1 or equal the prescribed profile `(p/r)`. On each dyad, after fixing f modulo 4, reciprocity permits a fraction `O(2^−n)` by counting periods modulo `4P` (the dyad scale exceeds P by a power). Each f gives `O(K_i/(B f))` possible k by `f|k` and `k≡−p mod 4B`, since `(f,B)=1` and `B√(2K_i)=o(K_i)`. Summing the dyads gives (7) for k. For each k, `x/B=mV` is rough through `p^ρ_i` and below p, hence has at most `2^{1/ρ_i}` divisors. This costs a constant for states. This rank argument is as in [SEAM](../z132/SEAM.md) §4 without its markers.
 
-With full span, at most `⌈1/ρ_i⌉` columns suffice for any target since `k_i<p`. This gives g in §1 and Hensel gives (3). The number of allowed products g is at most `(n+2)^{O(1/ρ_i)}=L^{o(1)}`. Conversely **fix a child state** at `i+1<R`, in particular its debt `c=b_{i+1}`. For each α,g the preceding k must divide the single integer `1+αg c²<p³`. Since all its prime factors exceed `p^ρ_i`, such k have at most `2^{3/ρ_i}` possibilities (take divisors of the rough part). For each k the state count is bounded as in (7), and c fixes the chosen root class there. Thus the number of preimages including all choices of type, g and root class is `L^{o(1)}`. This is a count under the same unweighted law as (5).
+With full span, at most `⌈1/ρ_i⌉` columns suffice for any target since `k_i<p`. This gives g in §1 and Hensel gives (3). The number of allowed products g is at most `(n+2)^{O(1/ρ_i)}=L^{o(1)}`. Conversely **fix a child state** at `i+1<R`, in particular its debt `c=b_{i+1}`. For each α,g the preceding k must divide the single integer `1+αg c²<p³`. Since all its prime factors exceed `p^ρ_i`, such k have at most `2^{3/ρ_i}` possibilities (take divisors of the rough part). For each k the state count is at most `2^{1/ρ_i}` by the divisor bound after (7), and c fixes the chosen root class there. Thus the number of preimages including all choices of type, g and root class is `L^{o(1)}`. This is a **pointwise** upper bound, not a density gain in the child set. In particular it does not recover the parent-bank factor in §4.
 
 ## 4. Viability and launch
 
-At `R−1` retain all full-span states. For any choice of type, g and root class in §1, take `B_{R−1}|c` in the last dyad; CRT gives `≫X_R/(B_{R−1} K_{R−1})` choices. For `i=R−2,…,0` retain a full-span state only if **for every** allowed type, g and root class it has at least
+At `R−1` retain all full-span states. For any choice of type, g and root class in §1, take `B_{R−1}|c` in the last dyad; CRT gives `≫X_R/(B_{R−1} K_{R−1})` choices. This optional condition keeps the unpaid test of §1 uniform; no further bank is needed for continuation. For `i=R−2,…,0` retain a full-span state only if **for every** allowed type, g and root class it has at least
 
     K_{i+1}/(B_{i+1} K_i L⁴)
 
@@ -118,13 +126,13 @@ Let `U_i` be the number of discarded states divided by `K_i/B_i`. By (5) with `q
 
     U_i ≪ L 2^(−n_i) + B_i L^{3+o(1)} U_{i+1}.
 
-The factor `B_i` here is essential (omitted in the first pin, where a common bank would not work). Backward induction gives `U_i≤exp(−.5 n_i)`: the first term is negligible at that scale, and `log B_i−.5 n_{i+1}≤−19 w n_i`. Thus `U₀=o(L^−16)`. This thinning does not use independence after any selection.
+The factor `B_i` here is essential (omitted in the first pin). With one common bank B, these estimates would already give a vacuous `B L^{4+o(1)} 2^−n` term at the second-last stage, since `B≥L^{20n}`. This is a failure of that particular estimate, not an obstruction to other common-bank arguments. Backward induction gives `U_i≤exp(−.5 n_i)`: the first term is negligible at that scale, and `log B_i−.5 n_{i+1}≤−19 w n_i`. Thus `U₀=o(L^−16)`. This thinning does not use independence after any selection.
 
 Finally set `B=B₀` and choose a prime `t∈(L¹²,2L¹²]`, `t≡3 mod 4`, `t≡1 mod Q`, `(−p/t)=1`. This uses the GRH prime-character bound in the progression: the main log weight `≫L¹²/Q` dominates `O(L⁸)` since the twist ramified at p is nonprincipal. At stage 0 restrict `m` to one unit class modulo t with `t|p+4(Bm)²`, possible as `(t,B)=1`. We have `≫K₀/(Bt L³)` states even then. Indeed apply §2 with `q=t=p^o(1)` instead of 1, omitting t from the sieve. The progression estimate is unchanged for the remaining tests, since `N=p^{e₀+O(η₀)+o(1)}` still holds. Also `t∤m`; to exclude `t|Vk` use the two forbidden classes of V modulo t and (6) alone with `A=1,J=t`, costing `O(K₀/(Bt²))`, negligible. Since `t≤2L¹²`, removing the discarded states still leaves at least `K₀/(B L¹⁶)` states. For each k there are only constantly many states by §3; hence even the number of different k exceeds that bound eventually. At any such retained initial state `b₀=B m`, roughness of m and the bank choices give `(b₀,(t+1)/4)=1`. Set
 
     k_*=(p+4b₀²)/t,      x_*=(p+k_*)/4.
 
-This is a direct level since `t≡3 mod 4`, `p≡1 mod 4`, `4b₀²=o(p)`. Then `t x_*=p(t+1)/4+b₀²`, so `(x_*,b₀)=1`. The lift `T=p,G=1,u=b₀` has credit 1 and debt `b₀`. By CHARGE §3 it is the unique unrestricted minimizer there: `x_*/k_*=p^o(1)` and both left sides of its (2) are `≤p^{8a+o(1)}=o(k_*)`.
+This is a direct level since `t≡3 mod 4`, `p≡1 mod 4`, `4b₀²=o(p)`. Then `t x_*=p(t+1)/4+b₀²`, so `(x_*,b₀)=1`. The lift `T=p,G=1,u=b₀` has credit 1 and debt `b₀`. By CHARGE §3 it is the unique unrestricted minimizer there: `x_*/k_*=p^o(1)` and both left sides of CHARGE (2) are `≤p^{8a+o(1)}=o(k_*)`.
 
 ## 5. A different boundary: activation with a guarded least representative
 
@@ -138,7 +146,7 @@ There are absolute constants `σ,γ>0` and `C₀≥30000` such that the followin
 
     1+Q r² ≡ 0 mod q,       A_q=−p+4B r ≠ 0 mod q.                    (8)
 
-There is always an orientation satisfying the inequality, since `q∤8Bp` and `(Q/q)=(−q/Q)=(p/Q)=−1`. Such q exist, e.g. by the GRH progression estimate on `(L^60,2L^60]`.
+Indeed `q≡3 mod 4` and `(Q/q)=(−q/Q)=(p/Q)=−1` give `(−Q/q)=(−1/q)(Q/q)=+1`, so both roots exist. At least one satisfies the inequality since `q∤8Bp`. Such q exist, e.g. by the GRH progression estimate on `(L^60,2L^60]`.
 
 **Shift.** There is a prime `Y<l≤2Y` with
 
@@ -163,9 +171,9 @@ Here `W=p^{1−o(1)}` is deliberately nonminimal at q. The outgoing coefficient 
 
 In (10) the last term is reduced; for the first row of (11) use `W²>x_q`, `(W,p)=1` and `(W,(1+QW²)/q)=1`. No equality of denominators between the rows is required.
 
-**Guard.** For any competing lift at k write `x=F d v`, `d=(u,x/F)`, debt `z=u/d`, so `(z,v)=1`. Among **both** types with all primes of `dv` at most `k^γ`, c is the least possible debt. In particular this holds among all lifts paying W in their credit with `d≤k^γ`: their uncredited v must divide B. Any cheaper lift paying W needs a prime `>k^γ` of W in its gcd. This is not an unrestricted minimum. In (9) the actual square-class divisor is `m=4jG−c²` by `x=GQ`; the test gives no `m≡−1 mod 4j`. The change from partial to integral payment still needs an additional argument.
+**Guard.** For any competing lift at k write `x=F d v`, `d=(u,x/F)`, debt `z=u/d`, so `(z,v)=1`. Among **both** types with all primes of `dv` at most `k^γ`, c is the least possible debt. In particular this holds among all lifts paying W in their credit with `d≤k^γ`: their uncredited v must divide B. Any cheaper lift paying W needs a prime `>k^γ` of W in its gcd. This does not establish an unrestricted minimum or uniqueness: when `e≥2` take `d=2Q, v=2, F=x/(4Q), u=2Q c`. The gcd is exactly `2Q` since c is odd, and `v+d c²=2jk` gives a tie in II. In (9) the actual square-class divisor is `m=4jG−c²` by `x=GQ`; the test gives no `m≡−1 mod 4j`. The change from partial to integral payment still needs an additional argument.
 
-**Optional preceding whole transfer.** One can first choose a prime `q₀∈(L¹⁶,2L¹⁶]`, `q₀≡−p mod 4Q`, then a prime `q∈(L⁶⁰,2L⁶⁰]` as in (8) with `q≡−p+2B s mod 2B q₀`, where `1+Q s²≡0 mod q₀`, orientation chosen so `q₀∤−p+2B s` by the same two-sign argument as in (8). These are reduced classes; `4Q|2B`. The GRH errors `O(√X L²)` in the log-weighted counts at scales `X=L¹⁶,L⁶⁰` are negligible since `Q≪L², B≪L⁴`. At `q₀` a full-credit II lift with gcd Q has debt `W₀=(p+q)/(2B)` since `W₀≡s mod q₀`. Then `W₀|x_q` and `W₀/W>3/2` eventually. Again this is not a minimal start.
+**Optional preceding whole transfer.** One can first choose a prime `q₀∈(L¹⁶,2L¹⁶]`, `q₀≡−p mod 4Q`, then a prime `q∈(L⁶⁰,2L⁶⁰]` as in (8) with `q≡−p+2B r₀ mod 2B q₀`, where `1+Q r₀²≡0 mod q₀`, orientation chosen so `q₀∤−p+2B r₀` by the same two-sign argument as in (8). These are reduced classes; `4Q|2B`. The GRH errors `O(√X L²)` in the log-weighted counts at scales `X=L¹⁶,L⁶⁰` are negligible since `Q≪L², B≪L⁴`. At `q₀` a full-credit II lift with gcd Q has debt `W₀=(p+q)/(2B)` since `W₀≡r₀ mod q₀`. Then `W₀|x_q` and `W₀/W>3/2` eventually. Again this is not a minimal start.
 
 ## 6. Programming the shift and the small-prime guard
 
@@ -177,7 +185,7 @@ Put `C=(1+Q)/2^e`, `A=−p+4B t`, for t a unit modulo `rad(B)` chosen below. Cho
 
 At Q we have `C≡2^(−e)`, and C is odd. The class at M gives `l≡−C/p mod 4Q`, so `(−Q/l)=1`: the odd quadratic character `(-Q/·)` on units mod `4Q` takes `−1` at `−1`, `+1` at C since `−Q≡1 mod C`, and `−1` at p. At q, `jp+1≡4B r/A_q ≠0`. Since j is even, m is odd. At Q we have `jp+1≡−Q+4B t j mod Q²` by `Q²|M`. Choose t so `4B t j/Q ≠1 mod Q`: the value of `j mod Q` is already fixed independently of t, so at most one unit is forbidden. Thus `Q∥jp+1` and `(A+p)/(4B)` is a unit at both 2 and Q.
 
-For any other prime `s≤Y^σ`, divisibility of m by s excludes one unit class of l modulo s. The densities `1/(s−1)` have dimension one and multiply by CRT. Apply the lower fundamental lemma through level `Y^.1` for sufficiently small absolute σ (`0<σ<.01`), with Mertens. Indeed the log-weighted prime main term on (12) is `Y/φ(Mq)`, `Mq≤Y^.02`, and the aggregated error `O(Y^.1 √Y L²)` from GRH is negligible even after a log loss. Take `C₀≥max(30000,20/σ)` so `Y^σ≥L²⁰`. This proves (9), since `χ(m)=χ(Q)=−1`.
+For any other prime `λ≤Y^σ`, divisibility of m by λ excludes one unit class of l modulo λ. The densities `1/(λ−1)` have dimension one and multiply by CRT. Apply the lower fundamental lemma through level `Y^.1` for sufficiently small absolute σ (`0<σ<.01`), with Mertens. Indeed the log-weighted prime main term on (12) is `Y/φ(Mq)`, `Mq≤Y^.02`, and the aggregated error `O(Y^.1 √Y L²)` from GRH is negligible even after a log loss. Take `C₀≥max(30000,20/σ)` so `Y^σ≥L²⁰`. This proves (9), since `χ(m)=χ(Q)=−1`.
 
 Now start c in the classes
 
@@ -190,7 +198,7 @@ Use either root independently at l and f; they exist by (12) and the f signs. Th
 
 shows it is also a unit at the primes of D. At f it is a unit by `f|k`.
 
-For the guard, every lift at k satisfies `k|v+α d z²`, `α=1` in II and p in I, by multiplying the original lift congruence by v. We need only consider `d v|B` once W is rough. Type I is then impossible at f as `−p d v` is a nonsquare there. In II suppose `z≤c` and write `a′=(v+d z²)/k`; then `1≤a′≤Y³` by (10), `d,v≤B` and `j≤Y²`. Necessarily
+For the guard, every lift at k satisfies `k|v+α d z²`, `α=1` in II and p in I, by multiplying the original lift congruence by v. We need only consider `d v|B` once W is rough. Type I is then impossible at f: `f|z` would force `f|v|B`, whereas for a unit z, `−p d v` would have to be a square there, contrary to the prescribed signs. In II suppose `z≤c` and write `a′=(v+d z²)/k`; then `1≤a′≤Y³` by (10), `d,v≤B` and `j≤Y²`. Necessarily
 
     z²=(a′ Q c²+a′−v j)/(j d).                                      (14)
 
@@ -216,26 +224,30 @@ Thus `a_i>.99a`, `η_i≥L^−.031`, `e_{i+1}≥L^−.061` throughout for large 
 
 ### 8.1. Mean values with their degree cost
 
-Write `E(t)=exp(2πit)`. For integers `20≤d≤L^.006` and `exp(L^.98)≤H≤p`, let
+For background on the classical Vinogradov method see Vaughan, *The Hardy–Littlewood Method*. We give the congruencing proof here to specify the degree dependence; no modern mean-value estimate is required. Write `E(t)=exp(2πit)`. For integers `20≤κ≤L^.006` and `exp(L^.98)≤H≤p`, let
 
-    F(θ;H)=∑_{1≤h≤H} E(∑_{j=1}^d θ_j h^j),     J_s(H)=∫ |F(θ;H)|^{2s} dθ,
-    K*=d(d+1)/2,      r=⌈5d log d⌉,     s=rd,
+    F(θ;H)=∑_{1≤h≤H} E(∑_{j=1}^κ θ_j h^j),     J_S(H)=∫ |F(θ;H)|^{2S} dθ,
+    K*=κ(κ+1)/2,      R*=⌈5κ log κ⌉,     S=R*·κ,
 
-where the integral is over the d-dimensional unit torus with mass 1. We need only the classical estimate
+where the integral is over the κ-dimensional unit torus with mass 1. We need only the classical estimate
 
-    J_s(H) ≤ exp(O(d⁵)) H^{2s−K*+d^−3}.                              (16)
+    J_S(H) ≤ exp(O(κ⁵)) H^{2S−K*+κ^−3}.                              (16)
 
-Here is the congruencing proof for this specific range. At an intermediate integer length U choose `d³` primes `l∈(U^{1/d},2U^{1/d}]` as below. The moment `J_t(U)`, `t=b+d≤s`, counts equal sums of like powers 1 through d of two t-tuples. Solutions with two equal entries among the first d on the left cost at most `d² U J_t(U)^{1−1/t}`, by a union bound, bounding the summed repeated variable by U and applying Hölder to the other `2t−2` factors. If this accounts for half, `J_t(U)≤(2d² U)^t`.
+At an intermediate integer length U choose `κ³` primes `ℓ∈(U^{1/κ},2U^{1/κ}]` as justified below. The moment `J_t(U)`, `t=ν+κ≤S`, counts equal sums of like powers 1 through κ of two t-tuples. Solutions with two equal entries among the first κ on the left cost at most `κ² U J_t(U)^{1−1/t}`, by a union bound, bounding the summed repeated variable by U and applying Hölder to the other `2t−2` factors. If this accounts for half, `J_t(U)≤(2κ² U)^t`.
 
-Otherwise, for every tuple with those entries distinct one of the chosen primes makes their residues distinct: the product of pairwise differences is nonzero and of absolute value `≤U^{d(d−1)/2}`. For l write `F_l` for the d-fold sum with these distinct-residue restrictions on its d entries. The counts `∫F_l F^b conjugate(F)^t` are nonnegative, with F at length U. Sum over l, apply Cauchy–Schwarz and cancel `J_t(U)^{1/2}` to get
+Otherwise, for every tuple with those entries distinct one of the chosen primes makes their residues distinct: the product of pairwise differences is nonzero and of absolute value `≤U^{κ(κ−1)/2}`. For ℓ write `F_ℓ` for the κ-fold sum with these distinct-residue restrictions on its κ entries. The counts `∫F_ℓ F^ν conjugate(F)^t` are nonnegative, with F at length U. Sum over ℓ, apply Cauchy–Schwarz and cancel `J_t(U)^{1/2}` to get
 
-    J_t(U) ≤ 4d⁶ max_l ∫ |F_l|² |F|^{2b}.
+    J_t(U) ≤ 4κ⁶ max_ℓ ∫ |F_ℓ|² |F|^{2ν}.
 
-Split F by residue `a mod l` in the last factor, bounding its `2b` power by `l^{2b}` times the mean of the separate powers (also valid for b=0). Upon centering all variables at a, the two d-tuples x,y in `|F_l|²` must have equal jth power sums modulo `l^j` for all `1≤j≤d`. For fixed x there are at most `l^{d(d−1)/2}` lifts of the target **vector of sums** to modulus `l^d`. For each such vector, Newton identities give at most `d!` ordered vectors y mod l; the Vandermonde Jacobian times `d!` is a unit since `l>d` and the residues are distinct, so each lifts uniquely to `l^d`. This leaves at most `d! l^{d(d−1)/2}` possible y since `l^d>U`. For each x,y the remaining integral in absolute value is at most `J_b(⌈U/l⌉)`: discard the phase, then translate and dilate the residue-class progression, preserving equalities of all power sums. Consequently in this case
+Split F by residue `ξ mod ℓ` in the last factor, bounding its `2ν` power by `ℓ^{2ν}` times the mean of the separate powers (also valid for ν=0). Upon centering all variables at ξ, the two κ-tuples x,y in `|F_ℓ|²` must have equal jth power sums modulo `ℓ^j` for all `1≤j≤κ`. For fixed x there are at most `ℓ^{κ(κ−1)/2}` lifts of the target **vector of sums** to modulus `ℓ^κ`. For each such vector, Newton identities give at most `κ!` ordered vectors y mod ℓ; the Jacobian determinant is the Vandermonde product times `κ!`, a unit since `ℓ>κ` and the residues are distinct, so each lifts uniquely to `ℓ^κ`. This leaves at most `κ! ℓ^{κ(κ−1)/2}` possible y since `ℓ^κ>U`. For each x,y the remaining integral in absolute value is at most `J_ν(⌈U/ℓ⌉)`: discard the phase, then translate and dilate the residue-class progression, preserving equalities of all power sums. Consequently in this case
 
-    J_t(U) ≤ 4d⁶ d! max_l l^{2b+d(d−1)/2} U^d J_b(⌈U/l⌉).
+    J_t(U) ≤ 4κ⁶ κ! max_ℓ ℓ^{2ν+κ(κ−1)/2} U^κ J_ν(⌈U/ℓ⌉).
 
-Starting at `J₀=1`, the exponent at `t=h d` is thus at most `2t−K*+K*(1−1/d)^h`. Indeed the last recursion multiplies the excess over `2b−K*` by `1−1/d`, absorbing constant factors in `exp(O(d⁵))` over all steps: each costs at most `exp(O(s log d))` from rounding and dyadic factors, and `r s log d=O(d⁵)`. The exponent at t is at least t by `1−(1−1/d)^h≤h/d`, so it handles the equal-entry case as well. In all recursive calls `log U≥(1−1/d)^r log H−O(d)≥d^−6 log H−O(d)`, giving the required prime supply by PNT. Finally `K*(1−1/d)^r≤d^−3`, proving (16).
+At every node with `t=hκ` of the recursion from `(S,H)` we prove by induction up from `J₀=1` that
+
+    J_t(U) ≤ C_h U^{2t−K*+Δ_t},     Δ_t=K*(1−1/κ)^h,    log C_h=O(h S log κ).
+
+Substituting the bound at `ν=t−κ` leaves, up to rounding constants, `U^{κ+2ν−K*+Δ_ν} ℓ^{κ²−Δ_ν}`. The ℓ-exponent is nonnegative, so `ℓ≤2U^{1/κ}` gives the target exponent with `Δ_t=(1−1/κ)Δ_ν`. Each step costs at most `exp(O(S log κ))` from the prefactor, rounding and dyadic factors, and `R* S log κ=O(κ⁵)`. The exponent at t is at least t by `1−(1−1/κ)^h≤h/κ`, so it handles the equal-entry case as well. In all recursive calls `log U≥(1−1/κ)^{R*} log H−O(κ)≥κ^−6 log H−O(κ)`, giving the required prime supply by PNT. Finally `Δ_S≤κ^−3`, proving (16).
 
 ### 8.2. Taylor shifts at one separated coordinate
 
@@ -245,26 +257,26 @@ Use the notation of (6), fixing one frequency and one of the two phases there. C
 
 Here F denotes the size parameter of §2, not the sum in §8.1. Put
 
-    λ=(1−a_i)/e≥9,     d=⌈2λ⌉+2≤3/e,      m=⌊λ⌋+2,
+    λ=(1−a_i)/e≥9,     κ=⌈2λ⌉+2≤3/e,      μ=⌊λ⌋+2,
     H=⌊N^.4⌋.
 
-These satisfy the bounds of §8.1. On replacing the sum by the mean of its shifts by `1≤h≤H`, the total endpoint error is `O(H)`. Expand `f(n+h)−f(n)` through degree d in h, with coefficients `θ_j(n)`. The reciprocal geometric series bounds the remainder by `O(F(H/N)^{d+1})=O(p^−.1)` uniformly. The key is that the **mth** coefficient, not necessarily the leading one, is separated between different n. Indeed from (6) it equals
+Here `λ≥9` gives `κ≥20`, and `κ≤3L^.005≤L^.006`. Also `N≥p^{e/2}` with `e≥L^−.005`, so `H≥exp(L^.98)` eventually. On replacing the sum by the mean of its shifts by `1≤h≤H`, the total endpoint error is `O(H)`. Expand `f(n+h)−f(n)` through degree κ in h, with coefficients `θ_j(n)`. The reciprocal geometric series bounds the remainder by `O(F(H/N)^{κ+1})=O(p^−.1)` uniformly. The key is that coefficient **μ**, not necessarily the leading one, is separated between different n. Indeed from (6) it equals
 
-    (−1)^m h₀(p+j₀ K) / [4J B q A (n+m₀/(q A))^{m+1}],
+    (−1)^μ h₀(p+j₀ K) / [4J B q A (n+m₀/(q A))^{μ+1}],
 
-where `h₀,j₀` are the frequency and endpoint index in that phase. Since the shifted n is between N and `2N`, `1≤m−λ≤2` and `d≤L^.006`, its absolute value is between `p^(−2.1e)` and `p^(−.9e)`, and its derivative has constant sign and magnitude at least `p^(−3.2e)`. The factors `2^{O(d)}` and the frequency and modulus losses fit since `dη/e≤3e⁴/10⁶` and `d=o(eL)`. There is no wraparound modulo 1; distinct n have distance `≥p^(−3.2e)>H^−m` in this coordinate as `m≥11`.
+where `h₀,j₀` are the frequency and endpoint index in that phase. Since the shifted n is between N and `2N`, `1<μ−λ≤2` and `κ≤L^.006`, its absolute value is between `p^(−2.1e)` and `p^(−.9e)`, and its derivative has constant sign and magnitude at least `p^(−3.2e)`. The factor `2^{−(μ+1)}` in the lower bound is absorbed since `κ=o(eL)`; frequency and modulus losses fit since `κη/e≤3e⁴/10⁶`. There is no wraparound modulo 1; distinct n have distance `≥p^(−3.2e)>H^−μ` in this coordinate as `μ≥11`.
 
-Take the pairwise disjoint torus boxes centered at `θ(n)` with side lengths `b_j=1/(sH^j)` where s is from (16). For the polynomial `P=F(·;H)^s` of §8.1,
+Take the pairwise disjoint torus boxes centered at `θ(n)` with side lengths `b_j=1/(S H^j)` where S is from (16). For the polynomial `P=F(·;H)^S` of §8.1,
 
-    ∑_n |P(θ(n))|² ≤ (C s)^d H^{K*} J_s(H)                            (17)
+    ∑_n |P(θ(n))|² ≤ (C S)^κ H^{K*} J_S(H)                            (17)
 
 for absolute C. Indeed on a single interval I of length b about t use `|P(t)|²≤(2/b)∫_I|P|²+2b∫_I|P′|²`, by the fundamental theorem of calculus and Cauchy. Iterate in all coordinates and sum over disjoint boxes. Each mixed derivative term on the union is bounded by the full-torus integral; Parseval costs at most `(2π/b_j)²` per differentiated coordinate by the separate degree bounds, giving (17).
 
-By (16) and (17) the mean `2s`-moment over n of `|F(θ(n);H)|/H` is `≪ exp(O(d⁵))H^{d^−3}/N ≤ N^−.9`. Thus by Hölder, the normalized original sum is
+By (16) and (17) the mean `2S`-moment over n of `|F(θ(n);H)|/H` is `≪ exp(O(κ⁵))H^{κ^−3}/N ≤ N^−.9`. Thus by Hölder, the normalized original sum is
 
-    ≪ N^{−.9/(2s)} + H/N + p^−.1 ≪ p^(−100η).
+    ≪ N^{−.9/(2S)} + H/N + p^−.1 ≪ p^(−100η).
 
-For the last inequality use `s≤6d² log d≤54e^−2 log(3/e)` and `e/(4s)>200η` in this range. Erdős–Turán and the floor calculation in §2 now prove (6) with (15), as claimed.
+For the last inequality use `S≤6κ² log κ≤54e^−2 log(3/e)` and `e/(4S)>200η` in this range. Erdős–Turán and the floor calculation in §2 now prove (6) with (15), as claimed.
 
 ## 9. An adaptive number of strict drops
 
@@ -292,7 +304,7 @@ for large w. Then a tends to zero, giving subpower levels and debts simultaneous
 
 ## 10. From the actual path to a guarded minimum
 
-We now combine the two mechanisms, with different parameters from the standalone cofactor version. Keep (15), but require `e_R≥w^−.1`; in particular any fixed length and fixed initial power in §9 work eventually. This also allows, for example,
+We now combine the two mechanisms, with different parameters from the standalone cofactor version. Keep (15), but require `e_R≥w^−.1`; in particular any fixed length and fixed initial power in §9 work eventually. Since `log(1/e_R)≥12^R log 10`, this forces `R≤(1+o(1))log log w/log 12` and excludes **both** §9 examples with a varying a: neither the `exp(L^{1−c_R})` debts nor the `≫log log log p` length are obtained here. All debts, including c in (18), exceed `p^{w^−.1}` since `a_R>.99a`, `e_R≤a^{12}/(2·10¹²)` and the final factor is only `≍exp(.002⌈L^.35⌉)`. The regime still allows, for example,
 
     R=⌊log log w/(2 log 12)⌋,         a=w^{−.01/12^R},
 
@@ -304,19 +316,19 @@ Here n is not the earlier bank size `n_i`, and e is not a scale exponent. The co
 
 **Theorem.** Under these conditions the adaptive path in §9 can be required to have its final displayed debt b in `(X,2X]` admit a further full-credit Type II move with the following properties. This applies to every offered last b, keeping the type and root freedoms at all the R earlier transfers and at least the same branching lower bounds as §9. We replace the auxiliary divisibility `B_{R−1}|b` from §4, not any credit in (2).
 
-* Choose a list of n shifts satisfying (9), now writing `m_j=(jp+1)/Q`. For each offered b at least one j in this list works. Choose such a j **after** b, then any class `a′ mod D` with `D≤Y^σ`, `(D,2Q f)=1` and `(m_j+(a′)²,D)=1`, with f from §6. In particular every allowed D may be required to divide the next debt.
+* Choose a list of n shifts satisfying (9), now writing `m_j=(jp+1)/Q`. For each offered b at least one j in this list works. Choose such a j **after** b, then any class `ξ mod D` with `D≤Y^σ`, `(D,2Q f)=1` and `(m_j+ξ²,D)=1`, with f from §6. In particular every allowed D may be required to divide the next debt.
 * There are `≥exp(.5n)` distinct c in that class with
 
       X exp(−.002n)<c≤2X exp(−.002n),      c odd,
       k=(1+Q c²)/j,       x=(p+k)/4=Q b V,      (c,b)=1.               (18)
 
-  Here k is direct; `b V` is free of primes `≤exp(γ₁n)` for an absolute `γ₁>0`. The lift `G=x/Q=b V, d=Q, u=Q c` realizes credit x and debt c; (18) therefore pays **all of b in the coefficient**. The resulting triple is unpaid. Since `k/c→∞`, c is a least representative up to sign in its class (3), unlike the earlier long lifts. In fact c is the **minimum over both types** with `dv` supported on primes `≤exp(γ₁n)` (notation of §5). It is therefore also minimal under the same restriction with the incoming credit requirement. The direct level k here is new, of size `p^{2a_R+o(1)}`.
+  Here k is direct; `b V` is free of primes `≤exp(γ₁n)` for an absolute `γ₁>0`. The lift `G=x/Q=b V, d=Q, u=Q c` realizes credit x and debt c; (18) therefore pays **all of b in the coefficient**. The resulting triple is unpaid. Since `k/c→∞`, c is a least representative up to sign in its class (3), unlike the earlier long lifts. In fact c is the **unique minimum within a three-shape guard** over both types: `dv|Q`, i.e. `(d,v)=(1,1),(Q,1),(1,Q)`, or equivalently `G∈{x,x/Q}`. Requiring all primes of `dv` to be `≤exp(γ₁n)` gives exactly this narrow class since `b V` is rough. This minimum still applies if we impose the incoming credit requirement within that class. The direct level k here is new, of size `p^{2a_R+o(1)}`.
 
 In this version a cheaper lift paying b must use a large prime of `b V` in **d or v**, not necessarily d, since v may divide `Q V`. No claim of unrestricted minimality. At this same k a solution at x would entail a debt-one lift (CHARGE §3), necessarily outside the guard. Relative to §§5–7, the predecessor is no longer an enormous cofactor. The new input is to **preselect primes that split for every shift simultaneously**, then spend their independent root signs only after finding a shift that splits on the unplanted part of b.
 
 ### 10.1. Independent shifts and a bank common to all of them
 
-Adapt (12) with **no q restriction**, `M=8Q²`, `A=−p+4Q t`. Choose odd t prime to Q with `4t j≠1 mod Q` as there (`j≡−p⁻¹ mod Q` is predetermined). Thus `l≡C A⁻¹ mod M`, `C=(1+Q)/2^e`, still gives `(−Q/l)=1`, `Q∥jp+1`, and the same sieve gives `≫ Y/(φ(M) log² Y)` choices of l in `(Y,2Y]` satisfying (9). Partition this dyad into intervals of length at most `Y^σ`. Some interval contains at least n choices by `Y^σ≥L²⁰` and `Q≪L²`. Keep n from that interval. The m's are pairwise coprime: their common divisors divide `2^e(l−l′)`, since p is a unit at every m, and the m's are odd and rough through `Y^σ`. As `χ(m_j)=−1`, each has an odd-valuation prime, so every nonempty product of the `−m_j` is nonsquare.
+Adapt (12) with **no q restriction**, `M=8Q²`, `A=−p+4Q t₀`. Choose odd t₀ prime to Q with `4t₀ j≠1 mod Q` as there (`j≡−p⁻¹ mod Q` is predetermined). Thus `l≡C A⁻¹ mod M`, `C=(1+Q)/2^e`, still gives `(−Q/l)=1`, `Q∥jp+1`, and the same sieve gives `≫ Y/(φ(M) log² Y)` choices of l in `(Y,2Y]` satisfying (9). Partition this dyad into intervals of length at most `Y^σ`. Some interval contains at least n choices by `Y^σ≥L²⁰` and `Q≪L²`. Keep n from that interval. The m's are pairwise coprime: their common divisors divide `2^e(l−l′)`, since p is a unit at every m, and the m's are odd and rough through `Y^σ`. As `χ(m_j)=−1`, each has an odd-valuation prime, so every nonempty product of the `−m_j` is nonsquare.
 
 Take P a product of n distinct primes `s∈(exp(100n),2exp(100n)]` with `(−m_j/s)=1` for **every** listed j. Project the n signs using Dirichlet GRH. At scale U in this dyad the principal log-weighted term has size `≍U/2^n`, against error `O(√U (n L)²)` since all conductor logs are `O(n L)`, and deleting primes of the product of the m's costs `O(n L)`. This suffices. In particular `log P≤101n²=o(e_R L)`.
 
@@ -336,25 +348,25 @@ for large p since `r=O(w^.1)`. These are independent **draws of primes**, not a 
 
 ## 11. Spacing the roots while excluding competitors
 
-Fix a listed j. Impose at c the first and last conditions of (13) with the new M of §10.1, plus the requested class mod D (no q). Thus `k≡A mod M`, `x=Q W`, `W=(m_j+c²)/(4j)` with W odd and prime to Q. It is also a unit at f and the primes of D. At l choose the root of (13) lifted to one class mod `l²` for which `l∤W`; this is possible by the linear variation used in §7. Now use §7's nonproportional marker argument for `dv|Q` instead of `dv|B`. In (14) the upper bound `a′≤Y³` still holds since `d,v≤Q, j≤Y²` and `Q≪L²`. Use `⌈100 log Y⌉` distinct primes in `(Y⁴,2Y⁴]` so they avoid every D and are coprime to all the other moduli. Deleting the `O(1)` bad primes per triple leaves the same union bound. As there, exclude `m_j+c²≡0` at each marker. The resulting prescriptions form one progression modulo a number
+Fix a listed j. Impose at c the first and last conditions of (13) with the new M of §10.1, plus `c≡ξ mod D` (no q). Here W means `x/Q`, not §5's `x/B`. Thus `k≡A mod M`, `x=Q W`, `W=(m_j+c²)/(4j)` with W odd and prime to Q. It is also a unit at f and the primes of D. At l choose the root of (13) lifted to one class mod `l²` for which `l∤W`; this is possible by the linear variation used in §7. Now use §7's nonproportional marker argument for `dv|Q` instead of `dv|B`. In (14) the upper bound `a′≤Y³` still holds since `d,v≤Q, j≤Y²` and `Q≪L²`. Use `⌈100 log Y⌉` distinct primes in `(Y⁴,2Y⁴]` so they avoid every D and are coprime to all the other moduli. Here even the nonzero factors `a′` and `a′−v j` have absolute value below every marker, so no bad marker needs deleting in the nonproportional case. As there, exclude `m_j+c²≡0` at each marker. The resulting prescriptions form one progression modulo a number
 
     N₀≤exp(O(log² Y))=exp(o(n)).
 
-We can use separate markers or residues for each j and each requested class; it suffices to fix one such progression per request before the spacing estimate. All its primes are below every factor of b. Type I with `dv|Q` is excluded at f, and `a′=v j` gives `z≥c` since `d≤Q`. Hence these prescriptions guarantee the desired minimum once W has been sieved.
+We can use separate markers or residues for each j and each requested class; it suffices to fix one such progression per request before the spacing estimate. All its primes are below every prime factor of b. Type I with `dv|Q` is excluded at f. In II, `a′=v j` gives `d z²=v Q c²`, hence `z≥c` since `d≤Q`. Equality requires `(d,v)=(Q,1)` and fixes the lift. The `(2Q,2)` tie from §5 is impossible because x is odd. This proves uniqueness under the guard once W has been sieved.
 
-**Spacing.** For each h satisfying the splitting test for j, choose one root of `−m_j` at h; take independent signs at all primes of P, giving `2^n` distinct roots c modulo b. Write `I=(X exp(−.002n),2X exp(−.002n)]`. For every fixed additional integer `1≤u≤exp(.002n)` the distribution of these roots in I and any one specified class modulo `N=N₀ u` satisfies
+**Spacing.** For each h satisfying the splitting test for j, choose one root of `−m_j` at h; take independent signs at all primes of P, giving `2^n` distinct roots c modulo b. Write `I=(X exp(−.002n),2X exp(−.002n)]`. For every additional integer `1≤u≤exp(.002n)` the distribution of these roots in I and any one specified class modulo `N_u=N₀ u` satisfies
 
-    2^−n #{c in I in the class} = |I|/(b N) + O(exp(−.02n)).          (20)
+    2^−n #{c in I in the class} = |I|/(b N_u) + O(exp(−.02n)).         (20)
 
-This holds simultaneously at every j, class request and u, outside `≤(X/P) exp(−.1n)` values of h in the entire dyad. Only the implication where h is rough and the splitting test holds is asserted. In particular `(N,b)=1`.
+This holds simultaneously at every j, class request and u, outside `≤(X/P) exp(−.1n)` values of h in the entire dyad. Only the implication where h is rough and the splitting test holds is asserted. In particular `(N_u,b)=1`.
 
-To see this take a class representative `0≤v₀<N`, and the normalized root positions `[(c−v₀)/N]_b / b`, with least residues and modular division. At any frequency `1≤t≤exp(.02n)` the absolute Fourier coefficient is bounded by
+To see this take a class representative `0≤ξ₀<N_u`, and the normalized root positions `[(c−ξ₀)/N_u]_b / b`, with least residues and modular division. At any frequency `1≤t≤exp(.02n)` the absolute Fourier coefficient is bounded by
 
-    ∏_{s|P prime} |cos(2π t z_s (N h P/s)⁻¹ /s)|,
+    ∏_{s|P prime} |cos(2π t z_s (N_u h P/s)⁻¹ /s)|,
 
-where `z_s` is a fixed root at s and the inverse is taken mod s. This bound does not see the h-root or the translation. Over all h in the dyad coprime to P its sum is at most `(1+o(1))(X/P) 2^(-n/2)`: count full periods modulo P and one more (`P²=o(X)`), then use independence over uniform units and the cosine second moment since each s exceeds t. By Markov at `exp(−.1n)` the asserted exception bound follows even after summing over frequencies, u, n shifts and at most `Y^{2σ+o(1)}` requests. Erdős–Turán gives (20), since `I⊂(N,b)` so all relevant representatives are the actual integers in I. No averaging of p or conditioning the Fourier estimate on a particular splitting pattern is used.
+where `z_s` is a fixed root at s and the inverse is taken mod s. This bound does not see the h-root or the translation. Over all h in the dyad coprime to P its sum is at most `(1+o(1))(X/P) 2^(-n/2)`: count full periods modulo P and one more (`P²=o(X)`), then use independence over uniform units and the cosine second moment since each s exceeds t. By Markov at threshold `exp(−.1n)` for the product, the asserted exception bound follows even after summing over frequencies, u, n shifts and at most `Y^{2σ+o(1)}` requests: `−(log 2)/2+.1+.022<−.1`. Erdős–Turán gives (20), since `I⊂(N_u,b)` so all relevant representatives are the actual integers in I. No averaging of p or conditioning the Fourier estimate on a particular splitting pattern is used.
 
-Sieve W free of primes `≤exp(γ₁ n)` with level `exp(.002n)`. At primes of `N₀` it is already a unit and at each other tested prime the forbidden classes of c have density at most `2/r` at prime r; 2 was already handled. With the base class mod `N₀`, (20) gives exactly this product model main term times `|I|/(b N₀)` for each squarefree test u. Summing the errors by `∑_{u≤T}2^{ω(u)}≪T log(2T)` is negligible against `|I|/(b N₀ n²)`. Thus for sufficiently small absolute `γ₁>0` the dimension-two lower fundamental lemma and Mertens give at least `≫2^n |I|/(b N₀ n²)>exp(.5n)` choices. We have `b|W` by the root conditions and `(c,b)=1`. Since `k=(1+Q c²)/j`, `log Y=o(n)` and `a_R≥e_R≥w^−.1`, the sizes in §10 hold.
+Sieve W free of primes `≤exp(γ₁ n)` with level `exp(.002n)`. At primes of `N₀` it is already a unit and at each other tested prime λ the forbidden classes of c have density at most `2/λ`; 2 was already handled. With the base class mod `N₀`, (20) gives exactly this product model main term times `|I|/(b N₀)` for each squarefree test u. Summing the errors by `∑_{u≤T}2^{ω(u)}≪T log(2T)` is negligible against `|I|/(b N₀ n²)`. Thus for sufficiently small absolute `γ₁>0` the dimension-two lower fundamental lemma and Mertens give at least `≫2^n |I|/(b N₀ n²)>exp(.5n)` choices. We have `b|W` by the root conditions and `(c,b)=1`. Since `k=(1+Q c²)/j`, `log Y=o(n)` and `a_R≥e_R≥w^−.1`, the sizes in §10 hold.
 
 **Unpaid.** A payment by the displayed third term would require `c²|G` since `(c,pj)=1`. Here `G=W` and `4jW=m_j+c²`; therefore `c²|m_j`. For each j, the latter condition has at most `exp(O(L/w))` possible c by the elementary divisor bound; each leaves at most `exp(O(L/w))` possible b by `b|m_j+c²`. Discard every h occurring, for any j; this costs `o((X/P) exp(−L^.34))` by `a_R≥w^−.1`. No claim that c and W are coprime in this version. The guard follows since every permitted smooth `dv|x` must divide Q.
 
@@ -366,7 +378,9 @@ At the last stage `i=R−1` of §9, after any permitted g and root choice (3), u
 
 choices. Different h give different b. Thin this stage by requiring at least `X/(P K_i L²)` **good** choices for each type, g and root class, where good excludes all of (19) and §11's losses. A failure at full span charges `≫ X/(P K_i L)` bad choices. Each h has at most `exp(L^.04)` preimages, by exactly §3's bound as quantified in §9: `k_i|1+αg b²`, and b determines the class. Thus the additional normalized loss at this stage is at most
 
-    O(B_i L exp(L^.04−L^.34)) = o(exp(−n_i)).
+    O(B_i L exp(L^.04) [exp(−L^.34) + exp(−.1n)]) = o(exp(−n_i)).
+
+Here the first term covers (19) and the smaller payment discard; the second covers the exceptions to (20). The P in the progression count cancels against the normalization of the bad h count, **not** the parent cost `B_i`.
 
 This counts each history only through its actual state, **not** assuming that the h remaining on a particular progression are typical. The backward viability calculation in §9 and the launch still hold without change to their bounds. The new last-stage threshold exceeds `p^{e_R/2}` eventually since `log P=o(e_R L)`. This proves the join.
 
@@ -387,12 +401,12 @@ In particular (i) requires a prime of V larger than `exp(γ₁n)` **outside** th
 
 ### 13.1. A prime in the receiving level invisible to every bank letter
 
-Use `0<β<min(.0001,γ₁/5)` (first fix γ₁ sufficiently small for §11). Instead of §6's f take
+Use `0<β<min(.0001,γ₁/5)` (first fix γ₁ sufficiently small for §11). In §10's request condition and everywhere in this variant replace §6's `L⁸`-scale f by
 
     exp(β n)<f≤2exp(β n),     f prime,    f≡1 mod 8,
     (Q/f)=1,      (p/f)=−1.
 
-The §6 prime-character argument still applies. Require **every** prime in P to be 1 modulo f. This costs a factor `f−1` in the prime main term of §10.1 but leaves enough primes: the new modulus log is `O(n L)` and the GRH error per progression and sign pattern stays `O(√U (n L)²)`. Choose f **after** the list of shifts, avoiding their product (`O(n L)` excluded primes). Thus twists at f cannot cancel any nonempty product of the shift characters: each has an odd-valuation factor outside f. The signs at the large primes of h in §10.2 do not use f. All class requests have `D<f`. The marker primes in §11 are now below f, the period `N₀≤exp((β+o(1))n)` replaces `exp(o(n))` and `f|N₀`; fix a single such progression per j and request. The unit test at f is unchanged. The discrepancy proof still holds: `N₀` has all prime factors below the factors of b, and `|I|/(bN₀)≫exp(−.003n)`, so the same sieve and lower bound
+The §6 prime-character argument still applies. Require **every** prime in P to be 1 modulo f. This costs a factor `f−1` in the prime main term of §10.1 but leaves enough primes: the new modulus log is `O(n L)` and the GRH error per progression and sign pattern stays `O(√U (n L)²)`. Choose f **after** the list of shifts, avoiding their product (`O(n L)` excluded primes). Thus twists at f cannot cancel any nonempty product of the shift characters: each has an odd-valuation factor outside f. The signs at the large primes of h in §10.2 do not use f. Every allowed D has `D≤Y^σ<f`, so `(D,f)=1` is automatic; `(D,2Q)=1` is still required. The marker primes in §11 are now below f, the period `N₀≤exp((β+o(1))n)` replaces `exp(o(n))` and `f|N₀`; fix a single such progression per j and request. The unit test at f is unchanged. The discrepancy proof still holds: `N₀` has all prime factors below the factors of b, and `|I|/(bN₀)≫exp(−.003n)`, so the same sieve and lower bound
 
     ≫ 2^n |I|/(X N₀ n²)                                               (22)
 
@@ -408,7 +422,7 @@ Indeed `f|k` and `(k,x)=1`, so all cancellations are legitimate. If `A H=1`, typ
 
 Suppose all primes in `A H` divide b. Then they divide h by definition. For an ordered factorization of h into r prime factors with multiplicity as in §10.2, `A/H` is a product of the r primes to integer powers of absolute value `≤1/ρ` since `A H≤x<p`. At least one power is nonzero. We may choose one index of occurrence for any repeated prime and set all its other powers to zero. Test all such exponent vectors and the choices in (23). Once the primes in every other position are fixed, (23) requires the prime in the selected nonzero position to lie in at most `1/ρ` classes modulo f: it specifies a nonzero signed power in the field. This remains an upper bound if any required coincidences among positions are dropped. No prime in h equals f by roughness.
 
-Count even integers in each dyadic position as an upper bound, using the residue count for the selected position; its size is `≥p^ρ/2≫f`. Thus per box the fraction of total box volume used is `O(1/(ρf))` per test. Summing over the same boxes as in §10.2, the exponent vectors (`exp(O(w^.1 log w))`), the two types, the Q-exponents, and z, we discard at most
+Count all integers, not only primes, in each dyadic position as an upper bound, using the residue count for the selected position; its size is `≥p^ρ/2≫f`. Thus per box the fraction of total box volume used is `O(1/(ρf))` per test. Summing over the same boxes as in §10.2, the exponent vectors (`exp(O(w^.1 log w))`), the two types, the Q-exponents, and z, we discard at most
 
     (X/P) exp(−.6β n)
 
@@ -420,7 +434,7 @@ Fix j and a class request. Count candidate c, not h, before testing that a parti
 
     A H | m_j+c²,        (A H,P N₀)=1,
 
-because we removed the P factors, and W is a unit at every prime of `N₀`. All primes of `A H` exceed `exp(γ₁n)>f²`. We retain only possible A,H with `(A H,m_j)` arbitrary; the root count modulo `A H` may **not** be bounded by `2^{ω(A H)}` without a further restriction. We give that restriction next.
+because we removed the P factors, and W is a unit at every prime of `N₀`. All primes of `A H` exceed `exp(γ₁n)>f²`. A priori `(A H,m_j)` may exceed 1, in which case `2^{ω(A H)}` need not bound the number of roots modulo `A H`. We first remove such c.
 
 First remove c with `r|c` for any prime `r|m_j` with `r≤T`. Since `(m_j,P)=1`, such r do not divide P. At primes of `N₀` the unit condition for W rules out `r|c` when `r|m_j`, since `(m_j,4j)=1`. For the other r, a global residue count using `P N₀ T≤|I|` and the `2^n` roots modulo P would pay an inverse power of Y for small r, insufficient against the earlier bank costs. Instead use the extra class freedom **inside the root spacing estimate** for the small r.
 
@@ -434,11 +448,11 @@ For each candidate pair A,H the CRT count for c in I with the required condition
 
     ≪ (2^n |I|/(P N₀)) · 2^{ω(AH)}/(A H),
 
-since all the primes of `A H` are odd, and `P N₀ A H≤|I|` absorbs rounding. For fixed α, z and Q-exponents in (23), the sum of the last weights over A,H is `O(L⁴/f)`. Indeed at least one component is nontrivial, say A; for fixed H it lies in one unit class mod f. On `f²<A≤T` in that class,
+since all the primes of `A H` are odd, and `P N₀ A H≤|I|` absorbs rounding. For fixed α, z and Q-exponents in (23), the sum of the last weights over A,H is `O(L⁴/f)`. First consider `A>1`. For fixed H, (23) puts A in one unit class mod f. On `f²<A≤T` in that class,
 
     ∑ 2^{ω(A)}/A ≤ ∑ τ(A)/A ≪ L²/f.
 
-In the divisor sum write `A=d₁ d₂`, double the terms with `d₁≤d₂` as an upper bound. Then `d₂>f`, and for fixed `d₁` the harmonic sum over this one class is `O(L/f)` by full periods or dyads. The other component H uses `∑_{H≤T}τ(H)/H≪L²`. The reversed case is identical. Summing over z and the bounded discrete choices in (23), including the deletion with large r, costs at most
+In the divisor sum write `A=d₁ d₂`, double the terms with `d₁≤d₂` as an upper bound. Then `d₂>f`, and for fixed `d₁` the harmonic sum over this one class is `O(L/f)` by full periods or dyads. The other component H uses `∑_{H≤T}τ(H)/H≪L²`. In the remaining case `A=1`, we have `H>1`, and (23) puts H alone in one unit class mod f, so the same divisor estimate gives `O(L²/f)`. Summing over z and the bounded discrete choices in (23), including the deletion with large r, costs at most
 
     (2^n |I|/(P N₀)) exp(−.6β n)
 
