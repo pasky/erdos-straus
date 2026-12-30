@@ -69,7 +69,7 @@ Both dividends are strictly smaller than k₀ in absolute value. Equality in II 
 
 ## 2. Supply with the two factors present
 
-Choose in order: sufficiently small fixed `γ>0`, then sufficiently small `0<η<.05`, then sufficiently large odd m (partition into J nearly equal banks), then `C` so large that `P≤U^{min(γ,η)/10}` and `U^γ>L³`. Take the primes of P all `7 mod 12`, split for `−p`. To see availability, apply the Dirichlet GRH estimate for log-weighted prime sums to the progression projector and the sign `(−p/r)` on `(L⁸,2L⁸]`: all twisted characters remain nonprincipal by ramification at p. The error `O(L⁴ log²(p L⁸))` is negligible compared with the main term `≫L⁸`. In particular `P≡1 mod 3` and `P≡3 mod 4`.
+Choose in order: sufficiently small fixed `γ>0`, then sufficiently small `0<η<.05`, then sufficiently large odd m (partition into J nearly equal banks), then `C` so large that `P≤U^{min(γ,η)/10}` and `U^γ>L³`. Take the primes of P all `7 mod 12`, split for `−p`, **excluding divisors of `p+1`**. To see availability, apply the Dirichlet GRH estimate for log-weighted prime sums to the progression projector and the sign `(−p/r)` on `(L⁸,2L⁸]`: all twisted characters remain nonprincipal by ramification at p. The error `O(L⁴ log²(p L⁸))` is negligible compared with the main term `≫L⁸`. The excluded primes cost at most `log(p+1)` in log weight. In particular `P≡1 mod 3` and `P≡3 mod 4`.
 
 Choose one class of t modulo `4P` with the two requirements in §1. At each r the two opposite roots have **opposite** Legendre signs `(t/r)`, so we can make these signs nonconstant on every bank. Then by reciprocity
 
@@ -79,7 +79,7 @@ Here the left symbols are Jacobi. In particular neither total vector is trivial 
 
 ### 2.1. Roughness, gcds and a divisor gap
 
-Require `a,b,(a−1)/2` free of primes `≤Z=U^γ`. They are odd. At each odd prime l outside P the forbidden t classes are `P,−P,P+1 mod l`, giving `ν(l)=3` except `ν(l)=2` at divisors of `2P+1` (including 3); put ν=0 at 2P's prime divisors. For
+Require `a,b,(a−1)/2` free of primes `≤Z=U^γ`. They are odd, and units at every prime r of P: in particular `a≡1 mod r` would imply `t≡1` and `r|p+1`, excluded above. At each odd prime l outside P the forbidden t classes are `P,−P,P+1 mod l`, giving `ν(l)=3` except `ν(l)=2` at divisors of `2P+1` (including 3); put ν=0 at 2P's prime divisors. For
 
     W(z)=∏_{l≤z prime}(1−ν(l)/l)
 
@@ -139,3 +139,31 @@ Read (9) **forwards**, from `j+1` to j. The old debt `y_{j+1}` is literally the 
 **Polylogarithmic end at every sufficiently large hard p.** There is a prime `L²⁰<n≤2L²⁰`, `n≡15 mod 32`, split for `−p`, with `B=(n+1)/16` squarefree. Indeed project onto this progression and sign by Dirichlet GRH as in §2. For each odd prime `l≤L²`, imposing `l²|B` costs the fraction `1/φ(l²)` of the main term by the same estimate, with log-weighted error `O(L¹²)` per l. The sum of fractions is at most `∑_{i≥3}1/(i(i−1))=1/2`. Larger squares cost `O((L²⁰/L²+L¹⁰) log L)` in log weight, counting integers, and B is odd. This proves existence.
 
 Use `G₀=1,d₀=4B`. Choose any unit root of `−4p mod n` for y₀. Given **any** class modulo `M≤L^F` coprime to n (meaning `(M,n)=1`, F fixed), one can take y₀ in that class with `1<y₀≤2nM` by CRT. Then (9) has `≫log p/log log p` steps. At the largest retained j, `u_{j+1}=d_{j+1}u_j>p^.08`, hence `y_j>p^.08/(4A)` by (10), and the terminal minimum is polylogarithmic. This includes choosing y₀ divisible by any fixed power of A, but not an arbitrary individual y₀. At the same n, paying at `pA` still asks for positive `v w|A` with `n|p v+w`, exactly SMALL §1 (3) at t=1. The repeated lifts do not give that pair. The sign supply fails at unit squares as in F1; the arithmetic uses 4 throughout and has no implication on the other screens.
+
+## 5. No factor hypotheses for a two-step compression
+
+There is a simpler second-position variant of §4, useful also at an *existing* end. It corresponds to the second ratio of SMALL §2 (5); here we impose no size relation between the debt and the label, and calculate the entire backwards orbit inside the direct lock.
+
+At any direct Type II lift with squarefree G put
+
+    u=d y,    A=Gd h,    n=4A−1,    n k=p+4Gu²,
+    x=Gd V,     n V=ph+d y²,         y>1.                             (11)
+
+The equations follow from (1). For `i≥1` set `u_i=(4A)^i u`, `k_i=(p+4G u_i²)/n`, `x_i=(p+k_i)/4`. Assume `n≤p^.06` and retain indices with `u_i≤p^.08`. Since `4A≡1 mod n` all k_i are integral, strictly increasing and direct by size as in §4. Now
+
+    n x_i/G=(A/G) p+u_i²,    d_i=(u_i,x_i/G)=A/G,
+    credit A,   h_i=1,   debt y_i=4Gd (4A)^{i−1} y.                 (12)
+
+Indeed `G|A`, `A/G|u_i`, `(p,u_i)=(n,u_i)=1`. The same lock estimate as in §4 applies at every retained index, as well as (11) if `u≤p^.08`. This works also with `y=1` in (11) when the starting data already pay (then minimum one is automatic).
+
+Read this orbit downwards, with `y_i→y_{i−1}` for positive preceding indices, finally `y₁→y`. It retains the second denominator pA. Each arrow credits **A** from the old debt, except the final one which credits **Gd**. The price falls by **exactly `4A`** every time, including on the last step since the last price is `Gd y`. But the residual y need never divide A, and the same A is reused, not accumulated by multiplication. In particular with `h=1` and `(y,A)=1`, every positive-index debt is a multiple of A and **no** such debt is covered in full. At a polylogarithmic label and polylogarithmic starting u there are `≫L/log L` steps up to the cutoff and the largest debt is `≥p^{.08−o(1)}`. This does not derive small debt from an arbitrary large one: the choice of the end precedes that of the opening.
+
+### 5.1. Application to [FALL](FALL.md) §§5–6 (at `a1acb1396`)
+
+Use that note's letters locally; its supply and count statements are inputs, not rederived here. At its first label `n=4Gd−1`, take the squarefree reduction `G=G₀ a²`, root `a d H` and gcd `a d` in (11), so the coefficient there is G₀, quotient a and debt H. At the second label `m=4H−1`, take coefficient g, root `(H/g)b`, quotient 1 and debt b. At the additional standard-branch level with this same m, use coefficient g, root `4D w`, gcd `4D c`, quotient `4J/c` and debt `w/c`. This last quotient follows from `H=16gD J` **after** square reduction; FALL's `J/c` is for the unreduced coefficient `16g`. The parameters are polylogarithmic by its §5 including the GRH least-nonresidue bound. Thus (12) applies independently at all three ends regardless of square factors of any of the displayed gcds. In particular prepend it at n and the strict **whole** transfer `H→b` still works. Prepending instead at m does not make that transfer arrive at the top of the prepended chain.
+
+At the standard b write `z=4D w` as in FALL. The *other* direct orientation for `m k₂=p+4g z²` is to take m itself as the level. It gives the lift `G=g,u=z` iff `g|p−1`, since `m≡−1 mod g` for odd g and in general `m≡−1 mod 4g`. Its debt is `z/(z,(p+m)/(4g))`; thus this lift pays exactly when
+
+    m≡−p mod 4gz   ⇔   p≡1 mod 16gD   and   w | (p+m)/(16gD).       (13)
+
+This is the complementary test of [BACKBANK](BACKBANK.md) §2 in these variables, not the test `w|J` of the original orientation. Neither y-scaling nor the second negative prime in FALL forces (13). At the **fixed second denominator** instead, `p(n+1)/4` pays iff some positive `s t|(n+1)/4` satisfy `n|4G t−s H²`, by SMALL §1 (3) and `H²≡−4pG mod n`. The analogous test at m is `s t|H, m|4g t−s b²`. These tests do not vary with the particular chosen root of the same quadratic; the many b at one m are not independent attempts on its fixed second denominator.
