@@ -12,7 +12,7 @@ Scope: Each prescribed sufficiently large hard prime; fixed length or §6's grow
 
 Review: none.
 
-Triage: NULL (conditional-input reduction; no record).
+Triage: NULL for STATUS; propose a FRONTIER §7 refinement of the two-move HUB supply and the restricted conditional tests, not an ES record.
 
 STATUS delta: none.
 
@@ -237,3 +237,5 @@ The target length has `λ=X L^−θ/n_s≫L^{−σ−θ}≥L^−.3622`. Avoid ea
 ### 9.3. Thinning
 
 In row 2 retain one c for each selected `(b,s,e)`; this gives `≫X L^{−.13+.362−.137+.006}=X L^.101` tuples. Use [HARMONIC](../z131/HARMONIC.md) §§2–3 as in HUB §5 to count pairs. The `O(X L^−20)` exceptional n in HARMONIC (4) cost at most `L·L^.006` tuples each, allowing for the new selection count. At fixed `(c,e)` there are still `L^{o(1)}` choices of large part of n (`F_e(c)≤X²²`); per n there are `L^{o(1)}` s, each determining b with **no multiplicity for the fixed e**. For fixed large part all small parts of n lie in one unit class mod e since `e|b`, and have `ω≤2w`, size `≤X^.1`. Thus triples of distinct small parts cost `≪X L^{12} e^{−4/3}` per e by its (3), whose proof uses no upper range for e beyond the size check above. Summing for `e≥exp(w^{3/2})` with the two `L^{o(1)}` multiplicities discards `O(X L^−20)` tuples. The rest have at most `L^{o(1)}` occurrences per `(c,e)`. This proves the claimed `X L^.10` pair count, not a bound for collisions between different e at one c. ∎
+
+**Remaining gap (Assessment).** The individual (A) comparison is still open here even for one unmarked splitting prime l. The four-per-residue bound gives a sparse exclusion tool at the actual q-root, not the frequency at which that residue is occupied as q varies. The shorter list of hypotheses in §7 still asks for genuine cancellation in the large-discriminant problem. In (10) the guaranteed disjointness is **within** a history. It does not force two histories with the same c to share a key or label, and the final tied divisor is unspecified. No iteration of the two-drop supply or payment follows.
