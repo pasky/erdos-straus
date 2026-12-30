@@ -2,23 +2,23 @@
 
 ## §0
 
-Result: At one prescribed prime, a geometric marked curve at 2, the signs and every valuation-zero test of the proposed pro-2 criterion can all be met by a global outer action through class four, **also at the numerator-eight failures**; on the hard primes and both controls the completed difference classes can even come from full local sections prime by prime.  Label: PROVED rel. the classical inputs below; interpretation for the GLN route: Assessment.
+Result: At one prescribed hard prime, a geometric marked curve at 2, the signs and every valuation-zero test of the proposed pro-2 criterion can all be met by a global outer action through **every prescribed finite nilpotence class, separately**, also at both numerator-eight failures; the completed difference classes can even come from full local sections prime by prime.  Label: PROVED rel. the classical inputs below; interpretation for the GLN route: Assessment.
 
-Scope: All odd primes p > k, k = 4 or 8 (§§1–4); §5 adds a local condition for k=4, p≡1 mod 8 and for `8/131, 8/241`, on the Kummer data only. Finite ramification set depending on the construction, not bounded in terms of the proposed `4p^8` cutoff. Actual pro-2 nilpotent quotients (no exponent cutoff), not yet an action on the free pro-2 group. No pointwise ES or restricted-family positivity claimed.
+Scope: All odd primes p > k, k = 4 or 8 (§§1–4), through class four; §§5–9 for k=4, p≡1 mod 8 and for `8/131, 8/241`, with extra local conditions on Kummer data only. Finite ramification set depending on the construction, not bounded in terms of the proposed `4p^8` cutoff. Actual pro-2 nilpotent quotients (no exponent cutoff), not yet an action on the free pro-2 group. No pointwise ES or restricted-family positivity claimed.
 
 Review: none.
 
-Triage: BARRIER-SCOPED (low quotients of the proposed lifting test).
+Triage: BARRIER-SCOPED (all fixed nilpotence classes of the proposed lifting test with unbounded old support).
 
 STATUS delta: none.
 
-Inputs: Dirichlet's theorem in progressions; Kummer theory, local Tate and Poitou–Tate duality (finite modules, modified at the real place), Chebotarev, finiteness of finitely ramified extensions of bounded degree; characteristic-zero étale π₁ comparison and its arithmetic exact sequence, prime-to-residue-characteristic good reduction of a smooth marked projective line with disjoint sections, elementary free pro-2 group facts. For the arithmetic duality conventions compare [z110 SECTION §3](../z110/SECTION.md), and Neukirch–Schmidt–Wingberg, *Cohomology of Number Fields*, global duality. No GLN result used in the construction. Internal comparison only, no priority claim.
+Inputs: Dirichlet's theorem in progressions; Kummer theory, local Tate and Poitou–Tate duality (finite modules, modified at the real place), Chebotarev, finiteness of finitely ramified extensions of bounded degree; characteristic-zero étale π₁ comparison and its arithmetic exact sequence, prime-to-residue-characteristic good reduction of a smooth marked projective line with disjoint sections, Schur's theorem on prime divisors of polynomial values, free pro-2 group facts, Hall commutator collection and nilpotent BCH. For the arithmetic duality conventions compare [z110 SECTION §3](../z110/SECTION.md), and Neukirch–Schmidt–Wingberg, *Cohomology of Number Fields*, global duality. No GLN result used in the construction. Internal comparison only, no priority claim.
 
 **Interface.** Write `w=k/p`. Use finite labels `0,1,w,r,s,R=1+r,S=1+s` and `∞`, and take `t=(r,s−r,w−s)`. Class at ∞ below means the real place when referring to signs, the eighth label when referring to marks. We supply the following at the **same p**, with no averaging:
 
-* A rational seed, used as the geometric curve at 2. All nonzero finite differences have dyadic valuations in `[-1,3]`, each `v₂(t_i)≤0`. Two actual integer denominators x and y; the third rational denominator has **one** numerator defect `Q^E` in its reciprocal (`E=32` through §3, 512 in §4, **8192** in §5).
-* A continuous outer action of `G_{ℚ,Σ}(2)` on `F₇/Γ₅F₇` with the eight peripheral generators sent to conjugates of their cyclotomic powers. Here Γ is the closed lower central series and Σ some fixed finite set for this action. At 2 the action agrees with the marked geometric one. At infinity all signs are the seed signs. The difference Kummer classes satisfy `K(w)=κ(k/p)`, `K(1−w)=κ(1−k/p)`, `K(R−r)=K(S−s)=0`. For each q and i, **either** `v_q(t_i)=0` **or** `v_q(1−t_i)−v_q(t_i)=0` in ℤ₂. Here `v_q` of a difference means the inertia valuation of its Kummer class, not an assertion that the class comes from a rational number.
-* The new step is §2: exact interpolation of the displacement **and its nonabelian local matching at 2** by a single cocycle in a filtered Tate lattice, followed in §4 by the nonlinear odd-weight lift. This avoids paying the tied divisor only at low weight. The arbitrary finite auxiliary set is chosen **after** the seed and lattice; there is no passage to varying-Σ limits. No descent minimality, incoming debt state, or claims on the number of winners. A direct decoder for honest solutions remains `k/p = 1/x + 1/y + 1/z` from the three differences **only if** they are rational with the indicated global classes and signs. At a fixed first slot x, obtaining both remaining integers still requires `(dy−px)(dz−px)=(px)²` with positive factors `≡−px mod d`, `d=kx−p`.
+* A rational seed, used as the geometric curve at 2. All nonzero finite differences have dyadic valuations in `[-1,3]`, each `v₂(t_i)≤0`. Two actual integer denominators x and y; the third rational denominator has **one** numerator defect `Q^E` in its reciprocal (`E=32` through §3, 512 in §4, 8192 in §5, sufficiently large `2^N` for each given class in §§6–9).
+* A continuous outer action of `G_{ℚ,Σ}(2)` on `F₇/Γ₅F₇` in §4, and on `F₇/Γ_{m+2}F₇` in §6 for any fixed m≥2, with the eight peripheral generators sent to conjugates of their cyclotomic powers. Here Γ is the closed lower central series and Σ some fixed finite set for this action. At 2 the action agrees with the marked geometric one. At infinity all signs are the seed signs. The difference Kummer classes satisfy `K(w)=κ(k/p)`, `K(1−w)=κ(1−k/p)`, `K(R−r)=K(S−s)=0`. For each q and i, **either** `v_q(t_i)=0` **or** `v_q(1−t_i)−v_q(t_i)=0` in ℤ₂. Here `v_q` of a difference means the inertia valuation of its Kummer class, not an assertion that the class comes from a rational number.
+* The new step is §2: exact interpolation of the displacement **and its nonabelian local matching at 2** by a single cocycle in a filtered Tate lattice, followed in §4 by the nonlinear odd-weight lift. The key extension §§7–9 uses the entire tangent orbit and a bounded relative obstruction to cross **even** weights as well. This avoids paying the tied divisor only at fixed depth. The arbitrary finite auxiliary set is chosen **after** the seed and lattice; there is no passage to varying-Σ limits. No descent minimality, incoming debt state, or claims on the number of winners. A direct decoder for honest solutions remains `k/p = 1/x + 1/y + 1/z` from the three differences **only if** they are rational with the indicated global classes and signs. At a fixed first slot x, obtaining both remaining integers still requires `(dy−px)(dz−px)=(px)²` with positive factors `≡−px mod d`, `d=kx−p`.
 
 |Screen|Outcome|
 |---|---|
@@ -119,15 +119,16 @@ Here (i) is **not** splitting in H: `h_s=xy/Q^E`, with `xy≡(ph)²/g mod Q`, so
 
 To arrange (i),(ii), first use that the odd factors of `p+k` and `p−k` are independent modulo squares: the two numbers are coprime odd nonsquares (for k=4 they are `5 mod 8`; for k=8 the pairs are `139,123` and `249,233`). Choose two distinct odd primes outside `2p(p²−k²)`, one to divide `ph+1` exactly once and the other `ph−1` exactly once. Impose these by CRT on `g=kh−1` modulo their squares (the required classes of g are nonzero). Choose g by Dirichlet as in §1, larger than `p+k`; it divides neither `ph±1` as `kh≡1 mod g`. Now the four rational numbers
 
-    h₀=(p+k)/k,    h₁=k/(k−p),    ph+1,    1−ph
+    (p+k)/k,    k/(k−p),    ph+1,    1−ph
 
-have independent odd squareclasses, avoiding g. By quadratic reciprocity prescribe Q≡3 mod 8 in a reduced progression making them all squares modulo Q. Indeed, once Q mod 8 is fixed, signs at odd primes dividing the numbers are free by CRT, and the four parity vectors on those primes are independent. At g require `Q^E≡−p/k` as in §1, choosing the root with `(Q/g)=+1` (the two roots are opposite and g is 3 mod 4). This gives `(g/Q)=−1`. At Q the reductions of `h_r,h_R` are `ph+1,1/(1−ph)` because `w−s=t₃` reduces to zero. This proves (i), provided Q avoids the finitely many bad constants.
+have independent odd squareclasses, avoiding g. By quadratic reciprocity prescribe Q≡3 mod 8 in a reduced progression making them all squares modulo Q. Indeed, once Q mod 8 is fixed, signs at odd primes dividing the numbers are free by CRT, and the four parity vectors on those primes are independent. At g require `Q^E≡−p/k` as in §1, choosing the root with `(Q/g)=+1` (the two roots are opposite and g is 3 mod 4). This gives `(g/Q)=−1`. At Q the reductions of `h₀,h₁,h_r,h_R` are `(p+k)/k,k/(k−p),ph+1,1/(1−ph)` because `w−s=t₃` reduces to zero. The first two constants are **only reductions**, not the rational numbers `h₀,h₁`. This proves (i), provided Q avoids the finitely many bad constants.
 
 For (ii) use the exact equalities
 
-    h_s=ph x/Q^E,    h_r=(ph+1)x/[h(kx−p)],    h_R=x/[h((k−p)x−p)].
+    h_s=ph x/Q^E,    h_r=(ph+1)x/[h(kx−p)],    h_R=x/[h((k−p)x−p)],
+    h₀=((y+1)x+y)/(xy w),     h₁=(x+y)/(xy(w−1)),   y=ph.
 
-View `x=(ph+Q^E)/g` as a polynomial in Q. Require three new distinct odd primes respectively to divide `x, kx−p, (k−p)x−p` exactly once, with each avoiding the other two values and all fixed constants and earlier moduli. This is possible: clearing g, the three polynomials have nonzero constant terms and simple, pairwise disjoint roots in characteristic zero (for the last constant use `(k−p)h−g=1−ph`). Each has roots modulo infinitely many primes by Schur's theorem on prime divisors of polynomial values, and outside finitely many primes these roots are simple, nonzero and disjoint. Prescribe a root with a nonroot lift modulo the corresponding prime square. The three resulting odd valuation rows on `h_s,h_r,h_R` have rank three and vanish on `h₀,h₁`. Hence all five are independent even modulo `⟨−1,2⟩` and squares, proving (ii) since the only quadratic subfields of the dyadic cyclotomic tower have classes `−1,2,−2`. All prescriptions on Q are simultaneous by CRT and Dirichlet. In particular the polynomial congruences impose no bounded-size or least-prime requirement.
+View `x=(ph+Q^E)/g` as a polynomial in Q. Require five new distinct odd primes respectively to divide `x, kx−p, (k−p)x−p, (y+1)x+y, x+y` exactly once, with each avoiding the other four values and all fixed constants and earlier moduli. This is possible: clearing g, the five polynomials have nonzero constant terms and simple, pairwise disjoint roots in characteristic zero for sufficiently large g (see (13) below). Each has roots modulo infinitely many primes by Schur's theorem on prime divisors of polynomial values, and outside finitely many primes these roots are simple, nonzero and disjoint. Prescribe a root with a nonroot lift modulo the corresponding prime square. The last four rows each isolate one of `h_r,h_R,h₀,h₁`, and the first detects `h_s` as well. Hence all five are independent even modulo `⟨−1,2⟩` and squares, proving (ii) since the only quadratic subfields of the dyadic cyclotomic tower have classes `−1,2,−2`. All prescriptions on Q are simultaneous by CRT and Dirichlet. In particular the polynomial congruences impose no bounded-size or least-prime requirement.
 
 ### 5.2. Finite-index Chebotarev by polynomial interpolation
 
@@ -150,3 +151,161 @@ Lift `2κ(Q)` locally in T, interpolate with multiplier 256, then multiply by 16
 * Outside `B∪A` the displacement is unramified, but its local Kummer class need **not** vanish on Frobenius. The same issue would arise already in §1 if unramified and trivial were conflated. The local restriction of the global section here factors through the unramified quotient in the split arithmetic extension based at S. It lifts to a full unramified local section: choose a lift of the displacement of Frobenius to Π and take the homomorphism from `Ẑ` given by this lift paired with Frobenius (the action is unramified by good reduction), then inflate. At `B∖{Q}` the Kummer data agree with the seed.
 
 Thus all **ramified** Kummer tests which follow from local cusp normalization are met, not by vanishing of one product `E·κ` but by actual local equality of the completed classes. The global action is still only through class four. The full local sections just exhibited need not be geometric points at odd primes. In particular, §1's ordinary Q-adic additive impossibility has not been removed.
+
+## 6. Every prescribed finite nilpotence class: statement and plan
+
+**Theorem.** In the range of §5, given **any** integer `m≥2` and any desired precision `a≥1`, there is a §1 seed with `E=2^N` for N sufficiently large, and finite sets B and A as above, giving
+
+* a global section modulo `Γ_{m+1}Π` over the moving mark of §3, and hence a global peripheral outer action on `F/Γ_{m+2}F`;
+* the dyadic geometric action exactly (up to identification), real signs, and **every valuation disjunction** of §0 exactly, in ℤ₂;
+* the local full-section compatibility **on Kummer data** of §5, and all displacement valuations zero modulo `2^a` at A, where all primes are `3 mod 8`.
+
+The dependence is important: first fix **p**, m and a, then choose N, the seed, its old supports B and finally the split sensors A. The displacement still changes **only** `K(S−w)`; its valuation there at Q is `2^N` above the old one. The entire displacement may be taken arbitrarily close to zero in the fixed nilpotent quotient by increasing N. This is a fixed-depth theorem with **no** fixed bound on B, even outside A. In particular it works unchanged at both full `8/p` failures. It does not give the compactness input of [TRANSFER §5](TRANSFER.md).
+
+**Plan.** For the nilpotent group in play, take the kernel of forgetting w. Its integral tangent module T includes *all* Lie words containing the letter w, not just those with one occurrence. Three facts are needed:
+
+1. The orbit of the weight-one direction spans T to bounded index, uniformly in E (§7). This is where the extra arithmetic of the seed enters. Using just the `Q^E` term would incur an uncontrollable loss of N bits.
+2. Under that orbit condition, the needed part of relative H² for T can be killed by a bounded 2-power after allowing finitely many split auxiliary primes (§8). This includes the even-weight local matching obstructions, not just their tame residues.
+3. Solve the nonlinear cocycle problem by a convergent formal power series, costing bounded denominators per order (§9). Choose N beyond that cost. This step does not use a fixed-depth vanishing theorem for untwisted even-weight regulators.
+
+## 7. The tangent orbit
+
+### 7.1. The lattice and its leading operators
+
+Use `Π_m=Π/Γ_{m+1}Π`, and let `N_w` be the kernel of forgetting the puncture w in this quotient. Let `𝔫` be the ideal generated by the letter `e_w` in the free Lie algebra of class m on the six finite letters, over ℚ₂. Take `T` to be the ℤ₂-span of `log N_w`. This is a Galois-stable lattice in `𝔫`, filtered by Lie degrees ≥j, with successive pieces sums of `ℤ₂(j)` and weight-one projection `ℤ₂(1)e_w`. The filtration refers to the intrinsic lower central filtration of the ambient free group, **not** to the lower central filtration of the kernel.
+
+Here are details on the nilpotent coordinates used below. We use the classical Hall basis and commutator collection theorem for a free nilpotent group, and the nilpotent Baker–Campbell–Hausdorff (BCH) formula. In the rational Lie model with group law BCH, send each basis meridian to the exponential of its letter. Ordered powers of the basic commutators with ℤ₂ exponents give a compact subgroup: the integral powers give the discrete free nilpotent group by collection, and the displayed set is its closure. This is pro-2 (e.g. represent it unipotently by left multiplication on the degree-truncated enveloping algebra, take a stable lattice by compactness, and use that each finite reduction has 2-power element orders). The map therefore extends from the free pro-2 group. Every element modulo `Γ_{m+1}` is an ordered product of this kind by density and compactness, and the exponents are unique by taking successive degrees, where the leading terms are the Hall Lie basis. For `N_w` use just the commutators containing w, since setting w to zero projects onto the complementary Hall basis (use a compatible Hall order). This proves the lattice assertions; a group automorphism acts in the Lie model by substituting the logarithms of the images of the generators. The triangular coordinate maps and their inverses are polynomials with fixed denominators. In particular `exp(2^r T) ⊂ N_w` for some `r=r(m)`, independent of the seed. The same holds for the intersection with any degree filtration piece. The 2-denominators of BCH on this lattice are bounded in terms of m alone.
+
+For an element d of the kernel of the cyclotomic character, `d−1` raises degree by ≥1, and its degree-one leading operator on the free Lie algebra is a derivation. For a normalized odd tame inertia element, writing v for its valuation row on differences, that derivation is, up to a common sign,
+
+    D_v e_i = ∑_{j≠i} (v(z_i−z_j)−v(S−z_j)) [e_j,e_i].       (12)
+
+Indeed the base point of Π is S. In the `u−z_j` Kummer tower a conjugator transporting the i-meridian changes by the difference of the root translations at i and at S, as in §3. Terms in the i-line drop out of the bracket. We may use ℤ₂-linear combinations of these derivations; their signs do not matter. Call the elementary operators for the individual unordered differences `D_{ij}`, including `D_{Si}=−ad e_i` in the displayed convention. This is notation for the linear expression (12); we still have to obtain the operators from actual inertias.
+
+### 7.2. Arithmetic isolation of leading operators
+
+Use §5 with `E=2^N`, N large. We may impose the following extra marker primes without changing any of its conclusions. Give h an odd prime dividing it exactly once outside `2p(p²−k²)` and the two earlier `ph±1` markers, by an extra CRT condition on g. Make h sufficiently large. Write `y=ph`. As functions of x, all the nonconstant linear factors in the finite differences, apart from `gx−y=Q^E`, have roots in
+
+    0, −y, −1, −y/(y+1), 1, y/(y−1), p/k, p/(k−p), −y/(y−g).      (13)
+
+In fact the first six correspond to x and the numerators of `s,R,S,r−1,s−1`; the last three to `w−r,w−R,S−w`. The roots are distinct and different from `y/g` for all sufficiently large h: they are distinct rational functions of h for `p>k`, `g=kh−1` (for the last root use `y−g=(p−k)h+1`). Using the **numerators as written before dividing by their leading coefficients**, namely
+
+    x,  x+y,  x+1,  (y+1)x+y,  1−x,  (1−y)x+y,
+    kx−p,   (k−p)x−p,   (y−g)x+y,
+
+choose one new odd prime for each, with exact valuation 1 and zero on all other factors and constants. This is exactly the simple-root argument in §5.1 after substituting `x=(y+Q^E)/g` and clearing g. The last numerator corresponds to `S−w` with denominator `xy`. Each marker row reads off the formal coefficient of that factor in all differences. No restriction is needed on its Frobenius at any other prime.
+
+After subtracting multiples of these rows the remaining constants are generated by `p,k,p−k,y,y−1,y+1` and signs, and the separate `Q^E` factor. To check this list, use
+
+    w=k/p,   w−1=(k−p)/p,    r=R−1=1/x,    s=S−1=(x+y)/(xy),
+    s−r=S−R=1/y,    S−r=(y+1)/y,    s−R=(1−y)/y,
+    w−s=Q^E/(xy),   R−r=S−s=1,
+
+and the numerators just listed with denominators x, xy or px. The valuation at the h marker isolates y. Those at the two `ph±1` markers isolate `y±1`. At p isolate p by subtracting the y row. At an odd prime of odd valuation in `p−k` isolate `p−k` by subtracting y and `y±1` rows and dividing by an odd integer. The constants k and signs contribute nothing at odd primes. Choose Q outside all the fixed constants. In particular the row of Q is **not needed**. This extraction uses only integral 2-adic coefficients, independently of the size or factorization of the chosen integers.
+
+It follows that the span of the leading operators includes
+
+* `D_{wi}` for `i=0,1,r,R` (use p and `p−k` for the first two, then the corresponding numerator rows for the others), and `−ad e_w=D_{Sw}`;
+* `D_{s0}+D_{S1}` from `x+y`, and `D_{s1}` from `(1−y)x+y`;
+* the row `D_x` of the factor x, where the only nonzero valuations are −1 on edges between `{0,1,w}` and `{r,s,R,S}`. This follows directly by specializing (13) at x=0, using the factor `Q^E` as a unit at this marker.
+
+### 7.3. Generating every Lie word in the kernel
+
+Let M be the graded linear span obtained from `e_w` by iterating the operators just found. It is a Lie subalgebra: it is stable under `ad e_w`, and `[D,ad b]=ad(Db)` for each of the derivations shows inductively that `ad b` preserves M for every b in M (in the truncated algebra). We claim `M=𝔫`.
+
+Modulo `[𝔫,𝔫]`, the words with a single w span, and they are spanned by iterated adjoints of the other letters applied to `e_w` by Jacobi. A word with at least two w's vanishes here, by induction on its outermost bracket. On a single-w word `D_{wi}` inserts the adjoint of `e_i` at the innermost w, since its terms replacing `e_i` create an extra w. The missing insertion is s. Use
+
+    D = D_x + (D_{s0}+D_{S1}) + D_{s1}.
+
+In (12), `D e_w` has the term `−[e_s,e_w]` with coefficient −1 and all other terms have no s. On every letter other than w the operator D **does not increase the number of s's**: the `−[e_s,e_i]` terms on `i=0,1` cancel, there are none on r or R, and the image of s has at most one s. Consequently any single-w word with b occurrences of s is obtained, up to sign and terms with fewer occurrences, by these insertions applied from the outer letters inward. Induction on b at each length proves surjectivity onto `𝔫/[𝔫,𝔫]`. Since M is a Lie subalgebra of a nilpotent algebra, this gives the claim (or induct on total degree for brackets in the derived ideal).
+
+**Uniform orbit conclusion.** For any `h₀∈G_B` with `χ₂(h₀)=3` let v be its weight-one eigenvector in `T⊗ℚ₂`, normalized to have leading term `e_w`. It exists since the graded scalars `3^j` are distinct and the weight-one quotient has rank one. Spectral projection by a polynomial in `h₀` puts `2^b v` in T for `b=b(m)` uniformly. The ℤ₂-span of the Galois orbit of `2^b v` contains `2^c T` for a constant `c=c(m)` independent of p and N. Indeed apply iterated linear combinations of `d−1` to this vector with d the odd inertias above. The leading vectors in every degree include `2^b` times the spanning lists in §7.3. These lists are fixed integral Lie vectors depending only on the alphabet and m. Choosing a rational basis from them gives a triangular determinant with bounded valuation in the fixed lattice. Higher components of the orbit vectors do not affect that determinant. This proves the uniform assertion.
+
+## 8. Uniform annihilation of relative H²
+
+Use the T of §7, the multiquadratic H of §5, and `D=Hom(T,μ_{2^∞})`. Let `L=Hom(T,ℤ₂(1))` so `D=(L⊗ℚ₂)/L`. For finite split sensors A as in §5.1 write
+
+    H²_rel(T) = H² of Cone(C•(G_{B∪A},T) → ⊕_{v∈B} C•(G_v,T))[−1],
+
+using continuous cochains. The differential is `(u,b) ↦ (du,res u−db)`. Ordinary cochains suffice at the real place for degree two, since only local H¹ and H² enter.
+
+**Lemma.** One can choose A so `2^C` kills the subgroup of `H²_rel(T)` with zero local weight-one images at A, for some `C=C(m)` independent of all the seed data.
+
+**Dual description.** The full compact-support cone for `B∪A` in degree two is dual by Poitou–Tate to `H¹(G_{B∪A},D)`. Passing to the cone imposing conditions only at B gives a cokernel of the local degree-one groups at A followed by a subgroup of the local degree-two groups at A. More precisely, the exact sequence is
+
+    ⊕_{v∈A} H¹(G_v,T) → H²_c(T) → H²_rel(T) → ⊕_{v∈A} H²(G_v,T) → H³_c(T).
+
+Thus **only the image of `H²_c(T)`** is dual to `L_A`: at A the weight-one local `H²(ℤ₂(1))` has infinite exponent. More precisely:
+
+> The **kernel** of localization of `H²_rel(T)` at A is killed by `2^C`. On classes whose local weight-one images at A are zero the conclusion holds with a possibly larger `C(m)`, since `H²(G_v,T_{≥2})` is killed by `2^{∑_{j=2}^m b_{j−1}}` there by the local calculation of §2. No annihilator for arbitrary weight-one local classes is asserted.
+
+The duality and exact sequence follow by finite-module Poitou–Tate and inverse limits as in §2. Triviality on A of a dual class again gives descent to `G_B`. By the Artinian argument choose A so this triviality holds on **all** the allowed sensors. We now show every such dual c is killed by a uniform 2-power.
+
+### 8.1. Testing the weight-zero projection
+
+For `λ≡3 mod 8` let
+
+    P_λ(X) = ∏_{j=2}^m (X−λ^{1−j}).
+
+Equation (1) shows `P_λ(f)c(f)=0` if `χ₂(f)=λ` and f fixes H. Indeed `P_λ(f)(f−1)=0` by the filtration. The conclusion holds up to a uniform scalar for all such f **without** the H condition. As in §5.2 write `f_n=d^n f₀`, where d acts unipotently, `(d−1)^m=0`, and `f₀` fixes H. Then `d^n` and `c(d^n)` are integral binomial polynomials of degrees ≤`m−1` and ≤m respectively (sum the cocycle). Hence `P_λ(f_n)c(f_n)` is such a polynomial of degree ≤`m²`, zero at all even n. Interpolation at `0,2,…,2m²` and clearing denominators gives vanishing at n=1 after multiplication by a fixed 2-power, independent of f. This uses the integer identities for each binomial basis element, so is valid on torsion coefficients. Multiply c by this power. In the rest of the proof we are allowed further such multiplications, each bounded in terms of m only.
+
+Fix `h₀` with cyclotomic value 3 (the cyclotomic tower is unramified outside 2). Subtract a coboundary so that `c(h₀)` is in the weight-zero group `D₀`, since `h₀−1` is onto `D/D₀`. This preserves the projection tests. Multiplication by `2^{∑_{j=2}^m b_{j−1}}` now kills `c(h₀)` because `P₃(h₀)` is scalar of that valuation on `D₀`. We have reduced to
+
+    c(h₀)=0,          P_λ(f)c(f)=0  whenever χ₂(f)=λ≡3 mod 8.        (14)
+
+A useful consequence of §7.3: if u in D satisfies `P_λ(f) f u=0` for every such f, u is killed by a uniform 2-power. Indeed take `f=x h₀ x⁻¹` and evaluate at `x 2^b v` of the orbit conclusion. On that evaluation f acts trivially on the dual (its multiplier and the eigenvalue on the vector are both 3). Thus `P₃(1)` kills these evaluations. The bounded-index span gives the assertion.
+
+### 8.2. Separating a cocycle from a positive-weight conjugation
+
+Put `K=ker χ₂`, and `D_{≤j}` for the part of D of weights `0,−1,…,1−j`, the annihilator of the degree `≥j+1` lattice. Descend from j=m to j=1. Assume `c(d)∈D_{≤j}` for all d in K. We show that scaling c by another uniform 2-power removes the last piece for **all** d simultaneously.
+
+For any such d let `R_n=h₀^n d h₀^{−n}`. Apply (14) to `f R_n` for `n≥0`:
+
+    P_λ(f R_n) · ( c(f) + f h₀^n c(d) ) = 0.                    (15)
+
+This is a Laurent-polynomial identity at `z=3^n`, with bounded denominators in the following sense. On `L⊗ℚ₂` write `E_i` for the projector onto the `3^{1−i}` eigenspace of `h₀`; these projectors are polynomials in the integral action with denominators bounded solely in terms of m. Then
+
+    R(z)=1+∑_{i<l} z^{l−i} E_i (d−1) E_l,      U(z)=∑_{i≤j} z^{1−i} E_i
+
+represent `R_n` and `h₀^n` (the latter on weights through j), since `d−1` strictly raises the weights on the dual. In particular `R(0)=1`. Multiply the two operator expressions `P_λ(fR(z))` and `P_λ(fR(z)) f U(z)` by the **same** `2^e` making every coefficient integral, `e=e(m)`, and only then apply the coefficients to `c(f), c(d)`. Equations (15) give zero at all `z=3^n` for this D-valued Laurent polynomial: the second operator agrees after scaling on the sublattice for `D_{≤j}` and therefore on its torsion quotient. This argument never applies a rational projector directly to torsion.
+
+The exponents lie in a bounded interval depending only on m. Clearing the negative powers and using a square Vandermonde matrix at the first sufficiently many `3^n` shows that every coefficient is killed by a uniform 2-power (multiply by the adjugate). At the lowest possible power `1−j` the coefficient is
+
+    P_λ(f) f (2^e E_j)c(d),
+
+since for j=1 the additional constant term vanishes by (14). Enlarge e if necessary before extraction to ensure `2^e E_j` integral. The orbit consequence after (14) now shows that `2^e E_j c(d)` is killed by a uniform 2-power. On the quotient of `D_{≤j}` by the higher weights this operator acts as `2^e`. This proves the descent step.
+
+After m steps c factors through `ℤ₂×`, with `c(3)=0`. Commuting with 3 forces every value to be fixed by `h₀`, hence to be in `D₀` after a bounded scaling by the kernel estimate of §2. It is then a homomorphism, zero on the closed group generated by 3. That group has index two (`9` generates `1+8ℤ₂`), so one further doubling kills c. This proves the kernel assertion of §8, with a bound independent of the seed and A.
+
+## 9. Nonlinear local-to-global interpolation
+
+### 9.1. Prescribing a small local section
+
+Fix m. All powers of 2 lost in this section are bounded in terms of m, uniformly in N. Use a formal variable t, distinct from the three differences `t_i`. At Q seek a local cocycle `exp u_g(t)` in the nilpotent Lie model of `N_w`, equal to 1 at `t=0`, with weight-one projection **exactly** `t κ_Q(Q)` (fix a continuous cocycle representative, with Q a uniformizer). At degree one in t choose a lift of this linear cocycle into `T⊗ℚ₂`. This is possible with bounded denominators: lifting the cochain in T gives a 2-cocycle in `T_{≥2}`, whose local H² is killed by a bounded 2-power since Q≡3 mod 8. After dividing a primitive by that power, subtract it. At each subsequent order n, the coefficient of `t^n` in the log of the defect
+
+    exp u_g · g(exp u_h) · (exp u_{gh})^{-1}
+
+for the already solved orders is an ordinary continuous 2-cocycle in the degree ≥2 ideal over ℚ₂. Indeed modulo `t^{n+1}` the error at order n commutes with all series starting at the identity, and associativity gives the additive cocycle equation. Its weight-one part is zero because the projection is already exactly a cocycle. Solve by the same local H² bound and subtract a primitive at order n. At every other place v in B the target `exp u_v` is identically 1.
+
+### 9.2. Relative recursion with the local weight-one exception
+
+Construct a global formal cocycle `exp a_g(t)` on `G_{B∪A}` and local conjugators `exp b_v(t)` at B, all with zero constant logarithm, so that
+
+    exp a_g · g(exp b_v) = exp b_v · exp u_{v,g}                 (g local at v).
+
+At order n the two defects are the order-n log coefficients in
+
+    exp a_g · g(exp a_h) · (exp a_{gh})^{-1},
+    exp a_g · g(exp b_v) · (exp u_{v,g})^{-1} · (exp b_v)^{-1}.
+
+At this step use the already constructed global and conjugator coefficients of orders `<n`, and the local targets up to order n. These defects form a relative 2-cocycle: associativity gives the ordinary global 2-cocycle equation as above, and locally the coboundary of the second defect equals the restriction of the first by multiplying two consecutive comparison identities and using the target cocycle equation. Adding `(a_n,b_{v,n})` at order n changes the pair by `(d a_n,res a_n+d b_{v,n})`, the relative differential with sign reversed on the local correction variable. At n=1 the global defect is zero. At n>1 its projection to weight one is identically zero by additivity in that quotient and the absence of order n in the partial global series. In particular after clearing cochain denominators its restrictions at A have zero weight-one image. The **restricted** annihilator of §8 is therefore sufficient, at every order, to solve the relative coboundary problem over ℚ₂ with bounded additional denominators. No false surjectivity for arbitrary local degree-two classes is required.
+
+### 9.3. Convergence, choice of N and the surviving gap
+
+All cochains here are continuous, with bounded denominators on their compact domains. Measure denominator loss by the least nonnegative b with values in `2^{-b} T` (or its indicated sublattice). Each absolute or relative primitive costs at most a fixed additional number of bits: clear the denominator of the error, multiply by the annihilator from §8 or the local computation, solve in integral continuous cochains, and divide back. Each nonlinear log-product polynomial has order at least two in the inputs after removing the linear terms, and its coefficients in fixed lattice bases have bounded denominator, uniformly in the Galois elements since they preserve the lattice.
+
+Take an integer H larger than the **sum** of the maximum primitive and polynomial losses and 1, and `K=4H`. The coefficients of the local targets at order n have loss ≤`Kn−2H`, and those of the global solution and local conjugators ≤`Kn−H`. Indeed at the first order the successive primitive bounds suffice; at later orders every nonlinear term is a product of at least two earlier coefficients whose orders sum to n, saving at least `4H` locally or `2H` globally before polynomial and primitive losses. The linear new local coefficient entering the global comparison already saves `2H`. This proves the estimates by induction, including for continuous cochains without a choice of continuous right inverse between cochain spaces.
+
+Choose N sufficiently large in terms of m and a **before** choosing the arithmetic data in §7.2. The bounds above are uniform, so at `t=2^N` all series converge uniformly in the cochains, lying as deep as desired in `2^r T`. Their exponentials are actual elements of `N_w` by §7.1. The formal equations give the required continuous cocycles and conjugacies, and the displacement Kummer coefficients are globally divisible by `2^a` by increasing N. The local value at Q is exactly `2^N κ_Q(Q)` on the w-axis; all other places of B match the original section. Conjugate globally by the local conjugator at 2 if necessary to match there as cocycles. The construction of §5 now applies unchanged to the Kummer data, and §3 gives the global pointed construction and its outer action on the next nilpotent quotient. This proves the theorem of §6.
+
+**Failure of compactness at the target amount.** The extra primes A can have both low `v₂(q²−1)` and arbitrarily small 2-adic displacement. But the seed itself has uncontrolled moving **old** prime support. For example, among the first three differences `r=1/x` has valuation −1 at the x marker in §7.2, which can explicitly be chosen outside any prescribed finite set. Large 2-divisibility of the *correction* there (indeed, it is locally trivial) does not make that seed valuation zero. Thus one cannot apply the moving-prime lemma of TRANSFER to this construction just by increasing N. Nor can one hold the seed fixed and increase the depth in this proof: the annihilator and lattice losses were only bounded at each fixed m. At `8/131,8/241` no such passage yielding the proposed full GLN input is possible if that criterion holds. At 4 the missing step remains to control the old support or to find a different limiting argument. No ES conclusion follows.
