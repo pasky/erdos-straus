@@ -8,9 +8,13 @@ Label: PROVED rel. quadratic reciprocity, CRT, elementary divisor estimates, Mer
 
 Scope: A **method obstruction at selected soluble primes**, not a lower bound for the minimum over levels (that minimum is one on these examples). For the paths we plant the endpoint congruence, not infer one from a short debt. The periods are specified tests, not the height of every possible search. The support cutoff in §2 bounds individual prime factors, not the product. It does not apply to a bank with arbitrary large prime factors. No payment forced at a prescribed prime; no ES or exceptional-set conclusion.
 
+Result (§§5–7): At **every** hard prime as the least nonresidue ℓ grows, a strict whole-debt link between unrestricted minima can use only labels `≤ℓ^{5+o(1)}`, both sharing the same negative prime ℓ. It lands in either requested bank shape with actual divisors and partial payment (§5), hence at sublogarithmic debts if `ℓ≤(log p)^{1/5−ε}`. Without the link, the recipient alone costs `ℓ^{1+o(1)}`. But labels through `ℓ^{2−ε}` may admit **no** such link, even dropping minimality and strictness, on soluble primes.
+
+Label (§§5–6): PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the classical GRH prime-character bound in [z131 RANK](../z131/RANK.md) §2, Ankeny's bound as in [z128 SWAP](../z128/SWAP.md) §2, PNT, CRT, Hensel, reciprocity, Mertens, divisor bound, Erdős–Turán and [z129 CHARGE](../z129/CHARGE.md) §3. §7 exclusion PROVED rel. elementary counting, divisor bound, reciprocity, CRT and Dirichlet. No standalone upper claim for bounded ℓ, no effective onset or priority claim. §5's strict link is between **two** levels; its optional next reduction at the same complementary label pays the whole previous debt only at the integral endpoint, not asserted to occur. In §§5–6 the prime ℓ is a genuine nonresidue (F1); neither shape asks for a numerator-eight multiplier or produces any integral line unconditionally (F2–4); p fixed even near squares. The receiving classes are actual tied divisors in smaller moduli, not a transfer from character generation or averages over p.
+
 Review: none.
 
-Triage: BARRIER-SCOPED (short periods at growing debt; small-support versions of the terminal tests).
+Triage: BARRIER-SCOPED (short periods at growing debt; small-support versions of the terminal tests; §7), NULL for STATUS (pointwise partial link).
 
 STATUS delta: none.
 
@@ -154,3 +158,102 @@ Indeed `B₊≥0`, `B₊−B₋≥0`. By independence the means of the outer pol
 For `F<q≤U^{1/4}` prime not used for a terminal condition, multiply the upper polynomial and fibre indicator by any single unwanted residue condition `q²|A s² p+B t²` (now A,B denote coefficients). Its mean and coefficient bound are `O(M/φ(q²))` by independence. Its combined level is still below U; (4) gives an upper bound `O(M X/φ(q²))` uniformly. Sum over q and all shifts: `o(M X)` since the list has size `O(R₀ log³(2R₀))`. For `q>U^{1/4}` count integers directly: up to `q≪R₀²√X` each congruence costs `O(X/q²+1)` possibilities (the coefficients are smaller than q), so even with the `O(log X)` weight and the full list this is `o(M X)`. Thus each remaining prime satisfies the squarefree-tail assertion as well. Removing the smooth log weight leaves `X^{1−o(1)}` primes.
 
 Finally choose `c=κ, r=ρ` for `ρ≥κ` and `α<a<min(1−4c,1−r)`. To obtain thresholds literally at least `exp(L^κ), exp(L^ρ)`, use instead `T=exp((C W log W+2)^c)`, `F=exp((C W log W+2)^r)` in the construction. All estimates retain the same strict exponent margins: `l=W^{c+o(1)}`, `R₀≤l^{a/c}`, `log F=W^{r+o(1)}`. We have `R₀≥L^α` on the full dyad. The initial square digits and forbidden prime atoms ensure exactly the small-prime sign assertion by reciprocity; fixed initial digits include `1 (8)` at 2. This proves 1–3. ∎
+
+## 5. A positive link using the same least nonresidue twice
+
+The blanket short-period test of §2 must not be used at primes where a small nonresidue is known. But one small nonresidue need not give **two independent negative primes** to use as labels. Instead of separating the labels, force their overlap exactly at ℓ and tune the first coefficient there. This is a different scale and population from [z132 CUT](../z132/CUT.md); there is no use of Hughes, no assumption of random root positions at ℓ, and no multiplicity loss from projecting away a varying large prime.
+
+Let p be in the six Mordell classes and ℓ its least positive quadratic nonresidue. Take ℓ sufficiently large. Write
+
+    l=log ℓ,    E=exp(√l),    R=exp(l/√(log l)).
+
+**Theorem.** For **any** integer `1≤D≤E` we can choose a prime `l¹⁰<g≤2l¹⁰`, `g≡3 mod 4`, `(g,D)=1`, and a label `m=4H−1=ℓ^{5+o(1)}` such that
+
+    H=16gD J,        ℓ∥m,       every other prime of m is below ℓ.          (3)
+
+At one direct level there is a minimizing Type II lift of debt H with complementary label `n=ℓ^{3+o(1)}`, `(n,m)=ℓ`. **After fixing both n and m** we can transfer to debt b at another direct level by a minimizing Type II lift with credit H. There are at least `E^{600}` distinct b in **each** of the two shapes
+
+    H/E²<b<2H/E²,        m | b²+4pg,
+    standard:  b=4gz,   z=4D w,   w odd,
+    signed:    b=2gz,   z odd.                                         (4)
+
+Thus the drop factor exceeds `E²/2`; it concerns the debt, not the price. If the preceding level is not required, all the other assertions (with n omitted) can be had at `m=ℓ^{1+o(1)}`. Both constructions are uniform in D. In particular for any fixed ε>0 the linked debts are `o(log p)` as ℓ grows with `ℓ≤(log p)^{1/5−ε}`. This does not cover all primes at that scale. One can use the same D in both constructions, not necessarily the same g or b. In fact one can prescribe any squarefree `g≤2l¹⁰` with `(−g/ℓ)=−1` (coprimality with D unnecessary); require `g≡3 mod 4` only for the signed branch. Thus `g=1` works for the standard branch at `ℓ≡3 mod 4`, `g=2` there at `ℓ≡5 mod 8`. A fixed finite list is not enough in general (§7).
+
+**Receiver and bank.** Given (3)–(4) take
+
+    k₁=(p+4H² b²/g)/m,    G=g,    u=(H/g)b,    x₁=H V₁,   m V₁=p+(H/g)b².
+
+As in §2 these give exact credit H and debt b, and an unrestricted lock since `ℓ≪(log p)²` by Ankeny. At the constructed lifts `i=0,1,2` all labels, coefficients, roots, debts and `x_i/k_i` are `p^o(1)`, and the direct levels `k_i` are `p^{1−o(1)}` in `(0,p)`, `3 mod 4`: their numerators are `p+p^o(1)`, equal to p modulo 4, their denominators growing and `3 mod 4`. Thus CHARGE §3 (2) applies with each indicated squarefree form and debt above one. The direct levels for distinct b at m are distinct.
+
+* Standard: `m|p+4gz²` and `m≡−1 mod 64gD`, an actual partial class at `b=16gD w`. On the signed branch `m|x_*=(p+gz²)/4` with `m≡−1 mod g` (even modulo `gD`). These follow from `(m,4g)=1`; the signed modulus needed for an exit at `k_*=gz²` is `gz²`, not g. In either case we can require **valuation one at ℓ** of the indicated integer containing m. Since `χ(m)=−1` and the integer has positive sign, a second negative prime strictly larger than ℓ occurs coexisting with m, not necessarily in a useful class. Here `χ=(·/p)`.
+* Standard only: make one more change, still at label m, by setting
+
+      k₂=(p+4gz²)/m,   x₂=16gD V,   m V=pJ+D w²,
+      G′=16g,         u′=D w,       c=(w,J).
+
+  Indeed `m+1=64gD J`; also `(w,V)=c` since `(w,mp)=1`. Thus credit `16gD c`, debt `w/c`. Reducing to coefficient g and root `4D w` does not change debt since w is odd. This is again a minimizing lift (automatic at one), with quotient `J/c` and second denominator `pH` as before. The whole b is credited **iff** `w|J`, when we have payment; otherwise only a partial transfer. This is a particular lift, not a classification of all payments at m or p. Other subproducts of m are not tested by it.
+* In fact among the standard b in (4), fewer than `E^{204}` have `w/c≤E^{100}`. Indeed `w>J/E²`, so `J/c<E^{102}` for each, and the two integers `J/c,w/c` determine w. This leaves ample **unpaid** reductions, but does not show that the small exceptional set contains one hit. Making `E^{600}` partial transfers is not a last-divisor argument.
+
+## 6. Constructing the link and roots
+
+For odd primes z below ℓ we have `(p/z)=1` by minimality and reciprocity. For any positive integer d use the nonprincipal character `ψ_d(u)=(−4d/u)` on units modulo `4d`; it is odd. Choose g as in §5 with `ψ_g(ℓ)=−1`. This uses the GRH log-weighted prime bound `O(√Y log²(YM))` at scale Y for a nonprincipal character modulo M, plus PNT: impose `3 mod 4` and `(g/ℓ)=−(−1/ℓ)` independently at `Y=l¹⁰`, omitting the `O(√l)` primes of D. The error `O(l⁷)` is negligible. Consequently `−pg` is a unit square at ℓ. If g is prescribed as in §5 the selection step is omitted; only `ψ_g(ℓ)=−1` and the size bound are used in the sampling, and squarefreeness in the locks. All subsequent use of the prime bound is at conductors polynomial in ℓ, **not p**.
+
+**Mixing products below ℓ.** In a dyad `(Y,2Y]` with `R≤Y` and `2Y<ℓ`, take j independent primes (repetitions allowed) uniformly from those satisfying `ψ_d(q)=1`, omitting at most `O(l)` specified primes, where `d≤ℓ^{O(1)}`. For any modulus B divisible by `4d`, `B≤ℓ^{O(1)}`, assume also all the sampled primes are units there. For each unit class v there with `ψ_d(v)=1`,
+
+    Pr(product ≡ v mod B)=2/φ(B)+O_j((l³/√Y)^j).                        (5)
+
+Here j will be 1,3 or 5. Indeed `ψ_d` and the principal character have mean one on the sample; all other characters mod B have mean `O(l³/√Y)` by the prime estimate and partial summation, projecting by `ψ_d` (both twists nonprincipal). The dyad has `≫Y/log Y` eligible primes. Apply orthogonality. When using several B on the **same** sample we pre-exclude the primes of their common multiple, whose number will be `O(l)`.
+
+**First coefficient.** In the linked construction take a positive integer G with
+
+    64pG≡−1 mod ℓ,    G≡1 mod 2gD,    G≤2gDℓ.                         (6)
+
+Write `G=G₀ a²`, `G₀` squarefree. No squarefree-in-a-short-progression claim is needed. We have `ψ_G(ℓ)=−1`. Choose a product M of three primes satisfying `ψ_G=1` from a dyad with lower endpoint `(ℓ² R)^{1/3}` so that `M≡−1/ℓ mod 4G`; exclude divisors of `2GgD`. This is a split class since `ψ_G(−1)=−1`. Formula (5) gives it since the error `O(l⁹/(ℓ√R))` is `o(1/G)`. Set
+
+    n=ℓM=4Gd−1,     d=(n+1)/(4G).
+
+All prime powers of M admit unit roots of `H²≡−4pG` by splitting and Hensel. Fix one such root `H₀ mod M` with `(4H₀−1,M)=1`, by the two signs at each prime. The crucial congruence at the shared coordinate is automatic: at `ℓ|m` we have `H≡1/4 (ℓ)`, so `H²≡−4pG (ℓ)` by (6). We impose below
+
+    m≡4H₀−1 mod M,       (m+1,a)=1.                                  (7)
+
+Once (7) holds the opening level is
+
+    k₀=(p+4Gd² H²)/n,    u=dH,    x₀=Gd V₀,    n V₀=p+d H².
+
+It is integral by `4Gd≡1 (n)` and the root conditions. Since `(V₀,H)=1` the displayed credit is `Gd` and debt H; with `G₀,u₀=a dH` the gcd is `a d` by `(a,H)=1`. Thus the lock in §5 applies. In the **standalone** construction omit G, M, n, the opening level and (7), using `G=M=a=1` merely in the subsequent sampling restrictions.
+
+**Second label.** Choose `J₀=⌈1000√l⌉` distinct primes `r∈(l³⁰,2l³⁰]`, `ψ_g(r)=1`, `r∤2GgDM`, with product P. This uses the prime estimate, as `log g=O(log l)` and there are only `O(l)` exclusions. Thus `P=exp(O(√l log l))=R^{o(1)}`. Form `m=ℓP Q` by sampling a product Q of split primes for `ψ_g`:
+
+* linked: five primes at `Y=(ℓ⁴ R¹⁰)^{1/5}`;
+* standalone: one prime at `Y=R`.
+
+Use the exclusion `q∤2GgDMP`. All primes of `P Q` are below ℓ and split for `−pg`, and Q's factors need not be distinct. Require `m≡−1 mod 64gD` and (7) where applicable. These specify one unit class for Q modulo `64gD M` before the coprimality with a, and the class has `ψ_g=1` by `ψ_g(ℓ)=−1`. The factors `64gD,M,P,rad(a)` are pairwise coprime. We claim the eligible sample is nonempty and `Q mod P` has point probabilities `(1+o(1))/φ(P)` on all units **conditional on the restrictions**.
+
+In fact fix any unit class modulo P. By inclusion–exclusion for `(m+1,a)=1` and (5), the joint probability is
+
+    2/φ(64gD M P) · ∏_{r|a, r prime} (1−1/(r−1))
+       + O(2^{ω(a)} (l³/√Y)^j),                                      (8)
+
+where j is 5 or 1. Each excluded prime of a forbids one unit class; a is odd, and the product is `≫1/log(3a)` by Mertens (compare each factor with `1−1/r`). In the linked case `M≤8ℓ² R`, `2^{ω(a)}=R^{o(1)}` by the divisor bound and `gDP=R^{o(1)}`, so the error `≤ℓ^{−2}R^{−5+o(1)}` is negligible. In the standalone case the error is `R^{−1/2+o(1)}` against a main term `R^{−o(1)}`. Summing over the P-classes proves the claim. In particular `m=ℓ^{5+o(1)}` or `ℓ^{1+o(1)}` as stated.
+
+**Small roots in both shapes.** Use the uniform set of roots of `b²≡−4pg (m)`, with independent sign choices at each prime power. For either `(B,v)=(32gD,16gD)` or `(4g,2g)`, consider the normalized representatives `z′/m∈[0,1)` given by `z′≡(b−v)/B (m)`. All multipliers are units. At any frequency `1≤i≤E^{20}`, the absolute Fourier coefficient is at most
+
+    ∏_{r|P, r prime} |cos(2π i t_r (B·(m/r))^{−1}/r)|,
+
+with fixed unit root `t_r` of `−4pg` at r, by CRT. On averaging over Q as in (8), the mean absolute value is `≤(1+o(1))2^{−(J₀−o(J₀))/2}`: under uniform units mod P the local inverses are independent, the cosine second moment at `r∤i` is at most `1/2`, and only `O(√l/log l)` primes of P can divide i. Markov at `E^−100` and a union bound over frequencies and both pairs give a common m of discrepancy `O(E^−20)` for both by Erdős–Turán. This is the CRT cosine argument of [z132 CUT](../z132/CUT.md) §2, with a different source of its averaging units.
+
+Now use actual `b=v+B z′` in (4), taking integer representatives `0≤z′<m`. The normalized target length `H/(E² B m)` is `≥E^−4` eventually and its interval is inside `[0,1)`. Thus `≫2^{J₀} E^−4` distinct choices work per shape. To ensure `ℓ²∤ b²+4pg`, freeze all signs outside P. The common residue modulo `m/P` includes one fixed root at ℓ, with a unique Hensel lift through `ℓ²`. Any two bad b in this subcube would differ by a multiple of `ℓ m/P>m`, impossible. Thus at most one out of `2^{J₀}` per subcube across the full residue set can be lost **inside the interval**. This deletion leaves at least `E^{600}` b for each shape. All actual bank and lock assertions of §5 follow. ∎
+
+## 7. A separation between standalone and linked labels
+
+For each fixed `0<ε<1` and every sufficiently large prime ℓ, there are arbitrarily large **soluble** primes `p≡1 (840)` with least nonresidue ℓ at which **no** pair of Type II lifts of complementary labels `n,m≤T=ℓ^{2−ε}` has the debt of the first dividing the credit of the second. This permits any G and any positive debt; neither lift has to minimize or give a strict drop. In contrast §5's standalone label fits this cutoff when its inputs are used. This does not exclude comparisons with one label outside this range or an I lift.
+
+Choose p as a random system of unit residues through T, to the maximum prime powers needed for moduli up to T, with `p≡1 (840)`, all primes other than ℓ through T square coordinates, and ℓ a nonsquare. Use independent uniform allowed residues. Realize the chosen system later at primes `p>T` by CRT and Dirichlet. For a purported link, `h|(m+1)/4` since any Type II credit divides `(m+1)/4`; this uses `k≡−p` and `nk≡p` modulo four times the credit at its own label n, and `p∤x`. Thus the first debt h is below T, hence prime to p. Both labels have negative sign: for the second as well, `m<p` and `m|p+4G u²` force `(u,m)=1` and then the argument at the start of §2 applies with no bound on its debt. Consequently `ℓ|n,m`.
+
+For fixed such n and m, the II2 row of §1 at n has at most `τ₃((n+1)/4)` choices of parameters times `τ((m+1)/4)` possible first debts. Each individual unit residue mod n has probability `≤O(2^{ω(n)}/φ(n))=n^{−1+o(1)}` even under the sign conditions. It suffices to exclude this **first** atom. The expected number is at most
+
+    T^{o(1)} ∑_{n≤T, ℓ|n} 1/n · ∑_{m≤T, ℓ|m}1 ≤ T^{1+o(1)}/ℓ²=o(1).
+
+Choose a system avoiding all these first atoms; primality and solubility can be imposed by also requiring `p≡−1 mod r` for one prime `r>T`, `r≡3 mod 4` (there is a ★ solution with `u=1`, `B=(p+1)/r`, `C=(r+1)/4`). All sign restrictions are preserved, so ℓ is the least nonresidue. ∎
+
+**Need to vary g.** In this construction the only prime of negative sign through T is ℓ. Given any fixed finite list of coefficients g, choose ℓ large and `1 mod 8∏g` by Dirichlet. Now `(−g/ℓ)=1` for the whole list. At a Type II label `m≤T`, `ℓ|m` but `m|p+4gu²` would force `(−g/ℓ)=−1`, impossible. Thus even a *standalone* lift with g from the list can fail throughout the interval, without a debt restriction. This applies in particular to keeping `{1,2}` or `{3,7}` in an attempted extension down to the least-nonresidue scale. It does not say that other coefficients always fail.
