@@ -4,17 +4,17 @@
 
 Result: An extra split prime m in each label confines failure of the *pooled* root tests to lists of `Q^{o(1)}` translations mod q on average. A signed reciprocal moment on smooth moduli with shortened index `|t|≤Q M^−.5` and **no q-root** would remove the lists and give a fixed-length chain; this saving is open.
 
-Label: PROVED (§§1–4, list bound and conditional transfers; CRT, Fourier orthogonality, Erdős–Turán, Gauss sums, PNT, §1 lock rel. z129 CHARGE §3). §5 CONDITIONAL on (SD) or (RL) for the modified dyads and the other inputs of z132 SMOOTH and QUADRATIC §§0, including Dirichlet GRH (external Lean verification reported, unrefereed), z131 INTERSECT (9) and SIDESTEP (4) via Hughes arXiv:2612.15815v1 proof internals (unrefereed); the sign statement in §4 uses that GRH. Assessment for the spectral implications.
+Label: PROVED (§1 lift rel. z132 SMOOTH §7 and z129 CHARGE §3; §2 lists; §4 switch and coherent-model example; CRT, Fourier orthogonality, Erdős–Turán, Gauss sums, PNT). §3 (7) CONDITIONAL on (RL); §4 removal of lists CONDITIONAL on (SD); **both hypotheses open**. §5 CONDITIONAL on (SD) or (RL) for the modified dyads and the other inputs of z132 SMOOTH and QUADRATIC §§0, including Dirichlet GRH (external Lean verification reported, unrefereed), z131 INTERSECT (9) and SIDESTEP (4) via Hughes arXiv:2612.15815v1 proof internals (unrefereed); the sign statement in §4 uses that GRH. Assessment for the spectral implications.
 
 Scope: Prescribed sufficiently large p, not varying p or averaging over alternative discriminants. A quantitative first-extra-prime estimate **off explicit lists** on a modified label family. No bound proved on the number of q with the actual translating root on the list. This does not prove (A), (B), an unconditional new descent, or ES. No adoption of any GLN clause or priority claim.
 
-Review: none.
+Review: Cross-lab Opus on first pin `911640503`, [REVIEW_RECIP_OPUS](../../data/z133/xreview/REVIEW_RECIP_OPUS.md) `032d423a0`, ACCEPT-WITH-FIXES. §§1–3 checked line by line including a CRT replay and toy moments, not the later §§4–5 or these fixes. For its F2 see §3: a large pooled discrepancy forces many bad primes, not conversely.
 
 Triage: NULL
 
 STATUS delta: none.
 
-**Screens.** F1: the supply of split labels `4bs−1` for `−pg` with `g|b` fails at odd unit squares (reciprocity gives `(g/(4bs−1))=1`). The list bound itself need not. F2: the literal 4 in this interface gives no numerator-eight output, in particular none at 131,241. F3: no positivity at composite 4545. F4: no ★, López or II₁ lower bound at 409,2521,3361. The root mod q is retained also near squares. B1–6: the free m family grows, and the large counts are of *unpaid* observations; no sign or reciprocity law is asserted to give a tied divisor at p. The new thinning below concerns the auxiliary error, not the last move.
+**Screens.** F1: replacing p by `a²` with a odd and coprime to the label n would make `−a²g` a nonsquare modulo `n=4bs−1`: its Jacobi symbol is −1 since odd `g|b` gives `(g/n)=1` by reciprocity. Thus all-split supply fails; the list bound itself need not. F2: the literal 4 in this interface gives no numerator-eight output, in particular none at 131,241. F3: no positivity at composite 4545. F4: no ★, López or II₁ lower bound at 409,2521,3361. At primes near squares (`p=a²+j` with small j), the incidence test (RL) still requires `z²≡−4g(a²+j) (q)`; no small-j exclusion or extrapolation is used. B1–6: the free m family grows, and the large counts are of *unpaid* observations; no sign or reciprocity law is asserted to give a tied divisor at p. The new thinning below concerns the auxiliary error, not the last move.
 
 ## 1. Size and arithmetic interface
 
@@ -26,7 +26,7 @@ Add exactly one auxiliary prime `Y<m≤Y²` to each profiled part P, so that the
 
     m q ≡ v  (K),      E | c,     m q W | F_g(c),     0<c≤2X.          (1)
 
-Indeed `P_a m q≡−1 mod 4Ds_a` and the incoming polynomial marks involve only `m q` through `(P_a m q+1)²+64pf s_a²`. As there, W is the product P or PU for a single tag, or the lcm of the P's for a crowd, not including m. Both `K` and `A=EW` are ≤T by the `O(w^{1.1})` factors of log size `≤L exp(−w^.98)` and smaller bank and multiplier costs. This includes shared primes of U and K. The q range here is **not** the lower cutoff `X/T` of SMOOTH (Q).
+Indeed `P_a m q≡−1 mod 4Ds_a` and the incoming polynomial marks involve only `m q` through `(P_a m q+1)²+64pf s_a²`. As there, W is the product P or PU for a single tag, or the lcm of the P's for a crowd, not including m. Both `K` and `A=EW` are ≤T by the `O(w^{1.1})` factors of log size `≤L exp(−w^.98)` and smaller bank and multiplier costs. This includes shared primes of U and K. Here T is SMOOTH's Z (not the type parameter of its lift). Since `S<L≤T`, `S→∞`, `P≤T` and `M≤Y²`, one has `Q≥X/(T Y²)` eventually on the application dyads, so `q>T^260,A,2M`. The q range here need **not** respect the lower cutoff `X/Z` of SMOOTH (Q).
 
 Before counting anything, a success in the actual intervals and with the required label identity gives the same lift as SMOOTH §7. Write `a=bs, u=(a/g)c, k=(p+4gu²)/(4a−1)`. It is integral by `4a≡1 (4a−1)` and (1); `k≡3 (4)`, `0<k<p`. Then `x=(p+k)/4=aV`, `(4a−1)V=p+(a/g)c²`, `(V,c)=1`, so the Type II lift has credit `a` paying all of b, and debt c. When `b∈V_{i−1}, c∈V_i`, these are a strict decrease and an unrestricted minimum at k relative to [z129 CHARGE](../z129/CHARGE.md) §3: `x/k≤p^{.05+o(1)}, gu²≤p^{.2+o(1)}, c>1`, so the left sides in its (2) are `≤p^{.70+o(1)}` against `k≥p^{.95−o(1)}`. This does not retain previous credit or require an earlier paid slot. The enlarged observation (1) by itself does not impose all the requirements on b and c.
 
@@ -41,7 +41,7 @@ Call this number `N_q(z)`, retaining the implicit parameters. Assume `2X≤q A M
     ∑_{q prime in dyad} |𝔈_q| ≤ Q exp(O(L exp(−.1 w^.98))) = Q^{1+o(1)},           (2)
     z∉𝔈_q  ⇒  N_q(z) = ∑_{m in test} 2X ρ_g(m)/(q A m) + O(M T^−110).             (3)
 
-Here and below `m in test` includes primality, the indicated range, and the progression; `ρ_g` counts roots. Lists can be simultaneous in all the m-dyads. Their definition needs p only for the size parameters and for the roots at m, **not** for its residue at q. In particular for any fixed ε>0 all but `O(Q^{1−ε/2})` primes of the dyad have `|𝔈_q|≤Q^ε`. At a typical q this reduces a space of q possible translations to a subpower list, but there are just two *actual* translations at a splitting q.
+Here and below `m in test` includes primality, the indicated range, and the progression; `ρ_g` counts roots. Lists can be simultaneous in all the m-dyads. Their definition needs p only for the size parameters and for the roots at m, **not** for its residue at q. In particular for any fixed ε>0 all but `O(Q^{1−ε/2})` primes of the dyad have `|𝔈_q|≤Q^ε`. At a typical q this reduces a space of q possible translations to a subpower list, but there are just two *actual* translations at a splitting q. For comparison, already Parseval over z at each q gives `|𝔈_q|≤q Y^{−1+o(1)}`: for each choice the square sum is `q∑|b_{qm}|²≤8qM` by distinct reciprocal frequencies in (4), with `O(log² M)` extra for the maximal version below. Union and Markov cost `T^{O(1)} L=Y^{o(1)}`. The higher moment in (2) improves only the q-average; §4 uses its signed expansion rather than (2).
 
 **Proof.** By CRT the phase of a representative divided by `qAm` has exponential at frequency h
 
@@ -73,7 +73,9 @@ Here is the remaining incidence test, **not proved**:
 
     #{Q<q≤2Q prime : some z∈𝔈_q satisfies z²≡−4pg (q)}  ≤ Q T^−120.            (RL)
 
-Use the same g and lists in §2. For `W=P,PU` or a crowded lcm, take `y` through the `WΛ(W)` compatible classes mod `A=EW`, `z` through the roots mod q, and m as in (1). Under (RL) the resulting count summed over m,q is
+Use the same g and lists as in §2. This first criterion **re-encodes**, not resolves, SMOOTH §8's root-position barrier at discriminant of size `Q^{20+o(1)}`. It would follow for instance from the bound `≪ Q M² T^−1500` for the q-sum over actual roots of the squared modulus of §2's reciprocal sum on any one prefix, uniformly with those parameters: use `O(T^{262})` mesh prefixes as in §4 and pay `T^{265}` for parameters and `O(T^{520})` in Markov. Conversely a discrepancy in (7) exceeding `Q M T^−100` by a sufficiently large factor needs `≫ Q T^−101` q with a listed root, by the accounting below. This is a necessary condition for **failure**; (RL) is not shown necessary for (7), since listed primes could still cancel.
+
+For `W=P,PU` or a crowded lcm, take `y` through the `WΛ(W)` compatible classes mod `A=EW`, `z` through the roots mod q, and m as in (1). Under (RL) the resulting count summed over m,q is
 
     WΛ(W) ∑_{q,m in test} 2X ρ_g(m)ρ_g(q)/(q E W m) + O(Q M T^−100).           (7)
 
