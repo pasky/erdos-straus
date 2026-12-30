@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: At a prescribed sufficiently large hard prime, **43** prime observations at a common eligible shift suffice for three strict whole-debt decreases among unrestricted minima. Otherwise in the launch law below a fraction `≫1/log λ` of the prepared integers are distinct actual first arrivals, even in a prescribed progression; `λ=log Y`, with for instance `Y=exp((log log p)²)`. The exact collision alternative and the measure are in §1. The alternatives are not asserted separately at every p.
+Result: At a prescribed sufficiently large hard prime, **43** prime observations at a common eligible shift suffice for three strict whole-debt decreases among unrestricted minima. Otherwise in the launch law below a fraction `≫1/log λ` of the prepared integers are distinct actual first arrivals, even in a prescribed progression; `λ=log Y`, with for instance `Y=exp((log log p)²)`. The exact collision alternative and the measure are in §1. The alternatives are not asserted separately at every p. With 115 observations instead, or even a single eligible observation and enough **total** small-prime log mass, §3.1 avoids the higher-degree input. §5.1 permits rough B.
 
-Label: PROVED relative to Dirichlet GRH and Dedekind ERH (external Lean checks reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 and [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1; unrefereed; deductions not formalized), the classical GRH prime character and prime ideal estimates, Mertens, PNT, reciprocity, CRT, Hensel, Erdős–Turán and [z129 CHARGE](../z129/CHARGE.md) §3. Uses the constructions of [SPLICE](SPLICE.md) §§1–3,5 (`c796700b4`), [SEED](SEED.md) §§7–8 (`81b574fcf`), [SOLID](SOLID.md) §§7–8 (`c876dbe31`), [BACKBANK](BACKBANK.md) §§14–16 and [z132 CUT](../z132/CUT.md) §2, with changes below. No use of Hughes, INTERSECT, SIDESTEP or a destination bank. No effective onset, priority claim or external review.
+Label: PROVED relative to Dirichlet GRH and Dedekind ERH (external Lean checks reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 and [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1; unrefereed; deductions not formalized), the classical GRH prime character and prime ideal estimates, Mertens, PNT, reciprocity, CRT, Hensel, Erdős–Turán and [z129 CHARGE](../z129/CHARGE.md) §3. Uses the constructions of [SPLICE](SPLICE.md) §§1–3,5 (`c796700b4`), [SEED](SEED.md) §§7–8 (`81b574fcf`), [SOLID](SOLID.md) §§7–8 (`c876dbe31`), [BACKBANK](BACKBANK.md) §§14–16 and [z132 CUT](../z132/CUT.md) §2, with changes below. No use of Hughes, INTERSECT, SIDESTEP or a destination bank. Only §3 uses Dedekind ERH and the prime ideal estimate; §3.1 can replace it for the weaker cap. §5.1 also uses the dimension-one linear sieve. No effective onset, priority claim or external review.
 
 Scope: Per-level minimum over both types and all lifts and credits. No assertion that a large collision exists or that the diffuse outcome supplies a third move; no payment or ES. The density is in a sparse **union of progressions**, not on the ambient interval. The opening and levels are selected together, never on a prescribed path.
 
@@ -16,7 +16,7 @@ STATUS delta: none.
 
 |Screen|Where|
 |---|---|
-|F1 odd squares|The degree-16 opening uses `ℚ(√−p)≠ℚ(i)`, and the ordinary launch needs a `3 mod 4` split prime for `−p`. Neither holds at an odd unit square.|
+|F1 odd squares|The degree-16 opening uses `ℚ(√−p)≠ℚ(i)`, and the ordinary launch needs a `3 mod 4` split prime for `−p`. Neither holds at an odd unit square. Nor can (7) hold there with `F(B)` a unit at the square root: it would give a Type II shift with a negative symbol (see §3.1).|
 |F2 numerator eight|The coefficient 4, parity of the shifts and exact labels `4H−1` are used; no even-factor condition, no result at 131 or 241 for eight.|
 |F3 composites|Prime p enters the norm obstructions, twists and gcds. No prediction at 4545.|
 |F4 restricted|Not even an integral solution, much less ★, López or a single-field witness at 409,2521,3361.|
@@ -112,7 +112,7 @@ The first gives an unrestricted minimum by CHARGE as above, with gcd `d₀≤(r+
 
 The levels are direct by size and residues, `k_i=p^{1−o(1)}`. Multiplying the first identity by `4G_i D_i` verifies the congruence, and `(z_i,v₁)=1` gives the exact gcd `D_i`.
 
-**Unrestricted donor lock (SEED §8).** Drop the subscript i on `G,D_i,m,z,k`, and set `J′=G v₁²`. For each prime dividing z, (7) and `m=A G−z²` show its valuation in J′ is at most one by squarefreeness and `(z,A)=1`. Take a competitor `x=E c V′`, coefficient E, gcd c, root `c u′`, debt `u′≤z`. Using `p z²≡−4J′ mod k`, the conditions imply
+**Unrestricted donor lock (SEED §8).** Drop the subscript i on `G,m,z,k`, and set `J′=G v₁²`. For each prime dividing z, (7) and `m=A G−z²` show its valuation in J′ is at most one by squarefreeness and `(z,A)=1`. Take a competitor `x=E c V′`, coefficient E, gcd c, root `c u′`, debt `u′≤z`. Using `p z²≡−4J′ mod k`, the conditions imply
 
     I: k | z² V′−4J′ c (u′)²,        II: k | V′+c (u′)².
 
@@ -156,6 +156,22 @@ Here one can use the GRH estimate for the ideal von Mangoldt function, subtract 
 
 Independently, to obtain integral G's choose a unit root `G₂²≡−m₁ mod A`. Next solve `G₃²≡A G₂−m₂ mod A²`, then `y²≡A G₃−m₃ mod A³`. At odd primes (7) gives unit roots and Hensel applies; at 2 the right sides are `1 mod 8`, hence have roots at every required precision. Each backwards division by A loses at most one A-adic digit. Thus a single class mod `A³` suffices. Combine with `y≡w₃ mod r`. Since `rA³=Y^{6+o(1)}`, the desired interval contains representatives. This yields §2's four rows using no unused q.
 
+### 3.1. Without the prime ideal estimate; a cumulative test
+
+In the following variant keep §1 through (4) and replace `43,42` in the collision test and deduction by `115,114`, and `6.1` by `8.1` in the final interval. Use **four** donor levels, with no preceding row at r. Indeed take 115, 59, 31 and 17 q's respectively (again one set may contain the next) with the same tag corrections (7). For the four sizes `b_i` in this list,
+
+    Y^(.997 b_i) < m_i < Y^(b_i+.01).
+
+Start with `G₂²≡−m₁ mod A`, and prescribe `G_{i+1}²≡A G_i−m_i mod A^i` for `i=2,3,4` as in §3. Take `G₅=y` in `(Y^8.1,2Y^8.1]` in the resulting class modulo `A⁴=Y^{8+o(1)}`. Reconstruct `G_i=f_i(G_{i+1})` downwards. Since `.997·17>16.2` and `.997 b_i>2(b_{i+1}−1.98)` at `i=1,2,3`, we have `G_{i+1}²=o(m_i)`, `m_i/A<G_i<2m_i/A`. The same elementary lock yields the four minimizing pairs `(G_i D_i,G_{i+1})` in order. This again has three whole decreases by factors `>Y⁴`. No number-field input is needed given (7).
+
+Even without 115 q's, **one** observation at any `B∈Ω∖V` suffices for the same conclusion if
+
+    ∏_{l|F(B), l prime, l≤Y²} l > Y^200.                            (10)
+
+In fact keep one observed q, and from this product remove q and every tag. Partition the remaining primes by class modulo 8 and, when `f_*|B`, by the sign `(f_*/l)` (skip this if no exception). There are at most eight classes, with no zero sign since `(F(B),B)=1`. Pair primes within each class, losing at most `Y^16` from unpaired primes. Each pair product is at most `Y⁴`, equals 1 modulo 8 and gives a square in the possible exceptional sign. Starting at the single q, multiply in pair products until first reaching exponent 17, then 39, 83 and 171, with exponents measured to base Y. This is possible by (10). At each stopping point independently correct by the even tags as in (7): the possible functional at `f_*` annihilates each pair by reciprocity and parity, so it still costs no correction. The four products in reverse order satisfy `Y^{b_i}≤m_i<Y^{b_i+4.01}` for `b_i=171,83,39,17`. Now `b_i>2(b_{i+1}+2.02)` at the first three indices and `17>16.2`; the same four-row calculation applies. Thus in the absence of this chain even the distinct-prime product through Y² is bounded by `Y^200` on **all** the surviving ordinary arrivals off V. This cumulative condition requires no other prime to be in the q dyads.
+
+For the square screen of this variant, if p is replaced by an odd square, `m|B²+4pg` prime to `2B` forces `(−g/m)=1` by Jacobi symbols (any common prime of m with the square root would divide B). But (7) forces `m≡7 mod 8`, giving `(−g/m)=−1` for either g. As before all inputs used for existence and the locks are asserted only at primes.
+
 ## 4. Paying for the possible sign veto
 
 In the class `3 mod 8` of primes in `(λ²⁰,2λ²⁰]`, choose g so that at least half the class is split for `−pg` (exactly one g works at each prime). Remove the prime factors of `2D`, at most `O(J)` primes, from this subpool. Its relative size c in the full class is `≥1/2−o(1)` by PNT. For all odd squarefree `1<f≤2Y` the functions `(f/l)` of the class prime l have mean `o(1)` in the full class and pairwise inner products `o(1)` for distinct f, uniformly. Indeed distinct f give a nonsquare product; twists by characters at 8 retain odd ramification. The classical Dirichlet GRH log-weighted prime character error `O(λ¹⁰ log²(Y λ))` here is negligible by partial summation; any missing primes of the imprimitive characters cost `O(log Y)` in log weights. This bound is for the **auxiliary** characters, not the twist at p.
@@ -183,6 +199,26 @@ For the remaining root estimate use the full dyadic pool **before** imposing (2)
     ∏_{l|P prime} |cos(2π a z_l (2D q P/l)⁻¹/l)|,
 
 using any one unit root `z_l` at l, modular inverses taken at l and dropping the q factor of the cosine product. At most `O(J/log λ)=o(J)` primes l divide a. In the complete unit model for q modulo P the inverses are independent uniform units, with mean squared cosine at most `1/2` at each other prime by the geometric series. The average absolute bound on the actual pool is therefore `≤exp(−.33J)`. By Markov at `exp(−.1J)`, union over a, and Erdős–Turán, all but an `o(1)` fraction of q have discrepancy `O(exp(−.03J))`. Consequently a positive fraction satisfy both this and (2). The j-interval for `Y<B≤2Y` has normalized length `Y/(2D Pq)≥1/(2U³)` and lies within one turn. We obtain `≫2^J Y/(D Pq)` distinct B per such q, each in Ω. This proves a lower bound `≫|Ω|/λ` per full dyad. Summing over `≫J` disjoint full dyads proves (3). All errors are uniform in the dyad and no q is counted twice.
+
+### 5.1. Rough variant, with an earlier product excluded
+
+Suppose `(v,2D)=1`. Given beforehand **any** positive `P_*≤Y^10` (optionally multiplied by up to U further primes all `>Y^.25`) and `λ⁴≤Z≤exp(.00001J)`, one may require
+
+    (Pq,P_*)=1,    Ω′={B∈Ω : (B,P_*)=1,  all prime factors of B exceed Z}.
+
+Use Ω′ everywhere in (3)–(5) and in the collision test, with the original cap or §3.1. This applies in particular at `D=1`, `Y=X²` with the adjusted `log X=λ/2`, `w=log log X`, `Z=exp(w^1.1)` of [DIRECT](DIRECT.md); this is only an earlier law at that X, not a rescaling proof of any destination bank. The optional large primes allow avoiding an entire bank of `⌈exp(w⁴)⌉` distinct primes `>X^.9` in addition to its common tags `≤Y^10` in product, if given.
+
+**Proof.** Exclude prime factors of `P_*` in the tag pool before choosing g and testing means, or just after choosing g as in §4; `O(λ)` deleted primes do not affect its relative size condition, and the optional large primes exceed the tag dyad. Exclude these factors among q as well, at negligible cost `O(λ(1+U))` in log weights per dyad. With
+
+    ρ=∏_{l≤Z, l prime, l∤2DP}(1−1/l) ≫ 1/log Z,
+
+we have `|Ω′|≍ρ |Ω|`. Indeed on any of the classes modulo `2DP` the usual linear sieve at level `Z^10`, densities `1/l` and individual errors `O(1)` gives both bounds before the extra avoidance. Primes of `2DP` cannot divide B; the dimension bound with Mertens is uniform on deleting primes. A prime `l>Z` of `P_*` removes at most `O(Y/(2DP l)+1)` per class. These losses are negligible even after summing over `O(λ)` primes since `Z≥λ⁴`, and over U optional primes since `U=Y^o(1)` and these exceed `Y^.25`. Thus (4) still holds with Ω′ by the slack in `D (L/λ)(exp(−.04J)+λ 2^(−J))`.
+
+For the incidence lower bound work before imposing (2), as in §5. For each squarefree `d≤Z^10` supported on the sieve primes, combine `d|B` and the class `v mod 2D` into one class modulo `2D d`. The estimate in §5 applies to this modulus in place of `2D`: it is prime to `Pq` and changes the inverse at each tag by a unit factor only. Use also each individual `d=l>Z` prime dividing `P_*`; if `l|2D` the exclusion is automatic. In this last use the modulus need not be small: the integer interval for the quotient j is read as a cyclic arc, with its exact real endpoints. Its length on the circle is still `Y/(2D d Pq)`; only an **upper** bound is needed there. Union over these `≤Z^10+O(λ)+U` tests retains the simultaneous discrepancy `O(exp(−.03J))` off an `o(1)` fraction in the dyadic pool, by the Markov and frequency estimates of §5. On each remaining q the number of roots with `d|B` is therefore
+
+    2^{J+1} (Y/(2D d Pq) + O(exp(−.03J))).
+
+Here each orientation vector contributes at most one integer since the interval is shorter than one turn; the count is of actual B. The total remainders after summing to the sieve level and over the extra primes are `o(2^J ρ/U³)`. Apply the same lower sieve and subtract the extra prime exclusions as above. This gives `≫ρ 2^J Y/(D Pq)` surviving B per retained q, compatible with the positive fraction passing (2). The dyad sum proves (3) on Ω′ and the previous deduction gives (5). ∎
 
 ## 6. The open part of the meet
 
