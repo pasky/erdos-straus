@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At a prescribed large prime p, most levels k just below the square root admit both Legendre signs on **every** reduced progression in k in a short initial block (§1). This works simultaneously for the actual opposite-sign rows of [z102 RECORD](../z102/RECORD.md) §1 with any choice of divisor, including the last large one, and any prescribed partial cancellation coprime to the reduced endpoint x (§2).
+Result: At a prescribed sufficiently large prime p, for fixed `0<ε<1/100` and `p^(10ε)≤K≤p^(1/2−10ε)`, except at `O_ε(K p^(−ε))` levels `K≤k≤2K`, every reduced class mod k has both Legendre signs mod p in its first `H=ceil(p^(1/4+ε)/√K)` positive terms (§1). At these good `k≡3 mod 4` and p in the six Mordell classes, this supplies primitive opposite-sign rows of [z102 RECORD](../z102/RECORD.md) §1 simultaneously for every `X=(p+k)/4=b E x` with `(b,x)=1`, **not** payment (§2).
 
-Extension: Above the square root there is a different proof for the actual starts, using their determinants (§3). But at every fixed power scale of k, almost all k admit **no** charge `n≤d` on **any** divisor `d≤k p^(−ε)` of the first denominator (§4). Here d is a *common divisor of the two p-free slots*, not the direct lift's coefficient or credit.
+Extension: Above the square root §3 treats only the actual starts and the range (6). In that range, payment occurs at most at `K p^(−ε+o(1))` levels by an elementary divisor bound (§4). The analytic estimate (9) excludes even **unpaid** charges `0<n≤d` at all but `O_ε(K p^(−δ))` levels in its bands when `d≤k p^(−ε)`. Here d is a *common divisor of the two p-free slots*, not the direct lift's coefficient or credit.
 
-Label: PROVED relative to Weil's complete quadratic-character sum bound, PNT, the divisor bound and Mertens; §4 separately relative to Erdős–Turán and van der Corput differencing and second-derivative test. Assessment for the gap to payment. No priority claim.
+Label: §§1–2 including (5) PROVED relative to the Burgess moment lemma (derived from Weil), elementary rational reconstruction, PNT, the divisor bound and Mertens; one-k comparison relative also to Burgess's interval bound. §3 PROVED relative to the same moment, Cauchy, the divisor bound and Mertens. §4 payment count PROVED by the divisor bound; (9) PROVED relative to Erdős–Turán and van der Corput differencing and second-derivative test. Assessment for the heuristic and gap to payment; illustrative finite controls only. No priority claim.
 
 Scope: Averages over levels at the **same p**, not an assertion about a preselected level. Rational residues after two integral slots in Type I orientation, not a population of debt-one lifts or an ES proof. No effective onset.
 
-Review: none
+Review: Cross-lab hostile Opus, both ACCEPT-WITH-FIXES. [A](../../data/z133/xreview/REVIEW_NONLOCAL_OPUS.md) `76c7e54ca` on `e8a64ac87`: §§1–2 line by line including (5), gap and screens; independent illustration at `p=1000000009`, 3794 class pairs and 11078 admissible rows. [B](../../data/z133/xreview/REVIEW_NONLOCAL_OPUSB.md) `e84f2e847` on `ecd953303`: extension diff, §§3–4 line by line, full replay of the three small controls and their collisions, one heuristic check of (9); §§1–2 only at edits. A F1–4 and B F-N1–5 addressed below. No separate audit of these edits, upstream proofs, priority, optimal W comparisons or effective constants.
 
 Triage: NULL (partial payment only)
 
@@ -21,7 +21,7 @@ STATUS delta: none
 | F1 odd squares | The character must be nonprincipal. Opposite signs on units fail outright for a square Jacobi denominator. No exclusion of scaled triples. |
 | F2 numerator eight | The analytic estimate does not see the numerator; the arithmetic test uses `4X=p+k`. We do not force that test, for 4 or 8. No assertion at `8/131,8/241`, nor for the even ★ slice. |
 | F3 composites | The proof needs the prime conductor p; no all-Type-II or restricted solution is inferred at 105, 4545 or other composites. |
-| F4 restricted | No asymptotic assertion is applied at 409, 2521 or 3361. None of ★, López or a one-field test is used as a necessary condition. The identities of §§2–3 were spot-checked at these primes (below). |
+| F4 restricted | The illustrative checks found Type I solutions at 409, 2521 and 3361, not universal ★, López or one-field hits. No asymptotic assertion is applied at these primes; 409 lies outside the six Mordell classes. |
 
 ## 1. One budget for bad starts
 
@@ -78,7 +78,7 @@ Consequently the remaining numerator in lowest terms is `z/(z,E)`; payment is ex
 
     W(ceil(p²/K)) ≫ p^(3/4−ε)/√K.                           (5)
 
-Indeed here `y=pX/k+O(H)` and `n=z≤2KH`; there is a good `k≡3 mod 4` by §1. No claim that a supplied row itself is a fresh maximum. At `K=p^(1/2−10ε)` this gives slope `≫p^(1/2+4ε)` at budget `ceil(p^(3/2+10ε))`, a different budget from the `p^(1/4−δ)` bound by budget p in z108 §3 and the terminal rows in z102 §7.
+Indeed here `y=pX/k+O(H)` and `n=z≤2KH`; there is a good `k≡3 mod 4` by §1. Using Burgess at one fixed k instead, a block of `ceil(p^(1/4+ε))` terms gives the baseline `≫p^(3/4−ε)/K` by the same argument (in the Möbius sum apply Burgess above length `p^(1/4+ε/2)` and bound shorter blocks trivially). Thus (5) gains `√K` over this calculation with `d=1`. W ranges over **all** d; (5) is only a lower bound, with no comparison against other strategies using `d>1`. No claim that a supplied row itself is a fresh maximum. At `K=p^(1/2−10ε)` this gives slope `≫p^(1/2+4ε)` at budget `ceil(p^(3/2+10ε))`, a different budget from the `p^(1/4−δ)` bound by budget p in z108 §3 and the terminal rows in z102 §7.
 
 ## 3. Crossing the square root by keeping the actual starts
 
@@ -86,7 +86,7 @@ Take `p^(1/2+10ε)≤K≤p^(1−10ε)`, same fixed p and ε as in §2, and now `
 
     b≤p^ε,   d≤p^(−8ε) min(K/√p, p^(3/4)/√K),   X=d x=b E x,   (b,x)=1.    (6)
 
-In particular `W(ceil(p²/K))≫p^(1−ε)/K` as in (5), using `d=1`. This gives the lower bound of order `Y p^(−1−ε)` at `Y=ceil(p²/K)`, useful compared to the budget-p baseline of z108 when Y is sufficiently above `p^(5/4)`. It says nothing about which rows are fresh. Unlike §1, (6) does **not** address all unit classes modulo k, just those supplied by the actual divisor choices. We do not interpolate either claim across the band between them.
+In particular `W(ceil(p²/K))≫p^(1−ε)/K` as in (5), using `d=1`. This gives a lower bound of order `Y p^(−1−ε)` at `Y=ceil(p²/K)`. The expression `p^(1−ε)/K` exceeds the `p^(1/4)` benchmark exactly for `K<p^(3/4−ε)` in this band. For larger K it does not improve the limiting exponent from z108 §3 at budget p, since W is nondecreasing. It says nothing about which rows are fresh. Unlike §1, (6) does **not** address all unit classes modulo k, just those supplied by the actual divisor choices. We do not interpolate either claim across the band between them.
 
 Prove (1) for the classes `r≡−p x/b` in (6), temporarily allowing `d≤p^(−7ε) min(K/√p, p^(3/4)/√K)` and dropping `(b,x)=1`. Write `r` for the representative in `(0,k)` and
 
@@ -104,25 +104,31 @@ For the m bound use `x≪p/D` and `b/p≪p/(DK)` by the size ranges. For `m≠0`
 
     (A k+p d′)(A k′−p d) = d d′(4A j−p²).
 
-The right side is nonzero and of polynomial height, so these parameters cost divisor-many choices. The number of parameter sets is `≪D²(p/(DK))(bK²/p)=bDK` since `K²>p` and only nonzero m are counted. The **zero** value of m could cost too much in this argument. Instead fix just j and `a=d′−d`, and use
+The right side is nonzero (`4Aj≠p²` since p is odd) and of polynomial height, so these parameters cost divisor-many choices. The number of parameter sets is `≪D²(p/(DK))(bK²/p)=bDK` since `K²>p` and only nonzero m are counted. The **zero** value of m could cost too much in this argument. Instead fix just j and `a=d′−d`, and use
 
     (4a x+p)(4a x′−p)=4a j−p².
 
-When `a≠0` this gives `p^o(1)` choices for x,x′, **not necessarily for d**. In fact j now holds for every possible common translation of d,d′. For fixed x one has `O(1+K/x)=O(1+KD/p)` choices of d since `k=4dx−p`. Thus this case costs `≪p^o(1) b D (K²/p)(1+KD/p)`. For `a=0`, `j=p(x′−x)` forces `x=x′` since `b K²/p=o(p)`; there are `≪K p^o(1)` diagonal pairs. This proves (7).
+Again `4aj≠p²` by parity. When `a≠0` this gives `p^o(1)` choices for x,x′, **not necessarily for d**. In fact j now holds for every possible common translation of d,d′. For fixed x one has `O(1+K/x)=O(1+KD/p)` choices of d since `k=4dx−p`. Thus this case costs `≪p^o(1) b D (K²/p)(1+KD/p)`. For `a=0`, `j=p(x′−x)` forces `x=x′` since `b K²/p=o(p)`; there are `≪K p^o(1)` diagonal pairs. This proves (7).
 
-For `s=ceil(2/ε)` and `c=ε²/100`, the complete moment calculation of §1 at each length `1≤J≤2H` bounds the number of field starts failing (1) by `≪p^(1/2+2sc)` since `H^s≥p^2`. Summing the lengths and using Cauchy with (7), the count of failing pairs `(k,d)` at fixed b and dyad is
+For `s=ceil(2/ε)` and `c=ε²/100`, the complete moment calculation of §1 at each length `1≤J≤2H` bounds the number of field starts failing (1) by `≪p^(1/2+2sc)` since `H^s≥p²` (already `H^s≥√p` suffices). Summing the lengths and using Cauchy with (7), the count of failing pairs `(k,d)` at fixed b and dyad is
 
     ≪ p^o(1) (p^(1/2+2sc+ε) b K² p^(−1/2−7ε))^(1/2).                (8)
 
-Summing over b and dyads costs `O_ε(K p^(−ε))` in total, since `2sc<ε/10`. In the primitive sieve of §2 the term `t|x` uses `x/t` in place of x and `dt` in place of d. For `t≤p^ε` the temporary extension covers it, and each larger t costs `O(1)` trivially since `H=ceil(p^ε)`. This proves the claimed supply.
+Since `∑_{b≤p^ε} b^(1/2)≪p^(3ε/2)`, summing over b and the logarithmically many dyads costs `≪K p^(−3ε/2+sc+o(1))≪_ε K p^(−ε)` in total, using `2sc<ε/10`. In the primitive sieve of §2 the term `t|x` uses `x/t` in place of x and `dt` in place of d. For `t≤p^ε` the temporary extension covers it, and each larger t costs `O(1)` trivially since `H=ceil(p^ε)`. This proves the claimed supply.
 
 ## 4. A simultaneous shortage before divisibility
 
-This result uses the reciprocal-arc method of [z132 SEAM](../z132/SEAM.md) §3, with no markers and a variable order of differencing. Keep p fixed. For every band `p^(10ε)≤K≤p^(1−10ε)`, there is `δ=δ(ε)>0` such that outside `O_ε(K p^(−δ))` levels `K≤k≤2K`, `k≡3 mod 4`, one has simultaneously
+**Payment alone (elementary, pointed out by review B).** Keep p fixed. For a Type I completion at `X=(p+k)/4`, `0<k<p`, let Y be the other p-free denominator. Taking `d=gcd(X,Y)` gives `X=dx,Y=dy` with coprime x,y, p-units, and `n=ky−px` positive, prime to `p x y` and dividing `p d x y` by the integral third slot. Thus `d=ne` for a positive integer e. Now
+
+    p²+4dn=k(4dy−p),      k | p²+4n²e.
+
+At **every** `1≤K≤p` the number of such levels `K≤k≤2K` with `d≤k p^(−ε)` is at most `∑_{ne≤2K p^(−ε)} τ(p²+4n²e) ≪ K p^(−ε+o(1))`. Even without `n|d`, the first identity bounds the number at any given d with `0<n≤d` by `d p^o(1)`. This already saves a power on summing through `d≤K^(1/2−η)` for fixed `η>0` and polynomial K in the bands below.
+
+**Size refinement.** It is the near-misses `n∤d`, particularly from the square-root scale of K up, that motivate the reciprocal-arc method of [z132 SEAM](../z132/SEAM.md) §3, with no markers and a variable order of differencing. For every band `p^(10ε)≤K≤p^(1−10ε)`, there is `δ=δ(ε)>0` such that outside `O_ε(K p^(−δ))` levels `K≤k≤2K`, `k≡3 mod 4`, one has simultaneously
 
     d | X,   d ≤ k p^(−ε),    x=X/d      ⇒      no integer y has 0<k y−p x≤d.      (9)
 
-In particular there is no Type I completion at X whose other p-free denominator Y has `gcd(X,Y)≤k p^(−ε)`. Indeed taking that gcd as d gives `X=dx,Y=dy` with coprime x,y, p-units, and `n=ky−px` positive, prime to `p x y` and dividing `p d x y` by the integral third slot. Thus `n|d`.
+Assessment: treating the fractional parts below as uniform suggests a count on the scale `K p^(−ε)` (sum the widths `d/k` over admissible pairs); this is not proved for the distinct exceptional levels. The δ from repeated differencing can be much smaller than ε.
 
 To prove (9), fix `d≤2K p^(−ε)` and let k vary in `−p mod 4d`. Put `N=K/d≫p^ε`. The fractional part of
 
@@ -130,6 +136,6 @@ To prove (9), fix `d≤2K p^(−ε)` and let k vary in `−p mod 4d`. Put `N=K/d
 
 would have to lie within `d/K` of an integer. In progression units, at frequency `1≤h≤p^ε`, put `F=h p²/(4d K)` and `r=ceil(log F/log N+1/2)`. We have `2≤r≪1/ε` since `F/N=p² h/(4K²)` and `F≤p^(2+ε)`. The r-th derivative of `h f` has constant sign and magnitude comparable, with constants depending on ε, to `F N^(−r)`, between `N^(−3/2)` and `N^(−1/2)`. After `r−2` successive differences with shifts in `[1,N^(1/(8r))]` its second derivative is between a constant times `N^(−3/2)` and a constant times `N^(−3/8)`, by integrating the r-th derivative. The second-derivative test on the remaining interval gives `≪_ε N^(1−3/16)` for the differenced sum. Van der Corput differencing back (normalized squared bound at each step costs `O_ε(N^(−1/(8r)))` plus a constant times the maximum next normalized bound) yields `O_ε(N^(1−δ₀))` at every tested frequency, for some `δ₀(ε)>0`. By Erdős–Turán the count is `≪_ε N(p^(−ε)+N^(−δ₀) log p)`. Sum over d using `∑ N≪K log p` and reduce δ. This counts all candidate pairs, without assuming that one d is typical of those dividing X. ∎
 
-**Small controls (single-engine arithmetic check, not an asymptotic test).** At `p=409,2521,3361` loop over `3≤k<p`, `k≡3 mod 4`, `d|X`, `b|d`, set `x=X/d`, `E=d/b`, and take the first five z in (3)'s progression, discarding `z≥p`. With `(b,x)=(x,z)=1` and `χ(Ez)=−1`, the numbers of parameter rows satisfying `z|E` were 12, 14, 20 respectively (b can duplicate a payment). I checked (4) and its numerator by rational subtraction on all retained rows. Grouping by b and the field start `r/k` **before** the coprimality/sign cuts gives both `m=0` and `m≠0` between distinct entries at each prime; both determinant factorizations in §3 checked by substitution where applicable. These checks do not estimate the number of good k.
+**Small controls (illustrative, not an asymptotic test).** See [review B, §4 and appendix `r.py`](../../data/z133/xreview/REVIEW_NONLOCAL_OPUSB.md) for the exact independent replay script. At `p=409,2521,3361` (409 outside the six Mordell classes), loop over `3≤k<p`, `k≡3 mod 4`, `d|X`, `b|d`, set `x=X/d`, `E=d/b`, and take the first five z in (3)'s progression, discarding `z≥p`. With `(b,x)=(x,z)=1` and `χ(Ez)=−1`, the numbers of parameter rows satisfying `z|E` were 12, 14, 20 respectively, giving 9, 6, 13 distinct paid `(X,Y)` pairs in B's replay (b can duplicate a payment). These are Type I solutions. I checked (4) and its numerator by rational subtraction on all retained rows. Grouping by b and the field start `r/k` **before** the coprimality/sign cuts gives both `m=0` and `m≠0` between distinct entries at each prime; both determinant factorizations in §3 checked by substitution where applicable. These checks do not estimate the number of good k.
 
-**Gap (Assessment).** At these bands, including near squares, the good levels of §3 nearly always fail even the size requirement for a payment in the exhibited range of d. In §2 one can choose d much larger, but (3) fixes only a class and sign of a *new* integer z; it does not show that z occurs among the divisors of E. Even at `b=1,x=X` every supplied row necessarily misses, since `E=1` and `χ(z)=−1`. More generally each choice has at most `τ(E)=p^o(1)` compatible z against the power-size supply above under the same counting measure. No prime is pooled between shifts, no bounded menu or signed reflection is used, and one cannot infer occurrence by averaging over k, by subgroup generation, or by the size of the supply. The unproved step would have to select the exact divisor on one of these fibres (FRONTIER §§3–4, B2/B3), or change the fibre.
+**Gap (Assessment).** The whole d-range of §3 lies inside the elementary exclusion range of §4, including near squares: all but at most `K p^(−ε+o(1))` of the levels have **no** payment there. Even the size test fails outside the possibly larger exceptional set of (9). In §2 one can choose d much larger, but (3) fixes only a class and sign of a *new* integer z; it does not show that z occurs among the divisors of E. Even at `b=1,x=X` every supplied row necessarily misses, since `E=1` and `χ(z)=−1`. More generally each choice has at most `τ(E)=p^o(1)` compatible z against the power-size supply above under the same counting measure. No prime is pooled between shifts, no bounded menu or signed reflection is used, and this note gives no way to infer occurrence by averaging over k, by subgroup generation, or by the size of the supply. The unproved step would have to select the exact divisor on one of these fibres (FRONTIER §§3–4, B2/B3), or change the fibre.
