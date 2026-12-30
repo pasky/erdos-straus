@@ -10,9 +10,11 @@ Scope: A new population, not KIT §1's concentrated alternative, and larger than
 
 Result/Label (§§7–8): PROVED, elementary (period interpretation via Elsholtz–Tao and [WILD_ES](../z78/WILD_ES.md) §6). Even near-full credit at a level dividing N times a small modifier is sparse over p, uniformly for the rich arrivals of §1. Separately, when a long bank product supplies the entire odd part of the indicated seven-chart periods, the available class collapses to the standard one. Neither excludes exits at other levels or periods.
 
+Result/Label (§§9–12, separate): CONDITIONAL on the §0 analytic inputs above and, for the application, the actual KIT §1 bank and [HOP](HOP.md) §§1–2 at `8b49e6278`. For each such bank, **every reduced progression of polylogarithmic modulus** has polylogarithmic receivers on which the bank covers the entire group by one-use products. Hence an exhibited HOP debt can be credited in full in a transfer to the KIT minimum b. Neither HOP lift must minimize. For moduli with no prime factor `≤(log log p)^100`, in particular at HOP's receiver, only **Dirichlet** GRH is needed given the bank, with the upper and lower linear sieves. Uses the prime-fibre idea of [DIRECT](DIRECT.md) §2 at `fd1fde549`, with a common pool of small letters and a sieve variant; sibling links resolve on integration. Not a result on the multiplicity of DIRECT §5's earlier locked population.
+
 Review: none.
 
-Triage: NULL (pointwise partial payment); §§7–8 BARRIER-SCOPED.
+Triage: NULL (pointwise partial payment and exhibited bridge); §§7–8 BARRIER-SCOPED.
 
 STATUS delta: none.
 
@@ -245,3 +247,105 @@ For the remaining rows the period must be `4M`.
 * **I2.** `M=u c f`, `f=a+j u c`, `f|a u−c`. Here and in I3 and II3 below the analogous j cannot be zero since the last factor is `3 mod 4`, and `j<0` would give `M<a²`. Thus `j≥1`, `f>c`, and `t f=a u−c` with `t≥1` (c odd). Then `t j c<a` and `u(a−t j c)=a t+c`. Consequently `u c≤2a²`, `f≤a+a·2a²`, too small.
 * **I3.** `M=c d f`, `f=a+j c d`, `j≥1`, `e f=a²+4c²d`. Set `t=j e−4c`; then `t f=a² j−4a c`. At zero, `4c=a j` would make `a/4>1` divide f. For `t>0`, `c d<a²`, `t<a²/(cd)`, `j≤4c+t≤5a²` and `M≤6a^6`. For `t<0`, `|t| j d<4a` and `c(4a−|t| j d)=a²j+|t|a`. Since `f` is odd we have `4|e`, hence `4|t`. Thus `j d<a` and `4a−|t|j d≥4`. Consequently `cd≤(a³+4a²)/4≤a³/2`, `f≤a+a⁴/2≤a⁴`, `M<a^9`.
 * **II3.** `M=u d e`, `e=a+j u d`, `j≥1`, `e|a−4u²d`. Equality `a=4u²d` would force `ud|e` and hence `ud=1`, impossible. Thus `t e=4u²d−a>0`, and `v=4u−jt` satisfies `v e=a(j+4u)`, `v>0`, `j<4u`. Hence `v j d<8a` and `(v j d−4a)u=a(j−v)`. The coefficient cannot vanish: then `j=v` and `j²d=4a`, impossible by oddness of j,d. Thus `ud≤16a²`, `e≤129a³`, `M≤2064a^5<a^9` for `a≥8`. ∎
+
+## 9. A separate bridge: all polylogarithmic receiver progressions
+
+Notation resets. Let `L=log p`, `t=log L`, `w=log t`, `X=L^1000` and p hard as in §1. Fix any constant `C≥1` and take **one** bank as in [z132 KIT](../z132/KIT.md) §1 at X, i.e. `g∈{1,2}`, common odd `P=X^o(1)`, `X<b<2X` and a set 𝒜 of n distinct primes satisfying
+
+    X^.9<q<64X,     Pq|b²+4pg,     Pq≡−1 mod 4g.
+
+We need `n≥exp(w^1.15)`, `n=exp(o(t))`, both satisfied by KIT §1. This is the banks hypothesis, not a conclusion that KIT's diffuse alternative cannot occur. Here and below p is sufficiently large, also in terms of C.
+
+**Theorem.** For **every** `k≤L^C` and reduced class `a mod k`, there are `≫L^3000/t` distinct squarefree integers c with
+
+    L^3000<c≤L^{50000(C+3000)},    c≡a mod k,    (c,2gP∏_{q∈𝒜}q)=1,
+
+such that the divisors
+
+    m=P∏_{q∈S} q,       S⊆𝒜,    |S| odd                              (10)
+
+cover **all** units modulo c. This statement can be used after choosing the bank, k and a; the working c can depend on all three. No bound `c<k` or `c∼X²`. The construction permits avoiding any one additional integer `≤L^C` if fixed before the choice of c (§11). When every prime divisor of k exceeds `t^100`, the assertion needs only Dirichlet GRH given the bank, not the general Hecke input. HOP's k has this roughness by its fixed positive power lower bound on prime divisors.
+
+**Application at the same p.** In [HOP](HOP.md) §1 (at `8b49e6278`), choose a receiver level k there and a small gcd `d₀` from the sign bank there, with `v=1`, Type II. This gives a unit root `a²≡−1/d₀ mod k` and `d₀|x=(p+k)/4`. Choose C large enough for k. By the theorem choose c in this class. Thus the HOP lift `G=x/d₀, u=d₀c` has exact gcd `d₀`, credit x and debt c. It pays the entire opening HOP debt `H_old∼p/(4P_HOP)` by `x=P_HOP H_old`. The displayed opening and this debt decrease strictly, and even the opening minimum exceeds c by HOP's guard. Neither selected HOP lift is required to minimize. The other type, alternate small-coefficient reading or further coprime unit prescriptions can be used whenever HOP's hypotheses hold, by enlarging C, CRT and avoiding v.
+
+Choose (10) with `m≡−1 mod c`, **one subset** for the full receiver. As in [DIRECT](DIRECT.md) §1, `m|b²+4pg`, `m≡−1 mod 4g` by the common q class, and `log m=O(n log X+log P)=o(L)`. With `H=(m+1)/4`, `c|H` and `g|H`. Then
+
+    k′=(p+4H² b²/g)/m,    x′=(p+k′)/4,    G′=g,   u′=(H/g)b
+
+is a direct Type II lift, as `4H≡1 mod m`, `m>1` and `m,H,b=p^o(1)`. It has `x′=H I`, `m I=p+(H/g)b²`, `(I,b)=1`, exact credit H and debt b, which is the unrestricted minimum by CHARGE §3 (`k′=p^{1−o(1)}` and the other sizes in its inequalities are subpower). Thus there is an exhibited chain
+
+    (1,H_old) → (x,c) → (H,b),         H_old>c>b,      H_old|x,   c|H.
+
+There is no denominator-retention requirement. In particular **not** a proof of two strict drops among minima: an alternative lift at k can have much smaller debt. Nor is c paid down to one: b is still a KIT debt. If one also wants a polylogarithmic shift price at the intermediate HOP level, use the displayed small-gcd choice: `(1+d₀c²)/k` is polylogarithmic. No assertion about a lift price at the same scale.
+
+## 10. Pools without near characters
+
+Call a nonprincipal character χ modulo D near if for some `ε∈{1,−1}`,
+
+    n⁻¹∑_{q∈𝒜} (1−ε Re χ(q)) ≤ t^−1000.                              (11)
+
+We only test D coprime to all bank primes. Take `1≤N≤2t^7` independent draws of uniform primes y from `(U,2U]`, `U=t^10000`. With probability `1−o(1)` they are distinct and their product D has **no** near character. The same holds for draws uniform on the **sifted primes** in this dyad,
+
+    y≡3 mod 4,    (y−1)/2 free of primes ≤J₀=⌊t^100⌋,                 (S)
+
+and for this version Dirichlet GRH suffices. All estimates are uniform for the given ranges and banks. The proof uses DIRECT §2's prime-fibre collision test and, only in the unsifted case, the Kummer estimates as in KIT §7.2.
+
+**Proof.** The sifted pool has size `≍U/((log U)log t)`. More generally, if θ is any nonprincipal character of modulus `k≤L^C` with every prime divisor `>J₀`, then for any unit complex η the sum over the pool of `1−Re(η θ(y))` has the same order of magnitude with uniform constants. Indeed this nonnegative weight or weight 1 on primes `3 mod 4` has count in `y≡1 mod d`, odd squarefree d supported on primes `≤J₀`, equal to
+
+    (Li(2U)−Li(U))/(2φ(d)) + O_C(√U (log(kdU))³),
+
+by Dirichlet GRH (every twist of θ by a character modulo `4d` remains nonprincipal). The upper and lower linear sieves apply at level `t^1000` with `log(t^1000)/log J₀≥10`, densities `1/(l−1)` at odd primes l, product `≍1/log t` and dimension-one bound by Mertens. The summed errors are negligible. Repeats thus cost `O(N² (log U)(log t)/U)`. Whenever there is a near character, choose one and its sign before sampling `h=⌈t^12⌉` distinct bank primes `q₁,…,q_h` uniformly without replacement. With probability `1−o(1)` it satisfies
+
+    |χ(q_i)−ε| ≤ t^−300     for every i,                              (12)
+
+by (11), the squared-distance identity and a union bound `2h t^−400=o(1)`. Indeed any fixed power of t is eventually `o(n)`. It suffices to show probability `o(1)` over D of **any** such character for each fixed sample.
+
+First suppose some local order exceeds `J₀`. Freeze all coordinates except this prime y, writing the frozen product as d. Take a largest fibre modulo d of the integer products of **even** subsets of the h sampled primes. Its size F is at least `2^(h−1)/d>U²` since `log d=O(t^8)`. These products are distinct as integers. For a character satisfying (12) the evaluations of its y-component on this fibre lie in a chordal ball of radius `h t^−300=o(1/J₀)` around one phase, since the d-component is constant. An order `j>J₀` character modulo y takes at most `O(1+j/J₀)` values there, with `(y−1)/j` residues per value. Thus only `O(U/J₀)` residues occur. This costs `≫F² J₀/U` ordered collisions off the diagonal by Cauchy. Every nonzero difference between fibre members has log absolute value `O(h log X)=O(t^13)`, hence has `O(t^13)` possible y divisors. Dividing by the number of allowed primes bounds the conditional probability by `O(t^13 (log U)(log t)/J₀)`. Even summing over N coordinates this is `o(1)`. We used the fibre to remove **all other** local components with no choice count on them.
+
+For orders `≤J₀` consider the nonnegative weight
+
+    F_ε(χ)=∏_{i=1}^h (1+ε Re χ(q_i))/2.
+
+It is `>1/2` on (12). Expand as a sum of coefficients times `χ(B_e)` with `B_e=∏ q_i^{e_i}`, `e_i∈{−1,0,1}`, constant coefficient `2^−h` and sum of absolute coefficients 1. For each nonzero e,
+
+    | E_y ∑_{θ mod y, 2≤ord θ≤J₀} θ(B_e) | ≤ t^−4000.               (13)
+
+Indeed, for each order a the KIT §7.2 estimate applies without a progression twist: `a<min q_i`, so a prime with nonzero exponent gives valuation ±1 in `ℚ(ζ_a)` and the Kummer character has order a. The log radicand after reduction is `O(a t^13)`; the relative discriminant norm has log `O(a³ t^13)`. The explicit formula as in §5.2 with principal twist, and removing powers and higher degrees, cost `O(√U a⁶ t^30)` per order. The primes dividing the radicand are outside the dyad; if needed the ramified factors cost at most `O(a(h+log(2a))log(2U))` in log weights. Thus after partial summation, summing over orders and dividing by the prime count, the bound is `≪U^−.5 t^740`, sufficient. The trivial constant-frequency bound for the expectation is `J₀²`.
+
+Here (13) is for the **unsifted** uniform law. For the sifted case, on distinct primes every nonprincipal local order `≤J₀` must equal 2. Bound the total expectation over **all** the primes first, counting just order 2, then restrict and divide by the relative probability of the sieve. For order 2 the sum in (13) is the Legendre symbol `(B_e/y)` of a positive rational nonsquare. Thus ordinary reciprocity and Dirichlet GRH suffice for the same bound: the conductor has log `O(t^13)` after taking the squarefree kernel, and all sampled primes are outside the y-dyad.
+
+In detail, for any fixed nonempty support of size j, use only its j coordinates, summing the expected nonnegative weight over the local characters there. Drop distinctness and the sieve **before** expanding, taking separate local evaluations even on repeated coordinates. The cost of the sieve restriction after normalization is at most `(C₀ log t)^j` by the pool count, for an absolute constant `C₀`; other coordinates cost 1. Independence and (13) bound the sum over all such supports for either sign by
+
+    2^−h (1+C₀ J₀² log t)^N + (1+C₀ t^−4000 log t)^N−1 = o(1).
+
+Together with the high-order bound and the probability of (12) this proves the pool assertion. ∎
+
+## 11. Paying for the progression by a common pool of letters
+
+Fix k. Let `m₁=⌈4(C+3000)t/w⌉`, `d=⌈t³⌉`. Choose `m₁` blocks of d independent primes each from `U=t^10000`, and write R for their joint product. Use (S) when all prime factors of k exceed `J₀`, and the unsifted law otherwise. For large t the number of draws is at most `2t^7`. Thus R is squarefree without a near character by §10 with probability `1−o(1)`, and we can demand `(R,2gP)=1`, also avoiding any prescribed integer `≤L^C`. The avoidance costs `o(1)` since only `O_C(t)` prime factors are forbidden.
+
+We claim that with probability `1−o(1)`, when R is squarefree, products selecting **one prime per block** cover all units modulo k with at least
+
+    d^{m₁}/(2φ(k))                                                  (14)
+
+choices for each unit. For a character χ modulo k extended by zero, write `μ_χ` for its mean over the drawing pool. Its expected square modulus of a block average is `≤1/d+|μ_χ|²`. For `|μ_χ|≤1/t` the expected absolute product of block averages is at most `(2/t)^{m₁}` by independence and Cauchy; the sum over `≤L^C` such characters is `o(1)`. Under the unsifted law all nonprincipal characters satisfy this bound by Dirichlet GRH, giving `|μ_χ|≪(log U)(log(kU))²/√U=o(t^−3)`.
+
+Under (S) all nonprincipal characters have `|μ_χ|≤1−δ` for some absolute `δ>0`, by §10 with the phase chosen to make the mean nonnegative real. At most `O(t² log t)` have `|μ_χ|>1/t`. Indeed take the inner product normalized over **all** primes of the dyad. Distinct characters modulo k have mutual inner products `O(t^−4000)` in absolute value by the unsifted GRH bound on their quotient. If there are m such large means, the sum of squared inner products of those characters with the indicator of (S) is at least `mρ²/t²`, where `ρ≫1/log t` is its relative size. By the Gram matrix row bound this sum is at most `ρ(1+O(m t^−4000))`, proving the count. The sum of the expected absolute products for these nonprincipal characters is then `O(t² log t (1−δ/2)^{m₁})=o(1)`.
+
+Thus off negligible probability the **sum** of absolute products for all nonprincipal characters is `<1/4`. On distinct primes the principal product is `≥1−O_C(t/d)>3/4`, since only `O_C(t)` primes divide k. Orthogonality gives (14), even when k shares primes with R. Fix such a successful R also passing §10 and the avoidance tests. Its log is `O_C(t^5)`.
+
+For uniform odd subsets of 𝒜 the Fourier coefficient of (10) on a character χ modulo R, up to `χ(P)`, is
+
+    ∏_{q∈𝒜} ((1+χ(q))/2) − ∏_{q∈𝒜} ((1−χ(q))/2).
+
+By `|(1±z)/2|≤exp(−(1∓Re z)/4)` on the unit circle and the absence of (11), the sum of the absolute nonprincipal coefficients is at most `2R exp(−n t^−1000/4)=o(1)`. Thus **every unit modulo R** occurs, so the same holds simultaneously at every divisor c of R. In particular a single m with `m≡−1 mod R` works for all the c constructed here. For (14) these divisors are distinct by unique factorization, and
+
+    L^3000 < U^{m₁} < c ≤(2U)^{m₁} ≤ L^{50000(C+3000)}.
+
+The number in (14) exceeds `L^3000/t` for large p. This proves §9. ∎
+
+## 12. Scope of the bridge
+
+Directly deleting the exceptional set in DIRECT §1 from a class modulo k would cost the full k in density, and k can be much larger than the saving there. Here we pay instead for a **common** set of small primes with no near character and use different divisors of it for each requested class. The output (10) never uses a letter twice.
+
+The theorem supplies neither a density of distinct locked earlier debts in DIRECT §5 nor a good (10) for a prescribed earlier debt. In the HOP application the intermediate level can precede the choice of c, and any positive integer in a reduced class suffices for that lift. In DIRECT §5 one must instead have `P₀q′|c²+4pg′` with `P₀q′>16c`; (14) gives no representative of such small height relative to its modulus. The large class modulus and the height are tied again. These distinctions apply also near squares. The bank may be absent, and the AP statement alone is insensitive to the numerator and to squares. The HOP and KIT uses require the negative split primes and the coefficient 4 as in §0, and do not supply a restricted ES hit at any of the control inputs.
