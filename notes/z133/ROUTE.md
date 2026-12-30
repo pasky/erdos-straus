@@ -8,6 +8,12 @@ Label: §1 PROVED elementary rel. [CHARGE](../z129/CHARGE.md) §3 and [MICRO](..
 
 Scope: In §2 both minima unrestricted **at their own levels**. The second lift is not paid. No prescription of an arbitrary integer H, of either level, or of a measured size decrease over all levels. In §3 the excluded payments include in particular the §1 test and its `4b` version on CHARGE §4, not on all [CUT](../z132/CUT.md) starts. The negative theorem allows a power-sparse set of prime exceptions. No ES conclusion.
 
+Result: A dual lock turns a **single** FREESLOT divisor with `b²/(4g)<n≤p^.12` into an exact transfer from a minimum b, even if both factors of N are prime (§4). At fixed p in any one progression the b lacking many independent prime-label launches have relative count `≪(log X)^−70`, `X<b≤2X`, `X≥(log p)^1000` in §5's ranges. This does not control sparse payers there. Varying p instead, off (9) every paid Type II credit can receive any of its divisors `1<b≤2p^.06` from an unrestricted minimum with neither old integral slot kept (§6).
+
+Label: §4 PROVED elementary, adapting [HINGE](../z132/HINGE.md) §2 and using [FREESLOT](FREESLOT.md) §1 at `aa71c0fd3`. §5 PROVED rel. Dirichlet GRH as in §2, Mertens, reciprocity, CRT and [CHARGE](../z129/CHARGE.md) §3 (compatibility paragraph also rel. [CUT](../z132/CUT.md) §2 (5) with the inputs there). §6 PROVED rel. Bombieri–Vinogradov, Mertens, divisor moments, CRT and the CHARGE lock, not GRH, using [SCARCITY](../z128/SCARCITY.md) §1's cited [EXTREME](../z80/EXTREME.md) moment for its additional Type I coverage. No effective onset.
+
+Scope: §§4–6 supply launches but **not** the paid receiver at fixed p. Even where all receivers are handled, eligibility is by numerical divisibility of a credit, not a prescribed predecessor, a minimum over levels or iteration to payment. The lifts can be chosen after the receiver. Section 6 is an almost-all incidence theorem, not better ES coverage.
+
 Review: none yet.
 
 Triage: BARRIER-SCOPED (routing whole debts from smooth labels); partial transfer otherwise NULL.
@@ -17,11 +23,11 @@ STATUS delta: none.
 |Screen|Where|
 |---|---|
 |F1 odd squares|No split launch prime `t≡3 mod 4` for `−p` at an odd unit square.|
-|F2 numerator eight|The label `4H−1`, the square 4 and the divisibilities below do not require even denominators or give numerator-eight answers at 131,241.|
+|F2 numerator eight|No numerator-eight supply at 131,241: (4) would even pay `64g/p` and is a hypothesis; the launches alone do not pay.|
 |F3 composites|Prime p enters the sign, coprimality and reverse count. No assertion at 4545.|
 |F4 restricted|Not a construction of ★, López or II₁; no such prediction at 409,2521,3361.|
 
-Section 2 holds p fixed, also near squares. Section 3 varies p **only to test universality of a method**. The new step there is to price a moving incoming congruence simultaneously with divisibility at a different paid x, rather than a fixed alphabet inside x as in [SCARCITY](../z128/SCARCITY.md) §§1–2. No lower bound at the tied divisor is proved.
+Sections 1–2 and 4–5 hold p fixed, also near squares. Section 3 varies p **only to test universality of a method**, and §6 to match actual receivers on a distribution family. The new step there is to price a moving incoming congruence simultaneously with divisibility at a different paid x, rather than a fixed alphabet inside x as in [SCARCITY](../z128/SCARCITY.md) §§1–2. No lower bound at the tied divisor is proved.
 
 ## 1. Two possible charges on the same integer
 
@@ -120,3 +126,109 @@ Fix m. We show a cost `P^(1+o(1))/m` for c. Since `p>m` and m is odd we have `(c
   Sum over the c-factors as before. To sum the gcd, put `a=G u t≍P/W`. Each a costs at most `P^o(1)` triples. For `d|m` dividing `4a−ε>0` we have `d≪P/W`, so there are `O(P/(Wd))` such a by the single progression modulo d, including rounding. Thus the gcd sum is again `≤P^o(1) P/W`.
 
 This proves the asserted per-m cost and (3) finishes the proof. It used the whole integer divisibility `m|4p+c²`, not just split signs. ∎
+
+## 4. A single unsmooth divisor can suffice on the dual side
+
+Here and below the **original b** is credited. Use [FREESLOT](FREESLOT.md) §§1–2 (pin `aa71c0fd3`) with `g=1` or 2, `16g|b`, `b≤2p^.06`, writing
+
+    B=b²/(4g),      N=p+B,         n|N,      n≡−1 mod 4b.             (4)
+
+Take the corresponding §1 payment `k=N/n`, with `x=b V′`, `h′=(n+1)/(4b)`, other denominators `pb h′,p·16g V′ h′`. We impose no inequality on n unless indicated. Its existence is the hypothesis, not a result of the construction. Given n, either of these **alternative** conditions gives a strict transfer from an unrestricted minimum b at another level with neither old integral slot kept:
+
+* A divisor `s|N`, `s≡−1 mod 4g`, `s≤p^.07`, `s≠n`. This is FREESLOT (2) with `m=s`; the extra constant 2 on b is within its `.061` bound for large p.
+* A divisor `s|N`, `s≡−1 mod 4g`, `B<s≤p^.12`, `s≠k`. The **complementary** label `m=N/s` now serves, although `m≥p^.88` is far beyond that lock's range. In particular any (4) with `B<n≤p^.12` works just by taking `s=n`, **even if n and k are both prime**. Also, a single s in the overlap `B<s≤p^.07` works before deciding which n to use, as it cannot equal both k and n.
+
+**Proof of the second assertion.** We have `m≡−1 mod 4g` by `p≡1 mod 8`. Take
+
+    G=g,      v=s+B,       d=(m+1)/(4g),     x₀=g d v,
+    k₀=4x₀−p=v+d b²,      u₀=d b.
+
+Indeed `p=(4gv−b²)d−v` and `k₀=4x₀−p` since `4gv−b²=4gs`. This is direct: `k₀=s+2B+mB<p=ms−B` because `m(s−B)≥m>s+3B`. Also `(v,gb)=1`, `(v,d)=1` by primality of p, and `p b²≡−4g v² mod k₀`. This is a II lift, debt b, credit `gd`, second denominator `p(m+1)/4`. Its third denominator `pgv/b²` is nonintegral. The paid second denominator is different since `m≠n`; the other paid p-slot divided by p is at least `4g p/b`, whereas `(m+1)/4≤(N/B+1)/4<4g p/b`. The old x₀ cannot occur by minimality below and the split criterion of [CHARGE](../z129/CHARGE.md) §3: a completion at this x₀ would give debt one. The first assertion has the same slot check, with `m=s≤p^.07`.
+
+For the minimum, adapt [HINGE](../z132/HINGE.md) §2, keeping v and b separate in its estimates. Write `Y=b²`, `C=x₀/k₀≤g v/Y`, `k₀≥pY/(4g v)`. At a competitor of debt `z≤b`, write `x₀=F a V, u=a z`. The tests give
+
+    I: k₀ | Y V−4g v² a z²,          II: k₀ | V+a z².
+
+Equality to zero in I would imply `v²|V` and hence `v|d`, impossible. Thus either `V≥k₀/(2Y)` or `a≥k₀/(8g v² b²)`. In the first case `F a²≤4 C² Y²`; the original lift excludes I by size and in II gives `k₀|Y F a² z²−g v²`, forcing `Y|g`, impossible. In the second case `F V²≤64 g⁴ v⁶`. Multiply by FV and use `x₀Y≡−g v² mod k₀`, obtaining
+
+    I: k₀ | Y² F V²+4g²v⁴ z²,         II: k₀ | Y F V²−g v² z².
+
+Again size forces equality, hence II and `Y|g z²`; squarefreeness gives `b|z`. Indeed all the tested small dividends are `O(v⁶ b⁴)=o(k₀)` since `v≤2p^.12`, `b≤2p^.06` and `v⁷ b²≪p^.96`. This proves the lock. ∎
+
+The threshold `s>B` is real for this particular dual lift: `s≤B` makes `k₀>p`. Neither bullet asserts the required divisor at every p. In the second bullet the primary level is large and the complementary label **also** large; a search restricted to small complementary labels at b would miss this preparation.
+
+## 5. Nearly all candidate b are available at a prescribed prime
+
+An alternative leaves the integer N. It supplies **unsmooth prime** labels without even a supplied divisor, but only off a quantified loss in the space of debts. We vary the squarefree coefficient and the quotient together; limiting these to one fixed choice would give only bounded expected multiplicity in the prime band used here.
+
+**Theorem.** Fix p as above and put `L=log p`. Let `L^1000≤X≤p^.06`, `l=log X`. Take **any** one residue class modulo `A≤X^.1`. Except at
+
+    O((X/A) l^−70)                                                    (5)
+
+integers b of this class in `(X,2X]`, there are `≫l^(2/3)/(log l)^(1/3)` different prime complementary labels q giving an unpaid II lift of **unrestricted minimum debt b**. The lifts depend only on p,b (choices need not be unique). Hence **any** direct lift of smaller debt with credit divisible by such a b receives a strict whole-debt transfer. When it is paid, neither integral slot need be kept. In particular this works for the independently specified class (4) off (5), even when neither §4 hypothesis has been checked. The prehistory of an earlier arrival at b need not be kept.
+
+For the sizes below, q is prime in `(Q,Q²]` where
+
+    Q=max(L⁵, exp(K (l log l)^(1/3))),      T=l^100,                  (6)
+
+for a sufficiently large absolute constant K; in particular `Q≤X^.005` eventually. The launches are not required to have **credit** larger than b: here it is smaller.
+
+### 5.1. Exact transfer
+
+Take odd squarefree G and odd h, `1≤G,h≤Q^.03`, with
+
+    q≡−1 mod 4G h,       q|b²+4Gp h²,        (b,h)=1.                 (7)
+
+Write `d=(q+1)/(4G h)`, `u=d b`, `k₀=(p+4G u²)/q`. Then `k₀` is integral, `0<k₀<p`, `k₀≡3 mod 4`. Indeed multiply by `4G h²` and use `4G d h≡1 mod q`. At `x₀=(p+k₀)/4=Gd V`,
+
+    V=k₀ h−d b²,      qV=p h+d b²,      (V,b)=1.
+
+Thus the credit is `Gd` and the debt b. For CHARGE §3 (2), `R≤Q⁴ b²`, `x₀/k₀≤Q²`, `W=b`, so the left sides are `O(Q¹² b⁸)=o(k₀)`. The denominator triple is `x₀,p(q+1)/4,pG V h/b²`, the last nonintegral by squarefreeness and coprimality. At a paid receiver x₀ cannot occur by the lock; selecting a q avoiding the at most three second-slot coincidences proves the slot claim. There is no requirement that q divide N. The same lock and slot check hold below in §6 with `b≤2p^.06, Q=p^o(1)`.
+
+### 5.2. Counting the available classes
+
+Keep only h free of primes `≤T`, with `(h,A)=1`. At each prime `Q<q≤Q²` not dividing A form the pairs `G,h` as above with `4G h|q+1`. Let `R_q` count the residues of b modulo q satisfying the middle condition of (7) for some pair. For each pair, `(G/q)=1` by reciprocity from `q≡−1 mod 4G`. Thus when `(-p/q)=1` there are two classes per pair; otherwise none. All the classes are distinct since the products `G h²≤Q^.09` are different for different pairs. Ignore `(b,h)=1` for the moment. With `μ=∑ R_q/q` we obtain
+
+    μ ≫ (log Q)²/log l,          R_q≤2Q^.06.                          (8)
+
+Indeed for fixed G,h the sum of `1/q` on the indicated split progression **before** deleting prime factors of A is `≫1/φ(4G h)`. By GRH the log-weighted sum through `y∈[Q,Q²]` has main term `y/(2φ(4G h))` and error `O(√y L²)`, projecting onto the progression and using ramification at p. The relative error is `O(Q^(−.44) L²)=o(1)`; use dyadic intervals or partial summation. Deleting primes of A from the whole sum costs `O(l Q^−.94)`. The odd squarefree G contribute `≫log Q` harmonically, by the elementary squarefree count. For h the harmonic sum is `≫log Q/log T`. To see this take the full reciprocal Euler product over `T<r≤Q^η` prime with `r∤A`, for a sufficiently small fixed η. Its size is `≍log Q/log T` by Mertens since `∑_{r|A,r>T}1/r≪l/T`. In the normalized product measure the expected log of the integer is `∑ log r/(r−1)≤2η log Q` eventually, so at least half the mass has `h≤Q^.03` by Markov. This proves (8).
+
+### 5.3. The loss is on the same measure
+
+Count b uniformly in the chosen progression interval, of length in integers `Y≍X/A`. Let S be the sum of the residue indicators over q. For even r, compare `E(S−μ)^r` with the same moment of independent Bernoulli variables of means `R_q/q`. In any nonconstant term, each tuple of indicators has average equal to the independent one up to at most `∏ R_q /Y` over distinct q present, by CRT and interval rounding (repetitions collapse before counting). Hence the error in the whole comparison is at most
+
+    (μ+∑ R_q)^r/Y ≤ (4Q^2.06)^r/Y.
+
+For the independent centered sum Z and `|t|≤1`, `E exp(t Z)≤exp(μ t²)` by `exp(t)−1−t≤t²`. Applying this at `±√(r/μ)` and bounding the even coefficient by the hyperbolic cosine gives `E Z^r≤r! exp(r)(μ/r)^(r/2)` for `r≤μ`.
+
+Take the largest even `r≤.40 l/log Q`, so `r≥80` eventually. The comparison error is `O(X^−.06)` since `.40·2.06<.9`, and `r/μ≤.40 log l·l/(c(log Q)^3)` by (8) with an absolute c. Choose K large enough that `4e²r/μ≤1/10`. Markov now bounds the fraction with `S<μ/2` by
+
+    (4e² r/μ)^(r/2) + O(X^−.06) ≪ l^−70.
+
+Indeed for `r≥100 log l` this is immediate; otherwise `log Q≥.40 l/(r+2)` gives `r/μ≪(log l)^4/l²`. The lower bound on r follows from (6) (if `Q=L⁵` then `.40 l/log Q≥80`).
+
+Finally for a hit class belonging to h, the fraction in that class with a given prime factor `r′|h` dividing b, measured against **all** b, is at most `1/(qr′)+1/Y` since `(q r′,A)=1`. Each h has `O(l)` prime factors and all exceed T. Thus the mean number of bad hits is `O(l μ/T+l Q^2.06/Y)`, and except on a fraction `O(l^−70)` fewer than `μ/4` hits are bad. This proves (5) with `≫μ` usable q. ∎
+
+**Compatibility with CUT.** For example take precisely the Ω and incidence count (5) of CUT §2, also allowing `16g|b` instead of `4g|b` by multiplying its R by 4 (an invertible multiplier in the root calculation; the lengths and counts change only by constant factors). Its common progression modulus is `X^o(1)`. Our (5), summed over the classes, loses `O(|Ω| l^−70)` possible b. This costs `O(|Ω| l^−63)` incidences at multiplicity `<⌈l^7⌉`. At higher multiplicity each such b already has `≥⌈l^7⌉` distinct valid launches of debt b from CUT itself, at `m=Pq`. Thus off `o(1)` in that **incidence** measure every b has many choices of launch. One can also just exclude `m=n` collisions with (4) in those original incidences: `b|(m+1)/4`, `m≤64X` permits at most 17 values of b per q; the number of q is `O(X/(P l))=o(|Ω|/l)` by `2^J/R→∞` in CUT's notation. This last deletion preserves the preceding strict drop. None of the losses is known to be small compared with the measure of **paid** b at this p.
+
+## 6. Actual Type II receivers, not just unweighted b
+
+Here we vary p; the conclusion attaches launches to **every** Type II payment on the retained primes, not just to those in (4). It does not say that the primes have such a payment.
+
+**Theorem.** Except at
+
+    ≪ P exp(−c₁ (log P)^(2/3)/(log log P)^(1/3))                     (9)
+
+primes `P<p≤2P` in the hard classes, the following holds simultaneously for every direct Type II payment of credit C and every divisor `1<b≤2p^.06` of C. There are `≫ (log P)^(2/3)/(log log P)^(1/3)` prime-label launches (7) at unrestricted minimum b; hence the entire b goes into that payment, with both old integral slots changed. In fact one gets these launches for every such b dividing the paid direct x, whether or not the particular credit covers b. The result also holds for direct Type I payments with `v≥P^.15` in §3's notation. No prescribed old launch is promised.
+
+**Counting on each progression.** Write `L=log P, Q=exp(K(L log L)^(1/3)), T=L^100`, with a sufficiently large fixed K. Let p vary over a linear progression `p=αj+β` in an interval of at least `P^.08` consecutive j's, `0<|α|≤P^5`, with b fixed `1<b≤3P^.06`. Count even composite p for the upper bound. In §5.2 replace the deletion `q|A` by `q|α b`, and require `(h,b)=1` from the start. At each q the class for **p** with `q|b²+4G p h²` is now a **single** class per pair, giving a single class for j. They are distinct by the same products `G h²`. There is no split test needed. Again
+
+    μ≳(log Q)²/log L ≫ L^(2/3)/(log L)^(1/3).
+
+For this lower bound, even without Dirichlet GRH, use Bombieri–Vinogradov on each dyad of q up to moduli `4Q^.06`. With multiplicities `≤τ(d)` at modulus d, the summed maximal count error on a dyad `(y,2y]` is `≪_A y/(log y)^A` for any fixed A: Cauchy with ordinary BV at a larger saving and `∑_{d≤4Q^.06} τ(d)² y/d≪ y log⁴ y` using trivial count and main-term bounds. Partial summation or bounding `1/q≥1/(2y)` on the dyads gives the required harmonic lower bound as in (8). Deletions cost `O(L Q^−.94)` and the argument for the h-sum works with b instead of A. In §5.3 take the largest even `r≤.02 L/log Q`; now `r≍L^(2/3)/(log L)^(1/3)`, and the CRT comparison costs `O(P^−.03)`. Enlarging K as necessary, the same moment bound shows that the fraction missing `μ/2` launches is `O(exp(−c₂ L^(2/3)/(log L)^(1/3)))` for an absolute `c₂>0`. The arithmetic in §5.1 is used only when p really is a prime in range.
+
+**Passing through the actual receivers.** Use §3's dyadic boxes and the same free variable w. Keep `b|x` by writing `b=b₀ b₁`. In the first case of §3, `b₀|A, b₁|w`; in the last case, `b₀|G u, b₁|tw−u`, where `(t,b₁)=1`. For fixed other coordinates and fixed b-factors these are one progression mod `b₁` on w, and p is a nonconstant affine function on it with slope `≤P^5` in absolute value. Count on the full dyadic w interval; since `W≫P^.15` and `b₁≤3P^.06`, its length in progression indices is `≫P^.09` (rounding harmless). Thus the exception count just proved is charged to `O(W/b₁)` positions. We must sum these volumes with only log-power losses, not a `P^o(1)` bound.
+
+In the last case there is no k-divisor cost. Summing `1/b₁` costs `O(L)`, and averaging `τ(Gu)≤τ(G)τ(u)` costs `O(L²)` by harmonic summation in the two intervals. In the first case the fixed pair of factors with product A has multiplicity at most `τ(A)τ(u+v)` in II, `τ(A)τ(1+4Gu²)` in I, for `b₀,k`. These weights sum to `≪(P/W)L^{O(1)}`. For II use Cauchy, the second divisor moment, `τ(uv)≤τ(u)τ(v)` and averaging `τ(u+v)²` on the larger interval. For I, grouping by A gives `∑_{A≪P/W} τ(A)∑_{Gu=A} τ(1+4Gu²)`, bounded by Cauchy and the second moment in [SCARCITY](../z128/SCARCITY.md) §1 for its function (1) (set the other factor to 1). The harmonic `b₁` sum costs `O(L)` as before. Summing boxes gives (9) with a smaller absolute constant. ∎
+
+**Gap.** The receiver in §6 is given first; this is not an ES exceptional-set estimate. The fixed-p §5 cannot perform that change of measure. To pay from an already supplied CUT population requires one actual class hit (4) there, or a different integral exit. The dual case of §4 can instead start from a single short paid label with no CUT supply, but still needs that label, and (4) is a particularly strong payment: cancelling `16g` gives a solution at numerator `64g`, as noted in FREESLOT. None of these transfers forces that stronger numerator at a prescribed p.
