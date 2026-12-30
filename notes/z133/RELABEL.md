@@ -6,7 +6,9 @@ Result: At a fixed sufficiently large hard prime, for all but power-sparsely man
 
 Result (§§4–5): At small old shift price with primitive `(h,v)=1`, **release the second slot but keep credit and cover debt**. This has an exact pointwise short-level criterion (8), allowing an arbitrary new quotient. At arbitrarily large fixed K one can have an unrestricted minimum `6G→1` by this move, keeping **exactly** the same credit and changing all three denominators, with **no ★ of short level through any bound prescribed after K**, at infinitely many hard primes. Both G and the quotient can grow. The payment is supplied independently by a progression; there is no assertion at every prescribed prime, or exclusion of ★ through a power of p.
 
-Label: §4 PROVED elementary relative to [HINGE](../z132/HINGE.md) §2; §5 PROVED relative also to CRT, Dirichlet, PNT in fixed progressions, Brun–Titchmarsh and the elementary squarefree sieve. §2 PROVED elementary; §3 PROVED relative to van der Corput differencing, the second derivative test and Erdős–Turán. The application to real unpaid minima uses [HUB](../z132/HUB.md) §1 or [COSINE](../z131/COSINE.md) §1 with their §0 inputs, including Dirichlet GRH and for COSINE Hughes v1 internals as adapted, unrefereed. No independent review of those inputs here.
+Result (§6): Outside at most `P T^{o(1)}(T^{−1/6}+(log P)/T)` primes per dyad, every such primitive transfer ending at `K≍T` already has a ★ at exactly K. Absolute, not relative among primes failing ★.
+
+Label: §6 PROVED elementary (including the divisor bound); §4 PROVED elementary relative to [HINGE](../z132/HINGE.md) §2; §5 PROVED relative also to CRT, Dirichlet, PNT in fixed progressions, Brun–Titchmarsh and the elementary squarefree sieve. §2 PROVED elementary; §3 PROVED relative to van der Corput differencing, the second derivative test and Erdős–Turán. The application to real unpaid minima uses [HUB](../z132/HUB.md) §1 or [COSINE](../z131/COSINE.md) §1 with their §0 inputs, including Dirichlet GRH and for COSINE Hughes v1 internals as adapted, unrefereed. No independent review of those inputs here.
 
 Scope (§§1–3): Reusing a large divisor on a **p-slot label**, not arbitrary changes of level, gcd of the denominators themselves, or two payments using disjoint labels. No requirement of coverage, nesting, minimization or small outgoing shift price. The exceptional set need not be empty; the result does not exclude dedicated choices within it, other intersections, or Type I. No ES conclusion.
 
@@ -165,3 +167,51 @@ This is exactly (9), with `H=1+3Gλ` and `F=C/D`. The new p-slots are `p C H` an
     a|w+1,             w|s^j a+1,             w≡9G mod s^j.            (12)
 
 The **whole power** `s^j` enters here, not just s. If `w=9G`, then `a|2t₀`, so `a∈{1,2,t₀,2t₀}`; yet `s^j≡1 mod 9` would force `a≡−1 mod 9`, impossible since `t₀≡5 mod 9`. Otherwise `w≥s^j+9G`. Put `c=(w+1)/a`. Then `w|s^j+c`, and `1≤c≤w+1` forces `s^j+c=w`. Hence `c=w−s^j|s^j+1`. The last congruence in (12) and `9G>1` now force `c=9G`, again impossible modulo 9. ∎
+
+## 6. The cost of the new branch
+
+One cannot populate the **non-★** transfer of §4 at almost every prime by making K run over power-sized dyads. The following absolute count includes arbitrary quotient H and every way of increasing the credit in (8).
+
+**Theorem.** For `P<p≤2P` prime and `T≤K<2T`, `2≤T≤P^.1`, there are at most
+
+    P T^{o(1)} (T^(−1/6) + (log P)/T)                                (13)
+
+primes with data (8) (ignore its upper bound K≤T, using this dyad instead) but **without** a ★ `p=4u t v−u−v` with `u+v=K`. In particular this is power-sparse for power-growing T, and negligible among primes of the dyad if `T≥(log P)^(2+ε)` for fixed `ε>0`. No relative estimate among primes failing short ★. The count cannot disprove a route specifically targeting those exceptional primes. It also says nothing against populating a transfer that *sometimes* implies ★ without having to assume ★ beforehand.
+
+**Proof.** Write
+
+    r=G b,     A=r b,     W=V w,       K=A+W,      C=r n,
+    D=H K−V,   d₁=(D,r),   d₂=(D,w).
+
+Indeed `r|C` by (8) and `(A,W)=1`. We have `W≍T`, `(K,rw)=1`, `(r,w)=1`. If `A|C` there is already ★ at K; thus `A>1`. If `Hw=1` then `D=A|C`, also excluded. Consequently `D≥HK/2`: for `H≥2` use `V<K`, otherwise `V≤W/2`. Also `H≪P`, since `D|Cw` and `C W=(p+K)/4`. Given `r,b,V,w,H`, count n by
+
+    n≪P/(r T),        D/(d₁ d₂) | n.
+
+There is no rounding loss for positive multiples. This counts at most `O(P/T²)` times the weight `d₁d₂/(rH)`, so we need only sum the weights. We suppress `T^{o(1)}` factors below, all from divisor bounds on **fixed powers of T**, or logarithms in T.
+
+First take `H>T^{1+δ}` for `δ=1/6`. For each `d₁|r,d₂|w`, H is in a single class modulo `d₁d₂` because `D≡0` there. Thus
+
+    ∑ d₁d₂/H ≪ log P + d₁d₂/T^{1+δ} ≪ log P + T^{1−δ}
+
+for each choice, by summing the progression. The r,b sum with weight `1/r` costs `T^{o(1)}` since `b|r`; the `V,w` count costs `T^{1+o(1)}`. This gives (13) for this range.
+
+For each fixed `H≤T^{1+δ}` observe
+
+    d₁ | Hw−1,             d₂ | H A−V.                                (14)
+
+Indeed `D=HA+(Hw−1)V`, `(r,V)=1`. Both right sides are nonzero: `A|V` is impossible as `A>1`, `(A,W)=1`. On `d₁≤T^{1−δ}` bound it trivially by the cutoff. For each fixed r,b,V sum `d₂` over `w≤2T/V` by (14): each divisor `d₂|HA−V` divides w, so contributes at most `2T/V`. Summing V harmonically and r,b as above costs `T^{2−δ+o(1)}` before the `1/H` factor. On `d₂≤T^{1−δ}` reverse the reasoning: with V,w fixed, the sum of `d₁/r` over r,b is `T^{o(1)}` by `d₁|Hw−1`, `d₁|r`, `b|r`. This gives the same bound.
+
+There remain `d₁,d₂>T^{1−δ}`. Put
+
+    u=A/d₁,       v=W/d₂,       e=D/(d₁d₂).
+
+Then `u,v≪T^δ`, `e≪T^{3δ}`. There are only divisor-many choices for `b|u` and `V|v`. Now `e d₁d₂=H(u d₁+v d₂)−V`, so
+
+    (e d₁−H v)(e d₂−H u)=H²u v−e V.                                 (15)
+
+The right side cannot vanish. Equality after multiplication by `d₁d₂` would imply
+
+    H²A W = (H(A+W)−V)V,     i.e.     H² A w = H(A+V w)−V,
+    (Hw−1)(H A−V)=0,
+
+contradicting (14)'s nonvanishing. Thus the right side is **nonzero**, which suffices. For fixed `H,u,v,e,b,V` there are `T^{o(1)}` signed divisor pairs, each determining `d₁,d₂`, then `r=A/b` and `w=W/V`. The weight without `1/H` is at most `d₂≤2T`. Hence this range costs `T^{1+5δ+o(1)}` per H before that factor. Summing `1/H` over the short range gives only a logarithm in T. Since `1+5δ=2−δ`, multiplication by `O(P/T²)` proves (13). ∎
