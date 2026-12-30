@@ -4,9 +4,9 @@
 
 Result: At each sufficiently large hard prime p, with least nonresidue ℓ, there is a direct Type II lift at **shift price** `hv≪_ε min(ℓ^(1+θ+ε),p^(θ+ε))`, `θ=1/(4√exp(1))`. Relative to Dirichlet GRH one can use `hv≪ℓ log²(2ℓ)` and require 3 in the credit. More generally one can prescribe an incoming credit divisor `D≤p^(1/3−ε)` with a cost depending on its radical. These are lifts, **not** unrestricted minima or payments. In the inverse-five residual, a Type II payment keeping the exact gcd of the reversed orientation needs at least the price of the first INVERSE example (§4).
 
-Result: §§5–7 remove **all** gcd and credit requirements except `Q|x`. For a prime `Q≥47` in `5p+1=6Qm` on the residual, a Type II payment at any such direct x requires `3m≥44Q+169` (attained); there is also a divisor-size bound for composite Q. On balanced prime pairs `m=Q+L` with fixed sufficiently large gap, even Type I retention costs power sparsity. Conditional simultaneous traps have no payment of either type at **any** direct x sharing even one prime of Qm, despite a separate ★ hit. §8 strengthens the traps to two actual unrestricted minima three, also excluding Q,m in **any slot** of a Type II payment.
+Result: §§5–7 remove **all** gcd and credit requirements except `Q|x`. For a prime `Q≥47` in `5p+1=6Qm` on the residual, a Type II payment at any such direct x requires `3m≥44Q+169` (attained); there is also a divisor-size bound for composite Q. On balanced prime pairs `m=Q+L` with fixed sufficiently large gap, even Type I retention costs power sparsity. Conditional simultaneous traps have no payment of either type at **any** direct x sharing even one prime of Qm, despite a separate ★ hit. §§8–9 strengthen the traps to two actual unrestricted minima three, also excluding Q,m in **any slot** of a Type II payment and all denominators `≤p^(7/6−ε)` for either type.
 
-Label: §§1,4–5 PROVED elementary (including reciprocity), §5's sharpness example EVIDENCE via trial division. §2 PROVED rel. Burgess, Mertens, Brun–Titchmarsh (BT), effective Linnik and CRT; §3 PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; transfer not formalized), its classical smooth prime-character estimate, Mertens, Hensel, the divisor bound and CRT. §6 and §8 counts PROVED rel. elementary ideal arithmetic in quadratic fields and the divisor bound. §§7–8 prime supply CONDITIONAL on quantitative Schinzel H, also Dirichlet, CRT and reciprocity.
+Label: §§1,4–5 PROVED elementary (including reciprocity), §5's sharpness example EVIDENCE via trial division. §2 PROVED rel. Burgess, Mertens, Brun–Titchmarsh (BT), effective Linnik and CRT; §3 PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; transfer not formalized), its classical smooth prime-character estimate, Mertens, Hensel, the divisor bound and CRT. §6 and §§8–9 counts PROVED rel. elementary ideal arithmetic in quadratic fields and the divisor bound. §§7–9 prime supply CONDITIONAL on quantitative Schinzel H, also Dirichlet, CRT and reciprocity.
 
 Scope: §§1–5 at prescribed p, §6 exception **count** on a polynomial locus, §7 constructed primes. No strict drop or general ES conclusion, no effectivity or priority claim.
 
@@ -271,3 +271,29 @@ We count by fixing the three smallest of F,A,k,t; their product is `≪X^(3/4)`,
   The leading coefficient is positive and the discriminant is `80F[54L²+6(5Fk²t²−6)(5k−1)]>0`. Apply the elementary conic count of §6.3.
 
 This proves the exclusion for Q after the indicated deletion, and likewise for m. The proved claim here does not concern a nonleast Type I denominator.
+
+## 9. Extending the other type past linear height
+
+Fix `0<ε<1/6`. On the **same traps**, after deleting a further `O_ε(X^(1−3ε+o(1)))` exceptions per dyad, no denominator of **either** type up to `p^(7/6−ε)` contains Q or m. We give the additional count and the exact remaining large-slot test. Unlike a count over an ambient distribution of primes, this is a deletion on the polynomial family of §7 itself. It still requires that section's quantitative H supply.
+
+By symmetry it suffices to treat a denominator x divisible by Q with `2p<k=4x−p`, `x≤p^(7/6−ε)`. It cannot contain p since `pQ≫p^(3/2)`. Thus `(k,px)=1`, and the same two-unit test of §6 applies. We need only handle I. Put `Y=X^(1/3−2ε)` for the remainder of this section. We have `X≪n≪XY`, `T≍n` in (5) with no former upper bound on n. Section 6.1 and (9) are unchanged; in particular `n<k`. Outside cancellation we have `iw≪n/X≪Y`. Fixing both i,w costs `X^o(1)` solutions per pair by §6.3, hence at most `Y X^o(1)` overall.
+
+In cancellation we have `i≪n/X≪Y`. As in §6.4, `r=iQ−5n>0` (now use `i≪n/X`), `r≡2 mod 4`, `rw≪n≪XY`. There are `O(Y√(XY))=O(X^(1−3ε))` choices for i and the smaller of r,w. For fixed i,w again use §6.3; for fixed i,r the only possible obstruction to the §6.4 divisor count is
+
+    6r(r+iL)=i(30+i).                                                (13)
+
+**Unit check.** Put `D=9L²+6`, positive nonsquare, `z=6r+3Li`. Then (13) yields
+
+    z²=D i²+180i,    U=D i+90,    U²−D z²=90².
+
+The norm-one unit `e=3L²+1+|L|√D` allows an integer s such that
+
+    90/√e ≤ (U+z√D)e^s = U′+z′√D < 90√e.
+
+Both coefficients are integers, including for negative s, and the conjugate satisfies the corresponding bounds. Thus `90≤U′≤90√e<270|L|`. But `U′≡(−1)^s 90 mod D`, since multiplication by e or its inverse acts on the constant coefficient modulo D by `3L²+1` and `90(3L²+2)=30D`. For `|L|≥1000` this forces `U′=90`, s even and `z′=0`. Write `e^(−s/2)=a+b√D`; here `L|b`. Squaring gives `U=90(1+2D b²)`, so `i=180b²` is divisible by 16. This contradicts (13), whose left side has 2-adic valuation three. The resultant therefore never vanishes. All divisor and conic arguments above still involve numbers of polynomial size in X. This proves the claimed count. ∎
+
+**Remaining slot.** On the survivors the following is an exact test for *some* solution with Q in any denominator. In positive integers c,q and a nonzero signed integer s, set
+
+    a=5c+sQ>0,     b=Q(cq−s)≥a,     4ab | p(5+qQ)+1.                  (14)
+
+Indeed, put `F=(p(5+qQ)+1)/(4ab)`; since `a+b=c(5+qQ)`, the denominators are `F a c,F b c,p F a b`. Conversely take an existing solution retaining Q, necessarily Type I by §8. With the least denominator `x₀=F a c`, the reduced split of §6 has `(a,c)=1`, `h=(p a+c)/(4x₀−p)` and denominators `x₀,F c h,p F a h`; put `b=h`. Then `b≥a`, `Q∤x₀` so `Q|b`. We get `a≡5c mod Q` and `c|a+b` since `p∤c`. Thus `a,b` are as in (14) with integral q; q is positive since `Q>5` and `(a+b)/c=(4F a²+1)/(4x₀−p)≡3 mod 4`. If `s=0`, coprimality gives `c=1,a=5`, forcing `4x₀−p=20F−p≡4 (5)` to divide `5p+1`, impossible. Finally `F b c>p^(7/6−ε)`, and `p F a b>F b c` since `c≤x₀<p`. Subtracting `1/x₀` shows `4x₀−p≪p^(5/6+ε)`. This last divisibility (14) is not controlled here. In particular there is **no claim** that large Type I slots cannot reuse the prime.
