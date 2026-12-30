@@ -10,11 +10,13 @@ Label: PROVED rel. Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT
 
 Result §6: On a subconstruction of §5, one can expose **all** factors of n but one must open more than `X^{1/3−ε}/y` of `V/4` to get debt y at the associated direct level `d c²`, treating what remains as one factor. Label: PROVED elementary (including the divisor bound) for the obstruction; for the simultaneous paired supply also relative to §5's inputs including the GRH rank count of [DUAL](../z131/DUAL.md) §3.
 
-Scope: Fixed p, new populations. In §§1–3 one strict whole-debt move per branch, large varying landing coefficient, fixed gcd parameter D; §5 has two moves, small varying landing coefficient and varying gcd. Minima per selected level, not over levels. No claim for an arbitrary arrival, of further iteration, or of payment. §6 does not exclude arbitrary V-factors or other levels.
+Result §7: No positive affine interpolation of the reciprocal triples of a pair supplied here pays, for **any of the six matchings** of the terms. Label: PROVED elementary, independent of all distribution inputs once the pair is given.
+
+Scope: Fixed p, new populations. In §§1–3 one strict whole-debt move per branch, large varying landing coefficient, fixed gcd parameter D; §5 has two moves, small varying landing coefficient and varying gcd. Minima per selected level, not over levels. No claim for an arbitrary arrival, of further iteration, or of payment. §6 does not exclude arbitrary V-factors or other levels. §7 does not address signed combinations or nonlinear rules.
 
 Review: none.
 
-Triage: §§1–5 NULL (pointwise partial transfer). §6 BARRIER-SCOPED (limited use of V at one natural alternate level).
+Triage: §§1–5 NULL (pointwise partial transfer). §§6–7 BARRIER-SCOPED (limited use of V at one natural alternate level; positive interpolation).
 
 STATUS delta: none.
 
@@ -207,3 +209,67 @@ For precision, at fixed s the extra bad proportion has the same upper bound as t
 plus summable power-small errors. Indeed the b and n hit classes are disjoint, the no-hit Bonferroni truncation there at the next even order after `10⁴ w` costs `o(L^−100)` relative to the no-hit product, and summing all CRT rounding costs `X^{−1/2+o(1)}` normalized since `f≤√(8XL)` and all other lists involve only `O(w)` primes `≤exp(L^τ)`. Summing `1/f` at fixed `j₀` costs `≤L^{1−τ+o(1)}(τw)^{j₀}/j₀!` by the same Euler product even allowing squares. Convolution over `j₀` gives the factor `2^{m₀}` as before. Stirling yields §5's bound, so the extra rank deletion fits. Prescribing the extra bit halves the available solutions for e, still enough to select a large one. This proves the claimed supply. ∎
 
 Even at the prescribed powers of a small prime one may choose the further V digits to expose a factor. This is much weaker than splitting enough of `V/4=p^{.95+o(1)}` in (8). No exclusion of an adaptive **larger** piece, let alone all transfers out of a collision, is inferred.
+
+## 7. No positive interpolation, even rematching all three terms
+
+Take two branches at a common c in either one of the families §§1–3 or §5, **with different e's**. Put `X=p^.05` in both cases. In local notation write
+
+    Y_i=d_i c²,     B_i=e_i d_i,       n_i=4B_i−1,
+    n_i V_i=p+Y_i,   x_i=B_i V_i,      i=1,2.
+
+Thus `d_i=D` in §§1–3. The two ordered triples of reciprocal terms, **multiplied by p**, are
+
+    (p, V_i, Y_i) / x_i.
+
+**Theorem.** For sufficiently large p, no permutation of the second triple and no real `0<α<1` give an integral solution by taking their coordinatewise weighted average with weights `α,1−α` and dividing by p. This includes taking a difference and adding a proper fraction of it back to one triple. It does not cover extrapolation beyond the endpoints.
+
+**Inputs.** The proof only needs the displayed integer identities, p prime, `B_i=X^{1+o(1)}`, `c=X^{1+o(1)}`, and distinct squarefree `e_i`. In particular `X^{2−o(1)}≤Y_i≤X^{3+o(1)}` and `V_i=X^{19+o(1)}`. Also `B₁≠B₂`: equality would give a common n dividing `d₁−d₂` since c is a unit at n, impossible as `1≤d_i≤B_i`. We use both inequalities
+
+    B₁Y₁≠B₂Y₂,      B₂Y₁≠B₁Y₂.                                      (11)
+
+The first follows from the different squarefree parts of `e_i d_i²`, the second from `e₁≠e₂` itself.
+
+**Forcing a short integer parameter.** Exchange the triples and reorder the coordinates if necessary, so `α≥1/2` and the first triple is in the displayed order. Suppose we get integral denominators. Each is `<p²/4`: it lies between the corresponding endpoint denominators, which individually satisfy the bound by size. At least one denominator must be a multiple of p, and if exactly one is `pZ`, subtracting its reciprocal gives `p|4Z−1`, impossible since `Z<p/4`. But the first denominator y is `≤2x₁<p` by the weight and `4x₁=p+V₁+Y₁`. Thus the **second** denominator must be `pZ` for a positive integer `Z≤2B₁`.
+
+Call the first two numerators matched from the second triple `J,K` (distinct entries of `p,V₂,Y₂`). Put
+
+    P=x₂−B₁ K,        h=Z−B₁,
+    N=p(x₂−Z K)+h V₁ J = p P + h(V₁ J−p K).
+
+Since `K/x₂≠1/B₁` by size or `B₁≠B₂`, both P and h are nonzero. Moreover `|P|≥X^{19−o(1)}`: for `K=V₂` use `P=(B₂−B₁)V₂`, otherwise use sizes. The second coordinate gives `α=B₁(x₂−Z K)/(Z P)`, `1−α=h x₂/(Z P)`. Hence
+
+    y N=p Z V₁ P.                                                      (12)
+
+Set `N′=N/p` if `J=p`, and `N′=N` otherwise. In the latter case `p∤N` by reduction modulo p since `h,V₁,J` are nonzero of magnitude below p. Thus in both cases
+
+    N′ | Z V₁ P,     |N′|≥ Z V₁ |P|/p ≥ Z X^{18−o(1)},                 (13)
+
+using `y<p`.
+
+**The six cases.** First set aside `K=V₂` with `Y₁=Y₂`. In all other cases we show
+
+    gcd(N′,V₁)≤X^{5+o(1)},     gcd(N′,P)≤X^{11+o(1)}.                  (14)
+
+By the first expression for N, the former gcd divides `x₂−Z K` since `p∤V₁`. Multiply by `n₂` and use `p≡−Y₁ mod V₁`. In the order `K=p,V₂,Y₂` this gives divisibility by
+
+    B₂(Y₂−Y₁)+n₂ Z Y₁,   (B₂−Z)(Y₂−Y₁),   B₂(Y₂−Y₁)−n₂ Z Y₂.
+
+The outer expressions are strictly positive and strictly negative respectively as `n₂>B₂`. The middle is nonzero since Z is strictly between the two B's when `K=V₂`. This proves the first bound.
+
+By the second expression for N, it suffices to bound `gcd(P,V₁ J−p K)≤X^{10+o(1)}` since `|h|≤B₁`. If `K=V₂`, use `P=(B₂−B₁)V₂`, `(J,V₂)=1` and `gcd(V₁,V₂)|Y₁−Y₂≠0`. For the other cases set `D₀=n₂B₁−B₂=n₁B₂−B₁=X^{2+o(1)}`. Here is a list of nonzero integers divisible by the gcd:
+
+    K    J       multiple
+    p    V₂      D₀ Y₂ (B₁ Y₁−B₂ Y₂)
+    p    Y₂      Y₂ (D₀² Y₁−B₁ B₂ Y₂)
+    Y₂   V₂      Y₂ (B₁ B₂ Y₁−D₀² Y₂)
+    Y₂   p       B₂ Y₁−B₁ Y₂.
+
+Indeed when `K=p`, reductions modulo P give `D₀ V₂≡B₁ Y₂`, `D₀ p≡B₂ Y₂`; multiply `V₁ J−p K` by `n₁ D₀²`. When `K=Y₂`, use `B₂ V₂≡B₁ Y₂`, `B₂ p≡D₀ Y₂` and multiply by `n₁ B₂²` in the third row. In the last row first cancel p (a unit modulo P since `0<D₀Y₂<p`), then multiply by `n₁ B₂`. The outer rows are nonzero by (11); in the middle rows the terms with `D₀²` dominate by the Y ranges. This proves (14). Now `|N′|≤Z gcd(N′,V₁) gcd(N′,P)` by (13), contradicting its lower bound.
+
+**The set-aside case.** Write `Y=Y₁=Y₂`, `K=V₂`. For `J=p` the slots are aligned and the averaged third term, after dividing by p, is `Y/(p y)`. Thus `Y|y` since `(p,Y)=1`. Also `4=(p+Y)/y+1/Z`, so `Y|Z`, impossible by size.
+
+For `J=Y₂`, set `A₀=(B₂−Z)n₁`, `Δ=B₂−B₁`. Substituting `n_i V_i=p+Y` into (12) gives
+
+    y [p A₀ + h n₂ Y] = p Z Δ (p+Y).
+
+The bracket is prime to p. Its magnitude exceeds p since `A₀,h` have the same sign and `|A₀|≥n₁`. Its gcd with `p+Y` divides `h n₂−A₀` since `(p+Y,Y)=1`. Unless the latter difference vanishes the bracket has size at most `Z |Δ| |h n₂−A₀|≤X^{4+o(1)}`, impossible. If it vanishes then `y A₀=p Z Δ`, again impossible since `0<|A₀|<p` and `0<y<p`. This exhausts the permutations. ∎
