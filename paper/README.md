@@ -2,6 +2,8 @@
 
 # Paper draft status
 
+**Literature update (z132, 2026-12-29):** `es-mn-short-note.tex` §9 remains **CONDITIONAL** on (SEL_m). Before revising, check the `constantterm/gln` classical Selberg input against `notes/z132/GLN.md` §§1–2 and `EXCEPTIONAL_MN4.md` §§2,4–5. It is the varying-numerator lower side that would improve. Refresh the older (EFF) discussion at `paper/es-mn-short-note.tex:1866` on revision: the fixed-4 Type I mean already has another proof route (STATUS §1A). TeX/PDF unchanged.
+
 **Literature update (z119, 2026-12-27):** The last problem before the appendix of the October `es-exponential-families.tex` draft asks for a finite certificate for all `1+2^a·3^b`. Cite [Kaiser0733's external solution](https://github.com/Kaiser0733/erdos-straus-lab/blob/fd663c68b61a4dffd8a6079f617fb9e27701afcb/research/pierpont.md) on revision; see `notes/z119/SWEEP.md` §1 (finite arithmetic CERTIFIED by a separate local checker; proof reading only, unrefereed). The historical TeX/PDF have not been revised.
 
 **New (O134; refereed R134, ACCEPT (internal) after repairs, `reviews/es-automorphic-barrier-note-referee.md`): `es-automorphic-barrier-note.tex` / `.pdf`** (18 pp) — "Automorphic and geometric reformulations of

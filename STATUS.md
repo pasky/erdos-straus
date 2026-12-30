@@ -62,7 +62,7 @@ Each item carries a label, then a pointer. "PROVED rel. X" means proved relative
 * **Density transition for m/p:**
   * It lies at log N ≍ m^{1/3} up to a (log log N)^{1/3} factor. Thm U is PROVED rel. the internal 3/4 theorem, BV and
     Shiu; Thm L′ is PROVED rel. ET, Brun–Titchmarsh, Shiu and Pólya–Vinogradov.
-  * The sharp order on both sides is CONDITIONAL on a uniform (SEL_m) (`paper/es-mn-short-note` §8–§9).
+  * Matching lower side (hence sharp order) CONDITIONAL on uniform (SEL_m) (`paper/es-mn-short-note` §§8–9). Candidate input (Assessment, z132): `constantterm/gln` claims the Selberg cuspidal bound at every level and nebentypus. External Lean checks in progress at snapshot; transfer not formalized or adopted (`notes/z132/GLN.md` §§1–2).
 
 ### B. Pointwise at every large prime p ≡ 1 (4): main terms and relaxations, not ES
 * **Genus main term:** M_gen(p) ≥ (5/6 − o(1))·M₀(p) unconditionally for large p ≡ 1 (4) (PROVED rel. Burgess and
