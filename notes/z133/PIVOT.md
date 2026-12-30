@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At fixed p, two exact slot-changing tests use the **same integer as the incoming root**. On the whole last progression of [STABLE](STABLE.md) §9, the first test reduces to two polynomial equations linear in one variable per allocation of the old level, with only boundedly many candidate debts per allocation at fixed powers (§§2–3). In the second test, both labels must use large factors beyond the incoming level (§4), even though one can direct the progression through any one of a range of smaller chosen labels and absorb that label's credit into the debt (§5).
+Result: At fixed p, two payment tests use the **same integer as the incoming root**. Both integral slots change under whole coverage; in (3) without coverage only the change of p-slot is asserted. On the whole last progression of [STABLE](STABLE.md) §9, the first test reduces to two polynomial equations linear in one variable per allocation of the old level, with only boundedly many candidate debts per allocation at fixed powers (§§2–3). In the second test, both labels must use large factors beyond the incoming level (§4), even though one can direct the progression through any one of a range of smaller chosen labels and absorb that label's credit into the debt (§5).
 
-Label: PROVED relative to STABLE `dab8415db` §§1–4,8–9 with its §0 inputs for the incoming paths; elementary arithmetic, coefficient pigeonhole, Gauss's lemma and the elementary polynomial height inequality below for the cuts. Section 5 uses [CHARGE](../z129/CHARGE.md) §3 and separately the GRH prime-character estimate as in STABLE (Dirichlet GRH, external Lean checks reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; transfer not formalized). No effective onset or priority claim.
+Label: PROVED relative to STABLE `dab8415db` §§1–4,8–9 with its §0 inputs for the incoming paths (that pin was not separately re-audited; [STABLE §0](STABLE.md) at `e18693398` records the earlier audits and the parameters used here are unchanged); elementary arithmetic, coefficient pigeonhole, Gauss's lemma and the elementary polynomial height inequality below for the cuts. Section 5 uses [CHARGE](../z129/CHARGE.md) §3 and separately the GRH prime-character estimate as in STABLE (Dirichlet GRH, external Lean checks reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; transfer not formalized). No effective onset or priority claim.
 
 Scope: The cuts hold **after thinning levels** without changing STABLE's supply conclusions. They do not prove any progression pays or that every choice fails. They concern specific uses of the same integer, not every possible receiver; the factor credited in §5 is not the whole debt. No ES result.
 
-Review: none.
+Review: Independent hostile cross-lab [Opus](../../data/z133/xreview/REVIEW_PIVOT_OPUS.md) `0aab13543`, **ACCEPT-WITH-FIXES** at `b9ac8747e`. Hand check of §§0–5 line by line, STABLE §§1–4,8–9 interfaces and diff through `e18693398`, [RESTART](RESTART.md) §§0–1,5 interface at `5928746c6`, and CHARGE §3 including its proof. Replayed both §2 examples, §3.2 congruences (2,608 degree-(1,2) and 28,644 degree-(1,1) toy instances), and §5 algebra (3,244 instances). No reproof of STABLE or external inputs; no audit of RESTART §§2–4,6–7, the §1 comparisons, asymptotic-scale computation, priority or formalization. These fixes and the later RESTART pin below were not separately re-audited here.
 
-Triage: BARRIER-SCOPED (reciprocal reuse), otherwise NULL.
+Triage: BARRIER-SCOPED (§§2–4, reciprocal reuse), NULL (§5). At export cite `notes/z133/PIVOT.md` to distinguish the older notes.
 
 STATUS delta: none.
 
@@ -65,9 +65,9 @@ Then n has the same residue; write `m=2gba−1, n=2gbv−1`. This gives
 
     p=4gav−k,      k=2(a+v)/b,       h=b/2.
 
-Here k is positive integral, `3 mod 4`, and `<p` since `k/(4gav)≤1/(gb)`. This is the classical Type II test with coefficient g and quotient h. It pays without a coverage assumption. In the displayed orientation it covers b precisely if `2b²|m+1`, since the credit is `ga`. In this case `x′=gav` differs from `x_q` by parity. Its p-slots are `p(m+1)/4,p(n+1)/4`; four times the old p-slot divided by p is `p N/q+N>N+1`. The other orientation may also be tested; the same reasoning applies to it. Do not require that both orientations cover b.
+Here k is positive integral, `3 mod 4`, and `<p` since `k/(4gav)≤1/(gb)`. This is the classical Type II test with coefficient g and quotient h. It pays without a coverage assumption. In the displayed orientation it covers b precisely if `2b²|m+1`, since the credit is `ga`. In this case `x′=gav` differs from `x_q` by parity. Its p-slots are `p(m+1)/4,p(n+1)/4`; four times the old p-slot divided by p is `p N/q+N>N+1`. The other orientation may also be tested; the same reasoning applies to it. Do not require that both orientations cover b. If neither covers b, the p-slot still changes but parity need not separate `x′` from `x_q`; we do not exclude `k=q` in that case.
 
-**Small arithmetic checks** (not asymptotic examples). In (2) take `(p,q,g,b,k)=(231169,27,23,68,303)`, with `N=106353`; the old integral slots `57799,52630306565109` change to the new triple `57868,4689281658520,44149880`. Here 3 from q enters k but 9 from q enters `N/k`. In (3) take `(p,q,g,b,m)=(141241,23,1,32,2047)`, `N=144630785`, `a=32`, `k=71`; the new triple is `35328,72315392,2494881024`. Direct substitution suffices, not a census.
+**Small arithmetic checks** (identities only, not STABLE states: q in the first example is not rough and `x_q=35316` in the second is even, so the latter does not illustrate parity separation). In (2) take `(p,q,g,b,k)=(231169,27,23,68,303)`, with `N=106353`; the old integral slots `57799,52630306565109` change to the new triple `57868,4689281658520,44149880`. One allocation of q is `(s₁,s₂)=(3,9)` between k and `N/k`; in fact `27|N/k`. In (3) take `(p,q,g,b,m)=(141241,23,1,32,2047)`, `N=144630785`, `a=32`, `k=71`; the new triple is `35328,72315392,2494881024`. Direct substitution suffices, not a census.
 
 ## 3. Sparse interpolation on the actual progression
 
@@ -94,7 +94,7 @@ where H is the maximum absolute coefficient. For every b,y as in (4),
 
     A(t)y+B(t)=0.                                                    (6)
 
-Indeed `t≡t₀ mod b`, and division by `σs` is legal modulo b. Hence the left side vanishes modulo b. Its magnitude is less than b by `|t|≤2W`, `(2W)^D≤U^.003` and the height bounds.
+Indeed `t≡t₀ mod b`, and division by `σs` is legal modulo b. Hence the left side vanishes modulo b. Explicitly `|yA(t)+B(t)|≤2(D+1)K U^−.017<b` by `|t|≤2W`, `(2W)^D≤U^.003` and the height bounds.
 
 There are at least `U^{.88(D+1)}` distinct pairs in (5). Allow nonnegative coefficients up to the displayed heights and collect the integer values `q^D(φ A(t₀)−σ s B(t₀))`. There are `O((D+1)2^D K^{D+1}p K)≤K^{D+1}p^1.2` possible values since `q≤2K, |t₀|<1, s≤2K, K≤p^.1, 2^D(D+1)=p^{o(1)}`. The number of input pairs is at least `(K U^.96)^{D+1}`. Subtract a fixed representative in the largest fibre and use `Δ(D+1)≥20` for the asserted lower bound.
 
@@ -142,11 +142,11 @@ These follow by `u b^j≡1 mod s₁` and `s₁|N`. Sum over s₂ and then u, cos
 
     B_i exp(L^.04) (U^−.08+Z^−.5) = o(exp(−L^.2))
 
-by `log B_i≤L^.12`. Thus one can impose all these exclusions on **every** retained final state, by adding the deletion before STABLE's backward induction (§§4,9 there; `n_i≤L^.11`). This does not change the stated branching and launch lower bounds, or the choice of α,g,r at the selected q. No such claim for arbitrary tall lifts outside (1). In particular (8) does not exclude taking two large fresh divisors. Nor does an upper bound on each progression give a lower bound over the surviving levels.
+by `log B_i≤L^.12`. Thus one can impose all these exclusions on **every** retained final state, by adding the deletion before STABLE's backward induction (§§4,9 there; `n_i≤L^.11`). This does not change the stated branching and launch lower bounds, or the choice of α,g,r at the selected q. In particular [RESTART §5](RESTART.md) (`23162f920`) can use this thinning on its subsequent STABLE §9 power-branch continuation: the normalized index-zero deletion remains `U₀≤exp(−.5n₀)`. The preceding tall lifts and the reset through `k(c)` are on different scales, outside (1); these cuts do not apply to them. In particular (8) does not exclude taking two large fresh divisors. Nor does an upper bound on each progression give a lower bound over the surviving levels.
 
 ## 5. Directing the debt after a smaller receiver
 
-Here is a different use of the inverse branch, keeping an actual label of the payment integer `N=1+p g b²` but releasing whole coverage. Fix q,g,r **first** as in (1), and put `Y₀=min(W,p^(ρ/2))`. After this choose any
+Here is a different use of the inverse branch (`α=p`, incoming Type I at q), keeping an actual label of the payment integer `N=1+p g b²` but releasing whole coverage. Fix q,g,r **first** as in (1), and put `Y₀=min(W,p^(ρ/2))`. After this choose any
 
     3≤m≤Y₀^.2,    m≡−1 mod 4g,      m|4pg+w²,     1≤w<m,
     H=(m+1)/4,    d=H/g.                                             (9)
