@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: For the fixed-p iteration, (MT) of [SMOOTH](../z132/SMOOTH.md) §8 can be replaced by **two positive tests**. One is an upper moment on crowded labels, implied by [QUADRATIC](../z132/QUADRATIC.md) (B). For the other it suffices to bound one **negative** exponential moment of the **total** extra-hit count on sparse landings. No upper-deviation test on extras, per-block lower bound, or single extra c-prime estimate is needed. The quantitative restriction to sparse landings in the latter test uses an actual-integer inverse bound (§3). **Join (§6):** on the unmodified label family, the one exceptional-list hypothesis (RL₀) of [CROWD](CROWD.md) §4 would suffice for **both** jobs, with no separate one-tag hypothesis.
+Result: For the fixed-p iteration, (MT) of [SMOOTH](../z132/SMOOTH.md) §8 can be replaced by **two positive tests**. One is an upper moment on crowded labels, implied by [QUADRATIC](../z132/QUADRATIC.md) (B). For the other it suffices to bound one **negative** exponential moment of the **total** extra-hit count on sparse landings. No upper-deviation test on extras, per-block lower bound, or single extra c-prime estimate is needed. The quantitative restriction to sparse landings in the latter test uses an actual-integer inverse bound (§3). **Join (§6):** on the unmodified label family, the one exceptional-list hypothesis (RL₀) of [CROWD](CROWD.md) §4 would suffice for **both** jobs, with no separate one-tag hypothesis. §7 replaces even (RL₀)'s `Z^−120` allowance by an inverse-log-scale test, by deleting on the forward side.
 
-Label: CONDITIONAL on (S),(C) below, **both open**, and the indicated inputs. §3 PROVED relative to Mertens, Brun–Titchmarsh (BT), Stirling, CRT, elementary linear algebra and the matrix argument in SMOOTH §3 / [MESH](../z131/MESH.md) §§3–4. §4's implication from (B) uses QUADRATIC §§2–3,5. §5 uses the launch, forward and profile-count inputs of SMOOTH §§1–4,7 at `64dabdfcc`, including [CHARGE](../z129/CHARGE.md) §3, and for growing length [REFRESH](REFRESH.md) §§1–2,4 at `d1473cfc5` under its §0 hypotheses other than the inverse estimates replaced here. In particular these include Dirichlet GRH (external Lean verification reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Hughes arXiv:2612.15815v1 proof internals and the unrefereed z131 adaptations [INTERSECT](../z131/INTERSECT.md) (9) and [SIDESTEP](../z131/SIDESTEP.md) (4). §6 alternatively uses **open** (RL₀) and the elementary list and matrix transfers of CROWD `c4ee8cc52` §§2–4 (including [RECIP](RECIP.md) §2 at `911640503`) in place of (S),(C). No independent audit of those inputs.
+Label: CONDITIONAL on (S),(C) below, **both open**, and the indicated inputs. §3 PROVED relative to Mertens, Brun–Titchmarsh (BT), Stirling, CRT, elementary linear algebra and the matrix argument in SMOOTH §3 / [MESH](../z131/MESH.md) §§3–4. §4's implication from (B) uses QUADRATIC §§2–3,5. §5 uses the launch, forward and profile-count inputs of SMOOTH §§1–4,7 at `64dabdfcc`, including [CHARGE](../z129/CHARGE.md) §3, and for growing length [REFRESH](REFRESH.md) §§1–2,4 at `d1473cfc5` under its §0 hypotheses other than the inverse estimates replaced here. In particular these include Dirichlet GRH (external Lean verification reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Hughes arXiv:2612.15815v1 proof internals and the unrefereed z131 adaptations [INTERSECT](../z131/INTERSECT.md) (9) and [SIDESTEP](../z131/SIDESTEP.md) (4). §6 alternatively uses **open** (RL₀) and the elementary list and matrix transfers of CROWD `c4ee8cc52` §§2–4 (including [RECIP](RECIP.md) §2 at `911640503`) in place of (S),(C). §7 instead uses the **open** harmonic list test (HL) with those inputs; the optional one-good-root selection also uses QUADRATIC §2's grid lemma. No independent audit of those inputs.
 
 Scope: Strict whole-debt decreases among unrestricted minima at individually selected levels, with the same conclusions and limitations as SMOOTH (1) or REFRESH (1), respectively. Not an iteration from arbitrary states, no level-global minimum, payment, ES, effective onset, priority claim or resolution of (MT).
 
@@ -206,3 +206,59 @@ Compare this to the actual CRT count on u. It forces
 since `𝒟(u_l)−H_a(u_l)=𝒟(a)+𝒟(u_l−a)−1` and the total lost high width costs only `O(w^.98)`. Both quantities on the left are nonnegative. In particular `w I_high(u)≪T_*` **a posteriori**, and `w H_*(u)≪T_*` as well. On the low prefix the argument of §5 gives `I_low(u)≤I₀+O(δ)`; the population bound resets with `I(u)` and `O(T_*)` deficit. The constants can be fixed uniformly: the preceding deficit and high-block bound enter multiplied by `T_{i−1}=o(σ)` only. This proves the claimed joint substitution. ∎
 
 **Limit.** The list test remains open: the sum of list sizes in CROWD §4 (6) is allowed to exceed the number of actual roots. The iteration is conditional even for three bounded-ratio arrows with the prescribed banks, not a way to send the number of arrows to infinity at one p.
+
+## 7. Charge the exceptional d on the offer side, not at every progression
+
+The very small exceptional allowance in (RL₀) need not be paid inside (5). Use the same `Z₀,Y₀`, high/low split and list construction as §6. On each schedule the following weaker hypothesis suffices for the iteration, still at the original p. Again no proof of the hypothesis.
+
+For each i,g use all d of the form `qH′`, q prime as above and `H′` split on the high primes with the high quotas except for one less prime in the last block. Restrict to d for which some dyad of §6.1 (or the corresponding crowded calculation) can occur, whether or not a c is selected. Thus
+
+    |log(d/X)| ≪ w L exp(−w^.98),
+
+and d determines q and `H′`. In taking the CROWD §4 lists `𝔈_d`, use the union over the allowed l-dyads, frequencies, small moduli, classes and prefixes there, requiring the estimate whenever the stated size and coprimality hypotheses hold. In particular these lists do not depend on which `B₀,s` or incoming q-marks are later used. One can take consecutive dyads with endpoints powers of two for d and l. Mark d bad when a root of `F_g` mod d lies on the list.
+
+**(HL)** For each step and key let
+
+    ∑_{bad d} 1/d ≤ exp(−A_i),                σ_i=o(A_i),                (HL)
+
+uniformly; the RHS need not contain any negative power of `Z₀`. For example at most `O(D₀ L^−1−ε)` bad d on every d-dyad of length `D₀` suffices for any fixed `ε>0`, by summing `O(L)` dyads. Even `D₀ L^−1 exp(−A_i)` suffices by the same calculation with an immaterial constant. By contrast (RL₀) has `D₀ Z₀^−120`; `log Z₀/w→∞`. The comparison here uses the same lists including the simultaneous l-dyads. (HL) is a test of the **actual roots**, not a consequence of the list-size estimate.
+
+### 7.1. Deletion
+
+At each selected (1) use the largest l of H, `d=qH/l`. At most one c is taken per incoming b and offer `(s,g)`. Thus in (4) it suffices to discard bad d at the cost of the number of `(b,s)` before counting **any** c. Keep the compulsory splitting of `B₀` for `−pg` (clear from any admissible c). For each `B₀,s`, use the low incoming positive class expansion of §6.1 exactly as there. Fix d and one resulting class `dl≡v (K₀)`. The necessary primes l lie in a bounded-ratio interval at scale
+
+    U₀ ≍ X_{i−1} S/(d B₀),               log U₀ ≫ L exp(−2w^.98).
+
+The second bound uses `l>Y₀` on any nonempty interval. Since `K₀≤Z₀` and `(d,K₀)=1`, BT bounds their count by
+
+    ≪ X_{i−1} S exp(2w^.98)/(d B₀ L φ(K₀)).
+
+One l determines b. No condition on `d mod K₀` is needed, and no primality of d is used in this BT estimate. Now, with `J_H` the number of high factors, `J_H=O(w^.98)` and
+
+    ∑_{B₀ split} 1/B₀ ≤ 2^{−J+J_H} ∑_{B₀} Λ(B₀)
+                       ≤ 2^{−J} L exp(−B+O(w^.98)).
+
+Indeed the band orientations only improve the first bound and the second is SMOOTH (17)'s factorial estimate on the low prefix, omitting a log contribution of order at most `w^.98`. The multiplier sum, positive expansion, and `S=2^J exp(−σ)/E` therefore bound the discarded selected records by
+
+    ≪ X/(DE) exp(−wI−B−σ+O(T_{i−1}+w^.98)) ∑_{bad d} 1/d.
+
+By (HL) this is `o(M)` in (4), after the cuts and key selection, independently of all earlier choices. This cancellation would be lost by bounding the contributions of a bad d separately for each expanded c-mark list.
+
+### 7.2. The remaining records
+
+Now in **both** inverse calculations of §6 use only `m₀=qH=dl` with d not bad. Define K and all cell counts using just these records. The sparse/crowded partition may change; none of the arguments required it to be fixed in advance.
+
+* In (5) restrict the sum on both sides to this same mask. The proof uses only good d; in particular this restriction, made before any signed expansion, is independent of U. The last-block and canonical-largest cuts on l are still intervals. All main-term upper bounds in §6.1 are unchanged.
+* In §6.2 use the analogous (B₀) upper bound only for this mask. Split off the **same largest** l as in §6.1, so that the mask is a function of d. Apply (7) of CROWD on good d with `A=EW`, W the low lcm, and the low progression modulus. Its main term is bounded as in CROWD §4 by the l-progression count; there is no exceptional-d term. Alternatively the analogue of (5) with `B₀U` replaced by W and the same absolute error works directly, since the low product and progression bounds are unchanged and `W≥B₀` for each constituent. The error fits even the smallest positive density by `A,K₀≤Z₀`.
+
+Hence (HL) alone replaces (RL₀) in the join, relative to the other inputs there. This is a smaller **required saving** on the translating-root exceptional set, not a proof of any saving on it. ∎
+
+### 7.3. Optional: one good root per d instead of all
+
+If one may choose the output c **after** the parent and offer cuts, one may weaken (HL) further, marking d bad only if **all** its roots are on the list. There is no assertion here about an adversarial choice of c. Use the same §7.1 deletion on these d. For other d keep only c with `c mod d` off the list. The argument in §7.2 works unchanged: retain the same subcollection of roots at each d in every term of (5) and the crowded estimate. It is independent of all the c-mark expansions. The main terms have `ρ_g(d)` replaced by the number of retained roots at d, independent of U; on the sparse calculation this is crucial before Bonferroni. No gain from an unconditional fraction of z off the list is being used.
+
+Here are the additional forward checks. On an offered label all components split. Fix any good root at d, any orientation at l and on the bands. Vary just the `J−J_H` **low** medium orientations in QUADRATIC §2's grid lemma, for the interval `c∈V_i`, `E|c`. The arc length times `2^{J−J_H}` is
+
+    ≍ exp(σ) (X_i/X_{i−1}) 2^{−J_H} ≥ exp(.9σ)
+
+for large p since `w^.98=o(σ)` on both schedules. The logarithm of the number of low orientations is `(log 2+o(1))w`, so the same grid proof (including the moment order `2⌈exp(500)w/σ⌉`) applies. Its failure probability is `O(L^−20)` for uniform q-digits modulo the low medium product, simultaneously in the translating arc. Thus the choice of good root at d may depend on q. As in the alternative spacing handoff of QUADRATIC §2, BT at fixed `P,g,s` costs `O(L^−20 X S/(P L))` exceptional primes q even without the `4Ds` congruence, each fixing at most one b. Summing over `P,s,g` gives `O(X L^−17)` exceptional b, negligible in the forward exceptions. We can therefore make the required c selection on all remaining offers from d with at least one good root, and choose arbitrarily on offers to be deleted. This auxiliary arc use only guarantees reachability of a chosen d-root, not extra-prime equidistribution at a uniform translate. ∎
