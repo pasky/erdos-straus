@@ -8,6 +8,8 @@ Label: PROVED relative to Dirichlet GRH (external Lean verification reported in 
 
 Result (§5): With at least `Y/l^22` choices of y, the middle lift can minimize over **both types** at small coefficient and gcd, or small reduced complementary ratio, simultaneously, with many actual eligible divisors. A bounded-prime-count argument and Pell deletion give additional price and quotient lower bounds (7) for any cheaper lift. Label: PROVED relative also to the real quadratic norm count as in [SCALE](../z131/SCALE.md) §4 (elementary ideal and unit bounds, divisor bound), not its CM hypothesis.
 
+Result (§6): Additional simultaneous lower bound on every cheaper lift in terms of `x/P⁺(x)`, where `P⁺` is largest prime factor. Label: PROVED relative to §5, not a prime-factor assertion for x.
+
 Scope: A different incoming population from KIT §§2,7; **not** a bridge on KIT's locked law, a new all-minimum chain or payment. The new ingredient is a dense prime arrival via a small direct level at full credit, paying the moving nonresidue and two root tests by summing compatible progressions. This permits [CUT](../z132/CUT.md) §5's absolute collision bound to work on real arrivals. The launch/arrival construction is independent of every bank. Releasing minimization at the small direct levels is material.
 
 Review: none.
@@ -193,3 +195,21 @@ We discard a further `o(Y/l^22)` y by elementary norm counts. With fixed positiv
   For nonzero right side this costs `≤Y^(1−ε+o(1))` y by summing over `j,v₀` under their product bound and over the specified `a₀`. Otherwise `d v₀ y²=a₀z²`. Since y is prime and does not divide x, it divides z, so `z=y`, `a₀=d v₀` as claimed.
 
 All costs fit the deletion budget. Subtract also §3's `O((n/l^25)(Y/2^r+√Y l^C+Y l V/n))=o(Y/l^22)` exceptions to get the stated common arrivals. This still does not determine the unrestricted minimum: for example we have not controlled Type II with a large G and large reduced complementary height together. ∎
+
+## 6. The unrestricted debt versus the largest prime of x
+
+In §5 we may require simultaneously, for **every** cheaper lift of either type,
+
+    z · min(Ga, Gv, a₀v₀) > Y^(1−ε).                                 (10)
+
+Indeed the first quantity is the price. For the third, in II, `k|v₀+a₀z²` suffices to do the same deletion as for `v₀+p a₀z²` in I. For the second, multiply the congruence by `4Gv²` to get, after cancelling units (cf. [FREE](../z131/FREE.md) §2),
+
+    k | 4Gv² + (p² or p) z²                       in I or II respectively.
+
+Use (9) on these integers, again `≤p³` when the product `Gv z≤Y^(1−ε)`. As in §5.3 this deletes `≤Y^(1−ε+o(1))` y over all triples, before making the final subtraction. This proves (10) with the §5 count unchanged.
+
+Write `Q=P⁺(x)`, `M=x/Q`. Since `x=Gav` at least one of the three pairwise products is ≤M. Consequently the **unrestricted** minimum at the middle level is at least
+
+    min(y, Y^(1−ε)/M).
+
+If `M≤Y^δ` the pure Type II minimum is **exactly y**. In fact (8) excludes `G≤M` for Type II, so `Q|G` and `av≤M`, in (6). A cheaper Type I lift then necessarily has `Q|a`: if `Q|G` then `av≤M`, while `Q|v` implies `Ga≤M`, both in (6). In particular all these cheaper lifts credit Q. This would not itself pay x, nor give a bank hit at a smaller replacement for y. No dominant-prime supply for x is known here: the sieve concerns primes only through `Y^δ`, not the splitting of the enormous residual factor. Nothing forces the existence of even one arrival with `M≤Y^δ`.
