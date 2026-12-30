@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: At each sufficiently large hard prime, for any fixed R one has R strict **power-factor** whole-debt drops at **exhibited** lifts; the first debt is an unrestricted minimum, the subsequent lifts have **full credit** and are **not** minima. Every surviving arrival before the last drop has many continuations even if its next type is specified there. All levels after launch can lie below `p^ε` for any fixed ε>0.
+Result (§§1–4): At each sufficiently large hard prime, for any fixed R one has R strict **power-factor** whole-debt drops at **exhibited** lifts; the first debt is an unrestricted minimum, the subsequent lifts have **full credit** and are **not** minima. Every surviving arrival before the last drop has many continuations even if its next type is specified there. All levels after launch can lie below `p^ε` for any fixed ε>0.
 
 Label: PROVED relative to Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the GRH prime-character estimate and least-nonresidue bound, quadratic reciprocity, [CHARGE](../z129/CHARGE.md) §3, van der Corput differencing and second-derivative test, Erdős–Turán, Mertens, lower fundamental lemma in dimension three, CRT and Hensel. No Hughes, (Q), Selberg or prime-values hypothesis. No effective onset or priority claim.
 
-Result (§§5–7, separate): At each sufficiently large hard prime a full-credit II transfer cuts the debt from `p^{1−o(1)}` to `p^o(1)` with the **least** debt at the receiving level among both types subject to smoothness of the product of the gcd and uncredited factor. Its inverse shift is active with no small primes on the negative complementary divisor. The small debt can be prescribed in compatible classes after the shift. Label: PROVED relative to the same prime, reciprocity and sieve inputs, CRT and an elementary complete quadratic character sum. The cofactor input here is a lifted debt, **not** a minimum or an output of §§1–4.
+Result (§§5–7, separate): At each sufficiently large hard prime a full-credit II transfer cuts the debt from `p^{1−o(1)}` to `p^o(1)` with the **least** debt at the receiving level among both types subject to smoothness of the product of the gcd and uncredited factor. Its inverse shift is active with no small primes on the complementary divisor of negative character. The small debt can be prescribed in compatible classes after the shift. Label: PROVED relative to the same prime, reciprocity and sieve inputs, CRT and an elementary complete quadratic character sum. The cofactor input here is a lifted debt, **not** a minimum or an output of §§1–4.
 
 Extension (§§8–9): The adaptive chain of §§1–4 can have length `≍log log log p`, still with last debt much larger than one. Alternatively for fixed R **all** levels after launch and all debts may be at most `exp((log p)^{1−c_R})` with explicit `c_R>0`. Label: PROVED relative to the same arithmetic and sieve inputs, using an elementary classical Vinogradov mean-value argument below instead of the repeated differencing. Not asserted for unrestricted minima after launch.
 
@@ -29,7 +29,7 @@ STATUS delta: none.
 |F3 composites|Prime p used for the signs and gcds. No prediction at 4545.|
 |F4 restricted|Not even an integral solution, much less ★, López or II₁ at 409,2521,3361.|
 
-All sampling, also at near squares, fixes p. The large counts are of **unpaid** states. We beat the inverse multiplicity cost of [DILATE](../z131/DILATE.md) §§2–3 by roughness on both sides, a small menu of corrections, and a real reciprocal estimate on each *lifted* progression. The long progression is paid for by giving up minimality. No control of a final divisor in its tied class (FRONTIER B2).
+All sampling, also at near squares, fixes p. The large counts are of **debts greater than one**, not of solutions. We beat the inverse multiplicity cost of [DILATE](../z131/DILATE.md) §§2–3 by roughness on both sides, a small menu of corrections, and a real reciprocal estimate on each *lifted* progression. The long progression is paid for by giving up minimality. No control of a final divisor in its tied class (FRONTIER B2).
 
 ## 1. Statement
 
@@ -56,7 +56,7 @@ Thus the full preceding debt divides the next credit, and `b_i/b_{i+1}>p^(δ_i/2
 
     n₀=⌈100(R+1)w⌉,     n_{i+1}=⌈100 w n_i⌉       (0≤i<R−1).
 
-Thus `log B_i≤31 w n_i=O_R(w^{i+2})`. The arrivals are states `(k_i,b_i,V_i)` of (2) with `B_i|b_i`; `b_i/B_i`, `V_i` and `k_i` have no prime factors through `p^ρ_i`, `ρ_i=η_i/s` for a sufficiently large absolute constant s. We thin the states backwards in §4. At any retained state, for either `α=p/T`, a product g of at most `⌈1/ρ_i⌉` bank primes makes `−αg` square at every prime of `k_i`. Use **any** such g and any one root class
+Thus `log B_i≤31 w n_i=O_R(w^{i+2})`. The arrivals are states `(k_i,b_i,V_i)` of (2) with `B_i|b_i`; `b_i/B_i`, `V_i` and `k_i` have no prime factors through `p^ρ_i`, `ρ_i=η_i/s` for a sufficiently large absolute constant s. We thin the states backwards in §4. At any retained state, for either `α=p/T`, a product g of at most `⌈1/ρ_i⌉` **distinct** bank primes makes `−αg` square at every prime of `k_i`. Use **any** such g and any one root class
 
     1+αg c² ≡ 0 mod k_i.                                              (3)
 
@@ -64,7 +64,7 @@ There are many allowed next debts c in that class. For each, the DILATE §2 read
 
     G=x_i/g,    u=g c,    d=g,    credit=x_i,    debt=c.
 
-Indeed `4x_i≡p mod k_i` gives the original congruence, and the gcd is exact. This releases all earlier slots. The actual *lift* is important: `c>k_i`, so even its least representative up to sign gives a cheaper lift with this same g. In particular these are not the minima required in [SMOOTH](../z132/SMOOTH.md) §1.
+Indeed `4x_i≡p mod k_i` gives the original congruence, and the gcd is exact. No earlier slot is required to persist. For `j=(1+αg c²)/k_i` the triple reads `4/p=1/x_i+1/(p j x_i)+c²/(T G j)`. It would require `c²|G` to be paid as written, since `c<p` and `(c,j)=1`. At every step in §§1–4 and §§8–9 the next debt is a multiple of Q and `Q∥x_i` by roughness. When §10 changes the last debt choice, it has a planted prime outside `B_i` below the roughness threshold of `x_i/B_i`, also preventing payment. The actual *lift* is important: `c>k_i`, so even its least representative up to sign gives a cheaper lift with this same g. In particular these are not the minima required in [SMOOTH](../z132/SMOOTH.md) §1.
 
 ## 2. A real reciprocal estimate from each root class
 
@@ -161,11 +161,11 @@ Here `W=p^{1−o(1)}` is deliberately nonminimal at q. The outgoing coefficient 
 
     4/p=1/x+1/(p j x)+c²/(p G j).
 
-In (10) the last term is reduced; for the first row of (11) use `W²>x_q`, `(W,p)=1` and `(W,(1+QW²)/q)=1`. Neither row keeps the earlier denominators by requirement.
+In (10) the last term is reduced; for the first row of (11) use `W²>x_q`, `(W,p)=1` and `(W,(1+QW²)/q)=1`. No equality of denominators between the rows is required.
 
 **Guard.** For any competing lift at k write `x=F d v`, `d=(u,x/F)`, debt `z=u/d`, so `(z,v)=1`. Among **both** types with all primes of `dv` at most `k^γ`, c is the least possible debt. In particular this holds among all lifts paying W in their credit with `d≤k^γ`: their uncredited v must divide B. Any cheaper lift paying W needs a prime `>k^γ` of W in its gcd. This is not an unrestricted minimum. In (9) the actual square-class divisor is `m=4jG−c²` by `x=GQ`; the test gives no `m≡−1 mod 4j`. The change from partial to integral payment still needs an additional argument.
 
-**Optional preceding whole transfer.** One can first choose a prime `q₀∈(L¹⁶,2L¹⁶]`, `q₀≡−p mod 4Q`, then a prime `q∈(L⁶⁰,2L⁶⁰]` as in (8) with `q≡−p+2B s mod 2B q₀`, where `1+Q s²≡0 mod q₀`, orientation chosen as in (8). These are reduced classes; `4Q|2B`. The GRH errors `O(√X L²)` in the log-weighted counts at scales `X=L¹⁶,L⁶⁰` are negligible since `Q≪L², B≪L⁴`. At `q₀` a full-credit II lift with gcd Q has debt `W₀=(p+q)/(2B)` since `W₀≡s mod q₀`. Then `W₀|x_q` and `W₀/W>3/2` eventually. Again this is not a minimal start.
+**Optional preceding whole transfer.** One can first choose a prime `q₀∈(L¹⁶,2L¹⁶]`, `q₀≡−p mod 4Q`, then a prime `q∈(L⁶⁰,2L⁶⁰]` as in (8) with `q≡−p+2B s mod 2B q₀`, where `1+Q s²≡0 mod q₀`, orientation chosen so `q₀∤−p+2B s` by the same two-sign argument as in (8). These are reduced classes; `4Q|2B`. The GRH errors `O(√X L²)` in the log-weighted counts at scales `X=L¹⁶,L⁶⁰` are negligible since `Q≪L², B≪L⁴`. At `q₀` a full-credit II lift with gcd Q has debt `W₀=(p+q)/(2B)` since `W₀≡s mod q₀`. Then `W₀|x_q` and `W₀/W>3/2` eventually. Again this is not a minimal start.
 
 ## 6. Programming the shift and the small-prime guard
 
