@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: In [z132 QUADRATIC](../z132/QUADRATIC.md) the conditional descent only needs (A) for **`(U,K)=1`**, with the original (B). At almost all q in the prescribed progression, **simultaneously every prime off the label above the medium cutoff puts at most four actual outputs in each residue**. This permits adaptive exclusions and pairwise disjoint medium hit lists throughout a history, also on the growing scales of [REFRESH](REFRESH.md). Not a proof of the required two-sided discrepancy.
+Result: In [z132 QUADRATIC](../z132/QUADRATIC.md) the conditional descent only needs (A) for **`(U,K)=1`** on a narrow strip of **large** `ω(U)` (§7), and (B) only for `(R,K)=1`. At all but a small exceptional count of q in the prescribed progression, **simultaneously every prime off the label above the medium cutoff puts at most four actual outputs in each residue**. This permits adaptive exclusions and pairwise disjoint medium hit lists throughout a history, also on the growing scales of [REFRESH](REFRESH.md). Not a proof of the required two-sided discrepancy.
 
-Label: PROVED relative to Brun–Titchmarsh (BT), Mertens and CRT in §§2,5; §3 uses QUADRATIC §2's grid lemma, [z132 SMOOTH](../z132/SMOOTH.md) (17) and its inputs including Dirichlet GRH. The selection implication in §§3–4,6 is CONDITIONAL on the forward and other inputs of those notes (§0 of each, at `64dabdfcc`, including their unrefereed analytic adaptations), (A) restricted as above and (B); the growing variant uses the corresponding scales and hypotheses of REFRESH §§1–4 at `d1473cfc5`, with (A′) likewise restricted.
+Label: PROVED relative to Brun–Titchmarsh (BT), Mertens and CRT in §§2,5; §3 uses QUADRATIC §2's grid lemma, [z132 SMOOTH](../z132/SMOOTH.md) (17) and its inputs including Dirichlet GRH. The selection implication in §§3–4,6 is CONDITIONAL on the forward and other inputs of those notes (§0 of each, at `64dabdfcc`, including their unrefereed analytic adaptations), (A) restricted as above and (B); the growing variant uses the corresponding scales and hypotheses of REFRESH §§1–4 at `d1473cfc5`, with (A′) likewise restricted. §7 proves the further restriction on (A)/(A′) using elementary moments, binomial interpolation and the cited model bounds.
 
 Scope: Each prescribed sufficiently large hard prime, each fixed length or §6's growing length. One exhibited Type II minimizer at each selected level, not every minimizer of that level or a minimum across levels. No integral triple, effective onset or priority claim.
 
@@ -64,7 +64,7 @@ in the notation of SMOOTH §§2,4. The launch remains unchanged.
 
 ## 4. Why shared tests can be removed from (A)
 
-In QUADRATIC §4 bound only nonregular tuples satisfying (1). Expand the positive q-majorant of its §3. For each resulting class K,v use the signed deviation `Z_ε` there with the primes of K removed as well as those of P. On a counted tuple this changes the statistic by `O(w L^{−10⁹})`: each medium prime of K marks a hit of (4), hence **not** of `F_g(c)` by (1). The threshold `T=wδ_i/(2(log w)²)` in that proof is unchanged, since the total centering error is still `O(w^.4)=o(T)` and the initial deviation exceeds `2T`. Now take the upper even moment over **all** `H(P)` pairs in that class, forgetting (1) after applying the threshold. In its expansion the nontrivial U satisfy `(U,KP)=1`. The independent centered-moment estimate and absolute coefficient bound of QUADRATIC §4 apply without change to this sublist. Thus its (5) for tuples satisfying (1) follows from (A) only off K. The crowded bound (6) may simply drop (1) and use (B) as stated. QUADRATIC §6 proves the claimed conditional iteration. In particular this does not charge a relative `exp(−w^.99)` error for an individual shared test: we changed the selection before taking moments.
+In QUADRATIC §4 bound only nonregular tuples satisfying (1). Expand the positive q-majorant of its §3. For each resulting class K,v use the signed deviation `Z_ε` there with the primes of K removed as well as those of P. On a counted tuple this changes the statistic by `O(w L^{−10⁹})`: each medium prime of K marks a hit of (4), hence **not** of `F_g(c)` by (1). The threshold `T=wδ_i/(2(log w)²)` in that proof is unchanged, since the total centering error is still `O(w^.4)=o(T)` and the initial deviation exceeds `2T`. Now take the upper even moment over **all** `H(P)` pairs in that class, forgetting (1) after applying the threshold. In its expansion the nontrivial U satisfy `(U,KP)=1`. The independent centered-moment estimate and absolute coefficient bound of QUADRATIC §4 apply without change to this sublist. Thus its (5) for tuples satisfying (1) follows from (A) only off K. For the crowded bound (6), keep (1) for every counted tag up to the positive q-mark expansion in QUADRATIC §§3,5. A prime of R already divides `F_g(c)`, so it cannot be a medium q-mark for **any** of these tags. Discard marked terms with `(K,R)>1` as identically zero (`k₀` has primes below the medium and band ranges). Now drop (1) and use (B) only with `(K,R)=1`. The q-mark cost can only decrease since the expansion is positive. QUADRATIC §6 proves the claimed conditional iteration. In particular this does not charge a relative `exp(−w^.99)` error for an individual shared test: we changed the selection before taking moments.
 
 **Screens.** F1: launch splitting at `3 mod 4` fails on odd unit squares; §2 is only an upper bound and need not fail there. F2: the lock uses `4bs−1` and the literal square coefficient 4, not a numerator-8 lift at 131 or 241. F3: prime p enters the gcd and inherited twists, no conclusion for 4545. F4: no payment on ★, López or II₁, in particular none predicted at 409, 2521 or 3361. All averaging is over auxiliary labels, primes and roots at this p, also for near-squares. This removes a prime-overlap cost in an unpaid descent, not the terminal B2 condition.
 
@@ -92,7 +92,7 @@ In particular the worst mass that any one residue can capture among the `≫exp(
 
 ## 6. History, adaptive exclusions, growing length
 
-**Allowed extra choices.** At each step ending at `b_i`, `i≥2`, after seeing the retained incoming b and its chosen history, ban any set of `≤exp(.5σ_i)` medium primes from `F_g(c)`. The set is common to the offers for this parent; it may depend on the full offer list. Then, separately for each surviving offer, ban any `≤exp(.5σ_i)` pairs `(l, residue)` from c with `l≥Y` prime off `Pq`, even after seeing all the possible c. Select a c meeting the bans and (1) per retained offer. In REFRESH use its parent and offer cuts, making the list bans before the offer cut and the individual bans afterwards. Its conditional conclusion, including the final count of distinct debts, still follows with (A′) restricted to `(U,K)=1` and (B). The fixed-length result of §§3–4 likewise permits the additional bans. In particular use the first bans to include the union of **all preceding** retained medium lists of `F_f(b)` along this history, of size `≤100rw`. Every two lists on the resulting history are then disjoint. No promise of disjointness between different histories.
+**Allowed extra choices.** At each step ending at `b_i`, `i≥2`, after seeing the retained incoming b and its chosen history, ban any set of `≤exp(.5σ_i)` medium primes from `F_g(c)`. The set is common to the offers for this parent; it may depend on the full offer list. Then, separately for each surviving offer, ban any `≤exp(.5σ_i)` pairs `(l, residue)` from c with `l≥Y` prime off `Pq`, even after seeing all the possible c. Select a c meeting the bans and (1) per retained offer. In REFRESH use its parent and offer cuts, making the list bans before the offer cut and the individual bans afterwards. Its conditional conclusion, including the final count of distinct debts, still follows with (A′) restricted to `(U,K)=1` and (B) to `(R,K)=1`. The fixed-length result of §§3–4 likewise permits the additional bans. In particular use the first bans to include the union of **all preceding** retained medium lists of `F_f(b)` along this history, of size `≤100rw`. Every two lists on the resulting history are then disjoint. No promise of disjointness between different histories.
 
 **Proof.** On either scale use §5 and the grid lemma for `V_i`: the length times `2^J` is `≍exp(σ_i)X_i/X_{i−1}≥exp(.95σ_i)` eventually, since `w^.98=o(σ_i)` uniformly at the REFRESH steps. In that case the same grid proof applies as in its §2: `m²=o(w)`, arc length `L^{−log 2+o(1)}`, after rounding `2^J δ_arc≥exp(.7σ_i)`. Hence require `≥exp(.9σ_i)` candidates on the shorter interval and the simultaneous separation property, at the same `≪XL^{−17}` unweighted exceptional-b cost as in §3. It fits REFRESH (9) too since `X_{i−1}=XL^{−o(1)}` and `I(t)≤I₀+o(1)` with `I₀=2 log 2−1`.
 
@@ -100,4 +100,64 @@ We must not assume a banned label prime destroys only one correction. First excl
 
 Now each medium prime divides `4bs−1` for at most one s, since `s≤S<Y`. Thus the parent bans delete at most `exp(.5σ_i)` offers in order to have them off P, before making any c choice. This is negligible in the offer bound `(2^{d_{i−1}}/E) exp(−B_i−O(σ_i))`, which still exceeds `exp(.6d_{i−1})` by the scale comparisons of SMOOTH (4) or REFRESH §2. All medium primes are below q. Each parent ban now forbids at most two classes of c; the same holds for each of the `≤100w` primes used for (1), off P by (4). By §5 these and the separate individual bans cost `O(exp(.5σ_i)+w)` candidates per remaining offer. Thus at least one choice survives on each, also if arbitrary offers were discarded under REFRESH's rule. No independence of the bans is used.
 
-For the growing variant replace `Z_c` in REFRESH §3 by its sum off K. As in §4 this changes its value on (1) by `O(w log w/Y)`, since `max|z_v|≪log w`. The threshold can be decreased from `G_*/2` to `G_*/3` without changing the order in its (6). The independent moment and coefficient estimates of its (7) remain valid on the reduced list, so (A′) off K suffices for (6) **on (1)**. Equivalently one can assume (7) itself with the sum off K. Use this in the inverse-step upper bound with (1), dropping the further bans. Leave the crowded-label calculation unchanged as an upper bound without (1) or bans. Thus all these selections incur no new logarithmic cost order in the induction. ∎
+For the growing variant replace `Z_c` in REFRESH §3 by its sum off K. As in §4 this changes its value on (1) by `O(w log w/Y)`, since `max|z_v|≪log w`. The threshold can be decreased from `G_*/2` to `G_*/3` without changing the order in its (6). The independent moment and coefficient estimates of its (7) remain valid on the reduced list, so (A′) off K suffices for (6) **on (1)**. Equivalently one can assume (7) itself with the sum off K. Use this in the inverse-step upper bound with (1), dropping the further bans. In the crowded-label calculation use the same zero-term deletion as in §4. Thus all these selections incur no new logarithmic cost order in the induction. ∎
+
+## 7. A narrow strip of high factorial orders suffices
+
+There is a different way to remove **all** the one-extra-prime tests, not to prove them. In fact one can leave a gap at the bottom of the factorial expansion whose width is much larger than the width of the retained strip. The main obstacle to simply padding by extra hits is that tuples with few such hits could vanish under the new weight. We account for these tuples by an interpolation polynomial which is identically 1 at the low integer counts. This argument works in a single fixed q-progression, with no change to the actual observations.
+
+**Claim.** In §§4,6 assume (A) or (A′) only for `(U,K)=1` and
+
+    b₀ ≤ ω(U) ≤ b₀+2k,                                                   (5)
+
+where `b₀=⌊w^.99⌋` and `k=⌊w^{(α_{i−1}+3α_i)/4}⌋` in the fixed-length case, `b₀=⌊w^.985⌋` and `k=⌊T_i/√τ⌋` in REFRESH (`T_i=wδ_i²`, `τ=log log w` there). Keep (B) off K. The corresponding conditional conclusions still follow. The bounds in (5) are within the original ranges since `k log w=o(b₀)`. There is no claim of comparability with other sufficient tests on *pooled* observations.
+
+Write `m=m(c)` for the total distinct medium hits of `F_g(c)` off KP, `μ=∑_{l∈𝓜, l∤KP} ρ_g(l)/l=(1−w^−.02)w+O(w^.4)` by SMOOTH §2. Use `δ=δ_i` on the respective scale. In either case
+
+    b₀²/μ + b₀δ = o(k),         k=o(wδ²),          log(1/δ)=O(log w).        (6)
+
+For instance in the fixed case the exponent of `b₀δ` is `.49+α_i/2`, smaller than that of k by `(α_{i−1}+α_i)/4−.49>0`; `b₀²/μ≪w^.98`. In REFRESH `b₀δ=w^{.975+o(1)}`, `b₀²/μ≪w^.97`, `k≥w^.98` eventually and `k=w^{.98+o(1)}`.
+
+Use the independent c-model on primes off KP with Bernoulli means `θ_l=ρ_g(l)/l`, denoting its expectation by 𝔼. Let `𝒮` be the sum over all actual pairs in `H(P)` in this q-progression. For a multilinear polynomial B in the hit indicators let `B⁺` be obtained by taking absolute coefficients. The consequence of (5) is simply
+
+    |𝒮 B − H(P) 𝔼 B| ≤ M(P) exp(−b₀) 𝔼 B⁺                              (7)
+
+when every nonconstant monomial has degree in (5), using the idempotence of the indicators. The constant term cancels, even when it is 1. We also use `H(P)≪M(P)` from the grid lemma as before. If P does not split there is nothing to show.
+
+### 7.1. Low totals without a low-degree test
+
+Let `f(x)=(1−x/μ)^{−2k}` for `0≤x<μ`. Use the forward difference operator `Δ` and put
+
+    T(x)=∑_{0≤j<b₀} binom(x,j) Δ^j f(0),       B(x)=(1−x/μ)^{2k} T(x).
+
+The coefficients `Δ^j f(0)` are positive: they are integrals of the positive jth derivative over sums of j unit intervals, or one may expand at zero. Thus B is nonnegative on nonnegative integers. Newton's finite difference identity gives `B(m)=1` for `0≤m<b₀`. In particular B as a polynomial of the indicators has **no terms of degrees 1 through `b₀−1`**: its coefficient on any set of d indicators is `Δ^d B(0)` by inclusion-exclusion. Its degree is at most `b₀−1+2k`.
+
+Moreover `B(m)` is nonincreasing on integers `0≤m<μ`. Indeed the full sum through `j=m` in T is `f(m)`. Form probabilities given by these summands divided by `f(m)`. When m increases by one, the old summands are multiplied by `(m+1)/(m+1−j)`, increasing in j, and a new last term is added. Thus the probability of `j<b₀` cannot increase: this probability is B(m). For `m₀=⌊μ−.4wδ⌋` we have `m₀>b₀` eventually. On `m≤m₀`,
+
+    B(m) ≥ B(m₀) ≥ (.3δ)^{2k} T(μ) exp(−O(b₀δ)).                         (8)
+
+Indeed `binom(m₀,j)/binom(μ,j)≥exp(−O(b₀δ))` uniformly for `j<b₀` by product comparison. Here and below `binom(μ,j)` uses real μ and is positive.
+
+In the model `𝔼 exp(t(m−μ))≤exp(O(μt²))` for `|t|≤1`, by independence. For `Z(m)=T(m)/T(μ)`, or `Z(m)=binom(m,b₀)/binom(μ,b₀)`, we have
+
+    0≤Z(m)≤exp(O(b₀²/μ)) max(1,(m/μ)^{b₀}),     𝔼 Z(m)² ≤ exp(O(1+b₀²/μ)).
+
+The first follows termwise by factorial comparison and the second from `log x≤x−1` and the exponential bound. The same exponential bound gives `𝔼 |m−μ|^{4k} ≤ (C k μ)^{2k}` by using cosh at `t=√(k/μ)`. Hence by Cauchy
+
+    𝔼 B(m) ≤ T(μ) exp(o(k)) (C k/μ)^k.
+
+For the absolute cost `𝔼 B⁺`, the coefficients of `T(m)` in the indicators are nonnegative (`binom(m,j)` is the jth elementary symmetric sum). Expand the other factor with `+` instead of `−` before making the indicators idempotent. This bounds `𝔼 B⁺` by `𝔼[(1+m/μ)^{2k} T(m)]≤T(μ) exp(O(k))`, using the same exponential and square-mean bounds. Consequently (7), (8) give
+
+    𝒮 1_{m≤m₀} ≪ M(P) [ exp(o(k))(C₁ k/(wδ²))^k + exp(−b₀/2) ].          (9)
+
+Here the division by `(.3δ)^{2k}` costs `exp(O(k log w))` against the absolute error. In the fixed case (9) is `≪ M(P) exp(−Ω(k log w))`, with the constant allowed to depend on the fixed length; in REFRESH it is `≪ M(P) exp(−Ω(k log τ))`. Thus even if *only* a lower tail on total extra hits is needed, this part works separately (also for any other fixed positive constant in place of `.4`, adjusting `.3`).
+
+### 7.2. Pad the remaining profile moment
+
+Now suppose `m>m₀`. Put `W(m)=binom(m,b₀)/binom(μ,b₀)≥exp(−O(b₀δ))=exp(−o(k))` in this range. For the centered sums Z of §4 or §6 (off KP), use
+
+    B=W(m) Z^{2k}.
+
+Every term has degree in (5) after idempotence, regardless of repeated indices. In the fixed case `𝔼 B ≤ exp(o(k))(C₂ k w)^k` by Cauchy, the square-mean bound on W, and the same centered moment at order `4k` as in QUADRATIC §4. In REFRESH it is `≤exp(o(k))(C₂ k G_*)^k` by the identical argument from its §3 with `4k` (the exponential parameter `√(2k/G_*)≤1/2` eventually). The absolute polynomial cost in both cases is `𝔼 B⁺≤exp(O(k log w))`: as W has nonnegative coefficients use `W(C log w)^{2k}(m+μ)^{2k}` before collecting, then Cauchy and the moment bound for `m−μ`. Thus (7) again costs `≪ M(P) exp(−b₀/2)` in absolute error.
+
+After dividing by the lower bound for W, Markov at the thresholds of §§4,6 gives the same reductions as there. Explicitly, in the fixed case the main bound per sign vector is `M(P) exp(o(k))(C₃ k(log w)^4/(wδ²))^k`; in REFRESH per test it is `M(P) exp(o(k))(C₃ k/G_*)^k`, `G_*≫wδ²` on the tested profiles. The number of tests is `≤exp(O(w^.1 log w))` on either scale; the error and the loss `exp(o(k))` fit inside the savings of (9). This proves the claim. ∎
