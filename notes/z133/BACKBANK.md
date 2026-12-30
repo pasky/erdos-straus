@@ -4,13 +4,15 @@
 
 Result: At each sufficiently large hard prime, one can arrange a locked arrival with a prime bank **on its own payment integer**, whose one-use products cover every quotient of order `≤exp(.2J)` separately, including the entire simultaneous small-prime part of the payment group. Here `J∼(log X)^(3/4)`, and X is the arrival scale in §1. One can actually credit a prescribed large factor and force a much smaller unrestricted minimum on a new level, **not** credit the whole debt. The full class would pay by §2.
 
-Label: CONDITIONAL on Dedekind ERH for all number fields and the uniform Hecke explicit-formula input of [z132 KIT](../z132/KIT.md) §7.2 (including Dirichlet GRH; external verification reports as there, unrefereed; no formalization or independent verification here). Other inputs: elementary [CHARGE](../z129/CHARGE.md) §3, the Dirichlet GRH prime-character estimate as in [CUT](../z132/CUT.md) §§1–2, quadratic reciprocity, CRT, Kummer theory and conductor-discriminant as in KIT, finite abelian Fourier analysis, Erdős–Turán, the dimension-one lower linear sieve, Mertens, PNT, elementary moments and divisor bounds. No Hughes input. Sources at `64dabdfcc`. No effectivity or priority claim.
+Label (§§1–6): CONDITIONAL on Dedekind ERH for all number fields and the uniform Hecke explicit-formula input of [z132 KIT](../z132/KIT.md) §7.2 (including Dirichlet GRH; external verification reports as there, unrefereed; no formalization or independent verification here). Other inputs: elementary [CHARGE](../z129/CHARGE.md) §3, the Dirichlet GRH prime-character estimate as in [CUT](../z132/CUT.md) §§1–2, quadratic reciprocity, CRT, Kummer theory and conductor-discriminant as in KIT, finite abelian Fourier analysis, Erdős–Turán, the dimension-one lower linear sieve, Mertens, PNT, elementary moments and divisor bounds. No Hughes input. Sources at `64dabdfcc`. No effectivity or priority claim.
 
 Scope: A new population, not KIT §1's concentrated alternative, and larger than its polylogarithmic scale. No passage from different subsets in every small quotient to one subset in the full group. No claim of ES, of a whole-debt transfer on the last move, or of a minimum over levels.
 
+Result/Label (§§7–8): PROVED, elementary (period interpretation via Elsholtz–Tao and [WILD_ES](../z78/WILD_ES.md) §6). Even near-full credit at a level dividing N times a small modifier is sparse over p, uniformly for the rich arrivals of §1. Separately, when a long bank product supplies the entire odd part of the indicated seven-chart periods, the available class collapses to the standard one. Neither excludes exits at other levels or periods.
+
 Review: none.
 
-Triage: NULL (pointwise partial payment).
+Triage: NULL (pointwise partial payment); §§7–8 BARRIER-SCOPED.
 
 STATUS delta: none.
 
@@ -171,7 +173,7 @@ also on partial dyads, 𝔣 the conductor. Reducing the exponents mod a gives a 
 
 For `a=2` nonprincipality can fail. The summand is `(B_c/y)`. Split y into its two odd classes modulo 4 and apply ordinary reciprocity. In each class it is a constant sign times the product of `(y/r)` over the nonzero exponents. The allowed classes of y modulo A pair by flipping **one** of these local roots, keeping every other coordinate fixed. As `r≡3 mod 4`, this changes the sign. Thus the prime main terms modulo `4A` cancel and the GRH errors imply (6). This argument would not work on an arbitrary single root class.
 
-For the constant coefficient there are at most a local characters, but the count uses also `y≡1 mod a`. To avoid any uniformity problem when `(a,A)>1`, delete from A the primes dividing a, leaving `A₀`. For an **individual class modulo A**, imposing `1 mod a` is either inconsistent or gives one class modulo `lcm(A,a)`. This can cost a factor `φ((A,a))` over the coprime estimate. We therefore account for that factor in the order sum below. The constant term costs at most
+For the constant coefficient the count uses also `y≡1 mod a`. For an **individual class modulo A**, imposing `1 mod a` is either inconsistent or gives one class modulo `lcm(A,a)`. This can cost a factor `φ((A,a))` over the coprime estimate. We therefore account for that factor in the order sum below. The constant term costs at most
 
     2^−|I| 2^(J+1) [ O(U φ((A,a))/φ(A)) + √U exp(O(J)) ],             (7)
 
@@ -188,3 +190,58 @@ The number of such divisors is `exp(o(J))`: each uses `O(J/s)` primes out of `J+
 Use the P just selected. By (4) and Markov, off `M exp(−.04J)` regular z the **inner sum** is at most `exp(−.24J)`. Delete these and the exceptions in §4 by the incidence bound following (2). For any q at a retained z and either t, the Fourier coefficient of uniform (1) at χ has absolute square at most `2(F_+(χ)+F_−(χ))`: expand the even-subset projector into the two products with factors `(1±χ(r))/2`; the multiplier `tq` contributes only a unit phase. For each quotient of order `≤K`, all its nonprincipal characters pull back to the list in (4). Cauchy bounds the sum of the absolute nonprincipal coefficients by `√(2K exp(−.24J))=o(1)`. Orthogonality gives the relative error in §1. No averaging of the target class is needed. The choices of u,v, quotient, t and compatible classes can all follow the arrival. This completes the proof.
 
 **Limit.** At `t=h` the full `−p` hit is sufficient for ordinary payment, but (1) supplies only `2^(J−1)=X^o(1)` choices while `φ(z)=X^{1−o(1)}`. Although one subset hits all the indicated small-prime components at once, an unfunded residual group of size `X^{1−o(1)}` remains. At `t=1` even the magnitude is an obstruction to the full `−1` hit here: `m≤2048X/h<z−1`. There is no such magnitude argument for the complementary target `−p` because `p mod z` is not controlled. The residual is a **single-class** question, not a request for surjectivity. No uniformity for rare concentrated z in KIT is inferred.
+
+## 7. Pressure test: the partial drop cannot usually end near one on the same integer
+
+**PROVED, elementary, independent of the analytic inputs.** Outside
+
+    ≪ T exp(−c (log log T)^6 log log log T)
+
+primes `T<p≤2T`, the following holds simultaneously for **all** X in §1 and all `X<z≤2X` with `N=p+64z²` divisible by J distinct primes in the indicated r-band. Put
+
+    E=exp(.2 s^6 log s).
+
+There is no positive k satisfying both
+
+    k/(k,N) ≤ E,                  z/(z,p+k) ≤ E.                     (8)
+
+In particular no direct level dividing N times a multiplier `≤E` credits even a divisor of z of size `≥z/E`, by **any** lift of either type: every credit divides x. This rules out either full payment class in §2 even using all divisors of N. Namely `m≡−p mod z` gives `k=m` and `m≡−1 mod z` gives `k=N/m`. For the exhibited §2 lift at k₂ it also gives `z/d>E`, since `d|(p+k₂)`. This is a restriction on using one rich arrival, not an ES exceptional-set estimate. It is an upper bound over inputs, not an application of an average to a prescribed p. At a hypothetical failing prime we make no sparsity inference.
+
+**Proof.** Group z into dyads `(Z,2Z]` meeting the stated ranges, set `σ=(log Z)^(1/8)`. Then `σ≥(1−o(1))log log T`, `s=σ+O(σ^−7)` and `Z≤2(2T)^.04`. Relax E to `D=exp(.25 σ^6 log σ)`. Choose `n=⌊.5 σ^6⌋` primes in `(exp(20σ)/2,4exp(20σ)]` dividing N, with product B. We have `D,B=Z^o(1)` and `(z,N)=1` by primality and size. We count possible p with such a B, retaining the coprimality condition where needed.
+
+Write `k=r l`, `l=(k,N)`, `m=N/l`, `d=(z,p+k)`, `z=e d`; then `e,r≤D`, `d|p+r l` and `d|m+r` by multiplication by m and cancellation of p. At least one of l,m is `≤2√T`.
+
+* For small l impose `p≡−r l mod d` and `p≡−64z² mod lcm(B,l)`. The moduli are coprime with product `≤2Z·B·2√T=o(T)`. Thus the count is `≪T/(d lcm(B,l))`. Summing over `d∈(Z/e,2Z/e]` costs a bounded harmonic factor. The l-sum of `1/lcm(B,l)` is `≪τ(B)log T/B` by expanding `(B,l)≤∑_{a|B,a|l}a`. This costs `≪T D² τ(B) log T/B` in total.
+* For small m write `m=j d−r`, `j≤3√T`, `m≥j d/2` as `Z/D≫D`. Impose only `p≡−64z² mod lcm(B,m)`, costing `≪T/lcm(B,m)`. For each `a|B` and fixed j,e, with `g=(j,a)`,
+
+      #{d∈(Z/e,2Z/e], 1≤r≤D : a|jd−r}
+           ≤ (D/g)(Zg/(ea)+1) ≪ DZ/(ea).
+
+  Therefore after expanding `(B,m)` as above and using `1/m≤2e/(j Z)`, the d,r sum costs `≪T D τ(B)/(B j)`. Summing j,e gives the same bound as for small l.
+
+Finally `∑_B τ(B)/B≤C^n/n!` by the bounded harmonic sum over the band (even ignoring primality for that sum). Its log is `≤−(3+o(1))σ^6 log σ`. This pays the `D²` loss, the remaining log and the `O(log T)` possible dyads. ∎
+
+This explains why strengthening (4) only to the point of forcing a full exit on these same rich integers would overshoot. For §1, **existence** of rich z is pointwise relative to the stated inputs. This is different from the KIT concentrated outcome, whose occurrence itself need not be typical.
+
+## 8. The class for a long bank period
+
+**PROVED, elementary.** Let `p≡1 mod 4` be prime, `a=4g z²>4`, g positive squarefree, `b=4g z`, `a<p`, `M|p+a`, `M>a^9`. Some row in the [seven-chart table](../z78/WILD_ES.md) §6 succeeds with period M or `4M` **if and only if**
+
+    M≡−1 mod b.                                                     (9)
+
+Here success means the indicated period tests, not that every solution has such a period. In KIT §1's concentrated case `b_i=4g z`, every bank subproduct of at least 21 q's (also with P adjoined) satisfies the size hypothesis for large p, since `q>X^.9` and `a≪X²`. The assertion concerns those products as entire periods M or `4M`; it does not address multiplying by additional even powers or other modifiers. In §1 of the present note the **short** products (1) do not satisfy the size hypothesis.
+
+**Proof.** M is odd, `(a,M)=1`, `p≡−a mod M`. Use u,v for the positive coordinates called a,b in the linked table; c,d,e,f are as there. For the only odd period row II2, `M=4u c d−1` and `u≡a c mod M`. Write `a c=u+j M` with `j≥0` since `u<M`. If `j=0`, then `4a|M+1`, giving (9). Otherwise `3u d j≤a` since `M≥3u c d`, and
+
+    c(4u d j−a)=j−u.
+
+Here `c>a` by size, so `u=j` and `a=4u²d`. Squarefreeness of g gives `g z|u d`, hence (9). Conversely for (9) use II2 with `u=z, d=g, c=(M+1)/b`. This gives the standard [MICRO](../z131/MICRO.md) §5 payment, without requiring the extra factor four for full credit in §2.
+
+For the remaining rows the period must be `4M`.
+
+* **I1.** `M=u d`, `f|4uM+1`, `f=a+jM`, `j≥1` since `f≡3 mod 4`. Write `(4uM+1)/f=(1+tM)/a`, `t≥1` by reducing modulo M. Thus `(4a−d j t)M=d(a t+j)` and `d j t<4a`, giving `M≤4a(a+1)`.
+* **II1.** `M=u v`, `e|u+v≤M+1`, `e≡a mod M`, `e≡3 mod 4`, impossible.
+* **I4.** `M=u v`, say `u≤v`, `a e=1+tM`, `t≥1`, `c e=u+v`. Hence `c t u≤2a`, `(ctu−a)v=a u−c`. Unless the coefficient is zero, `M≤4a³`. Otherwise `c=a u`, `u²t=1`, so `a|M+1`, giving (9).
+* **I2.** `M=u c f`, `f=a+j u c`, `f|a u−c`. Here and in I3 and II3 below the analogous j cannot be zero since the last factor is `3 mod 4`, and `j<0` would give `M<a²`. Thus `j≥1`, `f>c`, and `t f=a u−c` with `t≥1` (c odd). Then `t j c<a` and `u(a−t j c)=a t+c`. Consequently `u c≤2a²`, `f≤a+a·2a²`, too small.
+* **I3.** `M=c d f`, `f=a+j c d`, `j≥1`, `e f=a²+4c²d`. Set `t=j e−4c`; then `t f=a² j−4a c`. At zero, `4c=a j` would make `a/4>1` divide f. For `t>0`, `c d<a²`, `t<a²/(cd)`, `j≤4c+t≤5a²` and `M≤6a^6`. For `t<0`, `|t| j d<4a` and `c(4a−|t| j d)=a²j+|t|a`. Since `f` is odd we have `4|e`, hence `4|t`. Thus `j d<a` and `4a−|t|j d≥4`. Consequently `cd≤(a³+4a²)/4≤a³/2`, `f≤a+a⁴/2≤a⁴`, `M<a^9`.
+* **II3.** `M=u d e`, `e=a+j u d`, `j≥1`, `e|a−4u²d`. Equality `a=4u²d` would force `ud|e` and hence `ud=1`, impossible. Thus `t e=4u²d−a>0`, and `v=4u−jt` satisfies `v e=a(j+4u)`, `v>0`, `j<4u`. Hence `v j d<8a` and `(v j d−4a)u=a(j−v)`. The coefficient cannot vanish: then `j=v` and `j²d=4a`, impossible by oddness of j,d. Thus `ud≤16a²`, `e≤129a³`, `M≤2064a^5<a^9` for `a≥8`. ∎
