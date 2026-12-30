@@ -1,0 +1,141 @@
+# COMPANION — paying from the opposite shift while retaining the whole original shift
+
+## §0
+
+Result: For `V=4t²` we can sometimes pay using `p−V` even when **no divisor** of `p+V` hits either `−1` or `−p mod 4t`. The entire `p+V` survives in the denominator lcm. This occurs on an infinite family with growing t. Conversely, if one retains `(p+V)/m` anywhere across a paid triple, for subpower m and V, these companion tests and the two original classes suffice to detect a payment at the given p, except possibly via Type I at `k≥p^{2/3−o(1)}`. The residual branch occurs at most at `P^{1/2+o(1)}` primes per dyad.
+
+Label: PROVED elementary §§1–3. §4 counting additionally relative to the divisor bound and basic quadratic ideal factorization and units. §5 relative to Siegel–Walfisz, PNT in fixed progressions and Brun–Titchmarsh. Finite illustration EVIDENCE.
+
+Scope: §1's positive test and the reduction in §§2–3 fix p. No claim that a solution must retain any such cofactor. The examples select p last. No improvement to the exceptional set for ES.
+
+Review: pending.
+
+Triage: METHOD-CX (releasing the cofactor from the first slot need not release it from the lcm).
+
+STATUS delta: none.
+
+## 1. A fixed-prime test
+
+Let p be prime `1 mod 4`. Take `V=4t²` with positive t, `V<p`, `mD=p+V`, all positive integers. The two usual targets are a divisor of `p+V` equal to `−1` or `−p mod 4t`; these are equivalent by complementation. Either pays by [ROUTE](../z133/ROUTE.md) §1: if the `−p` divisor k is below p, then `t|(p+k)/4` and `k|p+4t²`, giving a direct Type II payment. For `V=p^o(1)` and p large, `k<p` is automatic: k cannot be the whole shift since `4t∤2p`, and every proper divisor is at most `(p+V)/2`.
+
+**Companion.** Independently try `V<k<p`, `k≡3 mod 4`, with
+
+    k | p²−V²,     k | m(p−V),     4V(k−V) | (p+k)².               (1)
+
+Thus when `m=1` take k simply from the divisors of `p−V`. Put `x=(p+k)/4`. Factor `V(k−V)/4=F b²` with F squarefree. The last condition is `F b²|x²`, so `F b|x`. Set `a=x/(F b)`. Since `k|p²+4F b²`, multiplying `p a+b` by the unit `4F b` proves `h=(p a+b)/k` integral. This gives
+
+    4/p = 1/(Fab) + 1/(Fbh) + 1/(pFah).                            (2)
+
+The second test of (1) is for retention, not needed for this identity. If `(a,b)=1`, the lcm of (2) is `p x h` and is a multiple of D, as shown below. In general reduction can lose part of that budget.
+
+For orientation, here is the full inverse statement. Let m and V be `p^o(1)` (uniformly, say bounded by any fixed subpower function). Suppose an ES payment has D dividing its **denominator lcm**, not necessarily any one slot. Then:
+
+* In Type II there is a divisor `4FV−1` of m for a positive F. In particular the `−1` target is hit.
+* In Type I take x the smaller p-free denominator, `k=4x−p`. For any fixed `ε>0`, at sufficiently large p, if `k≤p^{2/3−ε}` then either an original target is hit or (1) holds at **that k**.
+* For Type I beyond this cutoff we have the exact conic restriction of §4. In particular, off at most `P^{1/2+o(1)}` primes `P<p≤2P` both tests missing rules out retention, simultaneously over these m and V. This is a count of **primes with a particular kind of solution**, not of primes without solutions.
+
+Compare the single-slot bounds of [CROSS](../z133/CROSS.md) §2 and the same-wave [OPPOSITE](OPPOSITE.md) §§1–2, the two-shift question in [STITCH](STITCH.md), and the broader almost-all tests of [CLASP](CLASP.md). We study just one very large cofactor of this special shift, without a primality or roughness condition on it. The Type II split was also suggested independently by STITCH. No other lane's new proof is an input.
+
+|Screen|Where|
+|---|---|
+|F1 odd squares|At (1), `−1` must be a square times `F` modulo k by `k|1+4F a²`. Since `k|p²−V²` and `V=4t²`, for square p this is not by itself a contradiction. The actual Type I square obstruction is given below.|
+|F2 numerator eight|The numerator 4 and factorization `4V(k−V)` are literal; no extra even coefficient is supplied for 8/131 or 8/241.|
+|F3 composites|Primality fixes the two types and unit cancellations. No prediction for 4545.|
+|F4 restricted|Neither a universal hit nor a restricted-family result at 409, 2521 or 3361.|
+
+More precisely the unit version of (1) cannot work at an odd square p: `F|x` gives `k≡−p mod F`. Every odd prime `r|F` is a unit at p when `(p,k)=1`, so by reciprocity `(r/k)=(−k/r)=(p/r)=1`. If `2|F` then `k≡−p≡7 mod 8`. This contradicts `k|1+4F a²` and `k≡3 mod 4`. The first Jacobi symbol uses `k≡3 mod 4`. The same argument applies arbitrarily close to squares only if all the indicated local signs persist.
+
+## 2. Reduction and Type II
+
+Clearing denominators gives one or two p-multiples. In Type II take x the sole p-free denominator; in Type I take the smaller p-free denominator. In either case `p/4<x<p/2`. For Type II use that the two p-multiples contribute at most `2/p`; for Type I the p-slot `pA` has `p|4A−1`, hence `A≥(3p+1)/4`, and `x≤2p/(4−1/A)<(p+1)/2`. Thus `0<k=4x−p<p`, `k≡3 mod 4`, `(k,px)=1`.
+
+Write `x=F a b`, `(a,b)=1`. As in [LEVEL](../z133/LEVEL.md) §1 the possible splits are
+
+    II: k h=a+b,       x, pFah, pFbh,     a≤b;
+    I:  k h=p a+b,     x, pFah, Fbh,      h≥a.                       (3)
+
+Indeed reduce the ratio of the two remaining denominators to coprime legs; their product divides px by `k/(px)=1/y+1/z`. The common multiplier is prime to p in I, and in II is divisible by p with both reduced legs prime to p by the same equation. This yields (3). The pairs among `a,b,h` are coprime by (3), so in either case the lcm is `pxh`. Since D is odd and prime to p, the retention test is
+
+    D | xh    iff    D | (k−V)h.                                    (4)
+
+**Type II.** Write `u=k−V≠0`. Since `h|u|≥D` and `k≥3`, we have `2b≥kh≥D/(1+V)`, so `C=4Fa=p^o(1)`. Also
+
+    mD=C h k−u−C a,       D | C V h−u−C a.
+
+If both k and h grow by fixed powers of p then each is `≪p^{1−δ}` for some δ>0 and the second dividend must vanish. This would give `u=C(Vh−a)` despite u odd. If k is subpower then `D|u(u+C a)` by the first identity and (4), again impossible by oddness. If h is subpower then `D|C h(Vh−a)`, so `a=Vh` and coprimality gives `h=1`. Thus `b=k−V`, `p+V=(4FV−1)b` and `D|b` by (4). This proves the assertion. These cases are exhaustive on taking a subsequence where the log sizes divided by `log p` converge, as also in §3.
+
+## 3. Type I: the integer forcing a second level
+
+Now `h=(p a+b)/k`. Write `u=k−V` again and `M=m V`. We have `k|1+4F a²` by (3). Retention implies the following integers:
+
+    r=(V(a+h)−b)/D > 0,          s=(V a−b)u/D,
+    k r=M a+s,                  k | 4F s²+M².                       (5)
+
+Here `a+h=b(4F a²+1)/k` is a multiple of b, and (4) gives the two integrality assertions by multiplying out modulo D, without cancelling k. In fact (4) is equivalent to r integral. Two exact identities will be useful:
+
+    z=4F b s−M u,         a z=u(s−m b),        W= M k−4F b s=M V−z. (6)
+
+They follow by substituting `mD=4F a b−u`.
+
+If `s=0` then `b=V a`, so `a=1`, `b=V` by reduction. Then `k|m` by (5) since `(k,b)=1`. Thus `k|p+V` and `4V|p+k`, an original hit. If `s=m b`, (6) gives `4F b²=V u`. Hence `k|p²−V²` and `4F b(Va+b)=V(p−V+2k)`. Since `(k,4F b V)=1`, (5) gives `k|m(p−V)`. Thus (1) holds. This calculation also proves the retention assertion for the constructed (2): directly
+
+    k(V(a+h)−b)=mD Va+u(Va−b)=mD(Va+b)
+
+using `V u=4F b²` in the last equality. Consequently `r=m(Va+b)/k` is integral by (1).
+
+Exclude both special s values now. First, if `b>Va` then `s<0` for `k>V` and `k≤Ma` by (5); for `k<V` the latter bound also holds. Thus `1≤|s|≪p^{o(1)} k/(Fa)≪p^{o(1)}/F`. By the divisibility in (5), k is subpower, then also Fa is subpower. But
+
+    b(4F a s+m u)=u(s+m V a)=u k r
+
+has nonzero right side of subpower magnitude whereas `b=p^{1−o(1)}`. So `b<Va`.
+
+Now `|s|≪p^{o(1)}k/(F b)` from its definition. A subpower k would force Fb subpower, `a=p^{1−o(1)}` and `z=0` by (6), excluded. We may suppose `k=p^{α+o(1)}` with `0<α≤2/3−ε`. Then (5) gives `F b²≤k p^o(1)`, and (6) gives
+
+    |z|≤ p^{o(1)} k²/p,          |W|≤p^{o(1)}(1+k²/p)=o(√k).
+
+But `k|W²+4F b² M²` by (5), so `F b²≥k p^{-o(1)}` too. Write `j=(4F s²+M²)/k`; this positive integer is now subpower. The identity
+
+    4F s(Ms−j b)=j W−M³
+
+forces `Ms=j b`, since `F|s|≫√k` (here `F|s|` denotes the product F times the absolute value of s) and the right side is `o(√k)`. Set `A=M²/j`. Then `W=M A`, `s=M b/A`, and
+
+    A(k−A)=4F b²,        (V−A)(V a A−b u)=0.                       (7)
+
+The first identity follows from (6), the second by substituting into `sD=(Va−b)u`. Thus A is a positive integer by the monic quadratic. Since `A=V` would give `s=m b`, necessarily `a=b u/(V A)`.
+
+Set `d=(VA,u)`. Since `(a,b)=1`, `b=V A/d`, `a=u/d`. If a prime divides both A and V it divides k or b: indeed it divides b unless it divides u, in which case it divides k. The latter is impossible by `(k,4F b)=1` and (7). In the former case the prime cannot divide u, so its valuation on the right of `A(k−A)=4F b²` exceeds its valuation on the left. This proves `(V,A)=1`. Thus `d|A`, `d` is odd, and `d²|F A` by `k−A=4F V² A/d²`. We also have `A|d²` since `(k,A)=1`: otherwise a prime of A would still divide `k−A` after cancelling d². Hence
+
+    p+V=(k−V)(k−V−A)/V,        A | p+V,        4V | p+A.
+
+Indeed d divides both numerator factors, `V|b` and `4V|k−A`. This is again an original hit. ∎
+
+## 4. The remaining large levels
+
+Write `C=4F b r`, `H=C V+4F m b²`. From `rD=b(V(4F a²+1)/k−1)` we have the conic
+
+    M(p+k)²−C p k−H k+4F b² M=0.                                   (8)
+
+Always `C≪M p/k` by (5) or the formula for r. Count for `P<p≤2P`, with m,V bounded by any common `P^o(1)`. For any fixed small `ε>0`, in the range `k≥P^{2/3−ε}` there are at most `P^{1/3+ε+o(1)}` choices of `(F,b,r,m,V)` by the divisor bound. For sufficiently small ε we have `4F b²≤P^{2/3+2ε+o(1)}`. Dividing (8) by `M p k` thus gives `C/M≥4−O(P^{−1/3+2ε+o(1)})`, so `C≥4M` by integrality.
+
+If `C=4M`, the parameters are all subpower, `(p−k)²=H k/M−4F b²` and the difference determines k. This costs `P^{1/2+o(1)}`. Otherwise set `E=C−2M`, `Δ=E²−4M²>0`. Then
+
+    (Δ k+2M H)²−Δ(2M p−E k)² = 4M²(H²+4Δ F b²)>0.
+
+This costs `P^o(1)` per parameter set. For square Δ factor the left side. Otherwise in the real quadratic field the principal ideals divide the ideal generated by the nonzero right side, of polynomial norm, so their number is subpower by the ordinary divisor bound with at most two primes per rational prime. Generators of each differ by units with both embeddings of polynomial magnitude and at least inverse polynomial magnitude. There are `O(log P)` choices by the absolute lower bound on the size of a real quadratic unit greater than one (at least the golden ratio). This proves the count. ∎
+
+## 5. A companion hit without either original class
+
+For every large P choose a prime `τ≍(log P)^10` with `t=4τ≡2 (5)`, `t≡1 (7)` by fixed-AP PNT. Set
+
+    q=79,    l=17,    n=q l²=22831,    V=4t²,    k=V+n,    F=q,    b=t l.
+
+Use the following congruences at `P<p≤2P`:
+
+    p≡1 (105),    p≡16−k (32),    p≡4q l t−k (τ²),
+    p≡q−V (q²),   p≡l−V (l²),     p≡V (k).
+
+They form one reduced class modulo `Q=105·32·τ² q² l² k`. Indeed `k≡2 (3), 2 (5), 1 (7)` and k is prime to `2τ q l`; also `n≡15 (16)`. Thus `p≡1 (840)`. We have `4q b|p+k` and `a=(p+k)/(4q b)` coprime to b, including exact valuation two of t at 2 in `x=(p+k)/4` and valuation one of l since `l²|n`. Now (1) and (2) apply with `m=1`, and the lcm contains the entire `p+V`.
+
+Write `p+V=q l T`. The construction gives `(T,Q)=1`: check 3, 5 and 7 using `1+V`, and at k use `2V`. Suppose an original class hits. By complementation some `w≤√(p+V)` dividing `p+V` equals `−1` or `n mod τ`. Write `w=e d` with `e|q l`, `d|T`. Since `(T,q l)=1`, `e d` equals neither −1 nor n as integers, so `d≫τ` for large P. Also `(d,Q)=1`. For fixed e, d is in one of two classes modulo τ. By Brun–Titchmarsh imposing `p≡−V (d)` costs `O(P/(φ(Q)φ(d) log P))` primes for each d, since `Qd≤P^{1/2+o(1)}` and any nonreduced condition contributes nothing. Summing `1/φ(d)≪log log(3d)/d` in these classes for `τ≪d≤2√P` costs `O(log P log log P/τ)=o(1)`. Siegel–Walfisz gives `∼P/(φ(Q) log P)` primes before deletion, so the claimed family exists. Its relative density tends to zero; no uniform supply at p follows.
+
+**Finite illustration.** With `τ=23`, `t=92`, `V=33856`, `k=56687`, `p=2975076315407303521` use `a=6019692114117`, `b=1564`, `h=315928580357993995665157583` in (2). Here `p+V=17·79·3547·696107·897191`. The numerical illustration checks the transfer and two misses, not necessarily every auxiliary residue in the asymptotic construction. Reproducible by trial division on the five factors, testing their 32 divisor products modulo 368, the integer equations (3) and a primality test on p (author used python-flint via uv, not a prime certificate in this note).
