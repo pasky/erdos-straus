@@ -4,7 +4,7 @@
 
 Result: At a prescribed large prime, the two forms in [HINGE](../z132/HINGE.md) §1 are exhaustive **without exceptional primes** at small shift price **and** debt. In the original paid orientation, releasing just a factor two replaces HINGE's short ★ by a different short Type II test (§3); the other form loses almost the entire old credit. The small-credit geometry of [HUB](../z132/HUB.md) instead has the explicit tests in §§4–6. In particular swapping the paid orientation there works only at power-exceptionally many primes, even without the profile or incoming path. On the [SCALE](../z131/SCALE.md) middle shape, retaining `pA` even with the weaker condition `b|x′` costs at most `P^{1/4+o(1)}` exceptional primes per dyad (§7), and is **impossible at every sufficiently large p with SCALE's actual bank**, by the bank's own sign exclusions (§8).
 
-Label: PROVED, elementary relative to [EIGHTH](../z132/EIGHTH.md) §5 and HINGE §§1–2 (base `64dabdfcc`, algebra only), CRT and Dirichlet for §3's separation examples, the divisor bound and elementary root counting for §§4–6, quadratic ideal factorization and the elementary unit gap as in SCALE §4 for §7, quadratic reciprocity and the specified bank properties for §8. The SCALE application uses the input shape only, not the CM count. §9 also uses these elementary inputs; only the **optional bank selection** there uses the Dirichlet GRH prime estimate of SCALE §3 (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed). No use of EIGHTH's exceptional set or of the analytic supply to prove the tests.
+Label: PROVED, elementary relative to [EIGHTH](../z132/EIGHTH.md) §5 and HINGE §§1–2 (base `64dabdfcc`, algebra only), CRT and Dirichlet for §3's separation examples, the divisor bound and elementary root counting for §§4–6, quadratic ideal factorization and the elementary unit gap as in SCALE §4 for §7, quadratic reciprocity and the specified bank properties for §8. The SCALE application uses the input shape only, not the CM count. §4's optional independent 16-condition is relative to the indicated [COVER](../z131/COVER.md) §§2–3 interface (using its supply at the HUB terminals would also use [HUB](../z132/HUB.md) §§1–5 and their §0 inputs, including Dirichlet GRH and Hughes as adapted there, unrefereed). §9 also uses these elementary inputs; only the **optional bank selection** there uses the Dirichlet GRH prime estimate of SCALE §3 (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed). No use of EIGHTH's exceptional set or of the analytic supply to prove the tests.
 
 Scope: Positive integral lifts at selected levels at the **same** prime. Counts of incompatible choices or exact maps, not a population theorem supplying a paid level. The separation is from ★ with the same sum and from any preassigned finite sum bound, not from all ★ through a growing bound. No ES proof or disproof.
 
@@ -38,11 +38,11 @@ In particular `y>1` and `(y,h)=1`. Assume `p∤C n`. For a payment with the **sa
 
 Indeed, the two coprime factors in the split have product dividing `pC` and sum divisible by n; they cannot both come from C since `C+1<n`. Write them as `pt,a`. Conversely (2) requires just `at|C, n|pt+a`, and `(a,t)=1` may always be arranged by reduction. Then `t|a+b`, `R′|C²`, and the payment denominators are `x′, pC, pFbt`. Equivalently `R′|C²`, `n|p+4R′` suffice: reduce `R′/C=a/t`, so `at|C`, and `4C≡1 mod n` gives (2). The paid level is direct automatically if `k′<p` (it is positive and `3 mod 4`); this will hold in the applications below.
 
-The **original** orientation gives new credit `F a=C/t`; the **swapped** orientation gives `F b=x′/a` instead. Indeed `a,b` are coprime, since a common prime divides `pt` and is coprime to t, and `p∤C`. Use the Type II lifts with coefficient F, root a or b, respectively. In the first orientation the multiplicative loss of old credit, defined as `(Gd)/(Gd,F a)`, is
+**Convention: all exact losses below use the reduced split**, i.e. the most credit available in the indicated orientation of this payment. The **original** orientation gives new credit `F a=C/t`; the **swapped** orientation gives `F b=x′/a` instead. Indeed `a,b` are coprime, since a common prime divides `pt` and is coprime to t, and `p∤C`. Use the Type II lifts with coefficient F, root a or b, respectively. In the first orientation the multiplicative loss of old credit, defined as `(Gd)/(Gd,F a)`, is
 
     m=t/(h,t).                                                       (3)
 
-Whole debt coverage means `y|F a` or `y|F b` in the respective orientations. We never require product divisibility by the old debt and credit together.
+Whole debt coverage means `y|F a` or `y|F b` in the respective orientations. We never require product divisibility by the old debt and credit together. For clarity, an unreduced paid lift for the same ordered triple has `(a,b,t,F)` replaced by `(l a,l b,l t,F/l²)` with `l²|F`: indeed `R′/C` fixes `a/t`, then (2) fixes the rest. Such a lift divides either credit by l, so cannot improve coverage or decrease loss. Thus all upper thresholds on the allowed loss work unchanged with arbitrary paid lifts. Deliberately wasting credit could change an *exact* loss.
 
 ## 2. Two small heights remove all power exceptions
 
@@ -51,7 +51,7 @@ Whole debt coverage means `y|F a` or `y|F b` in the respective orientations. We 
 * Equal: `hk′=v`, `R′=dY/(4h)`.
 * Strict: `h=1`, `N=v−k′>0`, `Y=4GN`, `R′=N/4`.
 
-In particular `k′<p`. The point of the two heights is that neither row suffices as a pointwise classification with only the old shift price bounded (compare EIGHTH §§1–4).
+In particular `k′<p`. We do not extend the classification to bounded shift price alone (compare EIGHTH §§1–4, including its examples conditional on Schinzel H).
 
 **Proof.** Here `p∤C n` follows from `h<p`, `Gd|x<p`, `nv=hp+dY`, `y<p`. Use the algebra in EIGHTH §5. `R′=R` would imply `Y|h²G`, impossible. If `R′>R`, then `h a−dYt=i n` for a positive integer i. Put `f=C/a`; then `t|f`, `if<h` since `if n<h C`, and
 
@@ -86,7 +86,7 @@ This changes neither the triple nor the debt (it raises the credit to C). Write 
 
 Indeed `E=t y²/(4α r²)` is integral, forcing `2αr/δ | y` by valuations, including at 2 since `(t,a)=1`. Any larger multiple scales E by the square of that multiple. Replacing it by (5), and D by the corresponding larger divisor of C, preserves (4) and gives a lower debt with `(y,w)=1`, impossible. Moreover `h²|E`, `(y,h)=1` imply `h²|t` (including at 2 by (5)), so `m=t/h` and `h|m`. In particular loss one forces `t=1`; loss two forces `t=2, h=1` since `t=4, h=2` contradicts `h²|E`.
 
-Here is the exact small-loss criterion. Fix an integer `1≤m≤p^.02` and take p sufficiently large. The following are equivalent:
+Here is the exact small-loss criterion, with §1's reduced-split convention. Take p sufficiently large and any integer `1≤m≤p^.02`. The following are equivalent:
 
 1. An unpaid minimal Type II start with `hv,y≤p^.06` admits an original-orientation payment retaining `pC`, covering y and losing exactly m.
 2. There are positive `a,b,F,t,h` with
@@ -103,7 +103,7 @@ Use the h-normalized lift (4). Here `w,y≤p^.06` and `E w≤y m w h≤p^.14`. E
 
     I: k|YV−4Ew² l z²,          II: k|V+l z².
 
-Vanishing in I forces `w²|V` since `(w,y)=1`, and so `w|D`, impossible (`w≥3`). Thus either `V≥k/(2Y)` or `l≥k/(8Ew²Y)` in both types. In the first case `J l²≤4(Ew)²`; then I requires `k|1+4J l² z²`, impossible by size. II requires `k|Y J l² z²−Ew²`, forcing equality, impossible since `Y∤E`. In the second case `J V²≤64 E⁴ w⁶`, and multiplication by JV and `xY≡−Ew² mod k` give
+Vanishing in I gives `D Y=4J w l² z²` on using `J l V=E D w`. Hence `w|D` since `(w,y)=1`, impossible (`w≥3`). This cancellation matters because w may share factors with E. Thus either `V≥k/(2Y)` or `l≥k/(8Ew²Y)` in both types. In the first case `J l²≤4(Ew)²`; then I requires `k|1+4J l² z²`, impossible by size. II requires `k|Y J l² z²−Ew²`, forcing equality, impossible since `Y∤E`. In the second case `J V²≤64 E⁴ w⁶`, and multiplication by JV and `xY≡−Ew² mod k` give
 
     I: k|Y² J V²+4E²w⁴ z²,       II: k|Y J V²−Ew² z².
 
@@ -121,7 +121,11 @@ Fix a Type II start (1) with `h=1`, coefficient `G=e`, `C=ed`, `p∤C n`, `1<C<p
 
 **Proof.** The split (2) requires `t|u` and `n|tY−4e a`, equivalently `n|t−64e a u²`. As `t≤u` the latter difference is strictly negative. Thus `a≥n/(64e u²)` and `l=C/a≤16e u²(1+1/n)`, so `l≤16e u²` by integrality. Multiplying the congruence by l gives `n|t l−16e u²`. Both terms are at most `16e u³<n`, so `a=t y/(16e u)` and `16e|y`. Conversely take `t=u, a=y/(16e)`; `at|C`, `n|pt+a` follow, and after reducing `a/t` the credit is a multiple of y. Here `k′=(p+4R′)/n<p` since `R′≤C²`, `C<p/4`, `C>1`. Sufficiency does not need `n>16eu³`. ∎
 
-In HUB §5's notation take `C=bs`, `y=c`, `e|b` the product of primes above `L²⁰` selected from at most `100 log L` primes at most `exp(L^τ)`, `τ<1`, `L=log p`, `X=p^.05`. Then `e=p^{o(1)}`, `u=O(L^.37)` when integral. So (7) reduces to `c|bs, 16|c` since e is then coprime to u. Already `c|bs` forces
+In HUB §5's notation take `C=bs`, `y=c`, `e|b` the product of primes above `L²⁰` selected from at most `100 log L` primes at most `exp(L^τ)`, `τ<1`, `L=log p`, `X=p^.05`. Then `e=p^{o(1)}`, `u=O(L^.37)` when integral. So (7) reduces to `c|bs, 16|c` since e is then coprime to u.
+
+**What can be imposed after choosing the label?** On the actual good `(b,s,e)` choices in the proof of HUB §5, **before** choosing c, the `16|c` alone is available independently. Use COVER §§2–3 with the very same `ρ=.525, γ=.363, K=2` and exponent-one primes, now `D=16`, a unit at n. The full-circle conclusion is simultaneous, so no further exceptional set is needed. The required length `16 n L^−.363` fits inside `(X L^−θ,2X L^−θ)⊂(1,b)` for large p by `n≤8X L^σ`, `σ+θ≤.3622` in both rows of HUB. This gives another unrestricted minimum of the stated size (not necessarily the same level), preserving the earlier transfers. It does **not** show that c still divides bs if a different c did; nor does it assert any repeated-state bound after changing c.
+
+Already `c|bs` forces
 
     n=4bs−1 | 1+64pe u²,                                          (8)
 
@@ -256,7 +260,7 @@ Thus the very local data for forcing the next **unpaid** drop obstruct this part
 
 ## 9. Even partial coverage costs
 
-On the shape in §7 with `k′>q`, allow an uncovered factor `λ=y/(y,x′)`. For any fixed `0≤κ<1/4`, retaining `pA` with `λ≤p^κ` occurs at at most `P^{1/4+3κ+o(1)}` primes in the dyad. Thus in §8's size and parity regime, even **without the bank**, at almost all primes one cannot share `≥p^{1/4+ε}` of y as a divisor of x′, for any fixed ε>0. At any one p there are at most `p^{3κ+o(1)}` candidate y.
+On the shape in §7 with `k′>q`, allow an uncovered factor `λ=y/(y,x′)`. For any fixed `0≤κ<1/4`, retaining `pA` with `λ≤p^κ` occurs at most at `P^{1/4+3κ+o(1)}` primes in the dyad. Thus in §8's size and parity regime, even **without the bank**, at almost all primes one cannot share `≥p^{1/4+ε}` of y as a divisor of x′, for any fixed ε>0. At any one p there are at most `p^{3κ+o(1)}` candidate y.
 
 In fact keep (13)–(15) with `w=b/z` **rational**. Since `g=(y,Fa)` gives `(z,Fa/g)=1`, the reduced denominator is exactly λ. Also `g|r` still holds by (13) directly. Write `w=W/λ`; the bound in (14) becomes `fρW²<λ² A q²/y²`. Thus there are `P^{3κ+o(1)}` choices of `λ,f,ρ,W` in all (sum the divisor bound for the product through `P^{2κ+o(1)}` for each λ). The fixed-p argument uses `y|λ(p+q+r)`. In (15), after clearing `λ²`, H still divides `W²(4 f J²+ρ)` and the quadratic discriminant computation is the same with `U=H λ² q²`, `V=H β(λ² q+2 fρ W²)`, `Δ=V²−U(H λ² β²−4 f W²)>0` and norm `U W²ρ`. The rest of the count is unchanged.
 
