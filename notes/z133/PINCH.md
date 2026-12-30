@@ -2,13 +2,19 @@
 
 ## §0
 
-Result: At a prescribed sufficiently large hard prime, **43** prime observations at a common eligible shift suffice for three strict whole-debt decreases among unrestricted minima. Otherwise in the launch law below a fraction `≫1/log λ` of the prepared integers are distinct actual first arrivals, even in a prescribed progression; `λ=log Y`, with for instance `Y=exp((log log p)²)`. The exact collision alternative and the measure are in §1. The alternatives are not asserted separately at every p. With 115 observations instead, or even a single eligible observation and enough **total** small-prime log mass, §3.1 avoids the higher-degree input. §5.1 permits rough B and §5.2 instead permits a planted even divisor.
+Result: For each sufficiently large hard prime p and each allowed `λ,D,v`, after the §1 preparation either **(A)** some `B∈Ω∖V` has `I(B)≥43`, giving three strict whole-debt decreases among unrestricted minima, or **(B)** `I(B)≤42` throughout `Ω∖V`, giving a fraction `≫1/log λ` of Ω as distinct actual first arrivals (5). Here `I(B)` counts (1) with the `f_*` sign when applicable; V is the constant-sign exception in §1. Which case occurs is unknown. The §3.1 fallback avoids the higher-degree input at 115 observations or at one observation plus the exceptional product test (10). §5.1 permits rough B and §5.2 instead permits a planted even divisor.
 
-Label: PROVED relative to Dirichlet GRH and Dedekind ERH (external Lean checks reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 and [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1; unrefereed; deductions not formalized), the classical GRH prime character and prime ideal estimates, Mertens, PNT, reciprocity, CRT, Hensel, Erdős–Turán and [z129 CHARGE](../z129/CHARGE.md) §3. Uses the constructions of [SPLICE](SPLICE.md) §§1–3,5 (`c796700b4`), [SEED](SEED.md) §§7–8 (`81b574fcf`), [SOLID](SOLID.md) §§7–8 (`c876dbe31`), [BACKBANK](BACKBANK.md) §§14–16 and [z132 CUT](../z132/CUT.md) §2, with changes below. No use of Hughes, INTERSECT, SIDESTEP or a destination bank. Only §3 uses Dedekind ERH and the prime ideal estimate; §3.1 can replace it for the weaker cap. §5.1 also uses the dimension-one linear sieve. No effective onset, priority claim or external review.
+Label: PROVED relative to Dirichlet GRH and Dedekind ERH (external Lean checks reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 and [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1; unrefereed; deductions not formalized), the classical GRH prime character and prime ideal estimates, Mertens, PNT, reciprocity, CRT, Hensel, Erdős–Turán and [z129 CHARGE](../z129/CHARGE.md) §3. No use of Hughes, INTERSECT, SIDESTEP or a destination bank. Only §3 uses Dedekind ERH and the prime ideal estimate; §3.1 can replace it for the weaker cap. §5.1 also uses the dimension-one linear sieve. No effective onset, priority claim or external review.
 
-Scope: Per-level minimum over both types and all lifts and credits. No assertion that a large collision exists or that the diffuse outcome supplies a third move; no payment or ES. The density is in a sparse **union of progressions**, not on the ambient interval. The opening and levels are selected together, never on a prescribed path.
+Provenance and comparison, not further hypotheses: [SPLICE](SPLICE.md) §§1–3,5 (`bedad8ac1`), [SEED](SEED.md) §§7–8 (`ffd0d67a2`), [SOLID](SOLID.md) §§7–8 (`afa581cb9`), [BACKBANK](BACKBANK.md) §§14–16, [z132 CUT](../z132/CUT.md) §2 and [GRAFT](GRAFT.md) §§1–2 (`2bbeb2119`; its [A](../../data/z133/xreview/REVIEW_GRAFT_OPUS.md) `bdae67bad`, [B](../../data/z133/xreview/REVIEW_GRAFT_OPUSB.md) `becfbf74f`). Sibling and review links resolve on integration. The SEED §8 lock is rederived in §2 and the GRAFT switch rechecked in §5.2; the only internal proof input not reproduced is CHARGE §3.
 
-Review: none.
+Scope: Per-level minimum over both types and all lifts and credits. No assertion that a large collision exists or that the diffuse outcome supplies a third move; no payment or ES. The density is in a sparse **union of progressions**, not on the ambient interval. The opening and levels are selected together, never on a prescribed path. The range `λ=log Y≥10¹² t log t`, `t=log L`, `L=log p`, forces `Y≥L^{10¹² log t}`: **super-polylogarithmic**, not CUT's `L^1000`. For example `λ=t²` eventually qualifies.
+
+Review: Internal hostile cross-lab Opus, all **ACCEPT-WITH-FIXES** (scope and presentation).
+
+* At `68462dc2b`, [A](../../data/z133/xreview/REVIEW_PINCH_OPUS.md) `de1c45911` and [B](../../data/z133/xreview/REVIEW_PINCH_OPUSB.md) `838b43afc` checked the base §§1–5 by hand, including the CHARGE interface, donor lock, degree-16 opening, veto and incidence estimates. A replayed identities and one toy tower; B tested six toy tower polynomials, a root count and row identities. The toys do not test the asymptotic directness and size bounds.
+* At `edb1d2c5c`, [C](../../data/z133/xreview/REVIEW_PINCH_OPUSC.md) `2f446f2b1` checked the added §§3.1,5.1–5.2 and §0/F1 changes, including row identities, cumulative threshold, rough sieve and parity, with toy replays of the even rows, lifting, reciprocity and square screen. Not a second audit of the base analytic arguments.
+* No independent reproof of the external estimates, priority check or re-audit of the edits after review.
 
 Triage: NULL (partial descent and a bound on the complementary case).
 
@@ -16,7 +22,7 @@ STATUS delta: none.
 
 |Screen|Where|
 |---|---|
-|F1 odd squares|The degree-16 opening uses `ℚ(√−p)≠ℚ(i)`, and the ordinary launch needs a `3 mod 4` split prime for `−p`. Neither holds at an odd unit square. Nor can (7) hold there with `F(B)` a unit at the square root: it would give a Type II shift with a negative symbol (see §3.1).|
+|F1 odd squares|The degree-16 opening uses `ℚ(√−p)≠ℚ(i)`, and the ordinary launch needs a `3 mod 4` split prime for `−p`. Neither holds at an odd unit square. At `p=s²`, m dividing `B²+4gs²` and coprime to `2B` forces `(−g/m)=1`, whereas `m≡7 mod 8` gives `(−g/m)=−1` (§3.1).|
 |F2 numerator eight|The coefficient 4, parity of the shifts and exact labels `4H−1` are used; no even-factor condition, no result at 131 or 241 for eight.|
 |F3 composites|Prime p enters the norm obstructions, twists and gcds. No prediction at 4545.|
 |F4 restricted|Not even an integral solution, much less ★, López or a single-field witness at 409,2521,3361.|
@@ -38,7 +44,7 @@ Thus `|Ω|∼Y 2^J/(2D P)`, `P≤Y^.003` by size. Take primes q with
 
     Y U < Pq ≤ Y U²,   q≡7 mod 8,    q|F(B).                         (1)
 
-We may impose **one fixed additional quadratic sign** on q specified in §4. Let `I(B)` count all such q, not requiring a launch. Let `I₀(B)` count just those having a prime r with
+Section 4 selects at most one exceptional odd squarefree `1<f_*≤2Y` before counting q. If it exists, impose `(f_*/q)=1`. Let `I(B)` count all q satisfying (1) and this sign if imposed, not requiring a launch. Let `I₀(B)` count just those having a prime r with
 
     L⁸<r≤L¹⁶,    r≡3 mod 8,    r|p+4H²,     H=(Pq+1)/4.              (2)
 
@@ -46,17 +52,17 @@ Each `B∈Ω` with `I₀(B)>0` has a strict whole transfer from a minimum `>B U^
 
     ∑_{B∈Ω} I₀(B) ≫ |Ω| J/λ.                                       (3)
 
-There is a subset `V⊆Ω` such that
+Let V consist of B in Ω admitting an odd squarefree `1<f|B`, other than `f_*` if present, with `(f/l)` constant over primes `l|P`. These signs are nonzero since `(P,B)=1`. Off V only `f_*` can give such a constant sign, and it has positive symbol at every counted q. We show
 
-    ∑_{B∈V} I(B) ≤ |Ω| exp(−.02J),                                  (4)
+    ∑_{B∈V} I(B) ≤ |Ω| exp(−.02J).                                  (4)
 
-and if **any** `B∈Ω∖V` has `I(B)≥43`, there are three strict whole transfers at the same p, with four different Type II levels, all minimizing. The ratios exceed `Y⁴`, the final debt lies in `(Y^6.1,2Y^6.1]`. This alternative does **not** end at B. It replaces the opening by an earlier lift and uses three large divisors on the B-shift. In particular it does not count (2) as an extra move on the new path.
+**(A)** If **any** `B∈Ω∖V` has `I(B)≥43`, there are three strict whole transfers at the same p, with four different Type II levels, all minimizing. The ratios exceed `Y⁴`, the final debt lies in `(Y^6.1,2Y^6.1]`. This alternative does **not** end at B. It replaces the opening by an earlier lift and uses three large divisors on the B-shift (§3.1 instead uses four divisors and no opening). In particular it does not count (2) as an extra move on the new path.
 
-Consequently, in the absence of such a four-level chain, after deleting **any** subset E of Ω of size `o(|Ω|/log λ)`, there remain
+**(B)** If `I≤42` throughout `Ω∖V`, then after deleting **any** subset E of Ω of size `o(|Ω|/log λ)`, there remain
 
     ≫ |Ω|/log λ distinct B∈Ω∖E with I₀(B)>0.                          (5)
 
-Indeed `I≤42` off V, so E costs at most `42|E|` there, and (4) pays for V without a worst-case multiplicity assumption on E. We also obtain (5) whenever `I≤42` off V, without assuming the nonexistence of other chains. All constants are absolute. `D,v` are chosen before P; E may depend on all these and on the entire incidence table.
+Indeed `I≤42` off V, so E costs at most `42|E|` there, and (4) pays for V without a worst-case multiplicity assumption on E. In particular the absence of the chain in (A) implies this cap; the cap itself does not exclude other chains. All constants are absolute. `D,v` are chosen before P; E may depend on all these and on the entire incidence table.
 
 **Changes from the source laws.** In SEED §§7–9 many donor primes supply a long nested chain and a launch via extra unused divisors. We use **three** donor levels, and instead of reserving any primes for that launch we put an iterated square root in a small residue field (§3). This brings the required multiplicity down to a constant. To get (4), make the earlier tag set so large that its sign savings exceed **the entire** size loss for repeated B, not just a cutoff on the multiplicity. For the one possible exceptional character we project q at launch, not B. Finally we spend a positive proportion of the log root entropy on **many** q dyads in (3). This last gain would be lost if the inverse cap applied separately in each dyad. Contrast SOLID §8 (a first moment on a critical factorial law) and BACKBANK §§14–16 (inverse arcs for partial arrivals). Here the first arrow is whole and it is its own quadratic equation that pays for excessive collisions. We give first the arithmetic for both cases.
 
@@ -84,51 +90,51 @@ These are integral by (2) and `m|F(B), 4H≡1 mod m`. They are direct by size an
 
 in (credit,debt) notation by `J≥10⁷t`. All sizes `C u²,x_i/k_i`, debts are `p^o(1)` versus `k_i=p^{1−o(1)}`, with squarefree C and debt above one. Thus both left sides in CHARGE §3 (2) are `p^o(1)` and these are unrestricted minima.
 
-**Three donor levels.** Suppose `I(B)≥43`. Assume for now there is **no** squarefree `1<f|B` with
+**Three donor levels.** Suppose `B∈Ω∖V` and `I(B)≥43`. The operative property for each odd squarefree `1<f|B` is
 
-    (f/l) constant over all primes l|P,    (f/q)=−1 at every q in I(B).  (6)
+    (f/l) constant over primes l|P  ⇒  f=f_* and (f/q)=1 for every counted q.  (6)
 
-In fact in the next construction we need the first test alone to fail for all f except possibly one `f_*`, and `(f_*/q)=1` for every q counted when such an exception is used. **We use that stronger property throughout**, not merely absence of (6); §4 supplies it off V.
+When `f_*` is absent, the antecedent never holds.
 
 Set `h=4g`, `v₁=B²`, `A=4h v₁`. Within any 43 of the q take products of 43, 23 and 13 distinct q respectively. To each of the three products adjoin an even subset of P's primes so that the resulting squarefree products `m₁,m₂,m₃` respectively have
 
     m_i | F(B)=p h+v₁,        −m_i a unit square mod A.                 (7)
 
-Indeed take vectors of Legendre signs on the primes dividing B, as binary vectors. The span of pair sums of tag vectors is realized by even subsets. A nonzero functional annihilating the span corresponds to a squarefree divisor `f>1` with `(l/f)` constant over the tags. By reciprocity this is exactly the first test in (6). The vector correction from each odd product of q's to `−1` is killed by that functional if all `(f/q)=1`, by reciprocity as `q≡3 mod 4`. Hence the corrections belong to the span. At 2, `m_i≡7 mod 8`, sufficient; lift at odd primes by Hensel. The tags used for one level need not remain in the other product. All sizes satisfy
+Indeed take vectors of Legendre signs on the primes dividing B, as binary vectors. The span of pair sums of tag vectors is realized by even subsets. A nonzero functional annihilating the span corresponds to a squarefree divisor `f>1` with `(l/f)` constant over the tags. By reciprocity this is the antecedent in (6). On the correction vector from an odd product of q's to `−1` this functional takes the multiplicative value `(−1/f)∏(q/f)=∏(f/q)=1`, by reciprocity as `q≡3 mod 4` and then (6). Hence the corrections belong to the span. At 2, `m_i≡7 mod 8`, sufficient; lift at odd primes by Hensel. The tags used for one level need not remain in the other product. All sizes satisfy
 
     Y^42.87 < m₁ < Y^43.01,   Y^22.93 < m₂ < Y^23.01,
     Y^12.96 < m₃ < Y^13.01.                                          (8)
 
 by (1), `P≤Y^.003`, and `U=Y^o(1)`. Put `f_i(z)=(m_i+z²)/A` (functions, not the divisors f).
 
-We will choose `G₄=y` in `(Y^6.1,2Y^6.1]`, set `G_i=f_i(G_{i+1})` for `i=3,2,1` in order, and use an opening prime `r≤2L²⁰`, `r≡3 mod 4`, with `r|p+4G₁²`. Section 3 gives all this with G's integral and with `G₂,G₃,y` units at A. Then `G_{i+1}²=o(m_i)` by (8) and backward induction: `Y^10.95<G₃<Y^11.02`, `Y^20.92<G₂<Y^21.02`, `Y^40.86<G₁<Y^41.02`. Write `D_i=F(B)/m_i`. Use the four Type II rows
+We will choose `G₄=y` in `(Y^6.1,2Y^6.1]`, set `G_i=f_i(G_{i+1})` for `i=3,2,1` in order, and use an opening prime `r₀≤2L²⁰`, `r₀≡3 mod 4`, with `r₀|p+4G₁²` (not the ordinary launch prime r). Section 3 gives all this with G's integral and with `G₂,G₃,y` units at A. Then `G_{i+1}²=o(m_i)` by (8) and backward induction: `Y^10.95<G₃<Y^11.02`, `Y^20.92<G₂<Y^21.02`, `Y^40.86<G₁<Y^41.02`. Write `Δ_i=F(B)/m_i`. Use the four Type II rows
 
-    k₀=(p+4G₁²)/r,      C=1,       u=G₁,
-    k_i=4G_i D_i v₁−p,   C=G_i,     u=D_i z_i,      z_i=G_{i+1},  i=1,2,3.
+    k₀=(p+4G₁²)/r₀,      C=1,       u=G₁,
+    k_i=4G_i Δ_i v₁−p,   C=G_i,     u=Δ_i z_i,      z_i=G_{i+1},  i=1,2,3.
 
-The first gives an unrestricted minimum by CHARGE as above, with gcd `d₀≤(r+1)/4`. In each other row
+The first gives an unrestricted minimum by CHARGE as above, with gcd `d₀≤(r₀+1)/4`. In each other row
 
-    k_i h=v₁+D_i z_i²,          m_i k_i=p z_i²+4G_i v₁².
+    k_i h=v₁+Δ_i z_i²,          m_i k_i=p z_i²+4G_i v₁².
 
-The levels are direct by size and residues, `k_i=p^{1−o(1)}`. Multiplying the first identity by `4G_i D_i` verifies the congruence, and `(z_i,v₁)=1` gives the exact gcd `D_i`.
+The levels are direct by size and residues, `k_i=p^{1−o(1)}`. Multiplying the first identity by `4G_i Δ_i` verifies the congruence, and `(z_i,v₁)=1` gives the exact gcd `Δ_i`.
 
 **Unrestricted donor lock (SEED §8).** Drop the subscript i on `G,m,z,k`, and set `J′=G v₁²`. For each prime dividing z, (7) and `m=A G−z²` show its valuation in J′ is at most one by squarefreeness and `(z,A)=1`. Take a competitor `x=E c V′`, coefficient E, gcd c, root `c u′`, debt `u′≤z`. Using `p z²≡−4J′ mod k`, the conditions imply
 
     I: k | z² V′−4J′ c (u′)²,        II: k | V′+c (u′)².
 
-Equality to zero in I would give `D_i z²=4v₁ E c² (u′)²` on multiplying by `Ec` and cancelling `Gv₁`, impossible by oddness. Thus `V′≥k/(2z²)` or `c≥k/(8J′ z²)` in both types. In the first range `Ec²≤(x/V′)²≤p^o(1)`; the original I dividend is too small, and in II multiplying by `z²` forces `E c²(u′)² z²=J′` by size, impossible by the valuations. In the second range `E(V′)²≤(x/c)²≤p^o(1)`. Multiply the two congruences by `EV′ z²` and use `x z²≡−J′ mod k`; the dividends become
+Equality to zero in I would give `Δ_i z²=4v₁ E c² (u′)²` on multiplying by `Ec` and cancelling `Gv₁`. But B is odd by the prescribed class, hence `F(B)` and `Δ_i` are odd, and z is odd since it is a unit at A. Thus `V′≥k/(2z²)` or `c≥k/(8J′ z²)` in both types. In the first range `Ec²≤(x/V′)²≤p^o(1)`; the original I dividend is too small, and in II multiplying by `z²` forces `E c²(u′)² z²=J′` by size, impossible by the valuations. In the second range `E(V′)²≤(x/c)²≤p^o(1)`. Multiply the two congruences by `EV′ z²` and use `x z²≡−J′ mod k`; the dividends become
 
     I: E(V′)² z⁴+4(J′)²(u′)²,        II: E(V′)² z²−J′ (u′)².
 
 Their magnitudes are smaller than k, excluding I and forcing `z²|J′ (u′)²` in II, hence `z|u′`. This proves the unrestricted lock. Therefore the four minimizing pairs
 
-    (d₀,G₁/d₀) → (G₁D₁,G₂) → (G₂D₂,G₃) → (G₃D₃,y)
+    (d₀,G₁/d₀) → (G₁Δ₁,G₂) → (G₂Δ₂,G₃) → (G₃Δ₃,y)
 
-have precisely the desired three whole drops: every incoming debt divides the next credit, `d₀≤(r+1)/4=Y^o(1)` and even the last ratio exceeds `Y⁴`. Different debts force different levels.
+have precisely the desired three whole drops: every incoming debt divides the next credit, `d₀≤(r₀+1)/4=Y^o(1)` and even the last ratio exceeds `Y⁴`. Different debts force different levels.
 
 ## 3. An opening prime for a threefold preimage
 
-We need `p+4[f₁(f₂(f₃(y)))]²≡0 mod r` for some small `r≡3 mod 4`. This step has a **higher-degree** GRH cost; merely requesting a prime split in a field that might contain i would not suffice.
+We need `p+4[f₁(f₂(f₃(y)))]²≡0 mod r₀` for some small `r₀≡3 mod 4`. This step has a **higher-degree** GRH cost; merely requesting a prime split in a field that might contain i would not suffice.
 
 Start with `K₀=ℚ(w₀), w₀=√(−p)/2`. Successively put
 
@@ -140,9 +146,9 @@ Each step doubles the degree, `K_j=ℚ(w_j)` and `i=√−1` is in none of the f
 
 These are monic, of degree `2^{j+1}`. Inductively `P_{j−1}` is the minimal polynomial, and
 
-    Norm_{K_{j−1}/ℚ}(A w_{j−1}−m_j)=P_j(0)=u²+p v′²
+    Norm_{K_{j−1}/ℚ}(A w_{j−1}−m_j)=P_j(0)=U_j(0)²+p V_j²
 
-for positive integers `u,v′=p^o(1)` (both subpower). In fact `P_j(X)=U_j(X)²+p V_j²`, where `U₀=X, V₀=1/2` and
+with `u=|U_j(0)|≥0`, `v′=V_j>0` integers of size `p^o(1)` for `j=1,2,3`. In fact `P_j(X)=U_j(X)²+p V_j²`, where `U₀=X, V₀=1/2` and
 
     U_j=A^{2^{j−1}} U_{j−1}((X²+m_j)/A),    V_j=A^{2^{j−1}}V_{j−1}.
 
@@ -152,23 +158,25 @@ Use the classical prime ideal theorem on Dedekind ERH in `K=K₃` and `K(i)` onl
 
     R + O(√R log²(pR)).
 
-Here one can use the GRH estimate for the ideal von Mangoldt function, subtract prime powers and higher degrees at `O(√R log² R)` by bounded degree, and enlarge the implied constant in the logarithmic error using the discriminant estimates. For odd rational primes, each degree-one prime in K gives two in `K(i)` if the rational prime is 1 mod 4 and none if 3 mod 4 (reduce `X²+1`, discriminant a unit). Conversely each degree-one prime in the extension lies over a degree-one prime. Thus subtraction of half the second count from the first leaves `∼R/2` log weight over `3 mod 4`. Exclude primes dividing A at cost `O(log A)`. At any remaining such prime r the residue field in K gives `w₃ mod r` with the required threefold preimage by the recurrence. This proof uses neither unconditional effective Chebotarev in a polylogarithmic interval nor general Artin holomorphy.
+Here one can use the GRH estimate for the ideal von Mangoldt function, subtract prime powers and higher degrees at `O(√R log² R)` by bounded degree, and enlarge the implied constant in the logarithmic error using the discriminant estimates. For odd rational primes, each degree-one prime in K gives two in `K(i)` if the rational prime is 1 mod 4 and none if 3 mod 4 (reduce `X²+1`, discriminant a unit). Conversely each degree-one prime in the extension lies over a degree-one prime. Thus subtraction of half the second count from the first leaves `∼R/2` log weight over `3 mod 4`. Exclude primes dividing A at cost `O(log A)`. At any remaining such prime r₀ the residue field in K gives `w₃ mod r₀` with the required threefold preimage by the recurrence. This proof uses neither unconditional effective Chebotarev in a polylogarithmic interval nor general Artin holomorphy.
 
-Independently, to obtain integral G's choose a unit root `G₂²≡−m₁ mod A`. Next solve `G₃²≡A G₂−m₂ mod A²`, then `y²≡A G₃−m₃ mod A³`. At odd primes (7) gives unit roots and Hensel applies; at 2 the right sides are `1 mod 8`, hence have roots at every required precision. Each backwards division by A loses at most one A-adic digit. Thus a single class mod `A³` suffices. Combine with `y≡w₃ mod r`. Since `rA³=Y^{6+o(1)}`, the desired interval contains representatives. This yields §2's four rows using no unused q.
+Independently, to obtain integral G's choose a unit root `G₂²≡−m₁ mod A`. Next solve `G₃²≡A G₂−m₂ mod A²`, then `y²≡A G₃−m₃ mod A³`. At odd primes (7) gives unit roots and Hensel applies; at 2 the right sides are `1 mod 8`, hence have roots at every required precision. Each backwards division by A loses at most one A-adic digit. Thus a single class mod `A³` suffices. Combine with `y≡w₃ mod r₀`. Since `r₀A³=Y^{6+o(1)}`, the desired interval contains representatives. This yields §2's four rows using no unused q.
 
 ### 3.1. Without the prime ideal estimate; a cumulative test
 
-In the following variant keep §1 through (4) and replace `43,42` in the collision test and deduction by `115,114`, and `6.1` by `8.1` in the final interval. Use **four** donor levels, with no preceding row at r. Indeed take 115, 59, 31 and 17 q's respectively (again one set may contain the next) with the same tag corrections (7). For the four sizes `b_i` in this list,
+In the following variant keep §1 through (4) and replace `43,42` in the collision test and deduction by `115,114`, and `6.1` by `8.1` in the final interval. Use **four** donor levels, with no preceding row at r₀. Indeed take 115, 59, 31 and 17 q's respectively (again one set may contain the next) with the same tag corrections (7). For the four sizes `b_i` in this list,
 
     Y^(.997 b_i) < m_i < Y^(b_i+.01).
 
-Start with `G₂²≡−m₁ mod A`, and prescribe `G_{i+1}²≡A G_i−m_i mod A^i` for `i=2,3,4` as in §3. Take `G₅=y` in `(Y^8.1,2Y^8.1]` in the resulting class modulo `A⁴=Y^{8+o(1)}`. Reconstruct `G_i=f_i(G_{i+1})` downwards. Since `.997·17>16.2` and `.997 b_i>2(b_{i+1}−1.98)` at `i=1,2,3`, we have `G_{i+1}²=o(m_i)`, `m_i/A<G_i<2m_i/A`. The same elementary lock yields the four minimizing pairs `(G_i D_i,G_{i+1})` in order. This again has three whole decreases by factors `>Y⁴`. No number-field input is needed given (7).
+Start with `G₂²≡−m₁ mod A`, and prescribe `G_{i+1}²≡A G_i−m_i mod A^i` for `i=2,3,4` as in §3. Take `G₅=y` in `(Y^8.1,2Y^8.1]` in the resulting class modulo `A⁴=Y^{8+o(1)}`. Reconstruct `G_i=f_i(G_{i+1})` downwards. Since `.997·17>16.2` and `.997 b_i>2(b_{i+1}−1.98)` at `i=1,2,3`, we have `G_{i+1}²=o(m_i)`, `m_i/A<G_i<2m_i/A`. The same elementary lock yields the four minimizing pairs `(G_i Δ_i,G_{i+1})` in order. This again has three whole decreases by factors `>Y⁴`. No number-field input is needed given (7).
 
 Even without 115 q's, **one** observation at any `B∈Ω∖V` suffices for the same conclusion if
 
     ∏_{l|F(B), l prime, l≤Y²} l > Y^200.                            (10)
 
-In fact keep one observed q, and from this product remove q and every tag. Partition the remaining primes by class modulo 8 and, when `f_*|B`, by the sign `(f_*/l)` (skip this if no exception). There are at most eight classes, with no zero sign since `(F(B),B)=1`. Pair primes within each class, losing at most `Y^16` from unpaired primes. Each pair product is at most `Y⁴`, equals 1 modulo 8 and gives a square in the possible exceptional sign. Starting at the single q, multiply in pair products until first reaching exponent 17, then 39, 83 and 171, with exponents measured to base Y. This is possible by (10). At each stopping point independently correct by the even tags as in (7): the possible functional at `f_*` annihilates each pair by reciprocity and parity, so it still costs no correction. The four products in reverse order satisfy `Y^{b_i}≤m_i<Y^{b_i+4.01}` for `b_i=171,83,39,17`. Now `b_i>2(b_{i+1}+2.02)` at the first three indices and `17>16.2`; the same four-row calculation applies. Thus in the absence of this chain even the distinct-prime product through Y² is bounded by `Y^200` on **all** the surviving ordinary arrivals off V. This cumulative condition requires no other prime to be in the q dyads.
+In fact keep one observed q, and from this product remove q and every tag. Partition the remaining primes by class modulo 8 and, when `f_*|B`, by the sign `(f_*/l)` (skip this if no exception). There are at most eight classes, with no zero sign since the odd part of `F(B)` is prime to B. Pair primes within each class, losing at most `Y^16` from unpaired primes. Each pair product is at most `Y⁴`, equals 1 modulo 8 and gives a square in the possible exceptional sign. Starting at the single q, multiply in pair products until first reaching exponent 17, then 39, 83 and 171, with exponents measured to base Y. This is possible by (10). At each stopping point independently correct by the even tags as in (7): the possible functional at `f_*` annihilates each pair by reciprocity and parity, so it still costs no correction. The four products in reverse order satisfy `Y^{b_i}≤m_i<Y^{b_i+4.01}` for `b_i=171,83,39,17`. Now `b_i>2(b_{i+1}+2.02)` at the first three indices and `17>16.2`; the same four-row calculation applies. Thus in the absence of this chain even the distinct-prime product through Y² is bounded by `Y^200` on **all** the surviving ordinary arrivals off V. This cumulative condition requires no other prime to be in the q dyads.
+
+**Scale warning (Assessment).** (10) constrains only an extreme tail in the usual local model: summing log weights at heuristic frequencies `(1+(−pg/l))/l` through Y² suggests a scale around `2λ`, not the required `200λ`; the planted P itself contributes `∼.002λ`. This is not a mean estimate on Ω: large primes in that sum exceed the progression lengths. Likewise neither the 43 nor the 115 threshold should be read as typical from a launch count of scale `J/λ=o(1)` per B.
 
 For the square screen of this variant, if p is replaced by an odd square, `m|B²+4pg` prime to `2B` forces `(−g/m)=1` by Jacobi symbols (any common prime of m with the square root would divide B). But (7) forces `m≡7 mod 8`, giving `(−g/m)=−1` for either g. As before all inputs used for existence and the locks are asserted only at primes.
 
@@ -178,15 +186,15 @@ In the class `3 mod 8` of primes in `(λ²⁰,2λ²⁰]`, choose g so that at le
 
 At most one f has mean of absolute value `>.9` on the subpool. Otherwise project its indicator minus c onto the two functions at those f. The squared projections (squared inner products in normalized counting measure) sum to at least `2(.9c−o(1))²` against at most `(1+o(1)) c(1−c)` by the two-vector Gram bound, a contradiction. Call the possible exception `f_*`. If present, require `(f_*/q)=1` in (1). Choose J independent primes in the subpool. For every other f the chance that all signs agree and are nonzero is at most `2(.95)^J`. Repetition costs `o(1)` by the pool size. Thus by summing with weights `1/f` and Markov we may fix distinct tags so that
 
-    ∑_{f≤√(2Y)} 1/f  ≤ exp(−.04J)                                    (9)
+    ∑_{f∈𝒞, f≤√(2Y)} 1/f  ≤ exp(−.04J),                              (9)
 
-on the odd squarefree `f>1` different from `f_*` with constant nonzero sign on the tags; here `log λ=o(J)`.
+where 𝒞 consists only of odd squarefree `f>1` different from `f_*` with constant nonzero sign on the tags; here `log λ=o(J)`.
 
 Let V be those B in Ω with any odd squarefree `1<f|B` different from `f_*` with constant tag sign. For the upper count discard the progression mod `2D` but keep `P|F(B)`. For `f≤√(2Y)` the `2^J` classes mod P each admit `O(Y/(P f))` multiples since `(f,P)=1`, `P f=o(Y)`. Sum (9). Otherwise put `e=B/f≤√(2Y)`. Fixing e and the common sign specifies `(B/l)` at every prime l of P. The two opposite unit roots at l have opposite signs as `l≡3 mod 4`; hence at most **two** classes mod P are possible per e. Counting their multiples of e costs `O(Y/(P e))`, summed to `O(λ Y/P)`. We conclude
 
     |V|/|Ω| ≪ D (exp(−.04J)+λ 2^(−J)).
 
-Since each `I(B)≪L/λ` by (1) and `F(B)≤9p`, this proves (4) by `D≤U, J≥10⁷ t`. For every remaining B the stronger property after (6) holds. This is a relative estimate for the whole union of root classes, not for individual root orientations on P.
+Since each `I(B)≪L/λ` by (1) and `F(B)≤9p`, this proves (4) by `D≤U, J≥10⁷ t`. For every remaining B the property (6) holds. This is a relative estimate for the whole union of root classes, not for individual root orientations on P.
 
 ## 5. Counting the first incidences on exactly Ω
 
@@ -206,7 +214,7 @@ Suppose `(v,2D)=1`. Given beforehand **any** positive `P_*≤Y^10` (optionally m
 
     (Pq,P_*)=1,    Ω′={B∈Ω : (B,P_*)=1,  all prime factors of B exceed Z}.
 
-Use Ω′ everywhere in (3)–(5) and in the collision test, with the original cap or §3.1. This applies in particular at `D=1`, `Y=X²` with the adjusted `log X=λ/2`, `w=log log X`, `Z=exp(w^1.1)` of [DIRECT](DIRECT.md); this is only an earlier law at that X, not a rescaling proof of any destination bank. The optional large primes allow avoiding an entire bank of `⌈exp(w⁴)⌉` distinct primes `>X^.9` in addition to its common tags `≤Y^10` in product, if given.
+Use Ω′ everywhere in (3)–(5) and in the collision test, with the original cap or §3.1. At `D=1`, `Y=X²`, one may copy the cutoff `Z=exp(w^1.1)`, `w=log log X`, of [DIRECT](DIRECT.md). But here `log X=λ/2≥5·10¹¹ t log t`: **DIRECT's actual `X=L^1000` is out of range**. The optional large primes allow avoiding even `⌈exp(w⁴)⌉` distinct primes `>X^.9` plus common tags `≤Y^10` in product, if given. This size is modeled on [SEED](SEED.md) §1 use 2 (`ffd0d67a2`), not DIRECT's `⌈exp(w^1.2)⌉`. Neither bank is supplied at the adjusted X by this comparison.
 
 **Proof.** Exclude prime factors of `P_*` in the tag pool before choosing g and testing means, or just after choosing g as in §4; `O(λ)` deleted primes do not affect its relative size condition, and the optional large primes exceed the tag dyad. Exclude these factors among q as well, at negligible cost `O(λ(1+U))` in log weights per dyad. With
 
@@ -224,8 +232,8 @@ Here each orientation vector contributes at most one integer since the interval 
 
 Separately from §5.1, the §1 result including (3)–(5) and the fallback §3.1 holds with **`8|2D, v≡0 mod 8` instead of v odd**. Thus `B` may be required to carry a common even bank, for example by taking `v=0`. The collision arithmetic now uses [GRAFT](GRAFT.md) §§1–2 at `2bbeb2119`. Here are all changes.
 
-* Keep the polynomial `F(B)=B²+4pg` and all tests on q and P, but in §2 use `h=1`, `v₁=B²/(4g)`, `A=4v₁` (a multiple of 16), `D_i=(p+v₁)/m_i`. Each tag and q is odd and divides `p+v₁=F(B)/(4g)`, which is odd and prime to `v₁`. This replaces the equality `F(B)=p h+v₁` in (7) by `F(B)/(4g)=p h+v₁`. Use vectors on the **odd** primes of B, and odd squarefree f only in (6). The criterion at 2 is unchanged. For (10), remove also the possible factor 2 before pairing; `200−16−.003>171` still leaves slack. In the square screen of §3.1 use the original `m|B²+4pg`.
-* `A≍Y²` and the identities `m_i=A G_i−z_i²`, `m_i k_i=p z_i²+4G_i v₁²`, `k_i h=v₁+D_i z_i²` hold just as before. Oddness of `D_i z_i²` still excludes zero in the Type I test. Thus all the growth, lifting, opening and lock arguments survive with the same exponents. The ordinary launch with `m=Pq` needs no oddness of B: `(V′,B)=1` still follows from `mV′=p+(H/g)B²`.
+* Keep the polynomial `F(B)=B²+4pg` and all tests on q and P, but in §2 use `h=1`, `v₁=B²/(4g)`, `A=4v₁` (a multiple of 16), `Δ_i=(p+v₁)/m_i`. Each tag and q is odd and divides `p+v₁=F(B)/(4g)`, which is odd and prime to `v₁`. This replaces the equality `F(B)=p h+v₁` in (7) by `F(B)/(4g)=p h+v₁`. Use vectors on the **odd** primes of B, and odd squarefree f only in (6). The criterion at 2 is unchanged. For (10), remove also the factor 2 before pairing; `200−16−1.01−.003>171` leaves slack even after this constant loss. The remaining odd primes of `F(B)` are prime to B. In the square screen of §3.1 use the original `m|B²+4pg`.
+* `A≍Y²` and the identities `m_i=A G_i−z_i²`, `m_i k_i=p z_i²+4G_i v₁²`, `k_i h=v₁+Δ_i z_i²` hold just as before. Oddness of `Δ_i z_i²` still excludes zero in the Type I test. Thus all the growth, lifting, opening and lock arguments survive with the same exponents. The ordinary launch with `m=Pq` needs no oddness of B: `(V′,B)=1` still follows from `mV′=p+(H/g)B²`.
 * The full Ω count in §4 already used only odd f; the complement e may be even since P is odd. The root rescaling in §5 uses any residue v. No density statement is obtained outside this new union Ω, and in particular this is a choice of new launch **before** drawing the multiplicities, not a transfer from a given rich b at `X=L^1000` or with different tags. At `λ=t²` one may take `D=4D₀² E₀` for any products with `log(D₀ E₀)=o(t²/log t)`, for instance the D and E sizes in GRAFT §1 using `w=log λ`; then `v=0` gives `4gD₀² E₀|B` for either g.
 
 ## 6. The open part of the meet
