@@ -4,13 +4,15 @@
 
 Result: At each sufficiently large hard prime p, with least nonresidue ℓ, there is a direct Type II lift at **shift price** `hv≪_ε min(ℓ^(1+θ+ε),p^(θ+ε))`, `θ=1/(4√exp(1))`. Relative to Dirichlet GRH one can use `hv≪ℓ log²(2ℓ)` and require 3 in the credit. More generally one can prescribe an incoming credit divisor `D≤p^(1/3−ε)` with a cost depending on its radical. These are lifts, **not** unrestricted minima or payments. In the inverse-five residual, a Type II payment keeping the exact gcd of the reversed orientation needs at least the price of the first INVERSE example (§4).
 
-Label: §§1,4 PROVED elementary (including reciprocity); §2 PROVED rel. Burgess, Mertens, Brun–Titchmarsh (BT), effective Linnik and CRT; §3 PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; transfer not formalized), its classical smooth prime-character estimate, Mertens, Hensel, the divisor bound and CRT.
+Result: §§5–7 remove **all** gcd and credit requirements except `Q|x`. For a prime `Q≥47` in `5p+1=6Qm` on the residual, a Type II payment at any such direct x requires `3m≥44Q+169` (attained); there is also a divisor-size bound for composite Q. On balanced prime pairs `m=Q+L` with fixed sufficiently large gap, even Type I retention costs power sparsity. Conditional simultaneous traps have no payment of either type at **any** direct x sharing even one prime of Qm, despite a separate ★ hit.
 
-Scope: Prescribed p throughout. Positive results on the distribution of an auxiliary prime, not over p. No strict drop or ES conclusion, no effectivity or priority claim.
+Label: §§1,4–5 PROVED elementary (including reciprocity), §5's sharpness example EVIDENCE via trial division. §2 PROVED rel. Burgess, Mertens, Brun–Titchmarsh (BT), effective Linnik and CRT; §3 PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; transfer not formalized), its classical smooth prime-character estimate, Mertens, Hensel, the divisor bound and CRT. §6 PROVED rel. elementary ideal arithmetic in quadratic fields and the divisor bound. §7 prime supply CONDITIONAL on quantitative Schinzel H, also Dirichlet, CRT and reciprocity.
+
+Scope: §§1–5 at prescribed p, §6 exception **count** on a polynomial locus, §7 constructed primes. No strict drop or general ES conclusion, no effectivity or priority claim.
 
 Review: none.
 
-Triage: NULL (partial lift); §4 BARRIER-SCOPED at most.
+Triage: NULL (partial lift); §§4–7 BARRIER-SCOPED (inverse-factor retention).
 
 STATUS delta: none.
 
@@ -94,3 +96,145 @@ Indeed `6Q|x`, so `5k−1=20x−(5p+1)` is a positive multiple `6Qa`, and `(m+a)
 Thus `hv≥v≥(24Q+1)/5`, with equality only at `h=1,a=9`: precisely the first divisor test of INVERSE. In particular `m+9≥96Q+4` is necessary, since `(m+a)/20≥(6Qa+1)/5−6Q` and `a≥9`. More generally, if any factor `B|5p+1` divides the new gcd d then `B|h−5v` by `d|hp+v`; at debt one this difference cannot be zero. Otherwise `d=v(5k−1)`, giving `5p+1=(20Gv²−1)(5k−1)` with a forbidden divisor. Thus `max(h,5v)≥B`. If instead `B|v`, then `B|h−5d y²`, and equality to zero forces `y=1` since `(h,y)=1`, then `v=d(5k−1)` and the same contradiction with d in place of v. In particular for `v=ℓ|5p+1` and `h<ℓ`, a whole-shift lift with `d=1` has `5y²≥ℓ+h`. This explains why short-price square roots need not be short enough to pay the old three.
 
 At `2521`, `Q=11,m=191` have `m+9=200<1060=96Q+4`, so even with variable h this exact-gcd form fails. This is not a veto on the `3a,b` test of INVERSE or on arbitrary changes of gcd. ∎
+
+## 5. Releasing even the incoming three
+
+We keep the same residual hypotheses and p in `1,121,361 mod 840`, in particular `p≡1 (5)`. Consider **every** direct `x=Q T`, `0<k=4x−p<p`. Thus
+
+    5k=1+nQ,     20T=6m+n,     n≡14 mod 20,     14≤n<6m.                (5)
+
+There is no requirement `3|x` as in [INVERSE §§4–6](INVERSE.md), pin `3616e78e8`. In particular a payment here need not receive a debt three at all. For Type II we need `x=F A B, A+B=h k`, with all entries positive, using either orientation of (1). We record two consequences.
+
+**Composite bound.** Write `D_Q=max{d|Q : d≤√Q}`. Then
+
+    T ≥ max(k/(2√(5Q)), k/(10D_Q)).                                   (6)
+
+Indeed assume `A≥B` and distribute the factors of Q arbitrarily, `Q=R S P` with `A=R u, B=S w, F=P f`, so `T=fuw`. We have `u≥kh/(2R)` and `R|5B−h`. Equality `5B=h` would imply `A=nQB` and `5p+1=nQ(20F B²−1)`, impossible since `n≡4 mod 5`. If `h≥R`, then `T≥k/2`. Otherwise `B≥R/5`, so `T≥k/(10S)` as well as `T≥k/(2R)`. Now `min(R,5S)≤√(5Q)` and `min(R,S)≤D_Q`. In particular (6) also reads as a lower bound for m via `6m=20T−n`.
+
+**Prime edge.** Suppose Q is prime, `Q≥47`. Then
+
+    3m ≥ 44Q+169.                                                     (7)
+
+At equality the Type II payment is possible and necessarily has `n=14`, `3∤x`. We give an example below. This is different from the stronger threshold with `3|x` in INVERSE (9). The reduction to i below is theirs; the smaller n needs the additional parity, prime and residue screens.
+
+If `Q|F`, then `T≥AB≥k−1`. This suffices strictly when `n≥34`, by (5). For `n=14` we have `T≡4 mod 6`; `T=k−1` would give `6m=56Q−30`, impossible modulo 3. Therefore `T≥2(k−2)`: either `AB≥2(k−2)` (use `A+B≥2k` or `min(A,B)≥2`), or `AB=k−1` and the multiplier is at least two. This too gives (7) strictly.
+
+Otherwise take `A=Q u` by symmetry and put
+
+    i=(5B−h)/Q,       5u=nh−i,          6m=4F u(iQ+h)−n.               (8)
+
+Here i is integral, and nonzero by the same forbidden divisor. If `i<0`, then `h≥Q+5B` and `u>nQ/5`, enough for `n≥34`. At `n=14` and `B≥2` use `T≥2u`; at `B=1` use `u=14+|i|k`. If `|i|=1`, u is odd and T even, so again `T≥2u`; otherwise `u≥2k`. All are strict.
+
+For `i>0`, `ui≥4(n−4)/5`: by concavity of `i(nh−i)/5` one need only test `nh−5` and the lower endpoints `4,3,2,1` for `h=1,2,3,≥4`, since `i≡−h mod 5`. This proves (7) strictly at `n≥34` by (8), and at `n=14` the same conclusion follows if `Fui≥24` since `Q≥47`.
+
+It remains to consider `n=14, Fui<24`. From (8) and odd Q we have `B≡u mod 2`, so `Fu` is even since `T=FuB` is even. For `i≥5` one has `ui≥14h−5` by concavity. Thus `h=1,u=1,i=9,F=2`; but this gives `m=12Q−1` and `5p=(12Q+1)(6Q−1)`, impossible at a prime p. For `i=1,2,3,4` we must have `h=5−i` (the next admissible h already gives `ui≥25`). Directly from (8) the four respective u are `11,8,5,2`. The cases are:
+
+* `i=1` gives `F=2` and equality in (7).
+* `i=2` gives `F=1`, `3m=32Q+41`, `5p=64Q²+82Q−1`. Substitution `Q=1+5t` gives `p≡4 (5)`.
+* `i=3` is impossible by parity of Fu.
+* `i=4` gives `F=1` or 2. The former gives `3m=16Q−3`, impossible modulo 3. The latter gives `3m=32Q+1`, `5p=64Q²+2Q−1`, hence `p≡3 (5)`.
+
+Conversely at equality take `F=2, A=11Q, B=(Q+4)/5, h=4`, giving `x=22Q B`, `k=(14Q+1)/5`, `(A+B)/k=4`. As `T≡4 mod 6`, there is no 3 in the credit. A finite equality example: `Q=30871, m=452831, p=16775214961≡1 mod 840` (check the three primes by trial division through their square roots). No minimality or inactivity claim. The lower range matters: at `p=2521,Q=11,m=191`, `T=58, k=31, x=638`, the choice `F=11, A=2, B=29` pays, also without a 3. ∎
+
+## 6. Balanced inverse splits: changing to Type I
+
+The Type I edge in [INVERSE §§5–6](INVERSE.md) shows why the other type cannot be omitted. Here is a different regime. Fix a signed integer L with `20|L, |L|≥1000`. Let Q run in `(X,2X]` with
+
+    m=Q+L,      5p+1=6Qm,
+
+and the residual hypotheses of §5 including Q prime. Among these Q, **at most `X^(2/3+o(1))`** admit *any* Type I payment at *any* x divisible by Q with `0<k=4x−p≤2p`. The same bound with m in place of Q holds if m is also prime, by exchanging them and negating L. Constants may depend on L. Absolute counts only. There are no Type II payments at such x for large X, by §5: (5) now has `n<12m` but the proof did not use the former upper bound.
+
+This slightly longer range includes every least denominator x. Indeed at least one of the three denominators is a multiple of the prime p, so `4/p≤2/x+1/p` and `x≤2p/3`. For an x in the stated range, `x<p` and `(k,px)=1`. By the reduced two-unit split (e.g. [z132 ISLAND §2](../z132/ISLAND.md)), every integral completion needs `x=F A B` with `k|A+B` (II) or `k|pA+B` (I): divide the two remaining denominators by their gcd, obtaining coprime factors whose product divides px and whose sum is a multiple of k, then allocate p to one or neither. Thus we lose no solution at x by counting lifts of debt one. No assertion about a **larger** denominator beyond the stated bound.
+
+### 6.1. Three cases and the size budget
+
+Use (5) with `n<12m`. In type I, `k|p A+B` gives `k|4F A²+1` by multiplication by `4FA` and `p≡4x mod k`. As in INVERSE §5 there are positive integers i,w such that
+
+    4T²=w(ik+c),    c=−1, n, or −n².                                  (9)
+
+Specifically:
+
+* `Q|B`: take `w=F(B/Q)²`, `ik=4F A²+1`, `c=−1`, `i≡3 (4)`.
+* `Q|F`: take `w=(F/Q)B²`, `ik=4(F/Q)A²−n`, `c=n`, `i≡2 (4)`. Indeed multiplying `4F A²+1` by n gives the divisibility since `nQ≡−1 mod k`. The difference is greater than `−k` and nonzero mod 4, so i is positive.
+* `Q|A`: take `w=F B²`, `ik=4F(A/Q)²+n²`, `c=−n²`, `4|i`, now by multiplying by `n²`.
+
+At least one case holds. All quantities have polynomial size in X. Unless `c=−n²` and `i k<2 n²`, one has `ik+c≫ik`, so `niw≪X` by `T≪X`, `k≫nX`. We will count by fixing **any two** of n,i,w. The product of the two smallest is `≪X^(2/3)`. There are `O(X^(2/3) log X)` pairs to consider. The cancellation range is treated separately below.
+
+### 6.2. Two divisor counts
+
+Let `C=n²+6Ln−6`; then `20nT=30k+C`. For fixed n,i, (9) gives
+
+    ik+c | (iC−30c)².
+
+Indeed multiply by `100n²i²`. The right side does not vanish: `C|30c` would imply `|C|≤1080` since `(C,n)|6`. In fact `|C|>1080` since `n≥14`, `n+6L≡14 mod 20` and one of `n,|n+6L|` is at least `3|L|`. Hence only `X^o(1)` values of k, so of Q, are possible.
+
+For fixed n,w, (9) instead gives
+
+    k | C²−100n²wc.
+
+This integer is nonzero for negative c; for `c=n` equality to zero would require `n|C`, impossible. The same count follows.
+
+### 6.3. The conic for fixed i,w
+
+Write `s=iw`. Multiplying (9) by 100 gives
+
+    (6Q+6L+n)²=20s(nQ+1)+100wc.
+
+Completing the square in Q, put `z=18Q+3(6L+n)−5sn`. Then
+
+    z²=5s(5s−6)n²−180sL n+180s+900wc = a n²+b n+e,                    (10)
+
+where c has been replaced by the appropriate polynomial in n. In each case `a≠0` and `b²−4ae≠0`:
+
+* At `c=−1`, vanishing discriminant would give `9iL²=(5s−6)(i−5)`, so `i|30`. Since `i≡3 (4)` and `i>5`, only 15 remains. But `135L²=10(75w−6)` is impossible modulo 25.
+* At `c=n`, vanishing would require `9(5−iL)²=i²(5s−6)`, impossible modulo 2.
+* At `c=−n²`, `a=5w[i(5iw−6)−180]`. The bracket is `4 mod 8` as `4|i`; in particular it is neither zero nor `9iL²` as vanishing discriminant would require.
+
+Thus (10) has at most `X^o(1)` solutions of the permitted sizes. For clarity, write
+
+    (2a n+b)²−a(2z)²=b²−4ae≠0.
+
+For square a factor directly. Otherwise use the quadratic field with square root of a and count ideals of norm `|b²−4ae|` in its maximal order, at most the ordinary divisor count by the prime splitting possibilities. For each principal ideal generators differ by units; imaginary quadratic fields have at most six units, and in a real field the ratios of generators with the prescribed signed norm have norm one. A ratio with absolute value greater than one at a chosen embedding has absolute trace at least three, giving uniform multiplicative spacing. Both embeddings are polynomially bounded above, hence also below by inverse powers of X from the norm, giving at most `O(log X)` generators per ideal. Finally n,z recover Q. This finishes the `niw≪X` range.
+
+### 6.4. Cancellation
+
+In the remaining case `c=−n²`, `0<ik−n²<n²`, so `i<10n/Q≪1`, `n≫X`. Put `r=iQ−5n`. Thus
+
+    ik−n²=(n r+i)/5.
+
+The integer r is nonnegative for X large since i is bounded. It cannot be zero: `4|i`, whereas `n≡2 mod 4`. Hence `rw≪X`, and we need only fix the smaller along with i. For fixed w use §6.3. For fixed r substitute `n=(iQ−r)/5` into (9). The divisor `25(ik−n²)=irQ+5i−r²` divides `(100T)²`, where `100T=(30+i)Q+30L−r`. Therefore it divides the square of
+
+    30r(r+iL)−5i(30+i).
+
+This is nonzero: `n<12m` gives `i≤121` eventually, and if `r(r+iL)>0` then it is at least `1+i|L|`. The divisor bound finishes with `X^(1/2+o(1))` possibilities in this range. ∎
+
+## 7. Both orientations can be sterile simultaneously
+
+Assume quantitative Schinzel H in the following form: for a fixed admissible list of t pairwise nonproportional irreducible positive-leading-coefficient integral polynomials of positive degree, there are `≫X/(log X)^t` simultaneous prime arguments in `(X,2X]` for all large X, with a list-dependent constant. Qualitative infinitude alone does not suffice for this argument.
+
+Fix any positive integer N and price cutoff `J≥5` integral. There are, subject to this hypothesis, infinitely many primes `p≡1 mod lcm(N,840)` with all of these properties:
+
+1. `5p+1=6Qm`, with Q,m distinct primes `11 mod 20` tending to infinity, differing by a **fixed** L. Only `5p+1` is active among primitive shifts through price J. There is no [z113 TRYHARD NF1](../z113/TRYHARD.md) payment at these small prices or at any price with a negative label of `5p+1` as NF1 divisor.
+2. At every `x` with `0<4x−p≤2p` and `(x,Qm)>1` there is **no** ES completion of either type. In particular neither orientation of INVERSE (2), even allowing all A,B in its (3), is a paid receiver. Nor can one move x within this range and retain even one of Q,m. Every least denominator of every ES solution is coprime to Qm.
+3. There is a separate ★ hit.
+
+No old unrestricted minimum is assumed or asserted. In particular the balanced regime is outside `9·10000 Q⁵≤p` used for ISLAND in INVERSE §1. We do not exclude x coprime to Qm receiving the previous debt.
+
+**Construction.** We adapt [INVERSE §2](INVERSE.md)'s inactivity and label screens to two growing primes. Take all primitive pairs `(a,b)` of positive integers with `ab≤J`, except `(5,1)`, in a set S. For an integer L to be fixed, take as polynomials in Q the list
+
+    Q,   m=Q+L,   p=(6Qm−1)/5,   (p+Q)/4,   (p+m)/4,
+    (ap+b)/(a+b)    ((a,b)∈S).                                      (11)
+
+They will be integral after restriction to a progression. Choose a cutoff H greater than their total degree, all primes dividing N, `20J` and 100. At all odd primes through H prescribe `Q=m=1` to sufficiently high precision, and at 2 prescribe `Q=3, m=1/3` to sufficiently high precision. In all cases p is 1 locally; both normalized quarters are units (at 2 they are 1 and `1/3`). Every normalized shift is a unit. Retain enough precision beyond each denominator to preserve these properties, the required p class, `p≡1` at every modulus through `4J`, the coefficients' integrality after restriction and `Q,m≡11 mod 20`. These are simultaneous conditions on Q and `L=m−Q` by CRT.
+
+Additionally choose a fixed integer `R>J` and a prime `f≡−1 mod 4R` larger than H and `100R(J+1)`. At f prescribe `Q=1, m=(1−5R)/6` so `p=−R`. All entries of (11) are units there by size and `aR>b`. This plants ★: `u=R,B=(p+R)/f,t=(f+1)/(4R)` give `p=4uBt−u−B`.
+
+Choose L positive in the prescribed classes, `20|L`, sufficiently large in terms of J, in particular `L≥1000`. Then restrict Q to the indicated progression. All remaining primes exceed the total degree and divide no leading coefficient (apart from progression factors the numerator primes are ≤`6J`), proving admissibility. The polynomials are pairwise nonproportional by their coefficients and the distinct ratios `b/a`. For the shifts and p (include `(1,0)`) the discriminants before rational rescaling are
+
+    (6aL)²−24a(5b−a),
+
+between successive squares for L large since `5b≠a`. For the two quarters they are `(6L±5)²+24`, likewise nonsquare. Irreducibility is unchanged by the invertible rational affine substitution. Thus the hypothesis supplies the simultaneous prime values. A dyadic interval of the progression parameter gives `Q≍X` up to fixed constants. Delete the `X^(2/3+o(1))` exceptions of §6 in both orientations; this proves item 2 and leaves the asserted infinite supply.
+
+To check item 1, each shift in S factors as `a+b` times its large prime, all of positive Legendre sign at p since `a+b≤2J`, p has the prescribed small digits and `χ_p(ap+b)=χ_p(b)=1`. In contrast `χ_p(Q)=χ_p(m)=−1` by reciprocity. An NF1 payment at price ≤J needs a divisor `q≡−1 mod 4ab` since `p≡1` there. Nonprimitive pairs reduce to primitive by cancelling the common factor, prime to q. At the primitive pairs such a q is negative by the sign calculation of [FORCE §1](../z132/FORCE.md); at `5p+1` it is impossible modulo 5. At any price the negative labels of `5p+1` are `Q,m` times `1,2,3,6`; modulo 4 only Q and m can serve as NF1 divisors. For Q we need `X₀≡5Y₀ mod Q` with `X₀Y₀` dividing `(Q+1)/4` (II) or `(p+Q)/4` (I). In II, equality over the integers is impossible modulo 5; a nonzero difference requires `5Y₀>X₀` and `Y₀>Q/5`, hence `X₀=1`, `5Y₀=Q+1`, also impossible. In I, by the quarter-prime condition the possible ratios modulo Q are `1,−1/20,−20`, all different from 5 for large Q. The argument at m is identical. ∎
+
+The exclusion in item 2 uses whole prime factors of a **specific inverse shift**, not all negative primes at p, not other slots, and not arbitrary paid triples. It is not a statement about every individual Q in the progression: §6 explicitly discards a power-size exceptional set before the conditional supply is used.
