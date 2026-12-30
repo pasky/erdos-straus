@@ -10,7 +10,7 @@ Label: §1 PROVED elementary, using [z132 ISLAND](../z132/ISLAND.md) §§1–3 f
 
 Scope: In §§2–3 each screen and list of split factors is fixed **before** the primes grow. The pointwise bounds §§4–5 require the prescribed factor in x (not necessarily in the credit); no global optimum. Section 6’s sharp example is itself a special polynomial locus, not the general mechanism of §1. Not a criterion proved for arbitrary residual inputs, not an exclusion of other ES payments or of longer HJ walks, not a prime-counting improvement for ES. No general B2 shortcut.
 
-Extension (§8, PROVED elementary): At a **prescribed** split with Q prime, m squarefree, `U²<m, Q≥10⁵m U⁶`, all the inverse-five debts `y≤U`, `y≡±3 mod 10` attain unrestricted minima, except possibly one. A Type I payment in the range at another level eliminates even that exception. For `Q≥10m²` all those y through `√m` work with no exception. Section 9 (PROVED relative to the smooth character estimate under Lean-checked Dirichlet GRH as in z84 LIT_SCOUT; unrefereed) obtains `≫U/log U` distinct starts making a strict move on such splits when `U≥log³m` and m grows; no prime-tuple assumption, no generated divisor assumption, no power-factor-drop claim. Section 10 gives a fixed-length chain into §6 conditional on Schinzel H.
+Extension (§8, PROVED elementary): At a **prescribed** split with Q prime, m squarefree, `U²<m, Q≥10⁵m U⁶`, all the inverse-five debts `y≤U`, `y≡±3 mod 10` attain unrestricted minima, except possibly one. A Type I payment in the range at another level eliminates even that exception. For `Q≥10m²` all those y through `√m` work with no exception. Section 9 (PROVED relative to the smooth character estimate under Lean-checked Dirichlet GRH as in z84 LIT_SCOUT; unrefereed) obtains `≫U/log U` distinct starts making a strict move on such splits when `U≥log³m` and m grows; no prime-tuple assumption, no generated divisor assumption, no power-factor-drop claim. Section 10 gives a fixed-length chain into §6 conditional on Schinzel H. Sections 11–12 remove GRH at `U≥m^(1/4+ε)`, `Q≥m^(2+ε)/U` with a subpower loss in multiplicity (PROVED relative to Burgess, Siegel and the divisor bound). In §12 at `Q≥1000m^(3/2)` there is **at most one** direct level with `Q|x` admitting a lift of debt ≤2, necessarily Type I, even without requiring credit divisible by 3 (PROVED elementary).
 
 Review: none.
 
@@ -270,3 +270,49 @@ Take `j≥1`, `y_j=3`. Choose primes `y_i≡3 mod 10` backwards for `i=j−1,…
     B ≡ (19−y_{i+1}²)/10 mod y_i.
 
 This prescribes `m≡−y_{i+1}² mod y_i`. All §7 prime polynomials may be kept units: at the first new center `B=1` (successor 3) their values are nonzero rationals (`Q=−11/19`, `m=−9`, `p=115/19`, and the four in (14) are nonzero). At every later center B is negative with large magnitude, avoiding the finite set of roots of the same polynomials. Choose each new prime by Dirichlet beyond all prime divisors of the nonzero numerators and denominators there. Thus the §7 admissibility argument still applies and we obtain arbitrarily large prime inputs. Since `Q≍m²`, (15) holds eventually with `U=max(5,y₁)` fixed, and §8 gives every old minimum (16) on the list. Each new prescription supplies `y_i|G_{y_{i+1}}`. Finally `3|3QB` in (13). This proves the assertion. **The completion does not depend on the chain**, and the fixed-list supply does not iterate §9.
+
+## 11. Composite donors avoid GRH in the longer range
+
+Keep Q prime, m squarefree, `Q≥10m²`. At every such split with m sufficiently large, for fixed `0<ε<1/4` and
+
+    m^(1/4+ε) ≤ U < √m,
+
+the §9 construction gives at least `U m^{−o(1)}` distinct starts and as many distinct arrivals, without GRH. Here q need not be prime. This is a fixed-p result about strict drops, not their sizes or subsequent steps.
+
+For odd q write `ρ(q)=#{r mod q:r²≡−m mod q}` and `χ=(·/m)`. By CRT, lifting at odd primes outside m and the squarefree hypothesis at the ramified primes, on odd q
+
+    ρ(q) = ∑_{d²ab=q} μ(d) χ(b).
+
+Indeed at a prime not dividing m the local series is `(1−X²)/((1−X)(1−χ(r)X))`, with `χ(r)=(−m/r)` by reciprocity; at ramified primes the local series is `1+X`. The letter r here denotes a prime in the local factor. For `T=U/3` or `U/4` this yields, with `η=η(ε)>0`,
+
+    ∑_{q≤T, q≡±1 (10)} ρ(q)
+      = (T/5) L(1,χ) ∏_{r|10, r prime}(1−χ(r)/r) ∏_{r∤10, r prime}(1−r^{-2})
+        + O_ε(T m^−η).                                                (18)
+
+For the proof use the projector `(1+χ₅(q))/2` on `(q,10)=1`, with `χ₅=(·/5)`. Terms with `d>m^(ε/16)` cost `O(T log m·m^(−ε/16))` by the divisor sum. For the other d coprime to 10 put `X=T/d²` and `Y=X/m^(ε/4)`, so `Y≥m^(1/4+ε/2)` for large m. Sum over `ab≤X`, `(ab,10)=1`, with weight `ψ(a)ψ(b)χ(b)`, `ψ=1` or `χ₅`. For `b≤Y` the a-sum is `(2/5)X/b+O(1)` in the untwisted case and `O(1)` otherwise. For `b>Y`, sum over `a≤X/Y` first, bounding the b-sum by `O_ε((X/a)m^−η₀)` for some `η₀>0` via Burgess at both endpoints. Indeed χ and `χχ₅` are primitive with squarefree conductors m and 5m. The exclusions at 2,5 use fixed dilations only. The same prefix bound divided by the length holds beyond Y through a full period, and thereafter the relative bound persists by periodicity and the maximal partial sum bound from the same estimates (use triviality for prefixes shorter than `m^(1/4+ε/3)`). More precisely the bound up to the conductor is `O_ε(t m^−η₀)` for `t≥Y`, and beyond it the absolute bound is `O_ε(m^{1−η₀})`. Thus partial summation extends the untwisted harmonic b-sum to infinity at power-saving cost, absorbing logarithms by reducing η. Summing over d and extending the absolutely convergent d-product proves (18).
+
+Subtract the two estimates. Siegel's lower bound gives mass `≥U m^{−o(1)}`. Discard the q dividing m, of total weight `m^{o(1)}`. For the others a nonzero root exists whenever the weight is positive, and `ρ(q)≤2^ω(q)=m^{o(1)}` as an upper bound. The six alternatives of §9 apply at composite q too (`q≡−1 mod 10` by negating the residue table). All these starts and arrivals have their displayed minima by §8. For fixed arrival z every such q divides `m+z²≤2m`, so there are at most `m^{o(1)}` starts per arrival. ∎
+
+## 12. All levels carrying Q
+
+Here Q is prime, m squarefree as in §8. Take `Q≥200m`.
+
+**Large debts on the inverse list.** Among **all** y in (16) with `y²<m`, the number failing to attain the unrestricted minimum is
+
+    ≪ (m²/Q) m^{o(1)}.                                                (19)
+
+In particular §11's conclusion still holds for `Q≥m^(2+ε)/U` in place of `Q≥10m²`, as m grows. This includes §6 for `U` a fixed positive fraction of `√m` and small fixed ε; these are strict moves, not a way to enter (13) with the resulting debt.
+
+First rule out a cheaper Type II lift at (16). Repeat §8 with `z<y`, `n=6y²`. We have `k_y>nQ/5`, `D<.6m`, so `Q|F` is still impossible, `h≤2x_y y²/k_y<m`, and `Q|A` still forces `h=5V` as before. If `V=Qv`, write `5A z²=h+iQ` so `5v+i=nh`. Now `i≥0`; zero is the same forbidden equality as in §8. If positive, both i and v are `≤5D y²/Q` (use `A v≤D` and `A≥Q/(5z²)` for v). Thus `5v+i<6y²`, impossible.
+
+For Type I at (16), `Q>30n` still suffices for (17); thus `W L<9m² z²/(Qn)<2m²/Q`. Reduce `W L k_y=4D² z²+C W` modulo D. Since `n=20D−6m` and `k_y=4QD−p`,
+
+    D | W (L p+C′),       C′=1,6m,36m²
+
+in the three respective cases. This is **nonzero** and independent of y for fixed W,L and case. If any exceptions occur then `Q<2m²` so it is polynomially bounded in m. Factoring it determines D up to `m^{o(1)}` choices, each determining y. Counting the pairs W,L proves (19). To extend §11 discard the exceptional starts and at most `m^{o(1)}` starts per exceptional arrival; the total `≪U m^{−ε+o(1)}` is negligible. ∎
+
+**Uniqueness for small debts.** Suppose `Q≥1000m^(3/2)`. At **any** direct `K=4x−p`, `Q|x`, write `x=QD`, `n=20D−6m`, so `0<n<6m` and `n≡14 mod 20` (not necessarily divisible by 3). There is at most one K admitting **any** lift of debt ≤2, and all such lifts must be Type I. In particular if a payment satisfying (7) exists outside `n=54`, then the old direct level in (16) at `y=3` has unrestricted minimum three and can transfer to it. This supplies the minimum in a whole range below the sharp bound (10), not the payment.
+
+In Type II at `z≤2` write `V+A z²=hK` as before; `h≤5x/K≤25D<Q`. If `Q|F` this fails by `5D<K`. If `Q|A`, `h≡5V mod Q` is exact; if `Q|V`, `h≡5A z² mod Q` is exact. Hence `A z²=nQ V` or `V=nQ A z²`. Either implies `n|z²(5p+1)` using `5p+1=20F A V−nQ`. But `n/2` is odd and `2 mod 5`, whereas odd divisors of `z²(5p+1)` are 1 or 3 mod 5 for `z≤2`.
+
+In Type I even `z≤3` gives at most one K. Indeed (17) and its error bound hold since `Q>30n`, so `n≤J≤81m²/Q`. Two rational values `J/z²` differ by at most `324m³/Q²<1/81`; they must coincide. The second comparison in §8 bounds the difference of the squared terms divided by 20 by `54(n+n′)m²/Q≤8748m⁴/Q²<.6m`, forcing `n=n′` as claimed. ∎
