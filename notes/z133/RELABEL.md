@@ -2,23 +2,29 @@
 
 ## §0
 
-Result: At a fixed sufficiently large hard prime, for all but power-sparsely many **odd** arrivals y on the HUB or COSINE scale, neither p-slot label of **any Type II payment** has gcd above `p^(.90+ε)` with the incoming quadratic `4pg+y²`. More generally the same deletion precludes the designated integral p-slot label at all sufficiently small odd outgoing debts (§1). Even an arbitrarily large new quotient is covered.
+Result: Fix a sufficiently large hard prime, `X=p^.05`, `U=p^{o(1)}≥1`, `0<ε<.04`. Outside `O(Xp^{−δ(ε)})` **odd** arrivals `X/U≤y≤XU`, for every squarefree `1≤g≤U` neither p-slot label of **any debt-one Type II solution** has gcd above `p^(.90+ε)` with `4pg+y²`. The same deletion excludes that overlap on the designated integral p-slot label `r=4FHD−1` at odd outgoing debts `1<z≤p^{ε/4}` (§1). No quotient cutoff is needed.
 
-Result (§§4–5): At small old shift price with primitive `(h,v)=1`, **release the second slot but keep credit and cover debt**. This has an exact pointwise short-level criterion (8), allowing an arbitrary new quotient. At arbitrarily large fixed K one can have an unrestricted minimum `6G→1` by this move, keeping **exactly** the same credit and changing all three denominators, with **no ★ of short level through any bound prescribed after K**, at infinitely many hard primes. Both G and the quotient can grow. The payment is supplied independently by a progression; there is no assertion at every prescribed prime, or exclusion of ★ through a power of p.
+Result (§§4–5): At small old shift price with primitive `(h,v)=1`, **release the second slot but keep credit and cover debt**. This has an exact pointwise short-level criterion (8), allowing an arbitrary new quotient. For infinitely many `K=2s+9G` this move takes the old unrestricted minimum `6G` to one, keeping **exactly** the same credit but abandoning both integral old denominators in either orientation, with **no ★ of short level through any bound prescribed after K**, at infinitely many hard primes. Both G and the quotient can grow. The payment is supplied independently by a progression; there is no assertion at every prescribed prime, or exclusion of ★ through a power of p.
 
-Result (§6): Outside at most `P T^{o(1)}(T^{−1/6}/log P+(log P)/T)` primes per dyad, every such primitive transfer ending at `K≍T` already has a ★ at exactly K. Absolute, not relative among primes failing ★.
+Result (§6): Outside at most `P T^{o(1)}(T^{−1/6}/log P+(log P)/T)` primes per dyad, every datum (8) at `T≤K<2T`, `2≤T≤P^.1`, already has a ★ at exactly K. The transfer interpretation retains §4’s hypotheses `hv,y≤p^.06` and `(h,v)=1`. Absolute, not relative among primes failing ★.
 
 Result (§7): For every large S and suitable `G,s` primes of order S, the same no-slot transfer at `K=2s+9G` from minimum `6G` coexists with `H_ES>S^2.01` in all seven charts at infinitely many hard primes. No improvement as a function of p.
 
-Result (§8): For `(h,v)>1` the only alternative to §4 uses the same reduced shift; at old shift price `≍T` this costs at most `(P/log P) T^{−1/4+o(1)}` primes per dyad regardless of ★.
+Result (§8): For `(h,v)>1` with `y>1` minimal at k and `hv,y≤p^.06`, the only credit-retaining alternative to §4 uses the same reduced shift; at old shift price `≍T` this costs at most `(P/log P) T^{−1/4+o(1)}` primes per dyad regardless of ★.
 
-Label: §7 PROVED relative to §4, the Elsholtz–Tao chart and unit-square inputs as in [z78 WILD_ES](../z78/WILD_ES.md) §6 and [z111 BLIND](../z111/BLIND.md) §2, CRT, Dirichlet, fixed-AP PNT, elementary divisor and root counts; §§6,8 PROVED relative to Brun–Titchmarsh, PNT, the divisor and totient bounds, §8 also CRT, elementary root counting, Dirichlet and HINGE §2 for its example; §4 PROVED elementary relative to [HINGE](../z132/HINGE.md) §2; §5 PROVED relative also to CRT, Dirichlet, PNT in fixed progressions, Brun–Titchmarsh and the elementary squarefree sieve. §2 PROVED elementary; §3 PROVED relative to van der Corput differencing, the second derivative test and Erdős–Turán. The application to real unpaid minima uses [HUB](../z132/HUB.md) §1 or [COSINE](../z131/COSINE.md) §1 with their §0 inputs, including Dirichlet GRH and for COSINE Hughes v1 internals as adapted, unrefereed. No independent review of those inputs here.
+Label: §7 PROVED relative to §4, the Elsholtz–Tao chart and unit-square inputs as in [z78 WILD_ES](../z78/WILD_ES.md) §6 and [z111 BLIND](../z111/BLIND.md) §2, CRT, Dirichlet, fixed-AP PNT, elementary divisor and root counts; §§6,8 PROVED relative to Brun–Titchmarsh, PNT, the divisor and totient bounds, §8 also elementary root counting, and for its example CRT, Dirichlet and the proof of HINGE §2 adapted to nonsquarefree `G′=9`; §4 PROVED elementary relative to [HINGE](../z132/HINGE.md) §2; §5 PROVED relative also to CRT, Dirichlet, PNT in fixed progressions, Brun–Titchmarsh and the elementary squarefree sieve. §2 PROVED elementary; §3 PROVED relative to van der Corput differencing, the second derivative test and Erdős–Turán. The application to real unpaid minima uses [HUB](../z132/HUB.md) §1 or [COSINE](../z131/COSINE.md) §1 with their §0 inputs, including Dirichlet GRH and for COSINE Hughes v1 internals as adapted, unrefereed. No independent review of those inputs here.
 
 Scope (§§1–3): Reusing a large divisor on a **p-slot label**, not arbitrary changes of level, gcd of the denominators themselves, or two payments using disjoint labels. No requirement of coverage, nesting, minimization or small outgoing shift price. The exceptional set need not be empty; the result does not exclude dedicated choices within it, other intersections, or Type I. No ES conclusion.
 
-Review: none.
+Review: Independent hostile cross-lab Opus, all ACCEPT-WITH-FIXES. Pin and coverage by report:
+* [A](../../data/z133/xreview/REVIEW_RELABEL_OPUS.md) `3ec1d1804` at `292690e35`: §§1–3, including the lock, deletion, two orientations, HUB/COSINE statements only; replayed the example, 11,631 lift tests and 2,024 converse instances.
+* [B](../../data/z133/xreview/REVIEW_RELABEL_OPUSB.md) `5c109ebfe` at `865080ec6`: §§4–5 and their §0 edits; bounded checks of necessity, full progression examples at `G=1`, transfer algebra only at `G=145`. Used HINGE §2 as input.
+* [C](../../data/z133/xreview/REVIEW_RELABEL_OPUSC.md) `ff51ee8e7` at `0a10f7b67` **and** `481d3a3d9`: §§6–7, associated §0/screens and the Brun–Titchmarsh correction to (13), needed for the logarithmic threshold. Checked 1,598 ★-free tuples, both divisor counts and five toy plantings; ET and HINGE inputs not re-audited, no numerical §7 period exclusion.
+* [D](../../data/z133/xreview/REVIEW_RELABEL_OPUSD.md) `2eab98593` at `dd0860926`: §8 and §0 edits, §4 necessity, §6 including the `481d3a3d9` prime saving, squarefree uses in HINGE §2. Symbolic checks and four small-prime minimum/payment replays.
 
-Triage: BARRIER-SCOPED (cofactor recycling; compare [FREE](../z131/FREE.md) §§1–5); §§4–5 METHOD-CX for reducing a changed p-slot to ★ at bounded level in terms of the old shift price.
+No numerical test of the asymptotic ranges, priority audit or separate review of the final wording fixes.
+
+Triage: §§1–3 BARRIER-SCOPED (cofactor recycling; compare [FREE](../z131/FREE.md) §§1–5); §§4–5,7 METHOD-CX for reducing a changed p-slot to short ★ or small ET periods; §§6,8 BARRIER-SCOPED (sparsity of non-★ and imprimitive exits). Merge the latter items with HINGE §6.
 
 STATUS delta: none.
 
@@ -38,7 +44,7 @@ Write `p≡1 mod 4` prime. A direct Type II lift at `0<k<p`, `x=(p+k)/4` integra
     x=Gdv,     (v,y)=1,      hk=v+d y²,
     n=4Ghd−1,  m=4Ghv−y²,    n m=4G h² p+y²,       n v=hp+d y².       (1)
 
-Indeed multiply by v and use `4x≡p mod k` in either direction, noting `(k,px)=1`; the identities follow by substitution. The three denominators are `x, pGhd, pGhv/y²`. Thus at y=1 interchanging d and v keeps the triple but can change the credit; it just interchanges n,m. For y>1, exchanging the labels can be a genuine arithmetic demand since m need not even be `3 mod 4`.
+Indeed multiply by v and use `4x≡p mod k` in either direction, noting `(k,px)=1`; the identities follow by substitution. The three denominators are `x, pGhd, pGhv/y²`. Thus at y=1 interchanging d and v keeps the triple but can change the credit; it just interchanges n,m. For `y>1` the same interchange need not preserve `hk=v+dy²`; m is `3 mod 4` when y is odd but `0 mod 4` when y is even.
 
 Fix `0<ε<.04` and set `X=p^.05`. Let `U=p^{o(1)}≥1` be any fixed subpower envelope. At each odd arrival `X/U≤y≤XU` allow any squarefree `1≤g≤U` and set
 
@@ -49,7 +55,9 @@ The intended incoming data in (1) use `h=1,G=g`; one may choose them **after** t
     x′=FDV=(p+K)/4,      K H=V+D z²,      (V,z)=1,
     r=4F H D−1,          r V=H p+D z².                                  (2)
 
-The **p-slot label** r is four times the new second denominator divided by p, minus one. The new credit is FD and the new debt z. At z=1 both p-slots are tested by allowing arbitrary orientations of D and V, not by imposing a credit condition on both.
+The **p-slot label** r is four times the new second denominator divided by p, minus one. The new credit is FD and the new debt z. A Type II **payment** means `z=1`. Both p-slots are then tested by allowing arbitrary orientations of D and V, not by imposing a credit condition on both. For `z>1` the test is only on r.
+
+Indeed every Type II solution has this debt-one form. Write its denominators `x′,ptD,ptV` with `(D,V)=1`. Then `K=4x′−p>0`, `K/x′≤2` so `x′≤p/2` and `K<p`, and `KtDV=x′(D+V)`. Thus `x′=FDV` with `F|t` by `(K,x′)=1`. Take `H=t/F` in (2).
 
 **Theorem.** For all sufficiently large p one can discard at most `O(X p^{−δ})` odd integers y for some `δ=δ(ε)>0`, after which **simultaneously** for every allowed g and every (2) with odd `1≤z≤p^{ε/4}` one has
 
@@ -72,7 +80,7 @@ To see this write `Z=z²`. From (2) we have `A D Z≡H Y mod s`. Since `4F H D�
 
 None vanishes. The first, third and fourth are odd; the second would give `F(H y)²=g z²`, forcing `H y|z` by squarefreeness, impossible. These four tests exclude both extremes of H. For large p use `A≤p^.001`, `Y≤p^.101`, `Z≤p^.02` and `FDV<p`.
 
-* If `H≥p^.65`, then `K≤2p^.37`. Since `V+D Z=KH≥3H`, either `V≥H` or `D Z≥H`. The former gives `FD≤p^.35` and the first test is too small; the latter gives `F V≤p^.37` and the fourth test is too small (`.001+2·.37+.101<.90`, `.02+2·.371<.90`).
+* If `H≥p^.65`, then `K≤2p^.37`. Since `V+D Z=KH≥3H`, either `V≥H` or `D Z≥H`. The former gives `FD≤p^.35`, so the first test is `≪p^(.001+.02+2·.35)+p^.101`. The latter gives `FV≤p^.37`, so the fourth is `≪p^(.02+2·.371)+p^(.001+.74+.101)` by `FV²≤(FV)²`. Both are too small.
 * Otherwise `H Y<s`. Failing (4) requires `A D Z≥s` and hence `F V≤p^.121`. If `H≤p^.25`, the second test is too small. If `p^.25<H<p^.65`, then `K≤2p^.77` and the third is too small (`.101+.121+.65<.90`).
 
 Thus (4) is necessary. Since `(H,z)=1` by (2), we have `z|y`. Write
@@ -88,9 +96,9 @@ Indeed substitute in (2), using `(j,r)=1`. Also `FD=F bj` divides `F j² b`; rep
 
     F=(r+1)/(4ab),     D=b,     H=a,     V=M.
 
-Then `(M,z)=1`, `4FDV−p=(M+b z²)/a` is positive and `<p` by the sizes and (2) holds. This is a genuine lift, not asserted minimal. Such an r divides P. It covers y precisely when `y|Fb` in this orientation. In particular at z=1 with `(y,g)=1` it suffices to find a large divisor `r|4gp+y²` congruent to `−1 mod 16g y²`; `D=y²` then covers y and **a square of y** divides the direct denominator. No old denominator was required. The cost of the new congruence, not the mere availability of a factorization (1), is the issue.
+Then `(M,z)=1`, `4FDV−p=(M+b z²)/a` is positive and `<p` by the sizes and (2) holds. This is a genuine lift, not asserted minimal. Such an r divides P. It covers y precisely when `y|Fb` in this orientation, with F the normalized coefficient (`Fj²` before renaming). In particular at z=1 with `(y,g)=1` it suffices to find a large divisor `r|4gp+y²` congruent to `−1 mod 16g y²`; `D=y²` then covers y and **a square of y** divides the direct denominator. No old denominator was required. The cost of the new congruence, not the mere availability of a factorization (1), is the issue.
 
-**One exact branch example** (EVIDENCE for nonvacuity of the algebra, not the asymptotic sizes). At the prime `p=32089≡169 mod 840` take `g=3,d=9,v=302,h=1,y=5`. Then `k=527`, `x=8154`, `n=107`, `m=3599`. Set `r=m`, `F=3,D=25,V=107,H=12,z=1`. The new level is `K=11`, the credit 75, the integral solution `8025,900p,3852p`. The old denominators were `8154,27p,906p/25`; none was kept, and `27∤75`. The old debt five is the unique unrestricted minimum. Small replay: trial-divide p through 179; for `G|8154, d|8154/G, 1≤y≤5` with `(y,8154/(Gd))=1`, loop over `T=1,p`, returning `(G,d,y,T)` when `527|T+4Gd²y²`. Only `(3,9,5,p)` is returned. Interchanging D,V on the payment loses the coverage of five.
+**One exact branch example** (EVIDENCE for nonvacuity of the algebra, not the asymptotic sizes). At the prime `p=32089≡169 mod 840` take `g=3,d=9,v=302,h=1,y=5`. Then `k=527`, `x=8154`, `n=107`, `m=3599`. Set `r=m`, `F=3,D=25,V=107,H=12,z=1`. The new level is `K=11`, the credit 75, the integral solution `8025,900p,3852p`. The old denominators were `8154,27p,906p/25`; none was kept, and `27∤75`. The old debt five is attained uniquely as the unrestricted minimum **at level `k=527`**. Small replay over both types and all lifts of debt at most five: trial-divide p through 179; for `G|8154, d|8154/G, 1≤y≤5` with `(y,8154/(Gd))=1`, loop over `T=1,p`, returning `(G,d,y,T)` when `527|T+4Gd²y²`. Only `(3,9,5,p)` is returned. Interchanging D,V on the payment loses the coverage of five.
 
 ## 3. Deleting the exact branch
 
@@ -98,7 +106,7 @@ For `s>p^(.90+ε)` and `z≤p^{ε/4}`, (6) implies
 
     ‖A p/l²‖ ≤ M/b ≤ p^{−ε/2+o(1)}.                                 (7)
 
-Here `‖·‖` denotes distance to the nearest integer: `M≡−ap mod b` and `M/b=(Ap/l²+z²)/r`, with `l≥X/(Uz)`. The reduction by `z|y` matters: we can sum the cost of (7) over all z harmonically, not by the number of possible new quotients.
+Here `‖·‖` denotes distance to the nearest integer: `M≡−ap mod b` and `M/b=(Ap/l²+z²)/r≤5U³z²p^{−ε}`, using `l≥X/(Uz)`. The reduction by `z|y` matters: we can sum the cost of (7) over all z harmonically, not by the number of possible new quotients.
 
 For clarity, fix g,z and work in dyads `N<l≤2N` covering `[X/(Uz),XU/z]`. We have `p^.039≤N≤p^.051` eventually. On each dyad the fractional parts of `Ap/l²` have discrepancy `O(p^{−10^−12})`. Here are margins, as in [TAIL](../z132/TAIL.md) §7.2. Take `k` the nearest integer to `log p/log N−1` (subtract 1 after the ratio), so `19≤k≤25` in this range. At each integer frequency `1≤i≤p^{10^−11}` the kth derivative of `iAp/t²` on the dyad has fixed sign, bounded ratio of extreme magnitudes, and magnitude between `N^−1.52` and `N^−.48` eventually: it has size `≍_k iAp/N^{k+2}`. Difference `k−2≤23` times with positive shifts up to `J=⌊N^.005⌋`. By repeated integration, for each tuple the second derivative on the common interval retains bounded ratio and fixed sign and has magnitude comparable to some λ between `N^−1.53` and `N^−.35`. The normalized second derivative bound `O(√λ+1/(N√λ))` is `O(N^−.17)`. Van der Corput differencing takes a square root at each preceding step with `O(1/J)` added inside the square root (all intervals have length `N−O(23J)`), yielding `O(N^{−.005/2^23})=O(p^{−2·10^−11})`. Erdős–Turán at the indicated cutoff proves the claimed discrepancy.
 
@@ -106,7 +114,7 @@ Thus at fixed g,z the dyadic total satisfying (7) is `≪(XU/z)(p^{−ε/2+o(1)}
 
 ## 4. A pointwise converse when only the credit is retained
 
-Reset the notation. Fix a sufficiently large prime `p≡1 mod 4` and any `1≤T≤p^.06`. Use a direct Type II start (1) with `hv,y≤T` and **primitive** `(h,v)=1`. We want an unrestricted minimum `y>1` there and a Type II payment (2) at a direct level K whose credit FD is divisible by both `C=Gd` and y. **No** requirement on the new quotient H, shift price, or second slot.
+Reset the notation, writing `Y=y²`. Fix a sufficiently large prime `p≡1 mod 4`, uniformly for `1≤T≤p^.06`. Use a direct Type II start (1) with `hv,y≤T` and **primitive** `(h,v)=1`. We want an unrestricted minimum `y>1` there and a Type II payment (2) at a direct level K whose credit FD is divisible by both `C=Gd` and y. **No** requirement on the new quotient H, shift price, or second slot.
 
 **Criterion.** Such a transfer exists iff the following test succeeds for some positive integers `A,W,C,V,D,b,G`:
 
@@ -122,7 +130,7 @@ Exact same credit means `V=W`. In this case the new freedom is just
 
     2G b | C,          D=A+jK | C,          H=1+j,          j≥0.         (9)
 
-Thus `j=0` is the HINGE §6 exit; `j>0` offers a different divisor of C. For the general (8), using the opposite orientation of the same payment requires testing the credit and `V|W` again. The primitive hypothesis is on the old lift only; cancelling a common factor of h and v may change the specified old credit, so we do not impose it without comment on other populations.
+Thus `j=0` is the HINGE §6 exit; `j>0` offers a different divisor of C. In Elsholtz–Tao notation this payment has `(a,b,c,d)=(D,V,H,F)`, since `Hp=4DVHF−D−V`. In (9), `j=0` is exactly the `c=1` (★) presentation; `j>0` by itself does not exclude other ★ presentations. For the general (8), using the opposite orientation of the same payment requires testing the credit and `V|W` again. The primitive hypothesis is on the old lift only; cancelling a common factor of h and v may change the specified old credit, so we do not impose it without comment on other populations.
 
 **Necessity.** Let `FD=Cw`, `W=wV`, so `x′=CW` and `v/2<W<2v` by the direct ranges. `W=v` would pay at the old x, impossible. Write
 
@@ -139,12 +147,12 @@ If `W<v`, positivity `v+dL>0` gives `4hG(v−W)<Y+v/d≤2T²`. Thus `G≪T²` an
 
 ## 5. A changed quotient can beat every fixed short ★ test
 
-**Theorem.** For arbitrarily large squarefree G and then arbitrarily large integers K, take **any** integer cutoff `B≥K`. There are infinitely many primes `p≡1 mod 840` with the following simultaneous properties:
+**Theorem.** For arbitrarily large squarefree G and then infinitely many K of the form `2s+9G` with s prime as below, take **any** integer cutoff `B≥K`. There are infinitely many primes `p≡1 mod 840` with the following simultaneous properties:
 
-* A transfer (9) with this K from the unique old minimum `6G` to one, keeping exactly the old credit, changing **all three denominators**. The new quotient can be required to exceed B.
+* A transfer (9) with this K from the unique old minimum `6G` to one, keeping exactly the old credit but abandoning both integral old denominators x and pC in either orientation of the payment. The new quotient can be required to exceed B.
 * No `p=4u t w−u−w` with positive `u,w≤B`, t arbitrary. In particular no ★ as in HINGE (15) with `u+w≤B`.
 
-The order of choices matters: no absence through `p^.06` is claimed. This is a relative separation of tests, not a way of populating (8) from arbitrary unpaid data.
+The order `G,K,B,q,p` matters. In (11), `p>4M/s^e`, `s^e≤B` and `log M∼B` by PNT. Thus `B≤(1+o(1))log p` as B grows: the cutoff supplied by this construction is at most logarithmic, not `p^.06`. This is a relative separation of tests, not a way of populating (8) from arbitrary unpaid data.
 
 **Parameters.** Use `G≡1 mod 72`, squarefree, with `t₀=(9G+1)/2` prime. There are arbitrarily large such G. Indeed take primes `t₀≡5 mod 324`. This gives the prescribed class of `G=(2t₀−1)/9`. Excluding `l²|G` at any fixed initial segment of primes `l≥5` leaves a positive fraction among these primes by the fixed-AP PNT and CRT: each forbids one unit class at `l²` and the product of `1−1/φ(l²)` converges to a positive value. For `G≤N` and remaining `l≤N^{1/4}` the upper bound `O(N/(l² log N))` per l follows by Brun–Titchmarsh at modulus `324l²` (use a sufficiently large fixed initial segment); beyond `N^{1/4}` the integer count `∑_{N^{1/4}<l≤√N}(N/l²+1)≪N^{3/4}` suffices.
 
@@ -180,14 +188,14 @@ One cannot populate the **non-★** transfer of §4 at almost every prime by mak
 
     P T^{o(1)} (T^(−1/6)/log P + (log P)/T)                          (13)
 
-primes with data (8) (ignore its upper bound K≤T, using this dyad instead) but **without** a ★ `p=4u t v−u−v` with `u+v=K`. In particular this is power-sparse for power-growing T, and negligible among primes of the dyad if `T≥(log P)^(2+ε)` for fixed `ε>0`. No relative estimate among primes failing short ★. The count cannot disprove a route specifically targeting those exceptional primes. It also says nothing against populating a transfer that *sometimes* implies ★ without having to assume ★ beforehand.
+primes with data (8) (replace its upper bound on K by this dyad) but **without** a ★ `p=4u t v−u−v` with `u+v=K`. This counts primes admitting the displayed arithmetic data through `T≤P^.1`. For the interpretation as an exclusion on primitive transfers, apply §4 only within its original hypotheses, in particular `hv,y≤p^.06`; then `K=v≤p^.06`. In particular this is power-sparse for power-growing T, and negligible among primes of the dyad if `T≥(log P)^(2+ε)` for fixed `ε>0`. No relative estimate among primes failing short ★. The count cannot disprove a route specifically targeting those exceptional primes. It also says nothing against populating a transfer that *sometimes* implies ★ without having to assume ★ beforehand.
 
 **Proof.** Write
 
     r=G b,     A=r b,     W=V w,       K=A+W,      C=r n,
     D=H K−V,   d₁=(D,r),   d₂=(D,w).
 
-Indeed `r|C` by (8) and `(A,W)=1`. We have `W≍T`, `(K,rw)=1`, `(r,w)=1`. If `A|C` there is already ★ at K; thus `A>1`. If `Hw=1` then `D=A|C`, also excluded. Consequently `D≥HK/2`: for `H≥2` use `V<K`, otherwise `V≤W/2`. Also `H≪P`, since `D|Cw` and `C W=(p+K)/4`. Given `r,b,V,w,H`, count n by
+Indeed `r|C` by (8) and `(A,W)=1`. We have `W≍T`, `(K,rw)=1`, `(r,w)=1`, `rw≤AW≤K²/4≤T²`. If `A|C` there is already ★ at K; thus `A>1`. If `Hw=1` then `D=A|C`, also excluded. Consequently `D≥HK/2`: for `H≥2` use `V<K`, otherwise `V≤W/2`. Also `H≪P`, since `D|Cw` and `C W=(p+K)/4`. Given `r,b,V,w,H`, count n by
 
     n≪P/(r T),        D/(d₁ d₂) | n.
 
@@ -197,7 +205,7 @@ First take `H>T^{1+δ}` for `δ=1/6`. For each `d₁|r,d₂|w`, H is in a single
 
     ∑ d₁d₂/H ≪ log P + d₁d₂/T^{1+δ} ≪ log P + T^{1−δ}
 
-for each choice, by summing the progression. For `H>T³` alone the same argument gives `O(log P+T²/T³)=O(log P)`; for `H≤T³` retain the first estimate and use the extra prime saving above. The r,b sum with weight `1/r` costs `T^{o(1)}` since `b|r`; the `V,w` count costs `T^{1+o(1)}`. This gives (13) for this range.
+for each choice, by summing the progression. For `H>T³` alone the same argument gives `O(log P+T²/T³)=O(log P)`; for `H≤T³` the first estimate has `log T` in place of `log P`, and we use the extra prime saving above. The r,b sum with weight `1/r` costs `T^{o(1)}` since `b|r`; the `V,w` count costs `T^{1+o(1)}`. This gives (13) for this range.
 
 For each fixed `H≤T^{1+δ}` observe
 
@@ -226,7 +234,7 @@ This version uses two independent primes. It keeps both K and the old minimum on
 
 **Theorem.** For every sufficiently large S there are `G,s` prime in `(S,2S]`, `(12S,24S]` respectively and infinitely many primes `p≡1 mod 840` such that:
 
-* (9) holds with `A=9G, W=2s, K=2s+9G`. The transfer is from the unique unrestricted old minimum `6G` to one, keeping exactly the same credit and changing all three denominators.
+* (9) holds with `A=9G, W=2s, K=2s+9G`. The transfer is from the unique unrestricted old minimum `6G` to one, keeping exactly the same credit but abandoning both integral old denominators in either orientation.
 * `H_ES(p)>S^2.01`. In particular no ★ with both variables `≤S^1.004`, and no Type II p-slot label `4FHD−1≤S^2.01` of any payment.
 
 In fact the pair can be chosen from almost all pairs in the prime classes used below. This is not a record as a bound in p. The point is to have the prescribed transfer **simultaneously**. As in §5 the payment is planted, here using one extra prime after all the small-period tests. No control on the proportion of primes p.
@@ -267,17 +275,17 @@ Now check the table:
 * **I2 and I3.** If both divide `m/f`, then `f≡K mod sG` is too small. If both divide f then in I2 we need `aK≡c mod sG`, impossible by size; in I3 we need `s|81G²+4c²d`, leaving divisor-many s at fixed G and small factors. Otherwise write `K=λr+μl` where `(r,l)` is `(s,G)` or `(G,s)`, `r|m/f`, `l|f`. Now `f≡K mod r` gives `f=μl` by size. Since f is odd, `r=s,l=G,μ=9`. In I2, if `a=a₀s`, then `G|2a₀s²−c`, leaving divisor-many G at fixed s. If `c=c₀s`, then `G|2a−c₀`, so `c₀=2a`; now `9|a(p+2s)` and `(a,9)=1`, contradicting (16). In I3, `G|s²+c²d`. If `c=c₀s`, this forces `G|1+c₀²d`, impossible by size. If `d=d₀s`, it gives `G|s+c²d₀`, again a divisor bound.
 * **II3.** Both in `4ad` would give `K≡e mod sG` and both in e would give `K≡4a²d mod sG`, both impossible by size. For the split use the preceding notation with `r|ad,l|e`. Again `e=μl`. If `a=a₀r`, then `l|4a₀²rd−λ` gives a nonzero dividend at fixed r. If `d=d₀r`, then `l|4a²d₀−λ` is impossible since `λ=2` or 9.
 
-The counts are `≤S^{1+.52+.01+o(1)}` pairs in total. Thus for almost every pair there is a choice of residue digits with no hits: the expected one-prime incidences tend to zero and the two-prime pairs were removed absolutely. Fix those digits. Take a fresh prime `q>T` with `q≡3 mod K`, imposing `p≡−K mod q` as in §5. CRT and Dirichlet yield infinitely many p. We have `16·3·G·s·q|p+K`, and the same (9) gives the transfer, since `A<W`, `T` is fixed before p grows and all §4 size conditions eventually hold. Finally, ★ with both variables `≤S^1.004` would trigger II1 at period `≤4S^2.008<T`; a Type II payment in (2) has `r=4F H D−1` and `p≡−4FD² mod r` by `r V=H p+D`, hence triggers II2 at period r if r is small. ∎
+The counts are `≤S^{1+.52+.01+o(1)}` pairs in total. Thus for almost every pair there is a choice of residue digits with no hits: the expected one-prime incidences tend to zero and the two-prime pairs were removed absolutely. Fix those digits. Take a fresh prime `q>T` with `q≡3 mod K`, imposing `p≡−K mod q` as in §5. CRT and Dirichlet yield infinitely many p. We have `16·3·G·s·q|p+K`, and the same (9) gives the transfer, since `A<W`, `T` is fixed before p grows and all §4 size conditions eventually hold. Finally, ★ with both variables `≤S^1.004` would trigger II1 at period `≤4S^2.008<T`; a debt-one Type II payment (`z=1`) in (2) has `r=4F H D−1` and `p≡−4FD² mod r` by `r V=H p+D`, hence triggers II2 at period r if r is small. ∎
 
 ## 8. The nonprimitive alternative is also sparse
 
-There is one way out of the proof of (8) if the old `(h,v)=1` is dropped. It gives a short, paid Type II label. In particular it cannot systematically supply the complementary branch to §6 at power-growing **old shift price** either, irrespective of whether ★ holds. The payment's K need not be small in this alternative.
+There is one way out of the proof of (8) if the old `(h,v)=1` is dropped. It gives the new payment’s label `4FHV−1=m/L` with `m<gy²` on the reduced shift `ap+b` in (18). In particular it cannot systematically supply the complementary branch to §6 at power-growing **old shift price** either, irrespective of whether ★ holds. The payment's K need not be small in this alternative.
 
 **Theorem.** Suppose instead `g=(h,v)>1`, with `hv,y≤p^.06` and all the other requirements of §4. In a dyad `P<p≤2P` at `T≤hv<2T` there are at most
 
     (P/log P) T^{−1/4+o(1)}                                         (17)
 
-such primes. The arithmetic and count only require that the new credit be a multiple of the old one; the count does not exploit `y|FD`.
+such primes. The argument requires both `C|FD` and that `y>1` attain the unrestricted minimum at k. Minimality excludes an old-level payment in §4 and forces r squarefree below. We do not need `y|FD`.
 
 **Algebra.** The proof of §4, with its size parameter `p^.06`, requires `Hv=hV` here: otherwise the same argument forces `h=1`. Since `(h,y)=1`, `g|d` in (1). Put
 
@@ -288,7 +296,7 @@ The integer t exists by `(a,b)=1`. Now (10) gives
 
     D=t d₀ L,   L=y²+4GgM(j−g)>0,    t L|Gg w,    (L,g)=1.
 
-Thus `L|G j`, excluding `j>g` since then `L>4Gg M`. Consequently the **other** paid p-slot label satisfies
+Thus `L|G j`, excluding `j>g` since then `L>4Gg M`. Replacing `(G,h,v,d)` by `(Gg²,h/g,v/g,d/g)` preserves all old denominators and y in (1), but increases the credit from C to `gC`. As `w≤j<g`, the payment covers C but never this larger primitive credit. The **other** paid p-slot label satisfies
 
     m=4Gg²M−y²=4Gg M j−L,        m d₀=a p+b,
     4F H V−1=m/L≡−1 mod 4M,      m<g y².                          (18)
