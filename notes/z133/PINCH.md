@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At a prescribed sufficiently large hard prime, **43** prime observations at a common eligible shift suffice for three strict whole-debt decreases among unrestricted minima. Otherwise in the launch law below a fraction `≫1/log λ` of the prepared integers are distinct actual first arrivals, even in a prescribed progression; `λ=log Y`, with for instance `Y=exp((log log p)²)`. The exact collision alternative and the measure are in §1. The alternatives are not asserted separately at every p. With 115 observations instead, or even a single eligible observation and enough **total** small-prime log mass, §3.1 avoids the higher-degree input. §5.1 permits rough B.
+Result: At a prescribed sufficiently large hard prime, **43** prime observations at a common eligible shift suffice for three strict whole-debt decreases among unrestricted minima. Otherwise in the launch law below a fraction `≫1/log λ` of the prepared integers are distinct actual first arrivals, even in a prescribed progression; `λ=log Y`, with for instance `Y=exp((log log p)²)`. The exact collision alternative and the measure are in §1. The alternatives are not asserted separately at every p. With 115 observations instead, or even a single eligible observation and enough **total** small-prime log mass, §3.1 avoids the higher-degree input. §5.1 permits rough B and §5.2 instead permits a planted even divisor.
 
 Label: PROVED relative to Dirichlet GRH and Dedekind ERH (external Lean checks reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 and [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1; unrefereed; deductions not formalized), the classical GRH prime character and prime ideal estimates, Mertens, PNT, reciprocity, CRT, Hensel, Erdős–Turán and [z129 CHARGE](../z129/CHARGE.md) §3. Uses the constructions of [SPLICE](SPLICE.md) §§1–3,5 (`c796700b4`), [SEED](SEED.md) §§7–8 (`81b574fcf`), [SOLID](SOLID.md) §§7–8 (`c876dbe31`), [BACKBANK](BACKBANK.md) §§14–16 and [z132 CUT](../z132/CUT.md) §2, with changes below. No use of Hughes, INTERSECT, SIDESTEP or a destination bank. Only §3 uses Dedekind ERH and the prime ideal estimate; §3.1 can replace it for the weaker cap. §5.1 also uses the dimension-one linear sieve. No effective onset, priority claim or external review.
 
@@ -219,6 +219,14 @@ For the incidence lower bound work before imposing (2), as in §5. For each squa
     2^{J+1} (Y/(2D d Pq) + O(exp(−.03J))).
 
 Here each orientation vector contributes at most one integer since the interval is shorter than one turn; the count is of actual B. The total remainders after summing to the sieve level and over the extra primes are `o(2^J ρ/U³)`. Apply the same lower sieve and subtract the extra prime exclusions as above. This gives `≫ρ 2^J Y/(D Pq)` surviving B per retained q, compatible with the positive fraction passing (2). The dyad sum proves (3) on Ω′ and the previous deduction gives (5). ∎
+
+### 5.2. Even arrivals, by the GRAFT switch
+
+Separately from §5.1, the §1 result including (3)–(5) and the fallback §3.1 holds with **`8|2D, v≡0 mod 8` instead of v odd**. Thus `B` may be required to carry a common even bank, for example by taking `v=0`. The collision arithmetic now uses [GRAFT](GRAFT.md) §§1–2 at `2bbeb2119`. Here are all changes.
+
+* Keep the polynomial `F(B)=B²+4pg` and all tests on q and P, but in §2 use `h=1`, `v₁=B²/(4g)`, `A=4v₁` (a multiple of 16), `D_i=(p+v₁)/m_i`. Each tag and q is odd and divides `p+v₁=F(B)/(4g)`, which is odd and prime to `v₁`. This replaces the equality `F(B)=p h+v₁` in (7) by `F(B)/(4g)=p h+v₁`. Use vectors on the **odd** primes of B, and odd squarefree f only in (6). The criterion at 2 is unchanged. For (10), remove also the possible factor 2 before pairing; `200−16−.003>171` still leaves slack. In the square screen of §3.1 use the original `m|B²+4pg`.
+* `A≍Y²` and the identities `m_i=A G_i−z_i²`, `m_i k_i=p z_i²+4G_i v₁²`, `k_i h=v₁+D_i z_i²` hold just as before. Oddness of `D_i z_i²` still excludes zero in the Type I test. Thus all the growth, lifting, opening and lock arguments survive with the same exponents. The ordinary launch with `m=Pq` needs no oddness of B: `(V′,B)=1` still follows from `mV′=p+(H/g)B²`.
+* The full Ω count in §4 already used only odd f; the complement e may be even since P is odd. The root rescaling in §5 uses any residue v. No density statement is obtained outside this new union Ω, and in particular this is a choice of new launch **before** drawing the multiplicities, not a transfer from a given rich b at `X=L^1000` or with different tags. At `λ=t²` one may take `D=4D₀² E₀` for any products with `log(D₀ E₀)=o(t²/log t)`, for instance the D and E sizes in GRAFT §1 using `w=log λ`; then `v=0` gives `4gD₀² E₀|B` for either g.
 
 ## 6. The open part of the meet
 
