@@ -8,11 +8,13 @@ Label: PROVED rel. Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT
 
 §5 PROVED rel. [HUB](../z132/HUB.md) §§1–5 and their §0 inputs incl. Dirichlet GRH, [CORREL](../z131/CORREL.md) §§1,5 (Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815v1) proof internals as adapted there, unrefereed), [COSINE](../z131/COSINE.md) §§3,5, [HARMONIC](../z131/HARMONIC.md) §§2–3, [COVER](../z131/COVER.md) §§1–2 and the changes below. No re-audit of these inputs. The affine-separation addendum also uses [TAIL](../z132/TAIL.md) §7's unconditional sparse-pairs lemma and its classical inputs only.
 
-Scope: Fixed p, new populations. In §§1–3 one strict whole-debt move per branch, large varying landing coefficient, fixed gcd parameter D; §5 has two moves, small varying landing coefficient and varying gcd. Minima per selected level, not over levels. No claim for an arbitrary arrival, of further iteration, or of payment.
+Result §6: On a subconstruction of §5, one can expose **all** factors of n but one must open more than `X^{1/3−ε}/y` of `V/4` to get debt y at the associated direct level `d c²`, treating what remains as one factor. Label: PROVED elementary (including the divisor bound) for the obstruction; for the simultaneous paired supply also relative to §5's inputs including the GRH rank count of [DUAL](../z131/DUAL.md) §3.
+
+Scope: Fixed p, new populations. In §§1–3 one strict whole-debt move per branch, large varying landing coefficient, fixed gcd parameter D; §5 has two moves, small varying landing coefficient and varying gcd. Minima per selected level, not over levels. No claim for an arbitrary arrival, of further iteration, or of payment. §6 does not exclude arbitrary V-factors or other levels.
 
 Review: none.
 
-Triage: NULL (pointwise partial transfer).
+Triage: §§1–5 NULL (pointwise partial transfer). §6 BARRIER-SCOPED (limited use of V at one natural alternate level).
 
 STATUS delta: none.
 
@@ -146,3 +148,62 @@ As in HUB, with `ω_{M′}(b)>.53w`, `ω(n)≤.526w` and full rank, at least `2^
 **Thinning.** There are `≫X L^.084` retained `(b,s)` from `X L^−.131 · J_s L^−.137`. Choose one such c at each, then apply HARMONIC §§2–3 exactly as in HUB §5. For clarity, its triple count `≪X L^{12} e^{−4/3}` still holds with our Y: the lcm of three small parts is `≤X^.3<Y`, `n≤8XL`, `ω(n)≤2w`, `n|c²+4pe≤X²²`, and at fixed `(c,e)` and large part all small parts are in one unit class modulo e since `e|b`. The exceptional n in HARMONIC (4) cost `O(X L^−19)` allowing L choices of s per n. Otherwise the choices of large part at fixed `(c,e)` and of s at fixed n are each `L^{o(1)}`. Deleting groups with three or more small parts costs `O(X L^−19)` after summing the triple bound over `e≥exp(w^{3/2})` with these multiplicities. Thus there are `≥X L^.083` distinct `(c,e)` eventually, more than required. This is not a bound for distinct c. ∎
 
 **Affine separation (optional).** We may even discard all b incident to different-e, same-c collisions with `|a₀ n′−b₀ n|≤X^{10^−11}`, `1≤a₀,b₀≤X^{10^−11}`. TAIL §7's sparse-pairs lemma applies with both debts equal (`A=B=1,c₀=0` there), squarefree corrections up to `exp(100w L^τ)=X^{o(1)}` and both labels in its range. Each label leaves at most L choices of b. Thus the loss is power-small even allowing another L for all multipliers at a removed b. In particular the shared-digit construction need not depend on nearly proportional labels. This also separates §5 from (4): in that formula a common giant part was the point.
+
+## 6. Even all n factors and the extra digits of V can be insufficient
+
+The identity `n V=p+d c²` suggests a **different** direct denominator, not either old slot:
+
+    k′=d c²,        x′=n (V/4),                                        (7)
+
+when `d≡3 mod 4` and c odd. This is in range by §5's sizes. Since `(x′,c)=1`, it cannot credit c; it would need to give an independent payment or some other useful small debt. Taking `a=0` in §5 exposes the prescribed factor A of `V/4`. Here we even allow **any** divisor to be exposed after seeing the entire population. The obstruction below applies to each member separately, whatever other members are used to choose the divisor.
+
+**Theorem.** Fix `0<ε<1/3`. We may require in §5 that `d≡3 mod 4`, c odd and the following obstruction holds at (7). For **any** direct lift of either type there, write `x′=G D′ V′, u=D′ y, D′=(u,x′/G)` so the debt is y. For **any** factorization
+
+    V/4=F W,     D′/V′=(U/T) (a₁/a₂) W^b,      U T | n,   a₁ a₂ | F,
+    b∈{−1,0,1},   U,T,a₁,a₂ positive integers,                           (8)
+
+one necessarily has `F y > X^{1/3−ε}`. In particular with `a=0` and `F=A` the cofactor W cannot be used intact, inverted or omitted to pay at (7), even with every divisor of n and of A available. Neither disjointness of factors nor use of the whole signed budget is required. This is an obstruction to a specified ratio class, not a lower bound for the unrestricted minimum at (7).
+
+**Why this tests payment.** For Type II the necessary condition is `k′|V′+D′ y²`, and for Type I it is `k′|V′+pD′ y²` by `p≡4x′ mod k′`. Use exponent `j=0,1` respectively, so
+
+    p^j y² (D′/V′) ≡ −1 mod k′.                                       (9)
+
+At y one these orientations include both forms of the divisor criterion (see [SCARCITY](../z128/SCARCITY.md) §1): two divisors of `px′` have opposite residues, and after cancellation and inversion if needed the ratio is `p^j D′/V′`, `D′V′|x′`. Conversely one can take `G=x′/(D′ V′), u=D′`. Thus testing (8)–(9) at y one excludes the entire indicated payment menu.
+
+**Pointwise count.** Use only the numerical ranges of §5 and (7), at fixed p. Write `H₁=X^{1/3−ε}`. All factors of `4x′` and p are units mod `k′`, and
+
+    W≡p/(4 n F) mod k′.
+
+Putting `f=j+b`, (8)–(9) imply
+
+    p^f y² (U/T) (a₁/a₂) (4 n F)^(−b) ≡ −1 mod k′.                    (10)
+
+If `f=0`, clearing denominators gives a positive sum `≤8 y² n² F²` (each term is at most `4 y² n² F²`), smaller than `k′=X^{3+o(1)}` since `n=X^{1+o(1)}` and `F y≤H₁`. Here and below `e=X^{o(1)}` is uniform by the explicit upper bound in §5.
+
+For `f≠0` put `P₊=p^{max(f,0)}`, `P₋=p^{max(−f,0)}`. Write `y² (a₁/a₂) (4F)^(−b)=s₁/s₂`, with `s_i≤4y²F²` and denominators from the displayed expression. Modulo d we have `n≡−1`, hence
+
+    d | (−1)^b P₊ s₁ U + P₋ s₂ T.
+
+Write `n=U T Q`. The product of the two smallest of U,T,Q is at most `n^{2/3}`. Whichever two they are, they suffice to put d on a divisor list. With U,T use the last display. With U,Q multiply it by `UQ` to get
+
+    d | (−1)^b P₊ s₁ U² Q − P₋ s₂.
+
+With T,Q multiply by `TQ` to get
+
+    d | −(−1)^b P₊ s₁ + P₋ s₂ T² Q.
+
+All three tested integers are nonzero: one term contains a positive power of p and the other is nonzero of magnitude at most `4H₁² n²<p=X²⁰`. Their sizes are polynomial in X.
+
+The two small factors have at most `X^{2/3+o(1)}` possible ordered values by the hyperbola bound. Count all `F,y` with `Fy≤H₁` at cost `H₁ X^{o(1)}` including `a₁,a₂` by the divisor bound. The possible d therefore number at most `X^{1−ε+o(1)}`, again by the divisor bound. For each d, `b₀ s=e d` in §5 (here `b₀` means the previous debt, not the exponent b). Thus there are only `X^{o(1)}` choices of `(b₀,s,e)` by the size of e and the multiplier bound. This costs a power-small number of the selected branches before thinning (one c per triple), not just of the d's. No independent distribution of the paired arrivals or factorization hypothesis on V is used.
+
+**Supplying the parity tests simultaneously.** To constrain b and s to be odd in §5, take `b≡1 mod 2R` at launch, and only odd s with `4s≡1 mod R`. This is within HUB's allowance `2R L^.47≤L^.472` eventually, with constant-factor changes only. Use `c=1+2z` for (6) and run the same switch proof on `z/(nA)` instead; every switch is multiplied by `2⁻¹ mod r`, and the normalized interval loses only a factor two. It remains to choose e of the right class mod 4 so `d=bs/e≡3 mod 4`.
+
+Append to the rank matrix the row `χ₄(r)=(−1/r)` at the primes r of the b-list. We need the original hyperplane times this free bit. If the original rank succeeds but this extension fails, some product of original rows equals the new one. As in DUAL §3 (4) let f be the smaller of the selected squarefree divisor and its complement in n; `1≤f≤√n` and `χ₄(r)(r/f)=1` on every b column since `(r/n)=1`. Now f **may be a square**, including 1, but the character `χ₄(·)(·/f)` is nonprincipal for every odd f by CRT. Its modulus `4f` is in the same GRH range.
+
+For precision, at fixed s the extra bad proportion has the same upper bound as the rank display in §5. For `k_b=z w` b-hits, `m₀=⌊ρw⌋` n-hits, `j₀=ω_{M′}(f)≤m₀`, count `f|n` (cost `1/f`, impossible unless `(f,4s)=1`) and lists off f. The b-hit harmonic mass allowed is `τw/2+o(w)` by GRH partial summation from `L²⁰`; that for n is `τw+o(w)`. The union forbidden off the lists and f has mass `2τw+o(w)` since *all* unlisted b-hits are forbidden, including negative signs. Thus the upper count in DUAL §3 (5) with no deletions and no F-list is
+
+    f⁻¹ L^{−2τ+o(1)} (τ w/2)^{k_b}/k_b! · (τ w)^{m₀−j₀}/(m₀−j₀)!
+
+plus summable power-small errors. Indeed the b and n hit classes are disjoint, the no-hit Bonferroni truncation there at the next even order after `10⁴ w` costs `o(L^−100)` relative to the no-hit product, and summing all CRT rounding costs `X^{−1/2+o(1)}` normalized since `f≤√(8XL)` and all other lists involve only `O(w)` primes `≤exp(L^τ)`. Summing `1/f` at fixed `j₀` costs `≤L^{1−τ+o(1)}(τw)^{j₀}/j₀!` by the same Euler product even allowing squares. Convolution over `j₀` gives the factor `2^{m₀}` as before. Stirling yields §5's bound, so the extra rank deletion fits. Prescribing the extra bit halves the available solutions for e, still enough to select a large one. This proves the claimed supply. ∎
+
+Even at the prescribed powers of a small prime one may choose the further V digits to expose a factor. This is much weaker than splitting enough of `V/4=p^{.95+o(1)}` in (8). No exclusion of an adaptive **larger** piece, let alone all transfers out of a collision, is inferred.
