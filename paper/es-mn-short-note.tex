@@ -75,9 +75,9 @@ replacement of the numerator $4$ by $m$, which turns cubic logarithmic
 class mass into $(\log X)^3/m$.  \textbf{Status:} the interval and upper-side
 results are proved relative to that note.  The lower side uses divisor
 estimates of Elsholtz and Tao and refinements thereof.  For $m\leq L^5$
-it also uses the quantified exceptional-spectrum estimate (EFF) of a
-separate internal note on the Type~I sum for $m=4$, applied at levels
-$mdq^2$.  The proofs are unrefereed and need expert scrutiny.  A shorter,
+it also uses the spectral argument of a separate internal note on the
+Type~I sum for $m=4$, including its quantified exceptional-spectrum
+estimate (EFF), at levels $mdq^2$.  The proofs are unrefereed and need expert scrutiny.  A shorter,
 conditional route assumes Selberg's eigenvalue conjecture instead.
 These are averages, not results at a prescribed prime or a proof of
 the Erd\H{o}s--Straus conjecture or of Schinzel's conjecture.
@@ -246,7 +246,9 @@ removes it by transferring the level average and effective constants of
  \begin{cases} L^3/m & (4\leq m\leq L^5),\\ m^{-0.35} & (m>L^5).
  \end{cases}
 \]
-Only the first case needs spectral input.  With Theorem~U this gives
+Only the first case needs spectral input: it is \status{proved} relative
+to the internal, unrefereed (EFF) argument of \cite{HN} and the other
+inputs of \cite[\S0]{Uniform}.  With Theorem~U this gives
 matching orders at $\log N\asymp m^{1/3}$ (Corollary~\ref{cor:sharp}).
 The earlier argument under (SEL$_m$) is a separate route
 (Remark~\ref{rem:seluncond}).
@@ -1762,7 +1764,7 @@ for every $\Gamma_1(M)$.  For $m=4$ it is the hypothesis (SEL) of
 characters modulo $2q$, equivalently modulo $q$).  Only the alternative
 proof uses this exclusion, and only for $m\leq(\log N)^5$.
 
-\begin{theorem}[\status{proved} relative to (EFF) and the inputs of {\cite[\S0]{Uniform}}]\label{thm:selI}
+\begin{theorem}[\status{proved} relative to (EFF) and the inputs of {\cite[\S0]{Uniform}}; full argument in {\cite[\S\S1--4]{Uniform}}, sketched here]\label{thm:selI}
 There is an absolute $N_0$ such that for $N\geq N_0$, $L=\log N$ and
 $4\leq m\leq L^5$,
 \[
@@ -1779,8 +1781,8 @@ For all $m\geq4$ and $N\geq16$, with $L=\log N$,
  m^{-0.35} & (m>L^5).
  \end{cases}
 \]
-This is \status{proved} relative to Theorem~\ref{thm:selI},
-Proposition~\ref{prop:typeII} and the prime number theorem in the first
+This is \status{proved} relative to Theorem~\ref{thm:selI}, the dichotomy
+of Section~\ref{sec:lower}, Proposition~\ref{prop:typeII} and the prime number theorem in the first
 range, and follows without spectral input from Theorem~L$'$ and
 Lemma~\ref{lem:hugem} in the second.
 \end{theorem}
@@ -2200,9 +2202,9 @@ is whether every prime modulus $q$ is covered for general $m$
 \end{problem}
 
 \begin{problem}[quantitative transition]\label{prob:gap}
-The former part (i), the uniform Type~I bound for $4\leq m\leq L^5$,
-is answered relative to (EFF) in Theorem~\ref{thm:selI}.  Part (ii)
-remains: give an effective, quantitative form of Theorem~U, especially
+Theorem~\ref{thm:selI} gives the uniform Type~I bound for $4\leq m\leq L^5$
+relative to (EFF) and the cited inputs.  On the upper side, give an
+effective, quantitative form of Theorem~U, especially
 when $A=L/m^{1/3}$ grows more slowly than $(\log m)^{4/3}$, outside
 Corollary~\ref{cor:D}.  Is $\rho_{\rm exc}(m,N)$ monotone in $N$?
 When $L^3/m\to0$, most primes are exceptional (Theorem~L$''$), so

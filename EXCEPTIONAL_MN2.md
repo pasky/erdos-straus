@@ -8,7 +8,7 @@ Status labels as in DISCOVERIES.md. "MN" = `EXCEPTIONAL_MN.md` ((D)31; PROVED re
 
 ## 0. Summary
 
-> **Erratum (z133):** The gap in §0 and §4(i)–(ii) are historical. For the coprimality gain see `EXCEPTIONAL_MN3.md` Prop. 2.3. The Type I count for `4≤m≤L⁵` and matching lower side now follow relative to the internal, unrefereed (EFF) chain; see [UNIFORM](notes/z133/UNIFORM.md) §§0–5, including the dependencies of (4) and (6). Theorem U remains ineffective; §4(iii) and C2 are not settled by this. For priority, Akaka’s earlier v0.8 claim (`Z58_LIT.md` §2.2; unrefereed, not an input) would imply its density conclusion.
+> **Erratum (z133):** The gap in §0 and §4(i)–(ii) are historical. For the coprimality gain see `EXCEPTIONAL_MN3.md` Prop. 2.3. The Type I count for `4≤m≤L⁵` and matching lower side now follow relative to the internal, unrefereed (EFF) chain; see [UNIFORM](notes/z133/UNIFORM.md) §§0–5, including the dependencies of (4) and (6). Theorem U remains ineffective; §4(iii) and C2 are not settled by this. For priority, Akaka’s earlier v0.8 claim (`Z58_LIT.md` §2.2; unrefereed, not an input) would imply Theorem U’s upper-side density conclusion.
 
 Let `ρ_exc(m,N)` / `ρ_rep(m,N)` be the proportions of m-exceptional / m-representable primes in
 (N/2, N], and `A = log N / m^{1/3}`.
