@@ -14,9 +14,11 @@ Label: §4 PROVED elementary, adapting [HINGE](../z132/HINGE.md) §2 and using [
 
 Scope: §§4–6 supply launches but **not** the paid receiver at fixed p. Even where all receivers are handled, eligibility is by numerical divisibility of a credit, not a prescribed predecessor, a minimum over levels or iteration to payment. The lifts can be chosen after the receiver. Section 6 is an almost-all incidence theorem, not better ES coverage.
 
+Result/Label (§7): With only CUT's polylog-scale planting, outside the stated exceptional set of primes a successful signed ratio requires a prime beyond `exp((log X)^A)` for every fixed A (one A at a time); for a single successful divisor, both it and its complement do. PROVED rel. Brun–Titchmarsh, Mertens, Stirling and Rankin's trick. Not an exclusion on concentrated banks under their occurrence hypothesis.
+
 Review: none yet.
 
-Triage: BARRIER-SCOPED (routing whole debts from smooth labels); partial transfer otherwise NULL.
+Triage: BARRIER-SCOPED (routing whole debts from smooth labels; small-factor ratios at CUT); partial transfer otherwise NULL.
 
 STATUS delta: none.
 
@@ -232,3 +234,29 @@ For this lower bound, even without Dirichlet GRH, use Bombieri–Vinogradov on e
 In the last case there is no k-divisor cost. Summing `1/b₁` costs `O(L)`, and averaging `τ(Gu)≤τ(G)τ(u)` costs `O(L²)` by harmonic summation in the two intervals. In the first case the fixed pair of factors with product A has multiplicity at most `τ(A)τ(u+v)` in II, `τ(A)τ(1+4Gu²)` in I, for `b₀,k`. These weights sum to `≪(P/W)L^{O(1)}`. For II use Cauchy, the second divisor moment, `τ(uv)≤τ(u)τ(v)` and averaging `τ(u+v)²` on the larger interval. For I, grouping by A gives `∑_{A≪P/W} τ(A)∑_{Gu=A} τ(1+4Gu²)`, bounded by Cauchy and the second moment in [SCARCITY](../z128/SCARCITY.md) §1 for its function (1) (set the other factor to 1). The harmonic `b₁` sum costs `O(L)` as before. Summing boxes gives (9) with a smaller absolute constant. ∎
 
 **Gap.** The receiver in §6 is given first; this is not an ES exceptional-set estimate. The fixed-p §5 cannot perform that change of measure. To pay from an already supplied CUT population requires one actual class hit (4) there, or a different integral exit. The dual case of §4 can instead start from a single short paid label with no CUT supply, but still needs that label, and (4) is a particularly strong payment: cancelling `16g` gives a solution at numerator `64g`, as noted in FREESLOT. None of these transfers forces that stronger numerator at a prescribed p.
+
+## 7. A size test on the actual polylog-scale CUT bank
+
+Unlike [BACKBANK](BACKBANK.md) §7 (`aff767eaa`), this permits **signed ratios**, and takes the smaller planted prime counts of CUT §2, not BACKBANK's much richer population. The conclusion is weaker: large factors are still free.
+
+Put `L=log P, X=L^1000, l=log X, w=log l`. For each fixed `A>0` and all but
+
+    ≪_A (P/L) exp(−c w(log w)²)
+
+primes `P<p≤2P` the following holds simultaneously. Take `X/100<z<4X`, `1≤a≤64`, `N=p+a z²`. Suppose N has at least `J=⌈w log w⌉` distinct odd prime factors at most `w^40`. If coprime positive divisors u,v of N satisfy
+
+    u≡−v or −pv mod z,
+
+then **uv has a prime factor exceeding `Y=exp(l^A)`**. At the CUT §2 scale, `b=4g z`, `g=1,2`, `N=p+4g z²`, the planted product alone supplies the small prime factors (the dyadic change in w is `o(1)`; CUT uses `Z=10w`, primes in `(Z³⁰,2Z³⁰]`, and `⌈10⁹ Z log Z⌉` of them). For a winning divisor `n≡−1 or −p mod b` this applies **separately** to n and `N/n`, by taking `v=1` and using `N≡p mod z`. Thus even adjoining all factors through Y to the q bank (`A>1`) cannot force such a payment generically. For the variant `b=2g z, g=3,7`, z odd, `N=p+g z²`, apply the ratio statement directly to signed ratios on `x=N/4` at modulus `g z²` when the same planting holds. No occurrence of CUT's concentrated alternative outside the exceptions is inferred.
+
+**Proof.** Write `U=exp(l^(A+3))`. Discard first primes with any such N having a Y-smooth divisor exceeding U. A prefix of that divisor's prime factors has product `U<d≤U Y`. For fixed a,z,d, Brun–Titchmarsh costs `≪P/(L φ(d))` since `d=P^o(1)`, `(d,az)=1` whenever it occurs. For `s=1/log Y`, Rankin's trick bounds the d-sum of `1/φ(d)` by
+
+    U^−s ∏_{r≤Y prime}(1+O(r^(s−1))) ≤ exp(−l³+O_A(log l))
+
+by Mertens, since `r^s≤e`. This absorbs `O(X)` choices of z.
+
+For the remaining count assume `u,v≤U`. Take a product D of J of the indicated primes. Write `u=e i, v=f j` with `e=(D,u), f=(D,v)`, so `ef|D`, `lcm(D,uv)=D i j`. We have `D≤exp(O(w(log w)²))=X^o(1)`, `(z,N)=1`. For fixed data `p≡−a z² mod D i j` costs `≪P/(L φ(Dij))≪_A P log l/(L D i j)` by Brun–Titchmarsh and Mertens. For the `−pv` class impose also the prescribed class of p modulo z by CRT, multiplying the upper bound by `1/φ(z)`; both moduli together are `P^o(1)`. Sum `1/φ(z)` at bounded cost and i,j harmonically at `O(log² U)` cost.
+
+For the `−v` class count possible z by `τ(e i+f j)`. On dyads `i≍I, j≍R`, assume `I≥R` by symmetry. Then `I≫X/D` since `e i+f j≥z`. Fix j, necessarily `(fj,e)=1`. Each divisor `d≪√(D I)` of `e i+f j` gives at most one class of i modulo d. Counting the smaller divisor of each complementary pair costs `≪I log U+√(D I)≪I log U` over i. Thus the weighted i,j sum with divisor count is `O(log³ U)` after summing dyads.
+
+Finally sum over allocations and D: `∑_D 3^J/D≤(3∑_{r≤w^40 prime} 1/r)^J/J!≤exp(−(1+o(1))w(log w)²)` by Mertens and Stirling. This absorbs every fixed power of l, proving the claim. ∎
