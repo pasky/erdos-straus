@@ -6,7 +6,9 @@ Result: In [KIT](../z132/KIT.md) §7's banks case at any fixed sufficiently larg
 
 Label: CONDITIONAL on KIT §§1–2 and §7.1's applicable inputs (including Dirichlet GRH; unrefereed external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md)), [z129 CHARGE](../z129/CHARGE.md) §3 for the locks, and the same additional Dedekind ERH, class-field/Kummer theory and uniform primitive Hecke explicit-formula input as KIT §7.2 (in particular the displayed log-squared estimate there for varying fields). Also the classical discriminant bound for a Galois field from the local different bound, CRT and elementary Fourier analysis. No use of Hughes for the implication **from** the bank and arrival supply. No verification of external formalizations, effective onset or priority assertion.
 
-Scope: Uniform exceptional-mass bound per bank; not the same good set of arrivals for all banks. Neither a full-group subset hit at a good pair nor a join of the two unpaid transfers is proved. No ES conclusion.
+Scope: Uniform exceptional-mass bound per bank; not the same good set of arrivals for all banks. No join on KIT's actual earlier law. The concurrent [TENSOR](TENSOR.md) §§1–5 `cfc8d4267` gives stronger conclusions than §§2–3 below, with different conductor and overlap estimates.
+
+Result (§§4–5): A different supply, via rational shifts `ph+v`, has controlled multiplicities. For **each** bank and `U≤Y^.1/2` at `Y=X²`, except at `≤U n^{−1+o(1)}` distinct prices `a=hv∈[U,2U)`, every input (4) below gives a genuine strict bridge `G→B→b`. This includes **one** admissible price `a≤n^{1−η}` for any fixed `η>0`. Label: CONDITIONAL on [TENSOR](TENSOR.md) §9 at `4fa180a40` and its inputs, CHARGE §3, Dirichlet GRH, the classical lower linear sieve, Mertens and the divisor moment bound. No supply of (4) is asserted; in particular this does **not** bound KIT's q′ multiplicities. No ES conclusion.
 
 Review: none.
 
@@ -104,3 +106,63 @@ As `s_z|z−1`, the ratio of their product to their lcm is bounded by that in (3
 using `d>X^100` or `d>Y/P₀` in the respective ranges. In fact the claims of §§2–3 hold with `4 log(4Y)` in (1) increased to `n/(4h)`; the sole change is that the lower bound for the sample mean becomes `1−1/8`. For any χ satisfying the original (1), every nonprincipal `χ^j`, `1≤j≤√(n/(16h log(4Y)))`, therefore has the bounds for **its own** conductor: use `|1−(εχ(q))^j|≤j|1−εχ(q)|` and sign `ε^j`. The proof took unions over all candidates so also applies to powers satisfying the enlarged deficit test even if chosen arbitrarily after seeing both inputs. A near-resonance does not pass to arbitrary powers without loss.
 
 The case of a single local component of order comparable to its prime modulus is still open here. The unrestricted-index calculation gives no saving when *all* indices are unrestricted; even the `X^o(1)` loss then matters against the actual earlier law.
+
+## 4. Alternative earlier law — both coefficients of the shift free
+
+Reset `Y=X²` and keep any one bank A of §1. The input is positive integers h,v,m satisfying
+
+    a=hv≤Y^.1,     a≡1 mod 4,      (h,v)=1,      m | ph+v,
+    1024Y² ≤ m ≤ p^.12,    m≡−r² mod 4a for a unit r mod 4a.        (4)
+
+For **each** such tuple and each such r we give `≫Y/(a l^C)` distinct `Y<B≤2Y`, `B≡r mod 4a`, free of primes `≤n^6`, with locked arrows
+
+    (1,G) → (Gd,B),      G=(m+B²)/(4a),     d=(ph+v)/m.
+
+This generalizes the `v=1` construction of [PUSH](../z132/PUSH.md) §§1–2. We use **a** for the shift price here, not the gcd of §1. There is no claim of a multiplicity bound on the number of m for a given a. We will count prices admitting even one bad tuple, selecting one such tuple per price before charging repetitions.
+
+**Locks.** Require `(B,m)=1` and a launch prime `L⁸<t≤2L⁸`, `t≡3 mod 8`, `t|p+4G²`, `(G,(t+1)/4)=1`. Then `G>B` by the sizes and `G≤p^.12`. At `k₀=(p+4G²)/t` take coefficient 1 and lift root G of Type II, of credit 1 since `t x₀=p(t+1)/4+G²`. This direct level has unrestricted minimum G by CHARGE §3: `x₀/k₀=p^o(1)` and its larger cost is at most `p^{.96+o(1)}` against `k₀=p^{1−o(1)}`.
+
+Put
+
+    k=4Gdv−p=(v+dB²)/h=(pB²+4Gv²)/m,       x=Gdv.
+
+This is direct by (4), `k≡3 mod 4`, `k≥p^.88`, `x/k≤p^.12`. Since `(B,v)=1`, the Type II lift with coefficient G and root `dB` has credit Gd and debt B (multiply `v+dB²≡0 mod k` by p and use `4x≡p`). We have `d≡2 mod 4` by `h≡v mod 4`, and `(B,Gv)=1` by construction.
+
+For any competing debt `z≤B`, write `x=F c V₁`, coefficient F, root `cz`, gcd c. Set `J=Gv²≤p^{.12+o(1)}`. Since `pB²≡−4J mod k`, the two congruences after multiplying by `V₁` give
+
+    I: k | B²V₁−4J c z²,          II: k | V₁+c z².
+
+Equality to zero in I would imply `dB²=4v F c²z²` by multiplication by `Fc` and cancellation of `Gv`, impossible modulo 4. Otherwise `V₁≥k/(2B²)` or `c≥k/(8JB²)`. In the first case `F c² z² ≤ 4(x/k)² B⁶`; the original lift excludes I by size, and in II gives `F c² z² B²=J` by size, impossible since `(J,B)=1`. In the second case `F V₁²≤64 (x/k)² J² B⁴`. Multiply the two congruences by `F V₁ B²`, using `xB²≡−J mod k`, to get
+
+    I: k | F V₁² B⁴ + 4J² z²,      II: k | F V₁² B² − J z².
+
+Their sizes `≤p^{.48+o(1)}` exclude I and force equality in II, hence `B|z`. This proves the unrestricted lock at k. Thus for any such B covered by the bank in §1 we can append `(H,b)` as there, releasing all previous credit except for the required funding of B. At these smaller Y the bank argument uses B coprime to A and P; we will count the former failures and the latter is automatic.
+
+**Supply.** Write `D=m²+4a²p`. The integer D is 5 mod 8, coprime to p, and its squarefree part is neither 1 nor 3. Take primes t in the stated dyad with
+
+    t≡3 mod 8,     t≡1 mod 3,     (−p/t)=1,     (D/t)=−1,
+    (t+1)/4 free of primes ≤n^6,      t∤am.
+
+There are `≫L⁸/l²` such t. Here are details accounting for possible interactions in the sieve. Choose one prime `r₀≥5` dividing the squarefree part of D, and exclude `r₀` from the sieving primes. For every odd squarefree j coprime to `6r₀`, `j≤L`, the conditions before roughness with `j|t+1` have count
+
+    (Li(2L⁸)−Li(L⁸))/(4 φ(24) φ(j)) + O(L⁶)
+
+before deleting `t|am`. Indeed the product of either or both sign projections with any character mod `24j` stays nonprincipal by ramification at p or `r₀`; use the Dirichlet GRH prime estimate with log conductor `O(L)`, and `O(L)` prime factors for exclusions. When `r₀≤n^6`, impose additionally `t≢−1 mod r₀`. For the excluded class alone the D projection may align; its count is at most the count using only the sign at p, with relative main factor `2/(r₀−1)≤1/2`. More precisely, for a lower sieve one may subtract the **upper** linear sieve for this single excluded class with just the p sign from the lower sieve before exclusion. Its level is again `j≤L`; errors `O(L⁷)` after summation are negligible. The common densities `1/(r−1)` for primes `5≤r≤n^6`, `r≠r₀`, have dimension one and product `≫1/log(n^6)` by Mertens. Since `log L/log(n^6)→∞`, the two sieve factors both tend to 1. Factors 2,3 do not divide `(t+1)/4`. This proves the supply of t after deleting `O(L)` prime factors of am.
+
+At each t choose one residue B mod t: for `z₀²≡−p mod t` the two values `−m±2a z₀` have product D, hence exactly one is a nonzero square, giving `t|p+4G²`. Impose also `B≡r mod 4a`. In this unit progression sieve B free of primes `≤L²` (hence `≤n^6`). With densities `1/s` at primes not dividing `4at`, level `L^100` and errors at most 1 per divisor, the lower linear sieve at ratio 50 gives `≫ Y/(at l)` survivors by Mertens. The length here is `≫L^{1791}`. Remove factors `s>L²` of m at cost `O(L(Y/(atL²)+1))`, using `ω(m)=O(L)`. Finally for each `s|(t+1)/4` prime, exclude `G≡0 mod s`. At most two classes of the progression index are forbidden: if `s∤a` use the quadratic; if `s|a` expand `G` after writing B in the progression, with linear coefficient `2B t` nonzero mod s and quadratic coefficient zero. Thus deletion costs `O(l(Y/(at n^6)+1))`, negligible.
+
+Summing gives `≫ Y/(a l³)` incidences. Distinct t and t′ count together at most `O(Y/(att′)+1)` per pair by CRT, and the same-prime terms sum to `O(Y/a)` by the trivial progression bound. Since `a≤Y^.1`, the total second moment is `O(Y/a)`. Cauchy gives the asserted distinct count with `C=6`.
+
+## 5. Charging arbitrary repeated debts in this law
+
+For the fixed A, take the bad set E of squarefree B as above where the odd subsets do not cover the full group, with `B` free of primes `≤n^6` and coprime to A. By [TENSOR](TENSOR.md) §9 at `4fa180a40`, `|E|≤Y n^{−1+o(1)}`. Include also nonsquarefree rough B (`O(Y/n^6)` by counting square divisors), and B sharing a bank prime (`O(Y n/X^.9)`). These do not change the estimate.
+
+Fix `1≤U≤Y^.1/2`. Take all prices `U≤a<2U` admitting a choice of (4),r where **none** of §4's arrivals succeeds. For each such price fix one offending tuple, with no restriction on dependence on A. Then E contains `≫Y/(U l⁶)` elements in each of the selected classes mod `4a`. We claim there are at most `U n^{−1+o(1)}` such prices, uniformly in U.
+
+Indeed for fixed `ε>0` delete prices of divisor count `τ(a)>n^ε`. This costs `O_ε(U n^{-2+o(1)})` by any fixed integer moment order `j>2/ε`: `τ(a)^j≤τ_{2^j}(a)` by assigning prime-power layers among j divisors according to the subset of divisors present, and the usual harmonic sum gives mean `O_j((1+log(2U))^{2^j−1})=n^o(1)`. Let N be the number remaining and f the sum of their progression indicators on `(Y,2Y]`. CRT gives
+
+    ∑ f² ≪ (Y/U²) ∑_{a selected} ∑_{a′<2U} gcd(a,a′) ≪ (Y/U) N n^ε,
+
+because the rounding cost 1 per pair is absorbed by `U²≪Y` and the inner sum is `≤2U τ(a)`. Since `∑_E f ≫ N Y/(U l⁶)`, Cauchy gives `N≪U n^{−1+ε+o(1)}`. Take ε arbitrarily small. For a single `a≤n^{1−η}` the claimed success follows even by comparing §4's count directly to E.
+
+This is control of repetitions on **a new input law**. It does not show that (4) occurs, or exclude late occurrences only in the exceptional prices. For `h=5,v=1` compare PUSH §4 for earlier payments and the already treated branch. For the original incidences `q′|B²+4pg′`, `P′q′≍Y`, the roots occupy fixed classes mod P′, not the price-dependent classes here. A single B can still cost `O(L/log Y)` different q′ by size, far above n. The exceptional set count alone does not control those weights. No improvement past `n^−1` at large components is established.
