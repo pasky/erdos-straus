@@ -10,7 +10,9 @@ Scope of §§1–4: All choices at the prescribed p. This gives **partial** divi
 
 **Second result, §§5–7.** At each such p and each input `H,m,ℓ` of (1), at a different scale, one can start with a genuine Type II lift crediting H exactly, then reach **either** funded factor exactly or approximate **both** within relative `O(p^−.08)`, keeping the static denominator `pC`, H on both integral slots, and the paid projection m. One prescribed split prime is left to test after C is fixed. Nevertheless, for almost every resulting static C (counting at this p) **no** standard lift at that second slot has debt `≤p^.225`. At the genuine starting lift we can simultaneously exclude every lift of debt `≤p^.08` at its direct slot, with no restriction on the other slot or credit. In particular neither integral denominator there can be in **any** ES solution.
 
-Label: §§5–7 PROVED relative to Dirichlet GRH as above (classical prime-character bounds), Weil for prime Kloosterman sums and elementary inputs including divisor counts. Independent of (R) or GLN. The path uses positive integral determinant-p matrices and boundedly many exact divisibility moves, not exclusively square lifts. Not an exclusion of other q's, of paths not keeping the static slot, or of solutions elsewhere.
+Extension (§8): At the same static slot, choose `⌊p^.001⌋` genuine lifts at each of ≫log p scales. Even every **mixed pair** of these lifts in a rectangular array has no direct exit at debt `≤p^.052`, larger than H. This allows many strict decreases of exhibited debt, not of minima, with a constant credit H.
+
+Label: §§5–8 PROVED relative to Dirichlet GRH as above (classical prime-character bounds), Weil for prime Kloosterman sums (§6) and elementary inputs including divisor counts. Independent of (R) or GLN. The path uses positive integral determinant-p matrices and boundedly many exact divisibility moves, not exclusively square lifts. Not an exclusion of other q's, of paths not keeping the static slot, or of solutions elsewhere.
 
 Review: none.
 
@@ -203,3 +205,40 @@ These follow by multiplying by `4Gy,4GV` and using `4G y V≡p mod d`. Thus at m
 Over (8), after the static deletion, the count in §5 item 1 is at least `p^(.82−o(1))/H²`. For each such d the multiplicity in this count is `≤p^o(1)`: indeed `4T²≡−p mod d`, `T<d` since `d>p/4` while `T≪p^.9`, and there are at most `2^ω(d)` roots; T fixes F and q. Thus the direct deletion is negligible even as a count of the constructed states: the ratio is at most `p^(.08+2/3−.82+4·.051/3+o(1))=o(1)`. Moreover the number of q where it deletes more than half of item 1 is negligible, by the uniform lower bound `p^(.1−o(1))/H` per q. This proves §5 item 4.
 
 **Meaning.** There is only one remaining split prime in the test (4), the funded pair passes at m, and both legs can actually be routed, separately exactly and jointly to relative precision `O(p^−.08)`. Despite this, even *other* choices of both factors at that static slot cannot pay on the retained population. An argument using §6 cannot infer that q divides the right integer from any of those support statements. This does not exclude using a special q discarded in §7 or changing the static slot. The two large costs at `X_T,pC` refer to unrestricted competitors retaining one specific slot in its specified role, not to the minimum over levels. All screens of §4 apply; the elementary upper counts alone, unlike (1),(8), need no nonresidue supply.
+
+## 8. Many decreasing square states and all their mixed pairs
+
+**Extension, same H,m,ℓ and all but `o(#q)` in (8).** Write `J=⌊.03 log p/log 4⌋`, `s_i=4^−i` for `0≤i≤J`. For each remaining q there are sets `𝒯_i` of `⌊p^.001⌋` distinct roots T at each of the scales
+
+    s_i √(pF)/4 < T < s_i √(pF)/3.
+
+They are in **one** common class modulo HF, meet the genuine credit-H requirements of §5 item 1 apart from the changed sizes, and their full Cartesian square (take the union of the sets before squaring) consists of matrix states
+
+    A=T,    B=T′,        k=(p+4TT′)/F,     X=(p+k)/4.
+
+At **every** one of these k, no direct lift of either type has debt `≤p^.052`. The static exclusion of §7 holds on the whole array. Consequently arbitrary choices of one T at each scale can be joined in order on the diagonal, by two shears at each step, with no possible ES completion of either integral slot anywhere on this path. Between consecutive diagonal states the genuine displayed debts `T/H` drop by a factor at least three, with a total drop `≫p^.03`. The mixed states need not be lifts. The choices use lifts of a *common* root class: a large T may have much cheaper competitors at its level, and the next credit H is smaller than the preceding displayed debt. The statement concerns the rectangular array, **not** all possible paths in §6.
+
+**Proof.** In §5 item 1 use just one orientation at q for the entire construction. Use the same class and coprimality condition at every scale. The full sets before selection, `𝒜_i(q)`, have size `≥W_i p^−o(1)` uniformly by the same inclusion–exclusion, where
+
+    W_i=s_i p^.1/H ≥ p^.07/H ≥ p^.019.
+
+Mixed pairs automatically satisfy (2); positivity and `k<p` follow from the size bound at `i=0`. Call d bad when it is a direct level, H divides its X, and some lift there has debt at most `p^.052`. By §7 there are at most
+
+    B₀=p^(.052+o(1)) (p/H)^(2/3)
+
+bad d. We need an upper bound on the number of ordered pairs in `𝒜_i(q)×𝒜_j(q)` landing at a bad d, summed over q of (8) with everything else fixed. Suppose `i≤j`. Equal pairs cost at most `B₀ p^o(1)` by the §7 root argument: `d≫p^.94` since `s_i≥p^−.03` and `T≪p^.9`. Unequal pairs cost `≤B₀ W_i p^o(1)`, including both orders if `i=j`. Indeed take
+
+    n=|T−T′|/(HF) ∈ [1,O(W_i)],       b=nH.
+
+Then `p+4TT′=dF` implies
+
+    (2b²F+d)² − (2b(T+T′))² = d²+4b²p.
+
+For fixed d,n the positive integer on the right has polynomial size, so there are at most divisor-many F and sums `T+T′`. F fixes q and the difference up to sign. This is why a bound on just the diagonal suffices **only after** the new difference count.
+
+Choose q uniformly from (8), and at that q draw `⌊p^.001⌋` elements independently with replacement from each `𝒜_i(q)`. For any two different draw positions, including within a scale, the probability of a bad d is therefore
+
+    ≤ B₀ p^o(1) / ((#q) W_j)
+    ≤ p^(.052+2/3−.72−.07+4·.051/3+o(1)) ≤ p^−.003
+
+for sufficiently large p. For the diagonal of a single draw use the equal-pair bound divided by `(#q) W_i p^−o(1)`, with the same conclusion. Collisions within one scale at different positions cost at most `p^(−.019+o(1))` per pair. There are `p^(.002+o(1))` position pairs, so the probability of *any* failure tends to zero. A q permitting no selection has conditional failure probability one. Remove those q and the exceptional q of §7. This proves the claimed simultaneous statement without any independence assumption about the direct levels. ∎
