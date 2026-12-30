@@ -9,6 +9,8 @@ Review: none
 Triage: METHOD-CX / NULL for ES.
 STATUS delta: none
 
+**Comparison.** [TWODIC](TWODIC.md) at `5465c335e` independently obtains class four with a smaller power and goes substantially further in §§6–10, obtaining arbitrary fixed nilpotence class (with changing support) in the main hard-prime range and both 8 controls, and a mod-2 finiteness obstruction. This note's §3 direct interpolation for general Tate-filtered lattices and §4 low-class argument can be read separately. No separate record or priority claim. For the one-place dictionary and the higher obstruction to a single-edge repair see [TRANSFER](TRANSFER.md) at `02c771f4e` §§1–4, 8–10. Neither other note is a proof input here.
+
 The GLN hypothesis to which this is addressed is [Challenge.lean at the z132 pin](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L36442-L36444) (`IsGeometricWithCusps`, `IsUnramifiedAt` at 36101; implication at 37205–07, 37713). It is about a **full** pro-2 kernel and **one** finite bad set. The separate TRANSFER argument concerns decoding. Neither GLN's `LiftingTheorem` (36313) nor `TowerExistenceTheorem` (36849) is the lift needed here: both have `g≥2`, `4g−1≤ℓ`, among other hypotheses. No adoption of a GLN dictionary in this note. For ordinary duality inputs see Neukirch–Schmidt–Wingberg, *Cohomology of Number Fields*, on restricted ramification, local duality and Poitou–Tate. In contrast with [z110 SECTION](../z110/SECTION.md), there is no nonstandard prime, regular permutation kernel or free arithmetic Galois group here.
 
 ## 1. The input, and what is to be repaired
