@@ -6,6 +6,8 @@ Result: Conditional on the fixed-prime estimates below, the number of strict, wh
 
 Label: CONDITIONAL on [z132 SMOOTH](../z132/SMOOTH.md) §1 (Q), or alternatively the versions of [z132 QUADRATIC](../z132/QUADRATIC.md) §1 (A),(B) in §2 below, **open**, and on [z131 INTERSECT](../z131/INTERSECT.md) §6 (9), [z131 SIDESTEP](../z131/SIDESTEP.md) §5 (4), their inputs and the adaptations below. Use base `64dabdfcc` throughout: SMOOTH §2 launch via [z131 MESH](../z131/MESH.md), §§3–4 model matrix bound and signed forward argument (not the fixed-r conclusion); QUADRATIC §§1–3,5 multiplier restriction, grid lemma, positive q-marking and crowded-label argument; [z129 CHARGE](../z129/CHARGE.md) §3 lock. See their §0s for dependencies and review scopes, including Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Hughes arXiv:2612.15815v1 proof internals as adapted in z131 (unrefereed), CRT, PNT, Mertens, Brun–Titchmarsh, Stirling, prime and character bounds, linear sieve, moments and elementary inequalities. No independent audit of those inputs here.
 
+Separate result (§§5–7): A single signed collision budget for longer multipliers would sustain `Θ(log p)` strict drops from scale `p^.05` to `p^ε` for any fixed `0<ε<.05`, without another sign test at an arriving state. The cuts cost additively. Label: CONDITIONAL on (W),(F) below, **both open**. The deductions use only [z131 HARMONIC](../z131/HARMONIC.md) §2, CHARGE §3, elementary counting, Mertens, Stirling and Dirichlet GRH; no signed determinant stack for this result. The sender fixed-label fixed-correction bound and the receiver triple bound are PROVED without (W),(F) (§6); the receiver same-correction second moment additionally uses (W), not (F). No implication from (Q) or TAIL (10) is claimed.
+
 Scope: At each sufficiently large **prescribed** prime in the six Mordell classes. Minima over both types, all lifts and all credits at the indicated direct levels only. Not a minimum over levels, not a transfer from an arbitrary state, not density of paid levels, not debt one, not ES. No effective onset. In particular positive useful r alone requires enormous w.
 
 Review: none.
@@ -50,7 +52,7 @@ Use `b=H,s=g=1,c=b₁` at the first arrow. Integrality follows by multiplying th
 
 **Cut rule.** Put
 
-    δ_i=w^−.01 τ^{i−1},    T_i=wδ_i²,    σ_i=T_i/τ  (i≥2).           (3)
+    δ_i=w^−.01 τ^{i−1},    T_i=wδ_i²   (1≤i≤r),    σ_i=T_i/τ  (i≥2). (3)
 
 At the end of stage i the construction exhibits a set of distinct `b_i` in one profile at one key (§4). Keep **any** fraction at least `exp(−T_i)` of that set and just one available history per retained debt. At the next step, `D_{i+1}` may be chosen after this cut. Apart from a negligible fraction of the retained set each member will have a list of at least `exp(.6 d_i)` distinct offers `(s,g)` satisfying (2) with at least one `c∈V_{i+1}` divisible by `D_{i+1}`. Keep **any** fraction at least `exp(−T_i)` per such list and choose just one admissible c per retained offer. The next set is obtained among these c. The cuts can see all the arithmetic and earlier choices. The hypotheses must hold uniformly over allowed choices; no assertion of extension for each individual history. The first bank is fixed before launch.
 
@@ -176,3 +178,101 @@ At each c only `O(1)` primes `q=p^{.05−o(1)}` divide `F_g(c)≪pL`. If half of
     (X/E) exp(−(n/(n−1))(wI′+B_i+O(σ_i+w^.96)))
 
 distinct c in the latter case: `D^n` cancels. In both cases the count is at least `(X_i/E) exp(−wI′−3T_i)` eventually, since `w/n≪w^.9`, `B_i≤T_i`, `σ_i=o(T_i)`. Thus choose `C₀` large enough for launch and (5), `C₁≥3` large enough also for launch. The bound just proved **resets** the latter constant, absorbing its preceding value through the *single* comparison before (11). All comparisons are uniform and deterministic at the one p, so no accumulated exceptional probability or growing constant is implicit. This proves (8), hence (1). ∎
+
+**Interface.** [ONETAG](ONETAG.md) §§5–6 at `1f8b93247` additionally selects c avoiding all shared medium hits. With that selection (rather than arbitrary admissible c), (A′) can be restricted to `(U,K)=1`: use the sum off K in (7), decreasing the threshold to `G_*/3` as there. This is a separate strengthening, not an input above.
+
+## 5. A different iteration: pool three factors of the multiplier
+
+Here the analytic questions are different; I do not know how to deduce them from the earlier assumptions in this note. The aim is to leave the precision scale `exp(−w^{.98+o(1)})` altogether. Counting just one multiplier dyad misses two facts: one can sum a harmonic range of dyads *three times*, and to pass a chain between consecutive dyads one need only balance two empirical marginals, not compare either to Lebesgue measure. The gain is large enough that several kinds of repeats can be left in the transition with no leading loss even after `Θ(L)` successive cuts.
+
+Fix `0<ε<.05` and p as before, still `L=log p, w=log L`. Put `Y₀=2^{⌊.05L/log 2⌋}`, `Y_i=Y₀/4^i`, and stop at the largest m with `Y_m≥p^ε`. Let `V_i=(Y_i,2Y_i]` on integers, `0≤i≤m`; these scales replace those in §1. At each `0≤i<m` write `Y=Y_i`. An edge from `b∈V_i` to `c∈V_{i+1}` is a tuple with positive g,t,h, g squarefree, satisfying
+
+    s=g t h,   n=4bs−1=Pq,   n | c²+4p g t²,   (c,t)=1,              (14)
+
+with further filters below. Before any counting, take
+
+    G=g,    u=b h c,   k=(p+4G u²)/n,    x=(p+k)/4.
+
+Indeed `4gt²(p+4Gu²)≡4pgt²+c² mod n`, so k is integral. It is `3 mod 4` and in `(0,p)` at the sizes below. We have `x=bgh V` with `n V=p t+b h c²`; thus `(c,V)=1` by `(c,pt)=1`. Credit is **bgh**, debt **c**. Since `s=p^{o(1)}`, the bounds in §1 for `Gu²,x/k,k` and the lock hold unchanged. The coefficient `g t²` in the quadratic is not the lift coefficient: t is the uncredited part of `(n+1)/(4b)`. Taking consecutive edges gives a chain of unrestricted Type II minima with strict drops by factors in `(2,8)` between successive debts. No requirement that the artificial first b was a minimum: m edges give m minima and `m−1` drops.
+
+**Filters.** Put `A=L exp(−3 w^.98)`, `Z=exp(A)` in §§5–7 only. Let `𝒥` consist of products of one prime in `(Z^{1/3},Z^{1/2}]` and exactly `j₀=⌊∑ 1/l⌋` distinct primes in `(L^{100},Z^{1/(2w)}]`, the sum being over primes in that latter interval. Use `g,t,h∈𝒥`, not necessarily pairwise coprime. Then
+
+    j₀∼w,   Z^{1/3}<h≤Z,   τ₀(h)=2^{j₀+1}≤L^.71,   ∑_{h∈𝒥} 1/h=L^{1+o(1)},  (15)
+
+where `τ₀` counts divisors. Indeed by Mertens `j₀=w−3w^.98−O(log w)<w`; the prime ranges are disjoint, the upper-prime harmonic sum tends to `log(3/2)` and the lower-prime sum to the `j₀`th power divided by `j₀!` is `exp((1+o(1))w)` by Stirling. Repeats lose `o(1)` relatively by the prime floor.
+
+Use the §2 medium set and `P` squarefree with exactly `⌊hw⌋` primes in each block (here h in the quota denotes the **block width** of §2, not the multiplier factor), no others. Require `(P,s)=1` and every prime of P split for `−pg`. The remaining factor q is prime. For clarity write `λ(P)=2^{ω(P)}/P`. Uniformly at fixed `g,t,h` the relevant products satisfy
+
+    L exp(−2w^.98) ≤ log P ≤ 2w L exp(−w^.98),   ∑_P λ(P)=L^{1+o(1)}.  (16)
+
+The height follows even using just the bottom of the last block for the lower bound. For the mass use the argument of MESH §2 (6): the conductor of the split twist is at most `4pZ`, ramified at p, so the GRH prime estimate above `L^{10⁹}` and harmonic summation cost `o(1)` on each full block. Omissions of the bands, the lower cutoff and the other §2 deletions cost `O(w^.4)` total, factors of s negligibly. Ordered split-prime choices with weights `2/l` in each block have total mass before powering equal to the block width times w up to those errors and `O(1)` per block. Divide by the factorials and use Stirling, ignoring a relative `o(1)` repeated-prime loss. This gives (16). In particular `P=p^{o(1)}` and `q=Y p^{o(1)}` is much larger than all the small factors, so the Pq decomposition is unique.
+
+Give every edge weight
+
+    a(b)=(b/Y) ∏_{3≤l≤L^{10} prime, l|b} (l−2)/(l−1).
+
+It lies between `≫1/w` and 2 by Mertens. This choice compensates heuristically for the factor `1/b` in the root density and for a small prime dividing b never dividing `4bs−1`, whereas if it does not divide b and s runs over units, avoidance costs `(l−2)/(l−1)`. The proofs do not assume that this removes all bias.
+
+**Open one-tag estimate (W).** For each permitted `g,t,h,P` let `Q=4Ys/P`. In `Q<q≤2Q` on primes, require `Pq≡−1 mod 4s k₁` with `1≤k₁≤Z³` integral, `(k₁,P)=1`. For `d=1` or a prime divisor of t, assume uniformly
+
+    ∑_q #{Y/4<c≤Y/2 : d|c, Pq|c²+4p g t²}
+          ≍_ε Y λ(P)/(d L φ(4s k₁)).                                (W)
+
+Only the upper bound is needed away from `k₁=d=1`. The q interval gives **exactly** the b interval at `k₁=1` by integrality of Y, and the extra class asks for `k₁|b`. This is a constant-factor location test at a single giant prime, with coefficient up to `Z³` and q and c on moving scales; not (Q) in its stated range. For example, an analogue of (Q) with `X` replaced by Y at these scales, the c interval in (W), coefficient `g t²` and moduli `M=dP, K=4s k₁` suffices: sum over `2^{ω(P)}` c-classes, using GRH on the residual split sign at q as in SMOOTH §5 (still ramified at p). The class moduli are `p^{o(1)}` against `Q≥p^{ε−o(1)}`. The expected count per (W) is `Y p^{o(1)}`, yet the interval per orientation modulo `Pq` has length `≍1/s`, so the short-multiplier grid estimates do not establish (W).
+
+## 6. Which repeated edges can be paid for?
+
+Use **all** the edges of §5; `M_i` denotes the total weight. Under (W), uniformly in i,
+
+    M_i=Y_i L^{3+o(1)}.                                              (17)
+
+Indeed by (W) at `k₁=d=1` the count before imposing coprimality with t is `≍_ε Y λ(P)/(L φ(4s))` per `g,t,h,P`. Excluding `(c,t)>1` costs a relative `O_ε(∑_{l|t prime}1/l)=o(1)` by (W). Summing with `1/s≪1/φ(4s)≪w/s`, (15),(16) give `Y L^{3+o(1)}` edges; the weights preserve this order in powers of L. This proves (17).
+
+**One P.** Group edges by `(c,g,t,q,P)` and let a group have size m′. The value `b h=(Pq+1)/(4gt)` is fixed throughout the group. Each other possible `h′∈𝒥` lies in `(h/2,2h]`, determines b′ and satisfies `h′|b h`. This is exactly `k₁|b` with `k₁=h′/(h,h′)`; if `(k₁,P)>1` it is impossible. Use (W), `φ(4s)/φ(4s k₁)≤k₁⁻¹∏_{l|k₁ prime}(1−1/l)⁻¹≪w/k₁`, and
+
+    ∑_{h/2<h′≤2h} (h,h′)/h′ ≤ ∑_{d|h} ∑_{h/(2d)<u≤2h/d} 1/u ≪ τ₀(h).
+
+Consequently `∑ (m′)²≤M_i L^{.71+o(1)}`, by counting one base edge and then one possibly repeated companion and using (15). We also have `∑ (m′)^4≤M_i L^{O(1)}`. Indeed with three companions use `k₁=lcm(r₁,r₂,r₃)`, `r_j=h′_j/(h,h′_j)≤Z`. Each r leaves at most `τ₀(h)` choices of h′. Thus the loss over the unrestricted one-tag bound is
+
+    ≪_ε w τ₀(h)^3 ∑_{r₁,r₂,r₃≤Z} 1/lcm(r₁,r₂,r₃) ≤ L^{O(1)}:
+
+the Euler majorant has factors `1+∑_{a≥1} ((a+1)³−a³)/l^a=1+O(1/l)` for primes through Z. Both moment comparisons allow an extra `O(w)` from the weight lower bound. Keeping the moments, rather than deleting large group sizes at a modest power of L, avoids a potentially costly bias in the outgoing marginal in §7.
+
+**Several P.** For fixed `c,g,t`, there are `O_ε(1)` q because each divides `c²+4pgt²≪p^{1+o(1)}`. For one such q the P are short divisors in one unit class `−1/q mod g t`. By HARMONIC §2 (3) the number of ordered triples of distinct such divisors summed over c (class allowed to vary) is
+
+    ≪ Y L^{12} (g t)^{−4/3}.
+
+Precisely, its proof needs `P≤Y^.1`, `ω(P)≤2w`, the lcm of three P's below `Y/4`, and at most two simple roots per prime power since all are units off `2pgt`. These hold by (16); it does not matter that `g t²` in the quadratic is not `g t` in the class. The same six dyad and harmonic costs are bounded using `log Y≤L`. For each group `G_*=(c,g,t,q)` let N count its P's. By the bound just proved, **without** (W),
+
+    ∑_{G_* : N≥3} N³ ≪_ε Y L^{12} ∑_{g,t>Z^{1/3}} (g t)^{−4/3} ≪_ε Y L^{12} Z^{−2/9}.
+
+Indeed the count of distinct ordered triples controls `N³` for `N≥3`, even allowing an arbitrary common class, and there are only `O_ε(1)` q. The total ordered pairs in these groups, now allowing repeats of P, are at most
+
+    ∑_{G_* : N≥3} N ∑_{P in group} (m′)²
+        ≤ (∑_{G_* : N≥3} N³)^{1/2} (∑ (m′)^4)^{1/2} ≪_ε M_i L^−100
+
+by Cauchy and (W) via the fourth moment. For `N≤2` use the second moment above directly. Thus:
+
+* Among ordered pairs of edges at the same receiver c, pairs with the same key `(g,t)` have total weight `≤M_i L^{.71+o(1)}` under (W), using Cauchy over the `O_ε(1)` possible q and the weight upper bound. Different keys have different `gt²` by squarefreeness of g, so their labels have gcd dividing the nonzero difference `gt²−g′t′²` and cannot share their giant prime.
+* Unconditionally at one sender b, each fixed `(g,t,h)` occurs `≤2^{ω(P)+1}≤L^.71` times: the label and its factorization are fixed, `n>Y`, and the count per residue class is at most one. This does **not** include changing the factorization `s=g t h` of the multiplier while keeping n fixed.
+
+The third harmonic factor in (17) is consequential: raw square-root sampling loss at mean degree `L^{2+o(1)}` would already cost `L^{−1+o(1)}` per cut before allowing these repeats.
+
+## 7. A single signed collision budget sufficient for all m levels
+
+For an intermediate dyad `1≤i<m`, write `u_i(z)` for the total incoming weight at `z∈V_i` divided by `M_{i−1}`, and `v_i(z)` for the total outgoing weight there divided by `M_i`. In `∑_z u_i(z)²` omit ordered pairs with the **same (g,t)**; in `∑_z v_i(z)²` omit pairs with the **same (g,t,h)**. Denote the two remaining sums by `U_i,V_i^*`, respectively. Keep the negative term in full. An open, one-sided test is
+
+    ∑_{1≤i<m} Y_i (U_i+V_i^*−2∑_{z∈V_i} u_i(z)v_i(z)) ≪_ε L^−1.05.  (F)
+
+All edges here are taken before conditioning on a chain or on earlier cuts, **without** deleting repeated labels. (F) involves only pairs on the same or adjacent scales. A sufficient but stronger version bounds each summand above by `O_ε(L^−2.05)`. No main term for either marginal is required. In particular this is a bound for an *excess*, not an upper bound allowing a fixed constant times the expected total collision count. (F) is much more demanding in that respect than [z132 TAIL](../z132/TAIL.md) (10), and the edge sets are different.
+
+**Conditional theorem.** Under (W),(F), for every sufficiently large such p, there is a path of m edges from `V₀` to `V_m`, giving `m−1=(.05−ε)L/log 4+O(1)` strict whole-debt decreases among unrestricted minima with terminal debt in `[p^ε,8p^ε]`. In fact any initial set of edges of normalized weight θ reaches a set of terminal edges of normalized weight `≥θ−O_ε(L^−.025)`, where weight at stage i is divided by `M_i`. One may also delete arbitrary edges during the construction, subtracting the sum of their normalized weights at their respective stages from the lower bound.
+
+**Proof.** By (17), §6 and `a(b)≤2`, the omitted pair masses times `Y_i` are at most `Y_i L^{.71+o(1)}(1/M_{i−1}+1/M_i)≤L^{−2.29+o(1)}` per i, including identical edges. Thus (F) gives
+
+    ∑_{1≤i<m} Y_i ∑_z (u_i(z)−v_i(z))² ≪_ε L^−1.05,
+    ∑_{1≤i<m} ½∑_z |u_i(z)−v_i(z)| ≪_ε L^−.025
+
+by Cauchy twice and `m=O(L)`, `#V_i=Y_i`. At any stage the reached intermediate debts carry incoming probability at least the previous normalized retained weight. Their outgoing probability is no smaller than this minus the total-variation distance on that dyad. Every outgoing edge there can be taken from some retained history by (14); only the debt has to agree, not a key, profile, label or slot. Remove the next cut and iterate this additive inequality. Starting with θ=1 proves the claim. ∎
+
+This is a way of **not** proving distinctness estimates on a progressively conditioned population. It does not derive (F) by comparing independent copies of root positions, or permit harmonic pooling of actual divisors from different shifts. In particular an elementary count using `(n,n′)|gt²−g′t′²` on the receiver side still has to place two roots in an interval shorter than either label, and says nothing about the mixed term. No estimate here forces a terminal hit even if the remaining tests held for every fixed ε.
