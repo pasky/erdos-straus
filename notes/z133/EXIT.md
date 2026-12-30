@@ -8,6 +8,10 @@ Label: PROVED rel. the classical smooth explicit formula under Dirichlet GRH, th
 
 Scope: A **sufficient condition**, not a supply of the small joint tail in that condition. The last theorem supplies actual hits by choosing p last, **not** by proving the tail small. The prescribed-p packet uses any fixed J, not J growing with p. No ES proof, exceptional-set improvement or claim that failures of the new tests are rare. The last theorem is local to **one** chosen direct level, not every solution at p.
 
+Extension (§§8–10): Independently of the compactness in §2 one can accept **every credit request `B≤L^21`**, even chosen after seeing p (`L=log p`). Now at any two distinct unpaid levels the product of radicals above `L^1.01` must be at least `p^{1−o(1)}`. A small-prime log-radical greater than `L^.999` on **one** supplied level suffices alone. The transfer applies to the actual linked arrivals of FALL §§5,8, **even their price**, at every sufficiently large hard prime. At one p there can be only `O(L^.011)` qualifying levels, each supplying `exp(Ω(L^.999/log L))` actual triples. §10 realizes the one-level criterion simultaneously for a whole list of FALL §5 arrivals on primes with least nonresidue `ℓ≍log p` and all seven periods `>c log p`.
+
+Label: §§8–9 PROVED rel. Dirichlet GRH, smooth explicit formula, Mertens, PNT, one-dimensional lower linear sieve, multiplicative large sieve, CRT, reciprocity, Kneser and integer abc (only for the two-level clause), plus Ankeny's GRH least-nonresidue bound and FALL §§5–6,8 as pinned above for the application. §10 additionally relative to BLIND §1, the stated FALL inputs and the usual GRH prime number theorem in progressions. The positive examples vary p; the prescribed-p implication does not. No uniform assertion of occurrence of the required large bank or the small rough tails. The fixed-J alternative in §1 uses a *different* population and scale.
+
 Review: none.
 
 Triage: NULL for STATUS (conditional transfer and a planted exit); §6 METHOD-CX for always replacing a paid positive bank by a bounded sublist, even given all the remaining factors.
@@ -175,3 +179,79 @@ Subtract the Z-exponent from every other V-exponent using (8). Fix the exponents
 ## 7. Remaining gap
 
 The packets prepay the auxiliary congruences and can be made *after* a bounded arrival. They do not force the medium prime divisors or their positions in the odd subgroup. In particular (2) seems compatible with typical rough tails at polylogarithmic levels: the condition giving payment is a substantial joint loss, not an expected consequence of smoothness heuristics. The construction in §6 supplies corrections from arbitrarily large primes, but requires choosing their incidence before the input prime. Neither direction gives the missing correction at an arbitrary prescribed p.
+
+## 8. Extension to growing arrivals: sample the multiplier after the sign pattern
+
+Here the incoming datum is **any** integer `1≤B≤L^a`, depending arbitrarily on p. Use either row; j counts letters in the growth argument, not the quotient in §1.
+
+    a        Q          j
+    .45      L^2.98      2
+    21       L^48.5     48
+
+For every sufficiently large hard p we construct a prime `t≡1 mod 4`, `t≤2L^.0002`, a positive `D≤L^.011`, and a reduced progression `v mod M` satisfying (3), `v≡3 mod 4`, `4|M`, `M≤L^{a+.011}`. For every prime `q` in the progression with
+
+    Q<q<2Q,    (p/q)=−1,      P⁻((q−1)/2)>L^.012,                      (10)
+
+put `k=tq`, `x=(p+k)/4`. Then
+
+    B|x,     D|x,     Z=x/D≡−1 mod t,      (Z/q)=−1,                 (11)
+
+with `≫Q/(M (log L)²)` such q. This is a new selection, not an extrapolation of §1 as B grows. The two payoff conditions in §9 are uniform in B, including the choice of B after earlier level data. The construction permits a small multiplier whose sign at p is unknown **when its allowed classes are specified**.
+
+**Initial prime.** Let ℓ denote the least nonresidue. Put
+
+    e=ℓ, T=L^.0002       if ℓ≤L^.00002;
+    e=1, T=L^.00001      otherwise.
+
+If `e>1`, choose one common reduced progression `1 mod 4`, nonsquare mod e, avoiding `−p mod e`, of modulus `4e`; otherwise use `1 mod 4`. In either case `e≤T^.1`. There are
+
+    ≫ T/(e log² T)
+
+primes t in `(T,2T]` in that class, coprime to B, with `t≢−p mod l` at every odd prime `l|B`. In fact exclude the one class at each such `l≤T^.1` outside `4e`. Use the lower linear sieve, densities `1/(l−1)` with dimension at most one, level `T^.3`, and GRH at moduli `4ed`, `d≤T^.3`. The log-weighted main term on a d-intersection is `T/(φ(4e)φ(d))` and error `O(√T log² T)`, so the sum of errors is negligible. The surviving product is `≫1/log T`. Larger l cost `O((log L)(T/(e T^.1)+1))` integers by CRT, and prime divisors of B cost `O(log L)`. This is negligible for either T. In the case `e=1`, all these t are below ℓ, so have positive sign.
+
+**The two fresh factors.** Take `R=L^.005` and primes `r≡1 mod 4` in `(R,2R]` not dividing B. Some sign σ at p occurs on a set A of `N≫R/log R` of them by the fixed-AP PNT. For one of the eligible t we have
+
+    ∑_{λ≠1 mod t} |∑_{r∈A} λ(r)|² = o(N²).                           (12)
+
+Indeed the multiplicative large sieve bounds the sum over all those t by `O((R+T²)N)` since all nonprincipal characters at a prime are primitive. Divide by the preceding count of t, noting `e≤T^.1` and `T²=o(R)`. This argument needs **no** distribution of the sign at p on one progression at scale R. By orthogonality the sum of squared deviations of the residue counts from `N/(t−1)` is `o(N²/t)`. Hence all but `o(t)` unit classes have at least two representatives.
+
+Set `e′=1` if `(p/t)=1`, `e′=e` otherwise. As in §2, `−p/(4e′)` is square mod t. Choose distinct `r,s∈A` with
+
+    rs≡−p/(4e′) mod t,      (r/t)=(s/t)=−σ;
+
+this is possible since the required product pairs up the classes of this sign and only `o(t)` classes are unusable. Put `D=e′rs`, `M=lcm(4B,e)rs`, `v≡−p/t mod M`. By construction and reciprocity as in §2, (3) and (11) hold. In particular at r and s the digit v is nonsquare, not merely a unit; at e if present, `−v` is square. The possible overlap `e|B` is harmless. We have `M≪L^(a+.00002+.01)` and `D≪L^(.00002+.01)`.
+
+**Arithmetic controls (EVIDENCE).** With `e=B=11,t=13,(r,s)=(5,37),M=8140,q=2903,k=37739`, the two rows `(p,D,Z)=(6590700481,185,8906403),(31948281961,2035,3924855)` check both adjustment choices at `σ=+1`. Trial division for primality and Euler's criterion give `(p/t)=+1,−1` respectively, `p≡1 (840)`, `p≡2 (11)`, the indicated class of q, the two fresh signs and (11). The §1 identity with `a=Z` holds by exact rational arithmetic (`(Z+1)/k=236,104` respectively). These test only the adjustment and decoding formulas, not the sizes, (12), (10)'s supply or a forced bank.
+
+**Many simultaneous q.** Repeat the smoothed sieve of §3 with Q as in (10), level `L^.026` on `q−1` and sieve cutoff `L^.012`. The error on each intersection is `O(√Q L)` uniformly: the progression and twist conductors are at most `p M L^.026`, and the sum of absolute projection coefficients is at most one. Thus summed errors are `O(√Q L^1.026)` against a sifted main term `≫Q/(M log L)` (`2.516<2.519` and `25.276<27.489` for the two exponent comparisons). Removing the weights proves the count. Here, and in the example below, any fixed nonnegative nonzero smooth test supported **strictly inside** `(1,2)` suffices.
+
+## 9. Two payment tests after the new selection
+
+Now put `Y=L^1.01`. These are sufficient at the actual levels in §8.
+
+1. If at **one** such level the distinct primes `r≤Y` dividing x have sum of logs `>L^.999`, then the §1 Type II exit works with **credit x**. The correcting divisor of Z may be taken to be a squarefree product of the available primes through Y. In fact one can use **any prescribed sublist** of these distinct primes whose sum of logs passes the threshold, removing those dividing D. The remaining whole cofactor is usable without factoring it.
+2. For **any two distinct** such levels giving `x,x′`, if `R_Y(x) R_Y(x′) ≤ p^{1−δ}` for fixed δ>0, the same full-credit exit works at one or both, once p is large enough in terms of δ. For this test use all divisors, not just small-prime products. The credit requests can even be different at the two levels; each payment covers its own request.
+
+To prove 1 let H stabilize the ordinary subset products of the sublist after deleting the primes of D. If H contains `U={u≡1 mod t, (u/q)=1}` inside the group at k, pay by (11) and §1. Otherwise the projection argument of §3 is still valid, since `φ(t)<L^.012`. The analogue of (4) gives an upper bound
+
+    O(Y/L^.012 + √Y log²(qY)) = O(L^.998)
+
+for the log weight in H. Use the proof of (5) on this sublist with **its own** stabilizer, growing by j-prime products at a time (as in z84 WORD_SIGN §1). Indeed `Y^j<q` in both rows (`48·1.01=48.48`). With s outliers one replaces N there by `binom(⌊s/2⌋,j)≫_j s^j` when s is sufficiently large, and each block uses `O_j(log(2k))` letters. The same two Kneser bounds give `s≪_j(k log(2k))^{1/(j+1)}`. Thus the outlier log weight is `o(L^.998)` since `2.981/3,48.501/49<.998`. Removing primes of D costs `O(log L)`. This contradicts the hypothesis. All constants are uniform. To prove 2, were both tests for full-credit payment unsuccessful, the log weights of the small primes would each be `≤L^.999` by 1. But `0<|x−x′|≪L^48.501`, so applying integer abc after removing the gcd (at most this difference) gives `rad(x)rad(x′)≥p^{1−o(1)}`. This proves 2. In fact the two-level condition forces the one-level condition somewhere, since by abc the two small log weights must then sum to `≥(δ−o(1))L`.
+
+**Significance: very few possible successes, many triples at one.** Among **all** direct `k≤L^48.501` at p, at most `O(L^.011)` can pass the weight threshold of 1, even allowing all choices of B. Indeed any two x's have gcd dividing the nonzero difference, so the common weight is `O(log L)`. Taking just `⌈3L^.011⌉` successes would give union weight at least `3L^1.01−O(L^.022 log L)`, impossible by PNT. Thus the number of q supplied in §8 cannot by itself force even one good q; this cardinality bound does not discard the possibility of a single one.
+
+Conversely at a success as in 1 take a sublist above threshold and cut it in half by log weight after deleting primes of D. The two parts have weight `≫L^.999` as each item costs only `O(log L)`. Each has subset support containing U by the same proof since the actual miss bound was `O(L^.998)`. Among the `2^n` subsets of the first part with n letters at least `2^{n−2φ(t)+1}` have product in U. Indeed project to the group modulo U of size `2φ(t)` and include successive letters independently with probability one half. Whenever support does not grow its least positive atom cannot shrink, and on growth it can at most halve, with at most `2φ(t)−1` growths. The identity remains present. For every such subset the second part supplies a correction to `−Z`, giving a different divisor and a different `a` in §1. The largest denominator `p x (a+1)/k` distinguishes even unordered triples. Since `n≫L^.999/log L` this proves the multiplicity in §0. Compare the unused-subset argument of z84 WORD_SIGN §1. The profile is quite strong even for generating a **single** solution.
+
+**Use after FALL.** In FALL §5 with ℓ growing, `H,b≤ℓ^{5+o(1)}` in the linked version. Ankeny's GRH bound `ℓ≪L²` therefore permits even `B=Hb≤L^{20+o(1)}` in the second row, absorbing the prior **price**. For any fixed ε>0, in the first row `ℓ≤L^{.09−ε}` permits `B=b`; `ℓ≤L^{.045−ε}` permits `B=Hb`. For the standalone arrival of that section `B=b` works in the first row through `ℓ≤L^{.45−ε}`. Bounded ℓ with fixed requests in FALL §8 is already covered. The new direct denominator is different since the old level was `p^{1−o(1)}`. Both new p-slots are `≫p²/k`: indeed `G j=(x+G)/k` in §1. So the old slot `pH` is released. This is **not** a retained-slot shortening as in [z132 HINGE](../z132/HINGE.md) §6. The test does not claim existence of large small-prime weight at these levels.
+
+## 10. Simultaneous realization with a growing least nonresidue
+
+For arbitrarily large hard primes p, `ℓ≍L`, one can first take the actual linked FALL §5 data with one common pair of labels. **For each** b on the lists in both shapes there one can then take a different level from (10)–(11) paying even `B=Hb`, **by test 1**. The sublists may consist entirely of primes positive at p, all `>L`. The seven ET periods at these same p all exceed `cL` for an absolute `c>0`. This is separate from §6: no assertion that a large number of the positive letters is necessary. It verifies nonvacuity of the one-level profile, not the two-rough-tail condition.
+
+Take a parameter `L₀→∞` and any prime `L₀/100<ℓ<L₀/50`. Use the BLIND tree as in §6, starting with `1 mod 840` and prescribing positive signs below ℓ, negative at ℓ. Put `F₀=⌊L₀/20⌋`. Freeze all digits through the maximum powers of each prime not exceeding `F₀`, i.e. modulo `lcm(1,…,F₀)`. This excludes every seven-chart period through `F₀`. For an arbitrarily large auxiliary prime in this class, apply FALL §§5–6 in its **linked** version with dyadic parameter 1. Retain all the selected b in both shapes (at least `exp(600√(log ℓ))` in each). Their number is `L₀^{o(1)}`: they are representatives in `(0,m)` of unit square roots of `−4pg mod m` for the common odd m and g in FALL, hence at most `2^{ω(m)}` by CRT and Hensel. Refine the class at the auxiliary prime by including its digits modulo the two labels n,m, `ℓ²`, and every `4B` with `B=Hb`. These extra moduli cost `L₀^{o(1)}` in log since `B≤L₀^{10+o(1)}`. These same auxiliary data work at any prime in the refined class sufficiently large for the direct level inequalities: the root congruences, prescribed valuations and the least nonresidue persist. The gcd identities at both levels use those roots and primality; e.g. `nV₀=p+dH²` and `mV₁=p+(H/g)b²` force `(V₀,H)=(V₁,b)=1`. All the retained sizes besides the varying direct levels and their x's and cofactors are polynomial in ℓ, so the [CHARGE](../z129/CHARGE.md) §3 strict lock inequalities hold uniformly at `p∈(exp L₀,2 exp L₀]`. No upper bound on the auxiliary prime is required.
+
+For each b run the choice of t,r,s in the **second** row of §8 with parameter `L₀`. All primes under consideration for those three roles are below ℓ (so σ is positive), and the class tests on p are frozen: they use only t and primes of B. Here `M=4Brs`, so `v` is fixed. Choose one prime q per b, distinct across the list, in its class meeting (10) **except for the sign**, with all scales given by `L₀` and the dyad restricted to `(1.2Q,1.8Q)`. The supply in each class dwarfs the list length, and distinct q force distinct k by the sizes. We may use the stronger roughness cutoff `2L₀^.012`. This follows by the same sieve omitting the p-character, with `.026/.012>2`. Prescribe p in any nonsquare class modulo q. Thus for the final p all strict range restrictions in §8 hold (choose t,r,s also in interior dyads); `L=L₀+O(1)`. To see directly that one can use this choice of multiplier in §8, note that the proof there works with all such pairs satisfying the displayed signs and product, whether or not selected by (12).
+
+Per b choose `⌈2 L₀^.999⌉` distinct primes z in `(Y₀/2,3Y₀/4)`, `Y₀=L₀^1.01`, with `(−tq/z)=1`, and prescribe `p≡−tq mod z`. Use disjoint sets: by GRH for this nonprincipal quadratic character of conductor `≤4tq`, and PNT, the available count `≫Y₀/log Y₀` per b dominates even the total number `L₀^{.999+o(1)}` requested. Omit the primes of nm and of every B at a cost `L₀^{o(1)}`; the chosen primes exceed L eventually, so these digits are all new. Each is positive at p by reciprocity and divides `x=(p+tq)/4`. The sum of logs is `>L^.999`.
+
+The full modulus of these p prescriptions has log `≤(.05+o(1))L₀`: the first lcm by PNT, all q by size and list length, and the extra primes cost `L₀^{.999+o(1)}=o(L₀)`. The class is reduced, so the GRH prime number theorem in progressions gives primes on the requested dyad (the error `O(exp(L₀/2)L₀²)` in log weight is negligible). This realizes all the assertions, e.g. with `c=1/25`. We designed the joint support **before** drawing the final p. This does not predict the existence of even one such heavy support at a specified p.
