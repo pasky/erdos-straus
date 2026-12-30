@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: Force an entire common suffix, take a prime already there for [RECIP](RECIP.md)'s test, and take the translating root at a composite modulus. With [MOMENT](MOMENT.md)'s joint transfer, a single **open** list test now suffices for both inverse jobs with reciprocal exceptional mass `exp(−C T_{i−1})` (§6), instead of the original power of `Z⁻¹`. No extra prime in the forward supply.
+Result: Force an entire common suffix and use either prime or composite factors of that suffix for [RECIP](RECIP.md)'s test. With [MOMENT](MOMENT.md)'s joint transfer, a single **open** list test suffices for both inverse jobs with reciprocal exceptional mass `exp(−C T_{i−1})` (§6); one can require simultaneous list membership at **all** subproducts (§7). No extra prime in the forward supply.
 
-Label: PROVED (inverse reduction and list size, relative to [z132 QUADRATIC](../z132/QUADRATIC.md) §§2–3,5, [z132 SMOOTH](../z132/SMOOTH.md) §§2–3, [z131 MESH](../z131/MESH.md) §§3–5 at `64dabdfcc`, [RECIP](RECIP.md) §2 at `911640503`, elementary Fourier orthogonality, divisor estimates, CRT, Mertens, Brun–Titchmarsh and Erdős–Turán). The iteration handoff is CONDITIONAL on the new test in §4 and the remaining inputs of [REFRESH](REFRESH.md) `d1473cfc5` §§0–4, including its **open** single-tag input, the z131 adaptations of Hughes arXiv:2612.15815v1 and Dirichlet GRH as there (unrefereed). §5 instead uses [MOMENT](MOMENT.md) §§1–3,5 at `c35893769`, with (S−) still **open**, and the indicated versions of (B₀) or (RL₀). §6 uses MOMENT §§1–6 at `b5074d9cb`, with (RL₁) instead of (RL₀), and **no separate one-tag assumption**. No independent audit of those inputs.
+Label: PROVED (inverse reduction and list size, relative to [z132 QUADRATIC](../z132/QUADRATIC.md) §§2–3,5, [z132 SMOOTH](../z132/SMOOTH.md) §§2–3, [z131 MESH](../z131/MESH.md) §§3–5 at `64dabdfcc`, [RECIP](RECIP.md) §2 at `911640503`, elementary Fourier orthogonality, divisor estimates, CRT, Mertens, Brun–Titchmarsh and Erdős–Turán). The iteration handoff is CONDITIONAL on the new test in §4 and the remaining inputs of [REFRESH](REFRESH.md) `d1473cfc5` §§0–4, including its **open** single-tag input, the z131 adaptations of Hughes arXiv:2612.15815v1 and Dirichlet GRH as there (unrefereed). §5 instead uses [MOMENT](MOMENT.md) §§1–3,5 at `c35893769`, with (S−) still **open**, and the indicated versions of (B₀) or (RL₀). §§6–7 use MOMENT §§1–6 at `b5074d9cb`, with (RL₁) or (RL∩) instead of (RL₀), and **no separate one-tag assumption**. See also its `1caa8dd6e` §7, which obtains the same deletion estimate independently with `σ_i=o(A_i)` and permits a choice of one root. No independent audit of those inputs.
 
 Scope: At one sufficiently large prescribed hard prime, in the unmodified label populations. A replacement for the **use** of (B), not a deduction of its pointwise upper bound for every original tag list. Not a new supply theorem, no payment or ES. No numerical onset or priority claim.
 
@@ -206,3 +206,41 @@ Use the block factorials of SMOOTH (17) on the low blocks only; removing high bl
 **Inverse estimates after pruning.** In all enlarged upper counts keep only `d∉ℬ_g`. Then in MOMENT §6.1 (5), using (7), the m-sum has exactly this restriction and remains identical for all low extra products. One applies Bonferroni to this restricted population, **not** by summing absolute bad-cell errors over the extra products. The final BT upper bound there drops the restriction by positivity. This gives the sparse negative tilt on the pruned population; that proof even permits all multiplicities in the tilt. For (B₀) likewise there is no exceptional d error, so the restricted upper estimate follows by §4. Classify sparse and crowded using the remaining cells only, counting all tags within them. The deletions and the small-sparse contribution under the tilt in MOMENT §§3,5–6 are still negligible in (9), since `log(X/X₋)=o(σ_i)` and `T_{i−1}=o(σ_i)`. The comparison (8) and the full-rank argument in §5 now apply. Equivalently use MOMENT §6.2 with this same m restriction in the low-prefix moment. This proves the claimed joint substitution. ∎
 
 **Remaining gap.** The proof of (6) saves nearly all translations, but there can still be `exp(O(L exp(−6w^.98)))` listed per d on average against only `2^{O(w)}` actual roots. It gives no corresponding bound at these latter residues. In particular (10) identifies the tolerable **arithmetic** exception weight, not a way to bound it under (6).
+
+## 7. A simultaneous exceptional-root test
+
+Keep the original suffix of §2 here and the low tests of MOMENT §6. The reciprocal argument need not use a **prime** moving factor. In particular one may retain the original **prime q alone** as base modulus and move the entire composite high part, or choose either side of a split adaptively. We give the simultaneous form.
+
+**Composite-anchor lists.** Take any subproduct V of the high part H such that `H/V` contains at least one last-block prime. Use
+
+    m=qH=d′ a′,      d′=qV,       a′=H/V,
+
+with the prescribed per-block quotas of H, `d′,a′` coprime. In a base dyad of length `D′` as in §4 let `d′` range over all such values; its largest prime determines q and hence its partial quotas. For this `d′` use the complementary quotas on `a′`. Restrict `U<a′≤2U`, `Y/2≤U≤exp(O(w L exp(−w^.98)))`. For fixed g there are simultaneous lists `ℱ_{d′}` as in (6) with `D′` replacing `D₀`. For `z∉ℱ_{d′}`, the conclusion (7) holds with `d′` replacing d and `a′` replacing l, summing over these entire products with `(a′,d′)=1`, `d′a′≡v mod K`, optionally in an initial segment. The root count in the main term is `ρ_g(a′)`. We use the same domain `2X≤d′ A U`, `A,K≤Z`, `(d′,AK)=1`. We may and do take ℱ equal to the original §4 lists on the shape in which only one last-block prime remains. The construction uses the roots on the **moving factors**, not the roots on the base.
+
+**Proof.** Each coefficient before the additive character in z now has absolute value `≤exp(O(w))` by CRT at `a′`. Use `k=⌈log D′/log U⌉` and the proof of (6); raising to `2k` thus costs `exp(O(kw))`. The nonzero-numerator argument is unchanged with `a′` in place of l, by clearing the union of their prime factors. For a rational zero, a prime occurring in exactly one of the `2k` products is impossible: reduce the cleared relation modulo that prime. Hence the union product is at most `(2U)^k`. Each possible integer union product has at most `O(kw)` prime factors for the tuples under consideration; to specify the tuple from it, each of `O(kw)` prime positions has `O(kw)` options. Thus the rational diagonal costs at most
+
+    (2U)^k exp(O(kw log(2kw)))
+
+per modulus **before** orthogonality and coefficient factors. This estimate does not require the two multisets to agree. The additional logarithmic costs are absorbed in `O(L exp(−6w^.98))` as `k≪exp(2w^.98)`. All masks and quotas in this argument may depend on `d′` but not on z. The mesh and Fourier cutoff errors in §4 can likewise absorb `exp(O(w))`. This proves the assertions. ∎
+
+**Compatibility test.** For the largest prime l of H put `H′=H/l`, `d=qH′` as in §6, and form
+
+    ℱ∩_d = {z mod d : z mod (qV) ∈ ℱ_{qV} for every V|H′}.
+
+These are conditions on **one and the same** residue. Restrict to split d and put d in `ℬ∩_g` precisely if `ℱ∩_d` contains some root of `F_g` mod d. In place of (RL₁) it suffices to have
+
+    ∑_{d∈ℬ∩_g} 1/d ≤ exp(−C T_{i−1}).                               (RL∩)
+
+The intersection uses `2^{ω(H′)}` projections including V=1 and V=H′; it is contained in the original ℰ-list at d. No statistical independence of these projections is claimed.
+
+Indeed remove these d by (10), counting one c per offer. Every remaining selected record has **some** V with `c mod qV` outside the corresponding list. For all inverse comparisons count the union of these good events. In bounding a positive observation from above one may sum over all such decompositions before doing anything signed. In particular this works for the one-tag negative exponential, which is positive, and for **each** n-tag test at fixed c and m (all B's share this m and c). There is no need to specify a different V for each tag. The split in this upper sum no longer has to identify the largest prime; allow all `V|H` with at least one last-block prime left. It depends only on the common m.
+
+For each base `d′` and its admissible root z, keep its complementary quotas in (7) and the restriction on `m=d′a′` by differences of prefixes. In MOMENT §6.1 (5) the new main-term sum is over `q,H,V`, with `ρ_g(qH)` replaced at this decomposition by
+
+    #{z mod qV : qV|F_g(z), z∉ℱ_{qV}} · ρ_g(H/V) ≤ ρ_g(qH).
+
+It is still identical for every low extra product U of that expansion (not the dyad variable U here). Thus the signed avoidance calculation is unchanged. For the errors there are `O(L²)` dyad pairs; count the bases as integers, one cofactor quota per base, at most `exp(O(w))` roots each. This gives the same `O(X Z^−100)` by the proof of §4. In the main-term upper bound `≤2^{ω(H)}=exp(O(w^.98))` decompositions per m cost `exp(o(T_i))`, acceptable in the sparse estimate. The same count is acceptable in the crowded estimate **once** per common m. There the bound on the main term follows for example by BT in q at fixed H as in MOMENT §6.1, with `∑_H Λ(H)≤exp(O(w^.98))` by the high-block factorials. Apply the positive pressure argument and compare support as in §§5–6. This proves sufficiency of (RL∩).
+
+As a special alternative it suffices that the prime-base bad q alone have reciprocal mass `≤exp(−C′ T_{i−1})` with sufficiently large fixed `C′`: sum `1/H′` over the high split quotas at cost `exp(O(w^.98))`. If the constructor chooses c after the cuts, one can instead mark d only when **every** actual root there lies in `ℱ∩_d`, by MOMENT `1caa8dd6e` §7.3. Indeed fix a root outside the intersection; the remaining low signs have expected grid count `≍exp(σ_i) (X_i/X₋) 2^{-O(w^.98)}≥exp(.9σ_i)` in the arc, and the same exceptional-progression deletion there applies uniformly in the translate. The upper sum over nonlisted residues above still contains the selected record. This version does not allow adversarial c.
+
+**Assessment.** This does not yet turn list sparsity into an arithmetic saving: the projected tests are related by CRT, and even with many base choices a compatible residue need not be excluded by cardinality. The unproved input concerns simultaneous exceptional locations of roots of the fixed `c²+4pg`. No control of a last tied divisor or of a chain to debt one follows.
