@@ -10,9 +10,9 @@ Scope: Exact criterion, not a construction of the required action at arbitrary p
 
 Review: none.
 
-Additional results: §§5–8 (PROVED relative to the classical inputs cited there, §§7–8 also relative to TWODIC §§1–4 at `be5d0ade6` and the restated sensor argument) give compactness even with controlled moving auxiliary primes and a finite obstruction for **arbitrary peripheral outer actions extending the specified characters and local geometry**, despite simultaneous local Kummer matching and a class-four outer action. No GLN input needed for these results.
+Additional results: §§5–8,10 (PROVED relative to the classical inputs cited there, the low-depth supply in §§7–8 also relative to TWODIC §§1–4 at `be5d0ade6` and the restated sensor argument, §8.1 separately conditional) give compactness with controlled moving auxiliary primes and a finite obstruction for **arbitrary peripheral outer actions extending the specified characters and local geometry**. §10 blocks the TWODIC single-edge displacement for every choice of sensors under its collision hypothesis, via good versus multiplicative elliptic reduction. No GLN or interpolation input needed for that obstruction.
 
-Triage: BARRIER-SCOPED for §§7–8, NULL for STATUS; interface for LIFT and TWODIC. No priority claim.
+Triage: BARRIER-SCOPED for §§7–8,10, NULL for STATUS; interface for LIFT and TWODIC. No priority claim.
 
 STATUS delta: none.
 
@@ -321,3 +321,59 @@ Thus t is algebraic; every complex conjugate has the same distances from 0 and 1
 For their first and second Kummer classes `A_i,B_i` require positive real sign of `A_i` and at every odd q either `v_q A_i=0` or `v_q(B_i−A_i)=0`. One may take all valuations zero off the fixed Σ of §1, and impose the separation bounds of §1 just on `t_i,1−t_i`. No joint action, cross terms or common odd-prime choices are required. The theorem gives rational t's with the actual Kummer data, so (6) makes `1/t_i` positive integers; the dyadic sum is a rational identity. Conversely a solution yields such sections by §4's size bounds, since the positive reciprocals lie strictly between 0 and 1. The sum and signs here are indispensable; local coordinates alone impose neither. An averaged supply, or good coordinates with no coherent lift, would not suffice.
 
 This reduces the rank of the needed independent lifts, not the strength of the unproved existence step. In particular a finite-support search only for sections on Y agreeing with one **already rational** dyadic point having a defective reciprocal cannot repair it through all depths. Under the theorem that point's two global characters are fixed, not available for a one-character correction. No claim that this consequence was previously unknown in the literature.
+
+## 10. The colliding puncture: an obstruction independent of all sensors
+
+The special sensor choice in §7 gives an absolute depth for the input `E=65536`. Here is a different obstruction requiring **no** condition on any sensor, nor even a bound on the number of auxiliary primes. The depth below depends on local arithmetic. Its additional inputs are the classical Tate-curve representation at multiplicative reduction, the Frobenius polynomial and Hasse bound at good reduction, and the geometric fundamental group description of finite étale covers.
+
+### 10.1. Statement
+
+Let the displacement from a rational, split configuration be confined to a single pair of marks S,w. We use the notation of §§7–8: after forgetting S the projected action is the marked seed's; the desired moving-point section has the same abelian classes as the seed except for the `T₀−w` coordinate; and its restriction at 2 must agree with the seed up to geometric conjugacy. Thus after filling in w, the projected **section** must be the seed by §7.4. This reduction applies equally to arbitrary peripheral outer actions with the exact first data and local geometry of §8, at the cost of one class. For the obstruction on sections themselves it suffices to retain four deleted points on the moving line. Normalize by any three of them as `0,1,∞`, leaving the fourth, w, at `u_w` and the moving seed S at `u_S`. The discrepancy in the `U−u_w` coordinate is unchanged under such normalization since the other differences are fixed. In particular we may use the affine normalization below.
+
+Suppose for some odd q
+
+    v_q(u_S)=v_q(1−u_S)=0,              v_q(u_w)>0.            (16)
+
+**Theorem.** Under these hypotheses the q-valuation of the displacement `z₀` must vanish for a full lift. In fact if `v_q(z₀)≠0`, write `r₀=v₂(v_q(z₀))`, `j=2^{r₀}`, `l=r₀+1`. The section is already impossible through any class D satisfying
+
+    b=⌈log₂(4 q^j+1)⌉,         D ≥ 4b+l(1+2·2^{4b}).          (17)
+
+Here the logarithm is to base 2. A smaller b suffices as soon as the two Frobenius traces below differ mod `2^b`. The bound is deliberately crude. This is **not** an assertion that the first characters of every soluble seed are fixed at every prime by low-depth tests.
+
+**Application at the same p.** For [TWODIC](TWODIC.md) with arbitrary `E=2^N`, use the fixed marks `s,0,∞` and set `U=(T₀−s)/(−s)`. Then `u_S=−1/s`, `u_w=−Q^E/(sxy)` and `s≡w=k/p mod Q`. Assuming `Q∤p+k` (and the seed hypotheses `Q∤kpxy`), (16) holds with `q=Q`. These exclusions hold for the §7 choices and for TWODIC's §5.1 choices avoiding the indicated bad constants. The displacement valuation there is exactly `E`. Thus **every** such choice, even at numerator 4 and with all the full local Kummer agreements of that construction, eventually fails with these same first characters. The depth need not be uniform in the changing seed. Compare TWODIC §§6–10 at `99c2011a8`: prescribing m before the seed, which may change the old support, does not contradict (17). Unlike its §10 finiteness argument, (17) applies even at one seed with arbitrary new ramification and nonintegral completed exponents. It only treats a single moving edge with the other characters fixed. It does not treat simultaneous changes of several labels or nonrational initial data.
+
+### 10.2. A finite path cover
+
+Use the affine coordinate U and write `Y=ℙ¹−{0,1,∞}`, `V′=Y−{u_w}`. Use base `u_S`, let `P→P₀` be the geometric pro-2 groups of `V′→Y`, and `N` its kernel. The groups have ranks three and two. The kernel N is normally generated by one meridian at `u_w`. By projection rigidity and a single global conjugation, the displacement of the section through class D has values in the image of N: the kernel of `P/Γ_{D+1}→P₀/Γ_{D+1}` is this image since the lower-central terms map onto their counterparts.
+
+Use the Legendre family on Y
+
+    E_U : Z²=X(X−1)(X−U).
+
+Its `2^b`-torsion is finite étale over Y. All its 2-torsion is rational over the base, so the monodromy image on `2^b`-torsion is a 2-group: it lies in the kernel of reduction modulo 2. In particular the geometric monodromy factors through P₀. Let G be its **geometric** image, `h=|G|≤2^{4b}`. The corresponding connected pointed geometric cover of Y has a fibre Ω at `u_w` consisting of the transport maps
+
+    θ: E_{u_S}[2^b] → E_{u_w}[2^b]
+
+along geometric paths. Indeed paths agree in that fibre exactly when their quotient acts trivially on the source torsion. This realizes Ω as a G-torsor, not necessarily the set of all group isomorphisms. The Galois action via the seed on this fibre is
+
+    θ ↦ ρ_w(g) θ ρ_S(g)^{-1},                                (18)
+
+where `ρ_w,ρ_S` are the arithmetic representations of the indicated elliptic curves. This follows by transport on the finite étale sheaf, or by taking the finite cover with kernel extended by the seed splitting. In particular this permutation action has 2-power image.
+
+Pull the cover back to `V′`, where it is obtained by deleting the h points Ω. Let `H=ker(P→G)` be its geometric pro-2 group; the index is a power of 2 and H is normal, so the full geometric pro-2 group of the cover is obtained (take cores). It is free of rank `1+2h`. The image of N in `H^ab/2^l` is exactly
+
+    M=(ℤ/2^l)[Ω](1).                                         (19)
+
+Indeed the conjugates of the meridian at `u_w` give meridians at all h lifts. They are independent in homology, including modulo `2^l`, because at least one other puncture remains; this follows from the one sum relation on all peripheral generators of a punctured compact surface. The action via the seed permutes these generators by (18) and scales by the cyclotomic character as indicated. The augmentation of (19) is projection to the `U−u_w` coordinate: the lifts are all simple zeros. The subgroup `H′H^{2^l}` (closed commutators and powers) is normal in P, and the quotient by it has order `h·2^{l(1+2h)}`. Thus the bound in (17) puts `Γ_{D+1}P` in this subgroup. The projection from the finite-depth image of N to M is already well defined and Galois-equivariant. In particular the displacement gives an ordinary continuous 1-cocycle with values in M, whose augmentation is the prescribed class mod `2^l`.
+
+### 10.3. Inertia, orbits and the trace contradiction
+
+Locally at q the action on M and the cocycle together have 2-power image, so wild inertia and the prime-to-2 part of tame inertia are invisible. Let τ be a tame 2-generator, σ an arithmetic Frobenius, and write v for the cocycle. In the τ-coinvariants, `στσ^{-1}=τ^q` gives
+
+    σ v(τ) = q v(τ).
+
+Indeed the extra term on the left before taking coinvariants is `(1−τ^q)v(σ)` and the right side is a geometric sum on `v(τ)`. Inertia has cyclotomic character 1 and σ has character q. Consequently the coefficients of `v(τ)` after passing to coinvariants, one coefficient per inertia orbit in Ω, are constant on the permutation orbits of σ on those inertia orbits. Their sum is nonzero mod `2^l`, since it gives `v_q(z₀)` up to a unit. The permutation action has 2-power image. Hence some orbit has length dividing j. Equivalently, for some θ in Ω, `σ^j θ=τ^a θ` for some integer a. By (18) the two matrices at `τ^{−a}σ^j` must be conjugate mod `2^b`.
+
+But (16) gives good reduction at `u_S` and multiplicative reduction at `u_w`: the Legendre discriminant is `16U²(1−U)²` and `c₄=16(1−U+U²)` is a unit at the latter place. At the good fibre the trace is an integer of absolute value `≤2q^{j/2}`. At the multiplicative fibre, after at most an unramified quadratic twist the Tate module is an extension with diagonal characters `χ₂,1`; the trace is thus `±(q^j+1)`, even on the indicated product with inertia. The two integers differ and their absolute difference is less than `4q^j`. This contradicts the congruence, proving (17). ∎
+
+The reason local Kummer matching did not suffice is explicit here. At Q the proposed local tangent at s can mimic the seed's abelian characters after filling w, but its projection cannot mimic the fixed **section**: its Frobenius would have to act as if a good Legendre fibre were multiplicative.
