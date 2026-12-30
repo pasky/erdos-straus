@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At a prescribed prime a global floor J forces odd quadratic characters blocking **all** the factor lists in §1. Conversely one can prescribe an exact floor `J≥2` on arbitrarily long prefixes despite arbitrarily many consecutive whole links to J and simultaneous split activations. The strongest prefix assertion uses Dickson.
+Result: At a prescribed prime a global floor J forces odd quadratic characters blocking **all** the factor lists in §1. Separately, at constructed soluble primes, arbitrarily many whole links to `J≥2` and simultaneous split activations coexist with an exact S-prefix floor J, no §3 atom below J of period through T and no support-restricted X/Y/(2) hit below J in §2(c). Extending that floor to unrestricted X/Y/(2) prefixes and realizing all of §1's separators is conditional on Dickson.
 
-Label: PROVED §1 (elementary; nonemptiness via Dirichlet and quadratic reciprocity). PROVED §§2–6 relative to [z129 CHARGE](../z129/CHARGE.md) §3, Linnik, Dirichlet, PNT and Mertens in fixed progressions, quadratic reciprocity and the elementary divisor bound, apart from the §4 illustration (EVIDENCE); **only** the removal of the support conditions in §2(c) is CONDITIONAL on Dickson's prime tuples conjecture. The distortion proof adapts [z133 BYPASS](../z133/BYPASS.md) §§2–4 (details here, no growing alphabet or imported moment estimate). No effective onset, priority claim or external review.
+Label: PROVED §1 (elementary; nonemptiness via Dirichlet and quadratic reciprocity). PROVED §§2–6 relative to [z129 CHARGE](../z129/CHARGE.md) §3, Linnik, Dirichlet, PNT and Mertens in fixed progressions, quadratic reciprocity and the elementary divisor bound, apart from the §4 illustration (EVIDENCE); **only** the removal of the support conditions in §2(c) is CONDITIONAL on Dickson's prime tuples conjecture. Also used: CRT, Hensel, Cauchy–Schwarz and power mean, Rankin's trick, a Landreau-type divisor block bound (§5.1) and the elementary additive large sieve (§5.3), the latter two proved inline. The distortion proof adapts [z133 BYPASS](../z133/BYPASS.md) §§2–4 (details here, no growing alphabet or imported moment estimate). No effective onset, priority claim or external review.
 
-Scope: Global exclusions in §1 at one input. The obstruction in §2 chooses p **last**, at soluble primes. It supplies actual unrestricted minima at the selected direct levels and prescribed complementary minima, not a prime whose true global minimum exceeds one. It does not exclude using the size of p, later labels or different assignments of the large prime factors. ES open.
+Scope: Global exclusions in §1 at one input. The obstruction in §2 chooses p **last**, at soluble primes. The selected direct levels lie **above T**; their complementary S labels are inside the prefix. Whole links mean divisibility by the previous debt at the next independently planted minimum. At every constructed prime `H=1` by ★ (`p=4uBC−u−B` in positive integers, [FRONTIER §2.1](../../FRONTIER.md), §6 below). This does not exclude using the size of p, later labels or different assignments of the large prime factors. ES open.
 
-Review: none.
+Review: Independent hostile cross-lab Opus [ACCEPT-WITH-FIXES](../../data/z134/xreview/REVIEW_LOW_OPUS.md), `8e55867e5` on `1c2c6646e`. Hand checks of §1, §3, §4 (gap in Y at `e=2,v=0`, repaired below), §5's residual periods, §§5.2–5.3, §6 and scope; CHARGE §3 at its interface, (6) at careful-sketch level. Replayed §4 illustration, 59,920 atoms against 1,801,664 unit-square tests and 7,208 §1 identities; 1,887 successful span-to-lift checks. No reproof of CHARGE, line-level audit of (6), asymptotic numerical test, Linnik exponent or priority check; comparisons checked only for the FALL §1 period dictionary. Repairs and expanded proof of (6) not separately reviewed.
 
-Triage: METHOD-CX (deducing a cheaper lift in a bounded continuation of supplied minima).
+Triage: METHOD-CX (deducing a cheaper lift in a bounded continuation of supplied minima). Suggested FRONTIER §6, merge with BYPASS/FALL: At soluble primes, exact unpaid minima on arbitrarily long whole-link chains to J coexist with an S-prefix floor J and simultaneous split activations; the enlarged prefix floor is support-restricted unconditionally, unrestricted under Dickson.
 
 STATUS delta: none.
 
@@ -71,7 +71,7 @@ has credit `g_i`, debt `J_i`, and realizes the unrestricted minimum over **both 
 * in X or Y at `q≤T` if at least two of `G,a,b` are supported on primes `≤W`;
 * in (2) at `bc≤T` if M or its complement is supported there.
 
-Under **Dickson** we can drop both support conditions: the entire remaining factor of each relevant integer is prime, occurring once. Thus under that hypothesis the exact floor on the combined X,Y,S prefix through T, even adjoining all (2) with `bc≤T`, is J. The **direct** levels in (a) are outside this prefix, accounted for by their complementary S labels. Without Dickson the same exact floor holds in the specified restricted search, not necessarily on the entire prefix.
+Unconditionally the S floor through T is exactly J by (a),(b), and it remains J on adjoining these support-restricted tests. Under **Dickson** we can drop both support conditions: the entire remaining factor of each relevant integer is prime, occurring once. Only then do we assert the exact floor J on the combined unrestricted X,Y,S prefix through T with all (2) at `bc≤T`, and hence the coexistence of §1's character conditions by the same subset-product argument. The **direct** levels in (a) are outside this prefix, accounted for by their complementary S labels.
 
 **(d) Cheap lifts despite the exclusions.** With all prime signs negative above `B₀` through T, we can additionally require a fraction `≥log(1+σ)/16` of the primes `q≡3 mod 4` in `(Z,2Z]` to have lifts on **all three** X,Y,S with `J≤h≤Z` (possibly different h). The X,Y lifts use at most one factor outside the support in (c), so this holds without Dickson. In each such Y an actual prime `B₀<r≤B₀^{1+σ}`, `r≡3 mod 4` of negative sign occurs exactly once and is used in the lift. The assertion is simultaneous in q at the same p. It does not place the first activation at `3J`.
 
@@ -110,7 +110,7 @@ The progression is reduced by the choice of z (at odd primes dividing j the resi
 
 Suppose otherwise. In particular f occurs only once, `R≤4g^{1.02}`, `h<g^{.01}`. We give all cases since losing even one small period can leave no allowable continuation.
 
-* X rows with P in the expression: if `f|4U` then `q≤d` but `q≡R mod f`. If `f|q`, the expression modulo f is one of
+* X rows with P in the expression: if `f|4U` then `q≤d` but `q≡R mod f`, impossible since `q,R<f` and `q≡3`, `R≡0 mod 4`. If `f|q`, the expression modulo f is one of
 
       b−R a h²,    4G a² h²−R,    4G b²−R h²,    4G b²+R² h².
 
@@ -118,11 +118,13 @@ Suppose otherwise. In particular f occurs only once, `R≤4g^{1.02}`, `h<g^{.01}
 
 * X,Y rows with no P in the expression: `f|U` in exactly one factor, and the positive expression takes the form `C f^e+D`, with `e=1,2` and `1≤C,D≤4d² j²` by the table. Write it as `q t`. In X we have `q=R+f u` with `u≥1` since `q≡3 mod 4`. Hence `R t=D+f v`, `v≥1` since `D<R`. For `e=1` this gives `qt>f²/R`, impossible. For `e=2`, both u,v are `O(CR)` by `qt=C f²+D` and the lower bounds on q,t. Multiplication gives `f|Rv+D u`, again impossible by size.
 
-  In Y, `R q=1+f u`, `u≥1`; thus `t=RD+f v`, `v≥0` since `RD<f`. For `e=2` we get `f|RD u+v`, with `u,v=O(CR)` by `t≥RD`, `q≥f/R`, impossible. For `e=1` we have `t≤2CR<f`, hence `v=0`, `D u=C`. But `u≡1 mod 4g` by (3), so `1≤u≤C<4g` forces `u=1` and `R|f+1`, a contradiction.
+  In Y, `R q=1+f u`, `u≥1`; thus `t=RD+f v`, `v≥0` since `RD<f`. Also `u≡1 mod 4g` by (3). For `e=2` expand `(1+f u)(RD+f v)=R(C f²+D)`. If `v≥1` then `t≥f` and `q≥f/R`, giving `q≤(C f²+D)/f` and `t≤R(C f²+D)/f`, so `u,v=O(CR)`. Now `f|RD u+v` is impossible by size. If `v=0`, the identity instead gives `D u=C f`. Reducing modulo `4g` gives `4g|C+D`, impossible since `0<C+D≤8d² j²<4g`.
+
+  For `e=1` we have `t≤2CR<f`, hence `v=0`, `D u=C`. Thus `1≤u≤C<4g` forces `u=1` and `R|f+1`, a contradiction.
 
 * S: `4Gab=f d+1`, `f|a h²−R b`. If `a h²=R b`, then `z|a`. Otherwise `max(a,b)≥f/R`. If b is that large, `Ga≤Rd`, and `f|4G a² h²−R` forces equality to zero over the integers. Thus `z|Ga`. If a is that large, `Gb≤Rd`, and `f|4R G b²−h²` is impossible by size. Whenever `z|Gab`, (3) implies `d≡1 mod z`, so `d=1` since `z>√g`. But then `(Gab,j)=1`, and either equality above forces `j|h`, impossible. This case also proves the lower bound j at the single static label f, independently of other pins.
 
-* (2) in I: for `f|4bc` we would have `M≡R h² mod f` with `M≤d`; for `f|M` we would have `b≡R c mod f` with `bc≤d`. Neither is possible.
+* (2) in I: for `f|4bc` we would have `M≡R h² mod f` with `M≤d<R h²<f`; for `f|M` we would have `b≡R c mod f` with `b≤d<R c<f` since `bc≤d`. Neither is possible.
 
 * (2) in II: `M=f d=4Gbc−h²` for a positive integer G, `f|b−R c`. If `b=R c` then `z|b`. Otherwise `max(b,c)≥f/R`. When b is that large we have `Gc≤Rd`, and `f|4G R c²−h²` is impossible. When c is that large, `Gb≤Rd`, and `f|4G b²−R h²` forces `G b²=g j² h²`, hence `z|Gb`. Either surviving case gives `d≡h² mod z` and therefore `d=h²`. Put `E=(f+1)/(4g)`, so `Gbc=g h² E`, `(E,j)=1`. If `b=R c`, substitution gives `4G j² c²=h² E`. In the other equality case division gives `b/c=j²/E`; thus `j²|b` and `G b²=g j² h²` again gives `j|h` since `(g,j)=1`. Both are impossible.
 
@@ -150,27 +152,48 @@ Here Z temporarily denotes a truncation, not §2's band scale. Let `N_n` count t
 
     ∑_{P⁺(n)≤2V} (N_n τ(n))^r / n  ≪_{r,δ} J^r V^δ.                 (6)
 
-The uniformity in the number, sizes and order of pins is needed. First sum up to `Z≥2V` without the smoothness condition; we show the same estimate with `δ/2` and an extra factor `(log(2Z))^{O_r(1)}`. By the power-mean inequality we may fix h and Π, paying at most `O(J log(2Z))^r` in the overall estimate. In particular `τ(Π)≤O(log(2Z))`.
+**Truncation.** First sum through `Z≥2V` without the smoothness condition. We prove the bound `≪_{r,δ} J^r V^{δ/2} (log(2Z))^{O_r(1)}` with constants independent of the number, sizes and order of pins. For each n the counts add over `O(J log(2Z))` choices of h, Π and row by (5), with `τ(Π)≪log(2Z)`. By `(∑ x_i)^r≤l^{r−1}∑ x_i^r` for l nonnegative terms, it suffices to prove this bound without `J^r` for each fixed choice. Retain the restriction `m=nΠ≤n^K` even when discarding other tests. We repeatedly use `∑_{d≤Z} τ(d)^t/d≪_t (log(2Z))^{O_t(1)}` for fixed t, by the Euler product over primes through Z and Mertens.
 
-* The X rows with P in the expression cost a divisor power of m, including the at most `2^{ω(q)}` unit roots in the quadratic case. So does I in (2). Use `τ(m)≤τ(n)τ(Π)` and ordinary harmonic divisor moments (by the Euler product).
-* S and II in (2) cost divisor powers of `nΠ+1` and `nΠ+h²`, respectively. At `n≤V` use (5) and the elementary divisor bound for cost `V^{o(1)}`. On dyads `X<n≤2X`, `X≥V`, the polynomial is `O(X^{K+2})` wherever counted, and has at most one root modulo any integer since `(Π,h)=1`. Every fixed divisor moment then costs a power of `log(2X)` in the harmonic mean by the block argument below. An extra power of `τ(n)` is harmless by Cauchy–Schwarz.
-* For X,Y rows without P in the expression write `U=A B=nΠ/4`, using the corresponding two factors in the table. Allocate each prime of Π to one of A,B, in at most `τ(Π)` ways, leaving `A′B′=n/4`. For each such allocation the number of q's is at most the divisor count of the table expression **away from `2hΠ`**, since `(q,2Uh)=1`. The power of the sum over factorizations costs an extra fixed power of `τ(n)τ(Π)` by the power-mean inequality. At `n≤V` use (5) as before. Otherwise on dyads of `A′,B′` let X be the larger scale. The table polynomial is `O(X^{O(K+1)})` on the counted pairs by (5), `h≤J≤V<n` and `n≪X²`. In the larger variable it has at most two roots at each prime power away from `2hΠ`: either the linear coefficient is a unit, or the quadratic or linear leading coefficient is a unit whenever a root is possible (the constant term then being 1 or `h²` for rows 1,2). For row 0 both coefficients are units at the tested primes. Apply the same block bound at fixed smaller variable, then sum harmonically. The extra divisor weight is absorbed by Cauchy–Schwarz and `τ(n)≤3τ(A′)τ(B′)`; the number of dyads costs only log powers.
+**Block estimate.** Suppose a positive integer polynomial value `D(y)≪L^C` on the counted subset of a dyad `L≤y<2L`, and `D(y)≡0 mod s^e` has at most two roots for each power of an allowed prime s. Let `τ_*(D)` count divisors supported there. For `L≥2`, only boundedly many prime occurrences of D exceed L. Group the remaining allowed occurrences into consecutive maximal blocks of product `≤L`; adjacent blocks have joint product `>L`, so there are `O_C(1)` blocks. By submultiplicativity of τ and taking a block of largest divisor count (1 if none),
 
-For the block bound, a positive value `D≪X^C` has boundedly many prime factors above X. Group the remaining allowed prime occurrences into consecutive maximal blocks of product `≤X`; adjacent blocks have joint product `>X`, giving `O_C(1)` blocks. Thus each fixed power of the allowed divisor count is at most a constant times `∑_{d|D,d≤X} τ(d)^{O_C(r)}` using only allowed d (take the largest divisor count of a block; increase the exponent for higher moments). Count roots at `O(X/d)` integers per class, with at most `2^{ω(d)}` classes. This gives the claimed log powers after division by X. Bounded X is harmless.
+    τ_*(D)^t ≪_{C,t} ∑_{d|D, d≤L, allowed} τ(d)^{O_C(t)}.
 
-Finally use the truncated bound first with `log Z=(log(2V))³`. On remaining ranges `u<log n≤2u` with u doubling, Cauchy–Schwarz uses that bound at `2r` and the smooth harmonic tail `≪(log(2V))^C exp(−u/log(2V))` by Rankin with exponent `1/log(2V)` and Mertens. This proves (6).
+Each d costs at most `2^{ω(d)}` classes by CRT, hence `O(2^{ω(d)} L/d)` integers in the dyad. Summing and dividing by L gives a bound `(log(2L))^{O_{C,t}(1)}` up to a constant for the harmonic sum of `τ_*(D(y))^t` on the subset. Bounded L is harmless. Only the degree-independent size exponent and the root bound matter.
+
+**Rows with a divisor bound at m.** In X with P in the displayed expression, choosing q and the ordered factors of U at `4Uq=m` costs at most `τ(m)²`. Modulo `4U`, P is fixed, and modulo q the equation is either linear with unit coefficient or `P²≡−4Gb²/h²`. The latter has at most two roots per prime power by oddness and Hensel at unit roots. Thus at most `2^{ω(q)}` choices suffice. In (2) I there are at most `τ(m)²` choices of b,c,M and four residues each. These counts cost only log powers by `τ(m)≤τ(n)τ(Π)`.
+
+**Linear polynomials.** In S there are at most `τ(m+1)²` choices of G,a,b; P is fixed modulo m. In (2) II, `M=m` and `4bc|m+h²` give at most `τ(m+h²)²` choices of b,c with P fixed modulo m. For `n≤V` both arguments are `O(V^{K+2})`, giving `V^{o(1)}` even after fixed powers, the factor `τ(n)^r` and the harmonic sum. For `n>V`, on any dyad of scale L both `nΠ+1` and `nΠ+h²` are `O(L^{K+2})` on the counted n. Neither has a root at primes of Π since `h<J<f_i` for every pin; elsewhere the slope is a unit. Apply the block estimate at power `4r` and Cauchy–Schwarz against `τ(n)^r`. Summing the dyads gives only log powers.
+
+**Rows without P in the table expression.** Here `U=AB=nΠ/4`, where `(A,B)` denotes the ordered pair in the U column. Write `A=μ y,B=ν w`, `μν=Π`, `yw=n/4`. Every factorization is covered by allocating one occurrence of each pinned prime of Π to one factor containing it. There are at most `τ(Π)τ(n)` choices. For each, the number of q's is bounded by the divisor count `τ_*` of the displayed expression away from `2hΠ`, since `(q,2Uh)=1`; P is then fixed modulo m. For `n≤V` the expression is `O(V^{2K+2})` by (5), and the elementary divisor bound suffices as before. For `n>V`, the power-mean inequality and `τ(n)≤3τ(y)τ(w)` bound the contribution per allocation `μ,ν`, up to log powers in Z, by
+
+    ∑_{V<4yw≤Z, m≤n^K} (τ(y)τ(w))^{2r} τ_*(D(y,w))^r /(yw).
+
+On dyads of y,w take L the larger scale. Then `n≪L²` and `h≤V<n`, so `D≪L^{4K+4}` where counted. The allowed prime powers are odd and coprime to `hμν`. The possibilities are:
+
+* X:II or Y row 0: `D=ν w+μ y h²`, unit slope in either variable.
+* X:I or Y row 1: `D=1+4μν² y w² h²`.
+* Y row 2: `D=h²+4μν² y w²`.
+
+In the last two rows the constant is a unit. Varying y, if w is a nonunit there is no root, otherwise the slope is a unit. Varying w, if y is a nonunit there is no root, otherwise every root is a unit and simple, giving at most two by Hensel. Apply the block estimate at power `2r` in the larger variable at each fixed smaller variable, then sum the latter harmonically. Cauchy–Schwarz against `(τ(y)τ(w))^{2r}` in the pair measure costs only log powers by the ordinary divisor moments. There are `O(log²(2Z))` dyad pairs. This finishes the truncation.
+
+**Smooth tail.** First take `log Z=(log(2V))³`. For `u<log n≤2u` with u doubling from `log Z`, Rankin's trick at `θ=1/log(2V)` gives
+
+    ∑_{n>exp u, P⁺(n)≤2V} 1/n ≤ exp(−θu) ∏_{s≤2V prime} (1−s^{θ−1})^{−1}
+        ≪ exp(−θu) (log(2V))^C
+
+by Mertens since `s^θ≤exp(1)` and θ is small. By Cauchy–Schwarz this range costs at most the square root of that bound times the square root of the truncation at `2r,Z=exp(2u)`. The factor `exp(−θu/2)` absorbs every resulting power of u and the sum over ranges. Absorbing the initial log powers in `V^{δ/2}` proves (6).
 
 ### 5.2. Distortion
 
-Here are details of the [BYPASS §4](../z133/BYPASS.md) device on the residual coordinates. Choose an integer `a>4(1+σ)/σ`. For ordered a-tuples of atoms having the same **largest residual prime** `q>B₀`, write `n_i=q^{e_i} u_i`, `d=[u₁,…,u_a]` (lcm). Require compatible prescriptions on d but not at q. Put weight
+Here are details of the [BYPASS §4](../z133/BYPASS.md) device on the residual coordinates. Choose an integer `t>4(1+σ)/σ`. For ordered t-tuples of atoms having the same **largest residual prime** `q>B₀`, write `n_i=q^{e_i} u_i`, `d=[u₁,…,u_t]` (lcm). Require compatible prescriptions on d but not at q. Put weight
 
-    ∏_{i=1}^a 8/φ(q^{e_i}) · ∏_{s^v∥d} 8/φ(s^v).
+    ∏_{i=1}^t 8/φ(q^{e_i}) · ∏_{s^v∥d} 8/φ(s^v).
 
 The total at `V<q≤2V` is at most
 
-    ≪_a V^{−(a−1)}(log(2V))^{O_a(1)} ∑_{P⁺(n)≤2V} N_n^a τ(n)^{O_a(1)}/n.
+    ≪_t V^{−(t−1)}(log(2V))^{O_t(1)} ∑_{P⁺(n)≤2V} N_n^t τ(n)^{O_t(1)}/n.
 
-Indeed use arithmetic-geometric mean on the multiplicities and fix the first residual period, hence q. Each other q-exponent sums at cost `O(1/q)`. At a prime `s<q` already present to exponent v the lcm sum is `≪_a (1+v)^{a−1}/φ(s^v)` by summing the other exponents through v then geometrically; at an absent prime it is `1+O_a(1/s)`. Use Mertens. By Cauchy–Schwarz, (6) at `2a` and harmonic divisor moments on smooth numbers by Euler products, the sum on the right is `≪_a J^a V^{1/4}`. Thus the dyadic total is less than one for sufficiently large `C_ε` since `B₀≥J^{1+σ}`.
+Indeed use arithmetic-geometric mean on the multiplicities and fix the first residual period, hence q. Each other q-exponent sums at cost `O(1/q)`. At a prime `s<q` already present to exponent v the lcm sum is `≪_t (1+v)^{t−1}/φ(s^v)` by summing the other exponents through v then geometrically; at an absent prime it is `1+O_t(1/s)`. Use Mertens. By Cauchy–Schwarz, (6) at `2t` and harmonic divisor moments on smooth numbers by Euler products, the sum on the right is `≪_t J^t V^{1/4}`. Thus the dyadic total is less than one for sufficiently large `C_ε` since `B₀≥J^{1+σ}`.
 
 Reveal independent Haar square units through `B₀`, conditioning on `1 mod 840`. Their mass on a local cylinder modulo `s^v` is at most `8/φ(s^v)` (including 7). Delete tuples contradicted so far and remove revealed local factors at primes of d in surviving terms. Expected weight does not increase. Pin-free tests ending here fail by square safety. A residual period smooth through `B₀` can still be arbitrarily large, so **for tests involving a pin we must control the first moment separately**.
 
@@ -180,19 +203,19 @@ Indeed choose `g₁` and all later g's still larger if needed. The expected numb
 
 as `g₁→∞` at fixed J, `B₀`, uniformly in the list. This follows by Cauchy–Schwarz with (6) at fixed `V=B₀`, the other factor being a convergent smooth Euler product tail with divisor weights. The pins are above `B₀`, so these residual conditions use only ordinary coordinates. Take the initial expected potential plus this count strictly below one, giving a starting history with no such hits and potential at most one. For pin-free tests ending here square safety suffices.
 
-At each next prime q, let w sum `1/φ(q^e)` for atoms ending there with all earlier tests true. Their part of the current potential is exactly `(8w)^a`; hence the union of forbidden cylinders has mass `≤1/8`. For tuples ending later that involve q, the expected surviving weight after the reveal is at most one eighth of their current weight. Discard values increasing this part (mass `≤1/8`); tuples not involving q do not change. At least `3/4` of the coordinate remains, allowing any requested sign at unpinned primes. At pins this argument uses the Haar measure of the **remaining lifts**, not that of the prescribed digit. This continues forever. One can at each choice avoid the countable null set of exact local equalities `Pc+b=0` for positive b,c, also almost surely at the start. All sums use nonnegative measurable terms. The resulting profile avoids every test while keeping (3).
+At each next prime q, let w sum `1/φ(q^e)` for atoms ending there with all earlier tests true. Their part of the current potential is exactly `(8w)^t`; hence the union of forbidden cylinders has mass `≤1/8`. For tuples ending later that involve q, the expected surviving weight after the reveal is at most one eighth of their current weight. Discard values increasing this part (mass `≤1/8`); tuples not involving q do not change. At least `3/4` of the coordinate remains, allowing any requested sign at unpinned primes. At pins this argument uses the Haar measure of the **remaining lifts**, not that of the prescribed digit. This continues forever. One can at each choice avoid the countable null set of exact local equalities `Pc+b=0` for positive b,c, also almost surely at the start. All sums use nonnegative measurable terms. The resulting profile avoids every test while keeping (3).
 
 ### 5.3. Simultaneous activation in the short band
 
-Use the all-negative option of (b), and set `B=B₀`, `D=B^{1+σ}`, `Z=B^{1+2σ}` as in §2. Let Q be the primes `q≡3 mod 4` in `(Z,2Z]`. As each prime `r≡3 mod 4` in `(B,D]` is reached in §5.2, the acceptable choices **with negative sign** have measure at least `1/4` (no such r is a pin). Also exclude `r²|Pq+1` for any q in Q; this costs at most `|Q|/φ(r²)=o(1)` uniformly. Thus the set of available residues `−1/P mod r` has size at least `(r−1)/5`. Choose one covering the largest number of *still uncovered* q in that class, and an acceptable lift. All the §5.2 conditions persist. Later primes need no change of rule.
+Use the all-negative option of (b), and set `D₀=B₀^{1+σ}`, `Z=B₀^{1+2σ}` as in §2. Let Q be the primes `q≡3 mod 4` in `(Z,2Z]`. As each prime `r≡3 mod 4` in `(B₀,D₀]` is reached in §5.2, the acceptable choices **with negative sign** have measure at least `1/4` (no such r is a pin). Also exclude `r²|Pq+1` for any q in Q; this costs at most `|Q|/φ(r²)=o(1)` uniformly. Thus the set of available residues `−1/P mod r` has size at least `(r−1)/5`. Choose one covering the largest number of *still uncovered* q in that class, and an acceptable lift. All the §5.2 conditions persist. Later primes need no change of rule.
 
 Let S be the **final** uncovered subset of Q; suppose `|S|≥|Q|/2`, else we are done. Even though S and all available sets depend on the choices, the following bound is uniform. Call r bad if every available class has fewer than `|S|/(2r)` elements of S. By additive orthogonality the sum
 
     ∑_{j=1}^{r−1} |∑_{q∈S} exp(2πi j q/r)|²
 
-is r times the sum over all classes of the squared deviations from `|S|/r`, hence `≥|S|²/40` for bad r. Summing over `H<r≤2H` costs `O((Z+H²)|S|)` by the elementary additive large sieve: the frequencies are `≥1/(4H²)` apart on the circle, so bound the value of the squared modulus of the trigonometric sum at each by its average on a disjoint interval of that length plus the integral of the absolute derivative of the squared modulus there. Parseval and Cauchy–Schwarz bound the total derivative cost by `O(Z |S|)`. Thus the bad primes' reciprocal sum is `O((D+Z/B)/|S|)=o(1)` by dyadic summation and PNT in the fixed class.
+is r times the sum over all classes of the squared deviations from `|S|/r`, hence `≥|S|²/40` for bad r. Summing over `L<r≤2L` costs `O((Z+L²)|S|)` by the elementary additive large sieve: the frequencies are `≥1/(4L²)` apart on the circle, so bound the value of the squared modulus of the trigonometric sum at each by its average on a disjoint interval of that length plus the integral of the absolute derivative of the squared modulus there. Parseval and Cauchy–Schwarz bound the total derivative cost by `O(Z |S|)`. Thus the bad primes' reciprocal sum is `O((D₀+Z/B₀)/|S|)=o(1)` by dyadic summation and PNT in the fixed class.
 
-At every other r, some available class contains at least `|S|/(2r)` elements **even of S**, so the greedy choice covered at least that many then. These newly covered sets are disjoint. Since the total reciprocal sum of the r's is `½ log(1+σ)+o(1)` by fixed-progression Mertens, the fraction covered is at least `⅛ log(1+σ)+o(1)`. This suffices.
+At every other r, some available class contains at least `|S|/(2r)` elements **even of S**, so the greedy choice covered at least that many then. These newly covered sets are disjoint. Since the total reciprocal sum of the r's is `½ log(1+σ)+o(1)` by fixed-progression Mertens, the fraction covered is at least `⅛ log(1+σ)+o(1)`, hence at least `log(1+σ)/16` for sufficiently large `B₀`.
 
 For every covered q, the chosen r satisfies `r∥pq+1` on matching the digits, and `(−r/q)=(q/r)=(−p/r)=1`. In Y at q take `a=1,b=r` and a least absolute root of `−r`. In X take `G=a=1,b=X,α=1` and a least absolute root of `−p/4`; in S use `a=b=1` and a least absolute root of `−p`. These exist since q has negative sign. Each cost is below Z, and each is at least J by (b),(c) as proved next. Even gcd reduction on X cannot bypass (c): it can move only factors of the cost, all below W. This proves (d) on returning to actual primes.
 
@@ -202,7 +225,7 @@ Fix T now. Use all the affine forms `cP+b` for coprime positive `bc≤T` (in par
 
 If two X or Y factors are supported through W their product U divides the corresponding D, and the appropriate elimination row in §3 has period dividing `4Dq`, impossible. In (2) a supported M gives period dividing `4bcD`. If instead `a=F/M` is supported through W, II gives `k=4Gab−p`, `kc=b+a h²` and X row 0 of period `4ab`. In I we have `p(c+a h²)=b(4Gac−1)` with `p∤b`, hence `n=(4Gac−1)/p≡3 mod 4`, `nb=c+a h²`, giving Y row 0 of period `4ac`. Both periods divide `4bcD`. In these rows the required unit conditions hold by `p∤abc`, `4Gab=p+k` or `4Gac=pn+1`, and `(h,bc)=1`. Thus in each case a true test at p would also be true at the profile.
 
-For an independent payment choose an integer `u>T`, then a prime `r>W+uT+T` with `r≡−1 mod 4u`. Impose `p≡−u mod r`. Dirichlet supplies infinitely many p; then `B=(p+u)/r`, `C=(r+1)/(4u)` give `p=4uBC−u−B`. This congruence affects none of the forms at primes through W and none vanishes modulo r.
+For an independent payment choose an integer `u>T`, then a prime `r>W+uT+T` with `r≡−1 mod 4u`. Impose `p≡−u mod r`. Dirichlet supplies infinitely many p; then `B=(p+u)/r`, `C=(r+1)/(4u)` give ★, `p=4uBC−u−B` ([FRONTIER §2.1](../../FRONTIER.md)). This is X:II with `G=C,a=u,b=B,c=1,h=1` at `k=u+B>T`, a p-unit for large p. Thus `H=1`: the hypothesis `H≥J≥2` of §1 never holds at these primes. This congruence affects none of the forms at primes through W and none vanishes modulo r.
 
 Under Dickson require p and all the stripped forms `(cp+b)/D` prime in this progression. These affine forms have positive slopes and distinct roots by coprimality. They are units at primes through W and at r. Every other prime exceeds the number of forms, divides none of the slopes and cannot obstruct. Thus Dickson supplies arbitrarily large p; the one prime outside each D can occur in only one factor of any factorization. This proves the last assertion of (c).
 
