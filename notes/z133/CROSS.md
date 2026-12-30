@@ -4,9 +4,11 @@
 
 Result: At the HUB arrivals a Type I payment covering the preceding debt can keep at most `p^(.86+o(1))` of the old uncredited `v=p^(.95+o(1))` as a common divisor with its **entire new direct denominator**, or `p^(2/3+o(1))` with its new uncredited factor. A strict debt drop instead of payment still costs a power in each bound.
 
-Label: PROVED elementary (§§1–2, application uses only the displayed parameter ranges in [HUB](../z132/HUB.md) §§1,5, not a population lower bound).
+Result: Both exponents are sharp at the numerical scales of §§1–2, on **different** input families of genuine unrestricted old minima. This does not claim sharpness on the actual HUB support. The exact inverse test (§3) has one small unconditional example; the prime families (§4) are conditional.
 
-Scope: At each prescribed prime `p≡1 (4)`, both types use the direct-level convention below. The switch can release old credit and replace every denominator. No bound on a switch with small overlap and no ES conclusion. No claim about the other, possibly nondirect, denominator of a Type I payment unless explicitly indicated.
+Label: PROVED elementary (§§1–3, application uses only the displayed parameter ranges in [HUB](../z132/HUB.md) §§1,5, not a population lower bound; §3 lock relative to [CHARGE](../z129/CHARGE.md) §3). §4 CONDITIONAL on Schinzel H, relative also to Hilbert irreducibility over the rationals, Hensel, CRT and §3.
+
+Scope: At each prescribed prime `p≡1 (4)`, both types use the direct-level convention below. The switch can release old credit and replace every denominator. No bound on a switch with small overlap, no universal ES conclusion. No claim about the other, possibly nondirect, denominator of a Type I payment unless explicitly indicated. §4 engineers p from a payment, not a way of forcing the payment at a prescribed input.
 
 Review: none
 
@@ -16,7 +18,7 @@ STATUS delta: none
 
 |Screen|Where|
 |---|---|
-|F1 odd squares|No launch split prime `3 mod 4` for `−p` at an odd unit square. No positivity via the elementary bounds.|
+|F1 odd squares|No launch split prime `3 mod 4` for `−p` at an odd unit square. In §4(a) `p≡−1 mod 839`, and in §4(b) `p≡−1/839 mod 11` is nonsquare. No positivity via the elementary bounds.|
 |F2 numerator eight|The numerator 4 occurs in the levels, labels and split; no analogous payment for `8/131,8/241` is asserted.|
 |F3 composites|Primality is used for the unit and type tests; no prediction for 4545.|
 |F4 restricted|Neither ★ nor the López or single-field lines are inferred, including at 409,2521,3361.|
@@ -69,3 +71,74 @@ In particular the coefficient on the left cannot vanish. Put `U=2h S p² z²/A²
 because `U≥S`. This proves (3). ∎
 
 **Application.** Either the second or the third displayed lift of [HUB](../z132/HUB.md) §§1,5 has `h=1`, `G=p^o(1)`, `d,y=p^(.05+o(1))`, `v=p^(.95+o(1))`, `S=p^(.15+o(1))`; this follows from `n=4Gd−1` and (1). In particular all side conditions above hold eventually. At every such input (3) gives the §0 payment bounds, and `A≤p^(.90+o(1)), B≤p^(.70+o(1))` even for `z≤y`. This is uniform in the post-arrival choices of (2) and does not infer a scarce success merely by comparing populations. A proposed switch using the same uncredited factor v as b cannot do it; letting b change but carrying v into the **credited** part is not enough either. Even carrying the old second denominator `pGdh` into a Type I payment is impossible when `n<p`, since it would require `p|n` by (2). Nothing here limits routes with small A.
+
+## 3. Inverting the bound
+
+The estimates do not simply reflect a ban on sharing. Here is a sufficient backward test giving `r=1` in §2. Choose `y>1` and `T≥0`, put
+
+    G=h=1,   d=y,   n=4y−1,   S=y³,   I=y(1+nT),   V=(4I−1)/n=1+4yT.
+
+Choose `F,L,R` with `L≡3 mod 4`, `R|S L−1`, and require the following entries to be positive integers:
+
+    Z=(S L−1)/R,    i=I R/F,     B=(4 I² R−F Z)/(F L),
+    A=B R,          v=V A,       p=(4I−1)A−S.                         (5)
+
+Suppose p prime `1 mod 4`, `v` coprime to y, `k=v+S` and `q=A+S` both below p. Then the input (1) at `x=y v` has credit and debt both y. Its third denominator `pv/y²` is nonintegral (`p>y`), using the identity `4/p=1/(yv)+1/(py)+y²/(pv)`. This is an unrestricted minimum if
+
+    1+16x² y²/k²+4 y⁴ < k,       64 x² y¹²/k²+4 y¹⁰ < k,           (6)
+
+by CHARGE §3 with initial coefficient 1, root `y²` and gcd y. The Type I payment uses `X=I A=F i B`, `b=B`, `j=B L−i`, credit `I R` divisible by y. Indeed `p=n v−S`, and
+
+    q L=(A+S)L=4F i²+1,             q j=p i+B>0.
+
+Thus (2) applies with `z=1`. The exact overlaps are `A,B` since `(I,V)=1`. No factorization beyond the chosen factors is needed. This changes the input slot x, not only its orientation, if `T>0` (`V=1+4yT>1+nT`).
+
+**Example (integer check).** Use `y=3,T=8,F=611,L=285767,R=7715708`. Then `I=267`, `Z=1`, `B=12601`, `A=97225636508`, `p=103739754154009≡169 mod 840`, `k=9430886741303`, `q=97225636535`. Trial division by every integer from 2 through `10185271=⌊√p⌋` gives no divisor. Substitution verifies (6) and gives `i=3371676`, `j=3597578291`, paid denominators
+
+    25959244947636, 27698514351428401, 768851583516817102617197454856284.
+
+This does not show anything about asymptotic exponents or representative frequency.
+
+## 4. Conditional sharpness
+
+**Claim.** Subject to the inputs in §0, each of the following occurs at infinitely many `p≡1 mod 840`, at unrestricted old minimum `y=p^(.05+o(1))` as in §3:
+
+* (a) `A=p^(.86+o(1))`;
+* (b) `B=p^(2/3+o(1))`.
+
+Both have `v=p^(.95+o(1))`, `d=y`, `G=h=1`, hence the same exponents of all the sizes in §2. In (b) the final primary L is **fixed**. The equality `d=y` is special, not hypothesized in §2.
+
+**Formulas.** Use two specializations of (5). Polynomial degrees below are in a single unbounded variable t; y,T have positive leading coefficients.
+
+(a) Fix the prime `F=839`. Choose y,T of degrees 5 and 4 respectively, making I of degree 14. Take
+
+    L=4I²+F,      R=S L−1,     Z=1,       B=(4 S I²−1)/F.
+
+The B formula equals (5) since `4 I² R−F=(4S I²−1)L`. Thus R,B both have degree 43, A degree 86, p degree 100.
+
+(b) Fix the prime `L=839`, take `F=11`, and choose y,T of degrees 3 and 14. Then I has degree 20. Use
+
+    R=1,      i=I/F,     B=(4F i²+1)/L−S.
+
+This gives B and A of degree 40, p degree 60. In both cases the degrees imply the proposed exponents. The leading coefficients are positive for large positive t, `k,q<p`, and (6) holds since `x/k≤y`, the two left sides are `O(y¹⁴)` and `k≍y¹⁹`.
+
+**Irreducibility before specialization.** With I an independent indeterminate, the respective expressions for p are
+
+    (4I−1)(4S I²−1)(S(4I²+F)−1)/F − S,
+    (4I−1)(4I²/F+1)/L − 4I S.
+
+Both are primitive in S over `ℚ[I]`: in (a) the constant is `(4I−1)/F` and the linear coefficient does not vanish at `I=1/4`; in (b) the constant is nonzero at `I=0`. For (a) the quadratic in S has discriminant, after multiplying the polynomial by F,
+
+    [(4I−1)(8 I²+F)+F]²−16 I²(4 I²+F)(4I−1)²
+      = F²(4I)² + 16F I²(4I−1).
+
+This is not a square in `ℚ(I)` (a simple linear factor). Its root has norm `1/[4 I²(4I²+F)]`, not a cube by the valuation at I. Thus the root cannot be a cube in the quadratic extension. Adjoining a cube root therefore has degree three over that extension, proving irreducibility upon `S=y³` in (a). In (b) the unique root has a simple pole at I, and the same cubic test applies. Thus both are irreducible in `ℚ[I,y]`.
+
+Substitute `I=y(1+(4y−1)T)`: this is an invertible linear change over `ℚ(y)`, and possible new content can occur only at `y=0,1/4` by invertibility after localization. Neither gives zero identically: at the first I is zero and p nonzero; at the second I equals `1/4` and `p=−S≠0`. Thus we have irreducibility in `ℚ[y,T]`.
+
+**Specialization and congruences.** For the degrees e,f prescribed in each case put `y=(M t)^e+c`, `T=(M t)^f+c′` with `M=(839·∏_{ℓ≤100, ℓ prime} ℓ)³`. These translations are an automorphism after adjoining t, so the resulting polynomial is irreducible over `ℚ(c,c′)` as a polynomial of positive degree in t. By Hilbert irreducibility fix integral c,c′ in the following progressions preserving irreducibility (use the affine changes in c,c′ parametrizing the progressions before specialization). Take c zero modulo the cubes of all primes through 100. In particular `840|y`.
+
+* In (a) put `y≡1 mod F` and choose T so `I≡1/2 mod F`; `n≡3 mod F` is a unit. Then R and `4S I²−1` are both zero modulo F, so B,i are integral polynomials. Here `p≡−1 mod F`. Since `(y,F)=1` and `A≡1/F mod y`, `(v,y)=1` and `p≡−1/F mod y`, giving the hard class and no fixed divisor through 100.
+* In (b) `11|y`, so i is an integral polynomial. At L take `y≡1 mod L²` and prescribe i modulo `L²` as a lift of 177 with `4F i²+1≡0 mod L²`. Indeed `44·177²+1≡0 mod 839`, the derivative is a unit, and T is free to prescribe i. Thus B is integral and `p≡−4I S≠0 mod L`. Since `y|F i²`, `A≡1/L mod y` (here `(y,L)=1`), giving `(v,y)=1` and `p≡−1/L mod y`, again as required.
+
+All divisibilities of polynomials here hold coefficientwise because the prescribed moduli divide M. Any other prime exceeds the degree of p and does not divide the leading coefficient (by the formulas, only primes dividing `2 M` can enter the leading coefficients). Hence no fixed prime divisor. Schinzel H supplies infinitely many positive t with p prime. This proves the claim. ∎
