@@ -2,7 +2,9 @@
 
 # Paper draft status
 
-**Literature update (z132, 2026-12-29):** `es-mn-short-note.tex` §9 remains **CONDITIONAL** on (SEL_m). Before revising, check the `constantterm/gln` classical Selberg input against `notes/z132/GLN.md` §§1–2 and `EXCEPTIONAL_MN4.md` §§2,4–5. It is the varying-numerator lower side that would improve. Refresh the older (EFF) discussion at `paper/es-mn-short-note.tex:1866` on revision: the fixed-4 Type I mean already has another proof route (STATUS §1A). TeX/PDF unchanged.
+**z133 revision (2026-12-30; TeX only, both tracked PDFs predate this revision).** `paper/es-mn-short-note.tex` §§8–9 and `paper/es-typei-heegner-note.tex` §§5,9,11. Write `L=log N`, fix m throughout the sum over primes in `(N/2,N]`. The **matching lower side** is PROVED relative to the internal, unrefereed Heegner (EFF) chain (Appendix A, (B1)–(B5), TTL3), Drappeau Prop. 4.7 and the spectral and arithmetic inputs of [UNIFORM](../notes/z133/UNIFORM.md) §0, including MN4 §§1–3, MN3 and the corrected MN2 counts. Its (4) gives `Σ f_{I,m}(p) ≪ NL²/m` for `4≤m≤L⁵`, `N≥N₀`; (6) gives `ρ_rep ≪ L³/m` for `4≤m≤L⁵` and `≪m^(−.35)` without spectral input for `m>L⁵` (`N≥16`). With Theorem U (internal 3/4 note, BV, BT, PNT, Shiu; **ineffective**) this gives sharp order `log N ≍ m^(1/3)`, not a threshold constant, profile or pointwise result. The density paper gives a sketch; the proof still needs expert scrutiny.
+
+**Separate alternative:** MN4’s proof remains CONDITIONAL on (SEL_m). [SEL](../notes/z133/SEL.md) §§1–2 gives a conditional paper projection from the pinned `constantterm/gln` (Sutherland’s 2026-12-30 15:40 UTC report: six checks passed, two no verdict; unrefereed, not adopted, no local Lean replay). Its §§3–4 justify residual and continuous-spectrum conventions from scalar theory independently of GLN. Neither GLN nor (SEL_m) is needed for (EFF). The source notes’ §0s record four UNIFORM and three SEL internal Opus reviews with scopes; these do not cover the revised papers. Historical entries below describe the drafts at the time, not the current TeX.
 
 **Literature update (z119, 2026-12-27):** The last problem before the appendix of the October `es-exponential-families.tex` draft asks for a finite certificate for all `1+2^a·3^b`. Cite [Kaiser0733's external solution](https://github.com/Kaiser0733/erdos-straus-lab/blob/fd663c68b61a4dffd8a6079f617fb9e27701afcb/research/pierpont.md) on revision; see `notes/z119/SWEEP.md` §1 (finite arithmetic CERTIFIED by a separate local checker; proof reading only, unrefereed). The historical TeX/PDF have not been revised.
 
@@ -25,7 +27,7 @@ encodings: rigidity, Cor 6.10, Thm 6.11 (rel. counting input, cited statements c
 test under (U), invalid genus criterion (19/40), Thm 6.14 with exact scope (item 3 CONDITIONAL; T8 blind spot closed
 only for continuous fibres). Old §§6–7 are now §§7–8. Abstract/intro/hatches/summary updated. **ES is not proved.**
 
-**External comparison (z125, Assessment):** [Math Notes 1729, v2.3.1-rc.4](https://github.com/math-notes-1729/mean-counts/blob/f99b0c6cbc8dad12c48e27f0271f0871e71e915b/averages.tex) Thm 1.1 claims the Type I upper bound even for a varying numerator via a different symmetric-matrix argument. Unrefereed; no proof audit or priority claim. See `notes/z125/NEWS.md` §1.
+**External comparisons (z125, z133; Assessment):** [Math Notes 1729, v2.3.1-rc.4](https://github.com/math-notes-1729/mean-counts/blob/f99b0c6cbc8dad12c48e27f0271f0871e71e915b/averages.tex) Thm 1.1 claims a Type I prime bound even with a maximum over numerators, but without `1/m`; Thm 1.2 with such a factor concerns integers for fixed m (`notes/z125/NEWS.md` §1, `notes/z133/UNIFORM.md` §6). Akaka’s earlier strict Type II claim would imply Theorem U’s density conclusion (`Z58_LIT.md` §2.2). For initial-segment 3/4 claims, including uniform `m^(−1/4)`, see Kandukoori–Ramesh–Kumar and Trybushnyi (`notes/z81/LIT.md` §§0.3–0.4, `notes/z99/LIT_UPDATE.md` §2). No external proof audit or priority claim.
 
 **Update (O122): `es-typei-heegner-note.tex` / `.pdf` v3** (38 pp) — new title "The Elsholtz–Tao Type I sum is
 O(N log²N)". Main Theorem 1: `Σ_{p≤N} f_I(p) ≪ N log²N` (≍ with ET's lower bound), **PROVED relative to** the cited
@@ -34,11 +36,10 @@ inputs and the classical black boxes (B1)–(B5) (trace formulae; Weil; twisted 
 the (SEL) route is an alternative proof. New Appendix A "Effective versions of DI Thm 7 and Drappeau Lemma 4.10"
 (source EXCEPTIONAL_TYPEI_LOGLOG3, (D)32b): `C_ε ≤ exp(exp(A₀/ε))`, effective induction incl. nebentypus small-C
 branch, pointers to `scripts/ttl3_*.md`, list of minor corrections to DI/Drappeau. Internally reviewed only; needs
-expert scrutiny; the restructured paper awaits a referee pass (`reviews/agent-reports/AGENT_REPORT_O122.md`).
+expert scrutiny. Internal referee pass R122: `reviews/es-typei-heegner-note-referee-r3.md` (scope and repairs there).
 
-**Update (O120): `es-mn-short-note.tex` / `.pdf`** (29 pp) — new §9 "Under Selberg's eigenvalue conjecture"
-(EXCEPTIONAL_MN4, review R117): sharp-order transition CONDITIONAL on SEL_m (PROVED for m > L⁵); m-uniform
-unconditional transfer stated as open. See `reviews/agent-reports/AGENT_REPORT_O120.md`. (This README was
+**Historical draft (O120): `es-mn-short-note.tex` / `.pdf`** (29 pp) — §9 "Under Selberg's eigenvalue conjecture"
+(EXCEPTIONAL_MN4, review R117): the lower side then used (SEL_m) only for `m≤L⁵`. The transfer then left open is now in UNIFORM above. Internal referee pass R120: `reviews/es-mn-short-note-referee-r3.md`. (This README was
 accidentally emptied by the O120 commit cd68eb7 and restored from its parent in O122.)
 
 **Update (O118): `es-typei-heegner-note.tex` / `.pdf` v2** — new title "The Elsholtz–Tao Type I sum: an
@@ -51,8 +52,7 @@ Lemma 4.10; an Assessment suggests it holds). New §9 writes up EXCEPTIONAL_TYPE
 partial summation, shifted-line lemma, d-averaged exceptional variance (n-dependent weight), averaged per-d count,
 cases (ii)–(iv), strip/ε bookkeeping, quantified form (iii), effectivity Assessment, MN4 remark. §10 (old
 "What is unconditional") now explains why single-level estimates fail; open problems: (EFF), quantified rate.
-TTL (b3) erratum (R117) noted in the assembly. The §9 write-up itself awaits a referee pass
-(`reviews/agent-reports/AGENT_REPORT_O118.md`).
+TTL (b3) erratum (R117) noted in the assembly. Internal referee pass R118: `reviews/es-typei-heegner-note-referee-r2.md`.
 
 **New (2026-10-09): `es-typei-heegner-note.tex` / `.pdf`** (task O114, 25 pages incl. TOC/bibliography) — "The
 Elsholtz–Tao Type I sum under Selberg's eigenvalue conjecture". Writes up EXCEPTIONAL_TYPEI_LOGLOG ((D)32;
@@ -65,7 +65,7 @@ locators unverified. Sections: reduction to R_bad (MN3 Lemmas 3.1–3.2, Prop 3.
 reformulation, uniform separation (cosh dist ≥ 3/2), Sobolev duality, spectral large sieve variance, per-d
 counts, per-a Weil count, assembly (degenerate-saving lemma), unconditional discussion (strip ≈ 7/32 next to
 d = a from Kim–Sarnak: **no** unconditional improvement from this argument), open problems.
-**Needs a referee pass** (`reviews/agent-reports/AGENT_REPORT_O114.md`).
+Internal referee pass R114: `reviews/es-typei-heegner-note-referee.md`.
 
 **New (2026-10-08): `es-mn-short-note.tex` / `.pdf`** (task O97, 18 pages, 10pt) — "The exponent 3/4
 for the exceptional set of m/n, in short intervals and progressions". Consolidates EXCEPTIONAL_SHORT
@@ -86,7 +86,7 @@ PROVED rel. ET Thm 7.1 + structure of ET's proof of Prop 1.4, BT, Shiu; effectiv
 with Pólya–Vinogradov as a proof sketch with exact pointers), gap `(m log m/φ(m))^{1/3}` (was
 `(log m)²(m/φ(m))^{1/3}`), PW/Elsholtz comparison, numerics (EVIDENCE: L_{1/2} = 1.95 m^{1/3} for even m),
 Conjecture C2. Abstract, intro, status, literature, open problems updated. Cor D kept (integer route).
-**Needs a referee pass on the new §8** (`reviews/agent-reports/AGENT_REPORT_O104.md`).
+Internal referee pass on §8: `reviews/es-mn-short-note-referee-r2.md`; O113 refined Theorem L to L′ (R120).
 
 **New (2026-10-06, updated 2026-10-09): `es-coverings-note.tex` / `.pdf`** (task O86; 29 pages after the O91/O96/O106 additions) — "Finite congruence
 coverings for the Erdős–Straus equation and sterile profinite points". Consolidates the reviewed

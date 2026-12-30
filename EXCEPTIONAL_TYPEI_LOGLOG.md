@@ -6,6 +6,8 @@ DI = Deshouillers–Iwaniec, Invent. Math. 70 (1982) 219–288. `L = log N`.
 
 ## 0. Summary
 
+> **Erratum (z133):** The limitation below concerns this single-level proof only. For the later fixed-4 result via the averaged exceptional spectrum and (EFF), see `paper/es-typei-heegner-note.tex` (HN) §9 and Appendix A, relative to (B1)–(B5) and the internal, unrefereed TTL3 derivations. The varying-m transfer in [UNIFORM](notes/z133/UNIFORM.md) is independent of (SEL_m) and GLN.
+
 * **Main result — Theorem 8.1 (CONDITIONAL on Selberg's eigenvalue conjecture (SEL) for the congruence
   groups `Γ₀(M)` with even nebentypus mod `2q`, `M = 4dq²`):** `Σ_{p≤N} f_I(p) ≪ N log² N`. This is ET's
   conjectured (OPEN-I). Proof: §§2–8. After the hostile review R111 (outline; gaps D1–D3) the O112 repair
@@ -174,6 +176,8 @@ definite form of given discriminant is determined by its root), and `⟨P_ψ⟩ 
 
 ## 5. Variance of the box Poincaré series (PROVED conditional on (SEL); standard spectral input)
 
+> **Erratum (z133):** In §4’s last formula integrate `ψ_per` over the cusp strip or `ψ` over ℍ, dividing by volume. In Proposition 5.1 Steps 1,7 use `ψ_per` in the coset sum and average over `h_q` even characters with weight `1/h_q`, where `h₁=1`, `h_q=φ(q)/2` for `q>1`. At weight zero `ρ_DI(±n)=2√n ρ_Dr(±n)` (`n>0`), with no spectral-parameter loss. In Step 6 linear reflection `u(z)↦u(−z̄)` swaps signs and preserves **the same χ**, since conjugation by `diag(1,−1)` fixes the bottom-right entry. Drappeau Prop. 4.7 already allows both signs. See HN §5 and [SEL](notes/z133/SEL.md) §§3–4: the `dt/(4π)` measure over singular cusps, unitarity (including squared norm one for the infinity column in Step 7) and residual constants use scalar spectral theory, not GLN.
+
 **Groups (O112 repair, D9: one normalisation throughout, the one forced by the parity of §6).** Let `d ≥ 1`,
 `q` squarefree, `(q, 2d) = 1`. On the `w`-side the Type I set with the sieve condition `q | n`
 (`n = cB − A` for `Q = [A,B,C] = [f,4ad,de]`, i.e. `n = 4acd − f`) is invariant under
@@ -288,6 +292,8 @@ trivially on forms) `e_{Q₀}^{−1} · ½#{g ∈ SL₂(ℤ/q) : Q̄₀∘g ∈ 
 this is `e_{Q₀}^{−1}·½|SL₂(ℤ/q)| · |S_q ∩ 𝒪(Q̄₀)|/|𝒪(Q̄₀)|`, and `V(q) = ½|SL₂(ℤ/q)|·V(1)` (D10). For `ℓ ∤ 2d` the orbit `𝒪(Q̄₀)` mod ℓ is the whole
 quadric `{B² − 4AC = −4d}` (O112, D10: the stabiliser of `Q̄₀` in SL₂(𝔽_ℓ) is `SO(Q̄₀)`, a torus of order `ℓ−χ(ℓ)`, so the orbit has
 `ℓ(ℓ²−1)/(ℓ−χ) = ℓ² + χℓ` elements = the whole quadric), so the ratio is `g_{c,d}(ℓ)`, independent of Q₀; CRT. ∎
+
+> **Erratum (z133):** Use HN Thm 6.2 as corrected after R114: take `A,F≥1`, squarefree q with `(q,2d)=1`, `Y≤λ𝓛^(−3)`, compatible boxes and `0<ε<1/2`. The intermediate bound needed is `q^(−1/2)λ^(−ε)≪F^ε`, not `λ^(−ε)≤F^ε`. The last orbit bound as written requires `(q,c)=1` (as in the sieve); otherwise include `2^{ω((q,c))}` in that bound and its square root in the error, since the local factor at `ℓ|c` can be `2ℓ(ℓ−1)`. For §8 (b3) use the existing R117 correction to `N^(−δ/4)`.
 
 **Theorem 6.2 (per-d count; PROVED conditional on (SEL) and the cited large sieve).** Let
 `ψ(u) = φ(x/λ)W(y/Y)` as in §5, with `λ ≍ A/(qF)`, `Y ≍ 1/(qF√d)` (i.e. `f ≍ F`, `a ≍ A`), any `F`.
