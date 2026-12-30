@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At global minimum debt J every active label q has `q≥3J`. Below `7J/2` when J>1, active prime labels in the hard classes are `1 mod 3` and the small prime-power factors of composite labels obey (6). The floor improves by a square-root term for split labels and, with the non-direct levels admitted in §1, for reciprocal Type I activation. These are simultaneous constraints, without keeping any slot of a minimizing triple.
+Result: At global minimum debt J every active label q has `q≥3J`. Below `7J/2` when J>1, active prime labels in the hard classes are `1 mod 3` and the small prime-power factors of composite labels obey (6). The floor improves by a square-root term for split labels and, with the non-direct levels admitted in §1, for reciprocal Type I activation. The gain multiplies across available short rational rotations (§5), including from squarefree factors. These are simultaneous constraints, without keeping any slot of a minimizing triple.
 
 Label: PROVED elementary (nonemptiness can use Dirichlet and quadratic reciprocity; explicit asymptotic comparison in §1 relative to z127 LEAST as there).
 
@@ -115,4 +115,37 @@ This is `X:II` at k. Indeed it is positive, `k≡3 mod 4`, and `k<p` since `(q+1
 
 Use the static row again with `h′=|2s|_q`, `G=c=1`, `a=C`, `b=(p+C h′²)/q`. Its level `k′=(p+4C² h′²)/q` is direct since `4C² h′²≤(q+1)²q²/16<(q−1)p`. Thus both `|s|,|2s|` and `|1/s|,|2/s|` are pairs of available costs. The arc argument in (4) gives `A≡3s, B≡3/s` with `|A|,|B|≤Δ`. If `q≥4D` then `Δ≥q/4`, and `q≤9+q²/16` gives (7) anyway. Otherwise `Δ<q/4`. The other pair `|s/2|,|s|` gives `A′≡3s/2` with `|A′|≤Δ`. Consequently `A=2A′` as integers, by `3Δ<q`. Thus `AB−9` is odd and divisible by q. This proves (7).
 
-For all sufficiently large p, (7) holds also for split `q<p` without the cube cutoff: the only nontrivial range `q<4D` satisfies it by the §1 comparison. No numerical onset from that comparison is used. Even when `q>3D`, the contradiction would need an **actual** split q close enough, or a violation of the constraints of §§2–3. In particular at `D=2` the exclusions are largely silent. I cannot force such a violation.
+For all sufficiently large p, (7) holds also for split `q<p` without the cube cutoff: the only nontrivial range `q<4D` satisfies it by the §1 comparison. No numerical onset from that comparison is used.
+
+## 5. Short rational rotations cannot accumulate freely
+
+Here a common lower bound is essential across all the chosen labels and roles. Take `q>9` odd, a positive integer J and a nonempty collection of units t modulo q, up to sign. Require each `|t|_q, |2t|_q` to be a cost, i.e. to have a construction in the space minimized over, with debt no larger than that integer. Use J for the corresponding global minimum or any positive lower bound. Keep `Δ=q−3J` and assume `q<4J`, so `0<Δ<q/4` by §2's elementary arc argument (Δ zero would require `q|3t`).
+
+For **any** two units of the collection with
+
+    t′≡±(a/b)t mod q,    (ab,q)=1,    (a+b)Δ<q,    a,b>0,
+
+we may take an edge of weight `a/b`, and the reverse edge of weight `b/a`. Then:
+
+1. Every closed walk has product **one as a rational number**. Every walk product, after reduction, has numerator and denominator at most Δ.
+2. Start two walks, independently, at `t,u` with `2tu≡±1`. Their respective products `V,W` must obey
+
+       VW (q−9) ≤ 2Δ².                                                (8)
+
+   If instead `tu≡±1` and `t/2` is also in the collection, the stronger `VW(q−9)≤Δ²` holds.
+
+Indeed put `L_t=|3t|_q` in `[1,Δ]`. Across an edge we have `b L_{t′}≡±a L_t`; by positivity and size only equality with the plus sign is possible. Thus a walk of product V goes from `L_t` to `V L_t`. In the first case of part 2, `2L_t L_u≡±9`, and oddness gives `2L_t L_u≥q−9`. In the second, `L_t=2L_{t/2}` by the same edge argument, so `L_t L_u≡±9` gives `L_t L_u≥q−9`. This proves both assertions.
+
+**Reciprocal application.** At `Y:I` start with any activating divisor `d|Y`, `r²≡−d`. For `m²|Y/d` with each prime factor l satisfying `(l+1)Δ<q`, walk from r to `mr` by multiplying by the primes in turn. At an intermediate product j the activating divisor `j²d` supplies `jr,2jr` by (3). Use `u=1/(2r)` for the other walk, of length zero. Thus
+
+    m(q−9) ≤ 2Δ².
+
+One may instead have `m=m₁m₂`, `m₁²|d, m₂²|Y/d`: just start at `d/m₁²`. No size requirement on m as a whole. Even **squarefree** factors work: for any positive `e₁…e_v|Y/d` with `e_i≡l_i² mod q`, `l_i>0`, `(l_i+1)Δ<q`, use `d e₁…e_i` and obtain the same bound at `m=∏l_i`. For example each occurrence of a prime `4 mod q` in `Y/d` can double m. One must have actual factor occurrences, not just generation of these classes.
+
+**Two different integers at a split label.** In §4's range `q³≤p`, with `J=D`, take `m²|X, w²|C`. Assume all primes l dividing `mw` satisfy `(l+1)Δ<q`. Then
+
+    mw (q−9) ≤ Δ².                                                     (9)
+
+Indeed at `X` use the activating divisors `X/j²` for successive products j up to m. By (3) they allow a walk from `1/s` to `m/s`. At C, for each successive product j up to w, the pair `js,2js` comes from `C=Gac` at `(a,c)=(1,j²),(C/j²,1)` respectively. For any such root h in least absolute value, `b=(pc+a h²)/q` is integral and `k=(p+4G a² h²)/q` is direct since `G a²≤C²`. These use separately chosen `X:II` trials (possibly with repeated levels). Thus from s we can walk to `ws`; `s/2` was already available, proving (9). As before one can replace `m²|X` by a product of actual factors in the classes of the individual prime squares, dividing X, using `X/(e₁…e_i)` and the corresponding roots. Likewise at C: take `(a,c)=(1,e₁…e_i),(C/(e₁…e_i),1)`. This does not move a prime from X to C or vice versa: each walk spends only its own factors, coupling via the initial modular inverses.
+
+**Choice order and gap.** One can take a proposed lower bound J on H or D (even the cost of a candidate believed to minimize), then choose the labels, factorizations, walks and directions after seeing p. A violation yields a strictly lower cost by one of the explicit rows; there is no guarantee of covering the old debt, maintaining its credit or even retaining one denominator. This is a global variational test, not an iteration at a supplied debt. No argument here puts an active label close enough to `3J` with the required factors. For example, at `J=2` the whole range `3J≤q<4J`, `q≡3 mod 4` consists of q=7; even a failure at every larger level would not by itself supply activation there. This is where the proposed contradiction stops.
