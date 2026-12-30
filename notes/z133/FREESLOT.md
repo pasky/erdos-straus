@@ -6,18 +6,20 @@ Result: At fixed p a divisor test on the incoming quadratic pays the **entire** 
 
 Label: §§1–4 PROVED elementary (including the classical divisor bound, CRT, Mertens and Euler products; §3's nonempty family also relative to Dirichlet); the application to unrestricted starts uses [CHARGE](../z129/CHARGE.md) §3. Supply references in §1 are for comparison, not inputs to the counts. No external priority claim.
 
+Result/Label (§5): On the actual polylog-scale two-level arrival law of CUT (dyadic scales), at almost all primes the two distinct ways to extend an old label, dividing **either** new label k or n, each give `(log p)^{1−o(1)}` or more distinct whole-debt exits b. PROVED relative to §1 and CHARGE §3, PNT in fixed progressions, Mertens, Brun–Titchmarsh, Siegel–Walfisz and Bombieri–Vinogradov. No GRH or Hughes input to this supply. No power-saving exceptional count or effective onset.
+
 Scope: A sufficient receiver test and an exceptional-set obstruction, **not** its supply at a prescribed p. No fixed-p exclusion inferred from the count. Small common factors and changing the input debt are not excluded. Minima are unrestricted over both types and all lifts and credits at a specified direct level, never over levels.
 
 Review: none.
 
-Triage: BARRIER-SCOPED (reusing the incoming quadratic).
+Triage: BARRIER-SCOPED (reusing the incoming quadratic); NULL for the distribution family.
 
 STATUS delta: none.
 
 |Screen|Check|
 |---|---|
 |F1 odd squares|The receiver requires `n≡−1 mod 4b` dividing `p+4b·(b/(16g))` with `b/(16g)|b`. At an odd square, for unit labels this is impossible: each prime dividing `b/(16g)` or b is a square in Jacobi symbol at n by reciprocity, but −1 is not.|
-|F2 numerator eight|The stronger payment (3) would even pay `64g/p` by cancelling `16g` from all slots. Hence (3) itself cannot occur at 131 or 241 in range; no 4-specific supply.|
+|F2 numerator eight|The stronger payment (3) would even pay `64g/p` by cancelling `16g` from all slots, hence would imply `8/p`. This cannot happen at 131 or 241 (131 outside the prime class); no 4-specific supply.|
 |F3 composites|Prime p yields `(k,x)=1` and the unit cancellations below. No claim at 4545.|
 |F4 restricted|No universal supply or restricted-family prediction at 409,2521,3361. The transfer is Type II, not required to be ★ or to have a prime label.|
 
@@ -41,7 +43,7 @@ by substitution in `4/p`. The c is integral by multiplying the k test by v, usin
     M=b²+4gp,     m|M,   H=(m+1)/4,   g|H,
     k₀=(p+4H² b²/g)/m,   x₀=H V,    mV=p+(H/g)b²,                     (2)
 
-with `1<b≤p^.061`, `H≤p^.07`, `g` squarefree and `m≡3 (4)`. The label m can be selected before any paid test. Then `k₀` is integral by `4H≡1 mod m`, direct for large p, `(b,V)=1`, and the lift `G=g,u₀=(H/g)b` has `(credit,debt)=(H,b)` and second denominator `pH`. This **is** the unrestricted minimum at `k₀` for large p: use CHARGE §3 with `R=H² b²/g≤p^.262`, `x₀/k₀≤m/2≪p^.07`, `k₀≫p^.93`. Its larger inequality has left side `O(p^(.14+.524+.244))=O(p^.908)`. The third denominator in (1) is nonintegral since `b²∤g`. We do not require a transition into (2); when supplied the preceding history may be kept.
+with `1<b≤p^.061`, `H≤p^.07`, `g` squarefree and `m≡3 (4)`. The label m can be selected before any paid test. Then `k₀` is integral by `4H≡1 mod m`, direct for large p, `(b,V)=1`, and the lift `G=g,u₀=(H/g)b` has `(credit,debt)=(H,b)` and second denominator `pH`. This **is** the unrestricted minimum at `k₀` for large p: use CHARGE §3 with `R=H² b²/g≤p^.262`, `x₀/k₀≤m/2≪p^.07`, `k₀≫p^.93`. Its larger inequality has left side `O(p^(.14+.524+.244))=O(p^.908)`. The third denominator in (1) is nonintegral since `b²∤g`. We do not require a transition into (2); when supplied the preceding history may be kept. Here and below a strict move requires divisibility of the new credit by the old debt, not by the old credit.
 
 **Acceptance, before choosing k.** Require
 
@@ -183,3 +185,51 @@ In the free-c case the coefficient of u may not be a unit. If both are small and
 **Large e, row two.** Take `b₁,b₂,u,v,k,c` with `a=kc−v` and product `≍b₁ P`. If c has the larger scale of k,c, use it as free variable, also in one class modulo `b₁` since `kc≡v` there. Take `Δ=b²−16gG v²`, nonzero by the first reduction, with possible second variables u or v; the label fixes c. Otherwise k has scale `≫X³`, so it pays the `1/b₁` factor by `kc≡v mod b₁` **after** the other choices. The two conditions on the other variables are `j|b₁²b₂−16gu v²` and `j|4b₂u v c−1`. Use the larger-scale of `b₁,b₂` as free variable. For free `b₁` the label serves as Δ and a unit square-root test recovers `b₁`; the second variables can be u, v or c. For free `b₂` the label fixes it and elimination gives `Δ=b₁²−64g u² v³ c`, with the same possible second variables. If Δ were zero, `(b₁,vc)=1` by reduction would force `v=c=1` and `4|b₁`. But then `k=a+1≡1 mod 4`, impossible.
 
 All variables in these charts determine p. Except for the separate first reduction, the cost is `≪P H₀ L^19 X^(−.49+o(1))` per g,h by the convention, including box count and rounding. Since `H₀≤X^.01`, summing over g,h and adding the cost of the first reduction proves the theorem. ∎
+
+## 5. Realizing both placements of the old label
+
+**Theorem.** Take primes `P<p≤2P` in any of `1,121,169,289,361,529 mod 840`, `L=log P, X=L^1000`. Use [CUT](../z132/CUT.md) §2's preparation at this **dyadic** X. To be explicit, set `Z=10 log log X` and allow any products D, A, E of respectively `⌈10000 Z⌉, ⌈10⁹ Z log Z⌉, ⌈100Z⌉` distinct primes of respective dyads `(Z^i,2Z^i]`, `i=20,30,40`. Here A is CUT's P. We need no extra E-test, so one may impose it if supplied. Take any `g∈{1,2}` with `−pg` a square modulo A. Such a choice of g and A is always possible for large P: use primes of the middle dyad with `(2/r)=−1` and pigeonhole the two signs. Take **any** of the CRT classes
+
+    16g D² E | b,          b²≡−4pg mod A.                              (9)
+
+Thus we use a subset of CUT's Ω with the extra dyadic divisibility. For every fixed `ε>0`, at all but `o_ε(P/L)` such p, simultaneously for all these preparations, there are at least `L^(1−ε)` distinct `1.2X<b<1.8X` in that class for which a chain of unrestricted minimizing lifts exists:
+
+    (1,H) → (H,b) → (b,1),     m=A q=4H−1,   40X<m≤60X,   g|H,       (10)
+
+with both slots changed on the last move as in §1. This holds **separately** for `m|n` and `m|k`, where k and n are the new direct and complementary labels, with `n>P^.07` and `k>P^.8`. Both divisibilities are proper. The two sets of b need not intersect.
+
+Here q is prime and the first level is `(p+4H²)/t` for a prime `L⁹<t≤L¹⁰`, `t≡3 mod 8`, `(H,(t+1)/4)=1`. Thus these are actual first-arrow incidences of the shape counted in CUT (5), not necessarily among those retained by subsequent discrepancy or sign deletions. The first minimum is H as in §3 since `t x=p(t+1)/4+H²`, `(t,H)=1` and `H,t=p^o(1)`; the other two assertions follow from §1. Unlike [HINGE](../z132/HINGE.md) §5 there is **no** nesting or retention requirement, the old complementary label itself is used as a factor, and there is no short-★ input. The first drop has ratio between fixed constants, not a power. The inputs here already have a solution even for `64g/p` by the receiver, so this is not new ES coverage. The scale assumptions are numerically vacuous: already the allowed A requires enough primes for its quota and `A<X`.
+
+**Order of tests.** Fix the preparation, p's reduced class modulo `W=840A` and one b class (9). For each b in range, select the candidate q,t in (10), requiring `q∤b`, `t∤H` and the gcd test above. A launch asks for
+
+    t|p+4H²,       q|N,      N=p+b²/(4g).
+
+Thus `m|N` by (9). For `i=1` or 0 respectively the additional receiver test uses an integer d and prime r:
+
+    d≤P^.03,   all its prime factors >X³,       P^.07<r≤P^.08,
+    d|N,       r|N,        r≡−(m^i d)^−1 mod 4b.                     (11)
+
+This works because the factors of `m d r` are disjoint between m,d,r, so `n=m^i d r` satisfies (3) and `m|k=N/n` if `i=0`. Only after (11) choose the paid level. At a fixed p this is an implication; now we **average p**.
+
+**Mean.** In the CRT model condition on the W class and take p uniform on the units at every other prime power, consistently (only a finite lcm is needed). One tuple `(b,q,t,d,r)` satisfying the size and residue restrictions has success probability
+
+    1 / [(q−1)(t−1) φ(d)(r−1)].
+
+The four kinds of moduli are coprime to W and in disjoint prime ranges. For large P, `W,A,D,E=X^o(1)` and even the number of all preparations, classes and choices of i is `X^o(1)=L^o(1)` since `Z^40=o(log X)`. There are `X^{1−o(1)}` possible b, on the one specified class modulo `16g D² E A`.
+
+The sum of `1/((q−1)(t−1))` over eligible q,t is `≫1/log X` uniformly in b. Indeed q is in a unit class modulo `4g`. First restrict t so `(t+1)/4` has no odd prime factor through a large fixed B; by fixed-AP PNT and Mertens the t reciprocal mass is `≫1/log B`, the q mass `≫1/log X`. Deleting `q|b` or `t|H` costs `o(1/log X)` by size (boundedly many such primes per b or q). Given t and an odd prime `l>B` dividing `(t+1)/4`, `l|H` is impossible if `l|A`, otherwise costs `O(1/(l log X))` in q weight by Brun–Titchmarsh since `l≤L¹⁰` and `q=X^{1−o(1)}`. For `l≤L³` the t weight in `−1 mod l` is `O(1/l)` by the same estimate and partial summation; each t has at most four larger factors. The total loss is `O((B^−1+L^−3)/log X)`, absorbed for large fixed B.
+
+The d reciprocal-totient mass is `≪L` by an Euler product and `≫ L/log X`. For the latter use squarefree products of primes in `(X³,P^.001]` weighted by `1/φ(d)`. The untruncated mass has this order by Mertens, and the mean of `log d` is `∑ (log l)/l≤.002L` for large P, so truncation retains a positive fraction. For each b,q,d the r weight is `≍1/φ(4b)=X^{−1+o(1)}` by Siegel–Walfisz and partial summation, since `4b` is polylogarithmic in the lower endpoint. Hence the model mean μ of the count S of successful tuples is `L^{1+o(1)}`.
+
+**Pairs.** Disjoint moduli give independence. In compatible pairs sharing a prime we count that condition only once, e.g. the d weight is `1/φ([d,d′])` with brackets denoting lcm. Its unrestricted sum is `O(L³)` by writing `d=f u,d′=f v` with `f=(d,d′)` and using `φ(fuv)≥φ(f)φ(u)φ(v)`. The q-pair and t-pair masses including coincidences are each `O(1)` by Mertens. A shared r or a common prime of d,d′ forces `b=b′`, since it divides `b²−b′²` and exceeds `X³`.
+
+* For `b≠b′` the r-pair weight is `≤X^{−2+o(1)}`. A shared q forces `b′≡±b mod q`, leaving `X^o(1)` choices given q,b. If only t is shared then `H′≡±H mod t`, leaving two classes of q′ with total weight `O(1/t)` even counting integers; `∑_{t>L⁹}1/(t(t−1))≪L^−9`. Thus correlated distinct-b pairs cost `≪ L³ (X^{−1+o(1)}+L^−9 X^o(1))=o(1)`.
+* At the same b, distinct r,r′ cost `≪L³ X^{−1+o(1)}` in total. For common r its weight is `≤X^{−1+o(1)}` and the d weight must now allow `q^i u≡q′^i v mod 4b`. When `u=v=1` the d sum is `O(L)`. Otherwise one of u,v is `>X³`, in one class modulo `4b` with the other fixed. Its reciprocal-totient sum is `O(L log L/X)` by the harmonic sum in the progression and `z/φ(z)≪log L` in range. Thus this latter d sum costs `O(L³ log L/X)`. Summing including b, the total expected number of ordered same-b pairs (diagonal included) is `≤L^{1+o(1)}`.
+
+This proves `Var S≤L^{1+o(1)}` and controls the multiplicity on the **same** measure.
+
+**Transfer.** Both moments and the same-b count transfer to primes with conditional error `O_C(L^−C)` for any fixed C. Each nonempty test is one reduced class modulo W times the lcm of at most two products `q t d r`, hence of modulus `z≤P^.23` for large P. Conditional prime main terms match the model by CRT. The multiplicity at z is `O(X² τ(z)^8)` as every modulus parameter divides z. Apply Bombieri–Vinogradov with arbitrary log saving: if `E(z)` is the maximal absolute dyadic prime counting error in reduced classes, Cauchy with `∑_{z≤P^.23} τ(z)^16 E(z)≪P L^{2^16}` suffices (trivial `E(z)≪P/z`, Euler product). Normalization by `≍P/(φ(W)L)` and replacement of main term by actual class size are harmless by Siegel–Walfisz. Incompatible tests give zero and all auxiliary primes are smaller than p.
+
+Consequently outside conditional probability `O(L^{−ε/2+o(1)})` for `0<ε<1`, S exceeds `μ/2` by Chebyshev and the same-b count is at most `L^{1+ε/2}` by Markov. Cauchy gives at least `L^{1−ε}` distinct b. The number of tests of preparations and classes is `L^o(1)` as above, so a union bound proves (10). ∎
+
+**Unpaid gap.** The b-set in this proof is selected jointly, not an arbitrary surviving set of CUT arrivals. The extra demand after the launch is an actual private prime r of **this** N in (11), with the translation by d allowing enough choices in the mean. Siegel–Walfisz counts possible primes in the class, not divisors of N at a prescribed p. No such single-p selection, or mechanism evading the test by a fresh label, has been proved here.
