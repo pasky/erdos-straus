@@ -8,6 +8,10 @@ Label: CONDITIONAL on Dirichlet GRH (external Lean check reported in [z84 LIT_SC
 
 Scope: At a prescribed prime; improves PRIMITIVE's double-exponential scale parameter `10²⁰√t log t` asymptotically. Not polylogarithmic in p, not an iteration at previously given levels. The X dichotomy is not a proof of two drops at X unconditionally on its alternatives. The bank size parameter is much larger than KIT's, still `o((log p)^ε)` for every fixed ε. No density or payment at a last divisor and no ES conclusion.
 
+Separate result (§§7–10): Given one sufficiently repeated shift with the affordable sign span below, one can make `≫log I` strict whole-debt decreases among unrestricted minima with one **nested** sequence of actual divisors of that same shift (I counts its supplied large prime factors). The last debt can be chosen in a prescribed reduced class. Given also a destination bank of §1 use 2, the chain can end at its **actual b at X**, without assuming any balance at that bank. This does not produce either input at each p. The shift test specializes [SPLICE](SPLICE.md) §§1–3,7 (`c796700b4`) and extends [RESONANCE](RESONANCE.md) §4; sister links resolve on integration.
+
+Label (§§7–10): PROVED given the source, relative to Dirichlet GRH, the prime estimate, lower linear sieve, Mertens, CRT and Hensel, elementary binary linear algebra, Kneser and CHARGE §3 as in CUT §1. The transfer to b is CONDITIONAL additionally on the destination and [BACKBANK](BACKBANK.md) §§9–11 (`d3012fea6`) as adapted in §9, including its Dedekind ERH and uniform Hecke inputs. No Hughes for this implication from the two banks. No claim that these long chains are typical, or yield payment.
+
 Review: none.
 
 Triage: NULL (partial descent and an analytic input).
@@ -176,3 +180,110 @@ For use 2 keep the launches passing the discrepancy test. If at least half the r
 ## 6. What remains
 
 The new scale is still far above X: `log Y=exp(10²⁴(log t)³)` at its lower end. The dirty bound tolerates comparable bands, but each marked label costs about `exp(K log K)` in probability. The present launch requires progression log-size `O(Z(log Z)²)` and the displayed minor-arc bound gains only order `K log l` in the exponent. Taking `Z=t`, `K≍t/log t` and `l=t^A` with fixed A would not close that ledger. Nor does use 1 link its last debt to use 2's b; they are different populations. A proposed alternative would need a single actual factor with the required square class or full class in the two free shift coordinates of [RESONANCE](RESONANCE.md) §4 (`49e340ed9`), not just an activated sign as in [FORCE](../z132/FORCE.md). No new ES coverage is asserted.
+
+## 7. A single high-multiplicity shift can be used repeatedly
+
+This application uses the *larger* bank threshold at X from §1 use 2. A second ingredient remains missing. We give an exact result **conditional on the repeated source**, not a claim that the excess multiplicity feared in §1 must occur. The unrestricted locks and all arithmetic are at the same prime p. The construction also works without any destination, stopping at a freely selectable debt.
+
+Reset `L=log p, t=log L, X=L^1000, w=log log X`. For the **source** take
+
+    Y=exp λ,   2000t≤λ≤exp(w^3.1),
+    Y<B≤2Y odd,     h=4g′ with g′=1 or 2,    v=B²,   a=hv,
+    F=ph+v,        Q a set of I≥λ²⁰ distinct prime divisors of F
+                   in (Y^.4,Y²].
+
+Thus the Y-range includes both `X²` and the lower endpoint of §1 use 1 eventually. Require that in the elementary two-group
+
+    (ℤ/8)^× × ∏_{r|B, r prime} {±1},
+
+where the vector of z consists of its residue and the symbols `(z/r)`, the vector of `−1` is in the span of the vectors of all prime factors of F through `Y²`. All these primes are odd units at B. By Hensel, a unit m has that vector iff `−m` is a unit square modulo `4a`. Equivalently [SPLICE](SPLICE.md) §7.1's odd-character veto (12) with this cutoff is absent; the assertion below needs just the displayed span. Full rank by the even tag products on odd components and one available prime `7 mod 8` would suffice. At `Y=X²` the no-veto input of SPLICE §§1–3 with (1) there, and `I≥λ²⁰`, suffices; no prescription of the q-classes beyond the span is necessary here.
+
+Let `I₀=min(I,⌊exp(t/2)⌋)`, `s=⌊.01 log I₀⌋`. For large p these give `I₀≥λ²⁰`, `s≫log I` since `I≪L/λ` by size. Given these data, there are squarefree divisors
+
+    m_s | m_{s−1} | ... | m₁ | F,     D_i=F/m_i,  D_i | D_{i+1},
+    −m_i a unit square mod 4a,        m_i=p^o(1),
+
+and a strict chain of Type II (credit, minimum debt) pairs
+
+    (D₀,W/D₀) → (G₁D₁,G₂) → (G₂D₂,G₃) → ... → (G_s D_s,y),
+    G_{s+1}=y,       G_i=(m_i+G_{i+1}²)/(4a).                        (7)
+
+Every debt here is `p^o(1)`. The first arrow credits even W; each next arrow credits even `D_i G_{i+1}`, not necessarily all previous credit. **After the m's are fixed**, y may be required to be in any reduced class modulo any `M≤Y^s` prime to `4a`, with
+
+    Y^{3000s} < y ≤ Y^{2·10⁸ s}.
+
+Given in addition one **destination** bank of §1 use 2 (letters `𝒜`, odd `P=X^o(1)`, coefficient g and debt b there), this same prescription is possible while appending
+
+    (H,b),    4H−1=P ∏_{q∈S₁}q,    S₁⊆𝒜 odd,    y|H.                (8)
+
+In fact `≫Y^{3000s}/(sλ)` distinct y work with one common H for each prescription. No factors of the two different shifts are pooled to obtain a divisor. The prefix uses the one shift F throughout; the product in (8) divides `b²+4pg`. We do not require any of the earlier denominators to remain fixed.
+
+The growth in (7) is different from [PUSH](../z132/PUSH.md) §5: there the same m and same d can support many levels on an engineered factorization of `5p+1` by taking the debts themselves from d, and §§5.2–3 already pay by other divisors. We vary m in a nested family; none of the internal debts `G_{i+1}` has to divide `D_{i+1}`. We do not have a new supply theorem for p, nor a proof that these hypotheses ever occur outside known exits.
+
+## 8. Divisors, ramified lifting and exact locks
+
+**Increasing the size by a zero-sum.** The dimension of the displayed group in §7 is `d=2+ω(B)≤3λ` eventually. Fix a basis of the available span using at most d actual primes. Set `N_s=⌈10⁹λ⌉`, `N_i=16^{s−i}N_s`. Choose `N_s` elements of Q outside the basis. Adjust their product by a subset of the basis to give the vector of `−1`; call the result `m_s`. For `i=s−1,...,1`, use fresh elements of Q not dividing `m_{i+1}`. Take a basis of their span, choose `N_i` elements outside this basis, and correct **to the identity** with its subset. Multiply `m_{i+1}` by this new product. There is room since `N₁≤I₀^{.08}` eventually (`16^s≤I₀^.028`, `λ≤I₀^.05`). Each m uses only `≤∑_{j≥i}(N_j+d)≤1.1N_i` primes. Thus
+
+    Y^{.4N_i} ≤ m_i ≤ Y^{2.2N_i},    m_{i+1}²=o(m_i),
+    Y^{4·10⁸s}=o(m_s),      Y^{2I₀}=p^o(1).                         (9)
+
+The third estimate uses `s≤.005 t, λ≥2000t`. The divisors are squarefree even if F is not. Deliberate overlap **between** them does not violate squarefreeness at an individual step.
+
+**A single progression of y.** Set `A=4a`. Start with any unit target `G₁ mod A`. Given a unit target `G_i mod A^i`, solve
+
+    G_{i+1}² ≡ A G_i−m_i   mod A^{i+1}.
+
+At every odd prime of A the right side is a nonzero square in the residue field and a unit root lifts. At two we have `16|A` and `−m_i≡1 mod 8`. Every odd number `1 mod 8` has a square root at all higher dyadic precisions: from a root mod `2^j`, `j≥3`, adding `2^{j−1}` toggles the next bit. Thus a unit choice is available at each stage. Fix one class of `y=G_{s+1} mod A^{s+1}`. Reconstruct the **integer values** backwards by (7); each division by A loses only one A-adic digit. The results are positive and units at A. Combine with the prescription mod M by CRT, at a total modulus `k_*≤(Y³)^{s+1} Y^s≤Y^{7s}`. Without (8) the y interval trivially contains representatives. Moreover for **any** of its representatives in that interval, (9) gives inductively
+
+    G_{i+1}²=o(m_i),      m_i/A<G_i<2m_i/A,     G_{i+1}=o(G_i).
+
+**Arithmetic.** At stage i write `m,D,G,z=m_i,D_i,G_i,G_{i+1}` respectively. Use
+
+    x=G D v,    k=4x−p=(v+D z²)/h,     m k=p z²+4Gv²,
+    coefficient G,    u=D z.
+
+The identities follow from `4hvG=m+z²`, `mD=ph+v`. Hence k is direct, `3 mod 4`, `k=p^{1−o(1)}` with `x/k≤p^o(1)`; the strict upper bound follows from `z²=o(m)` and `Gv²=p^o(1)`. Since `(z,v)=1`, the gcd is D. Multiply `k|v+D z²` by `4GD` to obtain the Type II congruence. This verifies the pairs and the internal divisibility in (7) without an averaging argument.
+
+**Lock without a coprimality assumption between layers.** Put `J=Gv²`. If a prime r divides z, it does not divide `4a` and
+
+    v_r(J)=v_r(G)≤1,
+
+because `m=4aG−z²` is squarefree. In particular overlap with m is harmless; a requirement `(z,m)=1` would make the simultaneous lifting argument incomplete. Consider any competitor at the same k, of either type, with `x=E c V`, coefficient E, gcd c, root `c u′`, debt `u′≤z`. Multiplying its congruence by V and using `p z²≡−4J (k)` gives
+
+    I: k | z² V−4J c (u′)²,      II: k | V+c (u′)².
+
+Equality to zero in I implies `D z²=4v E c² (u′)²` on multiplying by `Ec` and cancelling Gv, impossible as D and z are odd. Hence `V≥k/(2z²)` or `c≥k/(8J z²)`. In the first range `Ec²≤(x/V)²≤p^o(1)`. The original I congruence is too small; in II multiply by `z²` to force `E c²(u′)² z²=J` by size, impossible by the valuations. In the second range `E V²≤(x/c)²≤p^o(1)`. Multiply the congruences above by `E V z²` and use `x z²≡−J (k)`. The dividends become
+
+    I: E V² z⁴+4J² (u′)²,         II: E V² z²−J (u′)².
+
+Both have absolute value `<k`, excluding I and forcing `z²|J(u′)²` in II, hence `z|u′`. All estimates are uniform over the chosen `s` stages by (9). This proves the claimed unrestricted minima.
+
+## 9. Two ends of the nested chain
+
+**Opening.** We need a debt exceeding `G₂`, not a launch prime splitting along an iterated polynomial. Use the unused Q-primes of `D₁`. We detail the adjustment of CUT §1. Reserve one such prime `q_*`; use `⌈λ⁵⌉` blocks of `⌈1000 t⌉` others, and a disjoint initial group of `⌊I₀/4⌋` primes. This fits by `I₀≥λ²⁰`. Take primes r in `(L⁸⁰,2L⁸⁰]`, `r≡3 mod 4`, with `−p` square, `q_*` nonsquare, and `(r−1)/2` free of primes `≤λ⁵`. Their count is `≫L⁸⁰/(t log λ)`. Indeed in the class and sign projections with `j|r−1` for odd squarefree `j≤L`, the main term is the dyadic logarithmic integral divided by `8φ(j)` and the GRH error `O(L⁴²)`: the p and `q_*` twists remain ramified away from `4j` since `q_*>Y^.4≥L^800`, and the modulus log is `O(L)`. The dimension-one lower linear sieve at level L with densities `1/(z−1)` on odd primes z gives the count by Mertens since `t/log λ→∞`; the summed errors are negligible.
+
+Each block has `N=2^⌈1000t⌉` distinct subset products. Two different products coincide at at most `O(λ)` of these r by the size of their difference (log `O(tλ)`). Hence the expected number of ordered collisions in a block is at most
+
+    N+O(N² λ t log λ/L⁸⁰).
+
+Support below `L⁸⁰/λ⁴` forces more than `N² λ⁴/L⁸⁰` collisions; thus for some r at least half the blocks have larger or equal support. Kneser as in CUT §1 shows that their joint product set has stabilizer of index at most two: any larger index exceeds `λ⁵`, and the sum over good blocks of the support lower bound minus `2 L⁸⁰/λ⁵` would exceed the group size. The extra choice of 1 or `q_*` covers both cosets. Multiply also by the initial group, so one such product W satisfies `4W²≡−p mod r`. All its primes are larger than r. Thus
+
+    W|D₁,   Y^{.4⌊I₀/4⌋}≤W≤Y^{2I₀},    (W,(r+1)/4)=1.
+
+Use the opening `k₀=(p+4W²)/r`, Type II with coefficient 1 and root W. It is integral, direct by (9), `3 mod 4`; `r x₀=p(r+1)/4+W²` gives `D₀=(x₀,W)=1`. CHARGE §3 (2) holds as `k₀=p^{1−o(1)}`, `x₀/k₀,W=p^o(1)`. The first debt W exceeds even `G₁` by (9), and divides the next credit as required.
+
+**Destination.** Given the additional bank in (8) we need the unsifted pool proof of BACKBANK §§9–11, not its literal fixed-C statement with L. Use there
+
+    L_* = Y^s,    t_* = log L_*=sλ,     w_*=log t_*,    C=10,
+
+instead of its L,t,w,C in the **pool calculation**, retaining the actual bank at X and modulus `k_*`. We specify why the changed scales are admissible. For all sufficiently large p, `log t_*≤2w^3.1`. Thus `n_*=⌈exp(w⁴)⌉` dominates every fixed power of `t_*`; `n_*≥exp(w_*^1.15)` as well, since `3.1·1.15<4`. The bank primes are distinct and larger than `t_*^10000` by a factor tending to infinity (`log q≥.9 log X`), with `log q=O(t_*)`, `log P=O(t_*)`. The log cutoff `log k_*≤7t_*` is adequate also for the GRH tests of the unsifted pool.
+
+In detail, sample at most `2t_*^7` primes from the dyad at `t_*^10000`, and `⌈t_*^12⌉` distinct bank primes for the test against a near character chosen before the latter sample. The threshold `t_*^−1000` in BACKBANK (11) gives (12) there with probability `1−o(1)`. For a high local order `>t_*^100` the fibre in the other coordinates has size `≥2^{⌈t_*^12⌉−1}/exp(O(t_*^8))`; distinct integer products have log `O(t_*^13)`. Hence the collision bound in §10 there is unchanged. For smaller local orders every nonconstant monomial in the character weight has a bank prime with exponent `±1` above every order, so its Kummer and log-conductor bounds for (13) there apply with `t_*` (`log` radicand after reduction `O(j t_*^13)` at order j). The empty and nonempty support costs are therefore bounded as in the final display of that section. Consequently with probability `1−o(1)` the entire product of the pool primes is squarefree without a near character. It also avoids `2gP`, by a union bound using `log P=O(t_*)`.
+
+Use `⌈4(C+3000)t_*/w_*⌉` blocks each of `⌈t_*³⌉` draws. The unsifted block mean-square test in BACKBANK §11 applies since `log k_*=O(t_*)`; in particular the sum of expected absolute products for all nonprincipal characters is `≤k_* (2/t_*)^{⌈4(C+3000)t_*/w_*⌉}=o(1)`. Its (14) gives `≫L_*^3000/t_*` choices of y in the required class, each a divisor of the same pool product R, in `(L_*^3000,L_*^{50000(C+3000)}]`, within §7's range. The sum of the absolute nonprincipal odd-subset transforms mod R is `≤2R exp(−n_* t_*^−1000/4)=o(1)` since `log R=O(t_*^5)`. This is the full group, so one product (8) equals `−1 mod R` and covers every chosen y. For this single H, the second lift of (2) with `m=4H−1` and `g₀=g` applies directly by the same calculation: `4g|m+1` by odd parity, `m|b²+4pg`, `log m=O(n_* log X)=o(L)` and `H≥y>b`. Thus the last minimum is b. This transfer uses neither tag choices nor incidences in §7 to select more letters for the destination.
+
+## 10. Reuse and the remaining inputs
+
+The simple nested formula `y_i=G_{i+1}` cannot repeat m when `m≥(4a)²` at a direct level, since then `y_i>m/(4a)≥√m` but directness requires `p y_i²+4G_i v²<pm`. This explains the different sizes in (9); it is not an absolute non-reuse result. Even within that formula reuse below the threshold is possible. Take `g′=1`, `B=5`, `a=100`, `m=78791=400·197−9`. It is squarefree (trial division through 280), coprime to 840. At all sufficiently large primes `p≡1 mod 840`, `4p≡−25 mod m` (a reduced progression by CRT and Dirichlet), take the two debts 197 and 3. Their G's are 294 and 197 respectively. Both squares of the debts are below m, so the two levels are direct for large p. The §8 lock applies with constants in place of its subpower bounds; this verifies a strict whole transfer, not a chain of growing length. Not an example in §7's asymptotic Y-range.
+
+A root condition on a supplied divisor in §7 is weaker than demanding that **this divisor** be `−1 mod 4a`; compare `78791≡−9 mod 400`. No separation is asserted after searching every divisor. Even if `−m_s` is a square locally at every prime of `4a`, the progression prescribed for y need not contain 1. No supply at every prescribed p of the repeated shift with the span, or forcing of a paid final label in (8), has been proved. The screens in §0 apply separately here: in particular the opening r cannot split for `−p` at an odd unit square. No averaging over p enters (7) or (8); the progression example tests only the height limitation. The long arrow count measures the value **if** enough distinct prime divisors coexist, not evidence that they do.
