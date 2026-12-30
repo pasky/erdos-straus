@@ -10,7 +10,9 @@ Scope: Jointly engineered levels. **Neither displayed lift is asserted to minimi
 
 Additional result (§4): One complementary label and one fixed second denominator support `≫log p/log log p` strict **partial** drops between unrestricted direct minima, from power scale to polylogarithmic debt. Each new root equals the preceding minimum debt and its gcd removes a factor of that debt exactly. Label: PROVED relative to the elementary lock [CHARGE](../z129/CHARGE.md) §3 and the GRH inputs above. Separate population for the moment; compare the single-label moves of [SMALL](../z131/SMALL.md) §§1–3,6. No claim that all of an old debt enters a single credit or that the last debt is paid.
 
-Review: none.
+Extension (§§5–6): Any Type II end in the lock range has a repeated partial prefix after squarefree reduction. Link §1's long full-credit choice to such a prefix and then to a **whole-debt** drop from its end. At polylogarithmic end the last credit can retain the preceding credit, or at power end it can absorb `≫log p/(log log p)²` previous debts and prices simultaneously. Label: PROVED rel. the above inputs plus the GRH least-nonresidue bound, PNT and Erdős–Turán; §5.1's application to FALL relative separately to its §§5–6. See §6 for the precise ordering. The earlier debts are purposely nested by divisibility, not independent samples.
+
+Review: pending.
 
 Triage: NULL (prescribed-prime partial transfer).
 
@@ -162,8 +164,65 @@ Read this orbit downwards, with `y_i→y_{i−1}` for positive preceding indices
 
 Use that note's letters locally; its supply and count statements are inputs, not rederived here. At its first label `n=4Gd−1`, take the squarefree reduction `G=G₀ a²`, root `a d H` and gcd `a d` in (11), so the coefficient there is G₀, quotient a and debt H. At the second label `m=4H−1`, take coefficient g, root `(H/g)b`, quotient 1 and debt b. At the additional standard-branch level with this same m, use coefficient g, root `4D w`, gcd `4D c`, quotient `4J/c` and debt `w/c`. This last quotient follows from `H=16gD J` **after** square reduction; FALL's `J/c` is for the unreduced coefficient `16g`. The parameters are polylogarithmic by its §5 including the GRH least-nonresidue bound. Thus (12) applies independently at all three ends regardless of square factors of any of the displayed gcds. In particular prepend it at n and the strict **whole** transfer `H→b` still works. Prepending instead at m does not make that transfer arrive at the top of the prepended chain.
 
-At the standard b write `z=4D w` as in FALL. The *other* direct orientation for `m k₂=p+4g z²` is to take m itself as the level. It gives the lift `G=g,u=z` iff `g|p−1`, since `m≡−1 mod g` for odd g and in general `m≡−1 mod 4g`. Its debt is `z/(z,(p+m)/(4g))`; thus this lift pays exactly when
+At the standard b write `z=4D w` as in FALL. The *other* direct orientation for `m k₂=p+4g z²` is to take m itself as the level. It gives the lift `G=g,u=z` iff `g|p−1`, since `m≡−1 mod 4g`, g is squarefree and `p≡1 mod 8`, so `g|p−1` is equivalent here to `4g|p−1`. Its debt is `z/(z,(p+m)/(4g))`; thus this lift pays exactly when
 
     m≡−p mod 4gz   ⇔   p≡1 mod 16gD   and   w | (p+m)/(16gD).       (13)
 
 This is the complementary test of [BACKBANK](BACKBANK.md) §2 in these variables, not the test `w|J` of the original orientation. Neither y-scaling nor the second negative prime in FALL forces (13). At the **fixed second denominator** instead, `p(n+1)/4` pays iff some positive `s t|(n+1)/4` satisfy `n|4G t−s H²`, by SMALL §1 (3) and `H²≡−4pG mod n`. The analogous test at m is `s t|H, m|4g t−s b²`. These tests do not vary with the particular chosen root of the same quadratic; the many b at one m are not independent attempts on its fixed second denominator.
+
+## 6. Linking the two scales and collecting several debts in one new credit
+
+Fix `0<a≤.08`, `f≥1`. Write `w=log L`. Take **one** k of §§1–2 (with `Cγ>100`, one bank suffices), and fix the orientation II with v=1 and a small gcd `d_*|P` giving `−1/d_*` square at k. Take n as at the end of §4, `A=(n+1)/4`. Thus `(A n,k)=1`. We will use (12) with `G=1,d=A,h=1` at the last lift and at all earlier indices. Here a is an exponent, not the factor in (2). Put
+
+    y_i=(4A)^i y,     k_i=(p+4A² y_i²)/n,     i=0,...,j,
+    j=floor(log(p^a/(2AX))/log(4A)),          c=(4A)^{j+1} y.        (14)
+
+Here `k_i` are **not** the opening level `k₀` of (2), which we call `k_open` in this section. The following chains have one full-credit move from §1, a sequence of strict **partial** drops at **unrestricted** minima by §5 (the first of them has c as external input, not an asserted minimum at k), and then a strict **whole** move to another unrestricted minimum:
+
+    k_open        k          k_j           ...     k_0      new level
+    (1,H)  →  (PH,c)  →  (A,y_j)  →  ...  →  (A,y)  →  (F,z).          (15)
+
+Pairs are exhibited credit and debt; the last arrow releases the second denominator. At k we use a **long** lift because c is chosen as a root in a prescribed class. In particular this displayed debt need not be short relative to k. The two versions are:
+
+1. **Polylogarithmic end.** For a sufficiently large fixed D depending on f and the constants in §1, take `X=L^D`. We can have `X<y<2X`, `A|y`, `F=y`, `1<z<4y/⌊w⌋`. In particular the final move credits the whole last debt and retains the preceding credit as a divisor. One may require the least nonresidue ℓ to divide y as well.
+2. **Larger final credit.** Take `X=p^b`, `0<b<min(a,.04)` fixed. Let
+
+       J=⌊log X/(10⁴ w)⌋,    r=⌊J/(10⁵ w)⌋,    E=(4A)^r,    Z=exp(.001J).
+
+   We can have `X<y<2X`, `F=Ey=y_r`, and `X/Z<z<2X/Z`. The last arrow can land in **any** prescribed residue class modulo `M≤Z` coprime to its complementary label `4F−1`, even after fixing that label. In particular it can require `ℓ|z` by avoiding ℓ in that label or by the small-prime condition below. Here `1≤r<j` eventually, and the final credit absorbs **all** the debts `y_i` for `0≤i≤r`, and **all** lift prices `A y_i` for `0≤i<r`, by divisibility. It divides every older `y_i` in (14) and c. For any prescribed `δ<1` one can fix a,b with `b/a>δ`; then this divisor exceeds the δ-th power of each of those older debts. This is a fraction **of log height**, not a constant fraction of the integer. It does not cover H at the opening or give whole coverage at every intermediate arrow. The first and last debts in the repeated part are still powers in this version.
+
+The factor catch-up is by a new chosen label, not a product of credits at past levels. It gives no extra descent just by counting the number of arrows: at debt `y_r` one could also take the final arrow immediately, without passing through `y_{r−1},...,y`.
+
+### 6.1. Compatible classes
+
+Both versions can impose `y≡v₀ mod D₀`, `D₀≤L^f`, with `(D₀,knE)=1`, `(4E v₀−1,D₀)=1`, additionally `(D₀,A ℓ lcm(1,...,⌊w⌋))=1` in version 1 where `E=1`. Use ℓ only here and for the optional marker in version 2; `ℓ≪L²` by the Dirichlet GRH least-nonresidue bound (as in [SWAP](../z128/SWAP.md) §2). Require
+
+    n | 4p+y²,      k | 1+d_* c².                                      (16)
+
+These are one or two local choices of orientation at each prime power of nk, and at least one of the opposite unit roots for y avoids `4E y≡1` at the underlying prime. Choose one such orientation at each. In version 1 impose `A ℓ lcm(1,...,⌊w⌋)² | y`. In version 2 impose `ℓ|y` when `(ℓ,D₀)=1` to ensure the optional terminal marker (`ℓ` is smaller than every prime of k and n). When `(ℓ,D₀)>1`, the required reduced class already makes `4Ey−1` a unit there. These are compatible CRT conditions giving `y≡y_* mod B_*` with `B_*≤L^{O_f(1)}` (the constants include C), `4E y_*−1` a unit modulo `4E B_*`. For version 1 use PNT for the lcm bound. This fixes a **root class**, not a lift minimizing at k.
+
+For every such y, (16) gives (1) at k with `G=x/d_*,d=d_*,v=1`, exact debt c, credit PH. It also gives (11) at `k_0` of (14) and all the subsequent identities (12), since `4A≡1 mod n`. All retained `u_i=A y_i≤p^a` by j's definition, and `p^a/(2A)<c≤4p^a`. Thus the inequalities needed for (15) through y hold. In particular `c<H` for large p. The repeated levels are distinct, of size `∼p/n`; `k_open∼p/(2P)` is distinct as well by m large in §2 and the sizes of n,P. The new complementary label below is much larger than n and of size `p^{b+o(1)}` in version 2, polylogarithmic in version 1; it gives a direct level much larger than k and distinct from the opening (choose D large in version 1).
+
+### 6.2. The last arithmetic test
+
+Set `q₀=4F−1`. It suffices to find a positive integer t with `t²|F` and a z as desired, with
+
+    q₀ | z²+4p t²,       (z,t)=1.                                    (17)
+
+Indeed use `G=t², d=F/t², u=d z, K=(p+4G u²)/q₀` in II, so `x′=F V`, `q₀ V=p+d z²`, `(z,V)=1`. The coefficient-one reduction with root `t u` has the same debt z since `(t u,x′)=td`. The lift (17) itself has credit F and quotient one. The earlier lock applies after reduction: `q₀≤p^.06`, `t u=Fz/t≤p^.08`, since `b<.04` and `E,Z=p^o(1)`. Compare §4's size calculation, which requires only `k≥p^.94`, `x/k≤p^.06`, squarefree coefficient `≤p^.06`, root `≤p^.08` and debt above one. There is no claim of retaining a denominator in the new lift.
+
+**Version 1.** Choose `X<y<2X` in the required class with `q₀=4y−1` prime split for `−p`. In its progression the GRH log-weighted main term is `≫X/B_*` with error `O(√X L²)` as in §2. Choose D larger than twice the exponent bound for `B_*` plus 20. Exclude all prime divisors of `1+4p i²` for `1≤i≤⌊w⌋`, costing `O(wL)` log weight. For a root z₀ of `−4p mod q₀`, the shortest circle gap among multiples `0,...,⌊w⌋` gives `1≤t′≤⌊w⌋`, `0<z′≤q₀/(⌊w⌋+1)`, `z′≡±t′z₀ mod q₀`. Divide both by their gcd (a unit mod q₀), giving t,z of (17); z cannot equal one by the deletion, and `t²|F` by construction. This proves version 1.
+
+### 6.3. Collecting old factors with a prescribed last debt class
+
+**Version 2.** Adapt [CHARGE](../z129/CHARGE.md) §4's CRT cosine argument. Choose J distinct primes in `(L^200,2L^200]` split for `−p`, avoiding `4E B_*`, and write S for their product. The same GRH estimate supplies them; `log S=(.02+o(1))log X`, `log E≤.0003J` eventually. Take
+
+    q₀=S q=4E y−1,     X<y<2X,       y≡y_* mod B_*,
+
+with q prime split for `−p`. This is one reduced progression modulo `4E B_*` for q. The primes are relatively equidistributed on units modulo S: on this interval of scale `Q=4EX/S=X^{.98+o(1)}` even the joint modulus `4E B_* S=X^{.02+o(1)}` permits the GRH error `O(√Q L²)` against log-weighted main term `≫Q/(4E B_* S)` per class. We may sample with log weights.
+
+For each integer `1≤M≤Z` coprime to S and any class v mod M, take independent uniform root signs for `z²≡−4p mod q₀`. The normalized representatives of `(z−v)/M modulo q₀`, divided by q₀, have absolute Fourier coefficient at frequency i bounded by
+
+    ∏_{l|S prime} |cos(2π i z_l (M(q₀/l))⁻¹/l)|,
+
+where `z_l` is any fixed unit root mod l and the inverse is taken mod l. Indeed the translation contributes only a phase, and q's factor can be omitted. Here `q>Z`. For `1≤i≤exp(.03J)` only `o(J)` primes of S divide i. By the unit equidistribution in q, averaging the nonnegative product costs at most `exp(−.33J)` for large p: the inverses are independent uniform units in the model, with mean squared cosine at most 1/2 for each prime not dividing i. Markov at `exp(−.1J)` and a union bound over i,M therefore give a single q for which all these coefficients are small, uniformly also in v. Erdős–Turán bounds the discrepancy by `O(exp(−.03J))`. With `0≤v<M` the normalized arc for `X/Z<z<2X/Z` has length `X/(Z M q₀)≥1/(8 E Z²)` and lies inside the unit interval. This dominates the discrepancy and gives (17) with `t=1` for every required class. All of these choices are at the same p. ∎
