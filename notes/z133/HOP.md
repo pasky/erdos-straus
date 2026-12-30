@@ -1,0 +1,112 @@
+# HOP — a difference of two squares between a guarded root and a small level
+
+## §0
+
+Result: At each sufficiently large hard prime, one can transfer a short-root debt `H=p^{1−o(1)}` to **polylogarithmic** debts of either type. Every debt at the old level exceeds `p^{1/4−ε}` for each fixed ε>0. The whole old debt H enters the new credit even after a choice of uncredited factor and orientation.
+
+Label: PROVED relative to Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deduction not formalized), the classical GRH prime-character estimate, Mertens, quadratic reciprocity, CRT and prime-power lifting, and the upper and lower fundamental lemma of the sieve in fixed dimension. No effective onset. Compare [CHARGE](../z129/CHARGE.md) §§2–3, [RANK](../z131/RANK.md) §§1–3, [DILATE](../z131/DILATE.md) §§1–2 and [BACK](../z131/BACK.md) §1.
+
+Scope: Jointly engineered levels. **Neither displayed lift is asserted to minimize.** The minimum values at the levels fall strictly, but the smaller one need not absorb the larger one. No iteration from given data or ES conclusion. The huge numerator of the opening rational error, and the large new credit, are permitted here. The terminal debt prescription is modular, not an individual target. No priority claim.
+
+Review: none.
+
+Triage: NULL (prescribed-prime partial transfer).
+
+STATUS delta: none.
+
+|Screen|Where|
+|---|---|
+|F1 odd squares|No split bank primes `r≡3 mod 4` for `−p` at an odd unit square.|
+|F2 numerator eight|The square coefficient 4, exact parity of H and two complementary factors of `p+4H²` are used. No even-factor assertion or prediction at 131,241.|
+|F3 composites|Prime p enters character independence and all gcd reversals. No inference at 4545.|
+|F4 restricted|Not an integral triple, much less ★, López or II₁ at 409,2521,3361.|
+
+All sampling, also at near squares, fixes p. The new step over a reciprocal arc is to make the opening factorization exact **by choosing the small level first**. Its two forced factors then have to pass a *joint* rank test. This beats a scale constraint for the link, not B2: even a polylogarithmic root need not divide the residual factor. A competing minimum need not travel along this link.
+
+## 1. Interface and arithmetic
+
+Let p be prime in `{1,121,169,289,361,529} mod 840`, `L=log p`. At a direct `0<k<p`, `k≡3 mod 4`, `x=(p+k)/4`, use the positive-integer data
+
+    T=1 (I) or p (II),     G|x,   k | T+4G u²,
+    d=(u,x/G),   c=u/d (debt),   Gd (credit),   v=x/(Gd).
+
+Equivalently, writing `α=p/T`,
+
+    x=Gdv,     (v,c)=1,      kh=v+αd c²,     u=dc.                  (1)
+
+Multiply the original congruence by v and use `4x≡p mod k` and `(k,px)=1`. The quotient h and **shift price** hv are as in [FORCE](../z132/FORCE.md) §1; the **lift price** is `Gu`. Debt one suffices: explicitly
+
+    4/p = 1/x + 1/(p h Gd) + α c²/(p Gv h).
+
+**Theorem.** Fix any positive integer J. There are absolute constants for this J, `m,C`, and for each sufficiently large p a product `P` of m distinct primes in `(L⁸,2L⁸]`, partitioned into J banks. With `U=L^C` one obtains `≫ U/(P log³ U)` distinct integers `U<t<2U` with the following simultaneous properties. Implicit constants may depend on J. The corresponding H, k and k₀ are each individually distinct within this construction (strictly increasing in t).
+
+    a=t−P,    b=t+P,    k=ab,    x=(p+k)/4=PH,
+    k₀=2H+b,    x₀=(p+k₀)/4,    (H,x₀)=(b,x₀)=1.                    (2)
+
+* At k₀, Type II with `G=1, u=H<k₀/2` gives credit 1, debt and price H, with `H∼p/(4P)`. At k₀ even the **unrestricted minimum**, over both types and all lifts and credits, is `>p^{1/4−ε}` for each fixed ε>0 once p is large enough in terms of ε,J.
+* At k the columns of **each bank separately** span all binary sign vectors at the distinct prime divisors of k: the column at r is `((r/q))_{q|k, q prime}` with Legendre symbols written as signs. Here `P=U^δ` with `δ=8m/C+o(1)` small. Both a and b have all their prime factors `>U^γ` for a constant `γ>8m/C`.
+* After seeing the levels, select **any** divisor v of P leaving one whole bank free. For either T one may take **either** `d|P/v` (small gcd) **or** `G|P/v` (small coefficient), choosing the divisor by signs, with exact credit `x/v`, hence containing H. For any requested class modulo `M` coprime to `kv` one may take the exact debt c in that class with `1<c≤2kvM`. In particular `M≤L^A` for any fixed A leaves c polylogarithmic, and also hv polylogarithmic in II with small gcd. Taking v=1 gives full credit. No slot retention is required.
+
+**Opening proof.** We will have `P≡3 mod 4`, `t≡2 mod 4`, `t²≡−p mod P`. Then `k≡3 mod 8`, H is an odd integer, `a≡3 mod 4`, `b≡1 mod 4`, and both levels are direct by size. The point of the choice is
+
+    p+4H²=(2H−a)(2H+b),       4x₀=(2P+1) k₀−b².                     (3)
+
+Thus the opening lift exists with the stated debt by (2). The root is just below half its level. This is not a bound for a compact-state remainder.
+
+For any competing debt `z≤p^{1/4−ε}` write `x₀=F D V` as in (1). Since `p≡−b² mod k₀` we have
+
+    I: k₀ | V−b²D z²,                II: k₀ | V+D z².
+
+Equality to zero in I would imply `b|x₀`. Hence `V≥k₀/2` or `D≥k₀/(2b²z²)`. In the first case `F D²≤(2x₀/k₀)²=p^{o(1)}`; the lift congruence requires divisibility of `1+4F D² z²` or `4F D² z²−b²` by k₀, impossible by size and the oddness of b. In the second case `F V²≤(2x₀ b² z²/k₀)²≤p^{1−4ε+o(1)}`. Multiply the displayed congruences by `4F V` to obtain
+
+    I: k₀ | 4F V²+b⁴z²,             II: k₀ | 4F V²−b²z².
+
+Both dividends are strictly smaller than k₀ in absolute value. Equality in II would require every prime of b to divide `2F V`, contradicting (2). This proves the guard. The distinction from equality of the old minimum with H is essential. For example, if k₀ has at least two distinct prime factors then the roots of `4u²≡b² mod k₀` also include mixed signs, and the guard does not identify a shortest one.
+
+**Transfer proof.** For small d solve `c²≡−v/(αd) mod k`; for small G solve `c²≡−4Gv²/(αp) mod k` since `4Gvd≡p mod k`. All quantities are units. In either case, even after fixing arbitrary in/out choices on `P/v` outside one free bank, the latter supplies the signs at all primes of k. Thus a unit root exists modulo k. Lift by CRT to `c≡1 mod v` and the requested class mod M, adding `kvM` if the representative is 1. Then `(v,c)=1` gives the exact gcd and debt as in (1). For `M≤L^A` even the displayed old price H is paid with a power-factor debt drop; the new price is `xc/v` and can be much larger, not smaller. No distribution of the chosen roots modulo k is needed. ∎
+
+## 2. Supply with the two factors present
+
+Choose in order: sufficiently small fixed `γ>0`, then sufficiently small `0<η<.05`, then sufficiently large odd m (partition into J nearly equal banks), then `C` so large that `P≤U^{min(γ,η)/10}` and `U^γ>L³`. Take the primes of P all `7 mod 12`, split for `−p`. To see availability, apply the Dirichlet GRH estimate for log-weighted prime sums to the progression projector and the sign `(−p/r)` on `(L⁸,2L⁸]`: all twisted characters remain nonprincipal by ramification at p. The error `O(L⁴ log²(p L⁸))` is negligible compared with the main term `≫L⁸`. In particular `P≡1 mod 3` and `P≡3 mod 4`.
+
+Choose one class of t modulo `4P` with the two requirements in §1. At each r the two opposite roots have **opposite** Legendre signs `(t/r)`, so we can make these signs nonconstant on every bank. Then by reciprocity
+
+    (r/a)=−(t/r),       (r/b)=(t/r).                                  (4)
+
+Here the left symbols are Jacobi. In particular neither total vector is trivial on a bank, nor is their product. The two numbers a,b are coprime since their difference is `2P` and each is a unit modulo `2P`.
+
+### 2.1. Roughness, gcds and a divisor gap
+
+Require `a,b,(a−1)/2` free of primes `≤Z=U^γ`. They are odd. At each odd prime l outside P the forbidden t classes are `P,−P,P+1 mod l`, giving `ν(l)=3` except `ν(l)=2` at divisors of `2P+1` (including 3); put ν=0 at 2P's prime divisors. For
+
+    W(z)=∏_{l≤z prime}(1−ν(l)/l)
+
+we have `W(Z)≫(log U)^{-3}` by Mertens. The lower fundamental lemma in dimension three gives at least
+
+    c₀ (U/P) W(Z)                                                     (5)
+
+survivors, for some absolute `c₀>0`. Indeed the dimension bound with uniform constant follows from `ν≤3`, treating 2,3 separately. At squarefree n supported on sieve primes the remainder is `O(3^ω(n))` by CRT on the chosen progression. Level `U^.1` suffices if γ is small enough, with negligible total error by the elementary divisor bound.
+
+For these survivors `(b,x₀)=1`: `4x₀≡(4P+2)H mod b`, H is prime to b by `4PH=p+ab`, and `2P+1<Z`. A prime dividing `(H,x₀)` divides `a−1` by `4x₀=(4P+2)H−b(a−1)`; it is odd and must divide `p+2P+1` by reduction modulo that prime. Above Z these `O(L)` primes together exclude only `O(L(U/(PZ)+1))` choices by CRT, negligible in (5).
+
+Discard also any t for which a or b has a divisor w in `[U^{1/2−η},3U^{1/2}]`. For each such w, necessarily free of primes through Z, requiring it to divide the selected factor gives one t class modulo `4P w`. Its length is `≫U^.4`; applying the same sieve (upper bound) to that progression costs `≪U W(Z)/(P w)` uniformly. The sum of `1/w` over these rough integers is `O_γ(η+1/log U)` by dyadic summation: the upper sieve for the integers gives `O_γ(D/log U)` in each dyad about D there. In both upper sieves one may use level `U^.1` as above. Thus choose η small enough after γ to lose at most a quarter of (5). In particular **every** divisor of a or b has its smaller member of the complementary pair `≤U^{1/2−η}`. Constants throughout these deletions are uniform in m,C subject to the size assumptions.
+
+### 2.2. Rank deletion
+
+In one bank with prime product B and number of columns n, failure would give a squarefree divisor `f>1` of k with all `(r/f)=1` there. Write `f=f_a f_b` according to a and b. For `j=a,b` put `s_j=min(f_j,j/f_j)`. By (4), `s_a=s_b=1` is impossible: the three nonempty choices of whole factors all have nontrivial sign. Otherwise the pair satisfies
+
+    (r/s_a)(r/s_b)=(r/a)^i (r/b)^j        for every r of B,          (6)
+
+for some `i,j∈{0,1}`, indicating the two complement choices. This holds even with prime powers dividing k, since Jacobi signs invert to themselves. Both s are 1 or Z-rough in `(Z,U^{1/2−η}]`; they are coprime. For fixed such s the congruences `s_a|a, s_b|b` give one progression modulo `4P s_a s_b`. Its length is `≫U^η`. On this progression the count surviving the roughness test is at most
+
+    O_{γ,η}( U W(Z)/(P s_a s_b) ).                                   (7)
+
+Indeed use upper sieve only to `Z′=U^{γ′}` with sufficiently small fixed `γ′<min(η/100,γ)`, level `U^{η/2}`; the relative product `W(Z′)/W(Z)` is bounded in terms of the exponents by the same dimension bound. No s removes any of the sieve primes. The accumulated remainder for each progression is negligible **relative to its own upper bound**.
+
+For one nonunit s-variable (meaning here `s>1`) the total harmonic weight of Z-rough numbers in the range in any single reduced class modulo `4B` is `≪_γ 1/B`. Indeed each dyad starting at `D≥Z/2` costs `O_γ(1/(B log U))` by upper sieve to `U^{γ/100}` at level `U^{γ/2}` on the progression there; `B≤U^{γ/10}`. Removing the primes dividing `4B` from this sieve costs only an absolute factor, since the primes of B exceed `L⁸` and m is fixed. The same weight summed without classes is `O_γ(1)`. Hold one s fixed and vary a nontrivial one. For each choice of its odd class mod 4, (6) prescribes one Legendre sign at each prime dividing B by reciprocity. Therefore at most `2φ(B)/2^n` classes remain. Dropping coprimality after (7) for this harmonic upper bound, the sum of `1/(s_a s_b)` is `O_γ(2^{-n})` even after summing the four complement choices and which variable is nontrivial.
+
+Consequently the loss relative to (5) is `O_{γ,η}(2^{-n})` per bank. Take m sufficiently large for all J together and C as specified. This proves §1. The repeated use of the divisor gap before (7) matters: bounding the product of the smaller factors by `√k` alone might leave a progression of length less than one. ∎
+
+## 3. What remains
+
+At v=1, II, small d, the last congruence is `k|1+d c²`, with `d|P`, exact debt c and `h=(1+d c²)/k`. The bank is composed of primes split for `−p`, but the terminal claim is only a choice of a square root and its lifts. Even when `d|x` this does not put c into the budget of x. The level `(2)` does not retain an integral slot by design; no cancellation of the factor `c²` in (1) is forced. Polylogarithmic shift price and debt alone also do not imply the retained-slot and nested-credit hypotheses of [HINGE](../z132/HINGE.md) §6. The proof does not transfer from an arbitrary incoming minimum, nor supply divisors for an independent accepting criterion at this same p.
