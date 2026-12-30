@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At global debt H, every active direct label q has `q≥3H`, and near this floor its small denominator primes must be independent modulo squares and sign (§2). With the non-direct levels admitted in §1, even **one** reciprocal Type I activation forces `q≤9+2(q−3H)²` as well. These are simultaneous constraints, without keeping any slot of a minimizing triple.
+Result: At global minimum debt J every active label q has `q≥3J`. Below `7J/2` when J>1, active prime labels in the hard classes are `1 mod 3` and the small prime-power factors of composite labels obey (6). The floor improves by a square-root term for split labels and, with the non-direct levels admitted in §1, for reciprocal Type I activation. These are simultaneous constraints, without keeping any slot of a minimizing triple.
 
 Label: PROVED elementary (nonemptiness can use Dirichlet and quadratic reciprocity; explicit asymptotic comparison in §1 relative to z127 LEAST as there).
 
@@ -80,4 +80,39 @@ If `−e` is square use (4) at `d=e`. Suppose instead e is a square modulo q. Re
 
 For `q>9+4eΔ²` this is equality over the integers, with both A and A′ nonzero by (4). It would make the squarefree `e>1` a rational square. Thus the small prime classes are independent. The unit group modulo odd q modulo its squares has dimension `ω(q)` over the two-element field by CRT, and `−1` is nonsquare as `q≡3 mod 4`. This proves part 3. ∎
 
-**Increasing the interval using known factors.** For instance, for a prime q at X, `q≡7 mod 8` implies `2|X` and gives `q≤9+8Δ²`. If also `p≡1 mod 3`, then `q≡2 mod 3` gives `3|X`, hence `q≤9+12Δ²`. Thus at a hard prime any active prime q with `q>9+12Δ²` must be `19 mod 24`. This is not an existence assertion for a prime near the floor.
+**Increasing the interval using known factors.** For instance, for a prime q at X, `q≡7 mod 8` implies `2|X` and gives `q≤9+8Δ²`. If also `p≡1 mod 3`, then `q≡2 mod 3` gives `3|X`, hence `q≤9+12Δ²`. Thus at a hard prime any X-active prime q with `q>9+12Δ²` must be `19 mod 24`. This is not an existence assertion for a prime near the floor.
+
+## 3. Larger intervals at 3 and at every exact prime power
+
+Keep N,J as in §2. For **every** activating divisor d, in addition to (3) we can use
+
+    |2f t|_q for f|d,             |f t|_q for f²|d.                 (5)
+
+For the first, the signed ratio `f/(d/f)` is `−(f/r)²` mod q. Use `(b,a)=(f,d/f)` at `X:II`, or `(c,a)=(f,d/f)` at `Y:I`; the second follows directly from (3) at `d/f²`. In particular if `3|d`, then `J≤|6t|_q≤2Δ` and `q≥7J/2`. If `9|d`, then `J≤|3t|_q≤Δ` and `q≥4J`.
+
+* Below `7J/2` we must have `9∤N`: otherwise multiply an activating d prime to 3 by 9. And if `3|N`, the class of 3 cannot be in the span of sign and the primes of `N/3` modulo squares. Indeed a relation gives some squarefree product e of primes of `N/3` with `3e` a square or a negative square. In the first case toggle `3e` on a squarefree activating d as in §2; in the second use `3e` directly. Both give an activating divisor divisible by 3. In particular for `p≡1 mod 3`, `J>1`, any active **prime** `q<7J/2` must satisfy `q≡1 mod 3`: q cannot be 3 and otherwise `q≡2 mod 3` implies `3|N` and the sign alone spans all squareclasses.
+* Even in the larger interval `q<4J`, `27∤N`: multiply a d with `v₃(d)≤1` by 9. When 3 is square modulo q and `3|N` we can choose d with `v₃(d)=v₃(N)`, so `9∤N`. For a prime `q≡2 mod 3` here 3 is indeed square by reciprocity (`q≡11 mod 12`).
+
+There is a simultaneous cost on **q itself**. Write `P∥q` here for the full power of a prime in q. For every active N with `q<4J`,
+
+    Σ_{P∥q, P≠3} (P,3)/P  ≤  2Δ/q.                                 (6)
+
+To see this take a single activating d and vary all CRT orientations of r. Each flip at P adds a fixed nonzero shift of exact additive order P to t: choose local signs once, then flip each chosen one independently. Thus it adds a shift of order `P/(P,3)` to `3t`. All resulting residues have representatives A in `[-Δ,Δ]` by (4). Since `4Δ<q`, the difference across an edge in a fixed direction, taken from the unflipped to the flipped choice, is the **same integer** whatever the other choices. Therefore the width of the A-values is the sum of the absolute differences in the independent directions (choose all positive or all negative increments). This is at least the left side of (6) multiplied by q. The P=3 term genuinely disappears in this argument.
+
+**Sharpness of the constant in the sixfold test itself.** For the costs `|t|,|2t|,|6t|` alone on the unit circle, the maximum of the minimum is 2/7: the upper bound was just proved; take `t=2/7`. This is not a sharpness example for the arithmetic constraints.
+
+## 4. Split labels get the square-root gain even in the direct minimum
+
+Suppose `q≡3 mod 4`, `q³≤p`, and `s²≡−p mod q`. Take `J=D`. Then
+
+    q≤9+(q−3D)².                                                      (7)
+
+Use §2 with `d=X`, `r=s/2`. It supplies costs `|s/2|,|1/s|,|2/s|` at X. A further cost `h=|s|_q` comes from a **changed** direct level with the static slot `pC`, `C=(q+1)/4`: use
+
+    G=C,   a=c=1,   b=(p+h²)/q,   k=4G b−p=(p+(q+1)h²)/q.
+
+This is `X:II` at k. Indeed it is positive, `k≡3 mod 4`, and `k<p` since `(q+1)h²≤(q+1)q²/4<(q−1)p`. Thus `D≤|s|_q` too.
+
+Use the static row again with `h′=|2s|_q`, `G=c=1`, `a=C`, `b=(p+C h′²)/q`. Its level `k′=(p+4C² h′²)/q` is direct since `4C² h′²≤(q+1)²q²/16<(q−1)p`. Thus both `|s|,|2s|` and `|1/s|,|2/s|` are pairs of available costs. The arc argument in (4) gives `A≡3s, B≡3/s` with `|A|,|B|≤Δ`. If `q≥4D` then `Δ≥q/4`, and `q≤9+q²/16` gives (7) anyway. Otherwise `Δ<q/4`. The other pair `|s/2|,|s|` gives `A′≡3s/2` with `|A′|≤Δ`. Consequently `A=2A′` as integers, by `3Δ<q`. Thus `AB−9` is odd and divisible by q. This proves (7).
+
+For all sufficiently large p, (7) holds also for split `q<p` without the cube cutoff: the only nontrivial range `q<4D` satisfies it by the §1 comparison. No numerical onset from that comparison is used. Even when `q>3D`, the contradiction would need an **actual** split q close enough, or a violation of the constraints of §§2–3. In particular at `D=2` the exclusions are largely silent. I cannot force such a violation.
