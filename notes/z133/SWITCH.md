@@ -12,6 +12,10 @@ Separate result: On [CUSP](CUSP.md)'s linked small-gcd Type II population one ca
 
 Label: §§6–7 PROVED relative to [CUSP](CUSP.md) §§1–4 at `7c57852c3` incl. its inputs (not an independent audit), §2's elementary digit estimate and classical prime estimates as above, [COVER](../z131/COVER.md) §1, and elementary arithmetic. Not a third minimum or an integral exit. Screens as above; CUSP has its own split launch prime, not HUB's.
 
+Main strengthening (§§8–10): On the same size of b-population at a different small direct level, an interval of credits `b|credit|A` admits **only Type I**, all at its top A, and the minimum there lies between `X^{1/2−o(1)}` and `2X L^−.82`. This uses large coefficients, not the full-credit family in (1). Nearby larger credits using few extra indicated primes also exclude Type II and payment.
+
+Label: PROVED relative to the inputs of §§1–5, and [MATCH](MATCH.md) §4 at `013465381` including its [ONETAG](ONETAG.md) input, plus the elementary maximal divisor bound. Not a minimum over arbitrary credits. No assertion that this restriction can be iterated. Screens as above.
+
 Review: none.
 
 Triage: NULL (partial switch; no ES result).
@@ -202,3 +206,130 @@ The second follows also from `k|1+p d z²`. Thus for every fixed `0<δ<1`, excep
     (z,h)=1,        (z,A)=(z,h x−g z²)=1.
 
 The Type II second denominator is `p x h`. Consequently **no next lift of either type can retain x as first, pA as second, or `p x h` as second, and credit even one prime of z**: every such credit divides x, A or xh respectively. The obstruction does not require the next lift to be a payment. For a transfer without a credit requirement, an integral solution retaining pA asks for `r s|A`, `h|r+s`, since the residual `h/A` is reduced. Thus even this shared reading does not provide the tied divisor. These conclusions concern the specified slot, not a prohibition on arbitrary transfers.
+
+## 8. Forcing Type I on a credit interval
+
+Return to the input b of §1, **not** to the triples in §6. Use the same `M,V_j,k_j` but a different length J. Write `rad_M(n)` for the product of the M-primes of n and `sf(n)` for its squarefree part, so `n/sf(n)` is a square.
+
+**Theorem.** For all sufficiently large hard primes p, outside `O(X L^−.14)` integers `X<b<2X`, one can select at least `L^.018` indices `j≤L^.95` as follows. At `k=k_j, V=V_j, x=bV`, choose
+
+    B | rad_M(b),      F | rad_M(V),      G=(b/B) F,      A=bF.        (9)
+
+The M-primes of x occur just once. One can prescribe inclusion or exclusion at **any** `≤.001w` of these primes in B or F (according to which of b,V they divide), after selecting j. The choice satisfies:
+
+* A Type I lift has coefficient G, credit A, gcd B, debt `z∈(X L^−.82,2X L^−.82)` with `(z,x)=1`. In fact any open subinterval of `(0,k)` of length `X L^−.82` works for placing z.
+* For **any** product U of `≤.001w` distinct M-primes of `V/F`, every lift of either type with credit `A′|AU` is Type I with coefficient `G′` satisfying `sf(G′)=sf(G)`. No limit on root, debt or gcd. This includes `U=1`.
+* Thus for `b|A′|AU` necessarily `A|A′`, since `F|sf(G)` and `(F,b)=1`. Every such lift has debt `>X^{1/2−1/√w}`. In particular with `U=1`, **all** transfers in the interval use A, at which the minimum is strictly less than b, of type I only and still unpaid. Also one can require `F>1` (e.g. prescribe one column), so no lift at all has credit dividing b.
+
+Here `G,A=X^{1+o(1)}`, far below x, unlike (1). The old denominator slots are not fixed. By HUB §1 the choices can follow a strict `H→b` between its unrestricted Type II minima on at least `X L^−.13` distinct b. Each new j and its data may depend on the arriving b; a joint exception with §§1–5 still fits. We do **not** claim the exhibited root achieves the interval minimum, nor that any unrestricted minimizer at k lies in the interval. See also [MATCH](MATCH.md) §§1–3 for lower costs when one leaves this interval.
+
+The new step is to count **pairs of representations** of the two sign targets on the *allowed support*. An arbitrary rival coefficient can use all of b, even its very large factors. Use the smaller of the b-part and its complement in the rival squarefree kernel; one sign test then involves the b-digit, the other or their quotient a character on primes. This is not a rank assertion on every divisor of x.
+
+### 8.1. Profiles and margins
+
+By the b-count argument of §2 drop `β=ω_M(b)/w` outside `[.5,1.6]` at cost `O(X L^−.15)` (both endpoint rates `>.152`; beyond `100w` use the unordered-list bound). Round β **down** to β₀ at mesh .001. Use, for each of the finitely many β₀,
+
+    a=1.30,    ρ=1+β₀,     σ=D₀(ρ)+D₀(a)+.020,     J=⌊L^σ⌋.
+
+Thus `1.5≤ρ≤2.6`, `σ<.946`, `ρℓ−σ>.856` by concavity and the endpoints. Use §2 on the whole b interval at each choice, then restrict β. There is no D-prescription here. We have at least `L^.019` indices with
+
+    ω_M(k)=⌊ρw⌋,    ω_M(V)=⌊aw⌋,    ω_M(x)=(β+a)w+O(1),             (10)
+
+and no M-square at x,k except for `O(X L^−.14)` b. Indeed the mean exponent in §2 is .020 and the 400th moment still suffices (`L^−500(2J)^400` is negligible even at `σ=.946`); we do not need the inert-prime test. The square deletions cost `O(X L^−97)`.
+
+We can insist on all of the following at a cost `O(XJ L^−5)` in pairs, before the next rank deletion:
+
+1. `ω(k)≤(ρ+.001)w`, and `ω(x)≤w²`.
+2. At least `⌊(ρ−.003)w⌋` of the M-primes on k exceed `L^C` for any fixed sufficiently large C chosen below.
+
+Indeed, for `k≤16XJ`, §3's outside-prime divisor moment applies also to k and to the larger outside set obtained by raising the floor to `L^C` (extra harmonic mass `O_C(1)`). Markov at `2^{.001w}` with a sufficiently high fixed moment gives arbitrary log savings, and `τ(x)` with §3's second moment bounds the pair multiplicity. Likewise `τ(x)≥2^{w²}` is negligible even at the pair weight.
+
+The full rank of §4, with up to `.001w` deletions, fails on at most
+
+    XJ L^{−D₀(ρ)−(β+a−ρ)ℓ+.019+o(1)} + O(XJ L^−5)                    (11)
+
+pairs on (10) at each β. This is (6) and (5) with `z=β+a+O(1/w)`; no b-hit distribution **conditional on the labels** is needed. The number of possible β is `O(w)`. Since `β+a−ρ≥.30`, removing b that lose `≥L^.019/4` indices this way costs
+
+    ≤ X L^{D₀(a)+.020−.019−.30ℓ+.019+o(1)} + O(X L^−4)
+      ≪ X L^−.14,
+
+using `.30ℓ−D₀(a)>.1668`. All displayed numerical margins can also be checked by the log series in HUB §4.
+
+For each remaining pair the Type I sign condition on (9) is `−b B F` square on k. By rank-nullity the number of ordered choices `(B,F)` satisfying it after any of the prescribed column tests is at least
+
+    2^{(β+a−ρ−.002)w+O(1)}.                                         (12)
+
+Indeed b supplies a fixed twist; multiplication by B instead of division differs by a square, and each eligible product gives a liftable unit square at every prime power. We will discard some of these choices **before** choosing the root.
+
+## 9. Two targets on the actual support
+
+At each `(b,j)` on (10) count tuples `(B,F,E′,H,T)` with B,F as in (9), `E′|b` squarefree, `H|rad_M(V)`, `ω(H/(H,F))≤.001w`, and `T=1` or p. Discard the diagonal `T=1, E′H=sf(G)`. Require the two tests
+
+    (−b B F/r)=1,          (−T E′ H/r)=1                            (13)
+
+at **every M-prime r of k**. The first is necessary for the candidate, the second is necessary for any rival with coefficient of squarefree part `E′H`. Indeed taking the sign in `k|T+4G′u²` gives the second condition because the entries are units. Every coefficient dividing `AU` has squarefree part of the indicated form: primes outside b in that coefficient come only from F and U. Accounting for prime powers on b by the squarefree kernel loses no case.
+
+**Pair bound.** At fixed β, summed over these b and j, the tuple count normalized by XJ is at most
+
+    L^{−D₀(β)−D₀(a)−D₀(ρ) + 2βℓ + a log 3 + .009 − 2ρℓ + o(1)}.       (14)
+
+We prove this bound without treating the factors above M as random.
+
+### 9.1. A fixed small divisor
+
+Set `E=min(E′,b/E′)≤√(2X)`; separate `E′=E` and `E′=b/E` (an overlap is harmless). Condition on `E|b`, of normalized cost `O(1/E)`. Require E squarefree on M since x is such. The digit count of §2 applies to the pair `(b/E,⌈p/(4b)⌉)` at all moduli `p^{o(1)}`, uniformly even for this E. For clarity write `s=b/E`; in a class of s mod m the length is `N≍X/(Em)`, at least `p^{.025−o(1)}`. The phase at frequency `1≤j′≤p^.001` has magnitude `H₀≍j′ p/(Xm)`. If `R₀=log H₀/log N`, choose an integer r in `[R₀+.55,R₀+1.55]` (eventually `19≤r≤40`). The r-th derivative in the progression index is comparable to `H₀ N^−r` with constant sign. After `r−2` differences of shifts at most `N^.005` the second derivative has size between `N^−1.56` and `N^−.35` by integration. Its normalized estimate is `O(N^−.15)` and taking back the differences still saves a fixed power. This proves the claimed uniformity by Erdős–Turán.
+
+At M-primes outside E, the digits of b and V are therefore modelled by two independent uniform digits, with power-small errors for the truncated lists below. If `l=ω_M(E)`, count `βw−l` further hits on b, `⌊aw⌋` hits on V and `⌊ρw⌋` on k, disjoint. At primes of E the b-hit was automatic, V must avoid these primes and k cannot have them. We drop the V exclusions there in the upper bound. At each prime in the other b or V lists use the upper probability `1/r`. Given the b,V lists (including the automatic factors), the B choices number `2^{βw}`. The F,H choices number at most
+
+    3^{⌊aw⌋} ∑_{i≤.001w} binom(⌊aw⌋,i) ≤ L^{a log 3+.009+o(1)},
+
+by specifying the outside-F positions of H first; each other position has at most three possibilities. All B,F,H are now fixed from genuine lists.
+
+### 9.2. The two sign costs
+
+At a prime r on the k-list we have b nonzero and then one prescribed V. Conditional on the k-hit, b is uniform nonzero. We show the harmonic cost of a new k-list prime is `≤w/4+o(w)` uniformly, including both tests in (13).
+
+* If `E′=E`, then `−T E H` is a fixed negative integer. Its sign is positive on half the harmonic mass of M by the GRH estimate of §4. The b-digit in the first test supplies another factor `1/2`.
+* If `E′=b/E`, the quotient of the two signs is the character of `T B F E H`. For `T=p` it has odd valuation at p. For `T=1` it is still nonprincipal: a square here is exactly equality of the square classes of `G=(b/B)F` and `(b/E)H`, the discarded diagonal since `E′H` is squarefree. This test is decidable from the listed data even when we upper bound by dropping other restrictions on `b/E`. Again it costs half the harmonic mass by GRH. Where it holds the b-digit costs another factor `1/2`.
+
+All conductors are polynomial in p, and deleting the primes of the fixed lists and E from the harmonic sums costs `o(1)`. These counts use independent digits only on the disjoint lists. In particular they do not condition on bare Legendre data of a large factor.
+
+At the remaining primes exclude all b,V,k hits. Exactly as in §2, upper Bonferroni gives `L^{−3+o(1)}`: their union probability is `3/r+O(1/r²)` and the listed primes have negligible reciprocal mass. The first omitted term through order `10⁷w` is negligible even relative to this factor. All CRT costs use `O(w)` primes, total `p^{o(1)}` choices and digit pairs per E,j, including the orders of the lists and sign assignments. Thus the power errors of §9.1 are summable with the `O(1/E)` weight. In the main term sum over k-list primes first at fixed b,V lists, with mass `w/4+o(w)` and factorial division; then V and b with masses `w+o(w)`. Summing the E-weight for each l costs at most
+
+    L^{o(1)} (w+O(log w))^l/l!
+
+by the outside Euler product through `√(2X)` and the inside harmonic sum. Convolution in l gives the second `2^{βw}` in (14) from the b list, not the cost of summing unrestricted E harmonically. The k list gives `4^{−ρw+O(1)}`. Stirling with the no-hit factor proves (14).
+
+### 9.3. Removing competitors
+
+Discard any pair where the count just bounded is at least one half of (12), using its lower bound (with floors) before specifying columns. Thus among the remaining pairs at least one sign representation survives **every** allowed prescription, in the sense that the choice may depend on the prescription. By (14) the discarded proportion of pairs on each β, normalized as there, is at most
+
+    L^{−D₀(β)−D₀(a)−D₀(ρ) + (β−ρ)ℓ + a log(3/2)+.009+.002ℓ+o(1)}.
+
+After summing j and deleting b losing `≥L^.019/4` indices, the exponent of the b-cost relative to X is at most
+
+    .001 − .999ℓ + 1.30 log(3/2) + .009 + .002ℓ + o(1) < −.15
+
+since `β−ρ≤−.999`. This has already counted both choices of T, both choices of the small side and every allowed set of extra V letters; the `O(w)` choices of β are harmless. The surviving representation excludes every rival of (13), proving the support assertion once a lift has been made.
+
+## 10. Exact credit and the lower barrier
+
+**Root.** Use [MATCH](MATCH.md) §4 at `013465381` with parameters `ρ′=ρ−.003`, `γ′=ρℓ−.01`, `δ=.002`, `A=40` there. Thus `γ′+2δ<ρ′ℓ`. Use one sufficiently large fixed prime floor exponent C in §8.1 for the finite choices. For **every** compatible pair B,F we need a root of
+
+    1+4b B F z² ≡ 0 mod k,      (z,x)=1.                              (15)
+
+At fixed j, specify B,F and `⌊ρ′w⌋` exact M-primes exceeding `L^C` on k, product P. In the digit model the upper cost is `1/(B F P)`. Conditional on the k hits and their exact powers, first fix the b-digits at those primes. The local roots in (15) now have fixed values, while `k/r mod r` are still independent uniform nonzero units: the second V-digit is free except for the one forbidden class. Thus the normalized orientation changes are exactly the grids required by MATCH, with the remaining orientations arbitrary. As in §5 the good event needs no assumptions on outside data. Sum over the disjoint lists with `∑1/(B F P)≤L^{3+o(1)}` and transfer by §2's digit estimate; removing all bad b for all j costs `O(X L^−30)`. Here all B,F lists have `O(w)` entries by (10), and the digits at the chosen primes need only modulus `P²`. No distribution of b under the rival tests of §9 is assumed.
+
+Every interval in §8 has relative length `≥L^−γ′` since `ρℓ−σ>.856` and `k≤16 X L^σ`. Use the coprimality part of MATCH with D there equal to 1 and with the primes of x (`≤w²` in number). We get (15); hence `G=(b/B)F, u=Bz` has exactly gcd B since `x/G=B(V/F)`. This is the required Type I lift. The number of surviving indices is at least `L^.019/2` up to the negligible pair deletions of §8.1 (discard b losing `≥L^.019/4` there too). This exceeds `L^.018` eventually.
+
+**Lower bound for all allowed credits.** Remove b whose largest square divisor exceeds `X^{2/w}`, at cost `O(X^{1−1/w})` by summing multiples. Then
+
+    G′≥sf(G)≥b/(B X^{2/w}),       A′≤b F U,
+
+because F is squarefree and coprime to b, and because of §9. Here `B≤X^{1.6/w}`, `F U≤X^{1.301/w}`. If such a Type I transfer has debt y and `b|A′|AU`, then
+
+    h′=(1+4 A′² y²/G′)/k ∈ ℕ,       b|p h′+1.
+
+Indeed the first numerator equals `1+4G′(A′ y/G′)²`, is 1 mod b since `G′|A′` and `b|A′`, and `k≡−p mod b`. Since `k>4b`, this implies `h′≤X^{8/w} y²` eventually. At `y≤X^{1/2−1/√w}` it gives `h′≤X^{1−1/√w}` for large p. Each possible h′ leaves at most `τ(ph′+1)≤X^{O(1/w)}` possible b. This costs `o(X L^−.14)` further b at fixed p, irrespective of how all data were chosen. This proves §8. ∎
+
+The last step is also a limitation: even the actual debt-one question **in this credit interval** is lost on the surviving population. If `G′=G t²` with the same square class as G is too restrictive a notation, one must allow rational t; the argument only uses `G′≥sf(G)`. Enlarging the V support beyond the counted letters, changing the credit without covering b, or choosing another direct level are all outside this exclusion.
