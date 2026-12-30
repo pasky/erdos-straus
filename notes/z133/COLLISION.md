@@ -8,6 +8,10 @@ Label: §1 PROVED internally relative to [HUB](../z132/HUB.md) §3's AP-pivot ar
 
 Result: §§2–3 keep arbitrary composite multiplier factors of prescribed log-size, and the same bounds if the giant prime is replaced by a rough part. Off a negligible extra input deletion, the profile envelope (6) improves (2) in the high-input-cost regime. Label: PROVED internally relative additionally to [SMOOTH](../z132/SMOOTH.md) §3's matrix method (not (Q)), PNT and the divisor bound.
 
+Result: §§4–5 supply the multiplier-prime variant, at the larger input cost `θ=2 log 2−1`, on actual chains. At least `X L^−.842` distinct c after two strict whole-debt decreases, or in a separate population at least `X L^−1.183` distinct c admitting also a third strict decrease (compare [THREE](../z131/THREE.md)'s `X L^−1.80`). Neither conclusion needs HUB (5) or TAIL (10).
+
+Label: §4 PROVED relative to MESH, [MANY](../z131/MANY.md) and [INTERSECT](../z131/INTERSECT.md) (1), and the adaptations in §4; §5 CONDITIONAL also on the TAIL §3 supply estimates as adapted and their inputs including INTERSECT (9) and [SIDESTEP](../z131/SIDESTEP.md) (4). These take Hughes arXiv:2612.15815v1 **proof internals as adapted**, not the published statement, and Dirichlet GRH as above, both unrefereed. Use the corrected pins and dependencies in THREE §2 and each note's §0, including the classical prime and character estimates, CRT, elementary moments, PNT, lower linear sieve, bounded differences, Mertens, Stirling, prime-band determinant estimates, Cauchy, and the [COVER](../z131/COVER.md) and MANY spacing arguments.
+
 Scope: At fixed sufficiently large hard prime p, upper bound for repeats of unfinished lifts, not payment, a minimum across levels, or ES. No numerical onset or priority claim.
 
 Review: none.
@@ -116,3 +120,68 @@ In particular the number of distinct c is at least `X L^{−θ−B(y_θ)/2−o(1
     Δ ≤ ∫ B(y) + o(1) ≤ B(∫ y)+o(1) ≤ B(y_θ)+o(1).
 
 Indeed `H_a(a+y)−1` differs from B by `o(1)` on the prefix uniformly for `0≤y≤100/h`, since `1−a≤1/(hw)` and the relevant derivative in a is `log(1+y/a)`; filling the complement with `B(1)>0` only enlarges the bound. The last inequality uses Jensen for D and its increasing branch. By (5) the heavy square contribution on each retained profile is `≤X L^{2Δ−I−α+o(1)}`. To get (6) even when `I−Δ` is small, bound `N_t(c)≤L^{o(1)}` after one more deletion: for each fixed j its jth factorial moment is `≤X L^{j(α−I)+o(1)}≤X L^{o(1)}` by the same proof as (5), using the disjoint hit lists. For any fixed `ε>0` take `j>200/ε` and discard c with `N_t(c)>L^ε`. This costs `O(X L^−100)` c across all profiles and hence negligible tuple mass by §1. Then `R(c)` on the heavy part is `≤L^{B(y_θ)−α+ε+o(1)}`. Apply successively for `ε=1/k`, k a positive integer, taking the starting points to infinity so the discard and exponent tolerances hold; no growing-j uniformity is needed. The light part retains its cap `L^{α+o(1)}`. Multiplying the resulting pointwise bound by M proves (6). ∎
+
+## 4. Supplying the multiplier-prime family
+
+Take fixed `.10≤α≤.46`, `m=⌊w/(log w)²⌋`, D the product of m distinct primes from `(w²,2w²]`, `S=2^{w−m/3}`, `S/2<s≤S`. Thus `log D=o(w)` and `D<S^.02` eventually. Use the common medium set of §1, deleting also all factors of `1+64pg j²`, `g,j≤L` positive integers; the deletion costs `o(1)` reciprocal mass. We will reach at least
+
+    X L^{−θ₀−o(1)}   distinct b,     θ₀=D(2)=2 log 2−1,                (7)
+
+with `D|b` (D without argument denotes the bank), and Type II lifts attaining the unrestricted minima with
+
+    (1,H) → (H,b) → (bs,c),     H>4b,    X<b<2X,   c∈V,
+
+such that (1) holds in the rough-label version of §2 with `g=r(s)d`, `d|D` and r(s) prime in `(L^α,2L^α]` dividing s. This g is squarefree; **it is not required to divide b**. The first arrow is MESH §1 with `g₀=1`, period D, zero class, the second is §1 here. We give the changes needed to MANY §§1–6, in particular because restricting s after counting successful labels would be unjustified.
+
+### 4.1. A fixed subfamily of multipliers
+
+Use all s having a prime divisor in the indicated interval, choosing the least such r(s), before seeing b. With MANY's indicator `I_s` that `4bs−1` has no prime divisor through S, except on relative `O(L^−100)` of the multiples of D in `(X,2X)`,
+
+    ∑_{s in subfamily} I_s ≫ S/w².                                    (8)
+
+For each candidate prime r, sift the interval of integers j with `S/2<rj≤S` by odd primes `≤S^.02` not dividing b, forbidding the one class for `4brj≡1`. The interval length is `≫S^.32` since `α≤.46`; the linear sieve at level `S^.15` has parameter `7.5>2`, errors `O(S^.15)` and gives `≫S/(rw)` such j by Mertens. Thus `≫ S/w²` distinct s survive by PNT, as s has `O(1)` prime divisors that large. Condition on b at the primes through `S^.02` (these include D's factors). At the remaining primes through S each survivor persists with probability `≫1` by Mertens and independence in the period model. Changing the digit at l changes the count by at most `2(S/l+1)` using the entire s interval; the squared costs total `O(S^{2−.02})`. Bounded differences gives failure probability `≪exp(−c S^.02/w⁴)`. The full period `exp(O(S))=X^{o(1)}` transfers this to the stated progression.
+
+**Product option.** One can instead start with any fixed set of `≫L^α/w^C` odd squarefree integers r in `(L^α,2L^α]` coprime to D, for a fixed C. Use the least available such divisor r(s). In the small sieve omit primes dividing r as well; the same lower count applies. Multipliers s have at most `τ(s)` representations. By `∑_{s≤S}τ(s)²≪S(1+log S)^3` (expand by divisors and take their gcd), Cauchy still leaves `≫S/w^{2C+5}` distinct survivors. Bounded differences then works with another fixed power of w. Everywhere (8) is used below a fixed power loss suffices. The resulting labels use the composite variant of §§2–3. This includes fixed-length products from prime dyads of positive fixed log-sizes summing to α, by PNT and bounded representation count, with the harmless constant-width change of the final interval. Nothing is selected using b except whether the fixed s passes the tests.
+
+### 4.2. Retaining full signed and spacing costs
+
+On the b progression use the MESH profile test Φ of `b²+4p`, with π its independent-digit probability. Apply MANY's definitions and weights to just this subfamily, replacing its `g|D` everywhere by `g=r(s)d`, `d|D`. In particular the small test asks for exactly the medium and band lists in (1), all split for `−pg`, no other primes through `Z₀`, and marks a pair of primes in `(X^.18,X^.19]`. The large-prime factor `R_{sg}` is the product of `1+(−pg/l)` over distinct primes `l>Z₀` of the label. Here are the checks for applying the estimates, with equation numbers in this paragraph referring to MANY:
+
+* At distinct s,u and fixed d,d′ the centered signed bound (3) still holds. In the first `R−1` expansion the distinguished-prime coefficient in (H) is now the character of `−p r(s)d`, with `r(s)d≤L`; the second label's band character uses its own `r(u)d′`. Both are fixed before the expansion in `mk+u−s=a h′` (dummy variables of MANY). The `4suD` class, `Q`-pair mark, lengths and truncations there are unchanged. INTERSECT (1) permits the coefficient integer through `L^10`, and the ordinary marks for Φ concern `b²+4p` alone with forbidden overlaps removed. No character need be inferred from the marks. All external losses in MANY §2 still fit since `S≤L^.70`, `D=L^{o(1)}`. The fact that r(s) divides s poses no unit-class issue for primes above `Z₀`.
+* `m_g` and the double-split mean in (5) are uniform at each s. For one s and distinct d,d′, the product character has nonsquare part that of `dd′`. For different s,u the small-prime label comparisons only use disjointness of their hit classes above S and fixed character tests on the respective primes. Each individual twist retains ramification at p. The same unordered-list calculation gives
+
+      a_s=∑_{d|D} m_{r(s)d}=2^{−w+m+o(m)},     S a_s=2^{2m/3+o(m)},
+
+  uniformly, since `w^.98+O(w^.3+w^.1 log w)=o(m)`. Here `a_s` denotes the mean, not the cofactor count in MANY. The model-to-interval comparison of §3 there is unchanged (at most four large prime marks, total size `X^{.76+o(1)}`; no new digit on b).
+* Consequently, centering the unsigned sum **at `I_s a_s` for each s**, (6) and (8) there bound each of its and the signed sum's Φ-weighted second moments by `π 2^{2m/3+o(m)}+O(L^−35)`. Indeed the unsigned off-diagonal uses `O(a_s a_u/S)` after separation, the same-s double splits have exponentially smaller cost than the one-split terms, and the signed diagonal uses (7) there at fixed q. Uniform exponent errors are `o(m)`. With (8) here, Chebyshev gives a positive total split count except on Φ-mass `≤π 2^{−2m/3+o(m)}+O(L^−30)`. As in MANY §4, discard squares of medium primes in any label at cost `O(L^{1−10⁹})`. We need only one split pair, not a lower count after cofactor-weight truncation.
+* Use MANY §5's covering with m in place of its bank size. It applies to each fixed s,d with `Nj₀=w−o(m)`, since `100w^.9/m=o(w^−.04)` and `log(w/m)=O(log log w)`. Thus the failure probability in independent second digits of the mandatory medium hits is `exp(−Ω(m log w))`, uniformly in the remaining orientations. The union over s,d must retain the exact split-list mass: on Φ this costs `π S 2^m 2^{−w+o(m)} exp(−Ω(m log w))+O(L^−80)` by MANY §5's digit transfer. The resulting length `n·2^{−w+m/6}≤8X·2^{−m/6}` fits inside V. One may also require `E|c` for any one fixed `E≤2^{m/7}`, since all primes of E are below S and the same independent switches may be multiplied by `E⁻¹` at the medium primes before testing the interval for `c/E`.
+
+This proves the needed exception bound on each b-profile. To transfer through the *actual* arrivals W of MESH, repeat MANY §6: for `I≤10` multiply the exception estimate by `exp(wI+O(w^.9))`, use `π≤exp(−wI+O(w^.4))` and sum the `exp(O(w^.1 log w))` profiles. The high-I tail costs `O(L^−2+o(1))` by MESH's second moment. Thus the normalized W-loss is `exp(−Ω(m))`. The proof of MESH (4) still applies at this smaller m, since `w^.98,w^.9=o(m)`: the surviving weight is `≥exp(−o(m))`, some profile retains that much, hence `I−Δ=o(1)` and `I≤θ₀+o(1)` by MESH §5. This gives (7), using `D=L^{o(1)}`. On any success `(g/n)=1` by reciprocity since each odd prime of g divides bs; splitting at every prime of n implies `(n/p)=−1`. The prescribed squarefree coefficient and §1 lock apply unchanged. ∎
+
+### 4.3. Two-drop count
+
+At `α=.455`, take one tuple per b on any set of `X L^{−θ₀+o(1)}` distinct successful b, with unit weights. Since `y_{θ₀}=2`, `B(2)=3 log 3−2 log 2−1<.90955`, (6) gives at least
+
+    X L^{−θ₀−.455−o(1)} ≥ X L^−.842
+
+**distinct c**. In particular this counts receivers, not `(c,g)` pairs. The optional fixed progression through `2^{m/7}` does not change the displayed exponent.
+
+## 5. Retaining a further move
+
+Use §4 instead with `α=.113`. We show that (7) still holds after requiring a third drop
+
+    (bs,c) → (cj,z),     X L^−.00005<z<2X L^−.00005,
+
+where `j≤L`, Type II again attains the unrestricted minimum and its coefficient is a squarefree divisor e of c. Use TAIL §3 at `t=1,δ=.0001` for every g of §4. On our common medium set and in each `F_g(c)` profile with `I≤3, ∑ hw t_i≤100w`, the number of c admitting no such extension is
+
+    ≤ X L^{−I−.5+.0001+o(1)} + O(X L^−6).                           (9)
+
+This is the sum of TAIL (6) over the column count v, using `D(v)+min(v,.9)log 2≥.5`, and its spacing and column tails. It uses **no arrival test**. For uniformity: `g≤L` is fixed in each such application. The prime twists on the incoming count are ramified at p and its two marks avoid the forbidden classes by our omissions; the free columns of c use only one further mark. The detector and the determinant comparison do not require g to divide a particular D. The normalized `O(L^−7)` per-cell remainder in TAIL suffices since the profile and v counts are `L^{o(1)}`; any full-interval spacing failure `O(X L^−30)` per g can also be added. In the extra fixed-progression option of §4, we still charge (9) on **all c**. For each actual extension use the transfer proof of §1 with `(b,s,g,c)` replaced by `(c,j,e,z)`, since `e|c`, `e` is squarefree and `n=4cj−1` divides `z²+4pe`. In particular the final move does not presume `r(j)|j` in its correction.
+
+Use the deletion of §§1–2 and the cap (4) on the unit-weight supply (7). Profiles above `I=3` cost negligibly even without (9): for heavy profiles the total is `≤X L^{Δ−I+o(1)}` and `2Δ≤I+.58046+o(1)`; for light ones use `X L^{α−I+o(1)}`. Now multiply (9) by (4) and sum over **all** g and profiles. Light profiles cost `≤X L^{α−.5+.0001+o(1)}` and heavy profiles cost `≤X L^{−.5+.0001+o(1)}` since `Δ≤I`. The absolute remainder is negligible as `I≤3`. In particular the light exponent is `−.3869`, strictly below `−θ₀=−.386294…`. We can therefore keep (7) with the extra move, and (6) now guarantees at least
+
+    X L^{−θ₀−(.90955−.113)−o(1)} ≥ X L^−1.183
+
+**distinct c with that extension available**. We may choose one history per distinct c. All decimal comparisons here follow for example from `.69314718<log 2<.69314719`, `1.09861228<log 3<1.09861229` by the series `log y=2∑_{i≥0}((y−1)/(y+1))^{2i+1}/(2i+1)` with 40 terms and the geometric tail.
+
+The `α=.455` support and `α=.113` support are not being intersected. In the latter the repetition cost is larger but (9) can pay for *every* allowed multiplier correction at once. Neither is a bound for distinct final z with arbitrary columns.
