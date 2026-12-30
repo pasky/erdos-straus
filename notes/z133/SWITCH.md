@@ -8,6 +8,10 @@ Label: PROVED relative to Dirichlet GRH (external Lean check reported, unreferee
 
 Scope: At **fixed p**. The first two HUB lifts attain unrestricted minima, **the new lift need not**. Changing its coefficient is allowed in the unrestricted minimum and can restore Type II. No claim about every arrival, iteration, or payment. All powers of logs below are asymptotic.
 
+Separate result: On [CUSP](CUSP.md)'s linked small-gcd Type II population one can **halve** c to the exact Type I debt at the same k, preserving the local-profile lower supply in §6. The Type I credit drops to g. On the very same support there is a size barrier to retaining the credit and sharing that debt, and no transfer can credit even one prime of the halved debt while retaining the first or either second denominator in place (§7).
+
+Label: §§6–7 PROVED relative to [CUSP](CUSP.md) §§1–4 at `7c57852c3` incl. its inputs (not an independent audit), §2's elementary digit estimate and classical prime estimates as above, [COVER](../z131/COVER.md) §1, and elementary arithmetic. Not a third minimum or an integral exit. Screens as above; CUSP has its own split launch prime, not HUB's.
+
 Review: none.
 
 Triage: NULL (partial switch; no ES result).
@@ -142,3 +146,59 @@ where `c_r` is one fixed root at r and brackets are least residues. For each spe
 At any surviving j of (3), prescribe the desired columns of G, subtract their contribution and solve for the rest by §4, with target the signs of `−1`. Thus `−G` is square at every prime of k and hence modulo k by lifting. The inert r in (3) excludes Type II with this G. For the requested class write `c=v₀+D i`. The possible i mod k meet every arc of length `k L^−γ` in unnormalized units; `k L^−γ≤16 X L^{.16−1.02}<X L^−.84` eventually. This completes the proof of §1.
 
 **Application and limits.** [HUB](../z132/HUB.md) §1 at `B=1,Z=L^.47` allows this deletion at the same fixed p. Thus at `≥X L^−.13` distinct b one can start with `(1,H)→(H,b)` at two unrestricted Type II minima, `H>4L^.47 b`, then take (1) with no slot-retention requirement. This does not identify a third unrestricted minimum. In particular one cannot conclude a switch at such a minimum just by minimizing the new level: other coefficients remain available and a minimizer need not absorb b. In (1) the remaining denominator in [ISLAND](../z132/ISLAND.md) (1) is `G h/c²`, with `kh=1+p(x/G)c²`. Since `(h,c)=1` and G is squarefree this is nonintegral when `c>1`. For this very lift the missing payment is **c=1**, not a negative bit or the existence of roots up to `k L^−γ`.
+
+## 6. Sharing the CUSP debt across types
+
+Here the input and the scales change. Fix `0<γ<ℓ`, `Y=X L^−γ`, and use the exact setup and notation of [CUSP](CUSP.md) §§1–4 at `7c57852c3`. In particular `𝓜=[L²⁰,R]` on primes, `R=exp(L/exp(w^.98))`, and g is squarefree on 𝓜 with `ω(g)≤100w`. The **linked triples** `(k,g,c)` in that note satisfy
+
+    X<k≤2X,    g|x=(p+k)/4,    Y<c≤2Y,    k h=1+g c²,
+    k=4b⌈p/(4b)⌉−p,   X<b<2X,
+
+with b a locked Type II launch as in CUSP (2). The claim below is a subpopulation of those triples, not of §1 here. We make **no** additional incoming-payment requirement on g.
+
+**Shared-debt claim.** At least `Y L^{1−o(1)}` distinct linked triples have c even,
+
+    z=c/2,       (z,x)=1,      (x,∏_{r<L²⁰ prime}r)=1,                  (7)
+
+and a prime `r|k` with `(p/r)=−1`. Here the product in (7) means the product of primes `<L²⁰`. For these triples the following readings are simultaneous:
+
+|type|G|u|credit|debt|
+|---|---|---|---|---|
+|II|`x/g`|`g c`|x|c|
+|I|g|z|g|z|
+
+Indeed the first reading is CUSP's, and `k|1+4g z²` and (7) give the second, including its **exact** credit. An inert r excludes the opposite type at either coefficient. There is also no issue of c being counted in a different sign or root system: the same integers k,g,c give both. The I reading does **not** cover b, since `g=p^{o(1)}`. This is a partial change of type, not a further whole-debt decrease.
+
+The `o(1)` lower convention and profile deletions of CUSP (7) still hold. In particular at the new I debt z, for `L^{o(1)}` prescribed keys `1≤f≤L` the local counts for `z,z²+4pf` on any fixed finite partition in the stated log-log coordinate are simultaneously typical up to any fixed `εw` tolerance, with the same lower count after deletion. Indeed these are respectively the classes `c≡0, c²+16pf≡0`. Common hits with `1+gc²≡0` require a prime dividing the nonzero `1−16pfg`. Apply CUSP §4: the upper bound for the excluded count is `Y L^{1−δ+o(1)}` for some fixed δ>0, since the same independent-digit exponential moments apply with square multiplier 4. More generally one may use CUSP's three-class rule with c-digits obtained from z-digits by multiplication by 2. These are counts of triples, not a claim that the set of distinct z has inverse-log density.
+
+**Proof of supply.** Fix an arbitrarily small ε as in CUSP §3. We detail the modifications.
+
+1. In its initial-level count require b and `V=⌈p/(4b)⌉` to have no prime factors `<L²⁰`. Use the same `X<b<1.5X` and `1−{p/(4b)}∈(.25,.27)` and the same prime t and root class for b. In the digit estimate of §2 add the indicated fractional-part restriction: in each V-class it just shortens the interval on the circle by a constant factor. The b-class at t already gives a unit, and V must avoid zero there. At each other small prime require both b and V nonzero. This also takes care of `(b,(t+1)/4)=1`. By Mertens the model probability is `≫1/(t w²)`. For a lower bound use Bonferroni through an odd order just above `100w` in the forbidden events off t (mass `O(log w)`); the first omitted sum is negligible and all moduli and digit costs are `p^{o(1)}`. For the upper pair estimate ignore the exclusions as in CUSP, obtaining `O(1/(tt′))` at distinct t. Since their reciprocal sum is `≍1`, Cauchy gives `≫X/w⁴` launches. The fixed-power-of-log exceptional costs of CUSP §3's good-b assertions and spacing test still fit. So does requiring an inert prime of k in its smaller band `M₀=[L²⁰,exp(L^{1−η})]`: by the same two-digit calculation the no-hit mass is `L^{−(1−η)/2+o(1)}` (sum `(1−1/r)/r` over inert primes in that band, using GRH and Bonferroni as in §2). No independence among selected launches is used.
+
+2. Choose `γ<ρℓ<γ+ε`, and also `ρ<ρ′<(1−ε)(1−η)`; take ε,η sufficiently small for this. Put `m=⌊ρw⌋, n=⌊ρ′w⌋`. At a remaining k the good-b block counts give at least n primes of `M₀` exactly dividing k. Use m of them for spacing as in CUSP §3, but on roots of `1+4g z²≡0 mod k` in `Y/2<z≤Y`, yielding even c. This works unchanged: 2 is a unit at k, and rescaling each orientation at a chosen prime by its inverse permutes the uniform nonzero grid. The normalized interval length is at least `L^−γ/4`. Thus each eligible k,g gives at least `2^{ω(k)−m}` choices of z here, retaining the convention of fixing all outside orientations and then using the m switches.
+
+3. To exclude a prime `r>R` of x from z, use n of the exact factors instead. Their product P satisfies `P≤exp(n L^{1−η})<R` eventually because `ηw−w^.98−log n→∞`. Freeze the root orientations at all other prime powers. The remaining roots in the interval agree modulo `k/P`, and differences of distinct ones are nonzero multiples of this integer by multipliers of absolute value `<P`. As `(r,k)=1`, at most one is divisible by r. Thus this exclusion, summed over all large primes, costs at most
+
+       (log x/log R) 2^{ω(k)−n} = o(2^{ω(k)−m}).
+
+   This is the subcube argument of [CHARGE](../z129/CHARGE.md) §5.2. It does not need any prediction about the factorization of x. The larger subcube is for an upper bound on losses; no spacing conditional on avoiding these primes is used.
+
+4. The retained count is now `≥Y L^{1−O(ε)−o(1)}` by CUSP §3's k-multiplicity, rank-nullity and orientation counts: as there, `≥X L^{1−2ℓ−O(ε)−o(1)}` distinct k, each contributing `≥L^{2ℓ−γ−O(ε)}` triples up to a constant. For `r∈𝓜` with `r∤g`, use CUSP (4) on the **whole ambient set** to impose `r|c` and `k≡−p mod 4gr` simultaneously. The count at fixed g,r is
+
+       ≪ Y L^{o(1)}/(g r²) + O(X^.995).
+
+   Indeed the hyperbola proof of CUSP (5) with `d=1` works for the unit class modulo `4gr` in place of `4g`: the character is still fixed on this class, and removing r from the harmonic sum on the two halves costs at most a factor 2 plus the periodic tail error, by subtracting the terms divisible by r. Equivalently use the character induced to modulus `4gr`, still nonprincipal and with only one additional Euler factor. The `O(√X)` rounding error fits. For `r|g` impose just `r|c` in CUSP (4), with k in the original progression: the count is `≪ Y L^{o(1)}/(gr)+O(X^.995)`, but the sum of `1/g` over the indicated g multiples is `≤L^{1+o(1)}/r`. Thus the loss over this band is `≪ Y L^{−19+o(1)}+O(X^{.995+o(1)})` by CUSP's harmonic sum over g and the subpower number of pairs. Together with the tiny-prime preparation and large-prime exclusion this gives (7). Taking ε arbitrarily small proves the claim. ∎
+
+## 7. What the shared reading cannot retain
+
+**Full credit and small support.** On the same k as §6, suppose a Type I lift has full credit and debt z. Write its coefficient F and gcd d, so `Fd=x`. By (2) and the original `k|1+4g z²`, this requires
+
+    k | p²−16Fg,       k | p d−4g.                                    (8)
+
+The second follows also from `k|1+p d z²`. Thus for every fixed `0<δ<1`, except at most `X^{1−δ+o(1)}` triples in §6, **both** `F,d>X^{1−δ}` are necessary. Indeed for any `F≤X^{1−δ}` or `d≤X^{1−δ}` and any g of the subpower menu, the indicated dividend is nonzero for large p. It has `p^{o(1)}` divisors. At fixed k,g there are `≤2^{ω(k)}=p^{o(1)}` values of c since `2Y<k`. The same proof holds for preserving c rather than z (replace 16,4 by 4,1 respectively). In particular the other full-credit row (1) with a small G cannot simply be matched on this c or z at the same k. This bound allows F and d to depend on **all** the data of the incoming triple. It does not rule out a large factor on each side, changing k, or a fresh debt.
+
+**Retaining the Type I second denominator.** Write `A=(ph+1)/4`, integral since `kh=1+4g z²` and `k≡3 mod 4`. In (7) the Type I second denominator is `pA`. Indeed `h x=A+g z²` and `g|A`; for `v=x/g` one has `k(A/g)=v+p z²`, so this is precisely the denominator in [ISLAND](../z132/ISLAND.md) (1). Also
+
+    (z,h)=1,        (z,A)=(z,h x−g z²)=1.
+
+The Type II second denominator is `p x h`. Consequently **no next lift of either type can retain x as first, pA as second, or `p x h` as second, and credit even one prime of z**: every such credit divides x, A or xh respectively. The obstruction does not require the next lift to be a payment. For a transfer without a credit requirement, an integral solution retaining pA asks for `r s|A`, `h|r+s`, since the residual `h/A` is reduced. Thus even this shared reading does not provide the tied divisor. These conclusions concern the specified slot, not a prohibition on arbitrary transfers.
