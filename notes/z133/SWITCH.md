@@ -14,7 +14,9 @@ Label: §§6–7 PROVED relative to [CUSP](CUSP.md) §§1–4 at `7c57852c3` inc
 
 Main strengthening (§§8–10): On the same size of b-population at a different small direct level, an interval of credits `b|credit|A` admits **only Type I**, all at its top A, and the minimum there lies between `X^{1/2−o(1)}` and `2X L^−.82`. This uses large coefficients, not the full-credit family in (1). Nearby larger credits using few extra indicated primes also exclude Type II and payment.
 
-Label: PROVED relative to the inputs of §§1–5, and [MATCH](MATCH.md) §4 at `013465381` including its [ONETAG](ONETAG.md) input, plus the elementary maximal divisor bound. Not a minimum over arbitrary credits. No assertion that this restriction can be iterated. Screens as above.
+Extension (§11): On the selected levels **every** lift has `credit/b > exp(.001 w L^.5)` if b divides the credit. At subpower multiples the squarefree kernel of the coefficient must use many actual outside letters. With a shorter first drop the HUB b and hence A can be squarefree, making the interval minimizer unique.
+
+Label: §§8–11 PROVED relative to the inputs of §§1–5, and [MATCH](MATCH.md) §4 at `013465381` including its [ONETAG](ONETAG.md) input, plus the elementary maximal divisor bound. Not a minimum over arbitrary credits. No assertion that this restriction can be iterated. Screens as above.
 
 Review: none.
 
@@ -332,4 +334,36 @@ because F is squarefree and coprime to b, and because of §9. Here `B≤X^{1.6/w
 
 Indeed the first numerator equals `1+4G′(A′ y/G′)²`, is 1 mod b since `G′|A′` and `b|A′`, and `k≡−p mod b`. Since `k>4b`, this implies `h′≤X^{8/w} y²` eventually. At `y≤X^{1/2−1/√w}` it gives `h′≤X^{1−1/√w}` for large p. Each possible h′ leaves at most `τ(ph′+1)≤X^{O(1/w)}` possible b. This costs `o(X L^−.14)` further b at fixed p, irrespective of how all data were chosen. This proves §8. ∎
 
-The last step is also a limitation: even the actual debt-one question **in this credit interval** is lost on the surviving population. If `G′=G t²` with the same square class as G is too restrictive a notation, one must allow rational t; the argument only uses `G′≥sf(G)`. Enlarging the V support beyond the counted letters, changing the credit without covering b, or choosing another direct level are all outside this exclusion.
+The last step is also a limitation: even the actual debt-one question **in this credit interval** is lost on the surviving population. In `G′=G t²` one must allow rational t; the argument only uses `G′≥sf(G)`. Changing the credit without covering b or choosing another direct level are outside this exclusion.
+
+## 11. Which outside factors have to be used?
+
+**Support extension.** At the selected levels of §8 (after a further deletion within the stated b budget), prescribe in advance `L^{o(1)}` subsets S of M, possibly depending on p, each with reciprocal sum `≤(.5+o(1))w`. For *every lift* on such a level whose credit covers b with `credit/b≤p^{10^−22}`, its coefficient has more than `.001w` primes to **odd exponent** in
+
+    {r∈M∖S : r|V},
+
+for each S. In particular take `S={r∈M:r≤exp(L^.5)}`: **every** lift covering b then has `credit/b>exp(.001w L^.5)`, since larger multiples above the power ceiling already do. This is a restriction on the selected levels, not the all-k cost of MATCH. It holds for both types, even at unbounded debt. One can also take the complementary half in the same list. For clarity the reciprocal-sum bound is uniform over the chosen list.
+
+**Proof.** Write a rival coefficient's squarefree part `E′ H H₀` with the b-part `E′|b` taken first (including primes shared with V), `H|rad_M(V)` and H₀ supported outside M dividing V. Then `H₀≤p^{10^−22}` by the credit ceiling. Repeat §9 with only the second test, now
+
+    (−T E′ H H₀/r)=1,
+
+and count H with at most `.001w` factors outside S. No diagonal exclusion is needed. Fix H₀, pay `1/H₀` for `H₀|V` in the digit model and sum this weight at cost `L^{o(1)}` by Mertens outside M. At the k primes the sign costs half the harmonic mass when `E′=E` (a fixed negative integer), and exactly half the nonzero b-digits when `E′=b/E`.
+
+To check the larger modulus, in §9.1 allow `m≤p^{10^−22+o(1)}` throughout: `R₀` still lies between 18.9 and 38.1 and the derivative argument is unchanged. The normalized discrepancy is `O(p^{−(10^−18)})`: the loss from shifts under at most 38 square roots leaves exponent `≥.005·.024/2^38>10^−16` in p. Each unrestricted residue-pair count, normalized by the number of b multiples of E, has this absolute error as well. Even paying `m²` for all digits and summing over H₀ and all `p^{o(1)}` other expansions is harmless, with the original `O(1/E)` weight. No primality or sign average over H₀ is required.
+
+The V-list sum with the choices of H is bounded by
+
+    L^{.009} ((1.5+o(1))w)^{⌊aw⌋}/⌊aw⌋!.
+
+Indeed mark at most `.001w` positions outside S for the same binomial cost as §9 and otherwise allow either inclusion at each S-hit, giving weights `(1+1_S(r))/r` throughout. Thus instead of (14) the normalized bad cost at fixed β is at most
+
+    L^{−D₀(β)−D₀(a)−D₀(ρ) + (β−ρ)ℓ + a log(3/2)+.009+o(1)}.
+
+There is only one b-divisor choice now (the E convolution), and no division by (12). The same subtraction as §9.3 fits, even summing over S. For example perform the extra deletion at `L^.019/8` labels per b; the remaining `.125 L^.019` exceeds `L^.018` eventually. ∎
+
+**Squarefree variant on HUB.** In HUB §§1–4 take its progression modulus 1 and `Z=L^.16`. The conclusion `≥X L^−.13` distinct b after the SWITCH deletions still holds with b **squarefree**. Consequently at §8's A, now squarefree since F is squarefree and coprime to b, every lift at credit A has coefficient **exactly** G and gcd B. For each debt z this specifies `u=Bz`, so the minimum in the credit interval has a unique lift.
+
+Here are the changes in the HUB supply. In its profiled P use a prime floor `L^C` with C sufficiently large for MATCH §4, instead of `L²⁰`. This only costs `O_C(1)` reciprocal mass in the first block; use HUB's original larger lists for its multiplicity upper bounds. The orientation count still exceeds `.68w` since `Jℓ/w>.4729` eventually in HUB's notation. At each P take `⌊.68w⌋` of the orientations in HUB §2. Use MATCH §4 at `ρ=.68`, `γ=.17`, `δ=.145`, `A=40` there. The interval for `b/(Pq)` has length `λ≥L^−.16/64≥L^−.17`. The grid law transfers just as in HUB: before the extra t test the split q give uniform units mod P with power-small relative error in the prescribed class mod `4g`, so the bad fraction `O(L^−40)` fits the `≫w^−4` supply. Fix all other orientations; their translation may be arbitrary.
+
+First take b coprime to all primes through `w²` by MATCH (7), keeping `≫2^{⌊.68w⌋}λ/log w` roots per cube. For `w²<r≤L^.14`, MATCH (6) with multiplier `r²` bounds the count divisible by `r²` by `O(2^{⌊.68w⌋} λ/r²)`; indeed `λ/r²≥L^−.46` eventually and all these moduli are coprime to Pq. The sum costs `O(1/w²)` relative to `2^{⌊.68w⌋}λ`. Thus HUB §2's lower bound loses only `L^{o(1)}`. Finally the b divisible by any `r²` with `r>L^.14` number `O(X L^−.14+√X)`, fitting the deletion in HUB §1 jointly with ours. This proves the variant. It does not assert squarefreeness at the stronger `Z=L^.47` of the unrestricted b application.
