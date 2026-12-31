@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: At X a 4-divisible leg with funded mate and no overrun at p admits an exact quotient-for-overrun exchange, strictly dropping every positive overrun at quotient one. At soluble primes the first J Jacobi-forced labels can each carry a cheapest **positive** overrun isolated below multiplier `16A`, then a closed three-row component below `128A²`, both thresholds attained (`A→∞`). Even changing all slots, no Type II solution keeps any prime from either of two rough factors of the cheapest row; neither type keeps more than `p^.51` of either factor on the first such row.
+Result: At X a 4-divisible leg with funded mate and no overrun at p admits an exact quotient-for-overrun exchange, strictly dropping every positive overrun at quotient one. Under in-range (`R<p`) resets on the three faces of [VEER §6](../z134/VEER.md), at soluble primes the first J Jacobi-forced labels can each carry a cheapest **positive** overrun isolated below multiplier `16A`, then a closed three-row component below `128A²`, both thresholds attained (`A→∞`). Even changing all slots, no Type II solution keeps any prime from either of two rough factors of the cheapest row; neither type keeps more than `p^.51` of either factor on the first such row.
 
-Label: PROVED elementary for the drop. Nonemptiness at large p relative to z127 LEAST as specified in §1. The obstruction is PROVED relative to the prime ET parametrization, [z134 CLASP](../z134/CLASP.md) §§1–2.4, Bombieri–Vinogradov (BV), fixed-progression PNT, Brun–Titchmarsh, Mertens, the fundamental lemma of sieve theory, quadratic reciprocity, quadratic ideal factorization and the divisor bound. Internal, no effectivity or priority claim.
+Label: PROVED elementary for the drop. Nonemptiness at large p relative to z127 LEAST as specified in §1. The obstruction is PROVED relative to the prime ET parametrization, [z134 CLASP](../z134/CLASP.md) §§1–2.4, Bombieri–Vinogradov (BV), fixed-progression PNT, Brun–Titchmarsh, Mertens, the fundamental lemma of sieve theory, quadratic reciprocity, quadratic ideal factorization and the divisor bound. This obstruction uses no Dickson or Schinzel hypothesis (in contrast to CLASP §4's different trap). The imported CLASP §§1–2.4 have [Opus ACCEPT-WITH-FIXES](../../data/z134/xreview/REVIEW_CLASP_OPUS.md) `04a634424` on `5ec693cb8`; subsequent fixes not separately re-audited. Internal, no effectivity or priority claim.
 
-Scope: The drop suffices for payment under the divisibility test in §1. The method counterexample uses constructed primes. The minimum over **all** costs is zero there. Not a trap on all first labels, on all minimizers, or against restarting anywhere. ES open.
+Scope: The drop suffices for payment under the divisibility test in §1. The method counterexample uses constructed primes `P<p≤2P` for sufficiently large P **after** Q and the pins are fixed. No finite instance of the trap certified. The minimum over **all** costs is zero there. No trap claimed on unrestricted labels, all minimizers or arbitrary restarts. ES open.
 
-Review: none.
+Review: Independent hostile cross-lab [Opus ACCEPT-WITH-FIXES](../../data/z135/xreview/REVIEW_QUOTIENT_OPUS.md) `9c8169d14` on `3c07f33df`. Hand checks of §1, §2 bookkeeping, §3 sieve structure and switch, §4 exclusions and §5 overlap deductions. Independent replay of 5,204 (Q) instances (`p<1400, v<p, D<400`), including 465 strict quotient-one drops and the `1009` example; eight faces (not Y_t) at a moderate-size test prime had an **extra** S_t word outside the asymptotic setting (report §2). No numerical verification of the full asymptotic table, check of §2 BV constants, detailed §3 weighted BV errors or switch uniformity, independent audit of CLASP, LEAST, VEER beyond quoted definitions or priority comparisons. Fixes below not separately reviewed.
 
 Triage: METHOD-CX (merge with [z126 SYZYGY](../z126/SYZYGY.md) and CLASP).
 
@@ -20,6 +20,17 @@ STATUS delta: none.
 |F2 numerator eight|The simultaneous levels use `p+32A²=qt` and division by four. The raw word already overdraws the 2 in a budget of exact 2-valuation one. No prediction of extra divisibility, 8/131 or 8/241.|
 |F3 composites|Prime p is used both in the three-face test and in the ET exclusions. No assertion for 4545.|
 |F4 restricted|The target allows both ordinary types; no particular line at 409, 2521 or 3361 is inferred. The separate ★ in the example is planted.|
+
+**Notation by scope.** The exchange and the construction use separate local variables. In the construction lowercase `r,c` always denote the two rough factors of (2).
+
+|Where|Local notation|
+|---|---|
+|§1 exchange (Q)|`a,b` reduced legs, `d` common denominator factor in the converse, `j` quotient, `D` in the leg `4αD`, `S=X_v/q`.|
+|§1 theorem through §4|`C` numerical multiplier, `K` ceiling; `Q` label scale, `P` input scale, `q,v,t` labels, `u` next label. `L` in the lcm conclusion and §5 is the ordinary denominator lcm.|
+|§2 ★ only|`u,D,C` parameters in `p=4uDC−u−D`, unrelated to costs or labels.|
+|§3 sieve|`d=4J` dimension; `u L` a tail with largest prime L, `D` the tail's slope in the progression parameter.|
+|§4 (5)|`D=Z/p`, `d=hD a/b` a divisor of `(hD)²`, `h=C`; in the exponent tests `u` is a constant exponent.|
+|§5|`a,b,C,d,e,f` ET coordinates, `D=d C` for the last coincidence, `N=p+V` a shift, `M,N₁,D₁` dyadic scales of `a,b,d`.|
 
 ## 1. Exit and obstruction
 
@@ -45,7 +56,7 @@ Thus `rad(4D)|S`, `(j,4αβDq)=1`. Define
 
     t=(4jS−β)/α,     q t=(p/α)j+4D,       X=(p j+βq)/4=q j S−αD.
 
-These are positive integers by (Q), since α divides `4jS−β` when it divides `q(4jS−β)`; `t≡3 mod 4`. In the **same range** search require `t<p` as well. In the enlarged range no further condition is needed: when `α=1` the product `q t` is prime to p. Take the new slot `p j S/β`, i.e. S at t if `α=β=1`, X at t if `β=p`, Y at t if `α=p`. Use there the ratio `αβ D/(p j² S)` reduced. The exact prices are
+These are positive integers by (Q), since α divides `4jS−β` when it divides `q(4jS−β)`; `t≡3 mod 4`. In the **same range** search require `t<p` as well. In the enlarged range no further condition is needed: when `α=1` the product `q t` is prime to p. Take the new anchor `p j S/β` (already an integral slot of the old row, since `Z j/(βq)=p j S/β`), i.e. S at t if `α=β=1`, X at t if `β=p`, Y at t if `α=p`. Use there the ratio `αβ D/(p j² S)` reduced. The exact prices are
 
     C_old=4D/gcd(4D,S),     C_new=j·D/gcd(D,S²).
 
@@ -59,7 +70,7 @@ If `C_old>1` then `D/gcd(D,S²)` is a **proper divisor** of `C_old`: at every pr
 
 **What if we reach the bottom from (Q)?** A label is **forced** if `(p/R)=−1` (Jacobi), not if its box is active or pays. In a search with `C≤K`, allow a reset holding any integral slot of the current triple or using **any face** at its reduced residual numerator, with free changes of factors, orientation and use of p. Consider only linked words in the range `R<p`. A row is the unordered triple of arguments; a reset can change both of the other arguments or switch the entire face. In the graph at ceiling K, join two rows when they have presentations of cost `C≤K` at the same in-range label. A shared integral slot of in-range label also gives such an edge here for `K<p`. In fact C is intrinsic (product of reduced denominators of the arguments). If two slots are integral, any prime of C is different from p and by linkage divides the anchor, hence also the other integral slot by the reciprocal sum. It therefore belongs to either residual budget. On swapping the anchor, take the reduced ratio `a/b` of the other arguments. In the expressions `Z(a+b)/(R b), Z(a+b)/(R a)` one is integral, forcing `R|a+b`. This ensures the same cost formula and linkage, since every missing prime of the ratio would divide C.
 
-**Theorem.** Fix `J≥1`. For arbitrarily large Q there are arbitrarily large primes `p≡1 mod 840` with ★ for which the **entire** list of forced labels through `1.1 Q` consists of J primes
+**Theorem (in-range resets only).** Fix `J≥1`. For each `Q≥Q₀(J)` choose pins and a progression as in §2. For every `P≥P₀(Q, pins, progression)` there exist primes `P<p≤2P`, `p≡1 mod 840`, with ★ satisfying the following conclusions simultaneously. The **entire** list of forced labels through `1.1 Q` consists of J primes
 
     Q<q₁<…<q_J≤1.1 Q.
 
@@ -84,7 +95,7 @@ Indeed `q c=r+4A` and `t r=p c+4A`. The only integral slots here have labels q,t
     (2A r,   2A r t,   p r t/(16A)),
     (2p A c, 2A q c,   p q c/(16A)).
 
-The extra integral slot `2A r t` has reduced residual numerator `>p` (it is a p-unit for large p); `2A q c=X_v`. The second row occurs both at S_t and X_v; at X_v this is **(Q)**, dropping straight back to (2). Thus this component of three rows is closed below `128A²`. At that exact multiplier the S_t word gives integral slot `2A c v`, with a **new in-range label** `u=4·2A c v−p=B t+v+B` between t and p for sufficiently large Q and then large p. For this calculation the sum `p+256A³ c=t v`; the third argument is `p v/(128A²)`. The X_v word at this threshold has instead extra integral slot `2A q c t` and third argument `p q t/(128A²)`. This is a threshold for leaving the component, not a payment assertion at u. The costs and reductions use the coprimalities in §§2–3.
+The extra integral slot `2A r t` is a p-unit for large p and has reduced residual numerator `4·2A r t−p=tp+B>p`. A reset there is excluded **only by the range restriction**. The other new slot `2A q c=X_v` is in range. The second row occurs both at S_t and X_v; at X_v this is **(Q)**, dropping straight back to (2). Thus this component of three rows is closed below `128A²`. At that exact multiplier the S_t word gives integral slot `2A c v`, with a **new in-range label** `u=4·2A c v−p=B t+v+B` between t and p for sufficiently large Q and then large p. For this calculation the sum `p+256A³ c=t v`; the third argument is `p v/(128A²)`. The X_v word at this threshold has instead extra integral slot `2A q c t` and third argument `p q t/(128A²)`. This is a threshold for leaving the component, not a payment assertion at u. The costs and reductions use the coprimalities in §§2–3.
 
 Moreover, for the lcm L of the denominators of **any** ordinary solution at p:
 
@@ -205,7 +216,7 @@ The coefficient `n f−h q a` cannot vanish: otherwise `f(hB−f)=h²q`, impossi
 
     (n f−h q a)(f t−h)=a(h² q+f(f−h B)).
 
-Thus `t≪_Q a²`, so `G n≪_Q √P`. There are `O_Q(P^(.5+o(1)))` pairs G,n. Write `Δ=G n²−h q`. Then
+Since `abs(n f−h q a)≥1` and `1≤f≪_Q a`, the identity gives `f t−h≤a(h²q+f²+fhB)≪_Q a f²`. Dividing by f gives `t≪_Q 1+a f≪_Q a²`. Combined with `G a n≪_Q t` and `t≪_Q P` this yields `G n≪_Q √P`. There are `O_Q(P^(.5+o(1)))` pairs G,n. Write `Δ=G n²−h q`. Then
 
     G(n t−2a)² = Δ t²+h B t−h.
 
