@@ -2,19 +2,23 @@
 
 ## §0
 
-Result: For **two distinct genuine fractions** the largest disjoint global-sign label has quantile scale (2), log-power `5.9402…` if M can be chosen last versus `2.6374…` if M itself pays. Near the upper edge of the former, **every** equal-sign pair forces **every** payment on that full row to spend `≫log log p` primes of **each numerator and each denominator**, including those of M. At 2521 even allowing repeats there is no such genuine pair on either full row.
+Result: For primes `p≡1 (8)` in `(P,2P]`, the largest label R in (1) on X or Y separately lies in `[T/K,KT]` off a proportion ≤η for any fixed η>0 and `K=K(η)`, for large P. In (2) the log-power is `5.9402…` for `M≢−1 (mod R)` (also unrestricted M), `2.6374…` for `M≡−1 (mod R)`. Off a relative `o(1)` of these primes, at every `R≥(log P)^5.94` and every equal-sign (1), every payment `w≡−1 (mod R), B(w)|Z` spends more than `.003 log log P` distinct primes other than p of **each numerator and each denominator** of r,s,M in the sense of (3), even counting only primes above `(log P)^A` for fixed A. At 2521 no genuine r,s, repeats allowed, admit any M on either row with the global sign and budget of (1).
 
-Label: PROVED rel. [ALLOY](../z135/ALLOY.md) §4 and [OFFSET](../z135/OFFSET.md) §§1–4 (tail arguments, including divisor bounds and Mertens), PNT in fixed progressions, Mertens, Selberg upper-bound sieve, Shiu, Brun–Titchmarsh, Siegel–Walfisz, fundamental lemma of sieve and Bombieri–Vinogradov. The 2521 check is a separate finite computation (§1, Python, one engine). Internal; no priority or effective onset claim.
+Label: **PROVED rel.** for A and B: internal cross-reviewed (ACCEPT-WITH-FIXES) [ALLOY](../z135/ALLOY.md) §4 and [OFFSET](../z135/OFFSET.md) §§1–4 (tail arguments), divisor bounds, Rankin, Stirling, fixed-progression PNT, Mertens, Selberg upper-bound sieve, Shiu, Brun–Titchmarsh, Siegel–Walfisz, fundamental lemma of sieve and Bombieri–Vinogradov. The analytic proofs in §§2–6 are at sketch level, especially §2's two-form sieve and weighted slot peeling, §5's label mass and covariance excess, and §6's prescription-dependent sieve and prime transfer. **CERTIFIED** separately: 2521 (§1, inline Python and independent checks below). Internal; no priority or effective onset claim.
 
-Scope: At primes `p≡1 (8)` on X or Y separately; shifts with a **global** sign. Any rational reserve, no link, all heights, X includes the p-letter. The quantile and necessity results vary p to test the method. They neither bound the least label pointwise nor force any hit at an arbitrary prime. Not a result on mixed signs or overlaps. No disproof of an eventual assertion or of ES.
+Scope: Global sign, actual product budget `B(r)B(s)B(M)|Z`, rational reserve, no link, all heights. Sharing a prime is allowed if each occurrence is paid; reusing the same copy or using mixed local signs is not. At minus `r/s` already pays without M: the threshold is for the full structure (1), **not** for bare opposite pairs. The prime averages neither bound the least label pointwise nor force any hit at an arbitrary prime. No disproof of an eventual assertion or of ES.
 
-Review: none.
+Review: Internal hostile cross-lab Opus, all ACCEPT-WITH-FIXES at `c44db6aeb`. The finite checks are detailed in §1. No check of priority or asymptotic onset; no fresh audit of ALLOY/OFFSET beyond the relevant interfaces, or of classical theorem proofs. Post-review fixes not separately audited.
+
+* [A](../../data/z136/xreview/REVIEW_LOOSEN_OPUS.md) `6ccd6f8e3`: §0–1 decoder and inversion, §2 at outline level, §§3–4 ranks, tails' zero branches and rigidity, §§5–6 moments and collisions, §7 valuations. Not the detailed covariance excess, BV/Cauchy beyond the modulus and multiplicity budget, or hard-class transfer.
+* [B](../../data/z136/xreview/REVIEW_LOOSEN_OPUSB.md) `d0a089530`: payment, inverse enumeration, (7)–(8), §§3–4 degeneracies and rigidity, §6 coset and rank-d tests, §7. Not §2 internals, §5 mass or detailed covariance, §6 transfer or hard-class transfer.
+* [C](../../data/z136/xreview/REVIEW_LOOSEN_OPUSC.md) `9975974fd`: §§5–6 line by line at careful-sketch level including covariance, sieve and BV; §0–1 decoder and inversion, (4) to (7)–(8) arithmetic, §4 exponent spot checks. Not §2 internals, §3 degeneracies/tail, §4 digit proof or §7. All three checked constants; A and C independently enumerated the coset maxima.
 
 Triage: BARRIER-SCOPED / METHOD-CX.
 
 STATUS delta: none.
 
-**Actual exit.** Fix p as above and a positive `R≡3 (4)`. Use just one row:
+**Actual exit.** Fix p as above and a positive `R≡3 (4)`. Use just one row; its **full** budget is Z (including the p-letter on X). The seven blocks of a choice in (1) are its six numerator/denominator terms and the unused factor of Z:
 
 |row|N|Z|range|
 |---|---|---|---|
@@ -26,9 +30,9 @@ For a positive rational t let `B(t)` be numerator times denominator in lowest te
     r,s genuine,    r≠s,    B(r) B(s) B(M) | Z,
     r ≡ σs,    r² ≡ −M     (mod R),    σ∈{1,−1}.                   (1)
 
-Signs are automatic at prime powers given equal squares. At minus use `w=r/s`, at plus `w=rs/M`; either is `−1 mod R` with `B(w)|Z`. This is a payment: on X the denominators are `N,Z(1+w)/R,Z(1+1/w)/R`, on Y replace the first denominator by `pN`. Positivity, integrality and the sum `4/p` follow directly. No prior lift, shortness or character assumption is needed. It would suffice to force the two fractions and **one** admissible ratio `−r²` on their actual remainder at this p. No search here forces that, even on a prime-power label. In particular removing any link to the least nonresidue does not make this a test that can be restricted to arbitrarily large labels.
+At odd prime powers R, equal squares of units imply a global sign since R divides the product of the difference and sum and the base prime cannot divide both. At minus use `w=r/s`, at plus `w=rs/M`; either is `−1 mod R` with `B(w)|Z`. This is a payment: on X the denominators are `N,Z(1+w)/R,Z(1+1/w)/R`, on Y replace the first denominator by `pN`. Positivity, integrality and the sum `4/p` follow directly. No prior lift, shortness or character assumption is needed. It would suffice to force the two fractions and **one** admissible ratio `−r²` on their actual remainder at this p. No search here forces that, even on a prime-power label. In particular removing any link to the least nonresidue does not make this a test that can be restricted to arbitrarily large labels.
 
-Screens: F1, at an odd unit square, every odd prime l of N has `(−R/l)=1`, hence `(l/R)=1`; `2|N` forces `R≡7 (8)`. Keeping the X square intact, M cannot have Jacobi sign −1. F2, the budget and decoder use 4 with no halving guarantee for 8/131 or 8/241. F3, the X letter p is indivisible, no transfer at 4545. F4, neither ★ nor López nor a fixed field is required or asserted universal; see the small controls below.
+Screens: F1, substitute an odd square for p, coprime to R. Every odd prime l of N has `(−R/l)=1`, hence `(l/R)=1` by reciprocity; `2|N` forces `R≡7 (8)` so `(2/R)=1` there too. The intact X square also has symbol +1. Thus all available ratios have symbol +1, whereas `R≡3 (4)` gives `(−1/R)=(−M/R)=−1`: neither (1) nor a payment is possible with these letters. F2, the budget and decoder use 4 with no halving guarantee for 8/131 or 8/241. F3, the X letter p is indivisible, no transfer at 4545. F4, neither ★ nor López nor a fixed field is required or asserted universal; see the small controls below.
 
 ## 1. Statements and finite guard
 
@@ -37,9 +41,9 @@ Let `P<p≤2P`, `L=log P, W=log L` (all logs natural). Use `d=2` for `M≢−1` 
     c log c − c + 1 = c log(7)/d = h,   c>1,    u=log c / log 7,
     T = L^h W^((b−1/2)/(du−1)),                                      (2)
 
-where `b=−1` for prime or prime-power R, and for arbitrary R use `b=0` at `d=2`, `b=2^u−1` at `d=3`. The root c is unique since `log c−1+1/c` increases from zero on `(1,∞)`. Respectively `c≈6.10534,4.06619`, `h≈5.94022,2.63748`, `u≈.92973,.72085`. In particular `1/d<u<1`.
+where `b=−1` for prime or prime-power R, and for arbitrary R use `b=0` at `d=2`, `b=2^u−1` at `d=3`. The root c is unique since `log c−1+1/c` increases from zero on `(1,∞)`. Respectively `c≈6.10534,4.06619`, `h≈5.94022,2.63748`, `u≈.92973,.72085`. In particular `1/d<u<1`. The W exponents for `d=2,3` respectively are approximately `−1.745,−1.290` for primes or prime powers and `−.582,+.127` for arbitrary R (attained in order on composites).
 
-**Theorem A.** For either row, either fixed σ, and each of the choices in (2), the maximum R admitting (1) (zero if empty) has quantile order T. For every `η>0` there is `K=K(η)>1` such that outside a proportion `≤η` of the indicated primes for all sufficiently large P, the maximum belongs to `[T/K,KT]`. For the lower bound one can omit p entirely on X, take M genuine too, and have `B(M)B(r)B(s)` squarefree. The prime-power lower bound uses primes, the arbitrary-label lower bound can use composites alone. The conclusion persists on any one of the six hard classes by fixed-class PNT. This is not a limiting distribution or an assertion about an individual large prime.
+**Theorem A.** For either row, either fixed σ and each label set in (2), the maximum R admitting (1) with `M≢−1 (mod R)` has quantile order T for `d=2`, and with `M≡−1 (mod R)` it has order T for `d=3`. With M unrestricted the maximum has the `d=2` scale. Use zero if empty; even on Y the maximum is finite since payment forces `R≤p²+1` by OFFSET §2. For every `η>0` there is `K=K(η)>1` such that outside a proportion `≤η` of the indicated primes for all sufficiently large P, the maximum belongs to `[T/K,KT]`. For the lower bound one can omit p entirely on X, take M genuine too, and have `B(M)B(r)B(s)` squarefree. The prime-power lower bound uses primes, the arbitrary-label lower bound can use composites alone. The conclusion persists on any one of the six hard classes by fixed-class PNT. This is not a limiting distribution or an assertion about an individual large prime. At `σ=−1` we still impose the reserve condition: it is redundant for payment but essential to **what is counted**. Bare opposite genuine pairs are not analysed here and might reach larger labels.
 
 **Theorem B.** Outside a relative `o(1)` of the same primes, simultaneously on both rows, at **every** `R≥L^5.94` and **every** (1), use seven blocks: the two reduced terms of each of r,s,M, and the unused factor `Z/(B(r)B(s)B(M))`. Put `x=r/s, y=rs/M`. For **any** positive rational `v≡±1 mod R` with `B(v)|Z`, say it spends block F heavily if
 
@@ -50,15 +54,15 @@ has more than `.003 W` distinct prime divisors other than p. They may even be co
 * Up to inversion, x spends the four root blocks heavily, y all six used blocks. These and 1 are exceptions to the next assertion.
 * Every other v spends **all seven** blocks heavily, including the unused one.
 
-In particular at plus **every payment** on the row spends all six used blocks heavily; omitting either term of M is impossible, even splitting blocks and using every other letter. At minus x itself avoids the reserve but every other payment up to inversion requires both its terms. Formula (3) charges only unavoidable overlap, not support that could have been paid out of other copies. A and B together give nonvacuous examples even restricting to prime R. The threshold is purely asymptotic: e.g. `L^.00022` must eventually beat fixed log-log powers. Neither statement excludes other paid rows at the same p.
+In particular at plus **every payment** on the row spends all six used blocks heavily; omitting either term of M is impossible, even splitting blocks and using every other letter. At minus, given a full (1)-triple, x itself avoids the reserve but every other payment up to inversion requires both its terms. A minus payment alone need not supply that triple. Formula (3) charges only unavoidable overlap, not support that could have been paid out of other copies. A and B together give nonvacuous examples even restricting to prime R. The threshold is purely asymptotic: e.g. `L^.00022` must eventually beat fixed log-log powers. Neither statement excludes other paid rows at the same p.
 
-**Comparison.** [RADIAL](../z135/RADIAL.md) gives `L³/W,L³` for integral r,s,M without p. Counting seven slots by a raw first moment would instead give log-power 6 in (1). The difference from (2) is not just a prime-label factor: both new optima lie strictly inside the moment range. The matching proof below uses a local factor-count estimate, an exact active count, and balanced colors in the same-label collisions. The link and small-reserve hypotheses of [STEEP](../z135/STEEP.md) are not used. Without genuine fractions the even one-leg branch of ALLOY/OFFSET really permits much larger labels. Repetitions are not covered by A or B.
+**Comparison.** [RADIAL](../z135/RADIAL.md) gives `L³/W,L³` for integral r,s,M without p. Counting seven slots by a raw first moment would instead give log-powers 6 and 3 for the two versions of (1), not an estimate for bare minus pairs. The difference from (2) is not just a prime-label factor: both new optima lie strictly inside the moment range. The matching proof below uses a local factor-count estimate, an exact active count, and balanced colors in the same-label collisions. The link and small-reserve hypotheses of [STEEP](../z135/STEEP.md) are not used. Without genuine fractions the even one-leg branch of ALLOY/OFFSET really permits much larger labels. Repetitions are not covered by A or B.
 
-**2521.** At `p=2521` (1) fails on both rows, **even dropping `r≠s`** and allowing all R with global sign. First enumerate possible paid rows as in [TANDEM](../z135/TANDEM.md) §1 but without its prime-power filter. The lists are
+**2521 (CERTIFIED).** At `p=2521` no genuine r,s, **even allowing `r=s`**, admit any M on either full row at any R with the global sign in (1). This does not exclude sign-compatible pairs alone. First enumerate possible paid rows as in [TANDEM](../z135/TANDEM.md) §1 but without its prime-power filter. The lists are
 
     X: 23,31,55,87,111,471,1583;       Y: 15,27,35,83.
 
-For Y take a paid ratio with reduced terms `a<v`, `N=Hav`, `a+v=Rt`. Then `k=(4Ha²+1)/R=4Hat−p` is positive, `3 mod 4` and below p since `4Ha(v−a)>2`. We have `kv=pa+t`; `a,t` are coprime. This proves completeness of the inverse enumeration below. For X the paid terms either omit p or are `pa,t` up to exchange. After the sign check the only remaining `(face,R)` are X at `23,55,471`, giving respectively `6,2,2` pairs, counting `r≥s`. None admits M. Full replay:
+For Y take a paid ratio with reduced terms `a<v`, `N=Hav`, `a+v=Rt`. Then `k=(4Ha²+1)/R=4Hat−p` is positive, `3 mod 4` and below p since `4Ha(v−a)>2`. We have `kv=pa+t`; `a,t` are coprime. Completeness on unbounded Y rests on this inverse argument: `(p+k)/4=Hat` with `0<k<p`, so every paid label occurs in the loop. Conversely `k|pa+t` implies `k|4Ha²+1`, since `p=4Hat−k` and `(k,t)=1` (any common divisor divides p). For X the paid terms either omit p or are `pa,t` up to exchange. After the sign check the only remaining `(face,R)` are X at `23,55,471`, giving respectively `6,2,2` pairs, counting `r≥s` including repeats **among the paid rows**. None admits M. Full author replay:
 
 ```python
 from math import gcd
@@ -75,6 +79,7 @@ for k in range(3,p,4):
     for a,t in ratios(n,1):
         if (a+t)%k==0 or (p*a+t)%k==0: X.add(k)
         if (p*a+t)%k==0: Y.add((4*(n//(a*t))*a*a+1)//k)
+print("X:", sorted(X), "Y:", sorted(Y))
 for F in (X,Y):
     for R in sorted(F):
         Z = p*((p+R)//4) if F is X else (p*R+1)//4
@@ -87,6 +92,8 @@ for F in (X,Y):
                     assert (a*a*f+b*b*e)%R != 0
         print(R,count)
 ```
+
+**Independent coverage.** Opus A and B replayed the author engine, and each also wrote an independent factorization-based engine. Both checked all X paid labels directly, brute-forced the Y paid list below 20000, independently inverted Y without truncation (A via OFFSET §2 through the `p²+1` bound, B by verifying each inverse candidate paid), and confirmed all pair counts on the displayed lists and zero M-hits. B additionally tested (1) on **every** X shift without the paid-row filter: 56 shifts had genuine sign pairs but none admitted M. Opus C independently rewrote the check with divisor lists and reproduced both lists, the pair counts and no M. All three verified the Y inversion and the following controls.
 
 This is a method counterexample only: `R=23` on X has `r=4,s=7563,M=53` without genuineness. Other controls: `409` has `R=119` on Y with `r=s=2/3,M=26` (a repeat); `3361` has `R=39` on X with `r=2/5,s=5/3361,M=17`.
 
@@ -131,27 +138,27 @@ with no W loss at `z=1`. Indeed Shiu's theorem (comparable-length positive multi
 
 ## 3. Ranks, genuine fractions and the upper scales
 
-Write `N=abcdefh₀` with slot names local to this section; `r=a/b, s=c/d, M=e/f` apart from the optional X letter p. In X if p is used, insert it into one of the six positions **only** when forming the fractions. Call the number of equations `d_*` (the d of (2)). For `d_*=2` use `r/s≡σ, r²/M≡−1`, giving the following columns for the seven slots:
+Write `N=a₁b₁a₂b₂efh₀`, with `r=a₁/b₁, s=a₂/b₂, M=e/f` apart from the optional X letter p. These seven slots correspond to `a,b,c,d,e,f,h` in ALLOY §4 and OFFSET §2; the constants in (2) keep their names here. In X if p is used, insert it into one of the six positions **only** when forming the fractions. For `d=2` use `r/s≡σ, r²/M≡−1`, giving the following columns for the seven slots:
 
     (1,2), (−1,−2), (−1,0), (1,0), (0,−1), (0,1), (0,0).            (6)
 
-For `d_*=3` prescribe `r≡ξ, s≡σξ, M≡−1` with `ξ²≡1`, giving the three signed coordinate pairs and zero. Let `H_R=1` for two equations and `H_R=2^ω(R)` for three (the choices of ξ). In X substitute `p≡4N`, translating all columns by the column of its position, if used. In Y append 1 to all columns for the product constraint `4N≡1`. Define k as the rank on the long columns minus ρ.
+For `d=3` prescribe `r≡ξ, s≡σξ, M≡−1` with `ξ²≡1`, giving the three signed coordinate pairs and zero. Let `H_R=1` for two equations and `H_R=2^ω(R)` for three (the choices of ξ). In X substitute `p≡4N`, translating all columns by the column of its position, if used. In Y append 1 to all columns for the product constraint `4N≡1`. Define k as the rank on the long columns minus ρ.
 
-At fixed short slots and R there are at most `H_R R^(m−k−ρ+o(1))` choices of long classes in (4): fix all but a basis, apply the adjugate of a nonzero minor, and use cyclicity at odd prime powers for the bounded powers thereby specified. With all seven long, we can use **exactly** `H_R φ(R)^(7−d_*−ρ)` before any exclusions. Indeed differences with the last column generate the full integral lattice in the first coordinates; on Y the last column supplies the final basis vector as well. This gives a surjective homomorphism of unit groups with equal fibre sizes. For two equations the count includes already-paying M, which only helps the upper bound.
+At fixed short slots and R there are at most `H_R R^(m−k−ρ+o(1))` choices of long classes in (4): fix all but a basis, apply the adjugate of a nonzero minor, and use cyclicity at odd prime powers for the bounded powers thereby specified. With all seven long, we can use **exactly** `H_R φ(R)^(7−d−ρ)` before any exclusions. Indeed differences with the last column generate the full integral lattice in the first coordinates; on Y the last column supplies the final basis vector as well. This gives a surjective homomorphism of unit groups with equal fibre sizes. For two equations the count includes already-paying M, which only helps the upper bound.
 
 **Degeneracies.** In a dyad `Q≤R<2Q` we first detail why dropping a rank does not increase the answer. A nonzero relation in short slots means R divides a nonzero integer of size `L^O(1)` formed from just those slots, hence there are only `L^o(1)` choices **at fixed short slots**, not `O(Q)`.
 
-* With two equations, `k=1` allows at most three long slots, all on one affine line in (6). There is a nonzero short relation. In Y this follows from OFFSET §2's pair elimination table: omit any two on the line (if only one, k is zero). The same monomial relation omits all collinear columns, since it is an integral combination orthogonal to the two augmented columns. The cross difference is nonzero by distinctness; vanishing in the exceptional entry forces `c=1` up to swapping or inverting the roots, impossible here. In X the line contains the translation center (the zero column before translation back), one of the seven points, with or without p. The eliminations just below give the relations omitting this center and any nonzero column, again omitting the whole line.
-* `k=0` permits only one long slot. A **second**, short slot `z≫Q^.3` can be chosen so a nonzero relation omits it and the long slot. For Y any pair has the preceding elimination; to locate z use one of `fa²+eb², fc²+ed², ad−σbc` omitting the long slot, all nonzero multiples of R. For X the long slot is the translation center. Here are the details for both X bullets.
+* With two equations, `k=1` allows at most three long slots, all on one affine line in (6). There is a nonzero short relation. In Y this follows from OFFSET §2's pair elimination table: omit any two on the line (if only one, k is zero). The same monomial relation omits all collinear columns, since it is an integral combination orthogonal to the two augmented columns. The cross difference is nonzero by distinctness; vanishing in the exceptional entry forces `a₂=1` up to swapping or inverting the roots, impossible here. In X the line contains the translation center (the zero column before translation back), one of the seven points, with or without p. The eliminations just below give the relations omitting this center and any nonzero column, again omitting the whole line.
+* `k=0` permits only one long slot. A **second**, short slot `z≫Q^.3` can be chosen so a nonzero relation omits it and the long slot. For Y any pair has the preceding elimination; to locate z use one of `fa₁²+eb₁², fa₂²+eb₂², a₁b₂−σb₁a₂` omitting the long slot, all nonzero multiples of R. For X the long slot is the translation center. Here are the details for both X bullets.
 
 With no p the center is `h₀`. For an omitted root slot use the other root equation, for a reserve slot use the cross difference. Locate z by that difference. With p normalize by swapping roots and inverting both together with M; all congruences below are modulo R. The following eliminations are those of ALLOY §4, tracking the omitted center:
 
-* `M=pe/f`, center f. Locate z among `a,b,c,d` by `ad−σbc`; this difference itself omits e and `h₀`. To omit a or c use `4b²d²e²h₀+σ`; to omit b use `4a²d⁴e²h₀+σc²`, and interchange the roots for d.
-* `r=pa/b`, center b. Locate z among `c,d,e,f` by `fc²+ed²`, which omits a and `h₀`. To omit c use `4a²d²efh₀−σ`, to omit d or e use `4a²c²f²h₀+σ`, and to omit f use `4a²d⁴e²h₀+σc²`.
+* `M=pe/f`, center f. Locate z among `a₁,b₁,a₂,b₂` by `a₁b₂−σb₁a₂`; this difference itself omits e and `h₀`. To omit `a₁` or `a₂` use `4b₁²b₂²e²h₀+σ`; to omit `b₁` use `4a₁²b₂⁴e²h₀+σa₂²`, and interchange the roots for `b₂`.
+* `r=pa₁/b₁`, center `b₁`. Locate z among `a₂,b₂,e,f` by `fa₂²+eb₂²`, which omits `a₁` and `h₀`. To omit `a₂` use `4a₁²b₂²efh₀−σ`, to omit `b₂` or e use `4a₁²a₂²f²h₀+σ`, and to omit f use `4a₁²b₂⁴e²h₀+σa₂²`.
 
-These follow by substituting `p≡4N` in the two equations. The only possible zero of the last kind requires `d=1` by `(c,d)=1`, impossible for the second genuine root. All the indicated omission relations are binomial monomial eliminations (the difference of the two exponent vectors is a linear combination of the equation rows); hence the collinear assertion applies. In the one-long case, at each candidate R the omitted short z occupies at most `R^o(1)` classes: the two omitted columns are independent on Y, and z has a nonzero column on X. Its harmonic cost in (4) is `≪ L^o(1)(Q^−.3+log D/Q)` by progression spacing, a genuine saving even with no long-slot rank after subtracting ρ.
+These follow by substituting `p≡4N` in the two equations. The only possible zero of the last kind requires `b₂=1` by `(a₂,b₂)=1`, impossible for the second genuine root. All the indicated omission relations are binomial monomial eliminations (the difference of the two exponent vectors is a linear combination of the equation rows); hence the collinear assertion applies. In the one-long case, at each candidate R the omitted short z occupies at most `R^o(1)` classes: the two omitted columns are independent on Y, and z has a nonzero column on X. Its harmonic cost in (4) is `≪ L^o(1)(Q^−.3+log D/Q)` by progression spacing, a genuine saving even with no long-slot rank after subtracting ρ.
 
-With three equations the projection onto the two equations above shows the same rules for `k≤1` (distinct points stay distinct; a translated zero projects to zero). When `k=2` there are at most five long slots, since a plane of the signed axes contains at most five points. With at least four it must be a coordinate plane: a plane not through zero has at most one point of each opposite pair. In X the plane before translation must contain the center, so the omitted axis does not use p. Thus one of `a²−b², c²−d², e+f` is a nonzero short relation by genuineness and positivity.
+With three equations the projection onto the two equations above shows the same rules for `k≤1` (distinct points stay distinct; a translated zero projects to zero). When `k=2` there are at most five long slots, since a plane of the signed axes contains at most five points. With at least four it must be a coordinate plane: a plane not through zero has at most one point of each opposite pair. In X the plane before translation must contain the center, so the omitted axis does not use p. Thus one of `a₁²−b₁², a₂²−b₂², e+f` is a nonzero short relation by genuineness and positivity.
 
 Apply (4) with `θ=z_i=1` to these cases, summing over short slots by `∑_{S}g(S)^C/S` with the indicated slot multiplicities, at cost `L^o(1)`. The total fraction per dyad is at most
 
@@ -159,7 +166,7 @@ Apply (4) with `θ=z_i=1` to these cases, summing over short slots by `∑_{S}g(
 
 saving a further Q when there is a short relation, and additionally `Q^.3` when `k=0` (up to `L^o(1)`). Thus for `Q≥L^5.90` at two equations or `Q≥L^2.60` at three, all cases with fewer than seven long slots cost a fixed negative power of L. Indeed the full-rank six-slot costs are `L^(5+o(1))/Q` or `L^(5+o(1))/Q²`; rank one costs at most `L^(2+o(1))/Q`; rank two at three equations costs at most `L^(4+o(1))/Q² + L^(2+o(1))/Q`.
 
-**All seven long.** Revert to d as in (2). For each R and `ω(N)=n`, use (4) first on the tuples with `θ=c/7`, then on N alone without root conditions with `θ=c` (the Y class of N is prescribed, X free). The fraction with a hit is at most
+**All seven long.** For each R and `ω(N)=n`, use (4) first on the tuples with `θ=c/7`, then on N alone without root conditions with `θ=c` (the Y class of N is prescribed, X free). The fraction with a hit is at most
 
     ≪ g(R)^C L^(c−1) / √W · c^(−n) min(1, 7^n H_R/R^d).             (7)
 
@@ -171,7 +178,7 @@ On the selected label set the sum of `g(R)^C H_R^u` in a dyad is `≪ Q (log Q)^
 
 apart from the power-small cases. Since `c−1=h(du−1)`, this is `O((Q/T)^(1−du))`.
 
-**Above the polylog range.** We need the *proofs* of ALLOY §4 and OFFSET §§2–4, not just their statements excluding rows with an even divisor. In X the only zero deletion in ALLOY §4 requires a unit entry in the second root after the indicated symmetries, excluded above. In Y the OFFSET §2 zero requires `c=1` after symmetries; the §4 zero of J leads to the very same equality. Thus **the tuples here** are counted even on rows with an unrelated escape. The cited estimates give `≪P (log(2P))^C Q^−.0002` primes per dyad on either row. With K sufficiently large the sum above `L^K` is negligible. Summing (8) from any fixed large multiple of T gives the upper half of A.
+**Above the polylog range.** We need the *proofs* of ALLOY §4 and OFFSET §§2–4, not just their statements excluding rows with an even divisor. In X the only zero deletion in ALLOY §4 forces `b₂=1` after the indicated symmetries (`d=1` there, the (4) escape), not genuine. In Y the OFFSET §2 zero requires `a₂=1` after symmetries (`c=1` there); the §4 zero of J leads to the same equality. The displayed OFFSET escape `r=V/2,s=1/2` is not genuine either. Thus **the tuples here** are counted even on rows with an unrelated escape. ALLOY §4 gives `≪P (log(2P))^C Q^(−1/3)` primes cumulatively for X at `R≥Q`; OFFSET (2) gives `≪P (log(2P))⁶ Q^−.0002` per dyad on Y. With K sufficiently large the total above `L^K` is negligible. Summing (8) from any fixed large multiple of T gives the upper half of A.
 
 ## 4. Every block is necessary near the upper edge
 
@@ -185,15 +192,15 @@ Use (6) and `L^5.94≤Q≤L^5.95`, clipping the final dyad if necessary. Below, 
 
 We can also exclude a square `q²|N` for any prime `q>D` throughout `R≤L^K`. Indeed count integers N up to `O(PL^K)` by the union over squares and sum over R; this costs `O(PL^(2K)/D)` inputs, negligible at our choice of A (take `A>4K+10`). Thus x and y automatically spend their indicated blocks heavily by restriction 3: these large primes occur just once and cannot cancel.
 
-Suppose v in B fails to spend one block F heavily, counting only primes `>D` other than p. At each prime of N assign the `|ν(v)|` used copies to the slots of (1), outside F first, with their common sign. The copies that must go into F are exactly those charged by (3). Thus this slot splits into three subslots of digits `δ=−1,0,1` in v, with at most `.003W` distinct primes `>D` in each nonzero subslot. Split all other slots by the same three digits, for 21 positions in all. Let `j=ν_p(v)` on X; `j=0` on Y. The extra equation `v≡±1` appends δ to each column, with the X translation adding j and the constant `4^j` handled separately. Every base color has a long subslot, and F has a long **zero-digit** subslot by restriction 3.
+Suppose v in B fails to spend one block F heavily, counting only primes `>D` other than p. At each prime of N assign the `|ν(v)|` used copies to the slots of (1), outside F first, with their common sign. The copies that must go into F are exactly those charged by (3). Thus this slot splits into three subslots of digits `ι=−1,0,1` in v, with at most `.003W` distinct primes `>D` in each nonzero subslot. Split all other slots by the same three digits, for 21 positions in all. Let `j=ν_p(v)` on X; `j=0` on Y. The extra equation `v≡±1` appends ι to each column, with the X translation adding j and the constant `4^j` handled separately. Every base color has a long subslot, and F has a long **zero-digit** subslot by restriction 3.
 
 If the rank after subtracting ρ is three, use (4) with `θ=c/21`. On the three special subslots set `z=3` for digit zero, `3/500` otherwise, with 1 on all remaining slots. The sum of the three special prime counts is at least `.79W`; the sum for nonzero digits at most `.006W`. Thus by restrictions 2–3, summing over short slots and R costs at most
 
     L^[c−1 + 6θ/500 + (c+.01) log(21/c) − .79 log 3 + .006 log 500 + o(1)] / Q²,
 
-which is `≪L^−.04` even at the lower end. The balance in restriction 3 matters: `3^(6/7)<√7`, whereas a raw count with 19 color options would have `19>7^(3/2)`.
+which is `≪L^−.04` even at the lower end. Restriction 3 exploits balance: when the forbidden block holds a seventh of the primes, only six sevenths have three free digit choices, giving `3^(6/7)<√7` per prime. A raw count with 19 color options would have `19>7^(3/2)`.
 
-Otherwise, on the long subslots δ is an affine function `λ·z+τ` of the original untranslated columns z in (6). In X with p-position column `z_p` (zero if unused), `τ=λ·z_p−j`. Since every base color occurs, τ is a digit by the last column. If `|τ|=1`, the opposite pairs force all values to equal τ, contradicting the zero digit on F. Thus τ vanishes. The three values `l_r,l_s,l_M` on the numerator positions are integers of absolute value at most one with
+Otherwise, on the long subslots ι is an affine function `λ·z+τ` of the original untranslated columns z in (6). In X with p-position column `z_p` (zero if unused), `τ=λ·z_p−j`. Since every base color occurs, τ is a digit by the last column. If `|τ|=1`, the opposite pairs force all values to equal τ, contradicting the zero digit on F. Thus τ vanishes. The three values `l_r,l_s,l_M` on the numerator positions are integers of absolute value at most one with
 
     l_r + l_s + 2l_M = 0.
 
@@ -205,13 +212,13 @@ This adapts [RADIAL](../z135/RADIAL.md) §§4–6. In particular we use its norm
 
     g(R)≤C₀,   ω(R)≤C₀ log W,    ∑_{l|R, l>B} 1/l ≤ B^−.25,           (9)
 
-where l denotes primes, B a sufficiently large fixed constant. Its mass under `a₀^ω(R)=H_R^u` is `≍ Q (log Q)^b`, with absolute C₀ sufficiently large. The constants can be independent of B and `K₀` in the limit. For primes this follows from PNT in the fixed class. For composites, before (9) use the squarefree divisor expansion of `a₀^ω` as in §3. For the lower bound keep odd divisors at most `√Q` and use `≫ Q/d′` multiples of each such divisor d′ in the progression. Their harmonic weight is `≫(log Q)^(a₀−1)`: take primes through `Q^ε`, then the expected log product in that Euler product is `O(ε log Q)` by Mertens, so a fixed fraction is below `√Q`. Removing primes costs `O(Q/log Q)`. Upper moments with g or with `2^ω` inserted follow by the same expansion; Markov gives the first two cuts. The weight of multiples of `l≤2Q` is `≪ Q (log Q)^b/l` by extracting l, giving the last cut.
+where l denotes primes, B a sufficiently large fixed constant. Its mass under `a₀^ω(R)=H_R^u` is `≍ Q (log Q)^b`, with absolute C₀ sufficiently large. The constants can be independent of B and `K₀` in the limit. For primes this follows from PNT in the fixed class. For composites, before (9) use the squarefree divisor expansion of `a₀^ω` as in §3, with **nonnegative** coefficients `(a₀−1)^ω(d′)` on squarefree d′. For the lower bound keep odd divisors at most `√Q` and use `≫ Q/d′` multiples of each such divisor d′ in the progression. Their harmonic weight is `≫(log Q)^(a₀−1)`: take primes through `Q^ε`, then the expected log product in that Euler product is `O(ε log Q)` by Mertens, so a fixed fraction is below `√Q`. Removing primes costs `O(Q/log Q)`. Upper moments with g or with `2^ω` inserted follow by the same expansion; Markov gives the first two cuts. The weight of multiples of `l≤2Q` is `≪ Q (log Q)^b/l` by extracting l, giving the last cut.
 
 For each R put
 
     n = n_R = ⌈log( Q^d/H_R ) / log 7⌉ = cW + O(log W).              (10)
 
-All constants in `O(log W)` allow fixed `K₀` and (9). On the uniform unit-digit model take independent uniform nonzero residues of p at each odd prime l, with `p≡1 (8)`. Call l active if `l|N` on the chosen row. For `l∤R` its probability is `1/(l−1)`, otherwise zero. Choose fixed `0<δ<10^−6` (unrelated to the digit in §4), and use all trial primes
+All constants in `O(log W)` allow fixed `K₀` and (9). On the uniform unit-digit model take independent uniform nonzero residues of p at each odd prime l, with `p≡1 (8)`. Call l active if `l|N` on the chosen row. For `l∤R` its probability is `1/(l−1)`, otherwise zero. Choose fixed `0<δ<10^−6`, and use all trial primes
 
     I = (B,P^δ],   I₀=(B,exp(W²)],   I₁=I∖I₀.
 
@@ -240,7 +247,7 @@ The second line is Stirling at `cW`: `A₀≍exp(−λ)`, `c log c−c+1=h`, and
 
     p_{n_R} p_{n_S} (1+O(B^−.25)) ∏_{l|R−S, l>B}(1+C₂/l).            (13)
 
-Indeed the inactive product relative to `A₀²` costs at most this factor: at independent positions of the digit list with distinct required residues, `1−2/(l−1)≤(1−1/(l−1))²`. The losses from primes of R or S use (9). After extracting the inactive product, each single activation costs at most `1/(l−3)` and each double activation at most `1/(l−2)`. With k shared primes fixed, sum the remaining single primes after dropping exclusions by the elementary symmetric bound with sum `λ+O(1/B)` and counts `n_R−k,n_S−k`. Relative to the two factorial weights the loss is at most `(1+O(1/B)) C^k` since both `n/λ` are bounded. Sum the shared primes by expanding the displayed product with a sufficiently large `C₂`.
+Indeed the inactive product relative to `A₀²` costs at most this factor: at independent positions of the digit list with distinct required residues, `1−2/(l−1)≤(1−1/(l−1))²`. The losses from primes of R or S use (9). Relative to the local factor `(1−1/(l−1))²` of `A₀²`, each admissible specified single or double activation has weight `(l−1)/(l−2)² ≤ 1/(l−3)`: a double requires coincident active residues, then has probability `1/(l−1)`. Charge the preceding upper bounds on inactive losses over all primes (each bound ≥1), and use `1/(l−3)` for either activation. With k shared primes fixed, sum the remaining single primes after dropping exclusions by the elementary symmetric bound with sum `λ+O(1/B)` and counts `n_R−k,n_S−k`. Relative to the two factorial weights the loss is at most `(1+O(1/B)) C^k` since both `n/λ` are bounded. Sum the shared primes by expanding the displayed product with a sufficiently large `C₂`.
 
 The mean **excess over one** of the product in (13) on distinct shifts, weighted by `H_R^u H_S^u`, is `O(1/B)+o(1)`. Expand over squarefree `d′|R−S`; terms `d′>√Q` cost `Q^(−1/2+o(1))` uniformly by divisor bounds. For each R and smaller d′, the mass fraction in `S≡R mod d′` is `≪ C^ω(d′)/d′`: for primes use Brun–Titchmarsh; for composites put `g′=(R,d′)` and apply Shiu to `a₀^ω(S/g′)` in the unit class modulo `d′/g′`, using `a₀^ω(S)≤a₀^ω(g′)a₀^ω(S/g′)` and `d′/g′≤(Q/g′)^.5`. The remaining Euler product excess is `O(∑_{l>B} l^−2)`. For weighting the excess by the actual `p_n J_R` instead, the comparison costs an absolute constant in the limit: in Stirling in (12) the `B,δ` factor `exp((c−1)(λ−W)) A₀ exp(λ)` is common to all shifts up to `1+o(1)`, and rounding (10) and (9) cost only absolute constants. Consequently
 
@@ -256,7 +263,7 @@ Two completed assignments counted at one R have the **same** n active primes in 
 
 When counting patterns we may charge `exp(o(W))` for extra choices on `I₀` in power-saving estimates, **not** in the generic full-rank estimate. There are `H_R²` choices for the ordered signs ξ in three equations (one in two).
 
-**Full rank.** If all 49 color pairs occur in `I₁`, we can use a unimodular minor: take a basis among the six colors on each side paired with zero. Thus their contribution to `𝔼 T_R²` is
+**Full rank.** If no tags are shared the twelve tags alone give a unimodular pivot set. More generally, if all 49 color pairs occur in `I₁`, we can use a unimodular minor: take a basis among the six colors on each side paired with zero. Thus their contribution to `𝔼 T_R²` is
 
     ≪ p_n 49^n H_R² / φ(R)^(2d) ≪ p_n
 
@@ -304,16 +311,16 @@ Choose δ small, B large, then `K₀` large. This proves the lower half of A.
 
 **Valuation test at one p (elementary).** One can instead start with *any* oriented words `x≡σ, y≡−σ` with `B(x),B(y)|Z`, `x≠1` over the rationals. For them to arise as `x=r/s, y=rs/M`, first ignore genuineness and whether M already pays. The minimum budget in the divisibility order is
 
-    lcm(B(x),B(y)) · ∏_{|a|>|b|, a≢b (2)} q,
+    lcm(B(x),B(y)) · ∏_{|i|>|j|, i≢j (2)} q,
 
-where `a=ν_q(x), b=ν_q(y)` at each prime q of Z. In particular with squarefree Z the condition is precisely that the x support be contained in the y support. This test takes the two signs asymmetrically even though either can be the paying sign.
+where `i=ν_q(x), j=ν_q(y)` at each prime q of Z. In particular with squarefree Z the condition is precisely that the x support be contained in the y support. This test takes the two signs asymmetrically even though either can be the paying sign.
 
-Indeed putting `t=ν_q(rs)`, the three exponents must be `(t+a)/2, (t−a)/2, t−b` respectively. The cost at q is `max(|t|,|a|)+|t−b|` with `t≡a (2)`. For `|b|≥|a|` take t of size `|a|` towards b; otherwise take the nearest t to b of the required parity. These attain the minima above, and all choices give `r²/M=xy≡−1`. At actual valuation z of Z all feasible t form a step-two interval cut out by
+Indeed putting `t=ν_q(rs)`, the three exponents must be `(t+i)/2, (t−i)/2, t−j` respectively. The cost at q is `max(|t|,|i|)+|t−j|` with `t≡i (2)`. For `|j|≥|i|` take t of size `|i|` towards j; otherwise take the nearest t to j of the required parity. These attain the minima above, and all choices give `r²/M=xy≡−1`. At actual valuation z of Z all feasible t form a step-two interval cut out by
 
-    |a|+|t−b| ≤ z,        |b| ≤ z,        |2t−b| ≤ z.
+    |i|+|t−j| ≤ z,        |j| ≤ z,        |2t−j| ≤ z.
 
 To require genuine r,s, guess one prime witnessing each of the four strict signs of their exponents, allowing repetitions. This only intersects the intervals with half-lines. After each guess admitting nonempty intervals, take their lower endpoints. If these give `M≡−1` and this shortcut is forbidden, an alternative exists **iff** some non-singleton interval has `q²≢1 mod R`: one step there suffices and otherwise every change preserves M's residue. Thus at fixed words no enumeration of all possible reserves or of all prime powers of Z is needed. This is a recognition rule, not a way to produce the initial negative word.
 
 **Gap.**
 
-Even assigning M after fixing r,s, the actual remainder is `Z/(B(r)B(s))`. If `M≡−1`, the selected reserve is already a payment. In B with the plus sign this is impossible, as is every repair discarding the reserve. But B only constrains a pair **if found**. Moreover requiring `R/T→∞` cannot be universal by A, and the rank and active-prime estimates do not force even one suitable small-row factorization at an input specified in advance. In particular nothing here eliminates the possibility of simultaneous misses on both faces at infinitely many large p, or proves that possibility.
+To complete (1) after fixing r,s, the actual remainder for M is `Z/(B(r)B(s))`. At minus `r/s` already pays without that completion, so A does not give a cutoff for bare minus pairs. If `M≡−1`, the selected reserve is already a payment. In B with the plus sign this is impossible, as is every repair discarding the reserve. But B only constrains a pair **if found**. Moreover requiring `R/T→∞` cannot be universal by A, and the rank and active-prime estimates do not force even one suitable small-row factorization at an input specified in advance. In particular nothing here eliminates the possibility of simultaneous misses on both faces at infinitely many large p, or proves that possibility.
