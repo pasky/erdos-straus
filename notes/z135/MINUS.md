@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At **each** sufficiently large prescribed prime `p≡1 (8)`, even putting every odd prime through `c log p` on demand into X or Y, there are polynomially many squarefree `R≍p` sharing a large negative prime at which both moving faces span all quadratic signs but **all three actual inventories** miss `−1`, even with log-power extra copies or an arbitrary auxiliary square of small power height. The X and S obstructions use **one and the same** odd character; Y uses a separately chosen one. Across the levels the characters agree on shared components.
+Result: At **each** sufficiently large prescribed prime `p≡1 (8)`, even putting every odd prime through `c log p` on demand into X or Y, there are polynomially many squarefree `R≍p` sharing a large negative prime at which both moving faces span all quadratic signs but **all three actual inventories** miss `−1`, even with log-power extra copies or an arbitrary auxiliary square of small power height. The X and S obstructions use **one and the same** odd character; Y uses a separately chosen one. Across the levels the characters agree on shared components, even while realizing every small pair `d|X, e|Y` of §1 on designated levels.
 
 Label: PROVED rel. Dirichlet GRH (external Lean verification reported, unrefereed, [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; classical twisted prime estimate, only §2 below), PNT, Mertens, Brun–Titchmarsh, the upper linear sieve, the prime-modulus Weil bound for Kloosterman sums, quadratic reciprocity and elementary Fourier analysis. No effective onset or priority claim.
 
@@ -36,18 +36,21 @@ Fix `K≥1`, put `L=log p`. There is a constant `c=c(K)>0`. Prescribe each odd p
 
   where the norm is distance in turns to 1. There is a subfamily of at least `p^c` levels with the following simultaneous version: prescribe the same H-component throughout, and independently choose **either** U at each level. The characters in (3) can be taken from **one character on the lcm** by using its prime components belonging to the respective levels. In particular all their components on overlaps agree. This still gives one common character for X and S at each level where the first choice is made.
 
+**Simultaneous divisibility requests.** Keep p and H fixed. Take up to `⌊p^c⌋` requests, with repetitions allowed. A request consists of the assignment through `cL` and two coprime odd positive integers d,e with `de≤p^c`, asking also for `d|X, e|Y`. Require small primes of d,e to be assigned to X,Y respectively. Each request separately has `≥p^(1−31c)` eligible levels. One can give each request its own distinct R with the sign, exclusion and character conclusions above, including the lcm compatibility across the **chosen** levels. The two negative lists may vary between different requests (not between repeats). In particular one family can include **every** coprime odd pair `de≤p^(c/2)` with **every** compatible small-prime assignment: there are `O(p^(c/2)L)·2^π(cL)<p^c` such requests. Thus even a dense collection of true prime signs, and their co-occurrence in every such permitted combination, is compatible with simultaneous misses on these levels. No claim concerns the remaining levels.
+
 For odd primes `q|XY` one has `(q/R)=(−R/q)=χ_p(q)`, using `p≡1 (4)` and `R≡3 (4)`. Thus on the tested moving letters the **even** character `ψ(·)(·/R)` tracks the actual `χ_p` to the precision of (3), notwithstanding full quadratic span. With (2) we also rule out any short square correction, not just squares already supported on U. This latter claim does not follow from (3) alone.
 
 ## 2. A progression with full quadratic span
 
 All small constants below are absolute except for c. First use the estimates of §§3–5 to fix a sufficiently small `δ>0`, then set `τ=δ/40`, `σ=10^(−5)τ`. Take c so small that `100c<σ` and `(K+10)c<δ/10000`. The estimates first choosing δ will only require that the progression modulus A below satisfy `A≤p^(30c)` with c sufficiently small in terms of δ.
 
-Use the classical Dirichlet-GRH estimate `O(√x log²(mx))` for the log-weighted prime sum of a nonprincipal character of modulus m. It gives the H supply on projecting to `3 mod 4` and to sign − at p. Draw the two lists independently with replacement from the negative primes of the stated dyad. Their pool has size `≫L^10/log L` by the same estimate, and repetitions have probability `o(1)`. Let B be the product of their primes and the prescribed small primes (use distinct draws), and fix one progression
+Work with any one request `(d₀,e₀)` (both 1 for the basic statement) and put `C=d₀e₀`. Use the classical Dirichlet-GRH estimate `O(√x log²(mx))` for the log-weighted prime sum of a nonprincipal character of modulus m. It gives the H supply on projecting to `3 mod 4` and to sign − at p. Draw the two lists independently with replacement from the negative primes of the stated dyad, excluding primes of C. Their pool has size `≫L^10/log L` by the same estimate (the exclusion costs `O(L)` primes), and repetitions have probability `o(1)`. Let B be the product of the list primes and the prescribed small primes not dividing C (use distinct draws), and fix one progression
 
-    A=4 H² B,   R≡3 mod 4,    R≡H mod H²,
-    R≡−p mod q   (X primes),    R≡−1/p mod q   (Y primes).            (4)
+    A=4 H² B C,   R≡3 mod 4,    R≡H mod H²,
+    R≡−p mod d₀,   R≡−1/p mod e₀,
+    R≡−p mod q   (X primes of B),    R≡−1/p mod q   (Y primes of B).  (4)
 
-Indeed `A≤p^(30c)` by PNT. Call the number of R in our interval on this progression N, so `N∼p/(2A)`. Use uniform expectations over these R. All error estimates below are uniform in the allowed progression. Here `H∥R` and `(R,B)=1`. We may omit non-squarefree R at cost `o(N)`: away from A sum `O(1/r²+1/N)` over primes `cL<r≤√p`.
+Indeed `A≤p^(30c)` by PNT (`log B≤(21c+o(1))L`). Call the number of R in our interval on this progression N, so `N∼p/(2A)`. Use uniform expectations over these R. All error estimates below are uniform in the allowed progression. Here `H∥R` and `(R,BC)=1`. We may omit non-squarefree R at cost `o(N)`: away from A sum `O(1/r²+1/N)` over primes `cL<r≤√p`.
 
 Choose the lists as follows. For squarefree odd `d≤p^.25`, `(d,H)=1`, `e∈{0,1}`, `dH^e>1`, call d bad for e and the list if `(q/(dH^e))` is constant `+1` or constant `−1` throughout it. On our pool each sign has probability at most `.6` uniformly for large p: the Jacobi character and its twist by `χ_p` are nonprincipal of polynomial modulus, so apply the displayed GRH estimate and partial summation. The expected sum of `1/d` over all bad d, both e and both lists, is `O(L·.6^⌊cL/log L⌋)=o(1)`. Fix distinct lists giving `o(1)`. This selection precedes (4).
 
@@ -119,7 +122,7 @@ Indeed the off-diagonal gives `.04`, the diagonal `.02` by partial summation; om
 
 From (5),(7) a proportion `>.005` satisfies both. Retain the successful sign tests and squarefreeness from §2. For the factorization `R=H D M_*`, let D contain the primes of `R/H` through `p^σ`. Then `E log D≤(σ+o(1))L` by the progression count off A and Mertens (on nonsquarefree R count each prime once). Discard `D>p^τ` at cost `≤10^(−5)+o(1)` in proportion. Thus `ω(M_*)≤1/σ` and `(M_*,A)=1`.
 
-Also discard `ω(XSY)>100cL/log L+L^.5` at `o(1)` cost. Indeed A has `≤40cL/log L` distinct primes eventually by construction. Off A the expected number of distinct factors through `p^.2` is `O(log L)` by the progression count, and larger ones contribute `O(1)` by size.
+Also discard `ω(XSY)>100cL/log L+L^.5` at `o(1)` cost. Indeed A has `≤40cL/log L` distinct primes eventually since `A≤p^(30c)` and `A≥ω(A)!`. Off A the expected number of distinct factors through `p^.2` is `O(log L)` by the progression count, and larger ones contribute `O(1)` by size.
 
 There are now two **separate** eliminations. Define
 
@@ -150,7 +153,7 @@ Use [PHASE](../z122/PHASE.md) §4's elementary character argument. For either al
 
 Its degree is `2B₀−2`, and its mean squared chord error `|1−z|²` is `O(B₀^−2)`: the squared norm of the triangular coefficient sequence of the squared geometric sum is `≍B₀³`, that of its first difference is `2B₀`. The product density therefore has mean 1 on the even characters and gives expected sum of squared chord errors `O(L/B₀²)` there. Some χ gives error `O(√L/B₀)` in turns on every axis. Take `ψ=θχ`, trivial on D. By (11) a giant has error `O(L^(3/2)/B₀)` and `∑ v_q(U)=O(L)`, proving (3).
 
-The retained count `≫N` exceeds `p^(1−31c)` eventually. Greedily take levels with disjoint `M_*` supports. Each selection forbids `O_σ(N/p^σ+1)` levels by the progression count at its prime factors, so at least `p^c` can be taken. Private factors exceed `p^σ` and no such factor divides any D or H. Thus for either choice per level the local components θ, the trivial components and the private choices coexist on the lcm by CRT. This completes the proof.
+The retained count `≫N` exceeds `p^(1−31c)` eventually, uniformly per request. For the basic subfamily repeat a single request `⌈p^c⌉` times; in general use the indicated requests, fixing the lists once per distinct request. Greedily take one retained level per request with disjoint `M_*` supports. In the **current** progression each previous selection forbids `O_σ(N/p^σ+1)` levels by counting multiples of the selected private primes: each exceeds `p^σ>A`, and there are at most `1/σ` of them per selection. Even after `⌈p^c⌉` selections this costs `o(N)`. These private primes also divide no D or H. Thus for either choice per level the local components θ, the trivial components and the private choices coexist on the lcm by CRT. This completes the proof.
 
 ## 7. Remaining gap and screens
 
