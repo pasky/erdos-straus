@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: On a once-funded Y root an integral switch controlled by `p²−1` gives an X row with exact overrun `min(u,v)/gcd(u,v)`. Divisibility in either direction pays, even on an example with prime root `<p` where **neither** old integral denominator occurs in any ES triple.
+Result: On a once-funded Y root an integral switch controlled by `p²−1` gives an X row with exact overrun `min(u,v)/gcd(u,v)`. It cancels exactly when `u|v` (the other orientation is impossible), even on an example with prime root `<p` where **neither** old integral denominator occurs in any ES triple.
 
-Label: PROVED elementary (§§1–3; trial division for the examples). Internal; no priority claim.
+Label: PROVED elementary (§§1–4; trial division for the examples). The last finite control in §3 is EVIDENCE (one author replay). Internal; no priority claim.
 
 Scope: A sufficient exit at a prescribed prime, not supply of its hypotheses. The example uses a large Y label, allowed in [VEER](../z134/VEER.md) §6. No conclusion that such a label is needed.
 
@@ -12,7 +12,7 @@ Review: none.
 
 Triage: NULL (positive conditional-on-input transfer). STATUS delta: none.
 
-**Missing step first.** For a prime `p≡1 (8)` it suffices to find *one* input of §1 passing (2) with `u|v` or `v|u`. The switch need not retain any slot, and demands no second funded root. But forcing even a single eligible seed with an integral switch is a divisor problem of its own (§3); I cannot force this at a prescribed general p.
+**Missing step first.** For a prime `p≡1 (8)` it suffices to find *one* input of §1 passing (2) with `u|v`. The switch need not retain any slot, and demands no second funded root. But forcing even a single eligible seed with an integral switch is a divisor problem of its own (§4); I cannot force this at a prescribed general p.
 
 |Screen|Check|
 |---|---|
@@ -65,7 +65,23 @@ The latter is at most `(a+b)/2−a(b−a)≤1−a` since `b≥a+2`. Equality at 
 
 **Relation to earlier work.** Equation (4) is exactly the `4|T` wing of [HPARITY](../z116/HPARITY.md) §2 with its `(A,B,C,D,U,T)=(a,b,e,t,h,4B)`, not a new identity for that wing. Indeed a once-funded integral odd root on X under the analogous coprimalities already gives (4): with `x=D e f r`, `k t=e+f r²`, take the partner `4D e t−r=(p t+e)/(f r)`, coprime to r. The Y input differs in **both** linear equations, `p e+t=f r u` and `p r+u=4D e t`; (2) and gcd division switch between the two systems. The X quotient exchange of QUOTIENT uses a 4-divisible leg; both original Y legs in the second example below are odd.
 
-## 2. Two prime-root switches
+## 2. The small output has a forced orientation
+
+In (1)–(2) **`v|u` never happens**. More strongly, if `v<u`, then `a>4B` unless `e=t=1`. In that exception there is already a payment: at least one of the odd numbers u,v is `3 mod 4` by their sum, and each divides `p+1=f u v`. For such a divisor q take `c=(q+1)/4`, `j=(p+1)/q`; then `p=4cj−1−j` gives the triple `cj,p c,p c j`.
+
+To prove the restriction, `f u|e²−t²` follows by reducing `p t+e=f u v` and `p²≡1 mod f u`. Suppose `v<u`, `a≤4B` (hence `<4B` by oddness) and `e≠t`. With `x=max(e,t)`, `y=min(e,t)` and `b=u/g=4B x y−a` obtain
+
+    x²−y²=H(4B x y−a),     H>0 integral,     f g | H.
+
+Descend with B,H,a fixed. At `x>y>0` and `x²−y²=H(4B x y+σ a)` with `σ=±1`, set
+
+    z=x−4B H y=(4B y³+σ a x)/(4B x y+σ a).
+
+Then `−1<z<y`: adding the denominator to the numerator gives at least `4B y(y²+x)−a(x+1)>0`, while y times the denominator minus the numerator is `(x−y)(4B y²−σ a)>0`. The coprime pair `(y,z)` has the same equation with reversed sign, by expansion. Hence we end at `(1,0)`, forcing `H=a=1`. In particular `f=g=v=1`. But the sum of the pair is invariant mod 4, so `e+t≡1 mod 4`, whereas `p t+e=u=b≡−1 mod 4`. This contradiction proves the restriction, since `(e,t)=1`.
+
+Finally if `e=t=1` then `v=r` by the formulas. Here `v|u` would imply `r|4D` by `p r+u=4D`, impossible by (1). Thus `a=1` is equivalent to `u|v`, not just to one of two possible divisibilities.
+
+## 3. Prime-root switches
 
 Here are tuples in the order of §1. The last three columns are the output of (3).
 
@@ -82,7 +98,19 @@ In both rows no ES triple contains either original integral slot. To see the siz
 
 Thus no p-free slot exceeds `p²/4`. And if `Y=N`, then `R/N=1/x₀+1/z₀` is reduced, so `R≤x₀+z₀<p/2+p²/4`. The slot `pN` cannot be Type II either: `R/N` has denominator prime to p, so its two unit denominators are either both prime to p or both divisible by p. In the table `p∤D f r t`, `D f r t>p²/4` and `R>p/2+p²/4`. These are deliberately **large** Y starts. The example does not address scarcity in a short range.
 
-## 3. What is required to force it
+**Why one integral switch is not enough.** At `p=12601` use `(R,e,f,r,t,D)=(290869298543,214,1,539323,1,7939263)`. Trial division through 735 checks both primes. Again the two input slots miss by size. Now `u=5,v=2563,L=3` and (2) holds but `g=1`. Even if the four integral slots of (3) and its `a↔b` variant from (4) are tried separately, not one can be kept for a payment. Here is a small replay: the slots tested are W and `pW` respectively, residual `k/(pW)` in lowest terms. A two-unit completion requires `i j|pW`, `k|i+j` by dividing the denominators by their gcd. This control only tests these slots at this soluble prime (`p=4·3·548·2−3−548`).
+
+```python
+from math import gcd
+p = 12601
+for W,k in [(3210,239), (15,59), (1645446,6569183), (7689,30755)]:
+    assert gcd(k,p*W) == 1 and W % p != 0
+    d = [i for i in range(1,W+1) if W%i == 0]
+    d = d + [p*i for i in d]   # 32, 8, 64, 16 divisors respectively
+    assert not any((p*W)%(i*j) == (i+j)%k == 0 for i in d for j in d)
+```
+
+## 4. What is required to force it
 
 The same substitution giving v gives a useful exact inverse screen. Put
 
