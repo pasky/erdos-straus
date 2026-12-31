@@ -8,7 +8,7 @@ Result: Even **without** lcm retention, a positive proportion of hard primes joi
 
 Label: PROVED relative to [OPPOSITE](../z134/OPPOSITE.md) §1, [COMPANION](../z134/COMPANION.md) §§1–7 (especially (9) with its exceptional set and §7’s large-k count), CRT, quadratic reciprocity, fixed-AP PNT and Mertens, Brun–Titchmarsh, Shiu’s multiplicative mean bound in progressions (Thm 1), divisor bounds and quadratic ideal factorization and units. Only the stated drift upgrade is CONDITIONAL on rational-point truncated Vojta and Hu’s deduction as in [HU](../z108/HU.md) §4 S, unrefereed. Ineffective, internal only; no priority claim.
 
-Scope: §1 fixes the prime; §§2–5 test **universality of these methods**, using dyadic primes `P<p≤2P`, `p≡1 (840)`. No supply at every prescribed p, no ES conclusion. No exclusion for `c=0`, arbitrarily large parameters, or payments unrelated to the two tests.
+Scope: §1 fixes the prime; §§2–6 test **universality of these methods**, using dyadic primes `P<p≤2P`, `p≡1 (840)`. Drift uses `V≤P^.001, m≤P^.19`; retention uses `V,m≤P^δ` with `0<δ<.001` from COMPANION. The series test assumes L eventually nondecreasing. §6 contrasts arbitrary even V. No supply at every prescribed p, no ES conclusion. No exclusion for `c=0`, arbitrarily large parameters, or payments unrelated to the two tests.
 
 Review: none.
 
@@ -197,7 +197,23 @@ For uniform independent t,u in their dyads, the indicator of `t≠u`, `h|u²−t
 
 By Cauchy, taking B arbitrarily large gives an absolute positive lower bound for success **independent of Q** and of any prefix information through Q. Hence the unrestricted event has probability one: conditional expectations on these increasing prime-coordinate sigma fields converge to its indicator. This proves the divergent side.
 
-## 6. Gap and controls
+## 6. Why the sparsity of V matters
+
+Drop `V=4g t²`, retaining the respective power cutoffs of §§1,4. The following contrasts are again in prime probability, **not** at every prescribed prime.
+
+**Constant pruning.** For arbitrary even V the smallest constant bound on m giving lcm retention on a density-one set is **7**. If `4|V` is required it is **15**. For the upper side take `V=h q`, q a large prime. For `h=2` take `m=7`. For `h=4` take `m=7` or `15` according as `p≡9` or `1 mod 16`, so in all cases `4h|p+m`. Ask for
+
+    q|p+m,      hq≡−p mod m.
+
+This gives `m|p+V` and `4V|p+m`, the second local payment in §4.1. In CRT measure fix p modulo `16·3·5·7`; then q runs in a fixed unit class modulo m and the independent divisibility events have divergent probability sum. Pass to actual primes as in §3. In the converse direction both local tests require `d≡7 mod 8`, and for `4|V, p≡1 mod 16` both require `d≡15 mod 16`. The companion exclusion of §4.1 already covered **all** even V, and persists with `p≡1 mod 16` imposed as well (only a constant extra factor). This proves sharpness.
+
+**Unit negative drift.** Even with `4|V`, `s=1` works for almost every prime with a sign-capable **prime** m not `−1 mod 4V`. Let n be the exact dyadic part of `p−1`, multiplied by 3 if necessary to have `(p−1)/n≡1 mod 4`; here `3|p−1`. Thus `8|n`, `5∤n`. Ask for an arbitrarily large prime m with
+
+    m≡24n−25 mod 100n,     m|np+25.
+
+The class is reduced, and for each fixed possible n, after fixing p mod `lcm(840,4n)` to select that n, the same divergent-sum argument applies. The possible n are countable and have finite 2-valuation almost surely. Set `V=(m+25)/n≡24 mod 100`, so `m|p+V`, `−m≡25 mod 4V` a unit square. Now `A=25`, `b=(m+n)/25≡n−1 mod 4n`. Thus `bp+1≡0 mod 4n` by the chosen quotient, and also modulo m by `m|np+25`. This gives (1) at `k=(np+25)/m` for large p with the fixed labels, since `m>n`. No claim that every divisor of the shift misses a local class is needed.
+
+## 7. Gap and controls
 
 * F1: the fixed rows die under square conditioning (§§2.1,4). The density-one family in §3 needs a `3 mod 4` prime factor of `p+64`, impossible at an odd square.
 * F2: the literal 4 in `k=4x−p`, (1), and the class `−1 mod 4V` supply no numerator-eight result at 131 or 241.
