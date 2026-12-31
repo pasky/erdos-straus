@@ -6,13 +6,15 @@ Result: At every prime `p≡1 (4)` one can force an actually funded rational roo
 
 Further result (§3): At every prime `p≡1 (8)` the reserve can be fixed at `2ℓ` for **any** prime `ℓ≡3 (4)` negative at p, with infinitely many fields and with no point even in `ℤ[1/p]³` anywhere in the share-pivot orbit.
 
-Label: PROVED rel. Dirichlet for the seed, Siegel for the field assertions, Chebotarev also in §3. The large-label exclusion is elementary; the pivot-orbit tests use [HSUPPLY](../z113/HSUPPLY.md) §7.
+Further result (§§4–5): For globally equal or opposite, individually funded, distinct roots on Y, `R≪p³/B(M)` unless `rs=M` in ℚ. The dual case `rs=M` can be forced at every hard p, with arbitrarily many copies of its reserve, but need not pay.
+
+Label: PROVED rel. Dirichlet for the seeds, Siegel for the field assertions, Chebotarev also in §3. The large-label exclusions and §4 are elementary; the pivot-orbit tests use [HSUPPLY](../z113/HSUPPLY.md) §7.
 
 Scope: A doubled word, **not** a payment, with unbounded composite-allowed labels; no height bound for a useful label and no proof or disproof of ordinary ES. No priority claim.
 
-Review: Cross-lab [Opus](../../data/z136/xreview/REVIEW_PORCH_OPUS.md), `c9fa3c286` on `48ff1204b` §§0–2, ACCEPT-WITH-FIXES. Hand checks including the HSUPPLY interface and Siegel genus check, independent recurrence replays at 17 (including `q=3`), 2521 and both eight-controls, exhaustive same-label checks at two 17 launches and 8/p checks at 131,241. Not an audit of HSUPPLY or LADDER in full, or a priority search. Wording fixes, second-root exclusion and §3 not in that audit.
+Review: Cross-lab [Opus](../../data/z136/xreview/REVIEW_PORCH_OPUS.md), `c9fa3c286` on `48ff1204b` §§0–2, ACCEPT-WITH-FIXES. Hand checks including the HSUPPLY interface and Siegel genus check, independent recurrence replays at 17 (including `q=3`), 2521 and both eight-controls, exhaustive same-label checks at two 17 launches and 8/p checks at 131,241. Not an audit of HSUPPLY or LADDER in full, or a priority search. Wording fixes, second-root exclusion and §§3–5 not in that audit.
 
-Triage: NULL (pointwise supply for a method, not cap-zero or a listed record).
+Triage: BARRIER-SCOPED for §§4–5 (individual root budgets); pointwise supply for a method, not cap-zero or a listed record.
 
 STATUS delta: none.
 
@@ -126,3 +128,79 @@ as desired. This use of an adjustable full b-power avoids any non-Wieferich assu
     4T² Δ=(x^d+1+C p²T²)²−4C p²T².
 
 The right side is a fixed separable polynomial of degree `2d≥6` (its two translated d-th powers have distinct nonzero constant terms). Finitely many quadratic fields would give, for some squarefree D, infinitely many integral points on `D y²` equal to that polynomial, contrary to Siegel. No height estimate or payment follows: the prescribed reserve and absence of p-local sources do not reduce the overrun or supply the second copy.
+
+## 4. Two roots on the actual budget: a height dichotomy
+
+Here **allow overlap**: require only `B(M)B(r)|N` and `B(M)B(s)|N`, not the product test of §0. Require `r²≡s²≡−M mod R` and **one global sign** `r≡±s mod R`. The plus and minus word costs need not separately fit N, unlike an involution test that assumes both fit. Assume `r≠s`. The symmetry `s=M/r` automatically gives a globally opposite representative when it fits; we call this pair *dual*. This is an equality over the rationals. A dual pair need not pay, as shown below.
+
+**Theorem.** For any nondual pair, set
+
+    T = N²/[B(r/s) B(rs/M)].
+
+Then `T/B(M)` is a positive integer square and `R≤4p²/T+4p³/(Tuw)`, with positive integers u,w defined below. In particular every distinct such pair with `R>4p²+4p³` is dual, **for every reserve**, not just in (1). No assumption that the pair came from the construction is needed. This statement does not concern mixed local signs.
+
+**Proof.** At any prime, write i,j,m for the signed valuations of r,s,M, and n for the valuation of N. Then
+
+    |i−j|+|i+j−m| ≤ 2 max(|i|,|j|)+|m| ≤ 2n−|m|,
+
+and the left side equals `|m|` modulo two. This proves the claim on T. Exactly one of the two ratios `r/s,rs/M` is minus one modulo R, the other plus one. Neither is one over the rationals. Invert separately when needed to write them in lowest terms with larger numerators as
+
+    (uR−V)/V   and   (wR+Z)/Z,
+
+respectively in minus and plus order. This defines u,w; put `a=uw`, `L=16T VZ`. Then
+
+    (pR+1)² = L (uR−V)(wR+Z),         L a ≤ 3p²,                      (2)
+
+using `uR−V>uR/2`, `p≥5`, `R≥3`. Set
+
+    F=(1+L VZ)/R,          D=L a−p².
+
+By reduction modulo R in (2), F is a positive integer. Expanding (2) and then multiplying by F gives the integer gap
+
+    D R = 2p+F+L(wV−uZ),
+    K=(2pF+F²−D)/L = D VZ−F(wV−uZ) ∈ ℤ.                              (3)
+
+Already `F≥1` gives `R≪p⁴`, but K rules out the top range. Suppose `R>4p²/T+4p³/(Ta)`. Then
+
+    VZ/R ≤ 3 min(1,p/a)/(64p),      a VZ/R ≤ 3/64,
+    F ≤ 2 L VZ/R ≤ 18p/64.
+
+In the first inequality use `VZ≤3p²/(16Ta)` and both summands of the assumed bound. Hence `|D|≤3p/R+L a VZ/R<2p` since `L a≤3p²` and `R≥3`. But
+
+    |K| ≤ 3p F/L + 3p/(L R) + a VZ/R
+        ≤ 9p VZ/R + a VZ/R < 1,
+
+using `LVZ≥1`. This gives `D=2pF+F²≥2p`, impossible. ∎
+
+## 5. Forcing the dual pair, even with arbitrarily many copies of its reserve
+
+Fix `p≡1 (8)` prime and **any** integer `m≥1` (now m counts copies; the numerator stays four). There are integers `C>1` and arbitrarily large Y labels with (1), oriented `A=1,B=C`, satisfying
+
+    C^m | J,        (ut,CJ)=1,        u,t>1.
+
+The share orbit can still avoid every p-local point. Thus for **each** divisor d of C at the very same label take
+
+    M_d=C/d²,         r_d=u/(dt),          s_d=(C/d)t/u.
+
+These are two distinct genuinely fractional representatives (neither an integer nor its reciprocal), individually funded and globally opposite, but `r_d s_d=M_d`. Indeed `r_d²/M_d=u²/(Ct²)≡−1`, and the two root costs are `dut,(C/d)ut`, with `B(M_d)|C` and `C²ut|N`. Equality of the two roots contradicts their opposite residues. The payment word `r_d/s_d` still overruns N by exactly `ut`, and there is no payment at these labels by §2. The substantive content is the simultaneous cost condition, **not** an independent second square root modulo R. Theorem 4 shows that at these large labels one cannot break that symmetry by changing the reserve or the pair.
+
+**Proof.** Use the flexible seed of §3 with `C=2ℓ^e`, `T=b^f`. We now arrange high divisibility of J by C and use a dyadic marker instead of Chebotarev. Choose a prime ℓ with `(ℓ/p)=−1` and
+
+    ℓ ≡ −((p+1)/2) · (9p²)⁻¹ mod 2^{m+2}.
+
+In particular `ℓ≡3 mod 4`. Choose a prime b larger than `p,ℓ` with `(b/p)=−1`, `b≡3 mod 2^{m+2}`, `b≡−1 mod ℓ`. These choices use CRT and Dirichlet. Write
+
+    v=(ℓ−1)/2,     w=(b−1)/2,
+    e₀=v_ℓ(p^v+1),     f₀=v_b(p^w+1).
+
+These are half group sizes, not necessarily multiplicative orders. Both valuations are positive by reciprocity and Euler. Fix `e≥e₀, f≥f₀` both congruent to 1 modulo `2^{m+2}`. Thus `C/2≡ℓ, T≡3 mod 2^{m+2}`. Seek odd i divisible by v,w with
+
+    p^i+1+C p²T² ≡0 mod 4C^{m+1},         v_b(p^i+1)=f.              (4)
+
+For the dyadic part take `i≡1 mod 2^{m+3}`. Dividing the desired congruence by two reduces it to the choice of ℓ. For the ℓ part take `i=v n`, imposing
+
+    (−p^v)^n ≡ 1+C p² T² mod ℓ^{e(m+1)}.
+
+This prescribes a class for n modulo a power of ℓ: `−p^v` generates the subgroup congruent to 1 modulo `ℓ^{e₀}` by lifting the exponent (the order modulo `ℓ^k`, `k>e₀`, is `ℓ^{k−e₀}`). For odd n this is the desired congruence. Finally impose `w|n` and `v_b(n)=f−f₀`, giving the exact b-valuation in (4) by lifting the exponent since `b∤v w`. These prescriptions on n are compatible by CRT (`ℓ∤w`, b and ℓ odd and distinct, v and w odd). In particular there are arbitrarily large i.
+
+Thus `q=(p^i+1)/(CT)` is an integer coprime to T, and `4CTJ=p^i+1+C p²T²` gives `C^m|J`. Section 3 now gives (1); `C|J` implies `(ut,C)=1` too. Since J is even, the tracked root T initially `3 mod 8` can only change by signed powers of p **modulo eight** in the §3 pivot induction. Thus it stays `3` or `5 mod 8` and never one. This proves the p-local exclusion. ∎
