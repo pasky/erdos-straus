@@ -4,17 +4,17 @@
 
 Result: At every prime `p≡1 (4)` one can force an actually funded rational root on Y, with norm quotient one, both sides of the fraction greater than one and the unused factor fixed as the label grows. One can even force infinitely many different real quadratic fields of the norm form at this same p.
 
-Further result (§3): At every prime `p≡1 (8)` the reserve can be fixed at `2ℓ` for **any** prime `ℓ≡3 (4)` negative at p, with infinitely many fields and with no point even in `ℤ[1/p]³` anywhere in the share-pivot orbit.
+Further result (§3): At every prime `p≡1 (8)` the reserve can be fixed at `2ℓ` for **any** prime `ℓ≡3 (4)` negative at p, with infinitely many fields and with no point even in `ℤ[1/p]³` anywhere in the share-pivot orbit. [LADDER](../z135/LADDER.md) §6 already fixes the reserve from one seed in one field; here it is prescribed together with field variation and the orbit exclusion.
 
-Further result (§§4–5): For globally equal or opposite, individually funded, distinct roots on Y, `R≪p³/B(M)` unless `rs=M` in ℚ. The dual case `rs=M` can be forced at every hard p, with arbitrarily many copies of its reserve, but need not pay.
+Further result (§§4–6): For globally equal or opposite, individually funded, distinct roots on Y, `R≪min(p³/B(M),p^(17/6))` unless `rs=M` in ℚ. The dual case `rs=M` can be forced at every hard p, with arbitrarily many copies of its reserve, but need not pay.
 
-Label: PROVED rel. Dirichlet for the seeds, Siegel for the field assertions, Chebotarev also in §3. The large-label exclusions and §4 are elementary; the pivot-orbit tests use [HSUPPLY](../z113/HSUPPLY.md) §7.
+Label: PROVED rel. Dirichlet for the seeds, Siegel for the field assertions (§3: Dirichlet, Chebotarev and Siegel). The large-label exclusions and §§4,6 are elementary; the pivot-orbit tests use [HSUPPLY](../z113/HSUPPLY.md) §7.
 
 Scope: A doubled word, **not** a payment, with unbounded composite-allowed labels; no height bound for a useful label and no proof or disproof of ordinary ES. No priority claim.
 
-Review: Cross-lab [Opus](../../data/z136/xreview/REVIEW_PORCH_OPUS.md), `c9fa3c286` on `48ff1204b` §§0–2, ACCEPT-WITH-FIXES. Hand checks including the HSUPPLY interface and Siegel genus check, independent recurrence replays at 17 (including `q=3`), 2521 and both eight-controls, exhaustive same-label checks at two 17 launches and 8/p checks at 131,241. Not an audit of HSUPPLY or LADDER in full, or a priority search. Wording fixes, second-root exclusion and §§3–5 not in that audit.
+Review: Cross-lab [Opus](../../data/z136/xreview/REVIEW_PORCH_OPUS.md), `c9fa3c286` on `48ff1204b` §§0–2, ACCEPT-WITH-FIXES. Hand checks including the HSUPPLY interface and Siegel genus check, independent recurrence replays at 17 (including `q=3`), 2521 and both eight-controls, exhaustive same-label checks at two 17 launches and 8/p checks at 131,241. Not an audit of HSUPPLY or LADDER in full, or a priority search. [Opus B](../../data/z136/xreview/REVIEW_PORCH_OPUSB.md) `612663949` on `3996d8e4f`, ACCEPT-WITH-FIXES, covers the §§0–2 edits and §3 by hand, including the marker induction. Independent replays at 41 and 89 with smaller b satisfying the necessary coprimalities, including sampled pivot words; no numerical field-distinctness check or re-audit of earlier inputs. These later wording fixes and §§4–6 not in either audit.
 
-Triage: BARRIER-SCOPED for §§4–5 (individual root budgets); pointwise supply for a method, not cap-zero or a listed record.
+Triage: BARRIER-SCOPED for §§4–6 (individual root budgets); pointwise supply for a method, not cap-zero or a listed record.
 
 STATUS delta: none.
 
@@ -24,7 +24,7 @@ STATUS delta: none.
 
 with three unit fractions. In particular it would suffice to find `r,s,M` with `r²≡s²≡−M`, `r≡s` or `r≡−s mod R` globally, `B(r)B(s)B(M)|N`: use `w=rs/M` or `r/s`, respectively. We supply just **one** root `r²≡−M, B(r)B(M)|N` (so `w=r²/M` has `B(w)|N²`), not necessarily a unit of payment. Conversely for any doubled w, split each signed exponent into twice its half rounded towards zero and the remaining digit, with that digit negated in M; this funds one root. The distinction between one and two copies is essential here. The substantive case is `p≡1 (8)`; primes `5 mod 8` are classically soluble.
 
-**Comparison.** [LADDER](../z135/LADDER.md) §6 climbs from an assumed Y seed by Pell (example at 2521); §1 below supplies a seed at each p. Our §1 family fixes J but varies M. Applying LADDER §6 to any one seed fixes both J and M, in one field. [TOLL](../z135/TOLL.md) §2 part 3 supplies many actually funded roots at forced shifts of **constructed** primes, not one at a prescribed prime.
+**Comparison.** [LADDER](../z135/LADDER.md) §6 climbs from an assumed Y seed by Pell (integral root 4 at 2521); §1 below supplies a seed at each p. Our §1 family fixes J but varies M. Applying LADDER §6 to any one seed fixes both J and M, in one field. [TOLL](../z135/TOLL.md) §2 part 3 supplies many actually funded roots at forced shifts of **constructed** primes, not one at a prescribed prime.
 
 ## 1. Skipping two grades until the last move
 
@@ -101,7 +101,7 @@ These hold initially with coefficients `1,C,1`, roots `1,T,1` and `h=0`. To reca
 
     Q=p^h 4 a_k a_l J R_k R_l−p^{e_j} R_j>0.
 
-The unnormalized new entry is `a_j Q²/p^{e_j}`; `Q` is coprime away from p to `a_k a_l J R_k R_l`. So normalization changes only p powers, the new root at j is Q stripped of its p powers, all other roots stay fixed and the sum identity follows by multiplying the old sum by `(∑w_i−w_j)/w_j` before normalization. Thus each root changes modulo λ at most by a signed power of p. In particular the tracked second root remains a nonsquare. Yet in any p-local triple all roots must equal one: the denominator variable at j is `p^{h+1−e_j} a_k a_l J R_k R_l/R_j` with no cancellation at primes of `R_j`. Permutations merely track the labels. This also proves the exclusion for the final Y root since the whole construction uses only these pivots.
+The unnormalized new entry is `a_j Q²/p^{e_j}`; `Q` is coprime away from p to `a_k a_l J R_k R_l`. So normalization changes only p powers, the new root at j is Q stripped of its p powers, all other roots stay fixed and the sum identity follows by multiplying the old sum by `(∑w_i−w_j)/w_j` before normalization. Thus each root changes modulo λ at most by a signed power of p. In particular the tracked second root remains a nonsquare. Yet in any p-local triple all roots must equal one: the denominator variable at j is `p^{h+1−e_j} a_k a_l J R_k R_l/R_j` with no cancellation at primes of `R_j`. Permutations merely track the labels. This also proves the exclusion for the final Y root since the whole construction uses only these pivots. In particular **no integral triple** lies in its pivot orbit. This marker argument replaces §2's invocation of HSUPPLY §7: that p-local-start hypothesis fails here.
 
 **Forcing the marker.** Put
 
@@ -127,7 +127,7 @@ as desired. This use of an adjustable full b-power avoids any non-Wieferich assu
 
     4T² Δ=(x^d+1+C p²T²)²−4C p²T².
 
-The right side is a fixed separable polynomial of degree `2d≥6` (its two translated d-th powers have distinct nonzero constant terms). Finitely many quadratic fields would give, for some squarefree D, infinitely many integral points on `D y²` equal to that polynomial, contrary to Siegel. No height estimate or payment follows: the prescribed reserve and absence of p-local sources do not reduce the overrun or supply the second copy.
+The right side is a fixed separable polynomial of degree `2d≥6` (its two translated d-th powers have distinct nonzero constant terms). Finitely many quadratic fields would give, for some squarefree D, infinitely many integral points on `D y²` equal to that polynomial, contrary to Siegel. No height estimate or payment follows: the prescribed reserve and absence of p-local sources do not reduce the overrun or supply the second copy. F1: at a square input `p^{i₀}≡−1 mod a` is impossible for this a. F2: the character obstruction is negative, not a way to pay at numerator eight. F3–4 as in §2. The same screens apply to the negative tests and §5's choice of a negative prime.
 
 ## 4. Two roots on the actual budget: a height dichotomy
 
@@ -204,3 +204,66 @@ For the dyadic part take `i≡1 mod 2^{m+3}`. Dividing the desired congruence by
 This prescribes a class for n modulo a power of ℓ: `−p^v` generates the subgroup congruent to 1 modulo `ℓ^{e₀}` by lifting the exponent (the order modulo `ℓ^k`, `k>e₀`, is `ℓ^{k−e₀}`). For odd n this is the desired congruence. Finally impose `w|n` and `v_b(n)=f−f₀`, giving the exact b-valuation in (4) by lifting the exponent since `b∤v w`. These prescriptions on n are compatible by CRT (`ℓ∤w`, b and ℓ odd and distinct, v and w odd). In particular there are arbitrarily large i.
 
 Thus `q=(p^i+1)/(CT)` is an integer coprime to T, and `4CTJ=p^i+1+C p²T²` gives `C^m|J`. Section 3 now gives (1); `C|J` implies `(ut,C)=1` too. Since J is even, the tracked root T initially `3 mod 8` can only change by signed powers of p **modulo eight** in the §3 pivot induction. Thus it stays `3` or `5 mod 8` and never one. This proves the p-local exclusion. ∎
+
+## 6. A second integer gap for nondual pairs
+
+**Theorem.** Under §4's hypotheses, `R≪p^(17/6)`. The scope still requires one global sign but allows the two roots to share arbitrarily much of the budget. This is not a bound for one root, or for the dual pairs of §5.
+
+**Proof.** Keep §4's notation, in particular `a=uw`, `L=16T VZ` and (2)–(3). Suppose on a sequence `R/p^(17/6)→∞`. By §4 we have `p→∞`, and with `Y=p³/R` we have
+
+    Y=o(p^(1/6)),              T a ≪ Y.
+
+Indeed `T≤4Y/p+4Y/a` and `T≥1`. Since `uR−V>uR/2` and `wR+Z≥wR`, (2) implies `VZ≪p²/(Ta)`, so `Z=o(R)` and (2) also gives the reverse order. Thus
+
+    L ≍ p²/a,       VZ ≍ p²/(Ta),        F ≍ pY/(T a²).               (5)
+
+**The leading gap is short.** Both large factors `uR−V,wR+Z` divide `(pR+1)²` and hence, respectively, `(pV+u)²,(pZ−w)²`. Neither square is zero since `w≤a≪Y<p`. Likewise `u≪Y`, so
+
+    V ≫ √(p u/Y),        Z ≫ √(p w/Y).
+
+Consequently (3) gives
+
+    |D| ≤ (2p+F)/R + F(w/Z+u/V) ≪ √p Y^(3/2)/(T a^(3/2)) = o(p).   (6)
+
+D is odd, so it cannot be zero. In particular **`La=p²+D` is not a square** for all sufficiently late terms of the sequence.
+
+**An extra divisor.** By (3), `D VZ≡K` and `16T VZ K≡−D mod F`, whence
+
+    E=(D²+16T K²)/F ∈ ℕ.
+
+Write `ρ=Y³/(p a²)`. For future errors, (3), (5) and (6) imply
+
+    K/F ≪ (p+F)/L ≪ Y/p,
+    T K²/F ≪ Y/p + Y³/(p T² a⁴) ≪ ρ = o(1).
+
+For the second bound use `K≪Y/(Ta)·(1+Y/(Ta²))` and `a≪Y`. Thus `D²≥F/2` and `F E/D²=1+O(ρ)`.
+
+Put `σ=sign D, D₀=|D|`. If `D<0` exchange `u,w` and `V,Z` simultaneously **from here on**. The equation for K now reads `D₀ VZ−F(wV−uZ)=σK`. Define the integer
+
+    A=w F−D₀ Z=(u F Z−σK)/V >0,
+
+where positivity holds eventually by `K/F=o(1)`. Since `Z<wF/D₀`,
+
+    A/(w F) ≪ u Z/(w V) ≪ a F²/(D² VZ) ≪ a F/(VZ) ≪ Y/p.
+
+The rational with small denominator `y=A E/(16T w)` now approximates `B=a F²/L`. More precisely, by substituting the two expressions for A,
+
+    y/B = (1−A/(w F))² · (F E/D²) · (1−σK/(u F Z)) = 1+O(ρ).       (7)
+
+**Integer gap.** Use `g(x)=(a K−x)²−4a² x`. Directly from (3),
+
+    a K−B = a(2pF−D)/L ≪ Y/T,
+    g(B) = a²(D²−4pFD−4F²D)/L².
+
+Thus by `|D|≤p`, (5), `w≤a`, and `Ta≪Y`,
+
+    (16T w)² |g(B)| ≪ T² a⁶ F(p+F)/p³
+                     ≪ (T a⁴ Y + a² Y²)/p ≪ Y⁵/p.
+
+Moreover `B≪Y²/(T² a²)` and `B ρ=o(1)`. By (7),
+
+    (16T w)² |g(y)−g(B)| ≪ Y² ρ (Y+a²) ≪ Y⁶/p.
+
+So the integer `(16T w)²g(y)` tends to zero and vanishes. But `g(y)=0` gives `(y−a K−2a²)²=4a³(a+K)`, making `a(a+K)` a rational square. Since `L(a+K)=(p+F)²` by (3), the positive integer `La` must be a square, contradicting (6). ∎
+
+**Gap at p.** Thus merely seeking a second individually affordable, globally opposite representative (without requiring payment of the reduced ratio) splits into a symmetry which one can force at every hard p, and a bounded-height problem even with arbitrary overlap. The new seeds are in the symmetry regime; they do not supply a nondual pair, nor a cancellation of even one prime of their overrun in the quotient. A payment at a different slot, a shorter seed or a mixed orientation is not excluded. Nothing here gives a universal second copy.
