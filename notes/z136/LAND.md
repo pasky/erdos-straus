@@ -2,19 +2,21 @@
 
 ## §0
 
-Result: At every sufficiently large hard prime a negative static slot has **two** different ordinary minimizers of price `≍ℓ`, ℓ the least nonresidue, but neither a cheaper split nor any independent third choice through `p^.29`. More generally, below a small power of the slot size, two splits not related by powers of `4H` need four large legs (sharp cube-root exponent), and at selected soluble primes **no marked static slot at any height** has such a pair.
+Result: At every sufficiently large prime in the six Mordell classes `{1,121,169,289,361,529} mod 840` a negative static slot has **two** different ordinary minimizers of price `≍ℓ`, ℓ the least nonresidue (astronomical possible constant, §2), but neither a cheaper split nor any independent third choice through `p^.29`. More generally, below a small power of the slot size, two splits not related by powers of `4H` need four large legs (sharp cube-root exponent), and at selected soluble primes **no marked static slot at any height** has such a pair.
 
 Label: PROVED. Elementary including quadratic reciprocity and the divisor bound; §2 also Burgess, Mertens and fixed-progression PNT; §4 also Dirichlet, elementary quadratic ideal factorization and the unit theorem; §5 also fixed-progression PNT and Brun–Titchmarsh. No GRH or prime-tuples input. Internal; no priority or effective onset claim.
 
 Scope: At fixed prime `p≡1 mod 8` a slot `pH` with `n=4H−1`, `p∤n`. Product of the two remaining **ordinary reduced numerators** including nonprimitive splits. Not square debt or a restriction to specified denominators. In §2 one minimizer uses an in-range direct slot; no claim it minimizes there. The all-height obstruction in §5 is on chosen primes and concerns mixing at the **same static slot**, not changing H. No ES conclusion.
 
-Review: none.
+Review: Independent hostile cross-lab [Claude Opus, ACCEPT-WITH-FIXES](../../data/z136/xreview/REVIEW_LAND_OPUS.md), `835dac088` on `80bca9861`, CARRY interface `fb77b64b8`. Hand audit of (1) and §§1–5; §5 BT compatibility and CRT union lower bound at sketch level. Symbolic (7), (8), Pell checks; 409, 400 small random split tests, λ=1 collision searches (including `65≤H<6000` through J=2), sharpness at t=105 and §2 parameter checks at three primes near `10²⁴`. No λ>1 collision stress test, full §2 numerical minimum check, SMALL comparison audit, asymptotic constants or reproof of Burgess. Fixes below not separately re-audited.
 
 Triage: BARRIER-SCOPED (static mixing; compare [SMALL](../z131/SMALL.md), [CRUX](../z133/CRUX.md)).
 
 STATUS delta: none.
 
-**Exit first.** In [CARRY](CARRY.md) (1), pin `fb77b64b8`, allow arbitrary positive `a,b,c,m` with
+Here ★ means `p=4uBC−u−B` for positive integers u,B,C ([FRONTIER](../../FRONTIER.md) §2.1). This supplies an ES solution, so §5 is a method barrier on **soluble** primes.
+
+**Exit first.** Use only the identity in [CARRY](CARRY.md) (1), `git show fb77b64b8:notes/z136/CARRY.md`, allowing arbitrary positive integers `a,b,c,m` with
 
     H=ab,    n=4H−1,    p+ac=n m,    p∤ac.
 
@@ -22,7 +24,9 @@ There is no need to have reached c by a descent. Holding `pH`, any one of the fo
 
     c | b;           4 | ac and c | 4a b²;          16H | ac and ac | 16H³.     (1)
 
-These are also necessary as a **union** if `H>2c⁸` (§3). In particular at a marked slot `(n/p)=−1` and `4|a`, **each** `c=1,2,3` pays. Indeed `(r/n)=1` for every prime `r|H` by reciprocity and the supplement at two; hence `(c/n)=1` by the displayed equation. At `c=2,3` this forces `c|H` (respectively `n≡−1 mod 8,12`); use the middle test. For two alone even `4|a` is unnecessary: if a is odd use `2|b`, otherwise use the middle test. For three the extra hypothesis matters: at `409+9=11·38, a=H=3`, the static slot misses since no `E|9` has `4E≡9 mod 11`.
+The **necessity** assertion for their union is only for `H>2c⁸` (§3). It does **not** apply to CARRY's own descent steps: writing r for its incoming n, CARRY §§1,4 have `H≤r^1.01`, `c≍r/√log p`, `r≥p^η` for some fixed `η>0`, so `H≤c^(1.01+o(1))`. Nor do those steps require a mark. See CARRY §2 for its own exclusions. Our §2 below uses a different supply and proves (4) independently of the `H>2c⁸` condition.
+
+For **sufficiency**, no such size inequality is needed. At a marked slot `(n/p)=−1` and `4|a`, **each** `c=1,2,3` pays. Indeed `(r/n)=1` for every prime `r|H` by reciprocity and the supplement at two; hence `(c/n)=1` by the displayed equation. At `c=2,3` this forces `c|H` (respectively `n≡−1 mod 8,12`); use the middle test. For two alone even `4|a` is unnecessary: if a is odd use `2|b`, otherwise use the middle test. For three the extra hypothesis matters: at `409+9=11·38, a=H=3`, the static slot misses since no `E|9` has `4E≡9 mod 11`.
 
 |Screen|Check|
 |---|---|
@@ -49,7 +53,7 @@ using `B(ρ)|H` iff both `Hρ,H/ρ` are integral. At price one a p-letter is com
 
 ## 2. Two real minima but no cheaper split at a prescribed prime
 
-**Theorem.** For every sufficiently large prime in the six Mordell classes take its least nonresidue ℓ. One can choose CARRY data with
+**Theorem.** For every sufficiently large prime in the six Mordell classes take its least nonresidue ℓ. One can choose data for the §0 identity, not necessarily CARRY's descent, with
 
     4|a,   b∈{1,2,4,8,32},    H≍p,      n<p,   (n/p)=−1,
     c=ℓ·3^α·7^β≪ℓ,           (c,H)=1,   d=(p+m)/a ∈ {625,3125}.
@@ -74,7 +78,7 @@ Now impose on c the reduced classes
 
     c≡12b−d mod 16b,      c≡−4bp mod d.                                           (5)
 
-The subgroup generated by 3 and 7 modulo `16b d` is exactly the units z with `(-1/z)=(z/5)`. Both generators satisfy this condition. Modulo `2^{4+t}`, 3 has order `2^{2+t}` by successive squaring and 7 is outside its powers already mod 8, so the projection is onto. In the kernel of this projection, `3^(2^{2+t})` generates the subgroup 1 mod 5 on the d-side (3 is primitive mod 25, hence at all powers of 5). Also `7²` can be brought to 1 modulo `2^{4+t}` by multiplying by a power of `3⁴`, since `7²≡1 mod 16` and `3⁴` generates that subgroup. This gives a kernel element `−1 mod 5`. This proves the subgroup description. By (5), `(-1/c)=−1`, `(c/5)=(-1)^t`. Our parity choice thus puts `c/ℓ` in the subgroup, giving the required nonnegative bounded exponents (the moduli form a fixed list).
+The subgroup generated by 3 and 7 modulo `16b d` is exactly the units z with `(-1/z)=(z/5)`. Both generators satisfy this condition. Modulo `2^{4+t}`, 3 has order `2^{2+t}` by successive squaring and 7 is outside its powers already mod 8, so the projection is onto. In the kernel of this projection, `3^(2^{2+t})` generates the subgroup 1 mod 5 on the d-side (3 is primitive mod 25, hence at all powers of 5). Also `7²` can be brought to 1 modulo `2^{4+t}` by multiplying by a power of `3⁴`, since `7²≡1 mod 16` and `3⁴` generates that subgroup. This gives a kernel element `−1 mod 5`. This proves the subgroup description. By (5), `(-1/c)=−1`, `(c/5)=(-1)^t`. Our parity choice thus puts `c/ℓ` in the subgroup, giving the required nonnegative bounded exponents (the moduli form a fixed list). Reducing each exponent modulo its order gives the crude absolute bound `c/ℓ≤21^1600000`, since `16bd≤1600000`. This is not a practical size guarantee: in the [review](../../data/z136/xreview/REVIEW_LAND_OPUS.md) §2 checks near `10²⁴`, the least c for the tested choices at ℓ=11 and 13 was about `8.4·10²⁷` and `3.8·10⁴⁵`, respectively, too large even for `n<p`. No effective onset is claimed.
 
 Set `m=(c+d)/(4b)`, `a=(p+m)/d`. Then m is `3 mod 4`, a is integral and divisible by 4, `nd=4bp+c`. We have `(c,H)=1` by the avoidance above and `(n/p)=(c/p)=−1`. Use `ℓ≤p^.154` for large p by the classical Burgess bound with Mertens (as in [LEAST](../z127/LEAST.md) §2: above `p^.154` the reciprocal prime sum through `p^.251` is `<1/2`, whereas Burgess gives negative sign on half that interval up to `o(p^.251)` errors). Thus `c≪p^.154`, and `n<p` since `4b<d`.
 
@@ -96,9 +100,9 @@ for the reduced stripped ratios. These letters x,y are now local to the ratios. 
 
     H ≤ 2 K⁸ min(u,v,x,y)³.                                                        (6)
 
-In particular compare a CARRY donor `ρ=ac` of price `c/(c,b)` with an actual retained-slot payment. At `H>2c⁸`, (6) excludes an unrelated payment because this donor has denominator one. The same donor or one of its two downward switches pays exactly under (1); upward switches cannot pay since they are integers `>H`. This proves necessity there. Taking instead the donor `1/(ac)` when `p ac+1≡0 mod n` works identically by reciprocation for the budget. No restriction on the size of the **other** ratio enters this argument.
+For the general identity of §0 compare the donor `ρ=ac` of price `c/(c,b)` with an actual retained-slot payment. Assume `H>2c⁸`: then `C=c` suffices, `K≤c`, and `n>5C², n>K⁸`. Now (6) excludes an unrelated payment because this donor has denominator one. The same donor or one of its two downward switches pays exactly under (1); upward switches cannot pay since they are integers `>H`. This proves necessity there. Under the same size, primality and `H=ab, p∤ac` assumptions, replacing `p+ac≡0 mod n` by `p ac+1≡0 mod n` and using the donor `1/(ac)` works identically by reciprocation for the budget. No restriction on the size of the **other** ratio enters this argument.
 
-This extends the three positions in SMALL §2 from square-debt comparisons there to arbitrary mixtures of two-rational splits. In particular a prime of λ may divide the slot label and the two λ's can differ. The coefficient K is a common denominator for the price bookkeeping, not a condition on which legs spend the budget.
+Compare the three positions in SMALL §2 for square-debt comparisons. Here the inputs are arbitrary mixtures of two-rational splits, with the size conditions above. In particular a prime of λ may divide the slot label and the two λ's can differ. The coefficient K is a common denominator for the price bookkeeping, not a condition on which legs spend the budget.
 
 ### 3.1 Integer identities
 
@@ -138,7 +142,7 @@ Otherwise (8) implies
 
     v≤2K z u/R,   H≤2B z u²/R,   U≤K² z/(2R),   V≤K² u/(4z),   B≤K⁵ u/(2R).
 
-For `u≤2R²`, use `z≤K²R²/2` to conclude `H≤K⁷ u³`. For `u>2R²` the two remainders cooperate: `u | 4K V T+R²`. Indeed modulo u, `KT≡R z`, `4V z≡−R`. Consequently `T>u/(8K V)` and
+For `u≤2R²`, since `V≥1` we have `4z≤4Vz<K²u≤2K²R²`, giving `z≤K²R²/2` and hence `H≤K⁷ u³`. For `u>2R²` the two remainders cooperate: `u | 4K V T+R²`. Indeed modulo u, `KT≡R z`, `4V z≡−R`. Consequently `T>u/(8K V)` and
 
     B<32 K² U V²/u ≤ K⁸ u/(R z),
 
@@ -146,11 +150,11 @@ giving `H≤2K⁸ u³`. Finally replacing the ratios by `1/ρ′,1/ρ` just exch
 
 ## 4. Counting all possible exceptional collisions before choosing p
 
-Take `N≤H<2N`, `1≤C≤N^.01`, and let N be sufficiently large. The **entire** list of possible unrelated collisions at price ≤C, recording `(H,K,e,f)` but not p, has size
+Take `N≤H<2N`, `1≤C≤N^.01`, and let N be sufficiently large. Count distinct tuples `(H,K,e,f)`, not `(p,slot)` pairs. An entry uses a positive integer `K≤C²` and two reduced positive ratios `ρ=u/v<ρ′=x/y` with `uv,xy|KH`. Require `e=KHρ≡KHρ′ mod n`, `f=KH/ρ′≡KH/ρ mod n` and `r>0` in (7). The congruences make `W/e,W/f` positive integers as in §3.1. This list, which contains every unrelated collision at price ≤C by §3, has size
 
     ≪ C¹⁴ N^(1/3+o(1)).                                                            (9)
 
-Each entry requires `n|Kp+4e`. At fixed p this counts an exceptional set of slots, not the slots of actual solutions. Compare CRUX §§3–4 for the exact recurrence when **both** prices are one. Here there is no assumption of integrality after dividing by K and no need to run an integral recurrence with a rational coefficient.
+For an entry to arise at a particular p requires `n|Kp+4e`. At fixed p this bounds an exceptional set of slots, not the slots of actual solutions. Compare CRUX §§3–4 for the exact recurrence when **both** prices are one. Here there is no assumption of integrality after dividing by K and no need to run an integral recurrence with a rational coefficient.
 
 **Proof.** Use (7) with `r>0`. We have `K H/5≤W≤K²H` by `K²H²=n W+ef`, `e,f≤W`. For `r≥N^(2/3)` put `m=U V=W²/(ef)`. Then `m≤K² W/(4r)≪K⁴ N^(1/3)`. For each such m there are `N^o(1)` possibilities. Indeed with `L=m(4m+K²)` we have
 
@@ -162,7 +166,7 @@ For `0<r<N^(2/3)` instead put
 
     P₀=r⁴/(ef),        j=K²(16 P₀−K⁶)/D.
 
-The first is integral since `e,f|r²`; the second since `256r⁴≡K⁸` and `16ef≡K² mod D`. From `K²ef≥4rW` we have `P₀≪K r³/N`, so `|j|≪K⁶ N^(1/3)`. For `j≠0`, `4jr=16K²P₀−K²(K⁶+j)` gives
+The first is integral since `e,f|r²`. For the second, modulo D we have `16r⁴=16ef P₀≡K²P₀` by (7), hence `16K²P₀≡256r⁴≡K⁸` using `4r≡−K²`. From `K²ef≥4rW` we have `P₀≪K r³/N`, so `|j|≪K⁶ N^(1/3)`. For `j≠0`, `4jr=16K²P₀−K²(K⁶+j)` gives
 
     P₀ | (K²(K⁶+j))⁴.
 
