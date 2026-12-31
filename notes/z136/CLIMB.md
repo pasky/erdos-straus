@@ -1,0 +1,159 @@
+# CLIMB — which Type I solutions can be reached by two opposite roots?
+
+## §0
+
+Result: At the prescribed prime the identity branch for rational sharing on Y costs exactly `4|A`, A the primitive Type I gcd, not HELIX’s integral `A=4c²M³`. But arbitrary rational sharing and changes of first slot do **not** recover all Type I triples. There are triples for which the entire small X shift has **no** funded nonunit root, and the entire Y shift has just **one** up to simultaneous inversion of root and reserve. Even using the remaining, out-of-range X slot cannot recover those triples by minus.
+
+Label: PROVED, §§1–3 elementary; §§4–6 also relative to PNT in fixed progressions, Bombieri–Vinogradov, and the elementary divisor bound. Internal, no priority or effective onset claim.
+
+Scope: Individual valuation budgets, net ratio paid in the total budget. At density one among primes `p≡1 (8)` there are at least `w(p)` such **triples**, for any fixed positive function `w(p)=o(log log p)`. Their in-range labels are both `≥exp(.05√log p)`. This is a method countertest, not pointwise existence. Other triples at those primes are not ruled out; no ES conclusion.
+
+Review: none.
+
+Triage: BARRIER-SCOPED / METHOD-CX.
+
+STATUS delta: none.
+
+**Actual exit and gap.** At a specified prime one opposite pair on a single funded row, paying its reduced ratio, suffices; one can change the reserve after choosing both representatives. The square identity in §2 escapes an extra congruence, but to force it one must still force the Type I divisibility at a gcd divisible by four — in effect a Type I solution of **16/p**. It is not enough just to supply a funded square root: §§4–6 give a shift that pays and has one, yet on which **no** such pair can do so. We give no forcing of the identity or of a nonidentity pair on a different shift.
+
+Screens: F1, on substituting an odd square for p all prime divisors of the Y budget have Jacobi + at R by reciprocity (`2|N` forces `R≡7 (8)`); a root requires `(M/R)=−1`. This does not address scaled solutions. F2, 4 is used in the shift and the dyadic expense; the factor-four gcd needed for the identity cannot be assumed, e.g. it would imply 8/p, false at 241 (131 outside the class). F3, the slot and p-letter arguments use primality, with no transfer to 4545. F4, no restricted line is presumed at 409, 2521 or 3361; §3 gives a countertest at 2521 itself. No estimate varying p is used to infer a solution at one prescribed input, near a square or otherwise.
+
+## 1. Inverting the budget
+
+Use [ALLOY §2](../z135/ALLOY.md) notation with `a<b` for the arms of a primitive Type I triple at prime `p≡1 (8)`:
+
+    Aat, Abt, pAab;      (a,b)=1,     a+b=Rt,    4Aab=pR+1.         (1)
+
+Here A is the full gcd, not assumed squarefree. The possible first denominators, moduli L and budgets Z for the opposite-ratio test are
+
+| first | L | Z | reduced target `u/v` |
+|---|---|---|---|
+| `pAab` (Y) | `R` | `Aab` | `a/b` |
+| `Aat` (X) | `K=4Aat−p=(4Aa²+1)/R` | `Apat` | `pa/t` |
+| `Abt` (extended X) | `H=4Abt−p=(4Ab²+1)/R` | `Apbt` | `pb/t` |
+
+Indeed the remainder is `L/Z`; the reduced ratio of the two remaining denominators fixes the target up to inversion. Conversely `L|u+v`, `uv|Z`, `(u,v)=1` suffice to split that remainder into two unit fractions `1/(A u z)+1/(A v z)` with `A=Z/(uv), z=(u+v)/L`. These are all presentations of the **given** triple. We include H even though `K<p<H` by (1). All budgets are units at L. Write `B(r)` for the product of numerator and denominator of a reduced positive rational.
+
+We test arbitrary positive rational `g,M` with
+
+    r=gu,   s=gv,     r²≡s²≡−M (L),     B(M) lcm(B(r),B(s)) | Z.     (2)
+
+No reserve is charged twice, nor do we require `B(M)uv|Z`. When asking for genuine overlap require both roots different from 1 and `B(M)B(r)B(s)∤Z`. If the reserve must not already pay, also require `M≢−1 (L)`. Our exclusions even allow the corresponding relaxations; the ratio need not be paid in the budget left after reserving M. We are testing two roots with **opposite** sign, not just squaring a known paid word or taking two unit roots on the plus branch.
+
+**Exact inverse.** Choose `d|uv`, set `g=c/d` and `C=M/c²`, with c positive rational. We can and do normalize c by projecting each valuation of g onto `[-ν(uv),0]`, taking the projected value as `−ν(d)`. Thus positive valuations of c occur only where `ν(d)=0`, negative ones only where `ν(d)=ν(uv)`. Then (2) is exactly
+
+    C d² ≡ uv (L),        B(M)B(c) | A gcd(d,uv/d).                 (3)
+
+Indeed `−u²≡uv`. Write `α=ν(A)`, `n=ν(uv)`, `k=ν(d)`, `h=ν(c)`, `m=ν(M)`, `j=ν(C)`. The larger absolute exponent on the roots is `n−min(k,n−k)+|h|`; their sum of absolute exponents is `n+2|h|`. Thus the disjoint condition fails iff at some prime `|m|+2|h|>α`. If required, `B(M)uv|Z` means `B(M)|A`.
+
+In particular the full list of C to try, before such optional filters, has **independent** prime ranges
+
+| condition | j |
+|---|---|
+| `n=0` | `[-2α,2α]` |
+| `0=k<n` | `[-2α,α]` |
+| `0<k=n` | `[-α,2α]` |
+| `0<k<n` | `[-α−min(k,n−k), α+min(k,n−k)]` |
+
+For the interior take `h=0`. At the endpoints `j=m−2h`, `|m|+|h|≤α`; `h=0` covers the central interval, and for `−2α≤j<−α` use `h=−j−α, m=−2α−j` when the positive direction is allowed, with the negative direction by negation. To recover every c simply use the displayed constraints on h with `m=j+2h`. Only the already present prime powers appear. In particular, if `Auv` is squarefree with **prime A**, the only possibilities are `C=A^j, |j|≤2`.
+
+## 2. Three ways the extra congruence can disappear on Y
+
+Here `4Aab≡1 (R)`, so the missing square is `g²≡4AM`. The following are exact tests for **identities**, not claims that one of them must hold for an arbitrary congruence solution.
+
+* `g²=4AM`, i.e. `4A C d²=1`, is possible iff `4|A`. Indeed `j=−ν(4)−α−2k` forces `k=0` everywhere by §1, and then `ν(4)≤α`. Conversely take `g=4, M=4/A`. Each root fits with the reserve and `B(M)ab|N`, `N=Aab`; the product of both costs with the reserve is `4N`, so the sharing is real. More precisely **every** identity choice is `g=4z, M=4z²/A` with integral `z³|(A/4)²`. Indeed with `d=1` one has `h=ν(g)≥0` (if `n=0` too, negative h would already overspend), and `|2h−ν(4)−α|+h≤α` gives `ν(4)≤h≤(2α+ν(4))/3`. All overlap at 2. Thus a reserve not paying on its own is possible on this branch iff `R∤A+4` or there is a prime `q²|A/4` with `q²≢1 (R)` (try `z=1,q`, respectively). [HELIX §2](../z135/HELIX.md) with integral g and M instead has `g=4cM²`, `A=4c²M³`: substitute `A=gMc` in the identity. Its exceptional surface does not describe the rational case. Dividing the three denominators by four in (1) shows the numerator-16 price; conversely multiplying Type I denominators for 16/p by four gives (1) with this divisibility. In particular the upgrade is not a free lift from 4/p. Nor can arbitrarily large shifts be kept: `K<p` gives `Aa<p/2` and `R≤4Aa²+1≤p²+1` for **any** Y payment.
+* `C d²=ab` is possible iff **each prime occurring exactly once in ab divides A**. At `n=1` either endpoint demands `α≥1` for `j=n−2k`. Else take `k=⌊n/2⌋`; at `n≥2` there is room even for `j=1`. With `B(M)ab|N` required, the criterion is instead `sf(ab)|A`, where `sf` is the squarefree kernel modulo squares: j and m have the parity of n, and `c=1` with the same d suffices. This identity need not entail genuine overlap.
+* `C d²=4A b⁴` (so `M=4A b⁴g²`) also gives the congruence since `4Ab²≡−1`. It is possible iff `b²|A` and either `2|a` or `4b²|A`; likewise with the arms exchanged. At primes of b the required `j=ν(4)+α+4n−2k` forces `k=n, α≥ν(4)+2n`; at primes outside ab use the first row of the table. At odd primes of a use `k=0`, and at 2 dividing a use `k=1`. Equivalently for even a take `g=1/(2b³), M=A/b²`; for odd a take `g=1/(4b³), M=A/(4b²)`. For `b>1` these overlap genuinely at b. The `b=1`, even-a variant is the disjoint escape of [OFFSET §1](../z135/OFFSET.md).
+
+These calculations isolate the factorization needed before using a square identity. The remaining congruence (3) on Y is not always soluble even on an already paid triple.
+
+## 3. A by-hand countertest on all three slots
+
+For (1) with `Aabt` squarefree and A prime, a necessary condition in each presentation is
+
+    A^j y² ≡ −h² (L),    |j|≤2,    y|D,    h|f,                    (4)
+
+with `(L,D,f)=(R,b,a),(K,t,a),(H,t,b)` respectively. Indeed on Y write `d=d₀y, d₀|a`, giving `h=a/d₀`. On X by inversion take `p|d` (replace `d,C` by `uv/d,1/C` in (3)); then `d=p d₀ y`, `d₀|f`, and `pf≡−t` gives `h=f/d₀`. The full divisor range matters on the third slot.
+
+At `p=2521`, take `A=47, a=7, b=159, t=2`, so (1) gives `658,14946,131876031`. On the first two slots `(L,D,f)=(83,159,7),(111,2,7)`. In order `j=−2,…,2` the products `∏_{y|D,h|f} (47^j y²+h²)` modulo L are respectively
+
+    18, 4, 37, 65, 74 ;      16, 78, 82, 90, 4.
+
+The extended slot has `H=57263, D=2, f=159=3·53`, giving `15751,26013,29975,5102,19342`. No product is zero, excluding (2) on every presentation of this triple, without a search over other solutions.
+
+## 4. A stronger separation, including every rational reserve
+
+**Theorem.** For any fixed `w(p)>0` with `w(p)=o(log log p)`, outside a relative `o(1)` of primes `p≡1 (8)` there are at least `w(p)` distinct triples (1), with `min(K,R)≥exp(.05√log p)`, having all the following properties. A funded root on a row means `r²≡−M (L), B(r)B(M)|Z`, with positive rationals r and M.
+
+* On the entire X row at K there is **no** funded `r≠1`.
+* On the entire Y row at R the only funded `r≠1` are `(r,M)=(2a,1/A)` and its simultaneous reciprocal, at **different** reserves. Neither can pair with a unit root there.
+* Even on the extended X row at H no opposite pair with the displayed target of §1 is individually funded.
+
+Thus arbitrary rational sharing, including cancellation after spending each root only individually and permitting a unit root, cannot recover these triples. The first two conclusions are stronger than excluding the given output. In fact only the two canonical unit-root words survive there besides the stated Y exception. The proof varies the prime to test a proposed method, not to infer prescribed-prime supply.
+
+**Shape.** Let `X<p≤2X`, `a=11`. Use large primes A and R, with
+
+    A≡1 (4),   A^.09≤R≤A^.21,    K=(4Aa²+1)/R integral,
+    exp(√log X)≤A≤X^.01,         t=(p+K)/(4Aa) integral,
+    b=Rt−a,            t odd,       Aabt squarefree.                (5)
+
+We impose `R≡7 (8)`. Then `K≡3 (8)` and (1) follows. Write `T=X/A`; thus `t≍T`, `b≍RT`, `T≥A^99`. The budgets are squarefree, since p cannot divide `Aabt` (`4Aab=pR+1` and `t<p`).
+
+**Extended X is already excluded.** In (4) put `P=A^max(j,0), Q=A^max(−j,0), r₀=t/y, e=b/h`. Then `P y²+Q h²=ℓH`, with ℓ a positive integer. Since `H=4ARt²−8Aat+K`,
+
+    ℓ = P/(4AR r₀²) + Q R/(4A e²) + O(A³/t).                     (6)
+
+Each term by itself is nonintegral (A and R are odd). At least one of `r₀,e` is `≤A²`, since otherwise the right side is below 1. Its term has distance `≥1/(4A⁶)` from any integer. If the other variable exceeds `A⁶` its term is `O(A^−10)`, impossible. Thus both are `≤A⁶`, and (6) must be exact by denominator `≤4A^26`. But the numerator `P e²+Q R² r₀²` over the common denominator `4AR r₀² e²` is `1` or `2 mod 4`: `P,Q≡1 (4)` and `r₀` is odd. This contradiction includes splits of any composite b.
+
+## 5. All words on the two remaining rows
+
+Fix `A,R` in (5) before choosing t. Among integers `t≍T` satisfying the shape and coprimalities in §4, the number with additional funded words on either row is
+
+    ≪ T (log X)^5 (R^−.005 + K^−.005).                             (7)
+
+Primality of p is not needed to count t after assigning p one letter, as it is for every prime p of interest. For a funded root write `W=r²/M≡−1`. On each prime of a squarefree budget the exponent of W is one of `−2,−1,0,1,2`; it uniquely determines the root and reserve valuations. We must test **all** assignments of these digits, not just block substitutions for b or t. We use the grouping argument of [HELIX §§3–4](../z135/HELIX.md).
+
+**Y.** Write `W=A^j a^i ∏ Z_l^l`, where `Z_l` groups the primes of b having digit l. Let `Z_h` be largest. Using `b≡−a` and `A≡−1/(4a²)` modulo R gives
+
+    (−1)^(j+h) 2^(−2j) a^(i+h−2j) ∏_{l≠h} Z_l^(l−h) ≡ −1 (R).     (8)
+
+If all four remaining groups are `<R^.01`, clearing gives equality over the rationals: each side after clearing has magnitude `O(R^.16)`. Since `(a,b)=1`, all odd primes of b must be in `Z_h`. As `2∥b`, with its digit denoted by z, this requires
+
+    i=2j−h,      z=2j+h,      j+h odd.
+
+The digit bounds give only `j=0, h=±1` or `j=±1, h=0`. Thus W is `a/b` or `A(2a)²` up to inversion. The first gives only a unit root, the second is the stated nonunit root (really funded since `2|b`). A unit root would have reserve `≡−1`, impossible at either nonunit reserve since `4a²≢1` for large R.
+
+Otherwise some `Z_l≥R^.01`, `l≠h`. Fix the three groups other than `Z_l,Z_h`; (8) puts `Z_l` in at most four classes modulo the prime R. Its reciprocal sum up to `O(RT)` is `≪R^−.01+log X/R` by spacing. For fixed product v of all four groups apart from `Z_h`, this largest group is prescribed modulo R by `b≡−a`. It exceeds R since `b≫RT` and `T≥A^99`, so costs `O(T/v)` possibilities, each fixing t. Summing the other three groups harmonically gives (7).
+
+**X at K.** Here `W=A^j a^i p^k ∏ Z_l^l` with the groups on t. Since `p≡−t/a` and `A≡−1/(4a²)`,
+
+    (−1)^(j+k) 2^(−2j) a^(i−k−2j) ∏ Z_l^(l+k) ≡ −1 (K).
+
+If every group with `l+k≠0` is `<K^.01`, clearing gives equality by the same estimate with exponent at most .20. Now `(t,2a)=1`, so `j=0, i=k=±1` and all of t is in group `−k`. This gives only `(pa/t)^±1`, again a unit root. Otherwise fix four groups apart from a group with `l+k≠0` of size `≥K^.01`. Its class modulo K has `≤4^ω(K)=K^o(1)` choices by cyclicity at odd prime powers. For fixed other product v it has `≪K^o(1)(T/(Kv)+1)≪K^(−.01+o(1))T/v` possibilities in range. Harmonic summation proves (7).
+
+## 6. Many choices of the two labels
+
+Here are details giving the density-one quantifier, in particular allowing the squarefree restrictions on **both** dependent factors. Let `D>11` be fixed, to be sent to infinity after X. Condition p on any fixed unit class `p₀≡1 (8)` modulo
+
+    B=16a² ∏_{3≤q≤D, q prime, q≠a} q.
+
+Prescribe the primes A and R as follows, besides their relation in (5):
+
+* Modulo `16a²` take `A≡1`, and choose `R≡(4a²+1)/(4a t₀−p₀)`, where `t₀≡3 (4), t₀≡1 (a)`. This is a unit `7 mod 8` and fixes `t≡t₀ (4a)` at any hit below. In particular `2∥b`, `a∤tb`.
+* At the other q of B take `A≡−1/(4a²)`, `R≡1/p₀`. Then `K≡0`, `t≡−ap₀`, `b≡−2a`, so `q∤tb`.
+
+Use disjoint dyads `Y<A≤2Y` wholly inside (5), `Y^.10≤R≤Y^.20`, requiring `R|4Aa²+1`. An A occurs with bounded multiplicity since each such R divides `4Aa²+1`. Write
+
+    μ = ∑_{A,R} 1/(A−1) ≍_D log log X.                             (9)
+
+Indeed, the sum of `1/(R−1)` in each range is bounded above and below by positive constants depending on B by PNT in the fixed class. Bombieri–Vinogradov in the A dyad at moduli `BR≤B Y^.20`, one reduced class each, gives `≍_D Y/log Y` pairs there. Divide by the A scale and sum. All constants here may depend on the fixed class.
+
+For primes p in our class call a pair a hit if `p≡−1/R (A)`. This makes t integral by the small congruences, since `K≡1/R (A)`. The hit count has mean `μ+o(1)` and variance `≤μ+o(1)` by Bombieri–Vinogradov at moduli `B A` and `B A A′`, with arbitrary fixed log savings (including for normalization by the fixed class count). Indeed all are `≤B X^.02`, with bounded multiplicities by unique factorization and (9)’s multiplicity observation. Distinct R for the same A require disjoint residues, and different A require one reduced class by CRT. Thus all but `o(1)` in relative count have at least `μ/2` hits.
+
+Discard hits with `q²|tb` at `D<q≤(log X)³`, q prime. Here `(t,b)=1`. At each q there are at most two further residues modulo `q²` (nonunit residues cannot contribute), since `4AaR` is a unit there. Bombieri–Vinogradov at `BAq²`, again bounded multiplicity, gives mean loss at most
+
+    2 μ ∑_{q>D, q prime} 1/φ(q²) + o(1) ≪ μ/D + o(1).
+
+For larger q count t directly. Each square costs `O(T/q²+1)` per pair up to `q≪√(RT)` (at `q=R` the b condition is impossible). Thus the cost per pair is `≪ T/(log X)³+√(RT)`. Also remove `A|tb` at cost `O(T/A+1)`, and all exceptions (7). Together these latter costs sum to `o(μ X/log X)` by the size ranges in (5) and (9). Thus after all deletions at least `μ/4` hits remain off a relative `O(1/D)+o_D(1)` of primes in the class, by Markov; the constant on `1/D` is absolute.
+
+Each retained hit gives the asserted triple, distinct since A is its gcd and two different R at one A cannot both hit. The labels satisfy the stated lower bound by (5). For fixed D the surviving multiplicity eventually exceeds `w(p)` in every one of finitely many classes. Combine them and let D grow to prove the theorem. No diagonal lower bound for all primes, no conclusion that every solution at one prime is missed, and no supply of the extra congruence in (3) follow.
