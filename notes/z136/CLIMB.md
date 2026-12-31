@@ -157,3 +157,22 @@ Discard hits with `q²|tb` at `D<q≤(log X)³`, q prime. Here `(t,b)=1`. At eac
 For larger q count t directly. Each square costs `O(T/q²+1)` per pair up to `q≪√(RT)` (at `q=R` the b condition is impossible). Thus the cost per pair is `≪ T/(log X)³+√(RT)`. Also remove `A|tb` at cost `O(T/A+1)`, and all exceptions (7). Together these latter costs sum to `o(μ X/log X)` by the size ranges in (5) and (9). Thus after all deletions at least `μ/4` hits remain off a relative `O(1/D)+o_D(1)` of primes in the class, by Markov; the constant on `1/D` is absolute.
 
 Each retained hit gives the asserted triple, distinct since A is its gcd and two different R at one A cannot both hit. The labels satisfy the stated lower bound by (5). For fixed D the surviving multiplicity eventually exceeds `w(p)` in every one of finitely many classes. Combine them and let D grow to prove the theorem. No diagonal lower bound for all primes, no conclusion that every solution at one prime is missed, and no supply of the extra congruence in (3) follow.
+
+## 7. Separate prescribed-prime falsifier: genuine overlap on **all** Y rows at 2521
+
+**Finite check (elementary calculation below, author replay; independent review owed).** At `p=2521` there is no Y payment by a genuinely overlapping opposite pair, even allowing one unit root and a reserve that already pays. Here genuine means **product overrun**, `B(M)B(r)B(s)∤Z`. If the net ratio must fit *after* reserving M, i.e. `B(M)|A`, then there is no such recovery of **any Type I triple** even on either X presentation. No claim against disjoint pairs, other recombinations or Type II.
+
+The six primitive rows `(A,a,b,t)` are
+
+    (53,3,329,4), (29,2,163,11), (326,1,29,2),
+    (47,7,159,2), (11,17,91,4), (19,27,43,2).
+
+Small integer replay: by `0<K<p`, `x=Aat` runs from 631 to 1260. For each x set `K=4x−2521`; for each `d|x, a|d` with `K|4da+1`, put `A=d/a, t=x/d, R=(4da+1)/K, b=Rt−a`. Keep `a<b, (a,b)=1`. This uses (1) in both directions. Conversely any Y payment in the full range gives (1) by splitting its reduced ratio; `p∤Aab` and `t<p` by the displayed bounds for x.
+
+For prime A, if `B(M)|A` then overrun requires c to use A in §1 (at all other primes `h=0` there). Thus `M=1`, impossible since `L≡3 (4)`. On Y this argument applies automatically whenever ab is squarefree, leaving only the last row among prime A. There `B(M)B(c)|19·3`; to escape one must use 3 in M. But `C d²≡−a² (35)` is then impossible modulo 5: 19 and −1 are squares, 3 is not.
+
+On the `A=326` row all three budgets are squarefree. Hence `B(M)B(c)|326=2·163`. Overrun requires c to spend one prime and the nontrivial M the other. Thus `C=2^i 163^j, |ij|=2`. At `R=15,K=87`, respectively modulo 5 and 29, `163≡−1/8`. Since −1 is a square and 2 a nonsquare, C cannot be a negative square there. At `H=73111` use (4) with `C` replacing `A^j`. In lexicographic order of `(i,j)` the products `∏_{y|2,h|29}(C y²+h²)` modulo H are
+
+    21979, 4831, 43373, 18766, 16757, 23843, 48509, 35850.
+
+The residual qualifier on X is essential. On the first row at `K=23`, take `r=3/2, s=2/p, M=53/2`. Both roots fit separately and are opposite, with squares `−M`; `B(r/s)=12p` divides the total `636p`, but not the residual `6p`.
