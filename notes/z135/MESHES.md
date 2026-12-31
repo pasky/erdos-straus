@@ -2,19 +2,19 @@
 
 ## §0
 
-Result A: At the same soluble primes one can set the minimum **largest prime factor** among all successful seven-chart periods `m≤p` equal to the first period f, and `J=A_min=g` for short negative HJ words, with `f>exp((log p)^κ)`, `g>exp((log p)^λ)` for any `0<κ<1/4`, `0<λ<1/3`.
+Result A: For `0<κ<1/4`, `0<λ<1/3`, `ε>0`, `s=max(3κ,2λ)`, on unbounded scales X, for every prime pair f,g in §1’s scale-dependent classes and dyads, at least `X exp(−(log X)^{s+ε})` primes `X<p<2X`, `p≡1 (840)` with ★ have minimum **largest prime factor** among successful seven-chart periods `m≤p` equal to the first period `f>exp((log p)^κ)`, jointly with `J=A_min=g>exp((log p)^λ)` for short negative HJ words.
 
-Result B: For `0<κ<1/5`, at selected soluble primes, no placement of `exp((log p)^κ)`-smooth factors **and one unsplit remaining factor** pays on Y at any shift, or on X at any shift up to a fixed power of the tag product times `exp((log p)^κ)` (§4).
+Result B: For `0<κ<1/5`, `y=exp((log p)^κ)`, at selected soluble primes, no y-smooth tag product F **and one unsplit remaining factor** pay on Y at any shift, or on X at `R≤y F^B` (fixed `B≥1`), y-smooth R, or any R with `j+h=0` in (7). No S payment at y-smooth R; no X payment even with arbitrary splitting if `F≥exp((log p)^.8)`. On X and S require `R<p` (§4).
 
-Label: PROVED relative to [z133 BYPASS](../z133/BYPASS.md) §§6–8 (including its §0 energy inputs, no §§1–5 sketch), [z78 WILD_ES](../z78/WILD_ES.md) §§6–6.2 (ET charts, square exclusion and moments including ET, Shiu and Pólya–Vinogradov), [z110 FREE](../z110/FREE.md) §1, [z111 BLIND](../z111/BLIND.md) §§1–3 and [STEER](../z111/STEER.md) §§2–3 (random safe path and projections), [z79 WILD_ES](../z79/WILD_ES.md) §§8,9.2–3 (digit energy, ordered squares, Landau–Page clean scales, zero-free region, Montgomery density and smoothed explicit formula), fixed-progression PNT, Mertens, reciprocity and elementary divisor bounds. B additionally uses [z128 SCARCITY](../z128/SCARCITY.md) §§1–2 (including z80 EXTREME §1 second moment); [VEER](../z134/VEER.md) §§1,6 for the interpretation. No GRH, Gallagher (G) or Dickson input for A or B. Internal only, no priority or effective onset claim.
+Label: PROVED relative to [z133 BYPASS](../z133/BYPASS.md) §§6–8 (including its §0 energy inputs, no §§1–5 sketch), [z78 WILD_ES](../z78/WILD_ES.md) §§6–6.2 (ET charts, square exclusion and moments including ET, Shiu and Pólya–Vinogradov), [z110 FREE](../z110/FREE.md) §1, [z111 BLIND](../z111/BLIND.md) §§1–3 and [STEER](../z111/STEER.md) §§2–3 (random safe path and projections), [z79 WILD_ES](../z79/WILD_ES.md) §§8,9.2–3 (digit energy, ordered squares, Landau–Page clean scales, zero-free region, Montgomery density and smoothed explicit formula), fixed-progression PNT, Mertens, reciprocity, Rankin’s trick and elementary divisor bounds. The deletion and square majorant of [z120 SHORTCORE §9.3](../z120/SHORTCORE.md) and [z133 FALL §4](../z133/FALL.md) are adapted in §3 with proofs. B additionally uses [z128 SCARCITY](../z128/SCARCITY.md) §§1–2 (including z80 EXTREME §1 second moment); [VEER](../z134/VEER.md) §§1,6 for the interpretation. No GRH, Gallagher (G) or Dickson input for A or B. Internal only, no priority or effective onset claim.
 
 Scope: Ordinary primes on selected dyads. Not a theorem on every pair of endpoints, every period above p, or every prescribed prime. No exclusion when the remaining factor is split in the final ratio (except the large X reserve in §4). No proof or disproof of ES.
 
-Review: none.
+Review: Internal hostile cross-lab Opus, both ACCEPT-WITH-FIXES. [A](../../data/z135/xreview/REVIEW_MESHES_OPUS.md) `da05f6dc7` on `876518ae2`: §0 for A and §§1–3, including probe deletion/majorization, transfer interface and tail, 200 endpoint replays, 200,000 exponent samples and one illustration through period 3000; not B or Exit tested. [B](../../data/z135/xreview/REVIEW_MESHES_OPUSB.md) `1edb8d3c3` on `64ecc5467`: §§4–6 line by line, 23,782 X table hits (8,404 X payments), 10,332 Y and 674 S hits, 1,745 root-count tests; second check of A’s statement, comparison, probe interface and (6), not A’s fibre details, energy constants, transfer or endpoint proof. Imported results checked at interfaces only, not re-derived. No priority check or asymptotic-scale numerics. Review fixes not separately audited.
 
-Triage: A RECORD candidate (internal, cross-review owed); B BARRIER-SCOPED.
+Triage: A RECORD refinement (internal); B BARRIER-SCOPED (merge with B4 / FRONTIER §4 item 17, [LONGSHOT_PIGEONHOLE Thm 2.2](../../LONGSHOT_PIGEONHOLE.md)).
 
-STATUS delta: Proposed addition to §1D seven-period row: “At selected `p≡1 (840)` one can even set `min_{ET hit m≤p} P⁺(m)=H_ES(p)=f>exp((log p)^κ)` jointly with `J=A_min=g>exp((log p)^λ)`, `κ<1/4,λ<1/3` positive. Signs through `(log p)^{max(3κ,2λ)}` after a fixed square prefix (shorter range than BYPASS). PROVED rel. `notes/z135/MESHES.md` §§0–3.”
+STATUS delta: At most one clause in the existing §1D BYPASS row, combined with EVERY if promoted: “even with `min_{ET hit m≤p} P⁺(m)=H_ES(p)=f` (z135 MESHES §§0–3, PROVED rel. §0, Opus-reviewed; signs only through `(log p)^{max(3κ,2λ)}` instead of BYPASS’s `c log p`).”
 
 |Screen|Check|
 |---|---|
@@ -23,7 +23,7 @@ STATUS delta: Proposed addition to §1D seven-period row: “At selected `p≡1 
 |F3 composite zeros|The p-letter is indivisible, and the direct denominator transfer is at primes. No claim at 105 or 4545.|
 |F4 restricted primes|No universal positivity or particular height at 409, 2521 or 3361. Both types are included.|
 
-**Exit tested.** At the prescribed prime we need just one positive ratio `w≡−1 mod R` with the product of its reduced numerator and denominator dividing the actual budget. [VEER §6](../z134/VEER.md) gives both the decoder and sufficient root lists. Forcing a factor F coprime to p by CRT allows `R≪F` for an integer shift (or `R≪F^C` by Linnik for a prime shift), subject separately to any upper cutoff on R. With F exposed, one can try every tag allocation and spend the remaining number as a whole; no assumption on where the roots came from. For each R this offers at most `9 τ(F²)` signed choices, not a lower bound. B obstructs even **one** targeted hit after adapting F and R, not just a transparent coset cover (FRONTIER B4). A measures how large an individual prime the classical searches can be forced to touch. No pooled factors, class-from-sign deduction or mean-to-pointwise inference is used.
+**Exit tested.** At the prescribed prime we need just one positive ratio `w≡−1 mod R` with the product of its reduced numerator and denominator dividing the actual budget. [VEER §6](../z134/VEER.md) gives both the decoder and sufficient root lists. Forcing a factor F coprime to p by CRT allows `R≪F` for an integer shift (or `R≪F^C` by Linnik for a prime shift), subject separately to any upper cutoff on R. With F exposed, one can try every tag allocation and spend the remaining number as a whole; no assumption on where the roots came from. For each R this offers at most `9 τ(F²)` signed choices, not a lower bound. At the selected primes B obstructs even **one** targeted hit after adapting y-smooth F and R, with the remaining cofactor as one block, for all Y and on X at `R<p` with `R≤yF^B` or y-smooth R. Compare [LONGSHOT_PIGEONHOLE Thm 2.2](../../LONGSHOT_PIGEONHOLE.md) (FRONTIER B4): that excludes coset covers, not individual hits, but on a positive proportion and allowing all primes below R. For `R>y`, tags with a prime in `(y,R)` are transparent there but not allowed here. A measures how large an individual prime the classical searches can be forced to touch. No pooled factors, class-from-sign deduction or mean-to-pointwise inference is used.
 
 ## 1. The joint record (A)
 
@@ -47,9 +47,9 @@ More precisely choose exponents
 
     κ<a<c<1/4,    max(c,λ)<d<min(1/3,2a),    s₁=max(3c,2d)<s+ε.        (2)
 
-These exist by taking d just above `max(λ,κ)`, a just above `max(κ,d/2)` and c just above a, with `c<d`. On the clean scales of §2 any such f and g in the respective dyads starting at `exp(L^a)` and `exp(L^d)` work. They exist by fixed-progression PNT. All estimates with exponents have strict margins. We can replace the cutoff p in `P_ET` by any fixed multiple of p, counting unit hits there as well.
+These exist by taking d just above `max(λ,κ)`, a just above `max(κ,d/2)` and c just above a, with `c<d`. We retain `d<2a` to stay within BYPASS’s `log g≤(log f)²` interface; this is not claimed necessary. On the clean scales of §2 any such f and g in the respective dyads starting at `exp(L^a)` and `exp(L^d)` work. They exist by fixed-progression PNT. All estimates with exponents have strict margins. We can replace the cutoff p in `P_ET` by any fixed multiple of p, counting unit hits there as well.
 
-**Comparison.** [BYPASS §§6–8](../z133/BYPASS.md) already gives the same two exponents for `H_ES,J` jointly, and signs through a constant times log p. It does not impose `P_ET=f`: periods larger than f but composed of smaller primes are genuine other tests. [BLIND §§1–3](../z111/BLIND.md) handles smooth periods of arbitrary size on *profiles*, not actual primes tied to this smoothness cutoff. See also the square preload in [z78 §6.2](../z78/WILD_ES.md), the intermediate-period probe count in [z120 RECIPROCITY §5](../z120/RECIPROCITY.md) and the thin shift list of [z133 FALL §2](../z133/FALL.md). I found no corresponding actual-prime result here for the largest factor of all seven successful periods through p. We do **not** improve either exponent individually or keep the longer sign range. The 1/4 power ceiling for a positive-Haar-minorant proof of the ET gap still applies: excluding all `P⁺(m)≤T` through p includes excluding all `m≤T<p`, hence II2 through T. Precisely, under the fibre, pointwise minorization and transfer hypotheses of [POINTWISE_OMEGA14 Thm 4.5 / Cor. 4.6](../../POINTWISE_OMEGA14.md) as applied in z78 §6.2, `log D≫(log T)^4/log log T` is required at `log Q≤T^.05`, relative also to (G), effective Page and the fundamental lemma. This is a method ceiling, **not** arithmetic optimality.
+**Comparison.** [BYPASS §§6–8](../z133/BYPASS.md) already gives the same two exponents for `H_ES,J` jointly, and signs through a constant times log p. It does not impose `P_ET=f`: periods larger than f but composed of smaller primes are genuine other tests. For example, at BYPASS’s `p=5806081` the first hit is 23, yet 539 succeeds with `P⁺(539)=11` (EVIDENCE: [Opus A §1.2](../../data/z135/xreview/REVIEW_MESHES_OPUS.md), BYPASS enumerator through period 3000 only). [BLIND §§1–3](../z111/BLIND.md) handles smooth periods of arbitrary size on *profiles*, not actual primes tied to this smoothness cutoff. For related rarity estimates see [z81 GEOM_COMB §7](../z81/GEOM_COMB.md) on smooth gaps and [z128 SCARCITY §2](../z128/SCARCITY.md) on planted alphabets. Here the new step is the deletion relative to δ for probes up to M, not the smooth-number estimate. See also the square preload in [z78 §6.2](../z78/WILD_ES.md), the intermediate-period probe count in [z120 RECIPROCITY §5](../z120/RECIPROCITY.md) and the thin shift list of [z133 FALL §2](../z133/FALL.md). I found no corresponding actual-prime result here for the largest factor of all seven successful periods through p. We do **not** improve either exponent individually or keep the longer sign range. The 1/4 power ceiling for a positive-Haar-minorant proof of the ET gap still applies: excluding all `P⁺(m)≤T` through p includes excluding all `m≤T<p`, hence II2 through T. Precisely, under the fibre, pointwise minorization and transfer hypotheses of [POINTWISE_OMEGA14 Thm 4.5 / Cor. 4.6](../../POINTWISE_OMEGA14.md) as applied in z78 §6.2, `log D≫(log T)^4/log log T` is required at `log Q≤T^.05`, relative also to (G), effective Page and the fundamental lemma. This is a method ceiling, **not** arithmetic optimality.
 
 ## 2. Selecting the small conditions and the large probes
 
@@ -66,6 +66,12 @@ Start with the two pins and D,P lists of [BYPASS §§7–8](../z133/BYPASS.md):
 Keep only unit atoms with negative Jacobi sign on the odd part of n in D,P. Forbid them and every ET atom with `m≤T`, `P⁺(m)<f`. These are the **small** conditions. All periods `<f` in ET are included, but neither pin touches any forbidden ET period. There is no g factor in D or P. From BYPASS §7 and [FREE §1](../z110/FREE.md), avoidance of D,P excludes `J<g`: a reduced small fraction with one coordinate 1 gives D and one with both coordinates larger gives P since its two coordinates multiply to less than p and give the unique internal record of the HJ recursion. Reciprocity gives the sign filter. The f pin supplies II2 with `a₀=2,c₀=3,d₀=(f+1)/24`. The **other** pin supplies ★: set `u=2, v=(p+2)/g, t=(g+1)/2`, so `4|t`, `p=tuv−u−v`, `p/g=[v,t,u]` in the negative convention, and `(g/p)=(−2/g)=−1`. Thus `J=A_min=g` and `H_ES=f`. These deductions require only `p>2g²`, automatic here.
 
 Add **probes** C for ET hits with `T<m≤M`, `P⁺(m)<f`. We will use the argument also with additional probes in §4. In all cases a probe is a single reduced residue cylinder. In particular it need not be independent of the small conditions.
+
+|Notation here|Translation to BYPASS §§6–8|
+|---|---|
+|`L=log X`, `M=exp(L^ρ)`|Our input log and probe limit; BYPASS’s L,M are `log f,log g`.|
+|`Y₀=L^K`, `η`, `Y=f−1`|First two correspond to BYPASS’s Y,ρ (path cutoff, load bound); our Y is the smoothness bound.|
+|`a,c,d` in (2)|Scale exponents, not ET coordinates or the mass exponent in BYPASS (10).|
 
 **Fibre estimates.** Here are the adaptations of BYPASS §8; we need the costs *before* thickening the fixed modulus or appending its terminal auxiliary prime. Set `β=1+1/log L`, `η=(3/4)log β`, `Y₀=L^K` with K large fixed. The free digits on a uniform fibre are independent (first digit if free uniform on units).
 
@@ -84,9 +90,9 @@ Add **probes** C for ET hits with `T<m≤M`, `P⁺(m)<f`. We will use the argume
 
        ∑_{m≤X³: ∃r|m, r≥W, P⁺(r)≤Y′} 1/m
             ≤ (1+3L) ∑_{r≥W, P⁺(r)≤Y′} 1/r
-            ≪ L (log Y′)^{O(1)} exp(−log W/log Y′)                    (4)
+            ≪ L (log Y′)^{O(1)} exp(−log W/log Y′)                    (4-R)
 
-   by Rankin at `1/log Y′` and Mertens. Use `W=T,Y′=Y`, giving an exponential saving since `c>a`. The multiplicities of ET atoms have second harmonic moment `L^{O(1)}` by z78 §6.2, and the multiplier of `1/m` in (3) is bounded by a fixed divisor power. Apply Hölder with exponents `2,4,4` to the multiplicity, multiplier and indicator in (4). The pins do not divide these periods.
+   by Rankin at `1/log Y′` and Mertens. Use `W=T,Y′=Y`, giving an exponential saving since `c>a`. By z78 §6.2 the ET multiplicities have second harmonic moment `L^{O(1)}` uniformly through any fixed power of X: its cutoff is arbitrary, so take `X³` here, in (6) and in §4 fact 1. The multiplier of `1/m` in (3) is `≪_b τ(m)^{O(1)} log L` by Mertens. Apply Hölder with exponents `2,4,4` to the multiplicity, multiplier and indicator in (4-R). The pins do not divide these periods.
 5. Thus Markov permits one path satisfying the two small-list mass bounds up to constants, combined small load `≤η` at every prime above `Y₀` (use `η/2` for f-multiples and for the rest), and total probe envelope `o(1)`. Include in this step any additional probes of total expected pinned envelope `o(1)`. Fix the two pins, initial digits of 840, the squares and first digits for prescribed signs, costing `O(L^s+log g)` in log modulus. Whenever a prime through `Y₀` has current **small** live incident load `>η`, fix one further digit there along the path. Additional log cost is at most `η^{-1}` times the sum of pinned small envelopes weighted by `log m_{Y₀}`. This terminates as in BYPASS §8, with no small atom deterministic true by path safety and the f-multiple estimate. On the resulting uniform fibre of modulus Q write `x_E=β^{j(E)} Pr(E)` and let S,W be sums of `x_E, x_E log m_E` over small atoms only. Thus
 
        log Q + S ≤ L^{s₁+o(1)},      W ≤ L^{max(4c,3d)+o(1)},      ∑_{probes C} x_C=o(1).
@@ -111,11 +117,11 @@ Now use just
 
     B₋ = A₋ − ∑_{probes C} 1_C V_C.                                  (5)
 
-This minorizes full avoidance, since `A₋≤0` off A, and on A every `V_C=1`. Each `V_C` is independent of its own probe on the uniform fibre. Total mean cost is therefore `≤1.01δ ∑ x_C=o(δ)` even for overlapping probes. Hence `𝔼B₋≥.98δ`, `𝔼|B₋|≤1.02δ` for large X. Since §2 gives `log Q=o(log U)` and `log M=L^ρ=o(log U)`, each cell after multiplying by the fixed-fibre indicator has modulus `≤QMD≤U`. There is **no factor log(number of probes)** multiplying their log period.
+This minorizes full avoidance, since `A₋≤0` off A, and on A every `V_C=1`. Each `V_C` is independent of its own probe on the uniform fibre. Total mean cost is therefore `≤1.01δ ∑ x_C=o(δ)` even for overlapping probes. Hence `𝔼B₋≥.98δ` for large X. Since `A₋≤A`, `𝔼|A₋|≤𝔼A+𝔼(A−A₋)≤1.01δ`; adding the probe cost gives `𝔼|B₋|≤1.02δ`. Since §2 gives `log Q=o(log U)` and `log M=L^ρ=o(log U)`, each cell after multiplying by the fixed-fibre indicator has modulus `≤QMD≤U`. There is **no factor log(number of probes)** multiplying their log period.
 
 **Transfer.** On the full finite unit group of the lcm, (5) times the fibre indicator has principal coefficient `≫δ/φ(Q)` and every coefficient `≪δ/φ(Q)` by the absolute first moment. Each primitive character induces at most one character, and the conductor divides some individual combined modulus, so is `≤U`. All cell primes are below X. The clean-scale estimate (4) of z79 §8 gives a lower bound `≫Xδ/φ(Q)` for the smooth log-weighted prime sum of this minorant, hence `≥X exp(−L^{s₁+o(1)})` surviving primes in the interval.
 
-**Large periods.** For `M<m≤C′X`, C′ fixed, each class costs `O_{C′}(X/m)` integers in the interval. Use (4) with `W=M,Y′=Y` and Cauchy with the ET second moment to bound the number of primes with any Y-smooth hit in this range by
+**Large periods.** For `M<m≤C′X`, C′ fixed, each class costs `O_{C′}(X/m)` integers in the interval. Use (4-R) with `W=M,Y′=Y` and Cauchy with the ET second moment to bound the number of primes with any Y-smooth hit in this range by
 
     X L^{O(1)} exp(−(1/2+o(1)) L^{ρ−a}).                           (6)
 
@@ -134,11 +140,13 @@ This is negligible: `ρ−a>s₁` by (2) and `ρ>max(4c,3d)`. Therefore no ET pe
 
 All variables in (7) other than j,h are positive integers. D has just one digit, either sign or unused. No primitivity or coprimality with F is required of D. At `R≤y`, on both X and Y, one may take F to be the entire smooth part. A payment must then use at least two prime occurrences above y with different digits in `−1,0,1`, counting multiplicities. This includes payments by disjoint VEER lists whenever the final ratio has the stated one-block form, regardless of earlier labels, credit or orientation.
 
-**Arithmetic resources.** Put `Z=exp(L^.8)`. Three facts are needed on the same population:
+**Arithmetic resources.** Put `Z₀=exp(L^.8)` and write `Y_f=f−1` for the smoothness bound Y of §2. Here D is the cofactor in (7), not the minorant level. Three facts are needed on the same population:
 
-1. We may exclude Y-smooth **ET periods** up to `X Z^5` in §3. Here `Y=f−1>y` is the large smoothness bound of §2, not the name of the inverse face. For `X<m≤XZ^5` the cost per atom is `O(Z^5 X/m)` and (4) with `W=X` gives after Cauchy a saving `exp(−(1/2+o(1))L^{1−a})`. This absorbs `Z^5` and the population cost since `1−a>.8`.
-2. No p-free denominator `x≤p` of any solution can have a Y-smooth divisor ≥Z. Indeed by (4) or the union over multiples with the same Rankin estimate, the set of such candidate x through `2X` has size `≪X L^{O(1)} exp(−log Z/log Y)`. [SCARCITY §§1–2](../z128/SCARCITY.md) counts possible primes per x by a function with second moment `≪X L^{O(1)}`. Cauchy costs at most `X exp(−Ω(L^{.8−a}))` primes, negligible as `.8−a>.60`. This proves the second exclusion: the X slot is `x=N<p` and a hit by arbitrary signed divisors of `pN` completes it. We may thus always take `F<Z` when treating a putative X hit, not when treating Y.
+1. We may exclude Y_f-smooth **ET periods** up to `X Z₀^5` in §3. Here `Y_f>y`. For `X<m≤XZ₀^5` the cost per atom is `O(Z₀^5 X/m)` and (4-R) with `W=X,Y′=Y_f` gives after Cauchy a saving `exp(−(1/2+o(1))L^{1−a})`. This absorbs `Z₀^5` and the population cost since `1−a>.8`.
+2. No p-free denominator `x≤p` of any solution can have a Y_f-smooth divisor ≥Z₀. Indeed by (4-R) or the union over multiples with the same Rankin estimate, the set of such candidate x through `2X` has size `≪X L^{O(1)} exp(−log Z₀/log Y_f)`. [SCARCITY §§1–2](../z128/SCARCITY.md) counts possible primes per x by a function with second moment `≪X L^{O(1)}`. Cauchy costs at most `X exp(−Ω(L^{.8−a}))` primes, negligible as `.8−a>.60`. This proves the second exclusion: the X slot is `x=N<p` and a hit by arbitrary signed divisors of `pN` completes it. We may thus always take `F<Z₀` when treating a putative X hit, not when treating Y.
 3. For the X cases with `j+h≠0` we need the extra probes below. Their use does not depend on first having selected a particular prime in §3: they are added **at** §2 step 5. All absolute deletions in §§3–6 are made after that joint selection.
+
+The `κ<1/5` restriction comes from this proof, not an arithmetic ceiling. With `Z₀=exp(L^ζ)`, fact 1 asks for `ζ<1−a`, whereas fact 2 asks for `ζ−a>s₁>3κ`; together these require `5κ<1`.
 
 ## 5. Direct and static shifts
 
@@ -152,15 +160,15 @@ Invert (7) as needed so `h=0,1`, taking `j≥0` if `h=0`. Put `G=F/(uv)`. All fa
 |`(1,0)`|`p+4Gv²`|II3|`4GvR`|
 |`(1,1)`|`p²+4Gv²`|I3|`4GvR`|
 
-Indeed multiply by `4Gv` after clearing v when `h=1`, cancelling p when `j=−1`. For II3, `p+4Gv²+R=4Gv(Du+v)` is a multiple of `4GvR`. All required classes are reduced since `R<p`, `F|N<p` and `(R,4F)=1`. This gives the first two exclusions at any R by §4 fact 1. It also covers y-smooth R in all rows since `4FR≤8XZ`.
+Indeed multiply by `4Gv` after clearing v when `h=1`, cancelling p when `j=−1`. For II3, `p+4Gv²+R=4Gv(Du+v)` is a multiple of `4GvR`. All required classes are reduced since `R<p`, `F|N<p` and `(R,4F)=1`. This gives the first two exclusions at any R by §4 fact 1. It also covers y-smooth R in all rows since `4FR≤8XZ₀`.
 
-Now suppose `R≤y F^B`. Put `H=exp(L^{(κ+a)/2})`. If `F<H`, every period in the table is `<f` eventually, so it is already excluded. Otherwise enlarge y to `Y′=exp(2 L^κ)` in the remaining three rows. Use **all** `H≤F<Z` with `P⁺(F)≤Y′` and `R≤Y′ F^B`; the larger period `m=4FR` is `≤M` since `ρ>.8` (choose ρ this large in §2). Split the displayed restrictions and `p≡−R mod 4F` into unit classes at m, with `(4F,R)=1`. Their multiplicity at m is at most `τ(m)^{O(1)}`: all factor allocations are bounded by divisor powers and the last quadratic has at most `2^{ω(R)}` unit roots by oddness. These are the extra probes.
+Now suppose `R≤y F^B`. Put `H=exp(L^{(κ+a)/2})`. If `F<H`, every period in the table is `<f` eventually, so it is already excluded. Otherwise enlarge y to `Y′=exp(2 L^κ)` in the remaining three rows. Use **all** `H≤F<Z₀` with `P⁺(F)≤Y′` and `R≤Y′ F^B`; the larger period `m=4FR` is `≤M` since `log(4FR)≤log 4+2L^κ+(B+1)L^.8<L^ρ` (choose `ρ>.8` in §2). Split the displayed restrictions and `p≡−R mod 4F` into unit classes at m, with `(4F,R)=1`. Their multiplicity at m is at most `τ(m)^{O(1)}`: all factor allocations are bounded by divisor powers and the last quadratic has at most `2^{ω(R)}` unit roots by oddness. These are the extra probes.
 
-For clarity the pins could now divide R, though neither divides F. Overestimate the cost of the pins by `r=∏_{q∈{f,g}, q|m} q`. By (3) and the multiplicity bound the total expected pinned envelope costs at most a constant times
+For clarity the pins could now divide R, though neither divides F. Overestimate the cost of the pins by `r=∏_{q∈{f,g}, q|m} q`. By (3), `m/φ(m)≤2^{ω(m)}≤τ(m)` and the multiplicity bound the total expected pinned envelope costs at most a constant times
 
     ∑_m r τ(m)^C / m
 
-with the sum restricted as above and some fixed C. Partition by `r∈{1,f,g,fg}` and set `n=m/r`. Even with higher pin powers, `τ(m)≤4τ(n)` and n still has the smooth divisor F. Thus (4) with `W=H,Y′=exp(2L^κ)` and Cauchy against ordinary harmonic divisor moments give `o(1)`. This verifies fact 3 and deals with X. Finally on S write `(R+1)/4=Auv`, `R|u+pv` as in VEER §6 (without p the sum cannot reach R). Then `R=4Auv−1` and `R|p+4Au²`, so II2 at period R is excluded if R is y-smooth.
+with the sum restricted as above and some fixed C. Partition by `r∈{1,f,g,fg}` and set `n=m/r`. Even with higher pin powers, `τ(m)≤4τ(n)` and n still has the smooth divisor F. Thus (4-R) with `W=H,Y′=exp(2L^κ)` and Cauchy against ordinary harmonic divisor moments give `o(1)`. This verifies fact 3 and deals with X. Finally on S write `(R+1)/4=Auv`, `R|u+pv` as in VEER §6 (without p the sum cannot reach R). Then `R=4Auv−1` and `R|p+4Au²`, so II2 at period R is excluded if R is y-smooth.
 
 ## 6. Inverse shifts with no upper bound on R
 
@@ -172,15 +180,15 @@ with **at least two of a,b,d y-smooth**. Indeed for `h=0` take arms `u,v`, multi
 
     x=acd,   k=4x−p,   kR=4da²+1,   kb=pa+c.                      (8)
 
-Here `k≡3 mod 4` is positive and `p/4<x≤p/2+1/(2R)<p` since `4x=(p+1/R)(a+b)/b`. The triple `acd,bcd,pabd` solves ES by substitution. Thus every y-smooth member of `a,c,d` is `<Z` by §4 fact 2. At either arm t we have period `4td` in I1 (`4tcd−p` divides `4dt²+1`), and `4ab` in I4. These are unit hits even for large periods, since `p∤abd` by `4abd=pR+1`.
+Here `k≡3 mod 4` is positive and `p/4<x≤p/2+1/(2R)<p` since `4x=(p+1/R)(a+b)/b`. The triple `acd,bcd,pabd` solves ES by substitution. Thus every y-smooth member of `a,c,d` is `<Z₀` by §4 fact 2. At either arm t we have period `4td` in I1 (`4tcd−p` divides `4dt²+1`), and `4ab` in I4. These are unit hits even for large periods, since `p∤abd` by `4abd=pR+1`.
 
-If a,d are smooth then `4ad<4Z²`, impossible. If a,b are smooth then `b≤pa` by `k≥3` and `c≤2b`, so `4ab≤8XZ²`, again impossible by §4 fact 1. We are left with b,d smooth, `d<Z` and
+If a,d are smooth then `4ad<4Z₀²`, impossible. If a,b are smooth then `b≤pa` by `k≥3` and `c≤2b`, so `4ab≤8XZ₀²`, again impossible by §4 fact 1. We are left with b,d smooth, `d<Z₀` and
 
-    4bd>XZ^5.
+    4bd>XZ₀^5.
 
 This really is the unbounded slot: the I1 period at b may exceed p, so an argument only for `m≤p` would not finish.
 
-**Switch to the small arm.** Since `acd≤2X`, we have `R≥b/c≫a Z^5`, hence `k≪a/Z^4` by (8). Take a divisor `Z≤q≤Z Y′≤Z²` of b supported through `Y′=exp(2 L^κ)` by multiplying prime occurrences until crossing Z. In dyadic boxes of a,c,d,k with lower endpoints A,C,D,K, we have `ACD≍X`, `kq≤A` for large X. For each c,d,k and each q as above count a by
+**Switch to the small arm.** Since `acd≤2X`, we have `R≥b/c≫a Z₀^5`, hence `k≪a/Z₀^4` by (8). Take a divisor `Z₀≤q≤Z₀ Y′≤Z₀²` of b supported through `Y′=exp(2 L^κ)` by multiplying prime occurrences until crossing Z₀. In dyadic boxes of a,c,d,k with lower endpoints A,C,D,K, we have `ACD≍X`, `kq≤A` for large X. For each c,d,k and each q as above count a by
 
     kq | 4cd a²−ka+c,     Δ=k²−16dc²≠0.                              (9)
 
@@ -188,9 +196,9 @@ Indeed the expression equals kb, so this uses the **product**, not the lcm, even
 
 Uniformly in c,d,k of polynomial size, with `θ=1/log Y′`,
 
-    ∑_{q≥Z, P⁺(q)≤Y′} 2^{ω(q)} √gcd(q,Δ) / q
-        ≪ exp(−θ log Z + O(√L+log L)) ≪ exp(−Ω(L^{.8−κ})).             (10)
+    ∑_{q≥Z₀, P⁺(q)≤Y′} 2^{ω(q)} √gcd(q,Δ) / q
+        ≪ exp(−θ log Z₀ + O(√L+log L)) ≪ exp(−Ω(L^{.8−κ})).             (10)
 
-Indeed Rankin gives the first negative term, and the Euler factors at primes l through Y′ cost `1+O(1/l)` away from Δ, `1+O(1/√l)` on Δ by geometric series and `l^θ≤e`. There are `O(L)` distinct bad primes, whose inverse square roots sum to `O(√L)` by comparison with the first integers. This proves (10). Summing k with weight `2^{ω(k)}/k` costs only log powers. Thus each box costs `≪ACD L^{O(1)} exp(−Ω(L^{.8−κ}))` possible primes; the data determine p. The `O(L⁴)` boxes do not matter as `.8−κ>.60>s₁`. This proves B. ∎
+Indeed Rankin gives the first negative term, and the Euler factors at primes l through Y′ cost `1+O(1/l)` away from Δ, `1+O(1/√l)` on Δ by geometric series and `l^θ≤e`. Finitely many small l contribute a bounded factor since `θ→0` (take `θ≤1/4`). There are `O(L)` distinct bad primes, whose inverse square roots sum to `O(√L)` by comparison with the first integers. This proves (10). Summing k with weight `2^{ω(k)}/k` costs only log powers. Thus each box costs `≪ACD L^{O(1)} exp(−Ω(L^{.8−κ}))` possible primes; the data determine p. The `O(L⁴)` boxes do not matter as `.8−κ>.60>s₁`. This proves B. ∎
 
 **Gap at prescribed p.** Even putting many actual negative-character primes into the tag set cannot make (7) universal. For example prescribe all signs negative above the fixed b through `L^{3κ}` and take F to be the product of those primes. Then `F=p^{o(1)}`, all its letters are y-smooth, and the least positive `R≡−p` or `−1/p mod 4F` on X or Y respectively really buys them all at `R<4F<p`. One must allow a non-smooth tag, a split of the remaining cofactor, or on X a sufficiently remote non-smooth shift with `j+h≠0`. A simple example of this last freedom is `F=1`, `R|p+1`, where (7) can hold using just p. Neither the selection of primes above nor the two-digit necessity forces a usable split at a given p. In particular these results do not contradict the availability of many lifts in [z127 BANK §8](../z127/BANK.md), or address all possible VEER dependencies.
