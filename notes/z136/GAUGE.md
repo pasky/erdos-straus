@@ -2,13 +2,18 @@
 
 ## §0
 
-Result: At selected soluble hard primes every large proper block continuant of **every** negative HJ word of record product through `T ≍ log p` has gcd `≤T p^.95` with the **entire denominator lcm of any solution**. No negative label of signed rational height through T pays on X,Y,S; least height paying on S is exactly `f>exp((log p)^κ)`, attained by a length-five word with a repeated root 2 (§1).
+Result: At selected soluble hard primes every large proper block continuant of **every** negative HJ word of record product through `T ≍ log p` has gcd `≤T p^.95` with the **entire denominator lcm of any solution**.
 
-Label: PROVED rel. [CLASP](../z134/CLASP.md) §§1–2.4 (ET parametrization, reciprocity, divisor bounds), [BYPASS](../z133/BYPASS.md) §§6–8 (including its internal, unrefereed digit energy inputs OMEGA10–11, H4, [BLIND](../z111/BLIND.md) §§1–3, [z78 WILD_ES](../z78/WILD_ES.md) §§6–6.2: Elsholtz–Tao, Shiu, Pólya–Vinogradov, and [FREE](../z110/FREE.md) §1), [STEER](../z111/STEER.md) §4's clean-scale transfer (Landau–Page, zero-free region, log-free zero density (7), smoothed explicit formula), fixed-progression PNT, Mertens, Brun–Titchmarsh, reciprocity, divisor bounds, quadratic ideal factorization and unit theorem. No GRH or prime tuple hypothesis. Internal, no effectivity or priority claim.
+Label: PROVED rel. [CLASP](../z134/CLASP.md) §§1–2.4 (ET parametrization, reciprocity, divisor bounds; [Opus ACCEPT-WITH-FIXES](../../data/z134/xreview/REVIEW_CLASP_OPUS.md)), [BYPASS](../z133/BYPASS.md) §§6–8 (PROVED rel. its §0, Opus B–D ACCEPT-WITH-FIXES; not its §3 sketch or every-pair transfer), including OMEGA10–11,13, H4, [BLIND](../z111/BLIND.md) §§1–3, [z78 WILD_ES](../z78/WILD_ES.md) §§6–6.2 (seven-chart table including I3; Elsholtz–Tao, Shiu, Pólya–Vinogradov), [FREE](../z110/FREE.md) §1 and [STEER](../z111/STEER.md) §4's clean-scale transfer (Landau–Page, zero-free region, log-free zero density (7), smoothed explicit formula). The enlarged ET menu, coordinate restrictions for the adaptive forms and extra I3 probes are argued here in §§4–6, not covered by the BYPASS reviews.
 
-Scope: A method obstruction on **constructed** primes. Unrestricted completion at the tested labels; the lcm exclusion applies even after arbitrary changes of labels. It does not exclude using smaller pieces or fresh factors. Minima of record size, or of HJ length *within* a record bound, not a global length minimum. No conclusion that ES fails, nor a proof at every prescribed prime.
+Also used: [Z68_SIGN](../../Z68_SIGN.md) Lemma 1, [DEDEKIND_ES](../../DEDEKIND_ES.md) §2, [TRYHARD](../z113/TRYHARD.md) §2 NF1, [MESHES](../z135/MESHES.md) §§1–3,5 (upper square, probe method, elimination table), fixed-progression PNT, Mertens, Brun–Titchmarsh, reciprocity, divisor bounds, quadratic ideal factorization and unit theorem. The §2 inverse count is given here in full; [z122 WILD2](../z122/WILD2.md) §4 and [LOGJAM](../z135/LOGJAM.md) §6 are comparisons only. No GRH or prime tuple hypothesis. Internal, unrefereed; no effectivity or priority claim.
 
-Review: none (director to arrange).
+Scope: A method obstruction on **constructed** primes. No negative label of signed rational height through T pays on X,Y,S; least height paying on S is exactly `f>exp((log p)^κ)`, attained by a length-five word with a repeated root 2 (§1). Unrestricted completion at the tested labels; the lcm exclusion applies even after arbitrary changes of labels. It does not exclude using smaller pieces or fresh factors. Minima of record size, or of HJ length *within* a record bound, not a global length minimum. No conclusion that ES fails, nor a proof at every prescribed prime.
+
+Review: Two independent hostile cross-lab Opus reviews of `034fae348`, both **ACCEPT-WITH-FIXES**. Clarifications below not separately re-audited. Replays are EVIDENCE for the identities, not asymptotic or minimality tests.
+
+* [A](../../data/z136/xreview/REVIEW_GAUGE_OPUS.md) `6db3e9b92`: §§0–3,8 by hand and §4 exponents/interfaces. Checked 31,324 affine labels across 1,650 primes (no exceptional Y hits), 351,932 blocks in 3,000 random words, 267 records on 40 primes, 36,600 CF-length comparisons and one endpoint pair. No §§5–7 audit.
+* [B](../../data/z136/xreview/REVIEW_GAUGE_OPUSB.md) `1a2d70146`: §§1–8 by hand, especially §§4–8 (precision, rough sieve and switch, Y elimination, probes, CLASP deductions, endpoints). Checked Y identities and Type I identities on 2,000 cases each, blocks of 3,000 random words, 8,341 instances of (3b) and four endpoints. B did not recheck MESHES's upper square or X elimination, BYPASS's D,P minimality beyond the pin change, STEER's character transfer or DEDEKIND_ES. Neither review re-proved the imported energy/envelope estimates, safe law, clean-scale input or CLASP's exceptional-set estimate.
 
 Triage: BARRIER-SCOPED (whole HJ words and actual budgets; cf. z135 LOGJAM and TOLL).
 
@@ -16,7 +21,7 @@ STATUS delta: none.
 
 ## 1. Exit and statement
 
-Fix a prime `p≡1 (8)`. An eligible label is `0<R<p, R≡3 (4)`. It pays if at least one of the following denominators can occur in an actual ES triple. Write Z for the budget:
+Fix a prime `p≡1 (8)`. Write ★ for the `c=1` Type II line, i.e. `p=4uBC−u−B` in positive integers ([FRONTIER §2.1](../../FRONTIER.md)). An eligible label is `0<R<p, R≡3 (4)`. It pays if at least one of the following denominators can occur in an actual ES triple. Write Z for the budget:
 
 |face|denominator|Z|
 |---|---|---|
@@ -41,7 +46,7 @@ and `H₊` for the same minimum with `u>0`. Take the HJ expansion of `p/Q` for `
 
        gcd(Y,L′) ≤ T p^.95,      P⁺(gcd(Y,L′)) ≤ p^(5/12)             (P⁺(1)=1).
 
-   Such Y are `≥p/(2T)`, so even dropping a factor `≤p^.04` cannot suffice. In these words all eligible smaller cross-products of consecutive records (their difference from the larger is p) also miss all three faces, **regardless of sign**, as does the label `buv−p` at the large central digit b if eligible. There is no assumption of squarefreeness, a cutoff on the solution denominators, or an opaque large factor.
+   Such Y are `≥p/T`; no solution's lcm contains `Y/m` for any divisor `m|Y` with `m≤p^.04`, since `Y/m≥p^.96/T>T p^.95` eventually. In these words all eligible smaller cross-products of consecutive records (their difference from the larger is p) also miss all three faces, **regardless of sign**, as does the label `buv−p` at the large central digit b if eligible. There is no assumption of squarefreeness, a cutoff on the solution denominators, or an opaque large factor.
 
 Here a positive record of Q means a pair `(x,y)` with `1≤x,y<p`, `Q x≡y (p)` not weakly dominated in both coordinates by a distinct such pair. The height assertions are at the labels of the budgets, not the heights of the roots or an upper bound on the factors used in a completion. In particular part 3 leaves open small **integer** X and Y labels below f (apart from part 1). The length-three test and payment on the label itself are different tests. The distinction between minimal height and minimal length matters: these primes have a negative length-three word elsewhere.
 
@@ -62,7 +67,7 @@ Let `X<p≤2X` with X sufficiently large, `1≤H≤X^.01`. Here X in inequalitie
 
     D R = A p + B,       1≤A,D≤H,     |B|≤H.                       (1)
 
-An X or S hit forces a successful ET period `≤4H²`. So does a Y hit except on a set of `O(X^.56)` primes **in total**. In the forced cases all prime factors of the period divide `2ABD`. Here `B≠0` by eligibility. This last assertion is about prime support, not divisibility by `2ABD` itself.
+An X or S hit forces a successful ET period `≤4H²`. So does a Y hit except on a set of `O(X^.56)` primes **in total**. In the forced cases all prime factors of the period divide `2ABD`. Here `B≠0` since `0<R<p` and `1≤D<p`, so `p∤DR`. This last assertion is about prime support, not divisibility by `2ABD` itself.
 
 **X and S.** In each budget strip p from the ratio, and write the remaining coprime terms as u,v, the cofactor as d. In X without p, `p+R=4duv`, `u+v=tR`. Put `u≤v`, so `du≪H` since `R≫X/H`. Now `R|4d A u²−B`; this expression is `O(H³)` so vanishes. Hence
 
@@ -74,7 +79,7 @@ Otherwise `pu+v=tR`; this includes all of S since `uv≤(R+1)/4` alone precludes
 
 Otherwise at least one of u,v is `≫R/H`, and d times the smaller is `O(H²)`. In X, large v gives `R|4du²+1`, large u gives `R|B²+4d A² v²`, both impossible by size. In S, large v gives `R|A−4d B u²`, large u gives `R|4d A v²−B`. These expressions are `O(H^6)` so must vanish. In the former case the II2 period `4dut−1=(4du²p+1)/R=D/B` works (use the other orientation). In the latter `e=(p+4dv²)/R=D/A` and the II3 period `4dve` divides `BD`. All displayed periods satisfy the stated size and support; they are below p, so these hits are unit-class tests.
 
-**Y.** This uses the inverse-face count of [z122 WILD2 §4](../z122/WILD2.md) and [LOGJAM §6](../z135/LOGJAM.md), retaining the integer resonance rather than imposing a discriminant restriction. Write `4duv=pR+1, u+v=tR, u≤v`, `(u,v)=1`. Then
+**Y.** Compare [z122 WILD2 §4](../z122/WILD2.md) and [LOGJAM §6](../z135/LOGJAM.md). Here we prove the count directly, retaining the integer resonance rather than imposing a discriminant restriction. No part of LOGJAM's conditional prime construction is used. Write `4duv=pR+1, u+v=tR, u≤v`, `(u,v)=1`. Then
 
     k=4dut−p=(4du²+1)/R,
     (A t k−D u)p=D(uk+t)−B t k.                                  (2)
@@ -91,7 +96,7 @@ Negative E is impossible. At zero there are only `X^o(1)` choices of d,t per A,D
 
 This costs `X^o(1)` possibilities per fixed tuple: factor in the integers for a square coefficient, and otherwise in the real quadratic maximal order. The principal ideal of a solution divides the nonzero right side, with divisor-power many possibilities. Both conjugates have polynomial size and hence reciprocal polynomial lower bounds; per ideal there are `O(log X)` generators in this range by the absolute lower bound on real quadratic fundamental units. Summing d,t by their product and then all A,B,D costs `≪X^{1/2+o(1)}H⁴`, proving the claim.
 
-**Consequence.** If `H(R)≤H` and `R>H`, (1) holds: take the reduced signed representative `B/D`; `0<R<p` gives `1≤A≤D`. On S a small `R≤H` itself gives II2 at period R by the above coordinates. Thus excluding all ET hits of period `≤4f²` supported on primes `<f`, and removing the exceptional Y set, proves all the exclusions of part 3. This works also for a small negative intercept in (1). For X and S it is pointwise, with no exceptional set.
+**Consequence.** If `H(R)≤H` and `R>H`, (1) holds: take the reduced signed representative `B/D`; `0<R<p` gives `1≤A≤D`. On S a small `R≤H` itself gives II2 at period R by the above coordinates. Thus excluding all ET hits of period `≤4f²` supported on primes `<f`, and removing the exceptional Y set, proves all the exclusions of part 3. This works also for a small negative intercept in (1). In part 3, `R≥√p` is just a convenient sufficient range: the X,Y exclusions hold whenever `R>H(R)` and `H(R)<f`, in particular for `R>f>H(R)`. For X and S the affine test is pointwise, with no exceptional set.
 
 ## 3. What one record controls
 
@@ -106,7 +111,7 @@ At **every** cut of the whole word the prefix and suffix continuants x,y omittin
 
     uv R = v′u′ p + v′u′(iu+vj)−uv(i′u′+v′j′).
 
-If `u,v≤T`, all three coefficients in (1) have absolute value at most `4T⁴`. Thus every eligible such block is excluded by §2 and the period avoidance of part 3, since `4T⁴<f`. Every block omitting b is at most T by strict continuant growth. This proves the block assertions from parts 1 and 3. The same argument excludes any other nonconstant affine expression (1) in those labels whose cleared coefficients are all strictly below f, not just literal subwords. It does **not** make a negative rational `−u/v` a positive record of height T.
+If `u,v≤T`, all three coefficients in (1) have absolute value at most `4T⁴`. Thus every eligible such block is excluded by §2 and the period avoidance of part 3, since `4T⁴<f`. Every block omitting b is at most T by strict continuant growth. This proves the block assertions of part 2 using parts 1 and 3. The same argument excludes any other nonconstant affine expression (1) in those labels whose cleared coefficients are all strictly below f, not just literal subwords. It does **not** make a negative rational `−u/v` a positive record of height T.
 
 **Which extra shifts?** For part 4 we take `uv≤T`, whence exactly one of u,v is divisible by ℓ. Reverse if necessary to put it in v. We shall arrange length `≤T^.03` on all these words. For a proper block Y containing b put
 
@@ -125,7 +130,12 @@ If `ℓ∤A`, then `ℓ|F` directly. If `ℓ|A`, then `ℓ|v′` and in fact `v�
 
 by the splitting formula `v=K(P₀)v′−K(P₀ without last)K(P′ without first)` and the bound `K(P₀ without last)/K(P₀)≤n/(n+1)` for length n (induct with digits ≥2). This contradicts `v≤T`, `ℓ>T^.99` and the length ceiling. With `v′=v` we have `ℓ²|B, ℓ∥A`, proving (3b).
 
-For consecutive records the smaller cross-product is the product of the earlier prefix and later suffix. Unless the two positions include b it contains b in one of these continuants and has small affine coefficients (multiply (3a) by a factor `≤T`); §2 excludes it if eligible. Across b the smaller products are `iu` and `vj` where present. These and `iu+vj=buv−p` are `≤2T`. Either ℓ divides the label R, or `ℓ|p+R` by (3). For this reason we shall close *both* moving faces through `2T` at every label with `ℓ|R(p+R)(pR+1)`, and both divisor classes at the shifts (3a).
+For consecutive records `(x₁,y₁),(x₂,y₂)` in word order (prefix and suffix continuants omitting the pivot), `x₂y₁−x₁y₂=p`. Test the smaller product `R=x₁y₂`.
+
+* If both pivots precede b, `x₁≤T` and `y₂` is a proper block containing b. By (3a), `uv R=x₁ A p+x₁ B` with A,B for that block. If both follow b, `y₂≤T` and `x₁` is such a block, giving `uv R=y₂ A p+y₂ B`. In both cases each coefficient is `≤4T⁵<f`; §2 and the base period exclusion below rule out payment if eligible.
+* If the second pivot is b then `R=iu`; if the first is b then `R=vj`. These and `iu+vj=buv−p` are `≤2T`. Since `ℓ|v`, one has `ℓ|R` for `vj`, and `ℓ|p+R` for `iu` and `iu+vj` by (3).
+
+For this reason we shall close *both* moving faces through `2T` at every label with `ℓ|R(p+R)(pR+1)`, and both divisor classes at the shifts (3a).
 
 ## 4. Simultaneous construction: profiles and whole-word length
 
@@ -133,7 +143,7 @@ We give the transfer details because an existence result at one modulus, or an e
 
     max(κ,.18)<a<1/4,    max(a,λ)<b<1/3,        T=⌊c₀ L⌋
 
-with `c₀>0` sufficiently small. Take primes `f≡−1 (96), g≡7 (8)` in the dyads starting at `exp(L^a), exp(L^b)` respectively. Prescribe
+with `c₀>0` sufficiently small. We choose `.18` for convenience: it ensures `b<1/3<2a`, hence `log f<log g≤(log f)²` as in BYPASS §§7–8. The late-sieve loss in §6 when removing the probes needs only `a>.08`. Here a,b are exponents, not ET parameters or word digits; from now on W denotes the fixed modulus, not the right block of (3). Take primes `f≡−1 (96), g≡7 (8)` in the dyads starting at `exp(L^a), exp(L^b)` respectively. Prescribe
 
     p≡−3/2 mod f,       p≡−2 mod g.                               (4)
 
@@ -156,7 +166,7 @@ After seeing the profile through `2T` define
 
 Use the forms `p+R, Rp+1` for these R and the primitive forms (3a) for all the words of part 4, calling their union `𝓕`. In making that list we can include every coprime pair `uv≤T, ℓ|v` and the formal split (3), irrespective of any later digits. Everything needed to choose this list depends just on `p mod ℓ`, `p mod uv` at the records and the signs. Specifically `i=[−p/u]_v, j=[−p/v]_u` by (3), using zero at modulus one. These give the reversed left and forward right words as `HJ(v/i), HJ(u/j)` with an empty word at `1/0`. Only b still depends on the later digits.
 
-**Path.** Use the random safe path in BYPASS §8 through `Y₀=L^K`, K sufficiently large fixed. As there use BLIND for the **infinite** ET and D,P menus (in D,P remove the upper cutoffs and retain the sign filter). In particular all ET tests supported through `Y₀` are false there. Draw the initial square block with `1 mod 840` and good initial potential; at subsequent primes through `2T` impose the stated signs (use squares also from T to `2T`). At `2T<l≤Y₀` additionally require that no `F∈𝓕` vanish at l. If the list has more than `L^.08` entries ignore this additional restriction and discard that path later. Otherwise it removes at most `L^.08/(l−1)=o(1)` of the unit measure, so at each step after the initial block at least `1/4` of the total unit measure remains. The same cylinder estimate (11) in BYPASS holds on the path:
+**Path.** Use the random safe path in BYPASS §8 through `Y₀=L^K`, K sufficiently large fixed. As there use BLIND for the **infinite** ET and D,P menus (in D,P remove the upper cutoffs and retain the sign filter). In particular all ET tests supported through `Y₀` are false there. Each step samples a **full l-adic unit**, not just the first digit, from Haar measure restricted to the permitted branches. Draw the initial square block with `1 mod 840` and good initial potential; at subsequent primes through `2T` impose the stated signs (use squares also from T to `2T`). These sign restrictions do not specify a unique lift: the sampled coordinate supplies all its higher digits. Thus by the time the path passes `2T`, even the residues modulo prime powers in `uv≤T` are known and the list 𝓕 is determined. Only later do we decide which initial strings of these coordinates to keep fixed for the prime transfer. At `2T<l≤Y₀` additionally require that no `F∈𝓕` vanish at l. If the list has more than `L^.08` entries ignore this additional restriction and discard that path later. Otherwise it removes at most `L^.08/(l−1)=o(1)` of the unit measure, so at each step after the initial block at least `1/4` of the total unit measure remains. The same cylinder estimate (11) in BYPASS holds on the path:
 
     Pr(p≡s mod n) ≪ 8^ω(n)/φ(n)                                   (5)
 
@@ -170,7 +180,7 @@ With probability `1−o(1)` no negative word with `H₊≤T` can have length ≤
 
       D_F=∏_{l≤2T} l^{ord_l F}   satisfies   τ(D_F)≤T^.02,    l^{ord_l F}≤T^8   (l≤2T).           (6)
 
-  Indeed `𝔼τ(D_F)^300≪(log T)^O(1)` by expanding `(e+1)^300` by nonnegative differences and using (5): each prime-power divisibility prescribes at most one unit class and the Euler factors are `1+O(1/l)`. Use Markov and union over `O(T³ log T)` pairs, also at the first prime power above `T^8` for the second assertion.
+  Indeed `𝔼τ(D_F)^300≪(log T)^O(1)` by expanding `(e+1)^300` by nonnegative differences and using (5): each prime-power divisibility prescribes at most one unit class and the Euler factors are `1+O(1/l)`. The implied log exponent can be very large; only its fixedness matters. Use Markov and union over `O(T³ log T)` pairs, also at the first prime power above `T^8` for the second assertion.
 
 **Projected loads.** We spell out the quantitative inputs to [BYPASS §§6–8](../z133/BYPASS.md). Set `β=1+1/log L`, `η=(3/4)log β`. On any uniform unit fibre fixing initial digits from the path through `Y₀` and both pins, a live event E at m has weight `x_E=β^{s_E}Pr(E)` where `s_E` counts primes still tested on free digits. Before the pins a common envelope on *every* such projection is
 
@@ -178,15 +188,19 @@ With probability `1−o(1)` no negative word with `H₊≤T` can have length ≤
 
 Delete incompatible f-multiples and multiply this by `f−1` on the rest of the f-multiples. The estimates (10)–(13) in BYPASS §8 apply with `t=log(4f²)` and exponent 3 for ET, `t=2 log g` and exponent 2 for D,P. Indeed the ET truncation only decreases the moments (10); the estimates use (5), `log Y₀=O_K(log t)`, `β=1+O(1/log t)` and the compatible pin sum above. The total expected envelope weighted by `1+log m_{Y₀}` (smooth part) is `≤L^{3a+o(1)}` or `≤L^{2b+o(1)}` respectively, using arbitrarily small fixed power losses throughout. The f-multiples alone cost `≪L^{O(1)}/√f`. The expected sum over `l>Y₀` of squared total incident envelopes off f-multiples is `≪_K L^{C₁}/Y₀` with `C₁` independent of K. These are envelope estimates prior to fixing any further precision, not conditional estimates assuming subsequent success.
 
-**Extra probes, not base events.** For the final Type I coincidence of §7 consider all `1≤V≤2T`, positive c,d and
+**Extra probes, not base events.** The final Type I coincidence of §7 has a potentially large I3 period `m=4dck`: its parameter k need not be bounded by a power of T. Small k (`≤f^.8`) will already force a base event, and at `k≥X^.01` we can count away the exceptional primes directly. To treat the middle range, take **all** `1≤V₀≤2T`, positive c,d and integers k satisfying
 
-    V k=V²+4dc²,     f^.8 < k ≤ X^.01,     m=4dck.
+    V₀ k=V₀²+4dc²,     f^.8 < k ≤ X^.01,     m=4dck.
 
-Use the I3 classes `p≡−k (4dc), p²≡−4dc² (k)` with `k≡3 (4), (k,4dc)=1`. We can require the sum of their live weights on the projected fibre to be `≤f^(−.1)`, uniformly over projections. In fact (5) gives for each class expected envelope at most `r₀ m^{o(1)}/m`, where `r₀=(m,fg)` (multiply by the costs of both first-digit pins). The `≤2^ω(k)` classes per triple are absorbed into `m^{o(1)}`. Since `m≤V k²`, use `k^.02` for the combined subpower. Without pins sum `1/(dc)` through `X` and use `k^(−.98)≤f^(−.784)`.
+Require `k≡3 (4), (k,4dc)=1`. Each unit root of `p²≡−4dc² (k)` joined by CRT to `p≡−k (4dc)` is a separate probe at m. This lists possible I3 hits without assuming the solution, its orientation or the adaptive list of shifts. For each probe discard incompatibilities with (4) and multiply the pre-pin envelope above by `∏_{s|m, s∈{f,g}}(s−1)`: only first digits are pinned, so any higher digits at these primes remain free. We require the **sum of these envelopes** to be `≤f^(−.1)`; this bounds the live weights uniformly on every projection and pays the integer count after deleting neighbours in §6. Indeed (5) bounds the expected envelope per class by
 
-If `s` is the larger pin present in m, then `k≥s/(2T)`. The harmonic sum over d,c costs `≪L² s^(−.3)`: for `s|dc` this follows by summing multiples, otherwise `s|k` gives `4dc²≡−V² mod s`. At least one of d,c exceeds `s^.3`, and for the larger variable, given the other, there are at most two classes with total harmonic cost `O(s^(−.3)+L/s)`. Thus the pinned contribution is `≪L^{O(1)} r₀ s^(−1.28)` per pin pattern, `≤f^(−.2)` eventually since `log g/log f→∞`. This proves the claimed option by Markov. These probes are **not** included in the digit energy bound.
+    β^ω(m) r₀ / φ(m) · ∏_{l^v∥m, l≤Y₀}(1+8v) ≪ r₀ m^{o(1)}/m,
 
-By Markov choose a path with (6), all the length, list and size conditions, the probe bound, the two base weighted bounds up to small fixed power losses, total base f-multiple envelope below `η/4`, and every `l>Y₀` load off f-multiples below `η/4`. Fix both pins and the path digits modulo the least power `≥T^16` at each `l≤2T` and every prime dividing hw in the list. The extra primes are `≤2T³` and number `O(L^.08 log T)`, so cost `o(L)` in log modulus. As in BYPASS fix further digits whenever any `l≤Y₀` has total live base load above `η/2`, following this path. No deterministic event can hold (path safety off the pin, envelope below one on pin multiples). Each extra `log l` is charged to `2/η` times the incident envelopes times `log l`, and each event can be charged at l at most the exponent of l in its period. Thus for the final fixed modulus W and the remaining base events we have
+up to an absolute constant, where `r₀=(m,fg)`: expand the product before averaging, apply (5) to the joint prescribed prefix, and cancel its totient. The `≤2^ω(k)` classes per triple are absorbed into `m^{o(1)}`. Since `m≤V₀ k²`, use `k^.02` for the combined subpower. Without pins sum `1/(dc)` through `X` and use `k^(−.98)≤f^(−.784)`.
+
+If `s` is the larger pin present in m, then `k≥s/(2T)`. The harmonic sum over d,c costs `≪L² s^(−.3)`: for `s|dc` this follows by summing multiples, otherwise `s|k` gives `4dc²≡−V₀² mod s`. At least one of d,c exceeds `s^.3`, and for the larger variable, given the other, there are at most two classes with total harmonic cost `O(s^(−.3)+L/s)`. Thus the pinned contribution is `≪L^{O(1)} r₀ s^(−1.28)` per pin pattern, `≤f^(−.2)` eventually since `log g/log f→∞`. This proves the claimed option by Markov. These probes are **not** included in the digit energy bound.
+
+By Markov choose a path with (6), all the length, list and size conditions, the probe bound, the two base weighted bounds up to small fixed power losses, total base f-multiple envelope below `η/4`, and every `l>Y₀` load off f-multiples below `η/4`. Fix both first-digit pins. For **every** prime l either `≤2T` or dividing some hw in 𝓕 (including `2T<l≤2T³`), fix the path modulo `l^j` with j least such that `l^j≥T^16`. This includes the full l-part of `4hw D_F`: the l-part of `4hw` is `≤8T³` and that of `D_F` is `≤T^8` by (6). In particular, even if `l²|w`, the class of `F/D_F mod 4hw` is fixed after division, not just its reduction modulo l. The extra primes are `≤2T³` and number `O(L^.08 log T)`, so cost `o(L)` in log modulus. As in BYPASS fix further digits whenever any `l≤Y₀` has total live base load above `η/2`, following this path. No deterministic event can hold (path safety off the pin, envelope below one on pin multiples). Each extra `log l` is charged to `2/η` times the incident envelopes times `log l`, and each event can be charged at l at most the exponent of l in its period. Thus for the final fixed modulus W and the remaining base events we have
 
     log W ≪ T+o(L),      ∑ x_E=o(L),      ∑ x_E log m_E=o(L),       (7)
 
@@ -194,15 +208,15 @@ with every load `≤η/2`; the last bound uses `4a,3b<1` with strict room. The l
 
 ## 5. Selecting actual primes with rough tails
 
-Write `H₀=g², Z=exp(L^.90)`. At primes `2T<l≤Z, l∤W` forbid all unit roots of `𝓕`, with `ρ_l` their number (`≤L^.08`). First include these events only through `H₀` in the base menu on the uniform unit fibre. This adds load `O(L^.08/l)=o(η)` at each such prime, `O(L^.08 log L)` to total mass and `O(L^.08 log H₀)=o(L)` to log-weighted mass by Mertens. Denote avoidance in this **early** menu by I with mean δ. It has `δ≥exp(−o(L))` by the local lemma; maximum log period and log number of atoms are `O(log g)` (use (10) of BYPASS), so the multiscale lemma [BYPASS §6](../z133/BYPASS.md) gives
+Write `H₀=g², Z₀=exp(L^.90)`. At primes `2T<l≤Z₀, l∤W` forbid all unit roots of `𝓕`, with `ρ_l` their number (`≤L^.08`). First include these events only through `H₀` in the base menu on the uniform unit fibre. This adds load `O(L^.08/l)=o(η)` at each such prime, `O(L^.08 log L)` to total mass and `O(L^.08 log H₀)=o(L)` to log-weighted mass by Mertens. Denote avoidance in this **early** menu by I with mean δ. It has `δ≥exp(−o(L))` by the local lemma; maximum log period and log number of atoms are `O(log g)` (use (10) of BYPASS), so the multiscale lemma [BYPASS §6](../z133/BYPASS.md) gives
 
     B₋ ≤ I ≤ B₊,       𝔼B₋≥.99δ,       𝔼B₊≤1.01δ,
 
 with cell moduli `≤exp(o(L))` before adding W. For the upper polynomial use the same truncations and the square `B₊=(1−∑ I_j u_j)²` as in [MESHES §3](../z135/MESHES.md): on avoidance it equals one, and off avoidance the exact earlier indicators in place of `u_j` give zero inside the square. Cauchy and the same conditional squared error bound give the claimed excess, with the same log-level order.
 
-At `H₀<l≤Z` use ordinary Bonferroni upper and lower polynomials `V₊,V₋` for joint avoidance, truncating by the **number of bad primes** at the even integer `2⌈L^.09⌉` and the next odd integer. With
+At `H₀<l≤Z₀` use ordinary Bonferroni upper and lower polynomials `V₊,V₋` for joint avoidance, truncating by the **number of bad primes** at the even integer `2⌈L^.09⌉` and the next odd integer. With
 
-    V=∏_{H₀<l≤Z} (1−ρ_l/(l−1)),
+    V=∏_{H₀<l≤Z₀} (1−ρ_l/(l−1)),
 
 their means are `(1+o(1))V`, since total bad mass `s≪L^.08 log L`, `V≥exp(−2s)` and the difference costs at most `s^j/j!` for the odd order j. Log levels are `O(L^.99)=o(L)`. The two prime ranges are independent on this fibre. Therefore
 
@@ -216,21 +230,21 @@ Multiply by the fixed class modulo W. Every term factors through a modulus `≤W
 
 primes in the interval satisfying the base exclusions, (4)–(7) and the sieve. In particular `N₀≥X^.999` eventually. Simply applying a prime progression error separately to every cell would not justify (8).
 
-**Switch bound.** For any one form F and positive `u≤X^.70` supported on primes above Z, these primes with `u|F` number
+**Switch bound.** For any one form F and positive `u≤X^.70` supported on primes above Z₀, these primes with `u|F` number
 
     ≪ L^.10 N₀/u.                                                   (9)
 
-We count **integers** in the fixed class and the one class at u, also sieving primality through Z. At early primes not dividing W, take the uniform residue law on **all** digits and add the forbidden first digit zero. Each old event is still a prefix cylinder and has probability no greater than in the unit law. The extra load `β/l` at `l>T` fits in the same slack in (7); the added weighted mass is `O(log H₀)`. Thus the early upper square applies again, with mean at most
+We count **integers** in the fixed class and the one class at u, also sieving primality through Z₀. At early primes not dividing W, take the uniform residue law on **all** digits and add the forbidden first digit zero. Each old event is still a prefix cylinder and has probability no greater than in the unit law. The extra load `β/l` at `l>T` fits in the same slack in (7); the added weighted mass is `O(log H₀)`. Thus the early upper square applies again, with mean at most
 
     1.01 δ ∏_{l≤H₀, l∤W}(1−1/l).
 
-Indeed the exact indicator has mean δ times the product by conditioning on units. The energy proof of BYPASS §6 uses only independent uniform digits, prefix cylinders and the load bounds; at an unfixed first digit it now has l rather than `l−1` possibilities. At later primes use the upper Bonferroni polynomial for bad mass `(1+ρ_l)/l`; its mean is `(1+o(1))V ∏_{H₀<l≤Z}(1−1/l)` by the local identity. Multiply the two nonnegative upper bounds. By Mertens the combined mean is `≪δ V W/(φ(W) log Z)`, since every prime of W is below `H₀`. This gives (9) after multiplying by `X/(Wu)` and using `L/log Z=L^.10`.
+Indeed the exact indicator has mean δ times the product by conditioning on units. The energy proof of BYPASS §6 uses only independent uniform digits, prefix cylinders and the load bounds; at an unfixed first digit it now has l rather than `l−1` possibilities. At later primes use the upper Bonferroni polynomial for bad mass `(1+ρ_l)/l`; its mean is `(1+o(1))V ∏_{H₀<l≤Z₀}(1−1/l)` by the local identity. Multiply the two nonnegative upper bounds. By Mertens the combined mean is `≪δ V W/(φ(W) log Z₀)`, since every prime of W is below `H₀`. This gives (9) after multiplying by `X/(Wu)` and using `L/log Z₀=L^.10`.
 
 For precision on interval rounding, restrict the polynomial to the given progression mod `Wu` first. Every term is periodic there in the progression index with period `≤exp(o(L))`; primes dividing u never occur. A uniform residue in that index realizes the exact product laws on the remaining digits (at primes dividing W it realizes the free tails). Hence its additive Fourier expansion has at most `exp(o(L))` distinct frequencies, each coefficient bounded by the mean by nonnegativity. Each nonconstant frequency sums to `O(exp(o(L)))` by the geometric series. This relative rounding cost is negligible since `X/(Wu)≥X^.29`. No bound on the total coefficient norm in the original cells is needed.
 
 ## 6. Arbitrary splits on touched shifts
 
-For `R∈𝓡` let `F=p+R` or `Rp+1`, so `N=F/4=D N′`, `D=D_F/4` with `N′` supported above Z. On X or Y, a hit uses digits `−1,0,1` on each prime occurrence of N and a digit on p (zero on Y). These really are the full tests, by §1. The residue of `N′ mod R` is fixed since W specifies F through `4D R`.
+For `R∈𝓡` let `F=p+R` or `Rp+1`, so `N=F/4=D N′`, `D=D_F/4` with `N′` supported above Z₀. On X or Y, a hit uses digits `−1,0,1` on each prime occurrence of N and a digit on p (zero on Y). These really are the full tests, by §1. The residue of `N′ mod R` is fixed since W specifies F through `4D R`.
 
 If all digits on `N′` are the same, this gives an ET hit at a period dividing `4R D_F`, excluded in §4. Here are details. Up to inversion the test reads
 
@@ -248,19 +262,19 @@ At least one occurrence in them is present; mark one prime t there. Given the di
 
     ≪ 2^ω(J) log L / φ(J) ≤ L^(−.8+o(1))
 
-by Brun–Titchmarsh and partial summation on `Z<t≤X^.70`, since `T^.8≤J≤8T³`. For the two remaining groups after removing t the reciprocal sum, permitting arbitrary multiplicities and ignoring product cutoffs, costs
+by Brun–Titchmarsh and partial summation on `Z₀<t≤X^.70`, since `T^.8≤J≤8T³`. For the two remaining groups after removing t the reciprocal sum, permitting arbitrary multiplicities and ignoring product cutoffs, costs
 
-    ∏_{Z<l≤X^.70}(1−1/l)^(−2) ≪ L^.20
+    ∏_{Z₀<l≤X^.70}(1−1/l)^(−2) ≪ L^.20
 
 by Mertens. This enumeration overcounts splits even when the marked prime occurs in both groups. The digits on the small part have `≤τ(D_F)²≤T^.04` possible ratios. Summing (9), including all `O(L^.08)` forms, costs relative to (8) at most
 
     ≪ L^(.10+.08+.20+.04−.8+o(1))=o(1).
 
-**Removing the probes.** At each live probe of §4 with modulus m, delete all early events sharing a free prime with m. Their total weight is `≤η ω(m)` so by the local lemma ([BYPASS §6](../z133/BYPASS.md)) the remaining avoidance has mean `≤δ β^ω(m)` on the uniform unit fibre. We may count **integers** without late sieve conditions, in the single progression modulo `[W,m]`. Impose the remaining early events with the same upper square as in (9), including nonunit exclusions at primes outside W not dividing m. Its mean is at most `1.01 δ β^ω(m)` because remaining events use no free digit of m. The same rounding estimate works since `m≤V′ X^.02`, `V′≤2T` the parameter called V in the probe, not the late sieve product. So the count costs
+**Removing the probes.** At each live probe of §4 with modulus m, delete all early events sharing a free prime with m. Their total weight is `≤η ω(m)` so by the local lemma ([BYPASS §6](../z133/BYPASS.md)) the remaining avoidance has mean `≤δ β^ω(m)` on the uniform unit fibre. We may count **integers** without late sieve conditions, in the single progression modulo `[W,m]`. Impose the remaining early events with the same upper square as in (9), including nonunit exclusions at primes outside W not dividing m. Its mean is at most `1.01 δ β^ω(m)` because remaining events use no free digit of m. The same rounding estimate works since `m≤V₀ X^.02` with `V₀≤2T`. So the count costs
 
     ≪ X δ β^ω(m) (W,m)/(W m).
 
-The factor `β^ω(m) (W,m)/m` on a compatible probe is bounded by the envelope of §4: clip each fixed precision to the exponent in m, using `φ(l^i)/φ(l^j)=l^(i−j)` for `1≤i≤j`, `1/φ(l^j)≥l^(−j)` otherwise. Thus the loss relative to (8) is `≪L f^(−.1)/V=o(1)` since `log(1/V)≪L^.08 log L` and `a>.18`. The use of a uniform upper square **after deleting neighbours**, not an absolute count at one prime progression, is important here.
+The factor `β^ω(m) (W,m)/m` on a compatible probe is bounded by the envelope of §4: clip each fixed precision to the exponent in m, using `φ(l^i)/φ(l^j)=l^(i−j)` for `1≤i≤j`, `1/φ(l^j)≥l^(−j)` otherwise. Thus the loss relative to (8) is `≪L f^(−.1)/V=o(1)` since `log(1/V)≪L^.08 log L` and `a>.08`. The use of a uniform upper square **after deleting neighbours**, not an absolute count at one prime progression, is important here.
 
 This seals X and Y at all labels in 𝓡, both NF1 classes at every (3a), and every probe, on the same population. Remove also the Y exceptions of §2, using e.g. `H=2f`. This proves parts 1–2, the lower bounds in part 3 and the adjacent-label assertions of part 4.
 
@@ -275,11 +289,11 @@ Since `Y | (A,B)F` and `(A,B)≤T` in (3a), it suffices to exclude these coincid
 
 The first entry of each row is NF1 on F, excluded. The next equality in each row gives `e=w` with `h=1` in II or `e=h` with `w=1` in I by coprimality. Similarly `hk=w` gives `k=w, h=1`. All the resulting labels are `≤2T` (if `h=1`, use `w=B/A<2uv`; if `w=1`, `h≤T`). They belong to 𝓡 by (3b). These are respectively X, Y, X hits: in the first two use `e|a+b` at the respective budget `pabd` or `abd`; for the last, `p+k=4dac` and `kb=pa+c`. The last II equality has `h=1`, forcing `4da²+e=w≤2T`, hence a small II3 period `4dae`.
 
-**Last Type I coincidence.** Here `h|w²` so `h=1`, and with `V=w≤2T` it reads
+**Last Type I coincidence.** Here `h|w²` so `h=1`, and with `V₀=w≤2T` it reads
 
-    Vk=V²+4dc²,        V(p+V)=4dc Δ,        Δ=a V−c>0.
+    V₀k=V₀²+4dc²,        V₀(p+V₀)=4dc Δ,        Δ=a V₀−c>0.
 
-The identity `ek=4da²+1` implies `k | V² a²−c²=Δ(2c+Δ)` by multiplying by `c²`. Hence `p+V≤k Δ/c≤3Δ³`: use `Δ<c` and `Δ≥c` separately. Thus `dc≪T X^(2/3)`. For `k≥X^.01` remove all such primes: fixed V,d,c give k and restrict a to `≤2^ω(k)` classes modulo k, by the same identity and odd k. The interval for a has length `O(X/(dc))`. The total cost summed over V,d,c is `≪X^{.99+o(1)}=o(N₀)` by the divisor bound. For `k≤X^.01`, `p≡−k (4dc)`, `p²≡−4dc² (k)` and `(k,4dc)=1` by primality and `k<p`. These are the I3 classes at `m=4dck≤V k²`. If `k≤f^.8` this is a period `<f²` supported below f since `4dc²=V(k−V)`, so was excluded with the base events. Otherwise it was removed by the probe bound. This completes the exclusion of (11).
+The identity `ek=4da²+1` implies `k | V₀² a²−c²=Δ(2c+Δ)` by multiplying by `c²`. Hence `p+V₀≤k Δ/c≤3Δ³`: use `Δ<c` and `Δ≥c` separately. Thus `dc≪T X^(2/3)`. For `k≥X^.01` remove all such primes: fixed V₀,d,c give k and restrict a to `≤2^ω(k)` classes modulo k, by the same identity and odd k. The interval for a has length `O(X/(dc))`. The total cost summed over V₀,d,c is `≪X^{.99+o(1)}=o(N₀)` by the divisor bound. For `k≤X^.01`, `p≡−k (4dc)`, `p²≡−4dc² (k)` and `(k,4dc)=1` by primality and `k<p`. These are the I3 classes at `m=4dck≤V₀ k²`. If `k≤f^.8` this is a period `<f²` supported below f since `4dc²=V₀(k−V₀)`, so was excluded with the base events. Otherwise it was removed by the probe bound. This completes the exclusion of (11).
 
 ## 8. Exact ends and gap
 
@@ -287,6 +301,6 @@ Put `d=(f+1)/24`, `b′=(2p+3)/f`. Then `4·3 b′·2 d=2p+3+b′` gives a Type 
 
     R=8 b′ d−1 = ((2(f+1)/3)p+1)/f.
 
-It is eligible above `√p`, `χ(R)=χ(f)=−1` by (4) and reciprocity, and `R≡1/f mod p`. At S, `2p+b′=3R`, so `w=2p/b′` works. In fact `M=2b′/p ≡−4 mod R`, `4B(M)=8 b′p | Z=2p b′d` since `4|d`. This is a genuine repeated 2 at height f. For the length claim the word of `p/R` reverses that of `p/f`, by the continuant matrix identity. The latter starts at `⌈p/f⌉`, with remaining digits `2,(f+7)/6,2,2` by the remainder `(f+3)/2`. At g, `p/g` has digits `(p+2)/g,(g+1)/2,2` with middle digit divisible by four; this gives ★ as in BYPASS §7. Its sign is negative by reciprocity. The D,P exclusion gives minimality, as claimed.
+It is eligible above `√p`, `χ(R)=χ(f)=−1` by (4) and reciprocity, and `R≡1/f mod p`. At S, `2p+b′=3R`, so `w=2p/b′` works. In fact `M=2b′/p ≡−4 mod R`, `4B(M)=8 b′p | Z=2p b′d` since `4|d`. This is a genuine repeated 2 at height f: `R≡1/f` gives `H(R)≤f`, while `Rv≡u` with `|u|,v<f` would force `v=fu` since `|v−fu|<p`, impossible for `0<v<f`. For the length claim the word of `p/R` reverses that of `p/f`, by the continuant matrix identity. The latter starts at `⌈p/f⌉`, with remaining digits `2,(f+7)/6,2,2` by the remainder `(f+3)/2`. At g, `p/g` has digits `(p+2)/g,(g+1)/2,2` with middle digit divisible by four; this gives ★ as in BYPASS §7, with `(u,B,C)=(2,(p+2)/g,(g+1)/8)` in §1. Its sign is negative by reciprocity. The D,P exclusion gives minimality, as claimed.
 
 **Gap.** At a prescribed prime the short rational record supplies an entire Euclidean chain of simultaneous affine identities, not the small ET hit required by §2. Even using arbitrary fractional roots, changing M, or allowing direct completion without any root constraint at those labels cannot force the hit from that supply. A possible escape is a new label using only a *small piece* of a large cut entry, no longer a small affine expression; another is a word with no short positive record. The argument does not forbid either, nor all unforced small integer labels. The counting over p only constructs soluble examples against this method; it gives no inference from many words or quadratic signs to payment at an arbitrary p, including near squares. Ordinary ES remains open.
