@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At infinitely many soluble hard primes with growing least nonresidue ℓ, **every** signed [FALL](../z133/FALL.md) / [DASH](../z133/DASH.md) shift of §1 misses even with **all** its prime factors available separately. Often even one funded square root is impossible. The standard shifts miss both terminal divisor classes, also with all factors. The complementary label has a different obstruction.
+Result: At infinitely many soluble hard primes with growing least nonresidue ℓ, **every** signed [FALL](../z133/FALL.md) / [DASH](../z133/DASH.md) shift of §1 misses even with **all** its prime factors available separately. Often even one funded square root is impossible. The standard shifts miss both terminal divisor classes, also with all factors. For the linked samplers specified in §§5–6 even changing the shift arbitrarily in a polynomial range cannot pay on X/Y/S if the new budget retains almost all of the label, credit **or debt**. All three faces also miss at the label itself.
 
 Label: PROVED relative to the clean-scale prime estimate [z79 WILD_ES](../z79/WILD_ES.md) §8 (4) (Montgomery density, Landau–Page, zero-free region, smoothed explicit formula), Brun–Titchmarsh, PNT in fixed progressions, Mertens, quadratic reciprocity and elementary divisor estimates. No Dickson. Application to the **supply** from the named samplers additionally relative to their §0 inputs, including Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed). [VEER](../z134/VEER.md) §6 used for the payment interpretation. No priority claim.
 
-Scope: A method obstruction at selected soluble primes `p≡1 (840)`, `log p ≍ ℓ log ℓ`. Neither a lack of solutions at p nor a guarantee that arbitrary primes have any of these misses. The labels and sizes matter. In particular X/Y **at the complementary label** need not miss unrestricted payment. Only the indicated large-ℓ samplers, not bounded-ℓ compactness.
+Scope: A method obstruction at selected soluble primes `p≡1 (840)`, `log p ≍ ℓ log ℓ`. Neither a lack of solutions at p nor a guarantee that arbitrary primes have any of these misses. The labels and sizes matter. The full veto at the complementary label requires the indicated opening, and the shifted veto requires actual retention as in §§5–6. Only the indicated large-ℓ samplers, not bounded-ℓ compactness.
 
 Review: none.
 
-Triage: BARRIER-SCOPED. Suggested FRONTIER §6, merge with FALL/BYPASS: On selected soluble primes, full X/Y veto on the signed sampler's square shifts retaining ℓ, and full standard divisor veto with the sampler's small tags (FERRY §§1–5); no full X/Y veto at the complementary label.
+Triage: BARRIER-SCOPED. Suggested FRONTIER §6, merge with FALL/BYPASS: On selected soluble primes, full veto on the signed shifts and standard divisor tests, and with §5's opening even at the complementary label m or on arbitrary polynomial-in-ℓ X/Y/S shifts retaining `m/h, H/h` or `z/h` under §§5–6, `h≤exp(.02√l log l)` (`l=log ℓ`).
 
 STATUS delta: none.
 
@@ -21,7 +21,7 @@ STATUS delta: none.
 |F3 composite zeros|The p letter is one prime, and the counted population consists of primes. No prediction at 4545.|
 |F4 restricted controls|★ on the selected inputs is imposed elsewhere, not deduced on a restricted line at 409,2521,3361.|
 
-**Exit first.** At a given prime, let `R≡3 mod 4`, `0<R<p`, and use
+**Exit first.** At a given prime `p≡1 mod 8`, let `R≡3 mod 4`, `0<R<p`, and use
 
     X: N=(p+R)/4,  Z=pN;       Y: N=(pR+1)/4,  Z=N;       S: Z=p(R+1)/4.
 
@@ -45,11 +45,11 @@ Indeed, writing `E=exp(√l)`, `T=exp(l/√(log l))`, the signed `b=2gz>H/E²` g
 
 ## 2. A prime population and a counting tool
 
-Take clean scales U of z79 §8 and `P=exp(C₀ log U log log U)` with `C₀` large enough for its (4). Put `L=log P`. Take a prime `(.05 log U)<ℓ<(.1 log U)` by PNT. Impose on primes `P<p≤2P` the profile
+Take clean scales U of z79 §8 and `P=exp(C₀ log U log log U)` with `C₀` large enough for its (4). Put `L=log P`. Take a prime `(.05 log U)<ℓ<(.1 log U)` by PNT. Write `q₀` for the next prime, below `1.1ℓ` for large ℓ. Impose on primes `P<p≤2P` the profile
 
-    p≡1 mod 840,     (p/q)=+1 at primes 7<q<ℓ,       (p/ℓ)=−1.
+    p≡1 mod 840,     (p/q)=+1 at primes 7<q<ℓ,       (p/ℓ)=(p/q₀)=−1.
 
-This realizes the least nonresidue by reciprocity. Write Δ for the proportion of allowed reduced classes at `W=840 ∏_{7<q≤ℓ}q` (products over q in this section are over primes), and measure counts in units of `ΔP/L`. We have `L≍ℓ l`. There are `≫1/l` units with ★: also impose `p≡−1 mod t` for **some** prime `ℓ<t≤2ℓ`, `t≡3 mod 4`. This costs a factor `≍1/l` in reduced class measure by CRT and fixed-AP PNT. The combined modulus including all t is `<U` by PNT. For each reduced class of this modulus the smooth log-weighted prime count is `(I+o(1))P/φ(modulus)` uniformly by z79 §8 (4): each character induces from a distinct primitive one and primes in the bump are larger than the modulus. The lower bound follows. For ★ use `u=1, B=(p+1)/t, C′=(t+1)/4`, so `p=4uBC′−u−B`.
+This realizes the least nonresidue by reciprocity. Write Δ for the proportion of allowed reduced classes at `W=840 ∏_{7<q≤q₀}q` (products over q in this section are over primes), and measure counts in units of `ΔP/L`. We have `L≍ℓ l`. There are `≫1/l` units with ★: also impose `p≡−1 mod t` for **some** prime `1.2ℓ<t≤2ℓ`, `t≡3 mod 4`. This costs a factor `≍1/l` in reduced class measure by CRT and fixed-AP PNT. The combined modulus including all t is `<U` by PNT. For each reduced class of this modulus the smooth log-weighted prime count is `(I+o(1))P/φ(modulus)` uniformly by z79 §8 (4): each character induces from a distinct primitive one and primes in the bump are larger than the modulus. The lower bound follows. For ★ use `u=1, B=(p+1)/t, C′=(t+1)/4`, so `p=4uBC′−u−B`.
 
 Let `f(n)=2^{#{q|n:q≤ℓ}}` counting distinct primes. For fixed `η>0`, an additional class modulo `b≤P^{1−η}` costs at most
 
@@ -62,7 +62,7 @@ Use the elementary bounds, with `B₀=ℓ^{10(C+1)}` and `1≤R≤ℓ^{3C+1}`:
     Σ_{n≤P²} f(n)/n ≪ L l,         Σ_{n≤B₀} f(n)/n ≪_C l²,
     Σ_{B₀<n≤P², n≡a (R)} f(n)/n ≪_C L l⁴/R     for (a,R)=1.           (3)
 
-For the first two expand over squarefree divisors supported through ℓ and use Mertens. For the third, at least half the small prime factors by count have product `d≤√n` (take the smaller half by size, rounding down). Thus `f(n)≤2∑4^{ω(d)}` over the same divisors with `d≤√n`. On a dyad `n∼X`, each d contributes `O(1/(dR))` before its weight, by CRT and `X≫R²`. Sum over d by Mertens and then the dyads.
+For the first two expand over squarefree divisors supported through ℓ and use Mertens. For the third, the `⌊(log f(n)/log 2)/2⌋` smallest distinct prime factors counted by f have product `d≤√n`. Thus `f(n)≤2∑4^{ω(d)}` over the same divisors with `d≤√n`. On a dyad `n∼X`, each d contributes `O(1/(dR))` before its weight, by CRT and `X≫R²`. Sum over d by Mertens and then the dyads. Thus in this last bound any lower cutoff `≥R²` works.
 
 ## 3. Count words, separating the one large factor which determines p
 
@@ -112,12 +112,85 @@ for some `c₁>0` by Mertens and Stirling. In particular the harmonic sum of `(K
 * For square shifts use `c=4, h=R`, setting 1 with `d=ℓ`. For `z≥Z₀`, the row sum in (6) is `≪ l^{O(1)}/Z₀` by summing on g and z. Take `Z₀=ℓ^{k−2} l^A`, `k=3,4,5,7`. Then (6) is `o(1/l)` for A sufficiently large. A payment uses only digits `−1,0,1` and a possible p letter. In (1), assign each occurrence used by r the digit `±2` and each used by M the digit `∓1`, according to `r²/M`. This works even if there is cancellation; the cost hypothesis makes the assignments possible. For small `B(M)` or `B(r)` at most three bins can be large, likewise for both integral; with just one integral at most four. The unrestricted doubled and tripled boxes are (5) with five and seven bins, including the p letter separately on X.
 * Standard: use `R=4gz, h=4gz², c=1`, both rows. At fixed R the multiplicity is `≤τ(R)` per row type, and the row sum is at most a power of l by summing in g,z. Use (9) in setting 1, `k=2`: a divisor congruent to `−1` uses digits 0 and 1, and direct `−p` just changes i. Again the cost is `o(1/l)` with no cutoff on z.
 * Label: use `c=4,h=R` in setting 2. At all multiples of ℓ the row sum is `≪ l^{O(1)}/ℓ`, so use `k=1`; for tagged multiples use (9) and `k=2`. A payment has precisely the available bins `u,v,N/(uv)`; if one is small (5) applies with `k=2`. A root and M both small apart from p give `k=1`.
-* For S put `N=(R+1)/4`. Without p the Jacobi symbol at R excludes a hit: every odd prime divisor q of N has `(-R/q)=1`, hence `(q/R)=1`; if even, `R≡7 mod 8`. With p the target determines one class of p modulo R per signed ratio of divisors, hence costs `≪ l f(R) τ(N)²/R` units by (2). For both the square shifts in range and the multiples of ℓ the sum is `≤ℓ^{−1+o(1)}` by the divisor bound.
+* For S put `N=(R+1)/4`. Without p the Jacobi symbol at R excludes a hit: every odd prime divisor q of N has `(-R/q)=1`, hence `(q/R)=1`; if even, `R≡7 mod 8`. With p the ordinary target determines one class of p modulo R per signed ratio of divisors, hence costs `≪ l f(R) τ(N)²/R` units by (2). Even in the tripled box there are at most `O(3^{ω(R)} τ(N)^6)` classes, by the same root bound as in §3 and allocating occurrences. This includes (1). For both the square shifts in range and the multiples of ℓ the sum is `≤ℓ^{−1+o(1)}` by the divisor bound.
 
 These losses together are smaller than the soluble population in §2. This proves §1.
 
-## 5. What can move
+## 5. Use the actual opening: a full veto at m and on dense changes of shift
 
-The factor ℓ can be retained across many rows in (6); a successful word using **all** the private factors would still have been counted. For example, an X receiving family specified before p with `Σ K^{ω(R)}/R≪ℓ^{−1−ε}` in the polynomial range cannot guarantee payment using `ℓ|N`: take `k=3`. A sparse **p-dependent** selection does not have this consequence unless its whole possible list satisfies the bound. At the complementary m, simply trying all the short representatives of the generated roots also fails: (1) with short M up to a p letter and short r is excluded, even before requiring two representatives. This does not exclude long representatives on X/Y at m. The pricing of actual words, not a rank deficiency of arbitrary residue representatives, is what enters (6).
+Here is a stronger simultaneous conclusion on the same population after discarding another `o(1/l)` units. It is important to use the **joint** relation with the opening label n to do this. Require
 
-The proof needs either a marker in N or a marker in R for the small-factor case. It gives no veto for arbitrary new dense families, no unrestricted X/Y veto at m and no claim that two large free factors in the standard test besides the one determining p can be excluded. There is no proof here that one forced sign can be turned into a funded dependence at an arbitrary prescribed prime.
+    m=4H−1≤ℓ^C,     ℓ|m,    at least 2⌊√l⌋ distinct primes ≤exp(l^.21) in m,
+    n=4Gd−1≤ℓ^C,    n|H²+4pG,     (m,n)∈{1,ℓ},                         (10)
+    either  ℓ|n, n≥ℓ²,     or  q₀|n, G≤2l¹⁰.
+
+All parameters here are positive integers. **No X, Y or S payment occurs**
+
+* at `R=m`, or
+* at **any** `R≡3 mod 4`, `1<R≤ℓ^C`, such that `m/h` divides the new Z for some `h|m`, `h≤exp(.02√l log l)`.
+
+In particular the second case permits complete release of every other factor, arbitrary new letters, a different face, and a shift unrelated to the old square form. It is not a theorem about retention in the lcm of all three slots. Condition (10) holds for the linked FALL construction. It also holds for DASH with adaptive g, since §2's profile makes `q₀` its least negative prime beyond ℓ. With prescribed g take `q=q₀` in DASH §3 (a permitted choice); the full §5 veto is not asserted for arbitrary q there. The n congruence uses G **before** square reduction.
+
+**Removing short factors in the payment.** At `R=m` the k=2 label test of §4 already excludes every X/Y payment having even one of its three factors `≤B₀` (the proof gave this larger cutoff). For the second case put `a=m/h`. Then `a` is tagged: `h<ℓ`, and losing `⌊√l⌋` distinct primes would require `h≥⌊√l⌋!`. Apply (6) to **all** `R≤ℓ^C`, `R≡3 mod 4`, `c=4, h` in (4) equal to R, now in setting 1 with the list in (9) and `k=2`. The row sum costs a power of l, so this also excludes every X/Y payment with even one small factor. S in the second case requires `ℓ|R+1`, giving the same static estimate as at multiples of ℓ in §4.
+
+**A joint count.** Fix `R≤ℓ^C`, `a≤ℓ^C` (take `a=1` in the first case), odd `n≤ℓ^{2C}` and a unit residue `v mod n` for p; allow `n=1` and ignore (10) for this count. With `k=2,3`, the cost of X/Y payments with `a|N` and exactly k of the three factors above `B₀` is at most
+
+    ≪ L^{k−1} l^{O(1)} τ(anR)^{O(1)} (a,n)/(a n R).                   (11)
+
+Only `k=3` is still needed in this section. Necessarily `(a,R)=1`. To see (11), take `j=−1,0,1` in (5), `h=R,c=4` in (4). As in §3 split `a=∏ d_j`, `n_j=d_j u_j`, and vary the largest `u_s`, taking `F=a∏_{j≠s}u_j`. The bin indexed by s must exceed `B₀`. In the case of (8) we already have a restriction on the other two variables modulo R, giving at most `O(2^{ω(R)})` choices of a unit class of one given the other. The extra class of p mod n on top of its class mod `4F` costs in (7) an additional factor at most `f(n)(F,n)/n` by (2), since n is odd.
+
+In direct with `s+i≠0`, first use the `O(2^{ω(R)})` classes of `u_s mod R`. The weight in (7) has the extra factors `f(R)/R` and `f(n)(FR,n)/n`. Write `b=(R,n)`, so `(FR,n)=b(F,n)`. We must not lose b when `R=m` and the labels share ℓ. Compatibility at b gives a second test on the two other factors: substitute `p≡v` and `n_s≡v/(4∏_{j≠s} n_j)` into (5) modulo b. Their exponents are `j−s`, both nonzero, giving at most `O(2^{ω(b)})` unit classes of either factor given the other. This recovers the b loss. All these uses of (2) have moduli dividing `4FRn≤P^{1−η}` for a fixed η by the largest-factor bound.
+
+In detail, for the remaining sum let r be R for (8), b for the compatibility test (trivial for `b=1`); let `n′` be the part of n coprime to R. Name the two varying factors `u_j` other than `u_s` by x,y. All factors of N are units modulo R. Bound
+
+    (F,n) ≤ (a,n) (xy,n′) ≤ (a,n) ∑_{e|n′, e|xy} e.
+
+Split `e=e₁e₂` with `e₁|x, e₂|y`. After substitution the reciprocal weights cancel e, at a cost `f(e₁)f(e₂)`. Choose y from an original bin exceeding `B₀`; then `y/e₂>B₀/ℓ^{3C}≥r²` because at most one factor of a and one of e were removed. The test on the second shortened variable still gives `O(2^{ω(r)})` unit classes modulo r given the first. If k=2, `x≤B₀`. Thus (3) bounds the two harmonic sums by `O(2^{ω(r)} L^{k−1} l⁶/r)`. The choices for e and the allocations of e and a and all the f and root-count losses are absorbed by the divisor powers in (11). This proves (11), with the factor `1/r` supplying `1/R` or cancelling b respectively.
+
+For `k=1`, summed over **all** `R≤ℓ^C`, the cost instead is `≤ℓ^{o(1)} (a,n)/(a n)`. Indeed in (8) the other bins are small so there are only `ℓ^{o(1)}` possible R as in §3. In the nonzero-exponent case omit the compatibility test and sum `(R,n)/R` at cost `≤ℓ^{o(1)}` by expanding the gcd over divisors. In both cases the remaining small harmonic sums with `(xy,n)` cost `≤ℓ^{o(1)}` by the same e-split, with no class condition needed. These statements require a,n,v independent of R.
+
+**Sum over the openings.** The unit class v is fixed by (10), since `(4G,n)=1`; discard any nonunit class. For each fixed B,
+
+    Σ_{n,G} τ(n)^B/n ≪_B l^{O_B(1)}/ℓ,
+    Σ_{m}   τ(m)^B/m ≤ ℓ^{−1} exp(−.3√l log l)                        (12)
+
+with the bounds and structural restrictions in (10), omitting the p condition. Constants can depend on C. For m use (9) with just `⌊√l⌋` switches; `τ(uv)≤τ(u)τ(v)` and fixed divisor harmonic moments cost only a power of l. For `q₀|n` with small G the first sum follows by taking multiples of `q₀`. For `n=ℓ t`, `t≥ℓ`, the number of G at given n costs `≤τ(ℓ t+1)`. On `T≤t<2T`, `T≥ℓ`, its second moment is `≪T (log(2T))^{O(1)}`. Indeed `ℓ t+1≤3T²`; factor into a bounded number of blocks of product ≤T plus boundedly many single primes above T (greedily, consecutive small blocks have joint product above T). The largest block divisor count raised to a fixed power suffices, so bound the square by `O(∑_{d|ℓ t+1,d≤T} τ(d)^{O(1)})`. Each d permits at most `O(T/d)` choices. Fixed divisor moments here and in the other sums follow from `τ(u)^j≤τ_{2^j}(u)` for integral j and the harmonic divisor sum. Cauchy with the moment of `τ(t)^B` proves (12).
+
+At `R=m`, (11) with `a=1` and (12) suffice since `L≍ℓ l`. In the second case the sum over `h|m` and replacing `1/a` by `h/m` cost at most an extra `τ(m) exp(.02√l log l)`. It remains to justify the R sum when `(a,n)=ℓ`. Then `ℓ|N` and the prescribed class of p modulo n force **one** class of R modulo ℓ in each row. For fixed B the sum `∑_{R≤ℓ^C} τ(R)^B/R` is at most a power of l. Thus except for `O(ℓ/l⁵)` unit classes w modulo ℓ,
+
+    Σ_{R≤ℓ^C, R≡w (ℓ)} τ(R)^B/R ≪ ℓ^{−1} l^{O_B(1)}.
+
+Use B large enough for (11). Discard p with `−p` or `−1/p` in those exceptional classes at cost `O(l^{−4})` by (2). Now the R sum recovers `(a,n)=ℓ`; for `(a,n)=1` just sum over all R. Equations (11)–(12) again give `o(1/l)` units. All deletions are simultaneous and leave soluble primes. ∎
+
+## 6. Debt or credit retention on an arbitrary new short shift
+
+In fact (10) lets us retain **neither** the credit H **nor** the terminal debt on these shifts. Precisely, make the following additional simultaneous exclusions on the primes being constructed. Put `D₀=exp(.02√l log l)` and take (10).
+
+* For `m≥ℓ^{2.3}`, no X/Y/S payment at **any** `R≤ℓ^C` with `H/h|Z` for any `h|H, h≤D₀`.
+* Take `1≤g≤E=exp(√l)`, `λ=1` or 4, `1≤z≤ℓ^C` with `m|p+λg z²`. When `(n,m)=ℓ`, require also `z≥ℓ n`. No such payment with `z/h|Z` for any `h|z, h≤D₀`.
+
+These assumptions cover both shapes in the linked samplers of §5. In particular linked FALL has `n=ℓ^{3+o(1)}`, `z=ℓ^{5+o(1)}`; the specified DASH choices here have coprime labels. For `b=2gz` or `4gz` the second clause rules out retaining `b/h′` for `h′|b, h′≤D₀`, by taking `h=(h′,z)`. This addresses near-whole payment even with no obligation to retain m. The omitted divisor in these statements is **multiplicatively** bounded, not a count of primes.
+
+**Credit.** Put `a=H/h`. For S use `(R+1)/4≡0 mod a` and sum the static estimate of §4 over R, costing `≤ℓ^{o(1)}/a`. For X/Y with `k=1,2` use the joint count with modulus 1 and sum over R. The total including S for this a costs `≪L l^{O(1)}τ(a)^{O(1)}/a` (the k=1 and S factors `ℓ^{o(1)}` fit inside L). For `k=3` use n and its class from (10); `(H,n)=1` by that congruence, so (11) gives the bound `L² l^{O(1)}τ(an)^{O(1)}/(an)` after summing R. Here and below fixed powers of τ on R cost only a power of l in harmonic sums.
+
+For fixed B we have the second bound of (12) also with weight `τ(H)^B/H` instead of `τ(m)^B/m`, restricting to `m≥ℓ^{2.3}`. Indeed take a d of (9) in m, so `d=ℓ^{1+o(1)}` and `m=d t` with `t≥ℓ^{1.3−o(1)}`. On dyads `t∼T` the mean of `τ(dt+1)^B` costs a power of l by the identical bounded-block proof of (12), since `T≥d`. Sum harmonically in t and then by (9) over d. Thus summing over h (at most `τ(H)` choices, loss `≤D₀` in the weight), m and where needed n,G gives `o(1/l)` units by (12).
+
+**Debt.** Put `a=z/h`. We have `(z,m)=1` and a prescribed unit class `p≡−λg z² mod m`. For X/Y with `k=1,2`, apply the joint count at **modulus m**, independently of the opening. After summing R the cost is `≪ L l^{O(1)} τ(am)^{O(1)}/(am)`. Summing h and z costs at most `D₀ l^{O(1)}` beyond the m weight, by `τ(a)≤τ(z)`, `1/a≤D₀/z`. Sum over g,λ and m by (12): `E D₀` is absorbed by the tag saving. On S for each m,g,λ,R there are `≤D₀ τ(R+1)` choices of z since `a|(R+1)/4`. Combining the two p conditions modulo m and R costs `≤ℓ^{o(1)} (m,R)/(mR)` per choice, by (2) and the static count. Even `∑_{R≤ℓ^C}(m,R)/R≤ℓ^{o(1)}` suffices.
+
+For `k=3` combine the two prescribed classes of p modulo m and n, skipping inconsistent ones. Put `s=(m,n)`. Use (11) with modulus `mn/s`. Since `(a,m)=1`, after summing R the bound is
+
+    ≪ L² l^{O(1)} τ(amn)^{O(1)} s (z,n)/(a m n).
+
+The `s=ℓ` loss is recovered from compatibility at the shared coordinate: `λg z²≡H²/(4G) mod ℓ` fixes at most two classes of z. Indeed, for any fixed B, over the allowed z,
+
+    Σ_z τ(z)^B (z,n)/z ≪ τ(n)^{O_B(1)} l^{O_B(1)}/s.
+
+To see this expand the gcd over `e|n, e|z` and write `z=e t`. For `s=1` sum harmonically as usual. For `s=ℓ`, `ℓ∤e` and `e≤n/ℓ`, so `t≥ℓ²`. In one class modulo ℓ on each dyad `T≤t<2T`, `T≥ℓ²`, the sum of `τ(t)^B` is `≪ T l^{O_B(1)}/ℓ`. Use the block proof of (12) at cutoff `√T`; each divisor `d≤√T` contributes `O(T/(dℓ))` possibilities by CRT since the class is a unit. Finally `τ(z)≤τ(e)τ(t)`. This proves the bound. The sum over h costs at most `D₀ τ(z)` as before. Apply (12), absorbing `E D₀`; once again the cost is `o(1/l)` units. ∎
+
+**Direct interpretation.** In [FALL §1](../z133/FALL.md) notation a direct debt-one payment has `x=G a b` with credit `Ga`. Its direct level k gives X; its complementary label `n′` gives S in II (`n′+1=4Gaλ`) or Y in I (`pn′+1=4Gaλ`), whenever the relevant label is `≤ℓ^C`. The budget in either reading is divisible by the credit. Thus a direct payment giving even the indicated partial credit against the old H or terminal b (the letters here reset after FALL §1) needs **both** labels above `ℓ^C`. Even every applicable seven-chart period then exceeds `ℓ^{C/2}`: I2, I3, II3 contain k; II2 is `n′`; II1 has `k|a+b`; I1 has `k|1+4Ga²`; I4 has `n′|λ+a`, with the latter three bounds at most the square of the corresponding period. This is only about payments with the indicated credit, not all payments at these primes.
+
+## 7. What can move
+
+The factor ℓ can be retained across many rows in (6); a successful word using **all** the private factors would still have been counted. For example, an X receiving family specified before p with `Σ K^{ω(R)}/R≪ℓ^{−1−ε}` in the polynomial range cannot guarantee payment using `ℓ|N`: take `k=3`. A sparse **p-dependent** selection does not have this consequence unless its whole possible list satisfies the bound. Section 5 instead uses a common constraint on two actual labels to handle even dense adaptive choices. It is not a statement about retaining only ℓ on those dense families.
+
+For arbitrary new shifts one could release more of m or use R above the range. On the named standard bank even splitting every factor cannot give the two divisor classes; that does not ban general signed words there or transfers with a different target. At m without the specified opening the all-large-factor case is unresolved. There is no proof here that one forced sign can be turned into a funded dependence at an arbitrary prescribed prime.
