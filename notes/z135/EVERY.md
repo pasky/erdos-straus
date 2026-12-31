@@ -8,7 +8,7 @@ Label: PROVED relative to [MESHES](MESHES.md) §§1–3 (Theorem A and its proof
 
 Scope: A necessary cost in **ordinary denominators**, not just the period of a representation. The inputs are constructed, not prescribed. No bound on how many other primes work; no pointwise solution supply or new estimate on ES exceptions.
 
-Review: pending.
+Review: Internal hostile cross-lab Opus [A](../../data/z135/xreview/REVIEW_EVERY_OPUS.md) `2ffc88e3a` and [B](../../data/z135/xreview/REVIEW_EVERY_OPUSB.md) `6778879d9`, both ACCEPT-WITH-FIXES on `f82b9d467`, §§1–5 including shifted probes, the balanced lattice estimate and all-slot deductions. A checked 4490 decompositions, Gauss reduction and four small residue-class counts; B checked 159 triples. No numerical asymptotic checks or re-proof of MESHES/SCARCITY internals. MESHES A was unreviewed **as written at the cited draft pin**; it has since passed separate reviews [A](../../data/z135/xreview/REVIEW_MESHES_OPUS.md) and [B](../../data/z135/xreview/REVIEW_MESHES_OPUSB.md) (full A and transfer/probe interfaces respectively, see MESHES §0). Here we modify it by choosing the pins by averaging and adding probes in step 5. Wording and notation fixes not separately re-audited.
 
 Triage: RECORD candidate, cross-review owed.
 
@@ -41,7 +41,7 @@ Indeed the II2 class at `m=4acd−1` is one of the ET atoms of [z78 WILD_ES §6]
 
 by comparison to the corresponding sum over `m+1` and Rankin at `1/log y` (Euler factors and Mertens). Here C and subsequent constants in log powers are absolute or fixed in terms of the construction parameters.
 
-There is a pin issue: either prime f or g may divide m. Choose the two primes independently uniformly among the candidates in their MESHES dyads and classes. For each fixed m, the expected cost of multiplying by `∏_{r∈{f,g}, r|m} r` is `≪L^C`, since there are at most `O(L)` prime divisors and the dyads contain `≫F/log F`, respectively `≫exp(L^{d₁})/L^{d₁}` candidates. The bound MESHES (3) in its §2 before pins is uniform in the lists; in particular this averaging needs **no** common realization of the safe path for different pins. The remaining factors on `1/m` (including II2 multiplicity) are bounded by a fixed power of `τ(m)τ(m+1)`: use `m/φ(m)≤2^{ω(m)}` and at most `τ(m+1)²` choices of a,c,d. Use Cauchy and the elementary harmonic divisor moments for both m and `m+1` in (2). The expected **upper bound** for total new pinned envelope is `≪L^C exp(−(1/2)log F/log y)=o(1)`. Select f,g with this bound up to a constant. This choice works before prescribing signs. The pointwise projection bounds of MESHES §2 then give the same total `o(1)` in expectation over the path, sufficient for step 5 there and the individual probe majorants of §3. In particular a probe identically true on a resulting fibre would have weight at least 1, so that case is not tacitly permitted. In particular **neither f+1 nor g+1 can be y-smooth** with the chosen pins: they would trigger just such an event, II2 at `m=f` with `(a,c,d)=(2,3,(f+1)/24)` or at `m=g` with `(a,c,d)=(2,1,(g+1)/8)` from the pinned ★. Both moduli lie below M.
+There is a pin issue: either prime f or g may divide m. Paying even one pin size without summing could swamp the Rankin gain in (2). Choose the two primes independently uniformly among the candidates in their MESHES dyads and classes. For each fixed m, the expected cost of multiplying by `∏_{r∈{f,g}, r|m} r` is `≪L^C`, since there are at most `O(L)` prime divisors and the dyads contain `≫F/log F`, respectively `≫exp(L^{d₁})/L^{d₁}` candidates. The bound MESHES (3) in its §2 before pins is uniform in the lists; in particular this averaging needs **no** common realization of the safe path for different pins. The remaining factors on `1/m` (including II2 multiplicity) are bounded by a fixed power of `τ(m)τ(m+1)`: use `m/φ(m)≤2^{ω(m)}` and at most `τ(m+1)²` choices of a,c,d. Use Cauchy and the elementary harmonic divisor moments for both m and `m+1` in (2). The expected **upper bound** for total new pinned envelope is `≪L^C exp(−(1/2)log F/log y)=o(1)`. Select f,g with this bound up to a constant. This choice works before prescribing signs. The pointwise projection bounds of MESHES §2 then give the same total `o(1)` in expectation over the path, sufficient for step 5 there and the individual probe majorants of §3. In particular a probe identically true on a resulting fibre would have weight at least 1, so that case is not tacitly permitted. In particular **neither f+1 nor g+1 can be y-smooth** with the chosen pins: they would trigger just such an event, II2 at `m=f` with `(a,c,d)=(2,3,(f+1)/24)` or at `m=g` with `(a,c,d)=(2,1,(g+1)/8)` from the pinned ★. Both moduli lie below M.
 
 For `M<m≤100X` use the same calculation with M in place of F **without** pin multipliers, simply counting integers per class at cost `O(X/m)` each. The loss is at most
 
@@ -66,11 +66,11 @@ In I define `k=4acd−p`. As in MESHES §6,
 
     ek=4da²+1,      bk=pa+c,      p/4<acd≤p/2+1/(2e)<p.               (4)
 
-The small slot acd is not smooth. The period `4ad≤100X` gives a unit I1 hit by (4), so ad and hence abd are not smooth. If bcd is smooth then `c,d≤Z`, since both divide acd. In particular `a≫X^{1−2ξ}` and b is smooth and at least a. By multiplying prime occurrences until crossing Z choose
+The small slot acd is not smooth. The period `4ad≤100X` gives a unit I1 hit by (4), so ad and hence abd are not smooth. If `bcd≤10X`, this slot is already covered by the denominator exclusion. In general if bcd is smooth then `c,d≤Z`, since both divide acd. In particular `a≫X^{1−2ξ}` and b is smooth and at least a. By multiplying prime occurrences until crossing Z choose
 
     q|b,       Z≤q≤Z y≤X^{2ξ},        P⁺(q)≤y.                       (5)
 
-Write `a∼A, k∼K` for dyadic intervals, `A≍X/(cd)`. When `K≤A X^{−.01}` apply MESHES §6 (9)–(10) with this choice of Z and y: `kq|4cd a²−ka+c`, the discriminant `k²−16dc²` is nonzero, `(c,q)=(k,cd)=1`, and the number of classes for a is `≤2^{ω(kq)} √gcd(q,k²−16dc²)`. For fixed c,d,k summing over (5), using `kq≤A`, costs
+Write `a∼A, k∼K` for dyadic intervals, `A≍X/(cd)`. When `K≤A X^{−.01}` apply MESHES §6 (9)–(10) with this choice of Z and y: `kq|4cd a²−ka+c`, the discriminant `k²−16dc²` is nonzero, `(c,q)=(k,cd)=1`, and the number of classes for a is `≤2^{ω(kq)} √gcd(q,k²−16dc²)`. For fixed c,d,k summing over (5), using `kq≤A` since `2ξ<.01`, costs
 
     ≪ (A/k) 2^{ω(k)} exp(−log Z/log y+O(√L+log L)).
 
@@ -96,11 +96,11 @@ The columns of γ have coordinate bounds
     u=(r,t):  |r|≤U₁, |t|≤U₂,       U₁≍√(E/α),   U₂≍√(E/β),
     v=(s,l):  |s|≤V₁, |l|≤V₂,       V₁≍√(dK/α),  V₂≍√(dK/β).
 
-All four bounds are at most `X^.51` for X large, and `U₂ V₁≍A√d`. By (5), `e` is a unit modulo `m=dq` since `(b,e)=1` and (4) holds. The congruence
+All four bounds are at most `X^.51` for X large, and `U₂ V₁≍A√d`. By (5), `q|b` and `e` is a unit modulo `m=dq` since `(b,e)=1` and (4) holds. The congruence
 
     uᵀQv ≡ 2dc uᵀQu   (mod m)                                       (7)
 
-is necessary because `b=ce−a`. Count only classes with `uᵀQu` a unit modulo m. Thus at most `m²` matrix classes are available: given u, columns v with determinant 1 differ by a multiple of u, and (7) specifies that multiple uniquely. No need for primitive Q at primes dividing d.
+is necessary because `b=ce−a`: the target bilinear entry `2ad` is a multiple of d and after dividing the congruence by d we need `q|2b`. The constraint modulo d on candidate bases is retained, not just the one modulo q. Count only classes with `uᵀQu` a unit modulo m. Thus at most `m²` matrix classes are available: given u, columns v with determinant 1 differ by a multiple of u, and (7) specifies that multiple uniquely. No need for primitive Q at primes dividing d.
 
 **Counting one class.** We show the bound `≪ U₂ V₁ L/m³ + X^.90` per class, uniformly for `m≤X^{3ξ}`. For `|r|≤X^.35` count primitive u and use at most `O(1+X^.51/max(|r|,|t|))` choices of v by the determinant, without any congruences. This costs `O(X^.86 L)` by harmonic summation.
 
@@ -124,7 +124,7 @@ per r, using `∑_{1≤i≤H} √gcd(i,n)/i ≪τ(n) log(2H)`. Summed over r thi
 
 ## 5. One large prime cannot suffice
 
-By SCARCITY again, discard p with a p-free denominator `x≤10X` divisible by the square of an integer `≥X^.25`. There are `O(X^.75)` such x by summation, so this costs a power saving. If there is a unique prime r above y among the three reduced slots, it divides all of them, so `r|d` by pairwise coprimality of a,b,c. On the p-free slot x below p (abd in II, acd in I), the part away from r is smooth and hence at most Z, so `r^{ν_r(x)}≫X/Z`. The exponent is one: for any exponent `n≥2`, the square root of the largest square divisor of `r^n` is at least `(r^n)^{1/3}`. Thus `r≫X/Z`.
+By SCARCITY again, discard p with a p-free denominator `x≤10X` divisible by the square of an integer `≥X^.25`. There are `O(X^.75)` such x by summation, so this costs a power saving. If there is a unique prime r above y among the three reduced slots, it divides all of them, so `r|d` by pairwise coprimality of a,b,c. On the p-free slot x below p (abd in II, acd in I), the part away from r is smooth and hence at most Z, so `r^{ν_r(x)}≫X/Z`. The exponent is one: for any exponent `n≥2`, the square root of the largest square divisor of `r^n` is at least `(r^n)^{1/3}`. Thus `r≫X/Z` and `r∤ab` in II, `r∤ac` in I.
 
 In II the small slot abd now has `ab≤Z`, contradicting the II1 period `4ab` (a unit hit since `p∤ab`). In I the slot acd gives `ac≤Z`. If `r|b`, then by (4) and `r|d`, `r|pa+c` and `r|p+k`, so `r|ak−c`. But `k=(pa+c)/b≪Z²`, whence `ak=c` exactly. Then `a=1`, `k=c` by coprimality; `bk=p+c` gives `k|p`, impossible since `3≤k=c≤Z`. Thus b is smooth. By I4 with `4ab` smooth we must have `4ab>100X`, giving `k≪Z²` again.
 
