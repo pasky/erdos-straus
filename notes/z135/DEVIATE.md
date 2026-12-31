@@ -4,7 +4,7 @@
 
 Result: On a miss, the head subsets certified by **different** orders inject simultaneously modulo global sign for positive block reserves; signed overlaps admit a common forbidden-pattern bound. With one- or two-block reserves, a branching component with an escape to a deficient row can force payment **without a size bound on the modulus**. At a prime-power modulus an even X budget saturated by a strongly connected such system always pays; an even Y budget need not.
 
-Label: PROVED elementary (§§1–5; finite example by trial division and displayed residues). Internal, no priority claim.
+Label: PROVED elementary (§§1–5; finite examples by trial division and displayed residues). Internal, no priority claim.
 
 Scope: At a prescribed prime, one actual VEER face at a time. The unconditional exits have **input hypotheses on that face**, not guaranteed by sign or subgroup information. No ES conclusion for arbitrary p.
 
@@ -24,7 +24,7 @@ STATUS delta: none.
 
 For a positive rational w let `B(w)` be numerator times denominator in lowest terms. A hit means `w≡−1 mod R` with `B(w)|Z`. This pays: `4/p−1/x=R/Z` and the other slots are `Z(1+w)/R,Z(1+1/w)/R`, both positive integers ([VEER](../z134/VEER.md) §6). Even a subbudget suffices. No credit, order of denominators, or prior descent is required.
 
-For instance, on **even X with prime-power R**, write each prime occurrence of Z on its own card. If for every card i there are one or two other distinct cards whose product is minus its square modulo R, draw arrows to them. **One strongly connected choice suffices.** The product spent on behalf of i may use cards needed by any number of other heads. This is a joint statement about actual primes in Z, not about congruences having roots. Sections 3–4 prove it, with other exits not requiring strong connectivity or prime-power R. I do not know how at the given p to secure this supply or even one violation of the more flexible §1 bound.
+For instance, on **even X with prime-power R**, write each prime occurrence of Z on its own card. If for every card i there are one or two other distinct cards whose product is minus its square modulo R, draw arrows to them. **One strongly connected choice suffices.** The product spent on behalf of i may use cards needed by any number of other heads. Alternatively a **partial matching** suffices at this X: select heads including p but leaving one 2-card out. If their reserves of arbitrary lengths partition Z, each avoiding its own head and with p and that 2 in different reserves, this pays. These are joint statements about actual primes in Z, not about congruences having roots. Sections 3–4 prove them, with other exits not requiring strong connectivity or prime-power R. I do not know how at the given p to secure this supply or even one violation of the more flexible §1 bound.
 
 |Screen|Check|
 |---|---|
@@ -52,6 +52,12 @@ is funded: the exponent at i flips, and all others stay in `[−1,1]`. Thus **ev
     #{admissible A} ≤ |H| ≤ φ(R)/2.                                   (2)
 
 With one positive row per head these are precisely the subsets inducing no directed cycle in the arrows `i→j` for `s_j=1`. For a directed n-cycle this counts `2^n−1`, not just `2^{n−1}`. Compare [COSTS](COSTS.md) §2, which also allows arbitrary use of whole support budgets in its ordered test. Averaging the size of one ordered family cannot exceed the largest one; here even pairs from **incompatible** peeling orders are separated.
+
+**Small separation.** On X at `p=986643529≡529 (840)`, `R=19`, take just `(59,53,11,101)` with residues `(2,15,11,6)`; their product times 71 is `(p+19)/4`. Trial division through 31411 suffices for primality. Index from zero. The targets
+
+    0→1,     1→0,2,     2→0,3,     3→0
+
+satisfy (1) with `E=1`. The subset products modulo sign cover all nine classes (reduce the 16 products). The best one-order test on these four rows gets three indices, hence just eight words. But (2) gives twelve: exactly the subsets not containing both 0 and 1. Indeed `59·11·101≡−1`. This uses a subbudget; it is not a comparison with optimizing all possible blocks on the full face.
 
 **Signed patterns.** Call a nonzero digit vector `d∈{0,±1}^n` trapped if it satisfies the blocker requirement above. Retain the minimal traps under deletion of nonzero coordinates, identifying a trap with its negative. On the support of each such T forbid **one** of the two opposite bit patterns given by its signs (`+` is 1). The surviving words inject into H on a miss: every trapped difference contains a minimal trap and the two words realize both patterns there. This includes unavailable heads (singleton traps), and permits no extrapolation from sign span to a supplied row.
 
@@ -103,11 +109,21 @@ Indeed T is bipartite by Jacobi since `M_i≡−r_i²`. With n edges on n vertic
 
 The 2-card is positive (`R≡7 mod 8`); U fits. If p is negative, U is negative in Jacobi since `n/2` is even, giving the hit. If p is positive and U is not already a hit, then `U≡1` and p is its only negative exponent. Thus `U p²/M_p` pays: p is used once and no other positive exponent increases. Together with §3 this proves the exit of §0.
 
-**Not full Y.** At `R=151, p=2915534161≡1 (840)` the Y budget consists of exactly `(2,739,5021,14831)` in that order. Trial division through 54000 suffices for all primalities. The residues `(2,135,38,33)` have the next two cyclically as targets (their product is minus the head's square). The divisor residues are exactly
+**Disconnected extension.** The same full X conclusion holds if every weak component either satisfies the reachability condition of §3 or is strongly connected with no deficient row. Indeed, on a miss the former have total product 1, and from each latter component take its negative-class product. Their combined D still has `D²≡Z`, is Jacobi positive and omits the 2-card. If p is in D the sign gives the hit, otherwise the sole-negative-exponent argument still works.
+
+**Partial matching (no degree bound).** Instead, at the same even X with prime-power R, select a set I of prime cards including p and excluding some marked 2-card. For each `i∈I` let `M_i≡−r_i²` be the product of a set of cards not containing i. Assume these sets partition **all** the cards and the p-card and marked card belong to different sets. No other rows are needed.
+
+Write `A=∏_{i∈I} r_i`. The product gives `A²≡(−1)^{|I|} Z`. Since `4Z≡p²`, Jacobi forces `|I|` even. On a miss, the neutral signed product `A²/Z` (plus on I, minus off I) requires every M_i to contain another selected card by the blocker rule. Hence **exactly one** by the partition. Now `2A/p≡±1` is funded, so must be `+1`. Let i be the head whose reserve contains p. Then `i≠p` and the only selected card in its reserve is p. The reserve also avoids the marked 2, so `2A/p` includes i but no blocker for i. The hit is `2A M_i/(p r_i²)`. This argument still works if the reserves leave unused a disjoint square `D²` of cards outside I: use `A²/(Z/D²)` and `2AD/p`, taking the marked card outside both the chosen copy of D and the reserve containing p. In all slot arguments equal-valued primes are counted with their actual multiplicities.
+
+**Two checks on scope.** Full X saturation with **one** arrow entering a closed component need not pay. At `R=71, p=12283441≡121 (840)`, X has prime cards `(p,67,3,7639,2)` with residues `(15,67,3,42,2)`. The first four take as targets the next two cyclically within those four, and 2 uses 67 alone. The divisor residues are exactly
+
+    1,2,3,6,11,13,15,17,19,22,30,33,36,37,39,42,44,45,47,53,55,57,59,62,63,64,66,67.
+
+They avoid their negatives. On Y even strong connectivity can fail to pay. At `R=151, p=2915534161≡1 (840)` the Y budget consists of exactly `(2,739,5021,14831)` in that order. Trial division through 54000 suffices for all primalities in both checks. The residues `(2,135,38,33)` have the next two cyclically as targets (their product is minus the head's square). The divisor residues are exactly
 
     1,2,19,33,38,46,66,76,92,119,135,143,147,
 
-disjoint from their negatives, so not even a signed ratio hits. This tests that one face only.
+disjoint from their negatives, so not even a signed ratio hits. Each check tests one face only.
 
 ## 5. More payment capacity of a closed component
 
@@ -115,7 +131,7 @@ For any R suppose we have the two-target graph of §4 with indegrees two and str
 
     J/Λ → H₀
 
-is an isomorphism. **Both signs** of every nonidentity element of H₀ and of every element of the cosets `r_1^{±1}H₀` are available as signed block products. In particular the latter cosets avoid the identity. This can spend against any separately funded outside product, not just another cycle. The index `[J:Λ]` is any principal cofactor of L: the row sum vanishes, deleting one coordinate identifies J with `ℤ^{n−1}`, and L has rank `n−1` by the maximum principle along arrows.
+is an isomorphism. **Both signs** of every nonidentity element of H₀ and of every element of the cosets `r_1^{±1}H₀` are available as signed block products. In particular the latter cosets avoid the identity. This can spend against any separately funded outside product, not just another cycle. The index `[J:Λ]` is any principal cofactor of L: the sum of the rows vanishes by indegree two, deleting one coordinate identifies J with `ℤ^{n−1}`, and L has rank `n−1` by the maximum principle along arrows.
 
 To prove it, take an integral d of total k equal to zero or one, not in Λ. Solve
 
@@ -126,5 +142,7 @@ in reals. Add a constant to t so its fractional parts x lie in `[0,1−1/n]` by 
     e = d − Lᵀ⌊t⌋ = Lᵀ x + (k/n) 1
 
 is integral with digits `0,±1`, since each coordinate is strictly between `−2` and 2. Its positive support is nonempty and acyclic. Indeed at `e_j=1` the sum of the two predecessor fractions is `2x_j−1+k/n≤x_j`; both are strictly below `x_j`, since equality in the bound requires `k=1, x_j=1−1/n`, possible after this cut only for equally spaced points. Flip a sink of the positive support as in §1 (negative digits cannot block). Thus the class of d has both lifts funded, proving injectivity at k zero and the coset statement at k one, also by inversion. The floor is only used to construct e; the integer rows subtracted are **not** spent in addition to e.
+
+For example at prime-power R one extra head with two targets in this component pays, as do two extra heads with one target each in it. Indeed the class of the extra head, respectively of their product, squares into `r_1²H₀`; since Q has odd order it belongs to `r_1 H₀`. The two lifts of its inverse give the payment. The lone incoming arrow in the X check of §4 can therefore be genuinely short by one.
 
 **Remaining gap.** These tests use residues of the actual factors on one tied modulus. For example, a counterexample must avoid the strongly connected X input on every even X with prime-power R, including by simply having cards with no such reserve. No argument here rules out that alternative. Ordering, minimax or the full generated group alone cannot supply the actual rows, and the closed Y example separates that supply itself from payment.
