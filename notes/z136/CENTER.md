@@ -4,11 +4,11 @@
 
 Result: The full pivot orbit of an ordinary doubled vertex meets **3, 4, 7, 8 or 11** such vertices, or infinitely many in the unweighted X case; §5 classifies them. Payment occurs iff there are 11 vertices, or infinitely many with 8 weighted vertices. No doubled Y reaches even a failed unweighted X. By a cubic height gap (§2), on the supplied orbits of §3, leaving by rational edits costs height at least `x^(1/3−o(1))` as grade grows, even interleaved with arbitrary pivots (§6).
 
-Label: PROVED (elementary, relative to [z112 RAW §14](../z112/RAW.md), [z113 HSUPPLY §§1,7–8,10](../z113/HSUPPLY.md); Dirichlet and quadratic reciprocity for the choice of seed in §3). The Y source is PORCH’s, included at the interface for the height estimates. No priority claim.
+Label: PROVED (elementary, relative to [z112 RAW §14](../z112/RAW.md), [z113 HSUPPLY §§1,7–8,10](../z113/HSUPPLY.md); Dirichlet and quadratic reciprocity for the choice of seed in §3). The Y source is [PORCH](PORCH.md) §1 (`b6cbf635e`); §3 re-derives the recurrence used here, so this is attribution only. No priority claim.
 
 Scope: Edits of the indicated word ratio through doubled vertices at the same prime; arbitrary share pivots between edits in §6. Not arbitrary rational resplittings, edits of unmarked slot ratios, or a bound on the number of unweighted launches. No production of such a launch at every prime and no conclusion about ES outside the stated payment tests.
 
-Review: none.
+Review: Cross-lab [Opus A](../../data/z136/xreview/REVIEW_CENTER_OPUS.md) `8a3efb29c` and [Opus B](../../data/z136/xreview/REVIEW_CENTER_OPUSB.md) `a606b21ed`, both ACCEPT-WITH-FIXES on `1932245fe`. Both hand-checked §§1–6 and the §7 example, independently replayed selected §3 seeds and bounded orbits, and checked §2 pairs. A: 165,564 pairs; §5 census through `x=300` at `p=5,13,17`, 250 at 29, payment check on 279 orbits, §4 to depth 5. B: §5 census through `x=40` at `p=13,17,29`, 30 at 37, depth-7 pivot checks; payment and 19,884 pair checks at 13,17. Neither numerically tested the `n=0` X₀ row or large-x isolation, nor re-audited the inherited RAW/HSUPPLY proofs or priority. Both flagged the §6 weighted ratio estimate; corrected below, post-review edits not re-audited.
 
 Triage: BARRIER-SCOPED.
 
@@ -24,7 +24,7 @@ Fix a prime `p≡1 (4)`. For positive integral x and a positive integral label R
 | Y | p | 1 | `x` |
 | S | 1 | 1 | `px` |
 
-A positive rational word `w=u/v` in lowest terms requires `R|u+v`. An **ordinary doubled vertex** requires `uv` dividing the **square** of the ordinary budget (including `p²` on X and S). At X with `p∤x`, or at Y, or at S with `p∤R`, the one-copy test `uv` dividing the ordinary budget gives ES: split `R/budget` after the first denominator `x,px,px` respectively by the two denominators `budget·(1+w)/R`, `budget·(1+1/w)/R`. Here `R/budget=4/p−1/(first denominator)`. The label may itself preclude a hit by size; no search bound is needed below.
+A positive rational word `w=u/v` in lowest terms requires `R|u+v`. An **ordinary doubled vertex** requires `uv` dividing the **square** of the ordinary budget (including `p²` on X and S). On every face the one-copy test `uv` dividing the ordinary budget gives ES: split `R/budget` after the first denominator `x,px,px` respectively by the two denominators `budget·(1+w)/R`, `budget·(1+1/w)/R`. Here `R/budget=4/p−1/(first denominator)`. The label may itself preclude a hit by size; no search bound is needed below.
 
 At X, **unweighted** means we only use x. The target launch is
 
@@ -36,6 +36,8 @@ At X, **unweighted** means we only use x. The target launch is
     F=(u+v)/R,     a q²+b r²+pF = 4abJF q r.                      (1)
 
 In particular the unweighted issue precedes threshold control: the plentiful weighted sources are not launches of (1). We tried transferring the word itself, its nearby rational multiples, or just the integrality of a single slot under pivots. Two separate obstructions follow.
+
+**Notation.** In §2 `B,U,V,T` are an edit gcd, two least square roots and an edit quotient, not the coefficients or letters and share sum of §§3–6. In §3 `K=p^b+l` and n counts updates; in §5 n counts marked positions and `b,z,d` replace `c,t,l` of HSUPPLY (10) and its exit. Section 6 uses the §3 seeds in the §5 coordinates.
 
 ## 2. A height gap for editing the actual ratio
 
@@ -73,15 +75,15 @@ If neither vanishes, then
 
     √(u₀v₀ g) ≤ UV ≤ |L_u L_v| ≤ (3p² h Z √g)².
 
-Thus `x≤9p⁴ D Z² h² √g`, proving (2). If only one vanishes, say `L_u=0`, then `√v₀ ≤ |L_v| ≤ p² G h`. But `u₀+v₀≤u+v<4 Z √(u₀v₀)` implies `√(u₀v₀)<4 Z v₀`. Hence `x<4p⁴ D Z G² h²≤4p⁴ Z³ h²`. The other case is symmetric.
+Here `m′c` can be `p²` (X to Y). Thus `x≤9p⁴ D Z² h² √g`, proving (2). If only one vanishes, say `L_u=0`, then `√v₀ ≤ |L_v| ≤ p² G h`. But `u₀+v₀≤u+v<4 Z √(u₀v₀)` implies `√(u₀v₀)<4 Z v₀`. Hence `x<4p⁴ D Z G² h²≤4p⁴ Z³ h²`. The other case is symmetric.
 
 If both vanish, `d=e=1` and `m c′ T=m′ c G`. Since `p∤u+v`, both G and T are p-units. The three values of `ν_p(m/c)` are distinct, so the faces agree and `T=G`. This is the original vertex. ∎
 
-**Application to X.** For (1), `p∤u+v` by HSUPPLY §1: `(uv/p)=−1`, whereas `u≡−v (p)` would give sign +. Here `Z=FJ√(ab)` is invariant under the two reflections and `Z<p²`. Indeed at a minimum `x≤2p/3` by RAW, and `R≥3` gives `Z=xF/√(uv)≤x(uv+1)/(3√(uv))≤2x²/3`. Thus at *each* unweighted X vertex every different vertex requires `h≥(x/(9p¹⁰))^(1/3)`, even if the new word may spend p, both labels are composite and there is no upper cutoff. This bound does not separate words in the reduced range.
+**Application to X.** For (1), `p∤u+v` by HSUPPLY §1: `(uv/p)=−1`, whereas `u≡−v (p)` would give sign +. Here `Z=FJ√(ab)` is invariant under the two reflections and `Z<p²`. Indeed at a minimum `x≤2p/3` by RAW, and `R≥3` gives `Z=xF/√(uv)≤x(uv+1)/(3√(uv))≤2x²/3`. Thus at *each* unweighted X vertex every different vertex requires `h≥(x/(9p¹⁰))^(1/3)`, even if the new word may spend p, both labels are composite and there is no upper cutoff. This bound does not separate words in the reduced range. More generally (2) is a generic bound for `p∤u+v`, not a sharpness claim for the exponent `1/3`: high vertices on this same walk are isolated under small edits but reachable for free by pivots. Section 6 uses that **all** ordinary doubled vertices in each supplied orbit are high with controlled Z. A direct rewrite to any known target `w′` costs `ht(w′/w)≤ht(w′) ht(w)<4Zx ht(w′)`, where ht is the larger reduced letter.
 
 ## 3. Application from the supplied side, including small grades
 
-Let `b=2` (PORCH) or `b=1` (HSUPPLY §8). Choose a prime `l≡3 (4)` with `(l/p)=−1`; there are arbitrarily large ones by Dirichlet. For any odd `i≥3` with `l|p^i+1` set
+Let `b=2` ([PORCH](PORCH.md) §1, `b6cbf635e`) or `b=1` (HSUPPLY §8). Choose a prime `l≡3 (4)` with `(l/p)=−1`; there are arbitrarily large ones by Dirichlet. For any odd `i≥3` with `l|p^i+1` set
 
     C=(p^i+1)/l,      K=p^b+l=4J.
 
@@ -171,7 +173,7 @@ For the first equality use `UV|x²` and reciprocity as in §1 of HSUPPLY. For th
 
     a q², b r², p F z²,          T=4abJF q r z.
 
-The centers form one walk by the two reflections `q↦4b J F z r−q`, `r↦4a J F z q−r`. Every point off this walk is reached by the third pivot, giving `p a q²,p b r²,F d²` with `d=4abJ q r−p z`, then possibly a reduced continuation as in §4; the first exit has valuations `1,1,0` and the next step `0,1,2` up to order. The chart checks above locate all candidates:
+The centers form one walk by the two reflections `q↦4b J F z r−q`, `r↦4a J F z q−r`. Every point off this walk is reached by the third pivot, giving `p a q²,p b r²,F d²` with `d=4abJ q r−p z=(a q²+b r²)/(F z)>0`, then possibly a reduced continuation as in §4; the first exit has valuations `1,1,0` and the next step `0,1,2` up to order. The chart checks above locate all candidates:
 
 * A center is X₀ iff `z=1`, in which case every center is X₀ by (1). The walk is infinite: once one increases one root to more than twice the other, alternating the two reflections increases strictly forever. This can start by reflecting the smaller.
 * A mark `q=1` gives one S at the center (`x=b F J r z`, residual ratio `b r²/(p F z²)`) and one X₁ at its first exit (`x=b F J r d`, residual ratio `F d²/(p b r²)`). These substitutions satisfy both doubled budgets and the congruences directly, with sum quotient a. Likewise for `r=1`. Conversely every S or X₁ needs exactly such a mark by the root-1 condition in its valuation-zero or valuation-one position, respectively.
@@ -197,9 +199,17 @@ Between edits of §2 through ordinary doubled vertices, allow any pivots, with n
 
     h ≥ (x/max(9p⁴ Z³, 144p Z⁵))^(1/3).                            (5)
 
-At `b=2` in §3 both roots exceed one, proving the claim by (4) and `Z≤p^(i+2)`.
+At `b=2` in §3 both roots exceed one. The denominator in (5) is at most `144p^(5i+11)` by `Z≤p^(i+2)`, whereas (4) gives `log_p x≥2(i−2)⌈(i−1)/4⌉`, proving the claim.
 
-**Weighted X,S.** In §3 at `b=1` use `(A,B,s,t)` after the final update. The S center has `a=A,b=1,F=B,q=s,r=1,z=t` in §5. Its exit has `d=4A J s−p t`, equal to the s *before* that update, hence greater than one. The center is the strict minimum since `t>s>1`: changing s gives `4B J t−s>2t`, changing 1 gives `4AB J t s−1>2s`. All later changes increase the product. Therefore no Y appears, and `n=1`. The four ordinary vertices are S and X₁ here and at the center with `s′=4B J t−s`. Their Z values are all `J√(AB)` (the marked coefficient 1 gives quotient 1), and the smallest x is `ABJ s d`, the X₁ of §3 before the final update (`t>d`). Use (2),(4) there, or at the other three with this same lower bound for x. The two starting x values differ by the factor `t/d≤K²`, since each of the last two updates increases a root by at most K times the preceding maximum. Hence either has the claimed exponent. ∎
+**Weighted X,S.** In §3 at `b=1` use `(A,B,s,t)` after the final update. The S center has `a=A,b=1,F=B,q=s,r=1,z=t` in §5. Its exit has `d=4A J s−p t`, equal to the s *before* that update, hence greater than one. The center is the strict minimum since `t>s>1`: changing s gives `4B J t−s>2t`, changing 1 gives `4AB J t s−1>2s`. All later changes increase the product. Therefore no Y appears, and `n=1`. The four ordinary vertices are S and X₁ here and at the center with `s′=4B J t−s`. Their Z values are all `J√(AB)` (the marked coefficient 1 gives quotient 1), and the smallest x is `ABJ s d`, the X₁ of §3 before the final update (`t>d`). Write `x_min=ABJsd` and `x_S=ABJst`. Update `i−1` is even and uses coefficient `B=1` before the swap, so `s<Kd/p`. The final update uses `B=C` before its swap, giving `t=(CKs−d)/p`. Thus
+
+    x_S/x_min = t/d < CK²/p² < p^(3i),
+
+since `C<p^i` and `K≤p+p^i+1<p^(i+1)`. By (2) at any departure vertex and the §3 bound on Z,
+
+    h³ ≥ x_min/(9p^(3i+10)) > x_S/(9p^(6i+10)).
+
+By (4), `x_S>x_min≥p^((i−1)²)`, so the loss in either exponent of x tends to zero uniformly in p and l. ∎
 
 ## 7. Scope and screens
 
