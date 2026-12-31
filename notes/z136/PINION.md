@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: At infinitely many soluble hard primes, two integral slots of one half-integral `4/p` triple have individually funded minus overlaps missing only a 2 in the ratio, but **no different low-price triple can retain even one slot or one ratio, even up to factors of power height** (§3). The natural minus overlap costs exactly one extra 2 on a paid triple not scalable to `16/p`; some mixed gcds admit a free replacement, but the sole `8/3361` triple fails to give an exact minus overlap on doubling.
+Result: For some absolute `δ>0`, at infinitely many soluble primes `p≡1 (840)` surviving §5’s deletion, the two integral slots of one half-integral `4/p` triple give individually funded minus overlaps of price two. On the six faces of their two labels there are **no other words** up to inversion of price `≤p^{2δ}`, even testing `R|e(a+b)` for any `1≤e≤p^{2δ}`. No other unordered positive rational `4/p` triple with every entry of reduced denominator `≤p^δ` retains even one slot or pair ratio up to a factor of rational height `≤p^δ` (§3). The natural minus overlap costs exactly one extra 2 on a paid X or Y triple not scalable to `16/p`; some mixed gcds admit a free replacement, but the sole `8/3361` triple fails to give an exact minus overlap on doubling.
 
-Label: PROVED elementary §§1–2 (finite check at 3361 by the inline integer algorithm); §§3–7 additionally relative to PNT, Linnik, Gallagher (G0),(G1) as in [H4 §5 Lemma 7b](../../H4_NOT_POLYLOG.md), Siegel's real-zero bound and the divisor bound. Ineffective. No priority claim.
+Label: PROVED elementary §§1–2 (the doubled `8/p` plus-repeat assertion relative to [ALLOY §2](../z135/ALLOY.md)’s presentation table); 3361 CERTIFIED by the inline integer algorithm and two same-code Opus replays. §§3–7 PROVED additionally relative to PNT, Linnik, Siegel's real-zero bound, the divisor bound and Gallagher (G0),(G1) as stated in the internal [H4 §5 Lemma 7b](../../H4_NOT_POLYLOG.md), using the internal [CROSSPAY §3](../z128/CROSSPAY.md) single-class argument (application below, inputs not reproved). Ineffective. No priority claim.
 
-Scope: Prescribed-prime tests, not prescribed-prime supply. The isolation theorem selects soluble hard primes, **not** all donors there or arbitrary new labels. No ES proof or disproof.
+Scope: Prescribed-prime tests, not prescribed-prime supply. The isolation theorem concerns the displayed donor at selected primes. The slot/ratio exclusion does not bound the new labels, but does not exclude other donors or states retaining neither a slot nor a ratio up to the stated height. No ES proof or disproof.
 
-Review: none.
+Review: Two independent hostile cross-lab Opus reviews of `4db91b85e`, both ACCEPT-WITH-FIXES: [A](../../data/z136/xreview/REVIEW_PINION_OPUS.md) `cc971d049`, [B](../../data/z136/xreview/REVIEW_PINION_OPUSB.md) `ad637c629`. Both checked §§1–7 arithmetic by hand, including §5 deletion and §§6–7 rigidity, ran the 3361 script and checked 73369, and tested §3 identities on separate toy instances (A: L=103, B: L=7; not isolation). A also independently recomputed the three doubled slots; B checked (8)’s exponents. Neither audited (8)’s analytic input/application beyond plausibility or bookkeeping, ALLOY’s presentation table or the historical comparisons; no numerical asymptotic test. A did not check F1’s moving-row signs or priority. Fixes below not separately reviewed.
 
 Triage: BARRIER-SCOPED / METHOD-CX.
 
@@ -22,7 +22,7 @@ STATUS delta: none.
 |Y|`(pR+1)/4`|`pZ`|
 |S|`p(R+1)/4`|`Z`|
 
-Here `4/p−1/x=R/Z`, `(R,Z)=1`. For a positive reduced rational `w=a/b` put `B(w)=ab`, and **price** `π_Z(w)=B(w)/gcd(B(w),Z)`. We want a word `w≡−1 mod R` of price one. The two remaining denominators are then
+Here `4/p−1/x=R/Z`, `(R,Z)=1`. For a positive reduced rational `w=a/b` put `B(w)=ab`, and **price** `π_Z(w)=B(w)/gcd(B(w),Z)`. A **word** is such a positive reduced rational with `w≡−1 mod R` (equivalently `R|a+b`); in the e-variant use modulus `R/gcd(R,e)` instead. A payment is a word of price one. The two remaining denominators are then
 
     Z(1+w)/R,    Z(1+1/w)/R.                                     (1)
 
@@ -30,14 +30,14 @@ In fact if the first is integral, `w=(R·first−Z)/Z` is a word, and the reduce
 
 |Screen|Check|
 |---|---|
-|F1 odd squares|At a coprime odd square all prime letters of the moving parts of X,Y have positive Jacobi sign at R by reciprocity; keep the square intact. The same holds for `(R+1)/4` on S. In the strict half-integral examples even the extra 2 has positive sign (`R≡7 mod 8`). No statement about scaled triples.|
+|F1 odd squares|Replacing p by an odd square coprime to R, the prime factors of `(p+R)/4` and `(pR+1)/4` have positive Jacobi sign at R by reciprocity; the extra p in the X and S budgets is used only as a whole square, not factored. The same holds for `(R+1)/4` on S. In the strict half-integral examples even the extra 2 has positive sign (`R≡7 mod 8`). No statement about scaled triples.|
 |F2 numerator eight|The numerator cost is explicit in §1. A solution of `8/p` is not assumed, in particular not at 131 or 241.|
 |F3 composites|Primality gives the single p letter. No assertion for 4545.|
 |F4 restricted|The 3361 test concerns only the doubled triple; no universal ★, López or fixed-field claim at 409,2521,3361.|
 
 ## 1. Exact overlap price at this prime
 
-Take any word w, not necessarily paid. A minus overlap has positive rational `r,s,M`, all units at R, with
+Take a positive rational word `w≡−1 (R)`, not necessarily paid; this global sign is a hypothesis, not a consequence of equal squares. A minus overlap has positive rational `r,s,M`, all units at R, with
 
     w=r/s,      r²≡s²≡−M (R),       B(M)B(r), B(M)B(s) | Z.         (2)
 
@@ -47,7 +47,7 @@ Call it exact if also `B(w)|Z`. Compare [HELIX §1](../z135/HELIX.md) (integral 
 
     |u|+|n| ≤ 2z,    and if n=0 and u odd,   |u|+3 ≤ 2z.           (3)
 
-For a paid w this says just `B(w)B(y)|Z²` and y has a nonzero digit at every singleton `|u|=z=1`. For price two the stronger clause of (3) matters: e.g. `z=2, |u|=3` requires `|n|=1`, not zero.
+In particular `z=0` forces `u=n=0`. For a paid w this says just `B(w)B(y)|Z²` and y has a nonzero digit at every singleton `|u|=z=1`. For price two the stronger clause of (3) matters: e.g. `z=2, |u|=3` requires `|n|=1`, not zero.
 
 Indeed use `y=rs/M`. Given w,y choose `j=ν_q(M)`; the root digits must be `(n+j±u)/2`. Minimize the maximum of the two individual costs in valuation:
 
@@ -66,9 +66,9 @@ For a payment take `C=Z/B(w)`. Using `y=H` the **least** budget enlargement for 
 
 At every odd q, `|ν_q(H)|=z`, including p on X, so there is no loss there. At two the neutral digit is `z+d` and `z−|u|=ν₂(C)`. Also `ν₂(C)` is exactly the common dyadic valuation of the triple (the valuation of its gcd): `x` has valuation `ν₂(Cab)`, while (1) gives `Ca(a+b)/R,Cb(a+b)/R`, and R is odd. Thus the natural zero-loss requirement on `m/p` corresponds to this triple scaling to `m²/p`; at four **one** extra 2 in the root budget covers every other payment, including common valuation one, not zero extra even there. This does not enlarge the word budget.
 
-At four no exact minus overlap exists on S. The primes of `T=(R+1)/4` have Jacobi sign + at R by reciprocity (also 2 if present). Thus M needs p, either root must omit it, and `B(w)|T`; then `a+b≤T+1<R`. This argument also excludes (2) on S when the word overruns only at 2 by one copy, since `2T+1<R` for `R>3` and at 3 the root digits at 2 vanish.
+At four no exact minus overlap exists on S. The primes of `T=(R+1)/4` have Jacobi sign + at R by reciprocity (also 2 if present). Thus M needs p, either root must omit it, and `B(w)|T`; then `a+b≤T+1<R`. This argument also excludes (2) on S when the word overruns only at 2 by one copy, since `2T+1<R` for `R>3`. At `R=3` we have `T=1` and `Z=p`, so neither funded root uses 2 and neither can their ratio.
 
-**Change of direction.** For a plus overlap put `w=rs/M`, `y=r/s≡1`. Now (3) holds with u and n interchanged (in the displayed minimization the root sum and difference exchange roles). In particular, at a paid w a nontrivial **repeat** `r=s=q` at a chosen prime, allowing inversion of w, costs `1+|2−|u||` there and is possible iff `z+|u|≥3`. This is individual funding, not [ALLOY §2](../z135/ALLOY.md)'s disjoint threshold four. Every `8/p` triple doubled to `4/p` gets such a plus repeat at 2 in some presentation. Indeed in ALLOY (3) write A for the gcd and U,V,t for the pairwise coprime legs with `U+V=Lt`, L odd. Exactly one of U,V,t is even, and ALLOY §2's presentation table attains `z+|u|=ν₂(A)+2ν₂(UVt)≥3` (possibly using S). A repeat found in reverse must still pay: a single `r=2` with `B(2)B(M)|Z`, `M≡−4`, gives `4/M` of price at most two, and price two occurs precisely when `ν₂(M)=1−z` at two. The two labels constructed in §3 are isolated even from any different word of this last shape.
+**Change of direction.** For a plus overlap put `w=rs/M`, `y=r/s≡1`. Now (3) holds with u and n interchanged (in the displayed minimization the root sum and difference exchange roles). In particular, at a paid w a nontrivial **repeat** `r=s=q` at a chosen prime, allowing inversion of w, costs `1+|2−|u||` there and is possible iff `z+|u|≥3`. This is individual funding, not [ALLOY §2](../z135/ALLOY.md)'s disjoint threshold four. Relative to ALLOY §2’s presentation table, every `8/p` triple doubled to `4/p` gets such a plus repeat at 2 in some presentation. Indeed in ALLOY (3) write A for the gcd and U,V,t for the pairwise coprime legs with `U+V=Lt`, L odd. Exactly one of U,V,t is even, and ALLOY §2's presentation table attains `z+|u|=ν₂(A)+2ν₂(UVt)≥3` (possibly using S). A repeat found in reverse must still pay: a single `r=2` with `B(2)B(M)|Z`, `M≡−4`, gives `4/M` of price at most two, and price two occurs precisely when `ν₂(M)=1−z` at two. The two labels constructed in §3 are isolated even from any different word of this last shape.
 
 ## 2. Changing the neutral word
 
@@ -108,6 +108,7 @@ for x in range(p//8+1, 3*p//8+1):
         D = [a*q**i for a in D for i in range(2*z+1) if a*q**i <= Z]
     for b in D:
         if (Z+b)%R == 0 and Z+b >= x*R:
+            assert (Z+Z*Z//b)%R == 0
             S.append((x,(Z+b)//R,(Z+Z*Z//b)//R))
 assert S == [(442,8489,970071986)]
 for R,Z,W in [(175,2971124,114274), (687,577252,34*653), (64551,57063058,2194733)]:
@@ -181,7 +182,7 @@ Take t in one progression of step
 
     Q=2·9·L·n ∏_{5≤q≤ℓ prime} q,
 
-specifying odd parity, `t≡1/D mod n`, `p≡1 mod L`, `p≡1 mod q` at `5≤q<ℓ`, `p≡−1 mod ℓ`. Take `t≡3` or 6 modulo 9 to have `3∥pn+1`: indeed `p≡1 (3)`, and the two choices give different residues of `pn+1` modulo 9. These conditions are compatible by (5); t is `−2U mod L`, U modulo `5≤q<ℓ`, `U/3 mod ℓ`. On this progression `p≡9 mod 32` and p occupies a reduced class of modulus `Δ=2AU Q`: at each prime dividing A we have `p≡−n` a unit. Any prime p here above ℓ has least nonresidue ℓ by reciprocity and an unrelated ★ from `ℓ|p+1` (take `1,(p+1)/ℓ,(ℓ+1)/4` as the ★ parameters).
+specifying odd parity, `t≡1/D mod n`, `p≡1 mod L`, `p≡1 mod q` at `5≤q<ℓ`, `p≡−1 mod ℓ`. Choose `t≡3` or 6 modulo 9, whichever gives `3∥pn+1`: indeed `p≡1 (3)`, and the two choices give different residues of `pn+1` modulo 9. These conditions are compatible by (5); t is `−2U mod L`, U modulo `5≤q<ℓ`, `U/3 mod ℓ`. On this progression `p≡9 mod 32` and p occupies a reduced class of modulus `Δ=2AU Q`: at each prime dividing A we have `p≡−n` a unit. Any prime p here above ℓ has least nonresidue ℓ by reciprocity and an unrelated ★ from `ℓ|p+1` (take `1,(p+1)/ℓ,(ℓ+1)/4` as the ★ parameters).
 
 The following four tails are **linear functions of the progression index**, positive for large p. Each is coprime to its own step:
 
@@ -202,17 +203,19 @@ primes, now with `ℓ≍log p`. This is the single-class argument of [CROSSPAY �
 
 ## 5. All low-price competitors
 
+**Notation for §§5–7.** In §5, a,b,c,d are the primes of A, `b′` a 3-exponent, e a dyadic exponent and `e₀` a multiplier; T denotes the tail until the static calculation, where it resets to `(R+1)/4`. In §§6–7 a,b denote ratio legs; J resets from §6’s integer quotient to the §7 table coefficient and then (13), and e in §7 is a multiplier.
+
 Consider first the four moving rows. Throughout this section allow reduction of the congruence modulus to `R′=R/gcd(R,e₀)` with **any** `1≤e₀≤H₀`, as in §3. So `R′≥R/H₀`, `R′=L` at L. A ratio of price `≤H₀` has the form
 
     W = W₀ F₀ ∏_{j=−1}^1 T_j^j,      T=∏ T_j,      B(F₀)≤H₀.         (9)
 
-Indeed split off the excess prime powers as `F₀` and assign digits `−1,0,1` separately to every occurrence in Z. Here `W₀` uses just the non-tail part of Z, in either direction at each occurrence. Its residue is fixed along the progression, including any p-letter. In the first two rows there are `O(log L)` choices for it since A has four primes, and in the other two `O(1)`. Terms are units modulo the reduced label whenever the test holds (take the splitting without cancellations), so no p-dependent factorization has been replaced by a generation assumption.
+Indeed split off the excess prime powers as `F₀` and assign digits `−1,0,1` separately to every occurrence in Z. Here `W₀` uses just the non-tail part of Z, in either direction at each occurrence. Primes of A may divide t or V: keep the occurrence from A in `W₀` and assign the tail occurrences separately. Neither §3’s prices nor this count needs coprimality between A and those tails. Its residue is fixed along the progression, including any p-letter. In the first two rows there are `O(log L)` choices for it since A has four primes, and in the other two `O(1)`. Terms are units modulo the reduced label whenever the test holds (take the splitting without cancellations), so no p-dependent factorization has been replaced by a generation assumption.
 
 **Tail deletion** (compare [HELIX §3](../z135/HELIX.md)). Let h be the digit of a largest group `T_h`. Remove from the p progression every instance of `W≡−1 (R′)` in (9) with another group `T_j≥L^.01`. For fixed rows, digits, `W₀,F₀` and fixed two non-largest groups, the count is
 
     ≪ P/(Δ ∏_{j≠h} T_j).
 
-Indeed their product is at most `T^(2/3)≪P/Δ` by the choice of C, and is a unit at the step of T, so divisibility gives one class of the progression index. To sum the reciprocal costs first substitute `T^h ∏_{j≠h} T_j^(j−h)` in (9); T's residue is fixed. With the third group fixed the designated other group is in `≤2^ω(R)` classes modulo `R′`, by the unit first- or second-power equation at odd prime powers. Its reciprocal cost per class through `O(P L^B)` is `O(L^−.01+log P/R′)` by spacing. The third group costs `O(log P)`. Since `2^ω(R)=L^o(1)` and there are at most `H₀³` choices of `(F₀,e₀)`, the total deletion over all rows is `≪(P/Δ)L^{−.01+.0003+o(1)}`, negligible in (8).
+Indeed their product `v=∏_{j≠h} T_j` divides T even for noncoprime groups and is a unit at its step, so divisibility gives one class of the progression index modulo v. The resulting `O(P/(Δv)+1)` absorbs the `+1` since `v≤T^(2/3)≪P/Δ` by the choice of C. To sum the reciprocal costs first substitute `T^h ∏_{j≠h} T_j^(j−h)` in (9); T's residue is fixed. With the third group fixed, the designated other group `T_j` lies in one class modulo `R′` for `j−h=±1`; for `j−h=±2` its square is prescribed, giving at most two unit classes per odd prime power and hence `≤2^ω(R)` classes by CRT. Summing `1/T_j` from `L^.01` through `O(P L^B)` costs `O(L^−.01+log P/R′)` per class by spacing. Summing the reciprocal of the third group costs `O(log P)`. Since `2^ω(R)=L^o(1)` and there are at most `H₀³` choices of `(F₀,e₀)`, the total deletion over all rows is `≪(P/Δ)L^{−.01+.0003+o(1)}`, negligible in (8).
 
 On any remaining input write `W=W₀ T^h F` as an actual rational with `B(F)≤H₀ L^.04≤L^.05`. All that follows tests actual prices, not just these enlarged bounds.
 
@@ -297,9 +300,9 @@ Write `j=e(pa+b)/R`. Multiplying by `2kb` gives the small positive integer
 
     J=2k j b−e g p = e(2k b²+g β p²)/R ≪ L^{10B}.                  (13)
 
-Since `bk|gα A V t` and `bk|egp+J`, substitution from (5) gives
+Since `bk|gα A V t`, multiply by `4AU²e²g²` and use `4A²U²Vt=(p+n)(pL+1)` from (5). Substituting `egp≡−J (bk)` from (13) gives
 
-    bk | gα A (J−egn)(LJ−eg).
+    bk | gα (J−egn)(LJ−eg).
 
 The second parenthesis is nonzero since `L>eg`. Unless `J=egn`, we get `bk≪L^{30B}`. But then substitute the formula for R into (13) and clear `nL−1`. The coefficient of `p²` is
 
