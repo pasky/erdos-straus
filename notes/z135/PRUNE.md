@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At `p+V=mD`, `V=4g t²`, `g=1,2`, the drift `k=nD+c` can pay with **at most `m|V−c|` of D anywhere in its denominator lcm** when `c≠V` (§1); for actual retention of D, allowing `log m≤L(t)` has the sharp series test `∑ L(t)/t²` in prime probability (§§4–5).
+Result: At `p+V=mD`, `V=4g t²`, `g=1,2`, the drift `k=nD+c` can pay with **at most `m|V−c|` of D anywhere in its denominator lcm** when `c≠V` (§1). For actual retention of D with `log m≤L(t)`, the test `Σ=∑ L(t)/t²` is sharp only in this sense: finite Σ gives a positive lower proportion of primes `p≡1 (840)` with no retention (not necessarily most); infinite Σ gives retention at almost every such prime by finite truncation from CRT measure (§§4–5).
 
-Result: Even **without** lcm retention, a positive proportion of hard primes jointly defeat all `0<|c|≤V^α`, `α<1/4` (Type I alone `<1/3`), and the convergent side of the series test. For normalized `m≤V^(.5+β)` or `m≥V^(1−β)` with `α+β<.5` the exclusion is unconditional up to this line; in particular this reaches **every `α<1/2` on FUSE subproducts** (§2.4). CONDITIONAL on truncated Vojta it reaches every `α<1/2` for unrestricted m within the cutoff. At the square-root scale negative drift already works on a density-one set, even with a sign-capable m at `|c|≤3√V` (§§2–3).
+Result: Even **without** lcm retention, a positive lower proportion of primes `p≡1 (840)` jointly defeat all `0<|c|≤V^α`, `α<1/4` (Type I alone `<1/3`), and the convergent side of the series test. For normalized `m≤V^(.5+β)` or `m≥V^(1−β)` with `α+β<.5` the exclusion is unconditional up to this line; in particular this reaches **every `α<1/2` on subproducts of ANCHOR §1's tag primes and FUSE neighbours at `X=(log p)^1000`** (§2.4). CONDITIONAL as below it reaches every `α<1/2` for unrestricted m within the cutoff. At the square-root scale negative drift already works on a density-one set, even with a sign-capable m at `|c|≤3√V` (§§2–3).
 
-Label: PROVED relative to [OPPOSITE](../z134/OPPOSITE.md) §1, [COMPANION](../z134/COMPANION.md) §§1–7 (especially (9) with its exceptional set and §7’s large-k count), CRT, quadratic reciprocity, fixed-AP PNT and Mertens, Brun–Titchmarsh, Shiu’s multiplicative mean bound in progressions (Thm 1), divisor bounds and quadratic ideal factorization and units. Only the stated drift upgrade is CONDITIONAL on rational-point truncated Vojta and Hu’s deduction as in [HU](../z108/HU.md) §4 S, unrefereed. Ineffective, internal only; no priority claim.
+Label: PROVED relative to [OPPOSITE](../z134/OPPOSITE.md) §1, [COMPANION](../z134/COMPANION.md) §§1–7 (especially (9) with its exceptional set and §7’s large-k count), CRT, quadratic reciprocity, fixed-AP PNT and Mertens, Brun–Titchmarsh, Shiu’s multiplicative mean bound in progressions (Thm 1), divisor bounds and quadratic ideal factorization and units. Only the unrestricted-m upgrade to `α<1/2` is CONDITIONAL on rational-point truncated Vojta (Hu Thm 2.1 = OAI26 Thm A at `K=ℚ, r=1`) and Hu’s unrefereed deduction of Thm 2.2, via the campaign’s own signed all-numerators [HU §4 Extension S](../z108/HU.md#4-the-theorem-we-can-state-and-es-relevance). S is not Hu’s statement. External Lean checks do not replace an audit of the statement match or of the deduction. Ineffective, internal only; no priority claim.
 
-Scope: §1 fixes the prime; §§2–6 test **universality of these methods**, using dyadic primes `P<p≤2P`, `p≡1 (840)`. Drift uses `V≤P^.001, m≤P^.19`; retention uses `V,m≤P^δ` with `0<δ<.001` from COMPANION. The series test assumes L eventually nondecreasing. §6 contrasts arbitrary even V. No supply at every prescribed p, no ES conclusion. No exclusion for `c=0`, arbitrarily large parameters, or payments unrelated to the two tests.
+Scope: §1 fixes the prime; §§2–6 test **universality of these methods**, using dyadic primes `P<p≤2P`, `p≡1 (840)`. Drift uses `V≤P^.001, m≤P^.19`; retention uses `V,m≤P^δ` with `0<δ<.001` from COMPANION. The series test assumes L eventually nondecreasing. §6 contrasts arbitrary even V; the companion branch requires `4|V`, leaving only local tests at `V≡2 mod 4` outside COMPANION’s exceptional set. No supply at every prescribed p, no ES conclusion. No exclusion for `c=0`, arbitrarily large parameters, or payments unrelated to the two tests.
 
-Review: none.
+Review: Internal hostile cross-lab [Opus](../../data/z135/xreview/REVIEW_PRUNE_OPUS.md) `6b9c8ae75` on `39fd9aa6b`, ACCEPT-WITH-FIXES. Hand-checked §§1–6, including OPPOSITE’s debt-one interface, the two signed reductions, ANCHOR sizes, COMPANION interface, CRT tails and second moment; §7 F1 only. Replayed 5 §3, 53 §5 and 22 §6 constructions, 29,851 I and 9,454 II small-row kills and §4.1’s small companion controls, including the `V≡2 mod 4` gap fixed below. Not an independent audit of general-debt OPPOSITE, COMPANION internals including its large-k count, HU S/Vojta, analytic input theorems, constants, onset, F2–4 or priority. Post-review fixes not independently re-audited.
 
 Triage: BARRIER-SCOPED (affine drift and lcm retention of sparse shifts).
 
@@ -70,7 +70,7 @@ Multiplying by the costs and summing n gives `≪H^o(1) S^{3/2}/√H` including 
 
     b/(nV) = 1/(As) + 1/(AV) − 1/(nsV).                             (4)
 
-Indeed A,s are recovered from the last two denominators. No cancellation: `A=nV` is impossible and `A=ns` forces `n=1`, `V=b s²`, impossible for `b≡3 mod 4` and `V=4g t²`. Thus HU §4 S bounds the list by `(nV)^o(1)` under its hypotheses, giving total dyadic cost `≪H^o(1) S/√H`.
+Indeed A,s are recovered from the last two denominators. No cancellation: `A=nV` is impossible and `A=ns` forces `n=1`, `V=b s²`, impossible for `b≡3 mod 4` and `V=4g t²`. Thus, CONDITIONAL as in §0, the campaign’s HU §4 Extension S at the fixed, not necessarily reduced denominator `nV` counts all numerators b together and bounds the list by `(nV)^o(1)`, giving total dyadic cost `≪H^o(1) S/√H`.
 
 ### 2.3 Type II: a small m can mean near cancellation
 
@@ -92,7 +92,7 @@ The right side cannot vanish: `C=1,s=−1` would imply `V=(2d−1)²` by (5). Fo
 
     4F/V = 1/[d(d+es)] + 1/(deV) − 1/[eV(d+es)].                   (7)
 
-The three pair products determine the positive `d,e,d+es` and hence s. Cancellation needs `es=0` or `d=eV`; the latter in (5) implies `1=4F e² V` since `V+s>0`. Thus HU §4 S allows just `H^o(1)` choices per V. For `M≥H/(16S)` the cost is now `≪H^o(1) S/√H`. For smaller M combine with (6) to get `≪H^o(1) min(√H/M,M S/H)≤H^o(1)√S/H^(1/4)`. Both are summable for `α<1/2`. This finishes §2.
+The three pair products determine the positive `d,e,d+es` and hence s. Cancellation needs `es=0` or `d=eV`; the latter in (5) implies `1=4F e² V` since `V+s>0`. Thus, CONDITIONAL as in §0, the campaign’s HU §4 Extension S at fixed, not necessarily reduced denominator V counts all numerators `4F` together and allows just `H^o(1)` choices per V. For `M≥H/(16S)` the cost is now `≪H^o(1) S/√H`. For smaller M combine with (6) to get `≪H^o(1) min(√H/M,M S/H)≤H^o(1)√S/H^(1/4)`. Both are summable for `α<1/2`. This finishes §2.
 
 ### 2.4 Unconditional square-root boundary for subproducts
 
@@ -102,9 +102,9 @@ For fixed `α,β≥0` with `α+β<1/2`, the same joint exclusion holds **uncondi
 
 In the first range I is impossible at large V since `m≫nH/S`; in II we have `M≪H^(.5+β)=o(H/S)`, so the Pell bound in §2.3 gives `≪H^{α+β−.5+o(1)}`. In the second range, II costs at most this by the trivial `H^{1/2+o(1)} S` count. In I use the same trivial count per n, `m^{−1+o(1)}≤H^{−1+β+o(1)}` and sum `n^{−1+o(1)}` for `n≤H`, keeping the previous tail for `n>H`. This proves summability without (4) or (7). For **any** lower cutoff `V≥V₀(P)→∞`, the resulting exclusion holds at almost every prime in §0, by the unconditioned tails alone.
 
-This applies to the actual scales of [ANCHOR](../z134/ANCHOR.md) §1, without importing its analytic hypotheses. Indeed take its `X=(log p)^1000`, `X<b<2X`, `t=b/(4g)`, tag product `P_tag=X^o(1)` and prime neighbours `32X/P_tag<q≤64X/P_tag`. For m **any subproduct of tags and neighbours** within §1's cutoff, normalization leaves such a subproduct. Since `V≍X²`, with at most one neighbour left its size is `≤V^(.5+o(1))`; with at least two, `≥V^(1−o(1))`. Thus (B) applies for every fixed `α<1/2`, taking a small positive β. This is a prime-population exclusion, not an incidence estimate conditional on a rare large bank. Extra factors in the middle size range would change the argument.
+Apply this to subproducts of [ANCHOR](../z134/ANCHOR.md) §1’s tag primes and [FUSE](../z133/FUSE.md) neighbours at ANCHOR's scales `X=(log p)^1000`, `X<b<2X`, `t=b/(4g)`. Only the sizes enter: `P_tag=X^o(1)` by the definition of J and the tag interval, and `32X/P_tag<q≤64X/P_tag` for prime neighbours. We use no GRH, ERH or tag hypothesis from either note. For m **any subproduct of tags and neighbours** within §1's cutoff, normalization leaves such a subproduct. Since `V≍X²`, with at most one neighbour left its size is `≤V^(.5+o(1))`; with at least two, `≥V^(1−o(1))`. Thus (B) applies for every fixed `α<1/2`, taking a small positive β. This is a prime-population exclusion, not an incidence estimate conditional on a rare large bank. Extra factors in the middle size range would change the argument.
 
-**At the prescribed p** there is also an absolute count: at most `X^{2α+o(1)}` distinct edges `(b,q)` can pay this way with **q the only neighbour in the normalized m**, even allowing any subproduct of the tags. Indeed I is impossible, `C≪M²/H=X^o(1)` in II, `|s|≪X^{2α}` and (6) leaves only `X^o(1)` pairs `(m,t)` per C,s. Each such pair determines b for fixed g and identifies q (the unique prime factor larger than the entire tag product). This does not count all edges incident to a b with one such payment, nor rule out even a single success.
+**At the prescribed p** there is also an absolute count: at most `X^{2α+o(1)}` distinct edges `(b,q)` can pay this way with **q the only neighbour in the normalized m**, even allowing any subproduct of the tags. Indeed I is impossible, `C≪M²/H=O(1)` in II since `m≤64X`, `H≍X²`, `|s|≪X^{2α}` and (6) leaves only `X^o(1)` pairs `(m,t)` per C,s. Each such pair determines b for fixed g and identifies q (the unique prime factor larger than the entire tag product). This does not count all edges incident to a b with one such payment, nor rule out even a single success.
 
 ## 3. The critical negative drift is different
 
@@ -133,12 +133,12 @@ the entire `D=(p+V)/m` divides its denominator lcm. Equivalently, one can throw 
 
 Neither is a statement about retaining a divisor of a previously specified D when the **total** loss from the full shift may exceed the bounds. Monotonicity is only used for the series comparison and dyadic sums. We first prove the exclusion.
 
-### 4.1 The companion exception cannot fill the gaps
+### 4.1 The companion exception (`4|V` only) cannot fill the gaps
 
 By COMPANION §6 (9), off `O(P^.51)` primes we need only test
 
 * a divisor `d|p+V`, `d≤min(P^δ, exp L(t))`, in one of `−1,−p mod 4V`; or
-* `V<k<p`, `k≡3 mod 4`, `k|p²−V²`, `4V(k−V)|(p+k)²`.
+* `4|V`, `V<k<p`, `k≡3 mod 4`, `k|p²−V²`, `4V(k−V)|(p+k)²`.
 
 In the first row d replaces m since the original test uses a divisor of m. In the second we **drop** `k|m(p−V)`, so the exclusion of this bypass will in fact be uniform in the pruning budget. The large-k proof of COMPANION §7 uses only the remaining conditions (`k|p²+V(k−V)`), giving `≪P^(.96+o(1))` primes for `k>P^.19`.
 
@@ -217,7 +217,7 @@ Drop `V=4g t²`, retaining the respective power cutoffs of §§1,4. The followin
 
     q|p+m,      hq≡−p mod m.
 
-This gives `m|p+V` and `4V|p+m`, the second local payment in §4.1. In CRT measure fix p modulo `16·3·5·7`; then q runs in a fixed unit class modulo m and the independent divisibility events have divergent probability sum. Pass to actual primes as in §3. In the converse direction both local tests require `d≡7 mod 8`, and for `4|V, p≡1 mod 16` both require `d≡15 mod 16`. The companion exclusion of §4.1 already covered **all** even V, and persists with `p≡1 mod 16` imposed as well (only a constant extra factor). This proves sharpness.
+This gives `m|p+V` and `4V|p+m`, the second local payment in §4.1. In CRT measure fix p modulo `16·3·5·7`; then q runs in a fixed unit class modulo m and the independent divisibility events have divergent probability sum. Pass to actual primes as in §3. In the converse direction both local tests require `d≡7 mod 8`, and for `4|V, p≡1 mod 16` both require `d≡15 mod 16`. For `V≡2 mod 4` there is **no companion branch** in COMPANION §6 (9), so only the local tests remain off its exceptional set. The §4.1 sign argument itself would fail without `4|V` (it needs `V(k−V)/4` integral). For all `4|V`, the CRT sum and sign argument of §4.1 apply verbatim, including with `p≡1 mod 16` imposed as well (only a constant extra factor). This proves sharpness.
 
 **Unit negative drift.** Even with `4|V`, `s=1` works for almost every prime with a sign-capable **prime** m not `−1 mod 4V`. Let n be the exact dyadic part of `p−1`, multiplied by 3 if necessary to have `(p−1)/n≡1 mod 4`; here `3|p−1`. Thus `8|n`, `5∤n`. Ask for an arbitrarily large prime m with
 
@@ -231,4 +231,4 @@ The class is reduced, and for each fixed possible n, after fixing p mod `lcm(840
 * F2: the literal 4 in `k=4x−p`, (1), and the class `−1 mod 4V` supply no numerator-eight result at 131 or 241.
 * F3–4: primality in the inverse, orientations and CRT sampling; no claim at composite zeros, or of any restricted family at 409, 2521 or 3361.
 
-The exclusions concern strategies at **ordinary soluble primes** too, since §3 succeeds off a density-zero set. Neither the critical drift construction nor the divergent-side second moment gives the required class at a prescribed prime. At that p one still needs (1), a local divisor or a companion, or a way of paying outside these tests. The two small budgets in §§2 and 4 can fail together; even perfect control of signs on a supplied sublist would not force one of the tested payments there.
+The exclusions concern strategies at **ordinary soluble primes** too, since §3 succeeds off a density-zero set. Neither the critical drift construction nor the divergent-side second moment gives the required class at a prescribed prime. At that p one still needs (1), a local divisor, a companion with `4|V`, or a way of paying outside these tests. The two small budgets in §§2 and 4 can fail together; even perfect control of signs on a supplied sublist would not force one of the tested payments there.
