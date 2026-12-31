@@ -6,13 +6,18 @@ Result: At every prime `p≡1 (4)` one can force an actually funded rational roo
 
 Further result (§3): At every prime `p≡1 (8)` the reserve can be fixed at `2ℓ` for **any** prime `ℓ≡3 (4)` negative at p, with infinitely many fields and with no point even in `ℤ[1/p]³` anywhere in the share-pivot orbit. [LADDER](../z135/LADDER.md) §6 already fixes the reserve from one seed in one field; here it is prescribed together with field variation and the orbit exclusion.
 
-Further result (§§4–6): For globally equal or opposite, individually funded, distinct roots on Y, `R≪min(p³/B(M),p^(17/6))` unless `rs=M` in ℚ. The dual case `rs=M` can be forced at every hard p, with arbitrarily many copies of its reserve, but need not pay.
+Further result (§§4–6): At every prime `p≡1 (4)`, distinct, individually funded roots on Y **sharing M** with `r≡±s mod R` globally and `rs≠M` in ℚ satisfy `R≤4p²/τ+4p³/(τμν)≤4p²(p+1)/B(M)` (§4 notation) and `R≪p^(17/6)` (absolute effective constant, not computed). Above `4p²+4p³` only dual pairs `rs=M` remain. At every prime `p≡1 (8)` §5 forces dual pairs at arbitrarily large labels, but **no payment** there: `R>p²+1` (§2). Their quotient is just the single-root doubled word `r²/M`; extra reserve copies do not reduce its overrun `ut`.
 
 Label: PROVED rel. Dirichlet for the seeds, Siegel for the field assertions (§3: Dirichlet, Chebotarev and Siegel). The large-label exclusions and §§4,6 are elementary; the pivot-orbit tests use [HSUPPLY](../z113/HSUPPLY.md) §7.
 
 Scope: A doubled word, **not** a payment, with unbounded composite-allowed labels; no height bound for a useful label and no proof or disproof of ordinary ES. No priority claim.
 
-Review: Cross-lab [Opus](../../data/z136/xreview/REVIEW_PORCH_OPUS.md), `c9fa3c286` on `48ff1204b` §§0–2, ACCEPT-WITH-FIXES. Hand checks including the HSUPPLY interface and Siegel genus check, independent recurrence replays at 17 (including `q=3`), 2521 and both eight-controls, exhaustive same-label checks at two 17 launches and 8/p checks at 131,241. Not an audit of HSUPPLY or LADDER in full, or a priority search. [Opus B](../../data/z136/xreview/REVIEW_PORCH_OPUSB.md) `612663949` on `3996d8e4f`, ACCEPT-WITH-FIXES, covers the §§0–2 edits and §3 by hand, including the marker induction. Independent replays at 41 and 89 with smaller b satisfying the necessary coprimalities, including sampled pivot words; no numerical field-distinctness check or re-audit of earlier inputs. These later wording fixes and §§4–6 not in either audit.
+Review: Four internal hostile cross-lab reviews, all ACCEPT-WITH-FIXES. No priority search, full re-audit of predecessor notes or separate audit of the final wording, variable renaming and hand examples. In §§4,6 the reports' `u,w,T,K,D` are now `μ,ν,τ,κ,δ`; in §6 `A,B,Y` are `𝒜,β,η`.
+
+* [Opus A](../../data/z136/xreview/REVIEW_PORCH_OPUS.md) `c9fa3c286` on `48ff1204b`: §§0–2 by hand, including the HSUPPLY interface and Siegel genus check. Independent recurrence replays at 17 (including `q=3`), 2521 and both eight-controls, exhaustive same-label checks at two 17 launches and 8/p checks at 131,241.
+* [Opus B](../../data/z136/xreview/REVIEW_PORCH_OPUSB.md) `612663949` on `3996d8e4f`: §§0–2 edits and §3 by hand, including the marker induction. Four replays at 41 and 89 with smaller b satisfying the necessary coprimalities, including sampled pivot words; no numerical field-distinctness check.
+* [Opus C](../../data/z136/xreview/REVIEW_PORCH_OPUSC.md) `ce9ea340f` on `30034b5b3`: §§4–5 and their §0 claims by hand, including the §3 imports. Exhaustive §4 replay at 5,13 (`R<3000`), 17 (`R<2500`); §5 seeds and four tracking steps at 41,17 with `m=1` (not the full recurrence, no `m≥2` example); full dual-pair checks on 19 smaller instances at 41 with `C|J`.
+* [Opus D](../../data/z136/xreview/REVIEW_PORCH_OPUSD.md) `689fb4d18` on `b6cbf635e`: §6 in full and all edits since `30034b5b3` by hand, not §4's height proof or §5. Exhaustive replay of (2)–(3), §4's inequality and integrality of E through `R=20000,30000` at 5,13 respectively, and through `4p²+4p³` at 17,29,37; not a numerical test of the asymptotic regime.
 
 Triage: BARRIER-SCOPED for §§4–6 (individual root budgets); pointwise supply for a method, not cap-zero or a listed record.
 
@@ -80,7 +85,7 @@ At the seed the primitive share numerators are `1,p²C,p^i` with sum `4CJ`. The 
 
 Call a triple p-local here if all three denominator variables lie in `ℤ[1/p]`. This section excludes such a triple in the *entire* orbit of each supplied root, not just at one particular start. The construction also separates the choice of reserve from the growing auxiliary exponent i.
 
-**Theorem.** Fix a prime `p≡1 (8)` and a positive `a≡3 (4)` dividing `p^{i₀}+1` for some odd positive `i₀`. For instance take **any** prime `a=ℓ≡3 (4)` with `(ℓ/p)=−1` and `i₀=(ℓ−1)/2`. With `C=2a` fixed there are infinitely many different fields of (1) with a funded Y root of reserve `M=C` and norm quotient one, satisfying both exclusions of §2 (no payment at the given label and no disjoint second root at this M). None of the corresponding share-pivot orbits meets the p-local triples. Here J varies. The theorem does not preclude *different* orbits from p-local triples at the same p or M.
+**Theorem.** Fix a prime `p≡1 (8)` and a positive `a≡3 (4)` dividing `p^{i₀}+1` for some odd positive `i₀`. For instance take **any** prime `a=ℓ≡3 (4)` with `(ℓ/p)=−1` and `i₀=(ℓ−1)/2`. With `C=2a` fixed there are infinitely many different fields of (1) with a funded Y root of reserve `M=C` and norm quotient one, satisfying both exclusions of §2 (no payment at the given label and no disjoint second root alongside the displayed root at this M). None of the corresponding share-pivot orbits meets the p-local triples. Here J varies. The theorem does not preclude *different* orbits from p-local triples at the same p or M.
 
 **Flexible seed.** Seek an odd `i≥3` and an odd integer `T>1` such that
 
@@ -131,50 +136,54 @@ The right side is a fixed separable polynomial of degree `2d≥6` (its two trans
 
 ## 4. Two roots on the actual budget: a height dichotomy
 
-Here **allow overlap**: require only `B(M)B(r)|N` and `B(M)B(s)|N`, not the product test of §0. Require `r²≡s²≡−M mod R` and **one global sign** `r≡±s mod R`. The plus and minus word costs need not separately fit N, unlike an involution test that assumes both fit. Assume `r≠s`. The symmetry `s=M/r` automatically gives a globally opposite representative when it fits; we call this pair *dual*. This is an equality over the rationals. A dual pair need not pay, as shown below.
+Here **allow overlap**: require only `B(M)B(r)|N` and `B(M)B(s)|N`, not the product test of §0. Require `r²≡s²≡−M mod R` and **one global sign** `r≡±s mod R`. The two ratios `r/s,rs/M` each square to one modulo R; we do **not** assume their individual costs divide N. Assume `r≠s`. The symmetry `s=M/r` automatically gives a globally opposite representative when it fits; we call this pair *dual*. This is an equality over the rationals.
+
+**Comparison.** [RANKS](../z135/RANKS.md) §1 gives `R≤p` on Y for four distinct roots on a product budget. Its §5, second bullet, gives rigidity up to `r↔M/r` even with mixed signs on the p-free **X** budget at almost all primes for labels between a sufficiently high log power and p. Here the ceiling is pointwise on **Y**, for every prime `p≡1 (4)`, with arbitrary overlap but a global sign. The large-R mixed-sign case of RANKS §4 “Uncovered” is not settled by this argument.
 
 **Theorem.** For any nondual pair, set
 
-    T = N²/[B(r/s) B(rs/M)].
+    τ = N²/[B(r/s) B(rs/M)].
 
-Then `T/B(M)` is a positive integer square and `R≤4p²/T+4p³/(Tuw)`, with positive integers u,w defined below. In particular every distinct such pair with `R>4p²+4p³` is dual, **for every reserve**, not just in (1). No assumption that the pair came from the construction is needed. This statement does not concern mixed local signs.
+Then `τ/B(M)` is a positive integer square and `R≤4p²/τ+4p³/(τμν)≤4p²(p+1)/B(M)`, with positive integers μ,ν defined below. In particular every distinct such pair with `R>4p²+4p³` is dual, **for every reserve**, not just in (1). No assumption that the pair came from the construction is needed.
 
-**Proof.** At any prime, write i,j,m for the signed valuations of r,s,M, and n for the valuation of N. Then
+**Proof.** At any prime, write i,j,e for the signed valuations of r,s,M, and n for the valuation of N. Then
 
-    |i−j|+|i+j−m| ≤ 2 max(|i|,|j|)+|m| ≤ 2n−|m|,
+    |i−j|+|i+j−e| ≤ 2 max(|i|,|j|)+|e| ≤ 2n−|e|,
 
-and the left side equals `|m|` modulo two. This proves the claim on T. Exactly one of the two ratios `r/s,rs/M` is minus one modulo R, the other plus one. Neither is one over the rationals. Invert separately when needed to write them in lowest terms with larger numerators as
+and the left side equals `|e|` modulo two. This proves the claim on τ. Since `4N−pR=1`, the funded letters are units at R. As R is odd and greater than one, exactly one of the two ratios `r/s,rs/M` is minus one modulo R, the other plus one. Neither is one over the rationals. Invert separately when needed to write them in lowest terms with larger numerators as
 
-    (uR−V)/V   and   (wR+Z)/Z,
+    (μR−V)/V   and   (νR+Z)/Z,
 
-respectively in minus and plus order. This defines u,w; put `a=uw`, `L=16T VZ`. Then
+respectively in minus and plus order. This defines μ,ν; put `a=μν`, `L=16τ VZ`. Then
 
-    (pR+1)² = L (uR−V)(wR+Z),         L a ≤ 3p²,                      (2)
+    (pR+1)² = L (μR−V)(νR+Z),         L a ≤ 3p²,                      (2)
 
-using `uR−V>uR/2`, `p≥5`, `R≥3`. Set
+using `μR−V>μR/2`, `p≥5`, `R≥3`. Set
 
-    F=(1+L VZ)/R,          D=L a−p².
+    F=(1+L VZ)/R,          δ=L a−p².
 
 By reduction modulo R in (2), F is a positive integer. Expanding (2) and then multiplying by F gives the integer gap
 
-    D R = 2p+F+L(wV−uZ),
-    K=(2pF+F²−D)/L = D VZ−F(wV−uZ) ∈ ℤ.                              (3)
+    δ R = 2p+F+L(νV−μZ),
+    κ=(2pF+F²−δ)/L = δ VZ−F(νV−μZ) ∈ ℤ.                              (3)
 
-Already `F≥1` gives `R≪p⁴`, but K rules out the top range. Suppose `R>4p²/T+4p³/(Ta)`. Then
+Already `F≥1` gives `R≪p⁴`, but κ rules out the top range. Suppose `R>4p²/τ+4p³/(τa)`. Then
 
     VZ/R ≤ 3 min(1,p/a)/(64p),      a VZ/R ≤ 3/64,
     F ≤ 2 L VZ/R ≤ 18p/64.
 
-In the first inequality use `VZ≤3p²/(16Ta)` and both summands of the assumed bound. Hence `|D|≤3p/R+L a VZ/R<2p` since `L a≤3p²` and `R≥3`. But
+In the first inequality use `VZ≤3p²/(16τa)` and both summands of the assumed bound; for F use `L≤3p²/a`. Since `|νV−μZ|≤μνVZ=aVZ`, we get `|δ|≤3p/R+L a VZ/R<2p` by `L a≤3p²` and `R≥3`. But
 
-    |K| ≤ 3p F/L + 3p/(L R) + a VZ/R
+    |κ| ≤ 3p F/L + 3p/(L R) + a VZ/R
         ≤ 9p VZ/R + a VZ/R < 1,
 
-using `LVZ≥1`. This gives `D=2pF+F²≥2p`, impossible. ∎
+using `LVZ≥1`. This gives `δ=2pF+F²≥2p`, impossible. ∎
+
+**Small nondual control (by hand).** At `p=17, R=247, N=1050`, take `M=3, r=175, s=10/7`. The costs including M are 525 and 210. We have `r²+3=124R`, `7(r+s)=5R`, `rs/M=250/3≠1`, but `r/s=245/2` overruns N by a factor 7. There is no other payment at this R either. In §2's notation `V≥124` forces `U≤8`, hence `V≥239` and `U≤4`. Since `4∤1050` only 1,2,3 remain. The possible `V=kR−U≤1050/U` are respectively `246,493,740,987`; `245,492`; and `244`. None divides `1050/U`.
 
 ## 5. Forcing the dual pair, even with arbitrarily many copies of its reserve
 
-Fix `p≡1 (8)` prime and **any** integer `m≥1` (now m counts copies; the numerator stays four). There are integers `C>1` and arbitrarily large Y labels with (1), oriented `A=1,B=C`, satisfying
+An isolated dual example already occurs at `p=5, R=1987=23²+2·27²`: `N=2484=4·23·27`, so `M=2` funds `23/27` and `54/23` individually. The point here is uniform supply, not the formal symmetry. Fix `p≡1 (8)` prime and **any** integer `m≥1` (now m counts copies; the numerator stays four). For some integer `C>1`, allowed to depend on p and m, there are arbitrarily large Y labels with (1), oriented `A=1,B=C`, satisfying
 
     C^m | J,        (ut,CJ)=1,        u,t>1.
 
@@ -182,7 +191,9 @@ The share orbit can still avoid every p-local point. Thus for **each** divisor d
 
     M_d=C/d²,         r_d=u/(dt),          s_d=(C/d)t/u.
 
-These are two distinct genuinely fractional representatives (neither an integer nor its reciprocal), individually funded and globally opposite, but `r_d s_d=M_d`. Indeed `r_d²/M_d=u²/(Ct²)≡−1`, and the two root costs are `dut,(C/d)ut`, with `B(M_d)|C` and `C²ut|N`. Equality of the two roots contradicts their opposite residues. The payment word `r_d/s_d` still overruns N by exactly `ut`, and there is no payment at these labels by §2. The substantive content is the simultaneous cost condition, **not** an independent second square root modulo R. Theorem 4 shows that at these large labels one cannot break that symmetry by changing the reserve or the pair.
+These are two distinct genuinely fractional representatives (neither an integer nor its reciprocal), individually funded and globally opposite, but `r_d s_d=M_d`. Indeed `r_d²/M_d=u²/(Ct²)≡−1`, and the two root costs are `dut,(C/d)ut`, with `B(M_d)|C` and `C²ut|N`. Equality of the two roots contradicts their opposite residues. At `d=1` funding the second root requires exactly `C|J` in addition to the first root's funding.
+
+All d give **one and the same word** `r_d/s_d=r_d²/M_d=u²/(Ct²)`. It has cost `Cu²t²` against `N=CJut`; at each prime l the excess exponent is `max(0,v_l(ut)−v_l(J))=v_l(ut)` since `(ut,J)=1`. Thus the overrun is exactly `ut`, untouched by the extra copies of C. There is no payment at these labels by §2. The substantive content is simultaneous individual funding, **not** an independent second square root modulo R. Above `4p²+4p³`, §4 rules out breaking that symmetry by changing the reserve or the globally signed pair.
 
 **Proof.** Use the flexible seed of §3 with `C=2ℓ^e`, `T=b^f`. We now arrange high divisibility of J by C and use a dyadic marker instead of Chebotarev. Choose a prime ℓ with `(ℓ/p)=−1` and
 
@@ -201,69 +212,75 @@ For the dyadic part take `i≡1 mod 2^{m+3}`. Dividing the desired congruence by
 
     (−p^v)^n ≡ 1+C p² T² mod ℓ^{e(m+1)}.
 
-This prescribes a class for n modulo a power of ℓ: `−p^v` generates the subgroup congruent to 1 modulo `ℓ^{e₀}` by lifting the exponent (the order modulo `ℓ^k`, `k>e₀`, is `ℓ^{k−e₀}`). For odd n this is the desired congruence. Finally impose `w|n` and `v_b(n)=f−f₀`, giving the exact b-valuation in (4) by lifting the exponent since `b∤v w`. These prescriptions on n are compatible by CRT (`ℓ∤w`, b and ℓ odd and distinct, v and w odd). In particular there are arbitrarily large i.
+This prescribes a class for n modulo a power of ℓ: `−p^v` generates the subgroup congruent to 1 modulo `ℓ^{e₀}` by lifting the exponent (the order modulo `ℓ^k`, `k>e₀`, is `ℓ^{k−e₀}`). The target is 1 modulo `ℓ^e`, with `e≥e₀`, so lies in this subgroup. For odd n this is the desired congruence. Finally impose `w|n` and `v_b(n)=f−f₀`. Since `b>ℓ` gives `b∤v` and `b∤w`, lifting the exponent gives `v_b(p^i+1)=f₀+v_b(i/w)=f`. These prescriptions on n are compatible by CRT (`ℓ∤w`, b and ℓ odd and distinct, v and w odd). In particular there are arbitrarily large i.
 
-Thus `q=(p^i+1)/(CT)` is an integer coprime to T, and `4CTJ=p^i+1+C p²T²` gives `C^m|J`. Section 3 now gives (1); `C|J` implies `(ut,C)=1` too. Since J is even, the tracked root T initially `3 mod 8` can only change by signed powers of p **modulo eight** in the §3 pivot induction. Thus it stays `3` or `5 mod 8` and never one. This proves the p-local exclusion. ∎
+Thus `q=(p^i+1)/(CT)` is an integer coprime to T (not assumed prime), and `4CTJ=p^i+1+C p²T²` gives `C^m|J` by `(C,T)=1` and (4). The flexible seed in §3 now gives (1); `C|J` implies `(ut,C)=1` too. Since `m≥1`, `C^m|J` makes J even and `T≡3 mod 2^{m+2}` gives `T≡3 mod 8`. The tracked root T can therefore only change by signed powers of p **modulo eight** in the §3 pivot induction. Thus it stays `3` or `5 mod 8` and never one. This proves the p-local exclusion. ∎
 
 ## 6. A second integer gap for nondual pairs
 
-**Theorem.** Under §4's hypotheses, `R≪p^(17/6)`. The scope still requires one global sign but allows the two roots to share arbitrarily much of the budget. This is not a bound for one root, or for the dual pairs of §5.
+**Theorem.** Under §4's hypotheses, nondual pairs (`rs≠M`) sharing the same reserve M satisfy `R≪p^(17/6)`, with an absolute effective constant not computed here. The bound requires one global sign but allows the two roots to share arbitrarily much of the budget. It is not a bound for one root or for the dual pairs of §5. Actual Y payments already have `R≤p²+1` by §2; this theorem concerns the overlap relaxation.
 
-**Proof.** Keep §4's notation, in particular `a=uw`, `L=16T VZ` and (2)–(3). Suppose on a sequence `R/p^(17/6)→∞`. By §4 we have `p→∞`, and with `Y=p³/R` we have
+**Proof.** Keep §4's notation, in particular `a=μν`, `L=16τ VZ` and (2)–(3). Suppose on a sequence `R/p^(17/6)→∞`. By §4 we have `p→∞`. Put `η=p³/R`. Then
 
-    Y=o(p^(1/6)),              T a ≪ Y.
+    1 ≪ η = o(p^(1/6)),              τ a ≪ η.
 
-Indeed `T≤4Y/p+4Y/a` and `T≥1`. Since `uR−V>uR/2` and `wR+Z≥wR`, (2) implies `VZ≪p²/(Ta)`, so `Z=o(R)` and (2) also gives the reverse order. Thus
+Indeed `R≤4p²+4p³` gives the lower bound. Since `1≤τ≤4η/p+4η/a` and `η/p→0`, first `a≪η` and then `τa≤4ηa/p+4η≪η`. From (2), `VZ≪p²/(τa)`, so `Z=o(R)`. Now `μR−V∈(μR/2,μR]` and `νR+Z=νR(1+o(1))`, so (2) gives `La≍p²`. Thus
 
-    L ≍ p²/a,       VZ ≍ p²/(Ta),        F ≍ pY/(T a²).               (5)
+    L ≍ p²/a,       VZ ≍ p²/(τa),        F ≍ pη/(τ a²).               (5)
 
-**The leading gap is short.** Both large factors `uR−V,wR+Z` divide `(pR+1)²` and hence, respectively, `(pV+u)²,(pZ−w)²`. Neither square is zero since `w≤a≪Y<p`. Likewise `u≪Y`, so
+**The leading gap is short.** Both large factors `μR−V,νR+Z` divide `(pR+1)²`. Multiplying by μ² or ν² and reducing modulo the respective factors gives divisibility of `(pV+μ)²,(pZ−ν)²`, respectively. Neither square is zero since `ν≤a≪η<p`. Likewise `μ≪η`, so
 
-    V ≫ √(p u/Y),        Z ≫ √(p w/Y).
+    V ≫ √(p μ/η),        Z ≫ √(p ν/η).
 
-Consequently (3) gives
+Consequently (3) and `LVZ/R<F` give
 
-    |D| ≤ (2p+F)/R + F(w/Z+u/V) ≪ √p Y^(3/2)/(T a^(3/2)) = o(p).   (6)
+    |δ| ≤ (2p+F)/R + F(ν/Z+μ/V) ≪ √p η^(3/2)/(τ a^(3/2)) = o(p).   (6)
 
-D is odd, so it cannot be zero. In particular **`La=p²+D` is not a square** for all sufficiently late terms of the sequence.
+δ is odd, so it cannot be zero. In particular **`La=p²+δ` is not a square** for all sufficiently late terms of the sequence, since then `0<|δ|<2p−1`.
 
-**An extra divisor.** By (3), `D VZ≡K` and `16T VZ K≡−D mod F`, whence
+**An extra divisor.** By (3), `δ VZ≡κ` and `16τ VZ κ≡−δ mod F`, so `16τκ²≡δ·16τ VZ κ≡−δ² mod F`. Hence
 
-    E=(D²+16T K²)/F ∈ ℕ.
+    E=(δ²+16τ κ²)/F ∈ ℕ.
 
-Write `ρ=Y³/(p a²)`. For future errors, (3), (5) and (6) imply
+Write `ρ=η³/(p a²)`. For future errors, (3), (5) and (6) imply
 
-    K/F ≪ (p+F)/L ≪ Y/p,
-    T K²/F ≪ Y/p + Y³/(p T² a⁴) ≪ ρ = o(1).
+    |κ|/F ≪ (p+F)/L ≪ η/p,
+    τ κ²/F ≪ η/p + η³/(p τ² a⁴) ≪ ρ = o(1).
 
-For the second bound use `K≪Y/(Ta)·(1+Y/(Ta²))` and `a≪Y`. Thus `D²≥F/2` and `F E/D²=1+O(ρ)`.
+For the second bound use `|κ|≪η/(τa)·(1+η/(τa²))` and `a≪η`. Since `E≥1`, we have `δ²≥F(1−o(1))≥F/2` and `F E/δ²=1+O(ρ)`.
 
-Put `σ=sign D, D₀=|D|`. If `D<0` exchange `u,w` and `V,Z` simultaneously **from here on**. The equation for K now reads `D₀ VZ−F(wV−uZ)=σK`. Define the integer
+Put `σ=sign δ, δ₀=|δ|`. If `δ<0` exchange `μ,ν` and `V,Z` simultaneously **from here on**, preserving a, VZ and both lower bounds. The equation for κ now reads `δ₀ VZ−F(νV−μZ)=σκ`. Define the integer
 
-    A=w F−D₀ Z=(u F Z−σK)/V >0,
+    𝒜=ν F−δ₀ Z=(μ F Z−σκ)/V >0,
 
-where positivity holds eventually by `K/F=o(1)`. Since `Z<wF/D₀`,
+where positivity holds eventually by `|κ|/F=o(1)`. Since `Z<νF/δ₀`,
 
-    A/(w F) ≪ u Z/(w V) ≪ a F²/(D² VZ) ≪ a F/(VZ) ≪ Y/p.
+    𝒜/(ν F) ≪ μ Z/(ν V) ≪ a F²/(δ² VZ) ≪ a F/(VZ) ≪ η/p.
 
-The rational with small denominator `y=A E/(16T w)` now approximates `B=a F²/L`. More precisely, by substituting the two expressions for A,
+The rational with small denominator `y=𝒜 E/(16τ ν)` now approximates `β=a F²/L`. More precisely, substituting the two expressions for 𝒜 gives
 
-    y/B = (1−A/(w F))² · (F E/D²) · (1−σK/(u F Z)) = 1+O(ρ).       (7)
+    y/β = (1−𝒜/(ν F))² · (F E/δ²) · (1−σκ/(μ F Z)) = 1+O(ρ).       (7)
 
-**Integer gap.** Use `g(x)=(a K−x)²−4a² x`. Directly from (3),
+**Integer gap.** Use `g(x)=(a κ−x)²−4a² x`. Directly from (3),
 
-    a K−B = a(2pF−D)/L ≪ Y/T,
-    g(B) = a²(D²−4pFD−4F²D)/L².
+    a κ−β = a(2pF−δ)/L ≪ η/τ,
+    g(β) = a²(δ²−4pFδ−4F²δ)/L².
 
-Thus by `|D|≤p`, (5), `w≤a`, and `Ta≪Y`,
+Thus by `|δ|≤p`, (5), `ν≤a`, and `τa≪η`,
 
-    (16T w)² |g(B)| ≪ T² a⁶ F(p+F)/p³
-                     ≪ (T a⁴ Y + a² Y²)/p ≪ Y⁵/p.
+    (16τ ν)² |g(β)| ≪ τ² a⁶ F(p+F)/p³
+                     ≪ (τ a⁴ η + a² η²)/p ≪ η⁵/p.
 
-Moreover `B≪Y²/(T² a²)` and `B ρ=o(1)`. By (7),
+Moreover `β≪η²/(τ² a²)` and `β ρ=o(1)`. By (7) and the exact difference identity,
 
-    (16T w)² |g(y)−g(B)| ≪ Y² ρ (Y+a²) ≪ Y⁶/p.
+    g(y)−g(β) = (y−β)(y+β−2aκ−4a²),
+    (16τ ν)² |g(y)−g(β)| ≪ τ² a² β ρ (β ρ + η/τ + a²)
+                         ≪ η² ρ (η+a²) ≪ η⁶/p.
 
-So the integer `(16T w)²g(y)` tends to zero and vanishes. But `g(y)=0` gives `(y−a K−2a²)²=4a³(a+K)`, making `a(a+K)` a rational square. Since `L(a+K)=(p+F)²` by (3), the positive integer `La` must be a square, contradicting (6). ∎
+This last term requires `η⁶=o(p)` in the worst case and sets the exponent `17/6`. The integer
 
-**Gap at p.** Thus merely seeking a second individually affordable, globally opposite representative (without requiring payment of the reduced ratio) splits into a symmetry which one can force at every hard p, and a bounded-height problem even with arbitrary overlap. The new seeds are in the symmetry regime; they do not supply a nondual pair, nor a cancellation of even one prime of their overrun in the quotient. A payment at a different slot, a shorter seed or a mixed orientation is not excluded. Nothing here gives a universal second copy.
+    (16τ ν)²g(y) = (16τν aκ−𝒜 E)²−64a²τν·𝒜 E
+
+therefore tends to zero and vanishes. But `g(y)=0` gives `(y−aκ−2a²)²=4a³(a+κ)`, making `a(a+κ)` a rational square. Since `L(a+κ)=(p+F)²>0` by (3), the positive integer `La=(p+F)²a(a+κ)/(a+κ)²` must be a square, contradicting (6). ∎
+
+**Gap at p.** Seeking a second individually affordable, globally opposite representative (without requiring payment of the reduced ratio) splits into a symmetry which one can force at every prime `p≡1 (8)`, and a bounded-height problem even with arbitrary overlap. The new seeds are in the symmetry regime; they do not supply a nondual pair, nor a cancellation of even one prime of their overrun in the quotient. A payment at a different slot, a shorter seed or a mixed orientation is not excluded. Nothing here gives a universal second copy.
