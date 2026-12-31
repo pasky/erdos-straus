@@ -77,7 +77,7 @@ must wait until THROAT §§6–8 are promoted. It does not get a separate row.
 * **Nonconstancy.**
   * x is nonconstant: otherwise `J,L` are constant, since `JL` is a nonzero constant.
   * J is nonconstant: at a root of `x−1` it equals −1, but `J(t₀)>0`.
-  * At roots of J: `x=0`, `A₁=−1`, `B=−1/A₁·…=−1` ✓.
+  * At roots of J: `x=0`, `A₁=−1`, `B=1/A₁=−1` ✓.
   * "B nonconstant" is asserted without its one-line reason: a constant B would be −1, so `J=−x<0`. It is also unused (F3).
 * **Real region.** At a first exit point either `x=1`, where `J=−1`, or `J=0`, where `x=0`. So `x>1` and `J>0` hold on
   all of ℝ, and the leading coefficients are positive. ✓ This uses that t is real (smoothness gives t ∈ ℚ).
