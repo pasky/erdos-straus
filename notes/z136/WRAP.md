@@ -2,13 +2,17 @@
 
 ## §0
 
-Result: For the short positive defect in RECUR, outside power exceptions **every** denominator w of **every** solution loses a power-sized part of the projected modulus D in `4w−p`, even allowing unbounded static and inverse labels and the larger p-free leg. The nonlinear wrap can keep D after a change of scales (§6).
+Result: For §1’s short positive defect, outside power exceptions **every** denominator w of **every** solution loses a factor `>X^β`, `β=min(ρ,1/4−δ)/100≤1/400`, of the projected modulus D in `4w−p`, even for unbounded static and inverse labels and the larger p-free leg. §6 realizes D-keeping wraps on the exceptional set for `δ=1/8, 0<ρ≤1/(50L)` (L a Linnik exponent), constructing p after the geometry.
 
 Label: PROVED relative to elementary divisor estimates, §1's smooth-divisor corollary also Mertens, prime populations in §§1,6 also fixed-progression PNT and §6 Linnik, Hensel and reciprocity. No assumption on RECUR's analytic supply. No priority claim.
 
 Scope: A method obstruction on actual solutions, not ES failure. The exceptional set need not omit a prescribed prime. No lower bound for ES solution counts, no limit on changing the modulus completely.
 
-Review: none.
+Review: Independent hostile cross-lab Opus reviews, all ACCEPT-WITH-FIXES.
+
+* [A](../../data/z136/xreview/REVIEW_WRAP_OPUS.md) `d2d3bdb98` and [B](../../data/z136/xreview/REVIEW_WRAP_OPUSB.md) `f352e48f6` on `95626ddb2`: hand checks of §§0–5 including all branches, cost exponents, the double-spacing balance and the RECUR parameter match, plus the **superseded** §6. Both replayed key identities symbolically; A also checked 20,000 spacing samples and completeness at six small primes. Both flagged the old example's missing coprimality normalization, corrected in `cf77e81d4`.
+* [C](../../data/z136/xreview/REVIEW_WRAP_OPUSC.md) `0846577e6` on `cf77e81d4`: revised §§0,6 including normalization and both Linnik steps, §1 application, E=1 and orientation; spot checks only in §§2–5, not the cost sums. Toy §6 replay at `i=13` with probable primes and `N′=8`, not at the theorem's sizes.
+* No numerical check of the asymptotic savings, priority search or re-audit of RECUR’s analytic supply here. Post-review clarifications not separately audited.
 
 Triage: BARRIER-SCOPED.
 
@@ -22,7 +26,7 @@ For `a₀=q²E<s`, a positive `T≡a₀ mod s` dividing `C²` pays `pC`. Indeed 
 
     T=q²(s+E),       V=4T,            p+V=s D.                         (1)
 
-If `T|C²`, it pays not only the static slot but also the **direct** slot `(p+D)/4`: with `w=pC/T` the latter is `pC(1+1/w)/s=(pC+T)/s`; the other denominator is `pC(1+w)/s`. These are integral by the reduced cost and congruence, and `D<p` by `T≤C²` and `3≤s<p`. More generally one might move to a multiple of D, not insisting on keeping the old x, or use a different face. This fails on a wide population even if a small part of D may be lost. Other wraps with a different direct label and the original **small** static label s are not all covered by that obstruction; see §1.
+If `T|C²`, it pays not only the static slot but also the **direct** slot `(p+D)/4`: with `w=pC/T` the latter is `pC(1+1/w)/s=(pC+T)/s`; the other denominator is `pC(1+w)/s`. These are integral by the reduced cost and congruence, and `D<p` by `T≤C²` and `3≤s<p`. More generally one might move to a multiple of D, not insisting on keeping the old x, or use a different face. This fails on a wide population even if a small part of D may be lost. Specifically, (2) excludes only labels retaining at least `D/X^β` of D. A wrap `T′=a₀+j s` at the original static label has direct label `m+4j`; (2) does not address it if it loses more than the stated factor of D.
 
 Screens: F1, every prime dividing C has Jacobi symbol +1 at s (reciprocity and the supplement at two), so the exit requires `(p/s)=−1`; impossible at a coprime odd square. F2, `4C=s+1` and the coefficient 4 in (1) are used exactly; no extra even factor or payment at 8/131 or 8/241 follows. F3, primality is needed for the denominator dictionary; no transfer to 4545. F4, no universal claim for ★, López or a fixed field at 409, 2521 or 3361. Upper counts over p are only for testing a method.
 
@@ -36,17 +40,17 @@ we have, for **every** denominator w of every ordinary positive solution of `4/p
 
     D / gcd(D,4w−p) > X^β.                                            (2)
 
-No primality of q is required. In particular these data cannot pay the projected x itself. Nor can they pay any direct, static or inverse label divisible by D. The condition in (2) is on the **label**, not on the denominator or its factors. Compare [LAST](../z132/LAST.md) §§1–4 at fixed offset 16: we use its eliminations and an extra inverse count by spacing on *two* moduli. Here the offset varies, and we include the large p-free slot. For a different test, keeping a multiple of **m** itself in a bounded p-free slot, see [SQUARE](SQUARE.md) §1.
+No primality of q is required. In particular these data cannot pay the projected x itself. Nor can they pay any direct, static or inverse label divisible by D. The condition in (2) is on the **label**, not on the denominator or its factors. Compare [LAST](../z132/LAST.md) §§1–4 at fixed offset 16: we use its eliminations and an extra inverse count by spacing on *two* moduli. Here the offset varies, and we include the large p-free slot. For a different test, keeping a multiple of **m** itself in a bounded p-free slot, see [SQUARE](SQUARE.md) §1 (`8d0be388c`, parallel note; link resolves on joint integration).
 
-**Application.** For any fixed `δ₀,α` as in RECUR §§1,4, take `δ₀<δ<1/4`, `ρ=δ₀ α/2`. Indeed there `T₀=p^δ₀`, `6T₀/P≤s≤24T₀`, `P≤T₀^(α/8)`, `q²E≤6T₀^(1−α)`, and even in §4 `q⁴≤T₀^(α/1000)`. This covers all aligned squares `h²` there, all residual e, and the full adaptive choice of the other parameters. No condition on `gcd(D,E)` is needed.
+**Application.** We use the parameter ranges stated in RECUR §§1,4 only. Its supply theorem is relative to Dirichlet GRH and other inputs there (review owed at our base; [since reviewed](../../data/z135/xreview/REVIEW_RECUR_OPUS.md) at `8a02db753`, see RECUR §0 at `42766c8a3`). Neither (2) nor this range check depends on that analytic proof. For any fixed `δ₀,α` in those ranges, take `δ₀<δ<1/4`, `ρ=δ₀ α/2`. Indeed there `T₀=p^δ₀`, `6T₀/P≤s≤24T₀`, `P≤T₀^(α/8)`, `q²E≤6T₀^(1−α)`, and even in §4 `q⁴≤T₀^(α/1000)`. This covers all aligned squares `h²` there, all residual e, and the full adaptive choice of the other parameters. No condition on `gcd(D,E)` is needed.
 
-The exclusion `E=1` matters: if `E=1`, `4q²|C` already makes `T|C²`. On RECUR's actual family even `E=1` costs power exceptions (possibly a different exponent). Indeed there `P|p+4q²`, `P≥X^c` for some fixed `c>0`, all prime factors of P at most `(log X)^B` with B fixed. The sum of `1/P` over these P is `≪X^(−cθ)` for fixed `0<θ<1/(2B+2)`, by Rankin at `2θ` and the Euler product `exp(O((log X)^(2Bθ)+log log X))`. This suffices for `q≤X^(cθ/2)` by counting integers per class, since `P≤X`. For larger q just use `s|p+4q²`, `s≡−1 mod q⁴`; summing `O(X/s)` over these s costs `O(X log X/q⁴)` per q. Neither bound needs that the data have already been supplied. Thus **even on soluble inputs** this approach cannot work universally: e.g. a positive proportion of primes `1 mod 840` have `11|p+1` and hence ★ by `p=4·1·u·3−1−u`, `u=(p+1)/11`.
+The exclusion `E=1` matters: if `E=1`, `4q²|C` already makes `T|C²`. On RECUR's actual family even `E=1` costs power exceptions (possibly a different exponent). Indeed there `P|p+4q²`, `P≥X^c` for some fixed `c>0`, all prime factors of P at most `(log X)^B` with B fixed. The sum of `1/P` over these P is `≪X^(−cθ)` for fixed `0<θ<1/(2B+2)`, by Rankin at `2θ` and the Euler product `exp(O((log X)^(2Bθ)+log log X))`. This suffices for `q≤X^(cθ/2)` by counting integers per class, since `P≤X`. For larger q just use `s|p+4q²`, `s≡−1 mod q⁴`; summing `O(X/s)` over these s costs `O(X log X/q⁴)` per q. Together the two ranges cost `≪X^(1−cθ/2)` primes, without assuming that any data have been supplied. Thus **even on soluble inputs** this approach cannot work universally: e.g. a positive proportion of primes `1 mod 840` have `11|p+1` and hence ★ by `p=4·1·u·3−1−u`, `u=(p+1)/11`.
 
 For orientation, the small static slot itself poses an easier obstruction to *nonlinear* wraps. In RECUR (8), using its `G,u,v,h₁,j`, one has `a₀=G h₁ u+j`, `s=4Guv−1`, `u≥4jv`, hence `h₁<4ηv` when `a₀/s≤η`. The sum of `1/s` over these data at `s≤2X` is `≪η log³ X` by summing `1/(G j v²)` over `G,j,v≤2X` and the allowed `h₁`. Counting integers `p≡−4a₀ mod s` costs `O(X/s)` each. Here `η=X^(−.98ρ)` suffices. This argument alone gives no obstruction after moving off s.
 
 ## 2. Denominators and parameters for the proof of (2)
 
-Use letters local to each calculation. For Type II the denominators are
+Use letters local to each calculation (in §§4–5 capital C without subscript is the dyadic scale of c, not the original static budget). We use the standard [Elsholtz–Tao parametrization](../../sources/lit2026/audit-elsholtz-tao-1107.1010.txt), Props. 2.2 and 2.6, with their d denoted G; we give the prime-case derivation below. For Type II the denominators are
 
     Gab, pGac, pGbc,         a+b=k c,      4Gab=p+k,
     r=4Gac−1,                r k=p+4Ga².                             (3)
@@ -56,7 +60,7 @@ For Type I they are
     Gac, Gbc, pGab,          a+b=r c,      4Gab=pr+1,      a<b,
     k=4Gac−p,   k′=4Gbc−p,   kr=4Ga²+1,   k′r=4Gb²+1,   kk′=p²+4Gc². (4)
 
-All coordinates are positive integers and `a,b,c` pairwise coprime. Indeed one or two slots use p by clearing, not three. Write the two same-kind slots as `paH,pbH` or `aH,bH` with `(a,b)=1`, and the third as x or px. In II put `k=4x−p`; in I `p|4x−1` by clearing, put `r=(4x−1)/p`. Then `kHab=x(a+b)` or `rHab=x(a+b)`. Thus `ab|x`, and `k|a+b` or `r|a+b` since `(k,x)=1` or `(r,x)=1`. This gives the table with `G=x/(ab)` and `H=Gc`. Equal arms would give `a=b=1`, impossible since k or r is 3 mod 4. In (3), `Gab≍X` since `k≤a+b≤ab+1`; in (4), `0<k<p` since `4Ga(b−a)>2`, so `Gac≍X`. All variables have polynomial size. The labels in (2), after removing p factors coming from the formulas, are exactly `k,4Gac−1,4Gbc−1` in II and `k,k′,r` in I. Here `(p,D)=1` since `0<V<p`.
+All coordinates are positive integers and `a,b,c` pairwise coprime. Indeed p divides some denominator by clearing, but cannot divide all three since `4>3`. Write the two same-kind slots as `paH,pbH` or `aH,bH` with `(a,b)=1`, and the third as x or px. In II put `k=4x−p`; in I `p|4x−1` by clearing, put `r=(4x−1)/p`. Then `kHab=x(a+b)` or `rHab=x(a+b)`. Thus `ab|x`, and `k|a+b` or `r|a+b` since `(k,x)=1` or `(r,x)=1`. This gives the table with `G=x/(ab)` and `H=Gc`. Equal arms would give `a=b=1`, impossible since k or r is 3 mod 4. In (3), `Gab≍X` since `k≤a+b≤ab+1`; in (4), `0<k<p` since `kr=4Ga²+1` and `(k−p)r=2−4Ga(b−a)<0`, so `Gac≍X`. All variables have polynomial size. The labels in (2), after removing p factors coming from the formulas, are exactly `k,4Gac−1,4Gbc−1` in II and `k,k′,r` in I. Here `(p,D)=1` since `0<V<p`.
 
 To violate (2) write
 
@@ -77,7 +81,7 @@ Indeed `n=h(Vj−1)` would imply `hj≪B/q²` and `s|h(4q²E j−1)`, a positive
 
 ## 3. Two exact exceptions and their costs
 
-Write `C_j=(j+1)/4` for positive `j≡3 mod 4`. We may discard all inputs with either
+Write `C_j=(j+1)/4` for positive `j≡3 mod 4`. We discard the primes for which **some** data as in §§1–2 and **some** j or r satisfy either condition below. The following union counts cost `O(X^(1−β))` primes even after summing B and dyads.
 
     T|C_j², j|n;        or        T|C_r², r=l d with l|n.            (5)
 
@@ -148,7 +152,7 @@ There is no smallness assumption on l. We give three counts, combining them only
 
     e=((k−V)a+c)/d=k l c−n a,        a|e²−V l c e+n l c².            (7)
 
-Indeed `de≡c mod a`, `nd≡V−k mod a`, `e≡k l c mod a`; substituting gives the divisibility. If `e=0` then `c=(V−k)a` and `nd=p+V=(V−k)kr`, impossible by the rational-root exclusion at `z=k`. The dividend in (7) is also nonzero by that exclusion at `z=e/(lc)`. Since `C≪S A` we have `|e|≪(K+Z) A S/X`. Fixing `n,V,l,c,e` fixes a up to divisors, then k,d,p. Thus for `K>Z` this costs
+Indeed `de≡c mod a`, `nd≡V−k mod a`, `e≡k l c mod a`; substituting gives the divisibility. If `e=0` then `c=(V−k)a` and `nd=p+V=(V−k)kr`, impossible by the rational-root exclusion at `z=k`. The dividend in (7) is also nonzero by that exclusion at `z=e/(lc)`. Since `4Ga²=kr−1≥r−1≫X/S` and `Gac≍X`, division gives `C≪S A`. Hence `|e|≪(K+Z) A S/X`. Fixing `n,V,l,c,e` fixes a up to divisors, then k,d,p. Thus for `K>Z` this costs
 
     ≪ X^o(1) (S² X^−ρ) (R S/X) C (K A S/X) ≪ X^o(1) S⁴ A² X^(−1−ρ).
 
@@ -160,7 +164,7 @@ This suffices if `A≤√X`. If `K≤Z` we will use only the consequence `A≫X/
 
 is a positive integer by the two divisibilities (expand before dividing). Thus a real interval of length H gets `O(1+H U√G)` pairs, also for `u≍U` by a bounded subdivision.
 
-For fixed `n,q,G,c` apply this with `u=d` since
+For fixed `n,G,c` (at most `O(S/Q³)` admissible n by counting pairs `n,q`) apply this with `u=d` since
 
     4G c (a/d)=n+(k−V)/d.
 
@@ -197,15 +201,15 @@ This saves a power throughout the stated range. Summing B and dyads in §§3–5
 
 ## 6. A deformation and the remaining gap
 
-The link with nonlinear wraps is literal: in RECUR (8) try `j=q²`. The exceptional set **cannot be removed** in (2), even allowing prime residual e, an aligned square `h²` and a large smooth divisor P of s. Here and only here we construct p last. The deformation is to choose the wrap geometry before realizing `p+4q²E=s m`; we do not force a three-prime cofactor `s/P`, a prescribed size for each mark in terms of p or a common menu of many s.
+The link with nonlinear wraps is literal: in RECUR (8) try `j=q²`. For `δ=1/8` and every fixed `0<ρ≤1/(50L)`, with L an absolute Linnik exponent, there are exceptional primes in (2) at infinitely many scales, even with prime residual e, an aligned square `h²` and a large smooth divisor P of s. This gives no quantitative lower bound for their number and no claim for ρ close to δ. Here we construct p last, on the classical Type II progression `p≡−16u² mod 16uv−1`. This is **not** a RECUR instance. Besides not forcing a three-prime cofactor `s/P` or a common menu of many s, our h and P exceed the joint size budget: here `h>P`, whereas RECUR §4 needs `h≤T₀^(α/1000)≤P^(16/1000)`. Both marks exceed the individual upper cutoffs for sufficiently small fixed α by the power bounds below.
 
 Use `q=2`. At a given p the following is a sufficient exit: for positive v,H set
 
     u=16v+H,   s=16uv−1,    C=4uv,   E=1+Hu.
 
-Seek `s|p+16u²`, `s<p`, `4E<s`. Then `T=4(s+E)=4u²|C²`, `T=4E+4s`. In RECUR (8) use squarefree coefficient 1, arms `2u,2v`, `h₁=2H`. The direct k in (3) is D: take `g=gcd(u,v)`, `G=4g²,a=u/g,c=v/g,k=D,b=cD−a`. Indeed `4Gab−p=D` and `(a,D)=1` by `p=sD−16u²`. This construction can pay when the **first** representative `4E` fails.
+Seek `s|p+16u²`, `s<p`, `4E<s`. Then `T=4(s+E)=4u²|C²`, `T=4E+4s`. In RECUR (8) use squarefree coefficient 1, arms `2u,2v`, `h₁=2H`. The direct k in (3) is D: take `g=gcd(u,v)`, `G=4g²,a=u/g,c=v/g,k=D,b=cD−a`. Indeed `4Gab−p=D` and `(a,D)=1` by `p=sD−16u²` and `u<p`. Dividing u,v by g and putting its square in G is essential for the normalization of (3): `(a,c)=(b,c)=1` and `(a,b)=(a,D)=1`, even when u,v are not coprime. This construction can pay when the **first** representative `4E` fails.
 
-To realize that outcome take i large, `h=5^i`, and P the product of primes `≡1 (4)` in `(7,i]`. By PNT `log P∼i/2`, so `P<h`. Choose `1≤H≪h⁴` by CRT with
+To realize that outcome take `h=5^i` and P the product of primes `≡1 (4)` in `(7,i]`. We take i sufficiently large for `1<P<h` (by PNT `log P∼i/2`) and the size comparisons below. Choose `1≤H≪h⁴` by CRT with
 
     H≡0 mod 256·3·7·P,            H²≡h²−1 mod h³.
 
@@ -223,6 +227,6 @@ Finally require
 
     p≡−16u² mod s,             p≡1 mod 840N′,
 
-where `N′` is a dyadic power in `[s^10,2s^10)`. These classes are compatible and reduced since `(s,840u)=1`. With an absolute Linnik exponent `L≥1`, obtain `s^10<p≤s^(12L)` for large i. Thus these are within the hypotheses of (2) at `δ=1/8, ρ=1/(50L)`, `X=2p/3`. Also `h,P=p^Θ(1)`, `τ(P)≥exp(c log p/log log p)` for some absolute `c>0`, and all primes of P are `O(log p)`, positive in character at p by reciprocity. The projection itself still needs correction: `R=E D<p` but `4q²/m` misses modulo R. The nonlinear wrap instead pays with the label **D**. Taking p much larger in these classes separately allows `s=p^o(1)`, giving the same mechanism without polynomial smallness of `E/s`. Neither choice gives supply at a prescribed prime.
+where `N′` is a dyadic power in `[s^10,2s^10)`. These classes are compatible and reduced since `(s,840u)=1`. With an absolute Linnik exponent `L≥1`, obtain `s^10<p≤s^(12L)` for large i. Thus these are within the hypotheses of (2) at `δ=1/8, 0<ρ≤1/(50L)`, `X=2p/3`: in particular `E/s≪s^(−1/3)≤X^(−1/(36L))`. The direct slot has `D/gcd(D,4Gab−p)=1`, so the constructed primes are among the exceptions, consistent with the upper bound in §1. Also `h,P=p^Θ(1)`, `τ(P)≥exp(c log p/log log p)` for some absolute `c>0`, and all primes of P are `O(log p)`, positive in character at p by reciprocity. The projection itself still needs correction: `R=E D<p` but `4q²/m` misses modulo R. The nonlinear wrap instead pays with the label **D**. Taking p much larger in these classes separately allows `s=p^o(1)`, giving the same mechanism without polynomial smallness of `E/s`. Neither choice gives supply at a prescribed prime.
 
 In particular the bound on loss in (2) is not an absolute prohibition of wrap corrections. To escape on the polynomial-scale packets it is necessary, off the stated exceptions, to change even the best-matching label by more than this divisor loss. I cannot force a wrap after such a change, or after removing the short-defect condition, at a prescribed prime.
