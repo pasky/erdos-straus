@@ -4,7 +4,7 @@
 
 Result: For the short positive defect in RECUR, outside power exceptions **every** denominator w of **every** solution loses a power-sized part of the projected modulus D in `4w−p`, even allowing unbounded static and inverse labels and the larger p-free leg. The nonlinear wrap can keep D after a change of scales (§6).
 
-Label: PROVED relative to elementary divisor estimates, §1's smooth-divisor corollary also Mertens, §6 prime families also Dirichlet / PNT in fixed progressions. No assumption on RECUR's analytic supply. No priority claim.
+Label: PROVED relative to elementary divisor estimates, §1's smooth-divisor corollary also Mertens, prime populations in §§1,6 also fixed-progression PNT and §6 Linnik, Hensel and reciprocity. No assumption on RECUR's analytic supply. No priority claim.
 
 Scope: A method obstruction on actual solutions, not ES failure. The exceptional set need not omit a prescribed prime. No lower bound for ES solution counts, no limit on changing the modulus completely.
 
@@ -22,7 +22,7 @@ For `a₀=q²E<s`, a positive `T≡a₀ mod s` dividing `C²` pays `pC`. Indeed 
 
     T=q²(s+E),       V=4T,            p+V=s D.                         (1)
 
-If `T|C²`, it pays not only the static slot but also the **direct** slot `(p+D)/4`: this is the same solution, see (3) below. More generally one might move to a multiple of D, not insisting on keeping the old x, or use a different face. This fails on a wide population even if a small part of D may be lost. Other wraps with a different direct label and the original **small** static label s are not all covered by that obstruction; see §1.
+If `T|C²`, it pays not only the static slot but also the **direct** slot `(p+D)/4`: with `w=pC/T` the latter is `pC(1+1/w)/s=(pC+T)/s`; the other denominator is `pC(1+w)/s`. These are integral by the reduced cost and congruence, and `D<p` by `T≤C²` and `3≤s<p`. More generally one might move to a multiple of D, not insisting on keeping the old x, or use a different face. This fails on a wide population even if a small part of D may be lost. Other wraps with a different direct label and the original **small** static label s are not all covered by that obstruction; see §1.
 
 Screens: F1, every prime dividing C has Jacobi symbol +1 at s (reciprocity and the supplement at two), so the exit requires `(p/s)=−1`; impossible at a coprime odd square. F2, `4C=s+1` and the coefficient 4 in (1) are used exactly; no extra even factor or payment at 8/131 or 8/241 follows. F3, primality is needed for the denominator dictionary; no transfer to 4545. F4, no universal claim for ★, López or a fixed field at 409, 2521 or 3361. Upper counts over p are only for testing a method.
 
@@ -197,14 +197,32 @@ This saves a power throughout the stated range. Summing B and dyads in §§3–5
 
 ## 6. A deformation and the remaining gap
 
-The link with nonlinear wraps is literal: in RECUR (8) try `j=q²`. Here is a family where it succeeds with `E>1` and the **first** representative misses, still keeping all of D. Use `q=2`, `v=840·2^i` with i sufficiently large, and
+The link with nonlinear wraps is literal: in RECUR (8) try `j=q²`. The exceptional set **cannot be removed** in (2), even allowing prime residual e, an aligned square `h²` and a large smooth divisor P of s. Here and only here we construct p last. The deformation is to choose the wrap geometry before realizing `p+4q²E=s m`; we do not force a three-prime cofactor `s/P`, a prescribed size for each mark in terms of p or a common menu of many s.
 
-    u=16v+256,    s=16uv−1,    C=4uv,   E=1+256u.
+Use `q=2`. At a given p the following is a sufficient exit: for positive v,H set
 
-Then `256|s+1`, `E≡1 mod 256`, and `a₀=4E<s` with `a₀/s→0`. Also `(E,uv)=1`: for the primes of v use `1+256²=65537`, coprime to 840. Thus `a₀∤C²`. But
+    u=16v+H,   s=16uv−1,    C=4uv,   E=1+Hu.
 
-    T=4(s+E)=4u² | C²,       T=a₀+4s.
+Seek `s|p+16u²`, `s<p`, `4E<s`. Then `T=4(s+E)=4u²|C²`, `T=4E+4s`. In RECUR (8) use squarefree coefficient 1, arms `2u,2v`, `h₁=2H`. The direct k in (3) is D: take `g=gcd(u,v)`, `G=4g²,a=u/g,c=v/g,k=D,b=cD−a`. Indeed `4Gab−p=D` and `(a,D)=1` by `p=sD−16u²`. This construction can pay when the **first** representative `4E` fails.
 
-At any sufficiently large prescribed prime in `p≡−16u² mod s`, `p≡1 mod 840`, the original quantities are integral, `R=E D<p`, and (3) works with `G=4,a=u,c=v,k=D,b=vD−u`. In particular `4Gab−p=D`. These classes really occur: `(s,840u)=1`, so Dirichlet gives infinitely many such primes per i. The projection still needs correction (`4q²/m` does not pay R). Choosing p arbitrarily large after v permits `E/s` smaller than any prescribed positive constant but **not** a prescribed negative power of p on that sequence. We can have `E/s→0` with `s=p^o(1)`. This is a deformation in scale, not a way of forcing the residue class. No RECUR smooth menu, roughness of e, or large t population is asserted here.
+To realize that outcome take i large, `h=5^i`, and P the product of primes `≡1 (4)` in `(7,i]`. By PNT `log P∼i/2`, so `P<h`. Choose `1≤H≪h⁴` by CRT with
+
+    H≡0 mod 256·3·7·P,            H²≡h²−1 mod h³.
+
+For the latter use a simple root modulo five and Hensel. Take a dyadic power `h^10≤N<2h^10` and put
+
+    v=105 h³ n,         n≡0 mod N,           16v≡1 mod P.
+
+These congruences fix `n≡n₀ mod NP`, with `N≤n₀≤NP−N`. Require the integer
+
+    e=E/h²=(1+H²)/h² + 1680 H h n
+
+to be prime. Its progression is reduced: the constant term is 1 modulo h and a unit at every prime of H, including `2,3,7` and those of P. The value at `n₀` lies strictly between 0 and the modulus since `(1+H²)/h²<1680 H h N`. Thus Linnik gives a **positive** such n of size `h^O(1)`, and `e>H²+1`. Hence `e∤uv` by `E=1+Hu=1+H²+16Hv`: the first representative fails. Meanwhile `256h²|s+1`, `E≡1 mod 256`, `P|s` and `E/s≪H/v≪s^(−1/3)` since `v≥h^13`.
+
+Finally require
+
+    p≡−16u² mod s,             p≡1 mod 840N′,
+
+where `N′` is a dyadic power in `[s^10,2s^10)`. These classes are compatible and reduced since `(s,840u)=1`. With an absolute Linnik exponent `L≥1`, obtain `s^10<p≤s^(12L)` for large i. Thus these are within the hypotheses of (2) at `δ=1/8, ρ=1/(50L)`, `X=2p/3`. Also `h,P=p^Θ(1)`, `τ(P)≥exp(c log p/log log p)` for some absolute `c>0`, and all primes of P are `O(log p)`, positive in character at p by reciprocity. The projection itself still needs correction: `R=E D<p` but `4q²/m` misses modulo R. The nonlinear wrap instead pays with the label **D**. Taking p much larger in these classes separately allows `s=p^o(1)`, giving the same mechanism without polynomial smallness of `E/s`. Neither choice gives supply at a prescribed prime.
 
 In particular the bound on loss in (2) is not an absolute prohibition of wrap corrections. To escape on the polynomial-scale packets it is necessary, off the stated exceptions, to change even the best-matching label by more than this divisor loss. I cannot force a wrap after such a change, or after removing the short-defect condition, at a prescribed prime.
