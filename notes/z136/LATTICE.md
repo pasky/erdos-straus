@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: Infinitely often at soluble hard primes p, **every** static packet retaining the least nonresidue in its label, with product of the two remaining ordinary numerators `≤(log p)^β`, needs `≫log log p` distinct primes `>exp((log p)^κ)` in the static budget, and a prime this large in the label itself (`β+3κ<1`). No height cutoff. The budget requirement holds also on X,Y through `exp((log p)^κ)`, and even on the spent ratio through `exp((log p)^(κ/2))`. On those **same** primes, both moving faces pay at the least admissible multiple of ℓ, and multiplying any small starting label by a single large prime can pay on S even keeping the allocated coefficient d (§7).
+Result: For fixed `κ>0, β,γ≥0, 3κ+β+γ<1`, infinitely often at soluble hard primes p, **every** static packet retaining any §1 mark (including the least nonresidue ℓ) with product of the two reduced ordinary numerators `≤(log p)^β` needs `≥b log log p` distinct primes above `Y_p=exp((log p)^κ)` in its budget, and a prime above `Y_p` in its label, with b as in (2). No such marked packet at all on S through `exp(L^{κ′})` for fixed `κ<κ′<(1−β−γ)/3`, `L=log P, P<p≤2P`. No imposed height cutoff: `R≤P^{2+o(1)}` is automatic; §5 covers the range above `P^.9`, including `R>p`. The budget requirement holds on X,Y through `Y_p`, even on the spent ratio through `exp((log p)^(κ/2))`. On the **same** inputs both moving faces pay at the least admissible multiple of ℓ; for fixed `0<ε<1` there is `δ=δ(ε)>0` such that every odd `R₀≥1` and `d≥1` with `(R₀,d)=1, R₀d≤(log p)^{2−ε}` admits a prime multiplier `p^δ<r<p^{3δ}` paying on S at `R₀r` with coefficient d (§7).
 
-Label: PROVED relative to the clean scales of [z79 WILD_ES §8](../z79/WILD_ES.md) and [z111 STEER §4](../z111/STEER.md) (Landau–Page, zero-free region, log-free density (7) there and smoothed explicit formula), [z133 BYPASS §9.1 (16)](../z133/BYPASS.md) (restricted divisor mean), fixed-progression PNT, reciprocity, Brun–Titchmarsh, Mertens, the upper-bound sieve and elementary divisor bounds; §7 additionally Bombieri–Vinogradov and Siegel–Walfisz. No GRH or tuples hypothesis. Internal, no priority or effective onset claim.
+Label: PROVED rel. the clean scales of [z79 WILD_ES §8](../z79/WILD_ES.md) and [z111 STEER §4](../z111/STEER.md) (Landau–Page, zero-free region, log-free density (7) there and smoothed explicit formula), [z133 BYPASS §9.1 (16)](../z133/BYPASS.md) (restricted divisor mean), fixed-progression PNT, reciprocity, Brun–Titchmarsh, Mertens, the upper-bound sieve and elementary divisor bounds; §7 additionally Bombieri–Vinogradov and Siegel–Walfisz. No GRH or tuples hypothesis. Internal review only: WILD_ES, STEER, BYPASS and the cited MESHES, FERRY and STEEP arguments are internal notes, not published theorems. No priority or effective onset claim.
 
-Scope: A necessary cost at **selected** primes. Static means `p∤4C−1`, including the large static slot when that label exceeds p; labels divisible by p reduce instead to the inverse face. The link is a divisor of the **label**, not a factor of the budget. This is not a failure of ES, nor an exclusion with arbitrary new large prime factors or after dropping all marked primes.
+Scope: A necessary cost at **selected** primes. Static means `p∤4C−1`, including the large static slot when that label exceeds p; labels divisible by p reduce instead to the inverse face. The link is a divisor of the **label**, not a factor of the budget. The selected primes are already ES-soluble by the explicit ★ identity in §2. This is a barrier to a method, not a failure of ES, nor an exclusion with arbitrary new large prime factors or after dropping all marked primes.
 
-Review: none.
+Review: Independent hostile cross-lab Opus [A](../../data/z136/xreview/REVIEW_LATTICE_OPUS.md) `262e83ead` and [B](../../data/z136/xreview/REVIEW_LATTICE_OPUSB.md) `6b09f1466`, both ACCEPT-WITH-FIXES on `3b6720631`. Both hand-audited §§1–8 including the STAND size interface, all §5 switches, §6 spent products, §7 static BV/CRT moments and moving sieve, tails and word counts. A replayed 311 tests of (1), 2,152 S and 1,944 moving decompositions, symbolic identities, a planted static payment and equal-support joint counts. B replayed 22,116 tests of (1), 1,214 packets, a static example, a small moving miss and §7 margins. No asymptotic-scale numerics, reproof of the clean-scale or BYPASS inputs, full sieve-uniformity or BV/Siegel–Walfisz audit, or priority check. These clarifications not separately re-audited.
 
 Triage: BARRIER-SCOPED (the [STAND](../z135/STAND.md) launch and all changes retaining a mark).
 
@@ -16,7 +16,7 @@ STATUS delta: none.
 
 ## 1. The exit and the obstruction
 
-Fix a prime `p≡1 (8)`. At a label `R≡3 (4)`, positive, take one slot as follows; the two remaining terms must sum to `R/Z` in lowest terms.
+Fix a prime `p≡1 (8)`. Here ★ means `p=4uBC−u−B` in positive integers ([FRONTIER §2.1](../../FRONTIER.md)). At a label `R≡3 (4)`, positive, take one slot as follows; the two remaining terms must sum to `R/Z` in lowest terms.
 
 |face|range|N|slot|Z|
 |---|---|---|---|---|
@@ -26,30 +26,30 @@ Fix a prime `p≡1 (8)`. At a label `R≡3 (4)`, positive, take one slot as foll
 
 **Actual exit.** It suffices to find coprime positive a,b with `ab|Z`, `R|a+b`. Indeed, take the denominators `g a,g b` with `g=Z(a+b)/(R ab)`. Conversely these are exactly the unit completions by clearing fractions. This is the budget in [VEER §6](../z134/VEER.md), not the generated subgroup.
 
-On S, in STAND notation `R=4de−1`, `C=de`, `RH=du+pv`. Suppose `du=gA`, `v=gB`, `(A,B)=1`, `p∤A`. The remaining positive terms are `gA/(pCH), gB/(CH)`. **Even without primitivity** these are both units in the sense of unit fractions iff
+On S, in STAND notation `R=4de−1`, `C=de`, `Rh₀=du+pv`. Suppose `du=gA`, `v=gB`, `(A,B)=1`, `p∤A`. The remaining positive terms are `gA/(pC h₀), gB/(C h₀)`. **Even without primitivity** these are both units in the sense of unit fractions iff
 
     R | A+pB,                 AB | C.                                (1)
 
-In fact if both denominators after inversion are integral then `R|pC(A+pB)` from the first alone, hence `R|A+pB`. Now `H/g=(A+pB)/R` is integral and coprime to AB, proving (1) both ways. A common factor hitting R does not fund any of R. Reassigning d and e can change A,B, but does not dispense with the second condition. At `g=1` it reads `uv|e`. The theorem below drops even these restrictions on the form of the remaining terms.
+In fact if both denominators after inversion are integral then `R|pC(A+pB)` from the first alone, hence `R|A+pB`. Now `h₀/g=(A+pB)/R` is integral and coprime to AB, proving (1) both ways. A common factor hitting R does not fund any of R. Reassigning d and e can change A,B, but does not dispense with the second condition. At `g=1` it reads `uv|e`. The theorem below drops even these restrictions on the form of the remaining terms.
 
 **Theorem.** Fix `κ>0, β,γ≥0`, `3κ+β+γ<1`. Choose `0<z<1` and `b>0` such that
 
     a = κ+(1−κ)z,            3a + β + γ + b log(1/z) < 1.             (2)
 
-There are arbitrarily large primes `p≡1 (840)` with ★ and least quadratic nonresidue `ℓ≍log p`, and sets of `≥(log p)^γ` primes `q≍log p` with `(q/p)=−1` including ℓ, such that the following holds simultaneously whenever R is divisible by **any** of these q. Suppose
+Fix also `κ<κ′<(1−β−γ)/3` and `0<ε<1` before choosing the primes. There are arbitrarily large dyads `P<p≤2P` containing primes `p≡1 (840)` with ★ and least quadratic nonresidue `ℓ≍log p`, and sets of `≥(log p)^γ` primes `q≍log p` with `(q/p)=−1` including ℓ, such that the following holds simultaneously whenever R is divisible by **any** of these q. Suppose
 
     R/Z = y/U + v/V,      (y,U)=(v,V)=1,      yv ≤ (log p)^β,          (3)
 
 all entries positive integers. Put `Y_p=exp((log p)^κ)`.
 
-* On S, `P⁺(R)>Y_p` and N has at least `b log log p` **distinct** prime divisors above `Y_p`, with no upper bound imposed on R.
+* On S, `P⁺(R)>Y_p` and N has at least `b log log p` **distinct** prime divisors above `Y_p`, with no upper bound imposed on R (`R≤P^{2+o(1)}` is automatic by §§2,5). In fact no such packet exists for marked `R≤exp((log P)^{κ′})`.
 * On X and Y, for `R≤Y_p`, N has at least `b log log p` distinct prime divisors above `Y_p`. Through `R≤exp((log p)^(κ/2))` this holds even for **each** of `AB,AD,BD` in the split (19) below. In particular already the product AB spent in the reduced denominator ratio, excluding the p-letter, needs that many.
 
-**Nonvacuity on the same inputs.** At `R=ℓ` if `ℓ≡3 mod 4`, `R=3ℓ` otherwise, **each** of X,Y has `≫(log p)^.04` ordinary unit completions. For any fixed `0<ε<1` we may simultaneously require this: for every odd `R₀≥1` and `d≥1` with `(R₀,d)=1`, `R₀ d≤(log p)^{2−ε}`, there are
+**Nonvacuity on the same inputs.** At `R=ℓ` if `ℓ≡3 mod 4`, `R=3ℓ` otherwise, **each** of X,Y has `≫(log p)^.04` ordinary unit completions up to interchange, coming from nonzero signed words on primes in §7's interval I, with `ab|N` in the exit rule (thus `p∤ab`). For the fixed ε we may simultaneously require this: for every odd `R₀≥1` and `d≥1` with `(R₀,d)=1`, `R₀ d≤(log p)^{2−ε}`, there are
 
     ≫_ε (log p)^2 φ(R₀)φ(d)/(R₀ d)²
 
-distinct prime multipliers r with `p^δ<r<p^{3δ}` for a fixed `δ=δ(ε)>0`, such that `R=R₀r=4de−1<p` and **(1) pays primitively**, `g=1, uv|e`. No need to assume `R₀` prime or itself a full admissible label. This includes every STAND launch satisfying that note's (2) and its §2 coefficient bound (take e.g. `ε=1/3` here), in particular the linked ones. It keeps d, not e or the old vector. Thus just **one** new prime in the label can work despite the necessary **many** new primes in the budget.
+distinct prime multipliers r with `p^δ<r<p^{3δ}` for a fixed `δ=δ(ε)>0`, such that `R=R₀r=4de−1<p` and **(1) pays primitively**, `g=1, uv|e`. No need to assume `R₀` prime or itself a full admissible label. This includes every STAND launch satisfying that note's (2) and its §2 coefficient bound (take e.g. `ε=1/3` here), in particular the linked ones. It keeps d, not e or the old vector. When a mark divides `R₀`, just **one** new prime in the label can thus work despite the necessary **many** new primes in the budget.
 
 In particular the S obstruction is not just against short labels or an entirely smooth slot. Even after adjoining any bounded number of primes of unlimited size to a smooth budget, it still holds. A move from STAND's `ℓ|R₀` to `R` with `R₀/(R₀,R)<ℓ` necessarily retains the link. At the original label scale one cannot even force a product saving by a fixed power of ℓ after ordinary reduction. Indeed for any `β<1` take κ sufficiently small and `γ=0`. In the opposite direction, at a prescribed prime and `R=ℓ` or `3ℓ` chosen `3 mod 4`, taking `u` the least positive representative of `−p`, `d=v=1` in the STAND identity always gives product `≤3ℓ` (for large ℓ). This comparison concerns product, not the simultaneous two-sided size or lattice mesh in STAND. We do not use that note's provisional analytic results.
 
@@ -81,13 +81,15 @@ Otherwise on S orient `u=pB,v₀=A`, `C=ABD` (also if p divides C). Now
 
 The coprimalities follow from reduction in (3). On X,Y we use (4) in §6.
 
-**Population.** Use arbitrarily large clean scales `U₀` with `P=U₀^J` for a sufficiently large fixed J, by STEER §4. For every modulus `d≤U₀` each reduced class contains `≫P/(φ(d)L)` primes on the dyad: the sum of absolute errors of the smooth prime-log sums over primitive characters of conductor through `U₀` is below `IP/5` for the fixed bump of integral I. Each character modulo d induces from a distinct primitive one and primes in the bump are larger than d. Choose a small constant η so that
+**Population.** Use arbitrarily large clean scales `U₀` with `P=U₀^{J₀}` for a sufficiently large fixed J₀, by STEER §4. For every modulus `d≤U₀` each reduced class contains `≫P/(φ(d)L)` primes on the dyad: the sum of absolute errors of the smooth prime-log sums over primitive characters of conductor through `U₀` is below `I_* P/5` for the fixed bump of integral `I_*`. Each character modulo d induces from a distinct primitive one and primes in the bump are larger than d. Choose a small constant η so that
 
     I₀=[ηL,2ηL],        W=840 ∏_{7<r≤2ηL} r ≤ min(P^.0001,U₀^.5),
 
 with prime indices. By PNT there are `≫L/log L` candidate prime marks q in `I₀`. Choose a set of `⌈2 L^γ⌉` of them, avoiding all prime divisors of the p-independent labels above; one further deletion by averaging over the candidates is made in §6 **before** the choice. Prescribe `p≡1 mod 840`, positive symbols `(p/r)` from `7<r<ℓ` and negative from ℓ to `2ηL`, where ℓ is the least mark. This gives exactly the desired least nonresidue by reciprocity. Put `Δ=2^(−#{7<r≤2ηL prime})`.
 
-In this profile `≫ΔP/L` primes have ★. Indeed as in [STEEP §2](../z135/STEEP.md) require some `f≡3 (4)` prime in `(L²,L⁴]` dividing `p+1`. Summing the lower bound above over f and profile classes gives `≫ΔP/L` incidences by fixed-AP PNT. The second moment is `O(ΔP/L)` by Brun–Titchmarsh with W and at most two such primes, so use Cauchy. For ★ use `p=4·1·B·J′−1−B`, `B=(p+1)/f`, `J′=(f+1)/4`.
+In this profile `≫ΔP/L` primes have ★. As in [STEEP §2](../z135/STEEP.md) require some `f≡3 (4)` prime in `(L²,L⁴]` dividing `p+1`, but here the clean-scale bound replaces GRH. Summing that lower bound over f and profile classes modulo `Wf` gives `≫ΔP/L` incidences by fixed-AP PNT. For the second moment sum over pairs `f₁,f₂` by Brun–Titchmarsh modulo `W[f₁,f₂]` (lcm, including the diagonal), giving `O(ΔP/L)`, then use Cauchy. With `B=(p+1)/f`, `J′=(f+1)/4` the selected primes already have an ES solution:
+
+    p = 4·1·B·J′−1−B,              4/p = 1/(BJ′)+1/(pJ′)+1/(pBJ′).
 
 Measure costs in units of `ΔP/L`. A further class modulo `d≤P^.9` costs
 
@@ -107,25 +109,25 @@ Thus `T(P^c)≍L^{a−1}` for fixed c>0. With `τ_j` the j-fold divisor function
 
 Indeed the first-order Euler coefficient is j at primes between `2ηL` and Y, and jz beyond Y. The F factor changes only primes through `2ηL`. We use the same estimate without w with `T=1`.
 
-**Sieve rule.** On an integer interval of length V with `X^c≤V≤P^{O(1)}`, c fixed positive, use at most two nonconstant integral affine forms `l_i` with distinct rational zeros, and weight `w_M(∏l_i)` (use absolute values, omitting zeros). All coefficients and `1≤M` are polynomially bounded in P. For d forms the sum is
+**Sieve rule.** On an integer interval of length V with `X^c≤V≤P^{O(1)}`, c fixed positive, use at most two nonconstant integral affine forms `l_i` with distinct rational zeros, and weight `w_M(∏l_i)` (use absolute values, omitting zeros). All coefficients and `1≤M` are polynomially bounded in P. For ν forms the sum is
 
-    ≪ V T(X)^d.                                                      (8)
+    ≪ V T(X)^ν.                                                      (8)
 
 If `V≥P^.07`, also require an affine `p=αk+λ` in the variable k to be a prime on our dyad and profile, `α≠0`, with zero distinct from those of the other forms. We may additionally require k in at most two classes modulo a mark q. Then the sum is
 
-    ≪ Δ F(|α|) V L^{−1+d(a−1)+o(1)} / q,                             (9)
+    ≪ Δ F(|α|) V L^{−1+ν(a−1)+o(1)} / q,                             (9)
 
 omitting `/q` without that requirement. The o(1) here can be taken to cost powers of `log L`.
 
-For (9) first fix k modulo W. At a prime not dividing α, p runs through all classes, so the surviving fraction is `≪Δ F(|α|)/q` (or without `/q`), by dropping the single sign at q and allowing for all primes dividing α. The resulting progressions have length at least `P^.06`. In (8) use the original interval. Apply the ordinary upper-bound sieve on each interval of length V′ thus obtained, through `(V′)^c₀` for a sufficiently small fixed `c₀>0`. In (9) always forbid the root of p at primes above `2ηL` not dividing α. At each prime above Y independently forbid the d roots of the other forms with probability `1−z`, except at factors of M, leading coefficients or pairwise determinants with each other or p. Their total exceptional reciprocal mass is `O(L/Y)` (including only primes above Y). The resulting expected survival majorizes the desired weight. For each choice of deletions the sieve costs `≪ V′ ∏(1−ρ(r)/r)` for `ρ(r)≤3` forbidden classes: the local upper dimension-three bound is uniform by Mertens, and at level `(V′)^{1/2}` the squarefree remainder `≤3^{ω(e)}` sums to `O((V′)^{1/2} (log(2V′))^{O(1)})`, absorbed for large V′. Taking expectations gives the factor `≪T(X)^d` in (8) by Mertens. In (9) the extra prime factor costs `≪(log L)/L` (the lost primes above `2ηL` dividing α have bounded reciprocal sum), and the other forms cost `≪L^{d(a−1)}`. This proves both estimates including when no weight prime is sieved.
+For (9) first fix k modulo W. At a prime not dividing α, p runs through all classes, so the surviving fraction is `≪Δ F(|α|)/q` (or without `/q`), by dropping the single sign at q and allowing for all primes dividing α. The resulting progressions have length at least `P^.06`. In (8) use the original interval. Apply the dimension-three upper-bound fundamental lemma of sieve theory (arbitrary sifting sets) on each interval of length V′ thus obtained, through `(V′)^c₀` for a sufficiently small fixed `c₀>0`. In (9) always forbid the root of p at primes above `2ηL` not dividing α. At each prime above Y independently forbid the ν roots of the other forms with probability `1−z`, except at factors of M, leading coefficients or pairwise determinants with each other or p. Their total exceptional reciprocal mass is `O(L/Y)` (including only primes above Y). The resulting expected survival majorizes the desired weight. For each choice of deletions the sieve costs `≪ V′ ∏(1−ρ(r)/r)` for `ρ(r)≤3` forbidden classes: the local upper dimension-three bound is uniform by Mertens, and at level `(V′)^{1/2}` the squarefree remainder `≤3^{ω(e)}` sums to `O((V′)^{1/2} (log(2V′))^{O(1)})`, absorbed for large V′. Taking expectations gives the factor `≪T(X)^ν` in (8) by Mertens. In (9) the extra prime factor costs `≪(log L)/L` (the lost primes above `2ηL` dividing α have bounded reciprocal sum), and the other forms cost `≪L^{ν(a−1)}`. This proves both estimates including when no weight prime is sieved.
 
 **Progressions and harmless factors.** For any fixed `k≥1, 0<δ<1` there is a constant K such that
 
     F(d)^k ≪ ∑_{e|d, e≤d^δ, e squarefree, P⁺(e)≤2ηL} K^{ω(e)}.      (10)
 
-Take all subsets of the smallest `⌊δ log₂ F(d)⌋` primes counted by F, with base-two logarithm here, and choose K large. Their product is at most `d^δ`. This is the short-divisor device of FERRY §2. For `m≤Y` and unit class j modulo m, it gives
+Take all subsets of the smallest `⌊δ log₂ F(d)⌋` primes counted by F, with base-two logarithm here, and choose K large. Their product is at most `d^δ`. This is the short-divisor device of FERRY §2. For `m≤Y` and unit class λ modulo m, it gives
 
-    ∑_{Y^10<u≤P^3, u≡j mod m} w_M(u) F(u)/u ≪ L^{a+o(1)}/m.            (11)
+    ∑_{Y^10<u≤P^3, u≡λ mod m} w_M(u) F(u)/u ≪ L^{a+o(1)}/m.            (11)
 
 On `u∼X` expand (10) with `δ=.1`, count the progressions of step `em` by (8), and use `∑ K^{ω(e)}/e≪(log L)^{O(1)}` over the indicated squarefree small-prime products. The dyadic sum of `T(X)` is `O(L^a)`.
 
@@ -148,7 +150,7 @@ For `R≤L^{20}` this is harmonic summation over multiples of q and the ordinary
 
 by (7); the possibly shared q costs just a bounded Euler factor. Summing the dyads gives (12), since above Y the logarithmic summand is proportional to `(log X)^{3z−1}`.
 
-For the separate assertion `P⁺(R)>Y`, choose `κ′>κ` with `β+γ+3κ′<1`. Up to `exp(L^{κ′})` the preceding argument without w gives `≤L^{β+3κ′+o(1)}/q`. Above that cutoff, even dropping `q|R`, the sum on Y-smooth R is smaller than every inverse power of L. Indeed the harmonic mass of those R is `≪L^{O(1)} exp(−L^{κ′}/log Y)` by Rankin at `1/log Y` and Mertens. The harmonic second moment of `F(R)τ₃(C)` through `P^.9` costs only log powers by Cauchy and ordinary divisor moments on R and C separately. This proves the required small-label assertions.
+For the separate assertion `P⁺(R)>Y`, use the fixed κ′ from §1. Up to `exp(L^{κ′})` the preceding argument without w gives `≤L^{β+3κ′+o(1)}/q`. Above that cutoff, even dropping `q|R`, the sum on Y-smooth R is smaller than every inverse power of L. Indeed the harmonic mass of those R is `≪L^{O(1)} exp(−L^{κ′}/log Y)` by Rankin at `1/log Y` and Mertens. The harmonic second moment of `F(R)τ₃(C)` through `P^.9` costs only log powers by Cauchy and ordinary divisor moments on R and C separately. This proves the required small-label assertions.
 
 ## 5. All larger static labels: switch before sieving
 
@@ -167,6 +169,8 @@ Any common prime would divide n and hence not tj, and `(E,B)=(th,B)=1`. Thus A l
 In the other cases `ptj B>th A`, so
 
     P tj/4 ≤ n A D ≪ P tj.                                           (14)
+
+This gives `B≤n+th A≪PH²` and `AD≪PH` by (13)–(14), hence `R≪P²H³`. In Case 1, `A≤ptjB+n≪PH²` and `BD≤H`, giving `R≪PH³`; §2 already bounds the p-independent labels. Thus the automatic static height bound needs no assumption on R.
 
 Also `(s,th)=1` and `(s,tj)=(4,tj)` by (5), (13).
 
@@ -224,12 +228,12 @@ Take X or Y with `R≤Y` divisible by a mark q. In (4) extract any p-letter from
 
 Here `p∤N`, and `q|m` follows from `q>H`. All entries used as divisors modulo m are units. In particular `A,B` are the coprime numerator and denominator of `v₀/u` after removing p. We count with `w(N)`, retaining the upper bound (12) simultaneously on these faces. The details below let both of the smaller factors be arbitrarily structured; they need not be smooth or bounded by powers of L.
 
-Index `A,D,B` by the distinct exponents `1,0,−1`. Choose a largest factor x, of index s, and call the other two u,v with their respective indices. With u,v fixed,
+Index `A,D,B` by the distinct exponents `1,0,−1`. Choose a largest factor x, of index ι, and call the other two u,v with their respective indices (local variables in §6, not the STAND vector). With u,v fixed,
 
-* X: `p=4uv x−R`; on substituting `p≡4uv x mod m` the exponent on x in (19) is `i+s`.
+* X: `p=4uv x−R`; on substituting `p≡4uv x mod m` the exponent on x in (19) is `i+ι`.
 * Y: `p=(4uv x−1)/R`; x is in one unit class modulo R. Eliminate it modulo m by `x≡(4uv)^{−1}`.
 
-If on X `i+s≠0`, x is in at most `2^{ω(m)}` classes modulo m, since the nonzero exponent has absolute value at most two and m is odd. On fixing each class we have a parameter interval of length `≍P/(uvm)`, exceeding `P^.3` since x is largest and `Y=P^{o(1)}`. Use (9) without the extra q condition with weight `w(uv) w_{uv}(x)`; the affine zeros are distinct. Its slope loss is `O(F(uv) F(m))`. The total per `t,h,j`, in §2 units, is
+If on X `i+ι≠0`, x is in at most `2^{ω(m)}` classes modulo m, since the nonzero exponent has absolute value at most two and m is odd. On fixing each class we have a parameter interval of length `≍P/(uvm)`, exceeding `P^.3` since x is largest and `Y=P^{o(1)}`. Use (9) without the extra q condition with weight `w(uv) w_{uv}(x)`; the affine zeros are distinct. Its slope loss is `O(F(uv) F(m))`. The total per `t,h,j`, in §2 units, is
 
     ≪ L^{a−1+o(1)} ∑_{u,v≤P³} w(uv) F(uv)/(uv) · ∑_{m≤Y, q|m} 2^{ω(m)} F(m)/m
     ≤ L^{a−1+2a+2κ+o(1)}/q,                                         (20)
@@ -238,9 +242,9 @@ by (7) and Mertens (separate one q in the m sum). We may lose `L^{2κ}` because 
 
 Otherwise, on both X and Y, (19) requires
 
-    4^(−s) (h/j) u^c v^d ≡ −1 mod m,                               (21)
+    4^(−ι) (h/j) u^c v^d ≡ −1 mod m,                               (21)
 
-where c,d are the other two indices minus s, both nonzero, of absolute value at most two. The largest factor sieve has length `≍P/(uv)` in the variable x or its Y progression parameter, and p slope `4uv`. Its cost is `≤L^{a−1+o(1)} w(uv) F(uv)/(uv)` in §2 units. When one remaining factor, say u, exceeds `Y^10`, (21) puts it in at most `2^{ω(m)}` unit classes. Use (11) with `M=v` and sum v by (7). This gives at most the right side of (20).
+where c,d are the other two indices minus ι, both nonzero, of absolute value at most two. The largest factor sieve has length `≍P/(uv)` in the variable x or its Y progression parameter, and p slope `4uv`. Its cost is `≤L^{a−1+o(1)} w(uv) F(uv)/(uv)` in §2 units. When one remaining factor, say u, exceeds `Y^10`, (21) puts it in at most `2^{ω(m)}` unit classes. Use (11) with `M=v` and sum v by (7). This gives at most the right side of (20).
 
 **Choosing the marks for the short-factor remainder.** If `u,v≤Y^10`, let G be the sum of numerator and denominator of the left side in (21), just clearing its negative powers. Thus `m|G` and `(m,2hj u v)=1`. We use the uniform bound
 
@@ -262,7 +266,7 @@ since `5κ<1+2a`. This finishes the weighted bound on both moving faces.
 
 ## 7. The same launches do pay with new large factors
 
-**Static multipliers.** Here the input primes are still to be selected. To show nonvacuity we use a high moment on **integers** in the sign profile; this is not a single-integer lower bound. Fix `0<ε<1`, choose an integer `k>10/ε`, `δ=1/(200k)`. Fix odd `R₀` and any coprime d as in §1, using `R₀d≤(log(2P))^{2−ε}`. Take any unit class `a₀=−p mod R₀`. Use positive u,v in `[P^{δ/10},P^{δ/5}]` satisfying
+**Static multipliers.** Here the input primes are still to be selected. To show nonvacuity we use a high moment on **integers** in the sign profile; this is not a single-integer lower bound. Fix `0<ε<1`, choose an integer `k>10/ε`, `δ=1/(200k)`. Fix odd `R₀` and any coprime d as in §1, using `R₀d≤(log(2P))^{2−ε}`. Let `a₀≡−p mod R₀`, fixed by the unit class of p modulo `R₀` over which the moment argument later sums. Use positive u,v in `[P^{δ/10},P^{δ/5}]` satisfying
 
     du≡a₀v mod R₀,      (v,R₀d)=1,      (u,v)=1.
 
@@ -278,7 +282,7 @@ We have
 
     μ = ∑_r N_r/r ≫_ε L² φ(R₀)φ(d)/(R₀d)².                           (23)
 
-Indeed on a full r-dyad `T<r≤2T`, Bombieri–Vinogradov counts `∑ N_r` with main term `≫(T/L)∑1/(duv)`. The progression for r is reduced since `(R₀,4duv)=1`. Every modulus `m=4duv` here is `≤T^.45` and occurs at most `τ(m)` times. For maximum reduced-class errors `E_m` with the logarithmic integral main term, `∑ E_m≪_K T/L^K` for every fixed K, and `∑τ(m)^2 E_m≪ T L^{O(1)}` by `E_m≪T/φ(m)` and divisor moments. Cauchy makes the loss negligible uniformly. Divide by `2T` and sum the `≫_ε L` dyads, proving (23). In particular `μ≥L^{ε−o(1)}`.
+Indeed on a full r-dyad `T<r≤2T`, Bombieri–Vinogradov counts `∑ N_r` with main term `≫(T/L)∑1/(duv)`. The progression for r is reduced since `(R₀,4duv)=1`. Every modulus `m=4duv` here is `≤T^.45` and occurs at most `τ(m)` times. For maximum reduced-class errors `E_m` with the logarithmic integral main term, `∑ E_m≪_K T/L^K` for every fixed K, and `∑τ(m)^2 E_m≪ T L^{O(1)}` by `E_m≪T/φ(m)` and divisor moments. Cauchy makes the loss negligible uniformly. Divide by `2T` and sum the `≫_ε L` dyads, proving (23). In particular `μ≥L^{ε−o(1)}` using `φ(R₀d)/(R₀d)≫1/log log(3R₀d)`; we need only this lower bound, not a uniform two-sided estimate.
 
 For integers in the dyad in one compatible class modulo `[W,R₀]`, count the r for which the integer falls in one of these `N_r` classes. The `2k`-th moment about μ is `≪_ε μ^k`: for independent Bernoulli variables of means `N_r/r`, every index must occur at least twice in a contributing centered product, each distinct index costing at most its mean. For the actual integers, each tuple of at most `2k` primes has the same expectation up to `O([W,R₀] P^{4δk}/P)` by full CRT periods (the r are prime to the base modulus). Even summed over at most `P^{4δk}` tuples this is negligible. Thus the fraction with fewer than `μ/2` successes is `≪_ε μ^{−k}`. This is uniform in the chosen class. Sum over the classes realizing the profile and unit at `R₀` (all candidate primes are units), and over `O(L^3)` starting pairs `R₀,d`. Even among integers this loses `o(ΔP/L)` since the profile occupies `O(ΔP)` integers. This proves the claimed simultaneous supply on the surviving primes. The selected r lie in the stated p-range and `R₀r<p` for large P.
 
@@ -287,18 +291,18 @@ For integers in the dyad in one compatible class modulo `[W,R₀]`, count the r 
     I = {primes r : exp(L^.01)<r≤P^{1/(100 log L)}},
     σ = ∑_{r∈I} 1/r = .99 log L − log log L + O(1).
 
-We show that failure of the claimed ordinary multiplicity costs `o(1)` in §2 units. For any specified set of `j≤⌈4 log L⌉` members of I with product D, the cost that these are **exactly** the primes of I dividing N is
+We show that failure of the claimed ordinary multiplicity costs `o(1)` in §2 units. For any specified set of `J≤⌈4 log L⌉` members of I with product D, the cost that these are **exactly** the primes of I dividing N is
 
     ≪ (log L) exp(−σ)/D.                                            (24)
 
-Indeed `D≤P^.05` and each required prime fixes one unit class of p. In the compatible progressions modulo WD use the same upper sieve as in (9) for primality of p; for each other prime of I forbid also `N=0`, a different class. The upper endpoint of I is eventually below the sieve limit. The extra product costs `O(exp(−σ))` by Mertens since the reciprocal sum of the j omitted primes is negligible. Without the extra conditions the bound is `≪(log L)/D`; hence the cost for at least `⌈4 log L⌉` primes is `o(1)` by summing that bound at this j (`(log L) σ^j/j!=o(1)`). The cost for `j<.95 log L` is also `o(1)` by (24) and the lower tail of a Poisson variable of mean σ (exponential Markov gives `exp(−c log L)` for an absolute c>0).
+Indeed `D≤P^.05` and each required prime fixes one unit class of p. In the compatible progressions modulo WD use the same upper sieve as in (9) for primality of p; for each other prime of I forbid also `N=0`, a different class. The upper endpoint of I is eventually below the sieve limit. The extra product costs `O(exp(−σ))` by Mertens since the reciprocal sum of the J omitted primes is negligible. Without the extra conditions the bound is `≪(log L)/D`; hence the cost for at least `⌈4 log L⌉` primes is `o(1)` by summing that bound at this J (`(log L) σ^J/J!=o(1)`). The cost for `J<.95 log L` is also `o(1)` by (24) and the lower tail of a Poisson variable of mean σ: exponential Markov gives `exp(−(c+o(1))log L)` with `c=.99−.95+.95 log(.95/.99)≈8·10⁻⁴` before the `log L` loss.
 
-For the remaining j the sum of `1/D` over bad j-sets is at most `σ^j/j!` times the failure probability for j independent samples with weights `1/(rσ)`, counting only distinct draws on the left. Failure here means too few signed exponent vectors giving `−1 mod R`. By Siegel–Walfisz with partial summation, the joint residues are within `O(L^{−5})` in total variation of independent uniform elements of the unit group G: `R≪L` is bounded by a fixed power of the logarithm of the lower endpoint, so use an arbitrarily high fixed log saving before summing over residues and j.
+For the remaining J the sum of `1/D` over bad J-sets is at most `σ^J/J!` times the failure probability for J independent samples with weights `1/(rσ)`, counting only distinct draws on the left. Failure here means too few signed exponent vectors giving `−1 mod R`. By Siegel–Walfisz with partial summation, the joint residues are within `O(L^{−5})` in total variation of independent uniform elements of the unit group G: `R≪L` is bounded by a fixed power of the logarithm of the lower endpoint, so use an arbitrarily high fixed log saving before summing over residues and J.
 
-For uniform elements, among the `3^j−1` nonzero words of exponents `−1,0,1`, the expected number giving −1 is `M=(3^j−1)/|G|`. Two words of different support give independent values (a two-column minor is a unit). With equal support but not equal up to global sign there is a minor of determinant ±2, so the joint probability is `≤4/|G|²` since `|G[2]|≤4`. There are `≤5^j` ordered pairs of equal support, and at most twice the word count of equal or opposite pairs. Thus the probability of fewer than `M/2` successes is `≪1/M+(5/9)^j`, by Chebyshev. Here `M≫L^{.95 log 3−1}≫L^.04`. Summing (24) with these failure probabilities costs `o(1)`. For actual distinct primes of N the signed vectors give different rational ratios by unique factorization, costing only one copy of each prime. They give unit completions by §1, identifying at most two vectors per unordered pair. This works separately on both faces, so both multiplicities hold after deleting `o(1)` units.
+For uniform elements, among the `3^J−1` nonzero words of exponents `−1,0,1`, the expected number giving −1 is `M=(3^J−1)/|G|`. Two words of different support give independent values (a two-column minor is a unit). With equal support but not equal up to global sign there is a minor of determinant ±2, so the joint probability is `≤4/|G|²` since `|G[2]|≤4`. There are `≤5^J` ordered pairs of equal support, and at most twice the word count of equal or opposite pairs. Thus the probability of fewer than `M/2` successes is `≪1/M+(5/9)^J`, by Chebyshev. Here `M≫L^{.95 log 3−1}≫L^.04` since `.95 log 3−1≈.0437`; both this and the Poisson estimate are purely asymptotic, with no numerical onset claimed. Summing (24) with these failure probabilities costs `o(1)`. For actual distinct primes of N the signed vectors give different rational ratios by unique factorization, costing only one copy of each prime. They give unit completions by §1, identifying at most two vectors per unordered pair. This works separately on both faces, so both multiplicities hold after deleting `o(1)` units.
 
 ## 8. Conclusion and gap at a prescribed input
 
-Multiply (12) and the §6 bounds by `L^{b log(1/z)}` for budgets (respectively two-bin products) having at most `b log L` distinct primes above Y. Sum over the `O(L^γ)` marks. The cost in §2 units is `o(1)` by (2), and the S smooth-label losses separately sum to `o(1)` by §§4–5. After §7's additional deletion this leaves `≫ΔP/L` soluble primes on the selected dyads, proving §1.
+Multiply (12) and the §6 bounds by `L^{b log(1/z)}` for budgets (respectively two-bin products) having at most `b log L` distinct primes above Y. Sum over the `O(L^γ)` marks. The cost in §2 units is `o(1)` by (2), and the S losses for all marked labels through `exp(L^{κ′})` and all larger smooth labels separately sum to `o(1)` by §§4–5. After §7's additional deletion this leaves `≫ΔP/L` soluble primes on the selected dyads, proving §1.
 
 For the proposed short-vector route this rules out simply increasing the number of small prepaid factors, keeping the initial mark, and permitting a bounded list of arbitrarily large extra primes in the budget. It does **not** preclude a multiplier with unrestricted factorization of `4C−1` and C, or a switch to an unrelated negative prime. On a new static label the exact condition (1) is still to be forced; on the moving faces the mere presence of many large primes is not a proof of the required opposite divisors. No transfer from packet size alone to an actual solution at a prescribed prime is established.
