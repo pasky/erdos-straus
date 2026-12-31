@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: For every `0<κ<1/4` there are arbitrarily large **pairs** of soluble primes `p≡1 (840)` with the same seven-chart minimum `f>exp((log p)^κ)` and the same small prime digits (§4), both soluble at the first possible additive shift 3, but with least diagonal sign repair costs **3 and f**, respectively.
+Result: For every `0<κ<1/4` there are arbitrarily large **pairs** of soluble primes `p≡1 (840)` in `(X,2X)` with the same seven-chart minimum `f>exp((log p)^κ)` and the same residue modulo every prime `≤(log(2X))^{3κ}`, both soluble at the first possible additive shift 3, but with least diagonal sign repair costs **3 and f**, respectively.
 
-Label: PROVED relative to [z135 MESHES §§1–3](../z135/MESHES.md) and its §0 inputs, including the clean prime scales, safe path and ordered-square transfer specified there, [z78 WILD_ES §6](../z78/WILD_ES.md) for the Elsholtz–Tao (ET) table, the fixed-dimension fundamental lemma of sieve theory, Mertens and the divisor bound. §§1–3 elementary apart from the ET dictionary. No GRH or Dickson. No effective onset or priority claim.
+Label: PROVED relative to [z135 MESHES §§1–3](../z135/MESHES.md) **as modified in §§4–5**, its §0 inputs, [z78 WILD_ES §6](../z78/WILD_ES.md) for the Elsholtz–Tao (ET) table, the fixed-dimension fundamental lemma of sieve theory, Mertens and the divisor bound. §§1–3 elementary apart from the ET dictionary. §§4–5 rerun MESHES A at the interface level: the enlarged f-free ET list, 25-digit conditioning of BYPASS/BLIND, q-pin, extra probes and multiplication by the y-pin indicator are adaptations here, not covered by the MESHES reviews. We use the safe path, ordered-square estimates and clean-scale transfer without re-deriving them. MESHES is internal only; its review fixes were not separately audited. No GRH or Dickson. No effective onset or priority claim.
 
-Scope: All signed 4/p triples of nonzero winding (after scaling, ordinary signed solutions), either type, either sign of integer multiplier, all lifts in the circle and arbitrary changes of type. This is a barrier for **small common multipliers** in this operation. Neither existence of any repair at a prescribed prime nor ES is proved. The input is not allowed to be a zero-sum identity over the rationals; see §1.
+Scope: Mixed-sign sources with nonzero winding j, either type, either sign of common integer multiplier, all lifts in the circle and arbitrary changes of type. Cost is **|multiplier × j|**, i.e. `|M|` after normalization to winding one. For `|j|>1` this does not exclude small multipliers alone. Rational zero sums are excluded. Neither existence of a repair at a prescribed prime nor ES is proved.
 
-Review: none
+Review: Cross-lab Opus [A](../../data/z136/xreview/REVIEW_DIAGONAL_OPUS.md) (`c1d96550b`) and [B](../../data/z136/xreview/REVIEW_DIAGONAL_OPUSB.md) (`9febd0c01`), both ACCEPT-WITH-FIXES on `b94a66656`. Both checked §§1–3.1 line by line, §§4–5 arithmetic, probe/tail estimates and sieve, with the imported construction at interface only. A checked y-pin disjointness and log cost, B also the moment scaling. Neither re-audited the upstream analytic proofs or the modified transfer end to end. Both replayed bounded (2) enumerations and examples; A also tested (1) directly at six primes, B enumerated (3) through cost 30 at both examples (ranges in A §1, B §§1.5–1.7). No asymptotic-scale or full D census. Fixes below not separately reviewed.
 
 Triage: BARRIER-SCOPED
 
@@ -28,18 +28,18 @@ An integer `M≠0` repairs it if for each i there exists a positive integer `Y�
 
 Write `m=|M|`, and `D(p)` for the least cost m over all mixed-sign sources, infinity if none. The lifts sum to `4K` with K a **positive integer**; hence `(K Yᵢ)` gives ES. Any mixed-sign zero triangle on the circle with nonzero winding can be normalized to the source above: if the terms `p/Xᵢ` sum to `4j` with `0≠j∈ℤ`, multiply the denominators by j and the old multiplier by j. Our price in this formulation is the absolute product of multiplier and winding. A rational sum of exactly zero lacks this normalization; arbitrary such identities would give very different input. We do not allow different multipliers in (1). Products of successive integer multiplications without any intermediate rescaling still act by their product in the circle.
 
-In **either** a signed or positive solution, one or two of the denominators contain p, each to the first power. None and all are impossible by clearing and size, respectively. If any valuation exceeds one there must be two such terms by cancellation, leaving `|4/p−1/X|≤2/p²` for the other. Thus `0<X≤p²/(4p−2)<p/2`, giving `0<|4X−p|≤2X/p<1`. Apply this also to the solution from the lifts, so `p∤K` and no `Yᵢ` contains `p²`.
+In **either** a signed or positive solution, one or two of the denominators contain p, each to the first power. Clearing denominators forces at least one multiple of p; if all three contained p then `4=∑ p/Xᵢ` would have absolute value at most 3. If any valuation exceeds one there must be two such terms by cancellation, leaving `|4/p−1/X|≤2/p²` for the other. Thus `0<X≤p²/(4p−2)<p/2`, giving `0<|4X−p|≤2X/p<1`. Apply this also to the solution from the lifts, so `p∤K` and no `Yᵢ` contains `p²`.
 
 Write each input term `p/Xᵢ` as `±rᵢ/dᵢ` reduced, and the lift as `Rᵢ/dᵢ′`. Each coefficient vector `(rᵢ)` or `(Rᵢ)` contains both 1 and p. All d's are p-free. Set
 
     μᵢ=m/(m,dᵢ),   eᵢ=sign(M/Xᵢ) μᵢ,   nᵢ=eᵢ rᵢ.
 
-The reduced denominators after multiplying are `dᵢ′=dᵢ/(m,dᵢ)`, since (1) adds integers. Write their lcm as L. The labels `bᵢ=L/dᵢ′` are pairwise coprime: a prime in two divides the third by summing the lifts, since it is not p, contradicting the lcm. Put `B=b₁b₂b₃`, `L=GB`. We have
+The reduced denominators after multiplying are `dᵢ′=dᵢ/(m,dᵢ)`, since (1) adds integers. Write their lcm as L₀. The labels `bᵢ=L₀/dᵢ′` are pairwise coprime: a prime in two divides the third by summing the lifts, since it is not p, contradicting the lcm. Put `B=b₁b₂b₃`, `L₀=GB`. We have
 
     ∑ nᵢ bᵢ = 4M GB,     ∑ Rᵢ bᵢ = 4K GB,
     nᵢ ≡ Rᵢ (mod 4G bⱼ bₖ),    |eᵢ| divides m,    eᵢ≡1 (4).           (2)
 
-The e's have mixed signs. In particular no `m<3` works. Conversely (2) with the stated signs, positive G, labels, K, coefficient patterns and p-free L gives (1) by `Xᵢ=(M/eᵢ)(p/rᵢ)dᵢ′`, `Yᵢ=(p/Rᵢ)dᵢ′`, `dᵢ′=L/bᵢ`; the congruence makes `eᵢ` a unit at `dᵢ′`.
+The e's have mixed signs. In particular no `m<3` works. Conversely (2) with the stated signs, positive G, labels, K, coefficient patterns and p-free L₀ gives (1) by `Xᵢ=(M/eᵢ)(p/rᵢ)dᵢ′`, `Yᵢ=(p/Rᵢ)dᵢ′`, `dᵢ′=L₀/bᵢ`; the congruence makes `eᵢ` a unit at `dᵢ′`.
 
 **ET bound.** For the two labels u,v with the same output coefficient, the third label w divides `u+v`. Writing `l=(u+v)/w`, either `4KGuv=p+l` or `4KGuv=pl+1`. Thus the seven-chart minimum `H_ES` of z78 WILD_ES §6 is at most `4uv` (II1 or I4). Also `p≡1 mod 4uv` is impossible: it would give `l≡−1 mod 4uv` but `l≤u+v<4uv−1`.
 
@@ -60,6 +60,8 @@ The e's have mixed signs. In particular no `m<3` works. Conversely (2) with the 
       p≡−h (A),       p x≡−y (R),       (A,R)=1,
       H_ES(p)≤4xyh≤A m,               A≪m p^(2/3).                  (3)
 
+Thus every such repair yields a z78 §6 chart hit: II1, I4 or II2 at period `≤1000m⁶`, or I2 at `4xyh≤Am` with an extra test modulo `R=mA+h`. This is not a new search outside the charts. Here R is a modulus, not a slot coefficient `Rᵢ`; the z78 parameter called f is h in I2 and II2, distinct from the endpoint prime f of §3.1.
+
 In this second branch (before imposing any minimum on A) the congruences themselves produce the transport if `h|m, h≡3 (4), (A,R)=1, (x,y)=1, p>m`. With `z=(p x+y)/R`, use labels `x,y,z`, coefficients
 
     n=(p,1,−h),      output=(p,1,p),      K=m+(p+h)/A.                 (4)
@@ -68,16 +70,16 @@ The sums and congruences in (2) are immediate. For p-free labels, `x,y<p` by `A|
 
 **Proof, first cases.** Call a slot literal if `rᵢ=Rᵢ` and `eᵢ=1`; rigid if `rᵢ=Rᵢ` but `eᵢ≠1`; switched if `rᵢ≠Rᵢ`. Rigid i gives `4G bⱼ bₖ≤m+1` by (2). For switched i,j with different output coefficients, the remaining label `bₖ` divides `eᵢeⱼ−1` by (2). This difference is nonzero: otherwise both e's are 1 by the mod-4 condition, making `p≡1` at both full complementary moduli, hence modulo `4B`, impossible by §1. So `bₖ≤m²+1`.
 
-With two or more rigid slots all labels are bounded by `m+1`. With one rigid i and at least one switched among j,k, the two latter labels are bounded by `m+1`. If their output coefficients agree then `bᵢ≤bⱼ+bₖ`. If they differ, two switches give the preceding bound, and just one switch makes their source coefficients agree. Then `bᵢ|eⱼ bⱼ+eₖ bₖ`, with the latter nonzero: a cancellation would leave `nᵢ=4M G bⱼ bₖ`, impossible as `|eᵢ|` divides m and `rᵢ` is odd. Hence `bᵢ≤2m(m+1)`. With all slots switched, compare each repeated output coefficient with the singleton. The repeated labels are at most `m²+1` and the singleton is at most their sum. All these bounds suffice by the ET bound.
+With two or more rigid slots all labels are bounded by `m+1`. With one rigid i and at least one switched among j,k, the two latter labels are bounded by `m+1`. If their output coefficients agree then `bᵢ≤bⱼ+bₖ`. If they differ, two switches give the preceding bound, and just one switch makes their source coefficients agree. Then `bᵢ|eⱼ bⱼ+eₖ bₖ`, with the latter nonzero: a cancellation would leave `nᵢ=4M G bⱼ bₖ`, impossible since `nᵢ=eᵢrᵢ` is odd (`eᵢ≡1 mod 4` and `rᵢ∈{1,p}`) and the right side is divisible by four. Hence `bᵢ≤2m(m+1)`. With all slots switched, compare each repeated output coefficient with the singleton. The repeated labels are at most `m²+1` and the singleton is at most their sum. All these bounds suffice by the ET bound.
 
-With two literal slots and a rigid third, the latter has negative sign, `e₃=−h`. Put `x=b₁,y=b₂`. Thus `h≡−1 mod 4xy` and `h|r₁x+r₂y` by (2). Equal coefficients are impossible since `x+y<4xy−1≤h` and `p>h`. Say `r₁=p,r₂=1`. This gives II2 with period h: `h=4xy d−1`, `p≡−4y²d mod h`. Indeed x is a unit with inverse `4yd` there.
+With two literal slots and a rigid third, the latter has negative sign, `e₃=−h`. Put `x=b₁,y=b₂`. Thus `h≡−1 mod 4xy` and `h|r₁x+r₂y` by (2). Equal coefficients are impossible since `x+y<4xy−1≤h` and `p>h`. Say `r₁=p,r₂=1`. This gives II2 with period h: `h=4xy d₀−1`, `p≡−4y²d₀ mod h`. Indeed x is a unit with inverse `4yd₀` there.
 
 **One literal, two switched.** The switched outputs must differ, else one of the vectors would be constant. Put the literal last and let x,y,z be the labels in order. The patterns are
 
     output=(p,1,1),     n=(t,vp,1),     or
     output=(1,p,p),     n=(tp,v,p),
 
-with signed `t,v` among the e's. Then `z≤m²+1`, `y+z=l x`, `y|t x+z`. The last sum is nonzero by the cancellation argument above. If `x=1`, then `y≤m+z`. For `x≥2`, `y|l+t` by `(y,z)=1`; unless `l=−t`, this gives `y≤(y+z)/2+m`, so `y≤z+2m`.
+with signed `t,v` among the e's. Then `z≤m²+1`, `y+z=l x`, `y|t x+z`. The last sum is nonzero by the same odd-versus-multiple-of-four argument. If `x=1`, then `y≤m+z`. For `x≥2`, `z≡lx mod y` gives `y|x(t+l)`, hence `y|l+t` by `(x,y)=1`; unless `l=−t`, this gives `y≤(y+z)/2+m`, so `y≤z+2m`.
 
 In the exceptional case `l=−t≤m`, the first equation in (2) reads `4M Gxz=vp−1` or `v−p`. In either case `|v|` divides m and hence divides 1 or p, so `v=1`. Thus `4m Gxz=p−1`; also `4K Gyz=p+l` or `pl+1`, respectively. Using `l x=y+z` gives
 
@@ -107,17 +109,17 @@ Hence `A≤4mG y²+4Gh y d≤2mK²`. As `A≤p+h` and `K=m+(p+h)/A≪mp/A`, this
 
 If M is positive then `j=(x−h z)/y` is a positive integer less than x, and `h<x`. But `pj≡ph≡−1 mod 4x`, forcing `j=h`; then `h|4M G xz` contradicts `pj+1=4M G xz`.
 
-If M is negative put `D=(h z−x)/y>0`. Then `pD=4mGxz+1` and `D≡−h mod 4Gx`. Eliminating z gives, with `n=m/h`,
+If M is negative put `D=(h z−x)/y>0`. Then `pD=4mGxz+1` and `D≡−h mod 4Gx`. Eliminating z gives, with `u₀=m/h`,
 
-    p=nA+t,            D t=4nG x²+1,          A|h t+1.
+    p=u₀A+v₀,            D v₀=4u₀G x²+1,          A|h v₀+1.
 
-Consequently `D≤(4mGx²+h)/(A−1)≤2m x/y`. Thus the positive integer `d=(D+h)/(4Gx)` is at most `m/G`. Multiplying `D t=4nGx²+1` by `4G d²` gives `D|n h²+4G d²`, so `D≤5m²`. Now `x≤(D+h)/(4G)≤2m²`, `y≤2m x≤4m³`, `z=(x+D y)/h≤6m³`. Apply the ET bound. This completes the proposition. ∎
+Consequently `D≤(4mGx²+h)/(A−1)≤2m x/y`. Thus the positive integer `w₀=(D+h)/(4Gx)` is at most `m/G`. Multiplying `D v₀=4u₀Gx²+1` by `4G w₀²` gives `D|u₀ h²+4G w₀²`, so `D≤5m²`. Now `x≤(D+h)/(4G)≤2m²`. Since `D≥1`, `y≤Dy≤2mx≤4m³`, and using this bound on the **product** gives `z=(x+Dy)/h≤(1+2m)x/h≤6m³`. Apply the ET bound. This completes the proposition. ∎
 
 ### 3.1. The endpoint digit
 
 Suppose f is a prime `≡−1 mod 24`, `p≡−2/3 mod f`, `m<f`, `p>1000f⁸`. Then a repair **outside (3)** gives a successful ET period `≤1000m⁶` **not divisible by f**.
 
-Indeed in the case from `−ph` to 1 with M negative, `d≤m/G` forces `G≤m`, so `p≤4mGxz+1≤48m⁷+1`, excluded. The two-literal rigid case gives period `h≤m`. All other short-period cases of §2 used the period `4uv` on two labels, with at least two nonliteral slots. If f divides a label, some **other** slot i is nonliteral. It cannot be rigid, which would force `4f≤m+1`. If switched, (2) gives `eᵢ≡p` or `p eᵢ≡1 mod f`. But all possible representatives with `|eᵢ|<f` are
+Indeed in the case from `−ph` to 1 with M negative, `w₀≤m/G` forces `G≤m`, so `p≤4mGxz+1≤48m⁷+1`, excluded. The two-literal rigid case gives period `h≤m`. All other short-period cases of §2 used the period `4uv` on two labels, with at least two nonliteral slots. If f divides a label, some **other** slot i is nonliteral. It cannot be rigid, which would force `4f≤m+1`. If switched, (2) gives `eᵢ≡p` or `p eᵢ≡1 mod f`. But all possible representatives with `|eᵢ|<f` are
 
     −2/3:   (f−2)/3,   −(2f+2)/3;     −3/2:   (f−3)/2,   −(f+3)/2.
 
@@ -125,7 +127,7 @@ These are `3,0,2,3` modulo four, respectively, whereas `eᵢ≡1`. ∎
 
 ## 4. A separation at the same two search minima
 
-**Theorem.** Fix `0<κ<1/4` and `ε>0`. On unbounded scales X, put `L=log X`. Choose the endpoint primes f,g in [MESHES §§1–2](../z135/MESHES.md) with `λ=κ` as there. Thus
+**Theorem.** Fix `0<κ<1/4` and `ε>0`. On unbounded scales X, put `L=log X`. In §§4–5 the notation is local: d in (5) is a scale exponent, n a period (not the vector in (4)), and t in (7)–(8) a pin prime. Choose the endpoint primes f,g in [MESHES §§1–2](../z135/MESHES.md) with `λ=κ` as there. Thus
 
     f≡−1 (24),    g≡7 (8),    f≍exp(L^a),    g≍exp(L^d),
     κ<a<c<1/4,    c<d<min(1/3,2a),    s₁=max(3c,2d)<3κ+ε.           (5)
@@ -139,7 +141,7 @@ but with
     large cost:      D(p) = f,
     small cost:      D(p) = 3.
 
-Here `P_ET` minimizes the largest prime of a hit period through p; J is the least positive rational height at a nonresidue of negative continued-fraction length at most three, and `A_min` the least positive integer representative of length exactly three, as in MESHES §1. The endpoint g gives an actual solution, independently of any sign repair. In both populations there is even a Type I solution with least denominator `(p+3)/4`, via the same auxiliary prime q below. The two populations may use the **same residue of p modulo every prime through `(log(2X))^{3κ}`**. The strong data on J and `P_ET` are inherited, not improvements of their individual bounds. This separates the cost of a common multiplier from the first additive shift even when the small-prime residues and both search minima are the same.
+Here `P_ET` minimizes the largest prime of a hit period through p; J is the least positive rational height at a nonresidue of negative continued-fraction length at most three, and `A_min` the least positive integer representative of length exactly three, as in MESHES §1. The endpoint g gives an actual solution, independently of any sign repair. In both populations there is even a Type I solution with least denominator `(p+3)/4`, via the same auxiliary prime q below. Both populations use the **same fixed fibre Q** of §4.1, hence the same residue of p modulo every prime through `(log(2X))^{3κ}`. The strong data on J and `P_ET` are inherited, not improvements of their individual bounds. This separates the cost of a common multiplier from the first additive shift even when the small-prime residues and both search minima are the same.
 
 ### 4.1. Input to the exclusions
 
@@ -155,7 +157,9 @@ We also impose `p≡16 mod 25` throughout. This is compatible with `1 mod 840` a
 
     p≡−3 (q).
 
-For `x=(p+3)/4`, `c₀=(p+q)/3`, we get the solution `x, c₀x, pc₀x/q` since `q|x` and `q<p`. The new pin is above all primes in the small lists and original probes, and increases the log fibre modulus by `O(L^e)=o(L^{s₁})`. Its possible cost on **new** probes is included in (7)–(8).
+For `x=(p+3)/4`, `c₀=(p+q)/3`, we get the solution `x, c₀x, pc₀x/q` since `q|x` and `q<p`. In z78 §6 its Type I parameters are `(a,b,c,d)=(1,c₀,q,k)`, `k=x/q`, with auxiliary `4acd−p=3` and `4k+1=3(1+c₀)/q`. I2 has period `12q>T` with a prime above f. I1 has period `4k=(p+3)/q>M₀` since `q,M₀=X^{o(1)}`; if smooth through `f−1` its cost is included in the absolute MESHES (6) deletion below. I3 and I4 have periods `3(p+3)` and `4c₀`, both above p. After swapping a,b, I1 has period `4c₀k>p`, and the new auxiliary `c₀(p+3)−p>p` divides the new I2 and I3 periods. Thus the solution itself creates no forbidden small period.
+
+For the transfer, q exceeds every prime in the small lists and original probes, so its first digit leaves their fibre probabilities unchanged and adds `log q=O(L^e)=o(L^{s₁})` to the log fibre modulus. Where **new** probes use q, even to a higher power, the first digit costs at most `q−1` in (7), absorbed by the dyadic estimate (8).
 
 Recall the following details of MESHES §§2–3:
 
@@ -171,7 +175,7 @@ Recall the following details of MESHES §§2–3:
 
 Take `W=f−1`. For any `m≤W`, §3.1 excludes the short alternative on the surviving population: it would give a successful f-free period `≤1000f⁶<T`, contrary to the enlarged small ET list.
 
-In (3), if `A<f`, the period `4xyh` has only prime factors below f and is `≤f W<p`; again impossible on the final population by `P_ET=f`. For
+In (3), if `A<f`, the period `4xyh` has only prime factors below f and is `≤f W<T`; it too is excluded by the enlarged small ET list. For
 
     1≤m≤W,     h|m,     f≤A≤M₀^{1/3},     A=4Gxy,     R=mA+h,
 
@@ -209,4 +213,4 @@ with signed multiplier +3. The last step changes `−3/y²` to `p/y²` modulo 4;
 
 **Arithmetic checks of (4), not of the asymptotic statements.** At `p=68041`, take `m=h=23`, `x=3,y=2,G=1`: `z=355,K=2859`. At `p=274202041`, take `x=1,y=G=17,m=h=3`: `z=78998,K=237202`, so the last signed term is really changed. These are direct substitutions; no search or minimality at the first example is needed.
 
-**Gap at a prescribed prime.** The extra branch is genuine even at large ET height. To force a hit there one needs divisors `A|p+h` and `mA+h|px+y` tied by `A=4Gxy`, `h|m`; prescribing the first alone leaves precisely the second test. The small-cost obstruction quantifies over *all* signed triples and all three projected slots, not merely this template. It neither rules out arbitrary cost nor establishes that a given soluble prime even has a finite cost. No implication from the constructed populations to a pointwise lower bound for ES is used.
+**Gap at a prescribed prime.** The extra branch is genuine even at large ET height. To force a hit there one needs divisors `A|p+h` and `mA+h|px+y` tied by `A=4Gxy`, `h|m`; prescribing the first alone leaves precisely the second test. The exclusion of costs `≤f−1` in §4.2 quantifies over *all* mixed-sign sources and all three projected slots, not merely this template. It neither rules out arbitrary cost nor establishes that a given soluble prime even has a finite cost. No implication from the constructed populations to a pointwise lower bound for ES is used.
