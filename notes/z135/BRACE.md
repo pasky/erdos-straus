@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: A p-free doubled-budget word is private on each moving face; a collision **between** X and Y at coprime labels forces an actual Type I payment by Vieta descent. Nevertheless at selected soluble hard primes, `(log p)^{1−o(1)}` negative prime labels can miss on **all three actual faces**, with almost every pair sharing a unique one-copy repair on X and likewise Y; every repair prime itself misses even with doubled budgets.
+Result: A p-free doubled-budget word is private on each moving face; a collision **between** X and Y at coprime labels forces an actual Type I payment by Vieta descent. Nevertheless at selected soluble hard primes, `(log p)^{1−o(1)}` negative prime labels can miss on **all three actual faces**, even with a common prime reserve per moving face and almost every pair sharing a unique one-copy repair on X and likewise Y; every repair and reserve prime itself misses even with doubled budgets.
 
 Label: PROVED elementary §1 (output as in [z134 VEER](../z134/VEER.md) §6); finite countertest at 649321 CERTIFIED (inline Python, one author's divisor-set check; no independent replay yet); §§2–6 PROVED relative to Dirichlet GRH and the classical GRH prime-count estimate in progressions (verification report as in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed), PNT in fixed progressions, CRT, quadratic reciprocity, the ordinary divisor and totient bounds, cyclicity at primes and elementary finite geometry. No priority claim.
 
@@ -23,11 +23,11 @@ STATUS delta: none.
 
 ## 1. At the prescribed prime: exit, polarity and privacy
 
-Let `p≡1 (8)` be prime. Use `1<R<p`, `R≡3 (4)`, and positive rationals w in lowest terms, of cost `B(a/b)=ab`. The budgets Z are
+Let `p≡1 (8)` be prime. Use `1<R<p` (Y also allows `R≥p`), `R≡3 (4)`, and positive rationals w in lowest terms, of cost `B(a/b)=ab`. The budgets Z are
 
     X: p N, N=(p+R)/4;     Y: N=(pR+1)/4;     S: p(R+1)/4.
 
-**Exit.** One `w≡−1 mod R` with `B(w)|Z` pays, without a credit guard. Indeed `R/Z=4/p−1/x` with `x=N,pN,Z` respectively; the remaining two denominators are `Z(1+w)/R,Z(1+1/w)/R`. Call `w≡−1` with `B(w)|Z²` a doubled word. The missing input is just one such word without excess: we do not even assume that doubled words exist. For a VEER root `r²≡−M`, `B(M)B(r)|Z`, the ratio `r²/M` is a doubled word. Define the **repair set**, with no frequency or ordering restriction, by
+**Exit.** One `w≡−1 mod R` with `B(w)|Z` pays, without a credit guard. Indeed `R/Z=4/p−1/x` with `x=N,pN,Z` respectively; the remaining two denominators are `Z(1+w)/R,Z(1+1/w)/R`. Conversely any split of `R/Z` into `1/y+1/z` gives `(Ry−Z)(Rz−Z)=Z²`, both factors positive, so `w=(Ry−Z)/Z` works. Call `w≡−1` with `B(w)|Z²` a doubled word. The missing input is just one such word without excess: we do not even assume that doubled words exist. For a VEER root `r²≡−M`, `B(M)B(r)|Z`, the ratio `r²/M` is a doubled word. Define the **repair set**, with no frequency or ordering restriction, by
 
     E(Z,R) = {q prime dividing Z : some w≡−1 mod R has B(w)|q Z}.
 
@@ -39,7 +39,7 @@ We use this at misses; the extra copy is not part of a payment. For the collisio
 
 **Proof.** In lowest terms write `w=A P²/(B Q²)`, with A,B squarefree. Put `C=ABPQ`, `F=A P²+B Q²`. Thus `C|2N` at either occurrence, and each label divides F and is coprime to `4C`. Use `D=C/(C,2)` so `D|N`, and `κ=4D/C∈{2,4}`. For the unenlarged test one can instead take `D=C, κ=4` throughout. We use S below as a second label, not a face.
 
-*Same face.* Suppose `R>S` and put `R−S=4Dj=κCj`, `j≥1`, by the two divisibilities (for Y invert p). Write `F=tR`. Then `S|jt`, so `u=jt/S` is a positive integer and
+*Same face.* Suppose `R>S` and put `R−S=4Dj=κCj`, `j≥1`, by the two divisibilities (for Y invert p). Write `F=tR`. Then `S|κCjt` and `(S,κC)=1`, so `u=jt/S` is a positive integer and
 
     A P²+B Q² = κ A B u P Q S + (u/j) S².                            (a)
 
@@ -63,7 +63,7 @@ Set `G=D/j`, `U=j`, `V=N_Y(S)/D`. Then `4GU²+1=RS`, `4GUV=pS+1`. Hence `S|U+V`,
 
     GUm=(p+R)/4,               pGUV=pN_Y(S),                GVm.
 
-Here `U<V` since `R<p`; direct substitution gives `4/p`. In the unenlarged case `4|G` by `4j|C` so the result would even give `16/p`. There is no such common divisor guarantee in the enlarged argument. At odd square inputs coprime to both labels the same argument cannot produce the triple: `G` divides `N_Y(S)` so has positive Jacobi sign at S by VEER §4, whereas `4GU²≡−1` requires negative sign.
+Here `U<V` since `R<p`; direct substitution gives `4/p`. In the unenlarged case `4|G` by `4j|C` so the result would even give `16/p`. There is no such common divisor guarantee in the enlarged argument (`p=17,R=3,S=7,w=20` gives denominators `5,510,30`). At odd square inputs coprime to both labels the same argument cannot produce the triple: `G` divides `N_Y(S)` so has positive Jacobi sign at S by VEER §4, whereas `4GU²≡−1` requires negative sign.
 
 *Converse.* Write `H=(RS−1)/4`. The residual after both slots is `H/(N_X(R) N_Y(S))`. A payment implies `H|N_X N_Y`; since `N_Y=S N_X−H`, `(H,S)=1`, this implies `H|N_X²,N_Y²`. Now the integer `4H` is an enlarged word at both labels, with `F=RS`. Thus the test with `RS|F` catches exactly the pairs admitting payment. It is the descent that allows a fractional word or merely a multiple of RS to be used, not a supply of such coincidences. ∎
 
@@ -94,22 +94,22 @@ for L in (79, 6083):
 
 Let s run through sufficiently large primes, `h=s+1`, `n=s²+s+1`, and let t be the next prime after n, so `t∼n`. There are primes `p≡1 mod 840` with ★ and the following two sets of primes, all `3 mod 8`, all negative at p:
 
-* `𝒬` of size `nt`, at scale `exp(s⁴)`;
+* `𝒬=𝒬₀∪{M_X,M_Y}` of size `nt+2`, at scale `exp(s⁴)`, with `nt` repair primes in `𝒬₀` and two distinct reserve primes;
 * `𝓡` of size `t²⌈exp s⌉=(log p)^{1−o(1)}`, at scale `exp(s¹⁰)`.
 
 Scales mean between the indicated number and twice that number. All these primes are below p. For **every** label in `𝓡∪𝒬` all X,Y,S miss, even allowing every factor. For each of these budgets a single prime in the budget generates the whole unit group. All S and all budgets at labels in `𝒬` miss even doubled.
 
-At each R in `𝓡`, X and Y have **disjoint** repair sets of size n in `𝒬`. On either face each q in `𝒬` belongs to exactly `|𝓡|/t` repair sets. For `1−o(1)` of the ordered pairs of rows in `𝓡`, their X sets meet in exactly one prime and so do their Y sets. Every q in a repair set has valuation one in that budget. There are no other one-copy repairs, even at unprogrammed large primes. In fact **every** doubled word must overspend a designated q.
+At each R in `𝓡`, X and Y have **disjoint** repair sets of size n in `𝒬₀`. On either face each q in `𝒬₀` belongs to exactly `|𝓡|/t` repair sets. For `1−o(1)` of the ordered pairs of rows in `𝓡`, their X sets meet in exactly one prime and so do their Y sets. Every q in a repair set has valuation one in that budget. There are no other one-copy repairs, even at unprogrammed large primes. In fact **every** doubled word must overspend a designated q.
 
-On X and Y at each R in `𝓡` there is a prime reserve `M|Z`, writing `D=Z/M`, for which the **entire** set of integral roots `r|D, r²≡−M mod R` consists of n squarefree divisors. Their uniform law has maximum prime incidence `h/n→0`. Even minimizing over **all positive rational roots** with `B(r)|D`, [VEER (8)](../z134/VEER.md) has minimum exactly
+Use the **same M for all** R in `𝓡` on a given face: `M=M_X` on X and `M=M_Y` on Y. Then `M∥Z`, and writing `D=Z/M`, the **entire** set of integral roots `r|D, r²≡−M mod R` consists of n squarefree divisors. Their uniform law has maximum prime incidence `h/n→0`. Even minimizing over **all positive rational roots** with `B(r)|D`, [VEER (8)](../z134/VEER.md) has minimum exactly
 
     ∑_{l|D prime} (𝔼 |v_l(r)|)²/v_l(D)  =  (h²+1)/n  =  1+o(1).      (1)
 
-Thus high overlap between rows need not force a common concentration prime. For example, on X average the displayed uniform laws equally over rows. The probability of each designated q is now `h/(nt)`; the only other primes used are private, one per root. The sum of **squared pooled** probabilities is `h²/(nt)+1/(n|𝓡|)=o(1)`, even though the rowwise threshold is met everywhere. There is no global version of (8) with these probabilities and a fixed positive lower bound.
+Thus high overlap between rows need not force a common concentration prime. For example, on X average the displayed uniform laws equally over rows. The probability of each designated q is now `h/(nt)`; the only other primes used are private, one per root. The sum of **squared pooled** probabilities is `h²/(nt)+1/(n|𝓡|)=o(1)`, even though the rowwise threshold is met everywhere. For misses on the tested rows there is no pooled version of VEER (8) with these probabilities and a fixed positive lower bound.
 
 ## 3. Arithmetic pattern and consequences
 
-Here is the pattern we will realize. At a row R of `𝓡`, on either moving face independently, index its designated set `Q⊂𝒬` by points of the projective plane over `𝔽_s`. Write B for its point-by-line incidence matrix (not the cost function). There are n points and n lines, h points on each line and h lines through each point, two distinct lines meet once. Thus `BᵀB=sI+11ᵀ`, with 1 the all-ones vector. Let `q_i` denote the point primes. There are private primes M and `u_j` (one per line), distinct from all the point primes and from one another across all these choices. In N all of `q_i,M,u_j` occur once. With g a primitive root modulo R they obey
+Here is the pattern we will realize. At a row R of `𝓡`, on either moving face independently, index its designated set `Q⊂𝒬₀` by points of the projective plane over `𝔽_s`. Write B for its point-by-line incidence matrix (not the cost function). There are n points and n lines, h points on each line and h lines through each point, two distinct lines meet once. Thus `BᵀB=sI+11ᵀ`, with 1 the all-ones vector. Let `q_i` denote the point primes. There are private primes `u_j` (one per line), distinct from all labels and from one another across all these choices. In N all of `q_i,M,u_j` occur once. With g a unit modulo R they obey
 
     M≡−g²,              u_j ≡ g / ∏_{i∈j} q_i                 (mod R).    (2)
 
@@ -117,7 +117,7 @@ Here is the pattern we will realize. At a row R of `𝓡`, on either moving face
 
     f=±1,                 ∑ c_j=−2f,                  d=Bc.              (3)
 
-Sufficiency follows by substitution. Necessity and the exclusion of *all* unknown factors from a reduced doubled word are proved below. In particular M itself is primitive since `R≡3 mod 4`: its exponent on g is `2+(R−1)/2`, prime to `R−1`.
+Sufficiency follows by substitution. Necessity and the exclusion of *all* unknown factors from a reduced doubled word are proved below. We even give each N a further private prime generating the units but unusable in any doubled word.
 
 To see the veto, invert a word if necessary so that `∑c_j=2`. Some `c_j≥1`. On that line the entries of d sum to `s c_j+2>h`. Some point prime therefore has exponent 2. Conversely choose any two distinct lines through any desired point i, taking `c=1` on them and zero elsewhere, `f=−1`. Only `q_i` is doubled. This proves all assertions on one-copy repairs and misses. It also says that **for any reserve**, a VEER root must use a designated point prime: its doubled word must have exponent of absolute value 2 there, impossible from the reserve alone.
 
@@ -135,50 +135,50 @@ Put `U=exp(s⁴)`, `T=exp(s¹⁰)`, `H=exp(s³)`. Use GRH in the form
 
 for reduced classes. We only need moduli `V^{o(1)}` or, in the private-prime choice, `≤2V^{1/6}`. All selections below refer to the current s. To plant ★ separately let w be a prime `3 mod 4` in `(s²,2s²)` by fixed-AP PNT. Prescribe `p≡1 mod 8` and modulo all odd primes smaller than w, and `p≡−1 mod w`. This makes w the least nonresidue; ★ uses `1,(p+1)/w,(w+1)/4` in `4uBC−u−B=p`. Require all labels of `𝒬∪𝓡` to be `3 mod 8`, `1` at every odd prime below w and `2 mod w`. Thus their moving N are odd and have none of these small prime factors. This label modulus has log `O(s² log s)` even by trivial counting.
 
-Take `nt` distinct primes `q∈[U,2U]` as above, indexed by `(a,b)` for a from any n distinct elements of `𝔽_t` and `b∈𝔽_t`. Prescribe a primitive root `x_q` for p modulo each q, extending arbitrarily to a unit modulo `q²`. We will specify genericity in §5; at this stage also avoid `−q′,−1/q′ mod q` for every other `q′∈𝒬`. There is an analogous private prime for each moving face at q: choose a primitive root `g_q` giving its residue as in §5. These choices do not use `𝓡`.
+Take `nt+2` distinct primes `q∈[U,2U]` as above. Set two aside as `M_X,M_Y`, and index `𝒬₀` by `(a,b)` for a from any n distinct elements of `𝔽_t` and `b∈𝔽_t`. Prescribe a primitive root `x_q` for p modulo each q, extending arbitrarily to a unit modulo `q²`. We will specify genericity in §5; at this stage also avoid `−q′,−1/q′ mod q` for every other `q′∈𝒬`. There is an analogous private prime for each moving face at q: choose a primitive root `y_q` giving its residue as in §5. These choices do not use `𝓡`.
 
 For every cell `(x,y)∈𝔽_t²` prescribe the X and Y sets by the respective lists of indices
 
     (a,y−ax),                   (a,y+1−ax).
 
-Give every cell `⌈exp s⌉` distinct prime labels R in `[T,2T]`. Indeed at each q in the X or Y set require respectively
+Give every cell `⌈exp s⌉` distinct prime labels R in `[T,2T]`. Indeed at each q in the X or Y set **augmented by the respective reserve prime** require respectively
 
     R ≡ −x_q + q        or        R ≡ −1/x_q + q              mod q²,
 
-using the fixed lift of `x_q`; at every other q require `R≡1 mod q²`. The sets are disjoint, and the two residues are distinct even modulo q since `x_q≠±1`. Each prescription gives exactly one factor q on the designated face and none on the other. The total log modulus is `O(nt log U+s² log s)=O(s⁸)`, so the prime estimate gives the choices with room to spare. Each q occurs once per x on each face. For independently uniform cells, the first coordinates differ with probability `1−1/t`; conditional on that, the unique slope of the pair belongs to the n directions with probability `n/t`. This proves the overlap assertion.
+using the fixed lift of `x_q`; at every other q require `R≡1 mod q²`. The sets are disjoint, and the two residues are distinct even modulo q since `x_q≠±1`. Each prescription gives exactly one factor q on the designated face and none on the other. The total log modulus is `O(nt log U+s² log s)=O(s⁸)`, so the prime estimate gives the choices with room to spare. Each q of `𝒬₀` occurs once per x on each face. For independently uniform cells, the first coordinates differ with probability `1−1/t`; conditional on that, the unique slope of the pair belongs to the n directions with probability `n/t`. This proves the overlap assertion.
 
-At each R prescribe `p≡x_R mod R` with `x_R` primitive, also avoiding `−L,−1/L mod R` for every other label L in the two sets. Choose `g=g_R` in (2) primitive as in §5 (the same residue g may be used for both faces). Negative signs of all labels follow by reciprocity.
+At each R prescribe `p≡x_R mod R` with `x_R` primitive, also avoiding `−L,−1/L mod R` for every other label L in the two sets. Negative signs of all labels follow by reciprocity. For the assigned M on either face, `(M/R)=(−R/M)=(x_M/M)=−1` using the assigned class (or its inverse), so choose either root g in (2). Also choose a primitive root `y_R` as in §5. It is the class of an extra private prime on each face.
 
-Now choose all the private primes **distinct** in `[T⁶,2T⁶]` in their prescribed classes modulo their respective labels: at R the `M,u_j` of (2) for each face, at q just one prime of class `g_q` per face. The prime estimate supplies far more than needed. For a private prime l on X at label L require `p≡−L+l mod l²`, and on Y require `p≡−1/L+l mod l²`. Thus l occurs just once. It cannot divide another N: a common factor on like faces divides the label difference and on opposite faces divides `LL′−1`, both too small in absolute value (including the opposite face at L).
+Now choose all the private primes **distinct** in `[T⁶,2T⁶]` in their prescribed classes modulo their respective labels: at R the `u_j` of (2) and one prime of class `y_R` for each face, at q just one prime of class `y_q` per face. The prime estimate supplies far more than needed. For a private prime l on X at label L require `p≡−L+l mod l²`, and on Y require `p≡−1/L+l mod l²`. Thus l occurs just once. It cannot divide another N: a common factor on like faces divides the label difference and on opposite faces divides `LL′−1`, both too small in absolute value (including the opposite face at L).
 
 Let A be the resulting modulus for p and `p≡v mod A` the reduced class. At any label L in either set and either moving face, write
 
     N=P F,
 
-with P the product of its designated q's and private primes at R, or just its private prime at a label in `𝒬`. Then `(F,A)=1`, by all the avoidance conditions and exact valuations above; the own label never divides N. In particular P is squarefree. Moreover
+with P the product of its designated q's, reserve M and private primes at R, or just its private prime at a label in `𝒬`. Then `(F,A)=1`, by all the avoidance conditions and exact valuations above; the own label never divides N. In particular P is squarefree. Moreover
 
     log A ≪ e^s s^4 (n+1) log T + nt log T ≪ e^s s^16.               (5)
 
 ## 5. Genericity: keeping a whole tail or only small exceptions
 
-We justify the residue choices in §4 and isolate the short arithmetic calculation. Work locally modulo a label L. Write `x=x_L`, `g=g_L`, `δ=1` on X and 0 on Y. A doubled word has an exponent e on p with `|e|≤2` on X and `e=0` on Y; on P denote the signed product by W, with digits in `[-2,2]`. On F assign each occurrence of a prime a digit in `[-2,2]` giving the required total exponent; this is possible even with repeated factors. Group occurrences by digit into five integers `a_i`, `−2≤i≤2`, product F, empty product 1. Choose a largest group `a_k`. Eliminate it using `F≡x^δ/(4P)`. The test becomes
+We justify the residue choices in §4 and isolate the short arithmetic calculation. Work locally modulo a label L. Write `x=x_L`, `y=y_L`, `δ=1` on X and 0 on Y. A doubled word has an exponent e on p with `|e|≤2` on X and `e=0` on Y; on P denote the signed product by W, with digits in `[-2,2]`. On F assign each occurrence of a prime a digit in `[-2,2]` giving the required total exponent; this is possible even with repeated factors. Group occurrences by digit into five integers `a_i`, `−2≤i≤2`, product F, empty product 1. Choose a largest group `a_k`. Eliminate it using `F≡x^δ/(4P)`. The test becomes
 
     x^{e+δk} W (4P)^{−k} ∏_{i≠k} a_i^{i−k} ≡ −1 mod L.            (6)
 
-In this section allow arbitrary odd `1≤a_i≤H` prime to P for `i≠k`. The next section removes the size restriction.
+In this section allow arbitrary odd `1≤a_i≤H` prime to P for `i≠k` (indeed `H<U` so smaller than every programmed factor). The next section removes the size restriction.
 
-If `L∈𝓡`, write W with exponents `f,c,d` as in §3. Substitution of (2) turns the left side into
+If `L∈𝓡`, write W with exponents `f,c,d` as in §3 and digit b at the extra prime of class y. Substitution of (2) turns the left side into
 
-    (−1)^{f−k} x^{e+δk} g^{2f+∑c_j−(n+2)k}
+    (−1)^{f−k} x^{e+δk} y^{b−k} g^{2f+∑c_j−(n+2)k}
       · 4^{−k} ∏ q_i^{d_i−(Bc)_i+(h−1)k} ∏_{i≠k} a_i^{i−k}.        (7)
 
 Here `B1=h1`. If `L∈𝒬`, W has just one private digit c, so the expression instead is
 
-    x^{e+δk} g^{c−k} · 4^{−k} ∏_{i≠k} a_i^{i−k}.                    (8)
+    x^{e+δk} y^{c−k} · 4^{−k} ∏_{i≠k} a_i^{i−k}.                    (8)
 
-Choose the primitive pair x,g to make all these tests impossible whenever either displayed exponent of x,g is nonzero. There are `exp(O(s³))` tests per label, since there are at most `5^{2n+2}` possibilities on P and at most `H⁴` small tuples. At R the q's and their assignment are already known; at q formula (8) only uses the two residues being chosen, not any later R. Each nontrivial test has `O((n+1)L)` solutions among all unit pairs by solving one nonzero power equation of degree `O(n+1)` after fixing the other coordinate. This also allows the `O(|𝓡|+|𝒬|)` forbidden x values at R and `O(|𝒬|)` at q. For S at L, exclude doubled words as well: without p all factors of `(L+1)/4` are quadratic residues modulo L by reciprocity (this integer is odd); with p at nonzero exponent of absolute value at most two, at most `6τ((L+1)/4)^4=L^{o(1)}` x values suffice to exclude them, counting all signed products on the remaining letters. The exclusions leave primitive pairs since `φ(L−1)²=L^{2−o(1)}` and `exp(O(s³))=L^{o(1)}`. This completes the generic choices.
+Choose the primitive pair x,y to make all these tests impossible whenever either displayed exponent of x,y is nonzero. There are `exp(O(s³))` tests per label, since there are at most `5^{2n+2}` possibilities on P and at most `H⁴` small tuples. At R the q's, their assignment and both choices made for g (one per face) are already known; at q formula (8) only uses the two residues being chosen, not any later R. Each nontrivial test has `O((n+1)L)` solutions among all unit pairs by solving one nonzero power equation of degree `O(n+1)` after fixing the other coordinate. This also allows the `O(|𝓡|+|𝒬|)` forbidden x values at R and `O(|𝒬|)` at q. For S at L, exclude doubled words as well: without p all factors of `(L+1)/4` are quadratic residues modulo L by reciprocity (this integer is odd); with p at nonzero exponent of absolute value at most two, at most `6τ((L+1)/4)^4=L^{o(1)}` x values suffice to exclude them, counting all signed products on the remaining letters. The exclusions leave primitive pairs since `φ(L−1)²=L^{2−o(1)}` and `exp(O(s³))=L^{o(1)}`. This completes the generic choices.
 
-When both exponents vanish, the remaining rational has numerator and denominator `≤exp(O(s³))` in (8) and `≤exp(O(s³+nh log U))=exp(O(s⁷))` in (7), in absolute value. Thus congruence to −1 is equality over the rationals. This rules out (8) entirely. In (7) oddness forces `k=0` by the valuation at 2. Hence `e=0`, f is odd and `∑c_j=−2f`. Since the small groups are prime to the point primes, `d=Bc`. The residual rational `∏_{i≠0} a_i^i` must be 1: even if a prime occurs in several groups, its net exponent is zero. This proves precisely (3), including the support assertion, for the case in hand.
+When the x,y exponents vanish, in (8) the remaining positive rational has numerator and denominator `≤exp(O(s³))`, so cannot be −1 modulo L. In (7) put `m=2f+∑c_j−(n+2)k`. Square the congruence and replace `g^{2m}` by `(−M)^m`. The resulting rational has absolute numerator and denominator `≤exp(O(s³+nh log U))=exp(O(s⁷))`, since `|m|=O(n)`. Thus congruence to 1 is equality over the rationals. The valuation at M forces `m=0` since M is distinct from the point primes and coprime to every small group. At 2 oddness forces `k=0`, hence `e=b=0`. At the point primes we get `d=Bc`. The residual positive rational `∏_{i≠0} a_i^i` must be 1: even if a prime occurs in several groups, its net exponent is zero. Finally the **unsquared** (7) now forces f odd, and `∑c_j=−2f`. This proves precisely (3), including the support assertion, for the case in hand.
 
 ## 6. The actual factors; still no shared payment
 
