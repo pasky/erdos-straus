@@ -66,6 +66,10 @@ def views():
                     rows.append(('Y', R, u, v))
     assert sorted(rows) == [('S', 535, 2, 67 * p),
                             ('X', 1647, 2, 13 * p), ('Y', 55, 13, 97)]
+    for face, R, a, b in rows:
+        Z = {'X': p * (p + R) // 4, 'Y': (p * R + 1) // 4,
+             'S': p * (R + 1) // 4}[face]
+        assert Z % (a * b) == 0 and supported(Z, old)
     print('supported views', sorted(rows))
 
 
@@ -90,8 +94,11 @@ def smooth_slots():
             for a, b in product(range(-i, i + 1), range(-j, j + 1)):
                 W = 2 ** max(a, 0) * 3 ** max(b, 0)
                 t = 2 ** max(-a, 0) * 3 ** max(-b, 0)
+                # First allow every lift of 11 mod 23 (conservative),
+                # then verify each survivor also passes the prescribed lift.
                 if ((W + t) % d == 0 and (W + 6 * t) % gcd(m, 25) == 0
                         and (W + 11 * t) % gcd(m, 23) == 0):
+                    assert (W + 11 * t) % gcd(m, 529) == 0
                     hits.append((C, W, t))
     assert hits == [(6, 1, 2)]
     print('smooth slots', count, 'after size filter', tested, 'hits', hits)
