@@ -7,8 +7,15 @@ def divisors(n):
     return {v for d in range(1, isqrt(n) + 1) if n % d == 0 for v in (d, n // d)}
 
 
+def quarter(n):
+    value, remainder = divmod(n, 4)
+    assert not remainder
+    return value
+
+
 def slots(p, label):
-    for budget in (p * ((p + label) // 4), (p * label + 1) // 4, p * ((label + 1) // 4)):
+    for budget in (p * quarter(p + label), quarter(p * label + 1), p * quarter(label + 1)):
+        assert gcd(budget, label) == 1
         classes = {d % label for d in divisors(budget)}
         assert not any(-d % label in classes for d in classes)
         yield len(classes)
@@ -56,8 +63,12 @@ def product_words(p):
 if __name__ == '__main__':
     for p, r, t, u, v in [(193, 127, 19, 1, 25), (2521, 611, 347, 9, 841)]:
         assert len(divisors(p)) == 2 and gcd(r, t) == gcd(u, v) == 1
-        assert gcd((p + r) // 4, (t + 1) // 4) ** 2 % (u * v) == 0
-        assert (u + p * v) % (r * t) == 0
-        print(p, list(slots(p, r)), list(slots(p, t)))
+        x, y = quarter(p + r), quarter(t + 1)
+        h, residual = gcd(x, y), quarter(r * t - p)
+        assert x * y * t % p and h ** 2 == u * v
+        assert residual > 0 and h ** 2 % residual != 0
+        a, remainder = divmod(u + p * v, r * t)
+        assert not remainder
+        print(p, 'a =', a, list(slots(p, r)), list(slots(p, t)))
     assert len(divisors(3361)) == 2
     print(3361, sorted(product_words(3361)))

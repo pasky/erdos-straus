@@ -4,11 +4,11 @@
 
 Result: On selected hard primes the optimal order `log p/log log p` of prime labels can share **the very same and only** doubled word on X and S up to inversion while all three faces miss; at each prescribed prime all such overlaps have polynomial height, and some launch orbits are separated from any prescribed finite collection of rational targets even with a free slot or ray change.
 
-Label: PROVED elementary §§1,3. §2 PROVED rel. PNT in fixed progressions, Bombieri–Vinogradov, Siegel–Walfisz, divisor bound, reciprocity; growing count also rel. Gallagher (G0),(G1) with Landau–Page as qualified in [H4](../../H4_NOT_POLYLOG.md) §5 Lemma 7b. §4 PROVED rel. Dirichlet, Chebotarev, prime ideal theorem with GRH error, Brun–Titchmarsh, PNT and Dedekind ERH ([z99](../z99/LIT_UPDATE.md) §1, Lean checks reported, unrefereed). Pivot statements also rel. [HSUPPLY](../z113/HSUPPLY.md) §§7–10. CERTIFIED small tests §§1,3: [Python](../../scripts/z136_aggregate.py), one exact engine, no independent replay yet.
+Label: PROVED elementary §§1,3. §2 PROVED rel. PNT in fixed progressions, Bombieri–Vinogradov, Siegel–Walfisz, divisor bound, reciprocity; growing count also rel. Gallagher (G0),(G1) with Landau–Page as qualified in [H4](../../H4_NOT_POLYLOG.md) §5 Lemma 7b. §4 PROVED rel. Dirichlet, Chebotarev, Brun–Titchmarsh, PNT and the prime ideal theorem with GRH error under Lean-checked Dedekind ERH ([z99](../z99/LIT_UPDATE.md) §1, unrefereed) for `ℚ(ζ_ℓ,p^{1/ℓ})`, used only in the Hooley tail for existence of q. Pivot statements also rel. [HSUPPLY](../z113/HSUPPLY.md) §§7–10. CERTIFIED small tests §§1,3: [Python](../../scripts/z136_aggregate.py), independent checks below.
 
 Scope: Method counterexamples, not ES failures. §2 chooses p last; §4 chooses sources, not all sources. No priority claim. The grade-two idea for Y is from the concurrent PORCH lane via the director; the calculation needed here is included.
 
-Review: none.
+Review: Cross-lab Opus 5.5 [A](../../data/z136/xreview/REVIEW_AGGREGATE_OPUS.md) `bab9ebb75` and [B](../../data/z136/xreview/REVIEW_AGGREGATE_OPUSB.md) `efacb0443`, both ACCEPT-WITH-FIXES on `1e2342888`. A checked §§0–3 by hand, B §§1–4 including the exit and prime input; both ran the author script and independently checked all 12 slot misses. A's second C engine covered the entire 3361 product test (shared, rederived high-h reduction; different enumeration), plus small-prime comparisons. B brute-forced boxes at five smaller primes and `x,y≤2400` at 3361 (beyond the box B relied on the hand-checked split); also checked four toy lowerings without the full marker/primitive-root requirements. No end-to-end §2 array or §4 marked construction replay; estimates checked to orders of magnitude, not explicit constants, original input proofs/literature or priority. Post-review edits not separately audited.
 
 Triage: METHOD-CX / BARRIER-SCOPED.
 
@@ -34,7 +34,7 @@ In particular (1) is equivalent to an **enlarged** overlap with `V=1, F=RT`: tak
 * `a<V` gives `RT>p`, but (1) can still fail.
 * `a>V` gives `RT<p`. Indeed `u=(U,h)` divides `a−V` by reduction modulo u and `U|u²`. If `u<p` then `U<p(a−V)`; if `u≥p` then `RT≥(4h−p)(4h−1)>h²` whereas `U+pV≤h²+pV<aRT` (use `RT>h²,p`), impossible.
 
-**Six misses despite positive remainder.** Each entry is `(p; R,T; U,V; a)`:
+**Two overlaps with positive remainder, all six slots missing at each.** Each entry is `(p; R,T; U,V; a)`:
 
     (193; 127,19; 1,25; 2),          (2521; 611,347; 9,841; 10).
 
@@ -48,7 +48,7 @@ For each fixed `I≥1`, infinitely many primes `p≡1 (840)` have ★ and disjoi
 
     p q²   on X at every R∈𝓡 and S at every T∈𝒯.                   (3)
 
-Here doubled means cost dividing the square of the relevant budget. Each indicated budget has **one** q, so no slot pays, even on testing q itself as a label. The product of all `2I` labels divides `1+p q²`. The root `q` with reserve `1/p` is actually funded at every indicated occurrence (`q²≡−1/p`); among primes in the budget one extra copy of q is the unique one-prime repair. Relative also to (G) one can take `I ≍ log p/log log p` along a sequence. The order is optimal for the number of distinct **prime** labels sharing any one armed ratio across X and S, even without a range cutoff or any miss requirements: their product divides `F≤64p⁷` by §3 and dominates their count's factorial. Compare BRACE §§2–6: there the repair prime can be shared but the words differ. Here even a *complete* bipartite graph sharing one whole ratio is possible.
+Here doubled means cost dividing the square of the relevant budget. Each indicated budget has **one** q, so no slot pays, even on testing q itself as a label. The product of all `2I` labels divides `1+p q²`. The root `q` with reserve `1/p` is actually funded at every indicated occurrence (`q²≡−1/p`); among primes in the budget one extra copy of q is the unique one-prime repair. Relative also to (G) one can take `I ≍ log p/log log p` along a sequence. The order is optimal for the number of distinct **prime** labels sharing any one armed ratio across X and S, even without a range cutoff or any miss requirements: their product divides `F≤64p⁷` by §3 and dominates their count's factorial. This is order only: I below is asymptotic to `η/20000` times `log p/log log p` per face, versus the upper constant `7+o(1)` for the union. Compare BRACE §§2–6: there the repair prime can be shared but the words differ. Here even a *complete* bipartite graph sharing one whole ratio is possible.
 
 ### Static exclusion and choice of labels
 
@@ -74,9 +74,9 @@ PNT in the fixed class supplies `≫Q/log Q` choices of q. By Bombieri–Vinogra
 
 Put `P=exp(Q^(1/200))`, `P<p≤2P`; let M be the product modulus of (4). For fixed I, `M≤(log P)^{O_I(1)}`, so Siegel–Walfisz gives `≫P/(φ(M) log P)` primes. In either version ★ holds from `11|p+1` with outer letters `1,(p+1)/11` and middle letter 3.
 
-For the growing version fix sufficiently small `0<η<.09` and take `I=⌊η Q^(1/200)/(100 log Q)⌋`, so `M≤P^η`. Apply (G) with conductor cutoff `P^η` at `P,2P`. If exceptional, avoid **one** prime of its conductor outside `840·11` when selecting q and the other labels above. Such a prime exists for Q large since only finitely many primitive real characters are supported on the fixed primes and none has a zero at 1. This eliminates the exceptional term from the AP. The total primitive-character error in (G0) or (G1) at either endpoint is `<P/10`: take `6cη<1`, and use respectively `O(exp(−1/(κ_G η)))+o(1)` or `O(η^(−1) exp(−1/η))+o(1)` for the relative bounds, since `(1−β) log(2P)≪1/η` in (G1). Each primitive character induces at most one modulo M; passing to induced prime sums costs at most `O(φ(M) log M)` before division by `φ(M)`. Thus character orthogonality gives the same lower bound for primes in (4).
+For the growing version fix sufficiently small `0<η<.09` and take `I=⌊η Q^(1/200)/(100 log Q)⌋`, so `M≤P^η`. Apply (G0),(G1) as stated and qualified in [H4 §5 Lemma 7b](../../H4_NOT_POLYLOG.md) with conductor cutoff `U=P^η` at `P,2P`; c is its absolute constant in the range condition `U^(6c)≤x`. If exceptional, avoid **one** prime of its conductor outside `840·11` when selecting q and the other labels above. Such a prime exists for Q large since only finitely many primitive real characters are supported on the fixed primes and none has a zero at 1. This eliminates the exceptional term from the AP. The total primitive-character error in (G0) or (G1) at either endpoint is `<P/10`: take `6cη<1`, and use respectively `O(exp(−1/(κ_G η)))+o(1)` or `O(η^(−1) exp(−1/η))+o(1)` for the relative bounds, since `(1−β) log(2P)≪1/η` in (G1). Each primitive character induces at most one modulo M; passing to induced sums costs at most `O(φ(M) log M log P)` before division by `φ(M)` (at most `O(log M)` omitted primes per character, each costing at most `log(2P)`). Thus character orthogonality gives the same lower bound for primes in (4).
 
-At any selected L write the X or Y budget as `p^ε q^δ W`, with `ε=1` on X and 0 on Y, and now `δ=1` only on X at `𝓡`. Then `(W,M)=1`: use the fixed small classes, the exact q valuations, the cross-avoidance and, for the q label against the larger ones, `1<q²,q³<Z`. In particular W is odd. Group and erase as above: the expression to be `−1 mod L` becomes
+At any selected L write the X or Y budget as `p^ε q^δ W`, with `ε=1` on X and 0 on Y, and now `δ=1` only on X at `𝓡`. Then `(W,M)=1`: use the fixed small classes, the exact q valuations, the cross-avoidance and, for the q label against the larger ones, `1<q²,q³<Z`. In particular W is odd. This coprimality is for X,Y only; the S budgets contain 11. Group and erase as above: the expression to be `−1 mod L` becomes
 
     p^(e+ε k) q^(f−δ k) 4^(−k) ∏_{i≠k} b_i^(i−k),                 (6)
 
@@ -101,14 +101,14 @@ Here `g|m−pn` since `R−pT=2uv(m−pn)` and g is coprime to `2uv`; `m=pn` is 
 
     b/p ≤ bmn/g ≤ F/(uv)² ≤ 1/v² + p/u².                             (7)
 
-In particular both arms cannot be large: `1/V+p/U≥1/p` by `UV≤(uv)²`. Reduction of the two formulas for F and `gF=bRT` gives
+In particular both arms cannot be large: `1/V+p/U≥1/p` by (7) and `U≤u², V≤v²`. Reduction of the two formulas for F and `gF=bRT` gives
 
     u | pV+b r, V+b s, gV−b;     v | U+b r, U+p b s, gU−p b.         (8)
 
-* `U≥pV`: by (7) with `F≤2u²`, `b v²≤2p`. If `u>2pV` then `b r,b s>u/2` by (8). Since `b r=F/T≤2u/(vn)` and similarly `b s≤2u/(vm)`, we get `g<4p/v`. Also `gV≠b`: else `F=VRT`, hence `V=1` by coprimality, but `RT≥u(2u−1)>u²+p` at `v=1,u≥p`. So `u≤max(gV,b)`. Including `u≤2pV` this gives `u≤4p²`.
-* `U<pV`: now `b u²≤2p²`. If `v>2U` then `b r,p b s>v/2`, giving `n<4p/u,m<4p²/u` and `g<4p²/u`. Since `gU−p b≠0` modulo p, `v≤max(gU,p b)≤max(4p²u,2p³/u²)`. Including `v≤2U` this gives `v≤4√2 p³`.
+* `U≥pV`: by (7) with `F≤2u²`, `b v²≤2p`. If `u>2pV` then `b r,b s>u/2` by (8). Since `b r=F/T≤2u/(vn)` and similarly `b s≤2u/(vm)`, we get `g<4p/v`. Also `gV≠b`: else `F=VRT`, hence `V=1` by coprimality, but `RT≥u(2u−1)>u²+p` at `v=1,u≥p`. So `u≤max(gV,b)`. Here `V≤v²≤2p/b≤2p`, giving `gV<4pv≤4p√(2p)` and `b≤2p`. Including `u≤2pV` this gives `u≤4p²`, hence `F≤32p⁴`.
+* `U<pV`: now `b u²≤2p²`. If `v>2U` then `b r,p b s>v/2`, giving `n<4p/u,m<4p²/u` and `g<4p²/u`. Since `gU−p b≠0` modulo p, `v≤max(gU,p b)≤max(4p²u,2p³/u²)` using `U/u≤u`. Here `U≤u²≤2p²/b≤2p²`. Including `v≤2U` this gives `v≤4√2 p³`, hence `F<64p⁷`.
 
-These estimates imply the cutoff. The primitive share vectors of (2), also when enlarged, are `(U,pV,pF/R)` and `(U,pV,F/T)`; either sum is `≤pF`. These encode triples by taking the shares proportional to the displayed entries and the denominators equal to p divided by four times each share. In particular **no** pivot word out of the original [HSUPPLY §8](../z113/HSUPPLY.md) seed at odd grade `i≥11` can even produce one side of such an overlap. By §7 (8) there the primitive sum throughout is a multiple of `4CJ=1+p C+p^i>64p⁸`. This compares with every opposite label, not just another vertex on that pivot orbit.
+These estimates imply the cutoff. The primitive share vectors of (2), also when enlarged, are `(U,pV,pF/R)` and `(U,pV,F/T)`; either sum is `≤pF`. These encode triples by taking the shares proportional to the displayed entries and the denominators equal to p divided by four times each share. In particular **no** pivot word out of the original [HSUPPLY §8](../z113/HSUPPLY.md) seed at odd grade `i≥11` can yield an X launch whose word also occurs on S, or vice versa, even allowing the opposite occurrence outside the orbit. By §7 (8) there the primitive sum throughout is a multiple of `4CJ=1+p C+p^i>64p⁸`. The cutoff uses **both** labels; it excludes neither X-only nor S-only launches.
 
 **A product-test zero at 3361.** With ordinary budgets and `RT|F`, the complete list `(U,V,R,T,a=F/(RT))` is
 
@@ -122,11 +122,13 @@ Thus **no ordinary coprime overlap at any height**, not even outside the range o
 
 ## 4. A separated supply at each prescribed prime
 
-**Theorem.** Fix p as above and **any finite set of positive rational triples** for `4/p`. There are arbitrarily high ordinary doubled launches on X and S, and separately on Y, from which the pivot orbits of those targets cannot be reached even with **one** free slot or ray resplit. One may take all ES solutions and all rational triples of §§1,3's enlarged overlaps as targets, by finiteness (for ES, bound the least denominator by `3p/4` and then use the two-term divisor test). This extends the *scope* of [HSUPPLY §11](../z113/HSUPPLY.md) at the expense of changing the seeds and using Dedekind ERH. It is not a universal obstruction to switching. In particular one can keep adding previously chosen launches to the target set to get infinitely many pairwise separated orbits.
+**Theorem.** Fix a prime `p≡1 (4)` and **any finite set of positive rational triples** for `4/p`. There are arbitrarily high ordinary doubled launches on X and S, and separately on Y, from which the pivot orbits of those targets cannot be reached even with **one** free slot or ray resplit. One may take all ES solutions and all rational triples of §§1,3's enlarged overlaps as targets, by finiteness (for ES, bound the least denominator by `3p/4` and then use the two-term divisor test). This extends the *scope* of [HSUPPLY §11](../z113/HSUPPLY.md) at the expense of changing the seeds and using Dedekind ERH. It is not a universal obstruction to switching. In particular one can keep adding previously chosen launches to the target set to get infinitely many pairwise separated orbits.
 
 Here a pivot on a share `s_i=p/(4X_i)` replaces it by `1−s_i` and rescales the other shares by `s_i/(1−s_i)`; allow permutations. A slot resplit retains one denominator variable, a ray resplit the ratio of two (in either direction), otherwise unconstrained. There may be arbitrary pivots before, between and after changes. With the **intermediate** orbits required to pass step 1 of HSUPPLY §10, even up to **three ray resplits**, or a ray then a slot, cannot reach the targets. No obstruction is claimed to two arbitrary slot changes; see HSUPPLY §11.
 
 ### Separation by three primes
+
+The auxiliary-prime squareclass obstruction away from numerator and denominator is from [z82 CAP_TO_ES §1](../z82/CAP_TO_ES.md), as quoted in HSUPPLY §7. Here we use negative-valuation sources, markers on three distinct positions and the step-1 odd-leg argument for chains.
 
 Choose three distinct odd primes D,A,B larger than `p²+1` and than all prime factors of the target shares, each `−1` modulo 8p and modulo every odd prime dividing any target share numerator or denominator. By reciprocity each target share is a unit square modulo each marker (a square in the residue field). Throughout its orbit all shares remain units and all ratios remain squares there: no two shares sum to zero modulo a marker since `−1` is nonsquare, and pivots change ratios by rational squares.
 
@@ -138,7 +140,7 @@ After the first ray change the two opposite valuations therefore put odd markers
 
 ### Constructing the sources
 
-Use `e=1` for the two armed faces and `e=2` for Y. Choose D first, then `A,B>D²` as above, also requiring `B≡−A/p+D mod D²`, by Dirichlet. Take q prime with p a primitive root and
+Use `e=1` for the two armed faces and `e=2` for Y, with separate q choices (D,A,B may be shared). Choose D first, then `A,B>D²` as above, also requiring `B≡−A/p+D mod D²`, by Dirichlet. Take q prime with p a primitive root and
 
     q≡−p^e mod 4A²B²D,      (q/p)=−1,
     q≡−1 mod ℓ for odd primes ℓ|D−1.
@@ -171,9 +173,11 @@ For `e=2` we get to `j=1`; pivot the first share once more, now dividing by p. U
 
     4N=pL+1,          L=(U+V)/B
 
-with L integral since `p∤B`. This is a Y launch. In all cases `UV|N²`, and even the root `s/t` (last case `r/t`) and reserve `p^η β/α` fit jointly, where `η=1` on X,S and 0 on Y. Their cost is `p^η ACst` (replace s by r on Y), and the root squared divided by the reserve is the word. The roots are nontrivial for sufficiently large i: at each ordinary step `r>βt²/(αs)` makes the weighted ratio `βt²/(αs²)` strictly increase after the swap, starting at `C/A→∞`. As `α,β∈{A,C}`, equality `s=t=1` cannot recur. The last special step has `r>pβt²/(αs)` so `r=t=1` is excluded as well. The levels tend to infinity since `N≥ACJ`.
+with L integral since `p∤B`. This is a Y launch. In all cases `UV|N²`, and even the root `s/t` (last case `r/t`) and reserve `p^η β/α` fit jointly, where `η=1` on X,S and 0 on Y. Their cost is `p^η ACst` (replace s by r on Y), and the root squared divided by the reserve is the word. Take i sufficiently large that `C>A`. The roots are then nontrivial: at each ordinary step `r>βt²/(αs)` makes the weighted ratio `βt²/(αs²)` strictly increase after the swap, starting at `C/A→∞`. As `α,β∈{A,C}`, equality `s=t=1` cannot recur. The last special step has `r>pβt²/(αs)` so `r=t=1` is excluded as well. The levels tend to infinity since `N≥ACJ`.
 
 ### Prime input
+
+For an explicit p and finite target set, exhibiting q meeting the conditions above for each required e makes that instance unconditional; only the universal supply uses the ERH tail.
 
 Fix one nonsquare class at p, so the conditions on q specify one reduced class modulo M (the lcm of all the moduli) which is **not 1 at any odd prime of M**. By reciprocity p is nonsquare at q. For each odd prime `ℓ∤M`, the bad condition `ℓ|q−1` and p an ℓ-th power at q has relative density `1/(ℓ(ℓ−1))` in this progression by Chebotarev: the splitting field `K_ℓ=ℚ(ζ_ℓ,p^(1/ℓ))` has degree `ℓ(ℓ−1)` (Eisenstein at p over the cyclotomic field) with group the full affine group. Thus its maximal abelian subfield is `ℚ(ζ_ℓ)`, disjoint from `ℚ(ζ_M)`. Even the sum of those densities is at most `∑_{j≥3}1/(j(j−1))=1/2`.
 
