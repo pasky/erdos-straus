@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At 12289 even the **output ratio** of a disjoint pair on any of X,Y,S must leave one ES triple's prime support. Infinitely often every other solution needs a fresh prime **in each denominator**, with fresh radical `>p^(1/4−ε)` in each p-free or sufficiently large stripped slot. The isolated triple is not a disjoint-pair output.
+Result: At 12289 even the **output ratio** of a disjoint pair on any of X,Y,S must leave one ES triple's prime support. Infinitely often every other solution needs a fresh prime **in each denominator** and at least **two distinct fresh primes** overall, with fresh radical `>p^(1/4−ε)` in each p-free or sufficiently large stripped slot. The isolated triple is not a disjoint-pair output.
 
 Label: PROVED (computer-assisted) relative to [ALLOY](../z135/ALLOY.md) §§1–3,6, [Z57_COMPLEMENT](../../Z57_COMPLEMENT.md) §4.6 for the prior census only, Bombieri–Vinogradov, the dimension-one linear sieve, the elementary Selberg upper-bound sieve, Mertens, Dirichlet's theorem on reciprocal prime sums and standard divisor bounds. Exact finite steps §§2,6: [Python](../../scripts/z136_odd.py), author replay; independent check pending. No priority claim.
 
@@ -34,7 +34,7 @@ where `p∤AUVt`. The receiving denominator is `(p+R)/4`, `p(pR+1)/4` or `p(R+1)
 
 ## 2. A finite obstruction even with free slack
 
-At `p=12289≡529 (840)` take I with `(A,U,V,t,L)=(134,13,97,2,55)`. Let `S₀={2,13,67,97,p}`, exactly the denominator support. **No pair (1) on any label can have `B(w)` supported on `S₀`**, even if the reserve and roots use arbitrary other primes. In particular the entire budget need not be supported on `S₀` for this obstruction. A rescue outside is Y at `R=15, r=1/2, s=562, M=1/41` with opposite signs.
+At `p=12289≡529 (840)` take I with `(A,U,V,t,L)=(134,13,97,2,55)`. Let `S₀={2,13,67,97,p}`, exactly the denominator support. **No pair (1) on any label can have `B(w)` supported on `S₀`**, even if the reserve and roots use arbitrary other primes. In particular the entire budget need not be supported on `S₀` for this obstruction. One new spent prime suffices: on Y at `R=15`, take `r=s=1/2, M=281`, costing `1124` in budget `46084`. Distinct roots also work there: `r=1/2, s=562, M=1/41` with opposite signs.
 
 Here is the complete small certificate. Up to inversion, all ratios `w≡−1 mod R` supported on `S₀` with `B(w)|Z` are
 
@@ -61,9 +61,11 @@ Fix `0<ε<1/4`. For all sufficiently large X, at `≫_ε X/log²X` primes `X<p�
 
       F(C) := ∏_{q|C prime, q∤6Q} q  >  max(1, p^(−ε) min(C,p^(1/4))).  (3)
 
-Indeed `L≡3 mod 4` by `4·3·3Q=p+L`. The small static label of T is 23, `3(6Q)²` is fourth-power-free, and `3Q` is odd, so ALLOY §6 applies for large p. By (3) T is an isolated vertex even under arbitrary moves preserving just **one whole denominator**. No finite chain of such moves and rescalings using the current prime support can reach a pair output from T. In fact to depart by rescaling, the new primes across the result must have product `>p^(1/4−ε)` since some denominator is p-free. Each receiving budget of a pair must import a prime, even if the pair can leave it unspent. Compare [EVERY](../z135/EVERY.md): that result forces large factors absolutely in all slots, not fresh factors relative to a supplied solution. Here there is even a small slot `6p` in T itself.
+* There are at least two distinct fresh primes across the three denominators of each other solution (§7).
 
-We prove (3) in two steps. Put `δ=1/4−ε/2`. We will use `Q` with all primes `>X^δ`. Sections 4–5 remove a power-saving exceptional set for large fresh-radical requirements. Section 6 supplies the primes and treats small slots, where the bound 1 matters.
+Indeed `L≡3 mod 4` by `4·3·3Q=p+L`. The small static label of T is 23, `3(6Q)²` is fourth-power-free, and `3Q` is odd, so ALLOY §6 applies for large p. By (3) T is an isolated vertex even under arbitrary moves preserving just **one whole denominator**. No chain of ES solutions from T can reach a pair output if each move either preserves a denominator or uses the current prime support plus at most one new prime. In fact to depart by rescaling, the new primes across the result must have product `>p^(1/4−ε)` since some denominator is p-free. Each receiving budget of a pair must import a prime, even if the pair can leave it unspent. Compare [EVERY](../z135/EVERY.md): that result forces large factors absolutely in all slots, not fresh factors relative to a supplied solution. Here there is even a small slot `6p` in T itself.
+
+We prove (3) in two steps. By monotonicity we may assume `0<ε<1/8`. Put `δ=1/4−ε/2`. We will use `Q` with all primes `>X^δ`. Sections 4–5 remove a power-saving exceptional set for large fresh-radical requirements. Section 6 supplies the primes and treats small slots, where the bound 1 matters.
 
 ## 4. Freeing a missing prime
 
@@ -87,7 +89,7 @@ The right side is odd and independent of q; again (4) applies.
 
     m=4C−1,             m W′=pt+W.                                   (5)
 
-If `Q∤C`, free *all* missing primes at once. Set `D=(Q,C)`, `Q=DE`. In a dyad `Y≤C<2Y`, fix D up to `O(X^(1−δ))`. For each D we have `≪ X^{o(1)} min(X^h,Y X^(−ε))` choices of C and its splitting by the same support argument, since `F(C)` and `6D` now contain all prime factors. Equation (5) restricts E by `69Dt E≡t−2W mod m`, with `(Dt,m)=1`. This gives `O(1+X/(DY))` choices. Summing over D and the dyads gives `≪X^(1−ε/2+o(1))` inputs. These bounds count possible primes, with no attempt to use the exceptional-set estimates to produce solutions.
+If `Q∤C`, free *all* missing primes at once. Set `D=(Q,C)`, `Q=DE`. In a dyad `Y≤C<2Y`, fix D up to `O(X^(1−δ))`. For each D we have `≪ X^{o(1)} min(X^h,Y X^(−ε))` choices of C and its splitting by the same support argument, since `F(C)` and `6D` now contain all prime factors of C. Equation (5) restricts E by `69Dt E≡t−2W mod m`, with `(Dt,m)=1`. This gives `O(1+X/(DY))` choices. Summing over D and the dyads gives `≪X^(1−ε/2+o(1))` inputs. These bounds count possible primes, with no attempt to use the exceptional-set estimates to produce solutions.
 
 ## 5. The visible primes and exact identities
 
@@ -98,7 +100,7 @@ It remains to consider `Q|C` in the p-free and II p-slot cases. We first dispose
       0 ≡ 1−2k+16At² + 69Q(2k−2)  (mod Q²),
 
   impossible for large Q since `k≥3`.
-* In a II p-slot, `C=AWt≤2AV²/L≪X²/(AU²L)`. Thus `A,U,L=O(1)`, and `8AUV=69Q+2L−1` excludes even a single `q|Q` in V. This would require `Q²|t`, impossible since `t<p`.
+* In a Type II p-slot, `C=AWt≤2AV²/L≪X²/(AU²L)`. Thus `A,U,L=O(1)`, and `8AUV=69Q+2L−1` excludes even a single `q|Q` in V. This would require `Q²|t`, impossible since `t<p`.
 
 So some `q|Q` occurs just once in C. Use (4) with `b=1`. For p-free C,
 
@@ -115,7 +117,7 @@ For the remaining II p-slot, `m=4C₀q−1` divides `(69Q₀q−1)t+2W`. Evaluat
 * For `t=q t₀` it gives `69Q₀=4C₀(1−8AW²)<0`, impossible.
 * For `W=qW₀` the polynomial is linear, identically `t(4C₀q−1)` by its constant term. Thus `W′=t/2`, so `W′=1,t=2` by coprimality.
 
-In either surviving identity `U=1,t=2` and
+In either surviving identity `U=1,t=2` and, since `2L=1+V`,
 
     (8A−1)V=69Q,         Q|AV.
 
@@ -123,7 +125,7 @@ The last divisibility uses `Q|C` and odd Q. Each prime of Q divides V (if in A, 
 
 ## 6. Preventing the small old slots
 
-A p-free C exceeds `p/4`, and the I p-slot has `C≥(3p+1)/4`. In a II p-slot, if any `q|Q` divides C then `C>X^δ`. In all these cases the second term in (3) already exceeds 1 for large X. Thus we need only avoid (5) for
+A p-free C exceeds `p/4`, and the I p-slot has `C≥(3p+1)/4`. In a Type II p-slot, if any `q|Q` divides C then `C>X^δ`. In all these cases the second term in (3) already exceeds 1 for large X. Thus we need only avoid (5) for
 
     C=2^i 3^j,       Wt|C,       (W,t)=1,
     4C−1 | pt+W,     (C,W,t)≠(6,1,2).                                (6)
@@ -165,5 +167,40 @@ Finally for `J<C≤X^.1` in (6), one fixed W,t prescribes a class modulo m. The 
     ≪_ε X/(m log²X) · ∏_{ℓ|m, ℓ>2}(1−2/ℓ)^(-1) ≪_ε X/(C^.9 log²X).
 
 Indeed sieve the integers in this class against the two roots of `p(2p+1)` at primes `ℓ≤X^σ`, `ℓ∤6·23m`, for `0<σ<min(δ,.05)`. The ordinary Selberg upper-bound sieve of dimension two applies at level `X^.4`: for each squarefree d the remainder is `O(2^ω(d))`, also summable with the standard `3^ω(d)` weight at that level. Mertens gives the displayed product estimate; primes dividing m cost `O(m^.1)` in total. The tail summed over `(2i+1)(2j+1)` choices is arbitrarily small relative to `X/log²X` by choosing fixed J large enough. Larger C through `O(X²)` for II cost `O(X^.9+1)` per congruence with only `O(log⁴X)` tuples. This proves the asserted supply after §§4–5's deletions.
+
+## 7. Adding just one prime does not suffice
+
+We remove `o(X/log²X)` further inputs. Suppose r is the only fresh prime in a solution other than T. By (3) it occurs in every denominator, so `r|A` by pairwise coprimality in (2), and `r>p^h`, `h=1/4−ε`, by the p-free slot. Use
+
+    x=AUV (II) or AUt (I),        p/4<x<p/2,       k=4x−p.
+
+Each x fixes p up to `X^{o(1)}` possibilities by the two divisor tests of §4 after splitting x. Choose `0<γ<min(.01,h/2)`. We may discard all x divisible by a square `n²` with `n≥X^γ` or by a 3-smooth number `≥X^γ`; there are `O(X^(1−γ+o(1)))` such x by summation. Here 3-smooth means supported on 2 and 3; r in this section is unrelated to the rescue prime in §6. Consequently
+
+    x=r D w,       D=(x,Q),       w<X^γ   3-smooth,
+
+because r and the primes of Q occur at most once in x. In particular `D≪X^(1−h)` and `2k≡1 mod D`.
+
+**II.** When `D=1`, `UV|w`, `k|U+V`, giving the first sieve row below. When `D>1`, `k>D/2`, so `U+V>D/2` and `UV≤Dw`. No `q|D` can occur in A, since that gives `UV≤Dw/q` and `U+V≤UV+1`. Also `V>D/4`, `U≤4w`, `t≤4w`. Thus `D|V`, `D|t−2U`; the latter forces `t=2U`, so `U=1,t=2`. Then `(8A−1)V=69Q` gives `V=cD`, `c=1` or 3 (V divides x, r is in A and 23 is not in `6Q`). Write `A=ar` with a 3-smooth. This gives row two.
+
+**I.** Here `kV=pU+t`. If `U=2t`, then `U=2,t=1`, `kV=69Q`. Any `q|D` must divide V since `2k≡1 mod D`. Thus `D|2k−1`, and k divides `69Q/D`. If `D>1`, choosing `Q/D≪X^(1−δ)` and then k and D by divisors costs a power saving. Otherwise `A=ar` with a 3-smooth, giving row three.
+
+Assume `U≠2t`. If any `q|Q` divides V then `q|U−2t`. This recovers q by divisors after fixing `Q/q` and the exponents giving `A,U,V,t` as products of `2,3,r` and the primes of Q: q is absent from `U,t` by coprimality, r by `r|A` and the single copy in x. There are only log powers of choices of exponents since `ω(Q)≤1/δ` and the variables have polynomial size. Once Q is known, `p(U+V)=t(4AUV−1)` is a nonzero polynomial equation in r of bounded degree: A has one r and V possibly more, so the top degree appears only on the right. This again costs a power saving.
+
+Hence `V=s r^e` with s 3-smooth and `e=O_ε(1)`. For `D>1` take `q|D`; then `V≡2t−U mod q`. If `e=0`, this recovers q by divisors as before. In fact if q occurs in U, t, or neither, the independent dividend is respectively `V−2t`, `V+U`, or `V+U−2t`. None is zero: `V=2t` forces `V=2` and contradicts `V>U≥q` in the first case, and `L≥3` in the last. For `e>0` instead fix D, w, s, e and the splitting of `x/r` into `A/r,U,t`. The congruence permits at most e classes of r modulo q since `q∤s`, costing `O_ε(1+X/(Dq))` r. Summing over `D≪X^(1−h)` with `q>X^δ`, and the other choices at `X^{o(1)}` cost per D, gives a power saving.
+
+With `D=1` and `e>0`, `U,t≤w`, `V≥r≫X/w`, so `k≪w²`. Then `r|kU−t` forces `kU=t`, impossible since coprimality gives `U=1,t=k` and `k|p`. This leaves `D=1,e=0`, row four.
+
+**Sieve rows.** Each costs `O_ε(X(log log X)^B/log³X)` for an absolute B. In each row the three listed affine forms in the free parameter equal p, r or positive divisors of `2p+1=69Q`. They have nonzero slopes and no proportional pair. If the parameter has interval length bounded by H with `H≥X^b` for a fixed `b>0`, the count is
+
+    ≪_{b,ε} H (log log X)^B / log³ X.                              (8)
+
+Indeed sieve through `X^σ`, `0<σ<min(δ,h,b/20)` by the Selberg upper bound as in §6, now with three roots, level `X^(b/2)`, remainders `O(3^ω(d))`. Omit 2,3,23 and the primes dividing the nonzero product of the slopes and pairwise determinants. This product is polynomially bounded; the omitted Euler factors lose at most a fixed power of `log log X` by Mertens (separate primes above `log X`). All linear forms below are integral after any indicated progression substitution.
+
+1. II, `D=1`: sieve r, `p=4wr−k`, `2p+1` in r with `H≍X/w`. The choices of arms and k cost `O_η(w^η)` for any `η>0`. Sum `w^(−1+η)` over 3-smooth w, with `η<1`.
+2. II, `D>1`: sieve r, `8ar−1`, `p=4aVr−(V+1)/2` in r with `H≍X/(aV)≫X^h`. Sum `1/a` over 3-smooth a and `1/D` over possible D. The latter sum is bounded by the Euler product for primes in `(X^δ,2X]`, hence `O_ε(1)` by Mertens.
+3. I, `U=2,t=1,D=1`: `2p=kV−1`, `16ar=k(V+2)−1`. Fix `n=min(k,V)≪√X` and which it is. The other factor lies in one progression modulo `16a` by the second relation (no solutions unless its coefficient is a unit). Sieve that factor, p and r on the progression with `H≍X/(an)≫X^(.5−γ)`. The determinants are nonzero: for variable k the two numerators have different slopes and constant −1; for variable V their constants are −1 and `2k−1`. Sum `1/a` as before and `1/n` as in row two, also allowing 3,23 since `n|69Q`.
+4. I, `D=1,V` 3-smooth: fix `a=A/r,U,t,V`, with `w=aUt` and `L=(U+V)/t`. Sieve r, `p=(4aUVr−1)/L`, `2p+1` in the one progression of r modulo L, with `H≍X/(wL)` (note `L≥3`). If `wL>√X` just count `O(1+√X)` possibilities per tuple, with only log powers of tuples. Otherwise the sum of `1/(wL)=1/(aU(U+V))` is bounded: use `U+V≥V`, and at most `τ(U+V)≪(UV)^(.1)` choices of t for each U,V, summing over 3-smooth `a,U,V`.
+
+This completes the proof of the third bullet. The two fresh primes need not both be large or both be spent by a pair.
 
 **Limit.** At a prescribed prime a paid ratio without support restrictions is still missing. In the infinite family the new factors in (3) can belong to unused slack: a method importing new denominators by a congruence and not explicitly buying their prime factors is not excluded. Even §2 only bars a particular starting alphabet. No unrestricted failure is inferred from either obstruction.
