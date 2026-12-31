@@ -2,9 +2,11 @@
 
 ## §0
 
-Result: At one prescribed prime, **all** doubled words on X, S and Y up to any fixed polynomial label bound together number `p^{o(1)}`. This includes p-weighted, p-free and p-squared words, without any orbit restriction. The same bound holds separately for **all cap-one packets of polynomial height**, even without restricting the number of root primes. The count in §1 works over all numerators together.
+**Stronger result (supplement §§6–8).** For every prime `p≡1 (4)`, over **all** positive numerators `4|m` together, all signed words supported on the residual budget after subtracting one positive unit fraction from `m/p` cost `≪_ε H^ε` at `p,mX,B(w)≤H`. No valuation cap. Includes all polynomial-height linked packets of every cap and all polynomial-height supported hits on all three faces. **CONDITIONAL** on Barreto–Price Cor. 1.4 (empty-boundary rational Vojta over ℚ and their unrefereed deduction), not the Hu extension. See §6 for exact quantifiers and inputs.
 
-Label: **CONDITIONAL** on the rational-point truncated Vojta inequality (V) below. Uses the argument of Xiyu Hu, Hexagon 2612.02171v1 §§3–6, adapted here, not just his stated Egyptian-fraction bound; also resolution and spreading out in algebraic geometry, BDPP duality, the standard dimension bound for maps from a curve, and elementary inputs as below. The geometric lemmas §§2–3 do not require (V). Internal only; ineffective, no priority claim.
+Result (original §§1–5): At one prescribed prime, **all** doubled words on X, S and Y up to any fixed polynomial label bound together number `p^{o(1)}`. This includes p-weighted, p-free and p-squared words, without any orbit restriction. The same bound holds separately for **all cap-one packets of polynomial height**, even without restricting the number of root primes. The count in §1 works over all numerators together.
+
+Label (§§1–5): **CONDITIONAL** on the rational-point truncated Vojta inequality (V) below. Uses the argument of Xiyu Hu, Hexagon 2612.02171v1 §§3–6, adapted here, not just his stated Egyptian-fraction bound; also resolution and spreading out in algebraic geometry, BDPP duality, the standard dimension bound for maps from a curve, and elementary inputs as below. The geometric lemmas §§2–3 do not require (V). Internal only; ineffective, no priority claim.
 
 Scope: Upper bounds in bounded logarithmic height, **not** existence, bounded total count at unrestricted height, payment from a launch, a bound on the least launch, or ES. No average over the input. All powers of a *common* set of pole primes are allowed up to the height cutoff.
 
@@ -12,7 +14,7 @@ Review: none.
 
 Triage: RECORD (conditional upper side for relaxations, repository comparison only).
 
-STATUS delta: If accepted after review, append to §1B's conditional upper side: “Also CONDITIONAL on rational truncated Vojta, adapting Hu's method: at any fixed polynomial height, positive rational triples with pair products integral away from n, or with two slots and the triple product integral away from n, together cost `n^{o(1)}` over all numerators at n (`notes/z136/THROAT.md` §§1–4); includes all polynomial-height cap-one packets and all polynomial-label doubled words at primes.”
+STATUS delta: If accepted after review, prioritize “CONDITIONAL on empty-boundary rational Vojta and Barreto–Price Cor. 1.4: at primes `p≡1 (4)`, all supported signed words of polynomial height on polynomial labels across X/S/Y together cost `p^{o(1)}`, even across `4|m`; no valuation cap. Includes all polynomial-height linked packets; `notes/z136/THROAT.md` §§6–8.” Separately for §§1–4, append to §1B's conditional upper side: “Also CONDITIONAL on rational truncated Vojta, adapting Hu's method: at any fixed polynomial height, positive rational triples with pair products integral away from n, or with two slots and the triple product integral away from n, together cost `n^{o(1)}` over all numerators at n (`notes/z136/THROAT.md` §§1–4); includes all polynomial-height cap-one packets and all polynomial-label doubled words at primes.”
 
 **Actual exit.** For `p≡1 (8)` prime, `R>0`, `R≡3 (4)`, take `(X,Z)` equal to
 
@@ -163,4 +165,94 @@ At each of the odd correction primes (distinct, different from b), (4) with `T=�
 |F3 composite zeros|The count permits composite n and empty sets, including on restricted models at 105 and 4545. No composite-to-prime transfer.|
 |F4 restricted primes|No assertion of ★ at 409, López A at 2521 or a split field at 3361; the upper bounds do not require any near-square separation.|
 
-There is no control here of a lower tail on a tied divisor, of residues by parity alone, or of unboundedly many paths into one point. No external priority search.
+There is no control here of a lower tail on a tied divisor, of residues by parity alone, or of unboundedly many paths into one point. No external priority search in §§1–5.
+
+## 6. Supplement: all supported words, even with no valuation cap
+
+**Theorem B (conditional on BP).** Let `H≥p` and p be any prime `1 mod 4`. Count the following tuples `(m,X,w)` together:
+
+    m,X positive integers,   4|m,   p∤m,   p<mX≤H,
+    R/Z = m/p − 1/X    reduced positive,
+    w>0 rational,   w≡−1 mod R,   B(w)≤H,   rad B(w) | Z.           (5)
+
+There are `≪_ε H^ε` for every `ε>0`, uniformly in p. The same holds allowing `p|m`: then `R=(m/p)X−1`, `Z=X`, and every prime of X has Jacobi symbol +1 at R (reciprocity; `R≡7 mod 8` when `2|X`), so (5) is impossible. No assertion for other numerator classes or primes `3 mod 4`.
+
+In particular at `m=4` this counts **every** word of polynomial height, supported on Z, on all three faces of §0 with `R≤p^A` for any fixed A (height here also `≤p^A`, enlarge H by a fixed power; on X,S still require `p∤R` for the displayed reduction). Neither root multiplicities nor the primes used in w have to be prescribed. Equivalently for the count, over all `4|m` one may bound R instead of `mX` at a fixed polynomial cost by the table in §7. At unbounded heights the statement is a growth bound, not finiteness.
+
+**All linked packets.** Suppose `m/p=1/X+1/Y+1/W` with X,Y positive integral, W positive rational in lowest terms with denominator D, and `rad D|Y`. Then `w=(RY−Z)/Z=Y/W` is positive and satisfies the congruence. A prime of `RY−Z` not dividing Z cannot divide Y, so it remains in the denominator of `W=ZY/(RY−Z)`, impossible. Thus (5) counts all these packets at polynomial height, with no bound on D's individual exponents, no square requirement, and no condition on the p-divisibilities of X and Y. Bounding just X and Y polynomially and bounding m polynomially suffices. The tuple determines the packet by (1). For a **fixed** cap E on a square denominator, a polynomial bound on X and m suffices: writing `w=(RY−Z)/Z`, at any `l^a∥Z` with `b=v_l(RY−Z)>a` one has `v_l(Y)=a`, so `b≤2a+2E`. Thus `B(w)|Z^{1+2E}`. This last assertion needs the cap; the preceding count (5) does not.
+
+**Input BP.** [Barreto–Price, *Concentration of rational points, Hypothesis K, and the weak Manin conjecture*, Hexagon 2612.02325v1](https://hexagonmath.org/pdf/2612.02325v1), pp. 1–3, Corollary 1.4 and §2 Lemma 2.3. We assume their statement under just the **empty-boundary** version of rational (V) over ℚ, i.e. `h_K≤η h_L+O(1)` off a proper closed set on each smooth projective geometrically integral variety with L big, for each positive rational η. No independent audit of their proof or of the external Vojta input. For an affine closed V in fixed ambient dimension and of bounded degree, and **any subset** of its integral points, their bound for those of sup norm ≤P is `≪_ε P^ε` if every geometrically integral closed subvariety over ℚ whose **smooth locus** meets the subset has nonpositive log Fujita threshold (positive part zero). Uniform in the defining coefficients; constants may depend on the degree and dimension bounds. It suffices that on a projective resolution of the closure with reduced SNC boundary at infinity, `K+boundary` be pseudo-effective. Points qualify automatically. For a curve the only exception is a polynomial curve: its smooth completion has genus zero and one geometric point over infinity, so its affine normalization is `𝔸¹` over ℚ. A **smooth rational** point thus has a rational parameter. This distinction matters below. BP also gives an alternative route to §1 once its hypotheses on subvarieties are verified: clear one common S-supported denominator, of which there are subpower many by §1, and use the uniformity on dilates. The proof of Theorem B is independent of §§2–4.
+
+## 7. A single surface and three local tests
+
+Write `x=mX/p>1`. For `p∤m` the full reduced table is
+
+    face    original X     R                 Z        x−1
+    X       X, p∤X         mX−p              pX       R/p
+    S       pT             mT−1, p∤R         pT       R
+    Y       pT             (mT−1)/p          T        pR    (p|mT−1).
+
+In particular `R≡3 mod 4` in each row. Write `χ=(·/p)` on p-units and `e=v_p(w)`. The three necessary tests from `w≡−1 mod R` are
+
+    X: χ((mX)^e p^(−e) w)=−1;
+    S: e odd, χ(R)=−1, p∤T;
+    Y: e=0, χ(w)=−1.                                                (6)
+
+Indeed every odd prime l of X in the first row satisfies `(l/R)=(−R/l)=(p/l)=χ(l)` by reciprocity. Likewise for l dividing T in Y since `pR≡−1 mod l`. At 2 if present, `R≡−p mod 8` in either case. In S every prime of T has symbol +1 by the same calculation with 1 replacing p. In X,S the p-letter itself contributes `(p/R)=χ(R)`, which in X equals `χ(mX)`. This proves (6), including the exclusion of `p|T` in S since `χ(−1)=1`. No symbol modulo p is taken on R in Y.
+
+Fix an arbitrary integer `d≥1`. With rational w as in (5) take
+
+    J=x^d w,    L=x^d/w,    B=(J+1)/(x−1),
+    V_d:  ((x−1)B−1)L=x^{2d}                                       (7)
+
+in three coordinates `x,B,L`. In §§7–8 B without an argument denotes this new coordinate. V_d is geometrically integral by primitivity and linearity in L. Its log threshold is zero: on any log resolution of the projective closure use the nonzero rational two-form
+
+    ω = dlog(x−1) ∧ dlog J = dx ∧ dB / J.
+
+The first expression gives pole order at most one at any divisor (the two possible uniformizer logarithms wedge to zero). At a divisor centred in the affine surface with J a unit, the second is regular. Otherwise `JL=x^{2d}` gives positive order of x; use `ω=x/(x−1) dlog x ∧ dlog J` to see regularity. Thus `K+boundary` has a nonzero section. This argument also treats all divisors over affine singularities.
+
+**Polynomial curves cannot meet the points (5) at smooth points of the curve.** Otherwise use the rational parameter from BP to write the coordinates as polynomials over ℚ, and let t be the parameter of such a point. The polynomial x cannot be constant: its value is `>1`, and (7) would force J,L,B all constant. Nor is J constant: if so it would be −1 by evaluation at a root of `x−1`, contradicting positivity. Put `A=x−1`. At every geometric zero of J one has `x=0`, hence `A=B=−1` as `J=AB−1`. This also excludes constant B by positivity. We use the following strengthened local calculation of [SWITCH §2](../z87/SWITCH.md), proved below:
+
+* At `|J(t)|_p≤1` both A and B have integral values at p; if `<1` they both reduce to −1.
+* At `|J(t)|_p>1` one has `log|A(t)|_p/deg A=log|J(t)|_p/deg J`. If `h=deg J/deg A` is integral, `J(t)/A(t)^h` reduces to `±1` modulo p.
+
+In X the pole of A has order one in p, so `|J(t)|_p>1` and `h=d−e` is integral. As `x/A≡1 mod p`, the unit `J(t)/x(t)^h=(mX)^e p^(−e) w` reduces to `±1`, contrary to (6). In S orient w with `e>0`, replacing it by its inverse if necessary **on the polynomial curve**: interchange J and L, and the corresponding B is polynomial since `1+L=1−x^{2d}+L(J+1)`. The preceding nonconstancy and root argument applies anew. Then `|J(t)|_p<1`, so `A(t)≡−1`, contrary to `p∤mT`. In Y one has `A(t)≡0`, `x(t)≡1`, and `J(t)` a unit by (6). Thus B is integral at p and `w≡J(t)≡−1`, again impossible. This excludes every positive-threshold curve required by BP.
+
+**Local calculation.** Work over `ℂ_p` with the usual p-adic absolute value. For each root of J grow a closed disk centred there to the unique radius where the Gauss norm of J reaches one. The norm on a disk of centre c and radius ρ is
+
+    ‖f‖ = |lc(f)| ∏_{α:f(α)=0} max(ρ,|c−α|)
+
+with multiplicities, equivalently the maximum of the coefficient norms of `f(c+T)` weighted by the corresponding powers of ρ. It is multiplicative. The distinct disks are disjoint: nested disks with a root inside the smaller cannot both have norm one at different radii. They cover `|J|≤1`, by taking a closest root; the disk about that root through the point has norm equal to the point value in absolute value. This also shows that `|J|<1` lies in the strict interior in radius around some root. On each disk `‖A‖,‖B‖≥1` by evaluation at the centre, and their product is at most one by `AB=1+J`. Hence both have norm one, and strictly inside the radius both reduce to their centre values −1. All roots of A and B lie in the union since J is −1 there.
+
+Grow these disks, merging at contacts, up to a single disk containing them all. On the finite tree so formed the function
+
+    log ‖A‖/deg A − log ‖J‖/deg J
+
+is zero on the initial disks and piecewise linear in log radius. Its slope on each segment is the difference of the fractions of all roots inside, by the norm formula. At a merger the outgoing slope is the sum of incoming slopes; at the top the outgoing slope is zero. It vanishes identically by the maximum and minimum principle on this tree: a strict positive maximum or negative minimum would propagate along all branches to a leaf. In particular **each initial disk contains the same fraction of roots** of A as of J (also immediate for a single disk). For t outside the union, evaluating the product formula for the polynomials gives the claimed equality of normalized logs: inside each disk all distances from t are equal, and `log|lc(A)|/deg A=log|lc(J)|/deg J` by the identity at large radius.
+
+For integral h, match every root of A, repeated h times, to the roots of J in the same disk. For each matched pair α,β the quotient `(t−α)/(t−β)` reduces to 1, since t is outside that disk. Thus `J(t)/A(t)^h` reduces to `lc(J)/lc(A)^h`. The latter rational number is **exactly** `±1`: for `a=deg A, j=deg J`, the resultant taken both ways gives
+
+    lc(A)^j (−1)^a = (−1)^{aj} lc(J)^a (−1)^j
+
+because `J=−1` at zeros of A and `A=−1` at zeros of J. This proves the strengthening used in X. ∎
+
+## 8. Removing the exponent cutoff
+
+For `0<ε<1` choose a fixed integer `d>3/ε`. At a tuple (5) let S contain p and precisely the other primes l where `|v_l(w)|>d v_l(Z)`. Their product off p is at most `H^{1/d}` by the bound on `B(w)` and the support hypothesis. There are at most `H^{1/d}` choices of this set, including the empty extra support. This cutoff argument was suggested by the director.
+
+All coordinates of (7) are S-integral. Indeed away from p one has `v_l(x)≥v_l(Z)` by the table, so J and L are integral outside S. If l outside S divides `x−1`, its valuation there equals that in R, and `w≡−1 mod R` gives `J+1≡0` through the entire prime power since `x≡1` there. Thus B is integral there too. The heights of the three coordinates are `≤H^{C_d}` for some fixed `C_d` by (5); the least common denominator Q of their reduced expressions is also at most `H^{O_d(1)}`. For each S there are `H^{o(1)}` possible Q uniformly: for fixed `σ>0` upper-bound the count up to `H^{C′}` by
+
+    H^{C′σ} ∏_{l∈S}(1−l^(−σ))^(−1).
+
+For `0<σ<1` the product has log `O_σ((log H)^{1−σ})` since `#S≪log H`. Take σ arbitrarily small at fixed d.
+
+Apply BP to the integral dilates `Q(x,B,L)` at each S,Q on the corresponding dilate of (7). This is a linear change extending to projective space and preserving the hyperplane at infinity, hence it preserves the thresholds, the smooth-locus tests and the degree bound. All the required thresholds vanish by §7, for points, curves, and the surface. The box is polynomial in H with degree depending only on d, so BP gives `≪_{d,ε} H^{ε/3}` points per S,Q. Recover `w=J/x^d`. At the same point the integral product `mX=px` admits `H^{o(1)}` splittings by the divisor bound. This proves (5) with the claimed `H^ε`, **over all m together**. ∎
+
+**Why local restrictions matter.** It would be false simply to replace `xyz` in §1 L by `(xy)²z`. Take the polynomial example of [SWITCH §7](../z87/SWITCH.md), normalized here to reciprocal sum 1. Put
+
+    D=1+3t²,   a,b=D(D+6) ± 6t(D+2),    ab=D⁴+48,
+    x=D(D+6)a/24,   y=D(D+6)b/24,   z=(D⁴+48)/D⁴.
+
+The sum and product identities follow by expansion. Both x,y are positive (use the sum and product of a,b), and `x,y,(xy)²z` are S-integers for every integer t with the fixed set `S={2,3}`. For positive t the images are distinct since z decreases, and their heights are `O((1+t)^8)`, contradicting a subpower bound for that larger set. This is not a counterexample to (5): the enlarged S-integral hypothesis alone does not impose (6). In particular one cannot discard the polynomial curves by simply extending the positive-real argument of §2.
+
+**Screens.** The supplement is an upper bound. The prime sign in (6) does not give a lower bound at odd squares, 4545, or any of the restricted zeros. Even the numerator-eight case works as an upper bound at 241; 131 is outside the prime class. No prescribed modulus is forced, and (5) still demands *support*, not just a small-height representative. The target `B(w)|Z` at one prime and one actual row remains open.
