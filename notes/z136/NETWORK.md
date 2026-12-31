@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: At one prescribed prime, pool the new large-prime valuations of all the short X and Y rows of many smaller primes sampled even from adaptive pins. With high probability **no payment on any X without the p-letter or on any Y** can use a nonempty subproduct plus the allowed small supplement. Of seven ET period tests only I1 can survive this restriction, and only using **one** new prime. Conversely, by choosing the smaller prime deliberately one can expose any preassigned moderate product in a genuine paying pair, even with full two-coordinate coverage. For the unweighted return there is a sampling threshold in terms of the least necessary largest prime (matching up to subpowers on the family in §5).
+Result: At a prescribed prime, pooling the new large-prime valuations of many smaller primes sampled even from adaptive pins rarely buys **any** of six ET period hits (including every p-free X/Y ratio payment within budget), and the seventh requires one new prime alone; deliberate postselection can expose any preassigned moderate product in a genuine pair with full two-coordinate coverage.
 
 Label: PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), its classical progression PNT and least-nonresidue bound, Mertens, reciprocity, Elsholtz–Tao (ET) Thm 1.1 and Prop. 1.7, elementary divisor bounds, geometry of numbers and quadratic ideal theory. §5's **additional** LENS comparison uses [LENS](LENS.md) §§1–4 at `9718ff758` (pending review) with a change of trial band. No priority claim or effective onset.
 
-Scope: Negative at fixed p for typical samples, **not** for all suppliers. Actual valuations in the selected affine forms, not arbitrary purchases from every denominator of every smaller-input solution. §2 states the size conditions, new/old convention and one size qualification at the largest pins. The statistics do not give a contradiction at a least failure. ES open.
+Scope: Negative at fixed p for typical samples, **not** for all suppliers. Actual valuations in the selected affine forms, not arbitrary purchases from every denominator of every smaller-input solution. §2 states the size conditions, new/old convention and one size qualification at the largest pins. §5 gives sampling costs for unweighted returns, matching up to subpowers on the calibration family. The statistics do not give a contradiction at a least failure. ES open.
 
 Review: none.
 
@@ -55,7 +55,7 @@ For example in II, `bf=pc+a, ef=p+4a²d`; multiply the first congruence by `4cd`
 
 ## 2. Sampling theorem
 
-Use `P<p≤4P`, `L=log P`, and write
+Use `P<p≤4P` with P sufficiently large, `L=log P`, and write (Y as a number is distinct from the face Y)
 
     Y=exp(L^.02),       H=Y^.0001,       J=exp(L^.01).
 
@@ -67,14 +67,14 @@ One may replace J throughout by any larger `J=Y^o(1)`. Take `0<η<.1` fixed. At 
 
       m=h n,       1≤h≤H,       n=∏ n_i>1,       n_i|Z_i.              (3)
 
-  Thus any reassignment and cancellation leaving these costs is allowed, and h can be chosen last. At the largest pins impose `n_i≤P^(1/2+η/2)` per draw. **No cutoff** is required if every `W_i≤P^(2/5−η)`, or if `f(p)≤P^.5` where `f(p)` is the number of ordered ES triples (distinct notation from the ET parameter f). For Type II alone no cutoff is needed at any of the stated pins.
+  Here h and the `n_i` are positive integers. Thus any reassignment and cancellation leaving these costs is allowed, and h can be chosen last. At the largest pins impose `n_i≤P^(1/2+η/2)` per draw. **No cutoff** is required if every `W_i≤P^(2/5−η)`, or if `f(p)≤P^.5` where `f(p)` is the number of ordered ES triples (distinct notation from the ET parameter f). For Type II alone no cutoff is needed at any of the stated pins.
 
 **Theorem.** Uniformly for each prescribed p, except with probability `≤Y^−.001`, no period (3) hits on any row, with the following sole possible exception:
 
     I1:   n=q  a single prime,   a=a₀q,    4a₀d=h,
           min(e,f)>q^.95,         ef=4da²+1,    f≡−p (4ad).            (4)
 
-In particular no p-free (1) is obtainable with **any** target label or split whose `4uv` has form (3); this conclusion has no I1 exception. For the X p-letter the same holds if `4uvR` has form (3), not at arbitrary uncharged R. The probability bound includes the union over **all** adaptive recombinations after sampling, not just a bounded arithmetic tree. This differs from [z126 WILD3 §5](../z126/WILD3.md) (adversarial replies) and [z129 BRIDGE §§1–5](../z129/BRIDGE.md) (bounded-degree maps on specific tables).
+**Larger supplement.** In this same conclusion allow `h≤n^.99` on II1, II3, I2, I3 and I4, and `h≤n^.49` on II2. In particular no p-free (1) is obtainable with **any** target label or split whose `4uv` has form (3), even with `h≤n^.99`; this conclusion has no I1 exception. For the X p-letter the same holds if `4uvR` has form (3), not at arbitrary uncharged R. If `f(p)≤Y^.9` then (4) too may be excluded with the stated probability bound. The probability bound includes the union over **all** adaptive recombinations after sampling, not just a bounded arithmetic tree. This differs from [z126 WILD3 §5](../z126/WILD3.md) (adversarial replies) and [z129 BRIDGE §§1–5](../z129/BRIDGE.md) (bounded-degree maps on specific tables).
 
 **Extra conclusion for a common pin.** Fix any reduced class `a* mod W`, `W≤P^(1/2−η)`. For all but a proportion `≤Y^−.001` of the target primes in that class in `(2P,4P]`, every sampling scheme as above with `W|W_i` has the same probability conclusion **without (4) and without any size cutoff**. This additional assertion is not for every target. It permits a full least-nonresidue pin as in LENS.
 
@@ -84,31 +84,29 @@ These are upper bounds for transfers, not lower bounds for p. In particular if p
 
 **Exposure.** Call a number fresh if all its prime factors exceed Y (including 1 by convention). Write `Ω` with multiplicity. For a fixed allocation of a fresh n, at draw i each prime power in `n_i` must occur in one form. A primitive form has at most one root modulo that power. If the prime divides `W_i` the event is impossible. Otherwise use CRT; at most `J^Ω(n_i)` classes, each containing `O(1+P/(W_i n_i))` possible integers. The GRH progression estimate gives `≫P/(W_i L)` available primes before restriction. Conditional on any past, when `1<n_i≤P/W_i` this charges at most `O(LJ) J^Ω(n_i)/n_i`. The bound applies also to the event with the size restriction included if `W_i` varies.
 
-For allocations with `n_i≤P/W_i` throughout, iterate this estimate and charge at most `J^Ω(n)` choices of allocation. Thus it suffices to sum over the actual hit periods the weight
+For allocations with `n_i≤P/W_i` throughout, iterate this estimate and charge at most `J^Ω(n)` choices of allocation. Thus it suffices to sum over the distinct fresh numbers `n>1` arising in (3) at actual hit periods the weight
 
     b(n)/n,          b(n)=J^(5Ω(n))=n^o(1)                             (5)
 
-for their fresh parts `n>1`. The little-oh is uniform by `log J=o(log Y)`. It will matter that a **single** new prime costs only `b(q)=J⁵` in the numerator, however large q is.
+just once per n, even if several old multipliers h work. The little-oh is uniform by `log J=o(log Y)`. It will matter that a **single** new prime costs only `b(q)=J⁵` in the numerator, however large q is.
 
 **Large allocations.** All periods here are `≤P^20` eventually. Indeed sorting a triple gives successive upper bounds `3p/4`, `2p` times the first, and p times the product of the first two, by clearing positive residuals. The ET parameters `a,b,c,d` divide denominators, `e≤a+b` and f is bounded by four times a denominator. The number of distinct hit periods per triple is `P^o(1)`: even allowing nonprimitive tuples there are only divisor-many choices of `a,b,c,d` and the others follow. By ET Prop. 1.7 there are at most `P^(.6+o(1))` hit periods, `P^(.4+o(1))` for II. See [the text](../../sources/lit2026/audit-elsholtz-tao-1107.1010.txt) at lines 287–299.
 
 If `n_i>P/W_i` for any i, that single draw costs `O(LJ)J^Ω(n_i) W_i/P` by the same count. Sum over `i`, hit periods and their divisors `n_i`; the numerator factors apart from the period count are `P^o(1)`. This is `O(P^(−η/2))` in each no-cutoff case of §2. For the other case the cutoff already ensures the small-allocation hypothesis.
 
-**Elementary divisor observation.** For any nonzero integer of size `P^O(1)`, its fresh divisors up to `2U` number `U^o(1)` uniformly for `U≥Y/2`. There are `O(L)` prime occurrences in the integer and one uses at most `log(2U)/log Y` of them. A fixed cofactor attached to the fresh divisor does not affect the bound. Everywhere below sum over dyadic intervals `[U,2U)` and use separate cases for the value 1, assigning scale 1. There are only `L^O(1)=Y^o(1)` choices of scales. We may fix h and its allocation to displayed factors of m at a total cost `H^(1+o(1))` by the divisor bound. For periods divisible by four, `4|h`; take out the 4 first.
+**Elementary divisor observation.** For any nonzero integer of size `P^O(1)`, its fresh divisors up to `2U` number `U^o(1)` uniformly for `U≥Y/2`. There are `O(L)` prime occurrences in the integer and one uses at most `log(2U)/log Y` of them. A fixed cofactor attached to the fresh divisor does not affect the bound. Everywhere below sum over dyadic intervals `[U,2U)` and use separate cases for the value 1, assigning scale 1. There are only `L^O(1)=Y^o(1)` choices of scales.
 
-**II1 and I4.** Write `a=a₀u`, `b=b₀v` where `4a₀b₀=h`, `uv=n`. Use scales `U≥V` after an exchange. One of e,c is `O(√(HU))`. At given v and given small variable, u divides one of
+**Five square-root counts.** On `n∼N`, a number `M≥m` suffices to bound the number of possible n by `M^(1/2+o(1))` on five rows. Indeed in each case below we determine a **nonzero multiple of n** from a single integer `≤√M` or two integers with product `O(√M)`. Then use the elementary harmonic sum and divisor observation; h need not be specified.
 
-    p+e,      pe+1,      pc+b,      pb+c,
+* On II1 and I4, for `e≤√M` use `p+e` and `pe+1` respectively. Otherwise take `a≥b`. Then `bc=b(a+b)/e≤2ab/e≤√M`. Given b,c use `4b(pc+b)` and `4b(pb+c)` respectively, by reducing modulo a first.
+* On II3 for `e≤√M` use `e(p+e)`. Otherwise `ad≤√M`; use `4ad(p+4a²d)`.
+* On I2 and I3 for `f≤√M` use `f(p+f)`. Otherwise `ac≤√M` or `cd≤√M` respectively; use `4ac(ap+c)` or `4cd(p²+4c²d)`.
 
-respectively for e in II1, e in I4, c in II1, c in I4. These are nonzero. Thus at most `O(V √(HU) U^o(1))` pairs are possible. With (5) this costs `≪√H U^(−1/2+o(1))`, `U≥Y/2`.
-
-**II2.** On `n∼N` choose the two smallest of `a,c,d`. Their product is `O((HN)^(2/3))`. Each pair fixes a nonzero multiple of n by the table in §1. Thus (5) costs `≪H^(2/3) N^(−1/3+o(1))` by the elementary harmonic sum and divisor observation.
-
-**II3, I2, I3.** Split n among the three factors as in II1. Fix the two factors with smaller **fresh parts**. The largest fresh part divides a nonzero integer fixed by the other two, by the table. On its scale U this costs `U^(−1+o(1))` after (5), since the counts of the other two parts cancel their reciprocal weights. This proves the claimed savings on all six rows.
+On II2 choose the two smallest of `a,c,d`. Their product is `O(M^(2/3))`. Each pair fixes a nonzero multiple of n by the table in §1, so the count is `M^(2/3+o(1))`. With `M=(2N)^1.99` on the first five and `(2N)^1.49` on II2, (5) thus costs `O(N^(−.005+o(1)))`. The same argument allows any powers strictly below 1 and 1/2 respectively in the larger supplements, with a corresponding change of probability exponent.
 
 ## 4. Proof: the I1 collision
 
-Write `a=a₀s, d=d₀t, n=st` with `4a₀d₀=h`, and `s∼A, t∼D`. In I1 all of
+Here `h≤H` as originally, so fix h and its allocation at cost `H^(1+o(1))` by the divisor bound. Since n is odd, `4|h`. Write `a=a₀s, d=d₀t, n=st` with `4a₀d₀=h`, `s∼A, t∼D`. In I1 all of
 
     ef=4da²+1,       f≡−p (4ad),       e≡−1/p (4ad)                     (6)
 
@@ -156,7 +154,7 @@ Each line has `V^o(1)` solutions. On a line with at least two, use a solution as
 
 The right side is positive, also for `αβ<0` since `e₀f₀>1`. If the coefficient of v² being subtracted is a square, factor directly. Otherwise in the maximal quadratic order the principal ideal of the corresponding element divides the nonzero right side, with at most its divisor count squared possibilities by prime ideal factorization. Each ideal gives `O(log V)` possible generators of the stated size: units in an imaginary quadratic field are bounded in number, and in a real one distinct absolute sizes differ by a factor at least the golden ratio by the integral trace and norm; both conjugates have polynomial upper bounds and hence reciprocal polynomial lower bounds. The ordinary divisor bound gives the claim. This proves the required fraction bound, in fact `O(V^(−1/2+o(1)))` in this range.
 
-Combining the cases, even with `H^(1+o(1))` old choices the bounds in §§3–4 leave `O(Y^−.04)` for all but (4). This proves the fixed-p theorem.
+Combining the cases in §4, even with `H^(1+o(1))` old choices the bound is `O(Y^−.04)` for I1 apart from (4). Every q in (4) divides a denominator, so there are at most `O(L f(p))` possible q by the height bounds. If `f(p)≤Y^.9`, summing (5) over these primes costs `≤Y^(−.1+o(1))`, the larger allocations already handled in §3. This proves the fixed-p theorem. Conversely a positive probability bounded below of any new hit in §2 would require, at some dyad `Q≥Y/2`, **at least** `Q Y^−o(1)` different primes q in (4), by the same weight bound and `O(L)` dyads. This last necessary condition does not assert such an abundance.
 
 **Removing (4) for most targets in a pin.** Use the target population of §2's extra conclusion. By ET Thm 1.1 (`∑_{p≤4P} f(p)≪P L^3` suffices) and the GRH progression estimate, `f(p)>P^.5` costs relative `P^(−η+o(1))`. For (4) with `q>P^(1/2+η/2)` use the large-allocation count with the cutoff `P^(1/2+η/2)` in place of `P/W_i` (the class cost is now `O(L J² P^(−1/2−η/2))`), on the remaining targets. For smaller q the contribution is bounded at each p by the sum of `b(q)/q` over all potential (4) with `q∤W` regardless of the sampling scheme. Given `a₀,d,q`, each `f|4da₀²q²+1` requires `p≡−f mod q`. Its target fraction is `≪L/q` by counting integers with the pin (`Wq≤P^(1−η/2)`). There are `q^o(1)` divisors. Hence the mean bound is at most
 
