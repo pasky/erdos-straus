@@ -8,7 +8,9 @@ Label: CONDITIONAL on Barreto–Price (BP) Corollary 1.4, including their unrefe
 
 Scope: Uniform but ineffective **upper** bounds in §§1–4, not a way to pay, not finiteness at unbounded height, not unrestricted n. We count words, not all possible root/reserve decompositions. Our denominator hypothesis holds in particular when n has only prime factors `1 mod 4`, including all hard primes.
 
-Review: Internal hostile Opus, all ACCEPT-WITH-FIXES. [A](../../data/z136/xreview/REVIEW_SHELTER_OPUS.md) `64c82a8b2` and [B](../../data/z136/xreview/REVIEW_SHELTER_OPUSB.md) `c9d8845a5` on §§1–3 at `ad9fd087b`: Jacobi calculation, disk argument, threshold and transfer, with small replays (B's threshold check at sketch level). For THROAT §§6–8 see also its [D](../../data/z136/xreview/REVIEW_THROAT_OPUSD.md), [E](../../data/z136/xreview/REVIEW_THROAT_OPUSE.md), [F](../../data/z136/xreview/REVIEW_THROAT_OPUSF.md). [C](../../data/z136/xreview/REVIEW_SHELTER_OPUSC.md) `0d0407dec` on §4 at `14ddd1f90`: (S), originally called (3), and single-square sharpness including exact small replays. [D](../../data/z136/xreview/REVIEW_SHELTER_OPUSD.md) `138b5280c` on §5 at `412529fb1`: (4), interface with §4, dyads and GRH application, including exact small replays. [E](../../data/z136/xreview/REVIEW_SHELTER_OPUSE.md) `2b5a82b9b` on §4 full-scale addition at `b4e0aef79`, including independent replay at full Y. Fixes applied; no end-to-end re-audit or review of BP's proof.
+Supplement §6: PROVED elementary, BARRIER-SCOPED (no STATUS delta), cross-review owed. The polynomial-height supported-word count fails if extended to every odd n, already at 3 and 9 with `m=4` and cost dividing `Z³`. This does not refute (S), BP, or a result with its stated root hypothesis.
+
+Review: Internal hostile Opus on §§1–5, all ACCEPT-WITH-FIXES. [A](../../data/z136/xreview/REVIEW_SHELTER_OPUS.md) `64c82a8b2` and [B](../../data/z136/xreview/REVIEW_SHELTER_OPUSB.md) `c9d8845a5` on §§1–3 at `ad9fd087b`: Jacobi calculation, disk argument, threshold and transfer, with small replays (B's threshold check at sketch level). For THROAT §§6–8 see also its [D](../../data/z136/xreview/REVIEW_THROAT_OPUSD.md), [E](../../data/z136/xreview/REVIEW_THROAT_OPUSE.md), [F](../../data/z136/xreview/REVIEW_THROAT_OPUSF.md). [C](../../data/z136/xreview/REVIEW_SHELTER_OPUSC.md) `0d0407dec` on §4 at `14ddd1f90`: (S), originally called (3), and single-square sharpness including exact small replays. [D](../../data/z136/xreview/REVIEW_SHELTER_OPUSD.md) `138b5280c` on §5 at `412529fb1`: (4), interface with §4, dyads and GRH application, including exact small replays. [E](../../data/z136/xreview/REVIEW_SHELTER_OPUSE.md) `2b5a82b9b` on §4 full-scale addition at `b4e0aef79`, including independent replay at full Y. Fixes applied; no end-to-end re-audit or review of BP's proof.
 
 Triage: RECORD candidate only as an extension to the conditional upper side of THROAT (§§1–4), with sharpness for context; no separate row. §5 BARRIER-SCOPED, no STATUS delta.
 
@@ -127,3 +129,25 @@ Indeed in §4 the two reduced numerators are `λ u/(u,Z)` and `λ v/(v,Z)`: R ca
     T^{1−η} < P(R,Z) ≤ T^{1+η}.
 
 For the upper side use (4) and `ω(RZ)≪log p/log log p`; for the lower side each label identifies a separate first denominator on that face, so take `H=4p³`, `Y=T^{1−η}` in (S) and exponent sufficiently small depending on δ,η. This does not exclude sparse labels with cost one. The finite alternative is nonvacuous: additionally relative to Dirichlet GRH, there are `≫_δ T/log T` prime R in each such dyad with `R≡3 (4), (p/R)=−1`, by the same prime-character estimate as in §4. On both X and S take `g=p` in (4), so on a proportion tending to one of **these prime labels** the estimate holds simultaneously on X and S. On Y we do not assert this supply. The average here is only over labels, never over the prescribed prime.
+
+## 6. A positive polynomial curve where the upper bound really fails
+
+This is a counterexample to **dropping** the hypothesis on b in the supported-word bound of §3. It is not a counterexample to ES, to the conditional theorem, or to an upper bound on the number of actual solutions. It goes beyond just reversing the sign in a Jacobi calculation. For **each fixed multiple n of 3**, including 3 and 9, use `m=4`. At height `H→∞` there are `≫_n H^(1/12)` different first slots giving positive supported words with `B(w)|Z³`. There is no valuation-unbounded loophole to blame. In fact one can also take `H=n³` and let such n grow.
+
+**Construction.** First take `n=3`. For any positive integer `t≡3 mod 64` let
+
+    a=13(1+39t²),   h=a+156t+12,   E=a+78t,   X=ah/256,
+    R=4X−3,         Z=3X,          w=(a/h)³.
+
+Letters here are local, in particular a is not the numerator of x in §1. Both a and h are divisible by 16 (evaluate at 3); both are 1 mod 3. Thus X is integral, `3∤X`, and `4/3−1/X=R/Z` is reduced. Even `B(a/h)=ah/(a,h)²` divides X. The key identities are
+
+    ah−192=E²−36=64R,
+    a+h=2(E+6),     a²−ah+h²=(E−6)(E+54).
+
+Indeed `(78t+6)²+48=12(E−6)`; this gives the first identity on expanding `ah=(E+6)²−(78t+6)²`, and the last from `ah+(h−a)²`. Consequently `a³+h³=128R(E+54)` and `w≡−1 mod R` (both a,h are units as `ah=256X`, R odd). The cube thus costs a divisor of `X³`. The associated polynomial map on §2's surface at `d=3` is
+
+    x=ah/192,      J=(a²/192)³,      L=(h²/192)³,      G=(J+1)/(x−1).
+
+Here G really is polynomial: modulo `ah−192`, h is invertible and `a³+h³=0`, whence `a⁶=−192³`. This curve hits `x>1,J>0`; at our parameters `x=4X/3` has `b=3`, exactly outside §1. Compare the different polynomial example in [THROAT](THROAT.md) §8 for enlarged triple-product allowances.
+
+**Scaling and count.** At `n=3k` take first slot `kX`; the remainder is `R/(kZ)`. Reduction only replaces R by a divisor and Z by a multiple, so the same words work and b remains 3. For t up to a sufficiently small absolute constant times `H^(1/12)` the cost is ≤H since `X≪t⁴`. Also `4kX≤H` whenever `n≤H^(1/3)` and H is sufficiently large, and `n<4kX`. The slots increase strictly. This proves both versions, with the implied lower constant even uniform for `3|n≤H^(1/3)`. In particular `n≡1 mod 4` **alone** is insufficient (take odd multiples of 3 in that class). No inference here at a prime `p≡1 mod 4`, at cost `B(w)|Z²`, or about square-numerator splits of bounded root product.
