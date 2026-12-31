@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: On a once-funded Y root an integral switch controlled by `p²−1` gives an X row with exact overrun `min(u,v)/gcd(u,v)`. It cancels exactly when `u|v` (the other orientation is impossible), even on an example with prime root `<p` where **neither** old integral denominator occurs in any ES triple.
+Result: On a once-funded Y root an integral switch controlled by `p²−1` gives an X row with exact overrun `min(u,v)/gcd(u,v)`. It cancels exactly when `u|v` (the other orientation is impossible). In §3 row 1 this pays with prime root `r<p` even though **neither** old integral denominator occurs in any ES triple.
 
-Label: PROVED elementary (§§1–4; trial division for the examples). The last finite control in §3 is EVIDENCE (one author replay). Internal; no priority claim.
+Label: PROVED elementary (§§1–4; trial division for the examples). CERTIFIED: the four-slot miss at 12601 in §3 (Python exact divisor enumeration; author and independent Opus replay, not a second engine). Internal; no priority claim.
 
-Scope: A sufficient exit at a prescribed prime, not supply of its hypotheses. The example uses a large Y label, allowed in [VEER](../z134/VEER.md) §6. No conclusion that such a label is needed.
+Scope: A sufficient exit at a prescribed prime, not supply of its hypotheses. All three §3 examples use large Y labels, allowed in [VEER](../z134/VEER.md) §6; none can retain either old integral slot. The two table rows pay (`r<p` only in row 1; `r>p` in row 2). The 12601 control has `r>p` and misses only in the stated slot tests. No conclusion that large labels are needed.
 
-Review: none.
+Review: Hostile cross-lab [Opus](../../data/z135/xreview/REVIEW_WEDGE_OPUS.md), `0ddd9d593` on `e3fccb8d7`, ACCEPT-WITH-FIXES. Hand-checked §§1–4, HPARITY interface and F1; independently replayed all three §3 inputs, primalities, switches, size exclusions, both output triples, §4 identities and the 12601 four-slot enumeration and separate solution. No audit of OFFSET or of QUOTIENT/VEER beyond the definitions checked here. These wording and label fixes not separately reviewed.
 
 Triage: NULL (positive conditional-on-input transfer). STATUS delta: none.
 
@@ -23,10 +23,12 @@ Triage: NULL (positive conditional-on-input transfer). STATUS delta: none.
 
 ## 1. The transfer
 
-Use positive integers throughout. Start at Y with `R≡3 mod 4`, no upper bound, and
+Fix a prime p and use positive integers throughout. Start at Y with `R≡3 mod 4`, no upper bound, and
 
     N=(pR+1)/4 = D e f r,     R t=e+f r²,     (e,f)=1,
     r>1 odd,                 (r,D e)=1.                              (1)
+
+Since `4|pR+1` and `R≡3 mod 4`, (1) forces `p≡1 mod 4`. We use this in the §2 contradiction and §3 size bounds; the §4 converse assumes it to recover the residue of R.
 
 Thus `M=e/f`, and r may in particular be a prime with `r∤M` for integral M and `r M|N, r² M∤N`. The quantity `f r²/e` is `−1 mod R`; its numerator times denominator in lowest terms overdrafts N by precisely r (divide that product by its gcd with N). Indeed the three arguments in the reciprocal sum are
 
@@ -77,7 +79,7 @@ Descend with B,H,a fixed. At `x>y>0` and `x²−y²=H(4B x y+σ a)` with `σ=±1
 
     z=x−4B H y=(4B y³+σ a x)/(4B x y+σ a).
 
-Then `−1<z<y`: adding the denominator to the numerator gives at least `4B y(y²+x)−a(x+1)>0`, while y times the denominator minus the numerator is `(x−y)(4B y²−σ a)>0`. The coprime pair `(y,z)` has the same equation with reversed sign, by expansion. Hence we end at `(1,0)`, forcing `H=a=1`. In particular `f=g=v=1`. But the sum of the pair is invariant mod 4, so `e+t≡1 mod 4`, whereas `p t+e=u=b≡−1 mod 4`. This contradiction proves the restriction, since `(e,t)=1`.
+Then `−1<z<y`: adding the denominator to the numerator gives at least `4B y(y²+x)−a(x+1)>0` since `a<4B` and `y(y²+x)≥x+1`. Also y times the denominator minus the numerator is `(x−y)(4B y²−σ a)>0`, using `a<4B` again when `σ=+1`. The coprime pair `(y,z)` has the same equation with reversed sign, by expansion. Hence we end at `(1,0)`, forcing `H=a=1`. In particular `f=g=v=1`. But the sum of the pair is invariant mod 4, so `e+t≡1 mod 4`, whereas `p≡1 mod 4` gives `e+t≡p t+e=u=b≡−1 mod 4`. This contradiction proves the restriction, since `(e,t)=1`.
 
 Finally if `e=t=1` then `v=r` by the formulas. Here `v|u` would imply `r|4D` by `p r+u=4D`, impossible by (1). Thus `a=1` is equivalent to `u|v`, not just to one of two possible divisibilities.
 
@@ -92,13 +94,13 @@ Here are tuples in the order of §1. The last three columns are the output of (3
 
 For an elementary check of primality of the four p,r use `all(n%d for d in range(2,529))` (all are greater than 528 and less than `529²`); all other checks are substitutions. In particular (2) asks for 120 and 48 respectively. At 23929 the ★ test fails ([FRONTIER](../../FRONTIER.md) §4.14); the paid label need not come from ★.
 
-In both rows no ES triple contains either original integral slot. To see the size test, at a prime `p≡1 (8)` there must be a p-multiple in any triple and not all three can be multiples. In Type II the sole p-free slot is `≤p/2` by the contribution of the others. In Type I write the slots as `x₀≤z₀` prime to p, and `pY`. Then `p|4Y−1`, so `4Y−1≥3p`. Consequently `x₀≤2pY/(4Y−1)≤p/2+1/6`, hence `x₀<p/2`; since `4x₀−p≥3`,
+In both rows no ES triple contains either original integral slot. To see the size test, at a prime `p≡1 (4)` there must be a p-multiple in any triple and not all three can be multiples. In Type II the sole p-free slot is `≤p/2` by the contribution of the others. In Type I write the slots as `x₀≤z₀` prime to p, and `pY`. Then `p|4Y−1`, so `4Y−1≥3p`. Consequently `x₀≤2pY/(4Y−1)≤p/2+1/6`, hence `x₀<p/2`; since `4x₀−p≥3`,
 
     1/z₀=(4x₀−p)/(p x₀)−1/(pY)> (6−4/3)/p².
 
-Thus no p-free slot exceeds `p²/4`. And if `Y=N`, then `R/N=1/x₀+1/z₀` is reduced, so `R≤x₀+z₀<p/2+p²/4`. The slot `pN` cannot be Type II either: `R/N` has denominator prime to p, so its two unit denominators are either both prime to p or both divisible by p. In the table `p∤D f r t`, `D f r t>p²/4` and `R>p/2+p²/4`. These are deliberately **large** Y starts. The example does not address scarcity in a short range.
+Thus no p-free slot exceeds `p²/4`. And if `Y=N`, then `R/N=1/x₀+1/z₀` is reduced, so `R≤x₀+z₀<p/2+p²/4`. The slot `pN` cannot be Type II either: `R/N` has denominator prime to p, so its two unit denominators are either both prime to p or both divisible by p. In the table `p∤D f r t`, `D f r t>p²/4` and `R>p/2+p²/4`. These are deliberately **large** Y starts. The examples do not address scarcity in a short range.
 
-**Why one integral switch is not enough.** At `p=12601` use `(R,e,f,r,t,D)=(290869298543,214,1,539323,1,7939263)`. Trial division through 735 checks both primes. Again the two input slots miss by size. Now `u=5,v=2563,L=3` and (2) holds but `g=1`. Even if the four integral slots of (3) and its `a↔b` variant from (4) are tried separately, not one can be kept for a payment. Here is a small replay: the slots tested are W and `pW` respectively, residual `k/(pW)` in lowest terms. A two-unit completion requires `i j|pW`, `k|i+j` by dividing the denominators by their gcd. This control only tests these slots at this soluble prime (`p=4·3·548·2−3−548`).
+**Why one integral switch is not enough (CERTIFIED four-slot control).** At `p=12601` use `(R,e,f,r,t,D)=(290869298543,214,1,539323,1,7939263)`. Trial division through 735 checks both primes. Again the two input slots miss by size. Now `u=5,v=2563,L=3` and (2) holds but `g=1`. Even if the four integral slots of (3) and its `a↔b` variant from (4) are tried separately, not one can be kept for a payment. Here is a small replay: the slots tested are W and `pW` respectively, residual `k/(pW)` in lowest terms. A two-unit completion requires `i j|pW`, `k|i+j` by dividing the denominators by their gcd. This control only tests these slots at this soluble prime: `4/p=1/3288+1/(6p)+1/(1096p)`.
 
 ```python
 from math import gcd
@@ -120,6 +122,6 @@ In particular `C>0`. To get (1) and (2) at the given p one can equivalently choo
 
     C | p t+f u²,       C≡−1 mod 4 f t u.                           (5)
 
-Set `e=(p t+f u²)/C`, `D=(C+p²)/(4 f t u)` and `r=(p e+t)/(f u)`. Keep the original coprimality, oddness and `r>1` tests. Indeed `p e+t≡0 mod f u` by (2),(5), and then `4D e t=p r+u`. Also `(t,f u)=1` follows from `(e,f)=1` and `p e+t=f r u` for f, and `p r+u=4D e t` with `(r,e)=1` and `p e+t=f r u` for u: a prime dividing t and u would divide e and r. Hence `p e≡f r u`, `p r≡−u mod t` give `t|e+f r²` by cancelling p. With `R=(e+f r²)/t`, substitution gives `pR+1=4D e f r`, hence `R≡3 mod 4`.
+Set `e=(p t+f u²)/C`, `D=(C+p²)/(4 f t u)` and `r=(p e+t)/(f u)`. Keep the original coprimality, oddness and `r>1` tests. Indeed `p e+t≡0 mod f u` by (2),(5), and then `4D e t=p r+u`. Also `(t,f u)=1` follows from `(e,f)=1` and `p e+t=f r u` for f, and `p r+u=4D e t` with `(r,e)=1` and `p e+t=f r u` for u: a prime dividing t and u would divide e and r. Hence `p e≡f r u`, `p r≡−u mod t` give `t|e+f r²` by cancelling p. With `R=(e+f r²)/t`, substitution gives `pR+1=4D e f r`, hence `R≡3 mod 4` since `p≡1 mod 4`.
 
 In particular when `u|v` the last switch asks for the stronger `4 f t u² | C+1`: indeed `C+1=4L f t u`, and `(u,4 e t)=1` in `u+v=4L e t`. This is the ordinary static Type II divisor for `p t+f u²`. Thus trying to manufacture the large underfunded root **backwards** from this branch would be starting with a payment. A supply proof would have to force (1)–(2) with an actual cancellation, or perform a further move when a is not one. Neither follows here from a negative sign, from group generation at Y, or from the unrestricted size of R. No averaging over p enters the switch.
