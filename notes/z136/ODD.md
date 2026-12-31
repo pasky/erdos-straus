@@ -64,3 +64,106 @@ Fix `0<ε<1/4`. For all sufficiently large X, at `≫_ε X/log²X` primes `X<p�
 Indeed `L≡3 mod 4` by `4·3·3Q=p+L`. The small static label of T is 23, `3(6Q)²` is fourth-power-free, and `3Q` is odd, so ALLOY §6 applies for large p. By (3) T is an isolated vertex even under arbitrary moves preserving just **one whole denominator**. No finite chain of such moves and rescalings using the current prime support can reach a pair output from T. In fact to depart by rescaling, the new primes across the result must have product `>p^(1/4−ε)` since some denominator is p-free. Each receiving budget of a pair must import a prime, even if the pair can leave it unspent. Compare [EVERY](../z135/EVERY.md): that result forces large factors absolutely in all slots, not fresh factors relative to a supplied solution. Here there is even a small slot `6p` in T itself.
 
 We prove (3) in two steps. Put `δ=1/4−ε/2`. We will use `Q` with all primes `>X^δ`. Sections 4–5 remove a power-saving exceptional set for large fresh-radical requirements. Section 6 supplies the primes and treats small slots, where the bound 1 matters.
+
+## 4. Freeing a missing prime
+
+Every C is `≪X³`. In II this follows from `AUV<p/2` and `t<p`; in I use `AUt<p/2`, `V<p²` from §2. We first target the second term on the right of (3). Write `h=1/4−ε`. In a failing slot, `F(C)≪X^h`, with `F(C)≪X^(−ε) C` also.
+
+**Counting convention.** If `q|Q` is singled out, write `Q=qQ₀`, `C=q^b C₀`. For `F(C)≤B` we may fix `Q₀,C₀,b` and a splitting of C into any fixed number of factors, specifying powers of q on each but not q itself, in
+
+    ≪ X^(1−δ+o(1)) B                                                  (4)
+
+ways. Indeed `Q₀≪X^(1−δ)`, `b=O_ε(1)`. For each of the `≤B` possible fresh radicals, `C₀` is supported on the primes of `6Q₀ F(C)`; there are `X^{o(1)}` choices. For any fixed `η>0` use Rankin at η: the product of `(1−ℓ^(−η))⁻¹` over these primes is `X^{o(1)}` since their number is `O(log X/log log X)`. The count is `≪X^{3η+o(1)}`, and η is arbitrary. Factor splittings have divisor cost. Hence recovering q up to `X^{o(1)}` possibilities costs only `X^(1−ε/2+o(1))` inputs when `B≪X^h`.
+
+**p-free C.** Write `k=4C−p`, not necessarily less than p. In II, `k|U+V`. In I, `C=AWt`, `W∈{U,V}`, and `kL=4AW²+1`. If `q|Q` is missing from C, the dividend is independent of q, so divisor counting recovers k, hence q.
+
+**p-slot in I.** Here `p|4C−1`. For any `q|Q`, since `69Q≡1 mod p` we have
+
+    p | 4 C₀ − (69Q₀)^b.
+
+The right side is odd and independent of q; again (4) applies.
+
+**p-slot in II.** Write `C=AWt`, with `W` one arm and `W′` the other. Then
+
+    m=4C−1,             m W′=pt+W.                                   (5)
+
+If `Q∤C`, free *all* missing primes at once. Set `D=(Q,C)`, `Q=DE`. In a dyad `Y≤C<2Y`, fix D up to `O(X^(1−δ))`. For each D we have `≪ X^{o(1)} min(X^h,Y X^(−ε))` choices of C and its splitting by the same support argument, since `F(C)` and `6D` now contain all prime factors. Equation (5) restricts E by `69Dt E≡t−2W mod m`, with `(Dt,m)=1`. This gives `O(1+X/(DY))` choices. Summing over D and the dyads gives `≪X^(1−ε/2+o(1))` inputs. These bounds count possible primes, with no attempt to use the exceptional-set estimates to produce solutions.
+
+## 5. The visible primes and exact identities
+
+It remains to consider `Q|C` in the p-free and II p-slot cases. We first dispose of `Q²|C` **pointwise**.
+
+* A p-free slot this large can only be `C=AVt` in I. Set `k=4AUt−p`, so `kV=pU+t` and `4kC=p(p+k)+4At²`. Thus `C≪X²` and `k=O(1)` since `AUt<p/2` and `C≥Q²`. No `q|Q` divides `At` as it would divide `2k−1`; hence `Q²|V` and `At=O(1)`. Multiplying by 4 and substituting for `2p` gives
+
+      0 ≡ 1−2k+16At² + 69Q(2k−2)  (mod Q²),
+
+  impossible for large Q since `k≥3`.
+* In a II p-slot, `C=AWt≤2AV²/L≪X²/(AU²L)`. Thus `A,U,L=O(1)`, and `8AUV=69Q+2L−1` excludes even a single `q|Q` in V. This would require `Q²|t`, impossible since `t<p`.
+
+So some `q|Q` occurs just once in C. Use (4) with `b=1`. For p-free C,
+
+    2k=α q+1,             α=8C₀−69Q₀
+
+with α odd and nonzero. Any nonzero integer below from which k or m can be recovered by divisors has size `X^{O_ε(1)}`, and k or m fixes q.
+
+* In I, `k|1+Dq^j`, with `D≡0 mod 4` and `j=0,1,2`, by `kL=4AW²+1`. Thus `k|α^j+(−1)^j D`, an odd, nonzero integer independent of q.
+* In II, if q is in A then `k|U+V` suffices. Otherwise write the arms as `u,qv`, with u,v fixed. Then `k|αu−v`. If this vanishes, `u+qv=2ku` gives `t=2u`; coprimality forces `u=1`.
+
+For the remaining II p-slot, `m=4C₀q−1` divides `(69Q₀q−1)t+2W`. Evaluate the polynomial on the right at `q=1/(4C₀)` and clear denominators by `(4C₀)²`. This yields a multiple of m independent of q. If it vanishes:
+
+* q in A would give `69Q₀=4(C₀/t)(t−2W)`, impossible by parity.
+* For `t=q t₀` it gives `69Q₀=4C₀(1−8AW²)<0`, impossible.
+* For `W=qW₀` the polynomial is linear, identically `t(4C₀q−1)` by its constant term. Thus `W′=t/2`, so `W′=1,t=2` by coprimality.
+
+In either surviving identity `U=1,t=2` and
+
+    (8A−1)V=69Q,         Q|AV.
+
+The last divisibility uses `Q|C` and odd Q. Each prime of Q divides V (if in A, use the equality); hence `Q|V`. The only divisor of 69 that is `7 mod 8` is 23, giving exactly T. This finishes the power-saving deletion.
+
+## 6. Preventing the small old slots
+
+A p-free C exceeds `p/4`, and the I p-slot has `C≥(3p+1)/4`. In a II p-slot, if any `q|Q` divides C then `C>X^δ`. In all these cases the second term in (3) already exceeds 1 for large X. Thus we need only avoid (5) for
+
+    C=2^i 3^j,       Wt|C,       (W,t)=1,
+    4C−1 | pt+W,     (C,W,t)≠(6,1,2).                                (6)
+
+The omitted case fixes the other arm by (5) and is exactly T.
+
+**Local choices.** Fix an integer `N>4·2^180`. Prescribe p equal to 1 modulo `ℓ^N` for each prime `ℓ≤N` except 5 and 23; prescribe `p≡6 mod 25, p≡11 mod 529`. Call the product modulus H. This fixes `p≡1 mod 840`, `v₃(2p+1)=v₂₃(2p+1)=1` and allows no other prime `≤N` in `2p+1`. Elsewhere take independent uniform classes modulo ℓ avoiding `0,−1/2` with uniform further lifts, also uniform further lifts at the fixed primes. We need probabilities only on finite sets of conditions.
+
+For (6) put `m=4C−1`. Every divisor d of m with `p≡1 mod d` must divide `W+t` and satisfies
+
+    d³≤20C².                                                         (7)
+
+Indeed with `C=AWt` and `W≥t`, it divides `4At²+1` as well, so `d³≤(2W)²(4At²+1)≤20C²`; otherwise interchange W and t.
+
+Through `C≤2^180` we can take d to be all of m away from 5,23. This leaves 14 of the 10,368 values by (7). The compatible tuples under
+
+    d | W+t,    (m,25) | W+6t,    (m,23) | W+11t
+
+are exactly `(6,1,2)`; see `smooth_slots()` in the §2 script (only exponent loops, no construction of H). Beyond this range put `g=(m,H)`. Its part away from 5,23 satisfies (7) for any compatible tuple, so `g≤13225·3C^(2/3)`. The extra probability of (6) for fixed W,t is at most
+
+    (m/g)^(−.9) ≤ 13225 C^(−.3).
+
+Indeed at a new prime `ℓ>N` of exponent e, one class costs at most `1/((ℓ−2)ℓ^(e−1))≤ℓ^(−.9e)`, and additional lifts at old primes have full reciprocal cost. Summing over `C>2^180` costs at most
+
+    13225 · 2^(−36) Σ_{i,j≥0} (2i+1)(2j+1) (2^i 3^j)^(−.1) < .03
+
+by geometric sums (the two factors in the sum are `<600,<200`).
+
+Take also a finite list of primes `r>N`, `r≡3 mod 4`, large enough that with probability `> .9` at least one divides `p+1` (divergent reciprocal sum). Such an r gives a Type I solution with `U=1,V=(p+1)/r,t=1,L=V+1,A=(p+r)/4`, and a distinct Y pair `V/2,1/2` with reserve A when p is large. For any fixed cutoff J, a proportion at least `1/2` of the local choices thus give a rescue and avoid (6) through J.
+
+**Transfer to primes.** For fixed J and this list, take the resulting finite union of classes modulo a common multiple K of H, all `4C−1` tested and the list primes, imposing the admissible classes at every additional prime of K. In each class apply the lower linear sieve to primes in `(X,2X]` excluding `ℓ|2p+1` for `ℓ≤X^δ`, `ℓ∤K`. The density is `1/(ℓ−1)`; Mertens gives dimension one. Bombieri–Vinogradov supplies the remainders at `D=X^(1/2−ε/2)` (fixed K, one reduced class modulo `Kd` for each squarefree `d≤D` coprime to K). Since `log D/log(X^δ)>2`, the lower bound per class is
+
+    ≫_ε X/(φ(K) log X) · ∏_{ℓ≤X^δ, ℓ∤K} (1−1/(ℓ−1)).
+
+The constant may be taken independently of fixed K once X is sufficiently large depending on K: deletion of primes from the dimension bound only helps. On summing, the fraction of reduced classes above the base class is at least `½ ∏_{ℓ|K, ℓ∤H}(1−1/(ℓ−1))` by the local calculation. These factors cancel the omissions from the product. Thus there are `≫_{ε,H} X/log²X` candidates independently of fixed J, with the onset depending on J. Squares in Q cost `O(X^(1−δ)+√X)` inputs by summing over primes above `X^δ`.
+
+Finally for `J<C≤X^.1` in (6), one fixed W,t prescribes a class modulo m. The number of candidates in it is
+
+    ≪_ε X/(m log²X) · ∏_{ℓ|m, ℓ>2}(1−2/ℓ)^(-1) ≪_ε X/(C^.9 log²X).
+
+Indeed sieve the integers in this class against the two roots of `p(2p+1)` at primes `ℓ≤X^σ`, `ℓ∤6·23m`, for `0<σ<min(δ,.05)`. The ordinary Selberg upper-bound sieve of dimension two applies at level `X^.4`: for each squarefree d the remainder is `O(2^ω(d))`, also summable with the standard `3^ω(d)` weight at that level. Mertens gives the displayed product estimate; primes dividing m cost `O(m^.1)` in total. The tail summed over `(2i+1)(2j+1)` choices is arbitrarily small relative to `X/log²X` by choosing fixed J large enough. Larger C through `O(X²)` for II cost `O(X^.9+1)` per congruence with only `O(log⁴X)` tuples. This proves the asserted supply after §§4–5's deletions.
+
+**Limit.** At a prescribed prime a paid ratio without support restrictions is still missing. In the infinite family the new factors in (3) can belong to unused slack: a method importing new denominators by a congruence and not explicitly buying their prime factors is not excluded. Even §2 only bars a particular starting alphabet. No unrestricted failure is inferred from either obstruction.
