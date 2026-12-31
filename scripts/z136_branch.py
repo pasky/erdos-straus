@@ -109,6 +109,7 @@ def main():
     assert list(factor(p)) == [(p, 1)]
     mixed, paid = set(donors()), set(payments())
     assert source in mixed
+    assert all(base(source, i) % 8 == 0 for i in range(3))
     L = card(source)
     print(len(mixed), len(paid), sorted(L))
     for x, y, z in sorted(paid):
