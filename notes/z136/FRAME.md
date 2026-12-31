@@ -2,13 +2,16 @@
 
 ## §0
 
-Result: Infinitely often the global minimum of `(D+1)(1+log height)³` over **all** negative labels is an unpaid determinant two, paired with a distant determinant two. The entire sublevel through `(log p)^(1−δ)` has just eight labels. Even signed rational rescalings mod p of their indicated products and quotients, followed by arbitrary positive lifts, miss all three full denominator tests (§1).
+Result: Fix `0<β<λ<1/3`, `0<δ<1−3λ`. At infinitely many primes `p≡1 (2520)` the global minimum of `(D+1)(1+log h)³` over **all** negative labels is attained only at `2f`, with determinant two. The entire sublevel through `(log p)^(1−δ)` has just eight labels, including `2W` with the same determinant, distant only in size (`∼p/(3f)`, signed height `3f`). **Unpaid** means all three tests (2) miss for every positive lift `k≡3 (4)`, `p∤k`, in (4): `±(a/b) f^z mod p`, `1≤a,b≤exp((log p)^β)`, `0<|z|≤(log p)^(1−λ)/log log p`. This includes the stated multipliers on products or quotients of up to `(log p)^β` occurrences from the table with nonzero net f-exponent. No exclusion at `z=0` or beyond the exponent range. These primes are ES-soluble by ★ at g in (6); the **unweighted** minimum is zero at `2g`.
 
-Label: PROVED relative to the inputs in §1. Ordinary primes. No prime tuple conjecture or GRH used.
+Label: PROVED relative to the inputs in §1: quadratic reciprocity, divisor bounds, Mertens, fixed-AP PNT, log-free density (Gallagher/Bombieri, STEER (7)), Landau–Page, zero-free region and smoothed explicit formula; internal BYPASS §§4,6,8–9 (Opus-reviewed, post-review fixes not re-audited), BLIND, STEER, WILD_ES, POINTWISE_OMEGA10/11, H4_NOT_POLYLOG Lemma 5, ALLOY §2, CROSS §4 and DEDEKIND_ES §4. §§1–2 and the elementary arguments of §§4–5 cross-reviewed. **§3 is a compressed adaptation, not fully audited**: a dedicated analytic check of the new multiplicity moments, f-multiple Hölder envelope, (7) upper sieve and (8) remains outstanding. The potential uses our §3.1 moments, not BYPASS's general §3 alphabet sketch. Clean subsequence of dyads only, not every large N. No prime tuple conjecture or GRH used.
 
-Scope: A counterexample to **changing the objective** and to constrained exits from its minimizers. The height allows either sign and modular division. This is **not** a minimum of the unweighted D: in these examples the latter is zero. No proof or disproof of ordinary ES, even eventually. No priority claim.
+Scope: A counterexample for this **specific weight**, not for arbitrary changes of order or a length objective. The cube enters the level cost `∑ t_d³` in (11): with exponent `0<κ<3(1−δ)` in place of three, already the cutoff for fixed d would budget a term of order at least `L^{3(1−δ)/κ}`, not `o(L)`. No proof or disproof of ordinary ES, even eventually. No priority claim.
 
-Review: none.
+Review: Two independent hostile cross-lab Opus reviews of `449823049`, both ACCEPT-WITH-FIXES; fixes below not re-audited.
+
+* [A](../../data/z136/xreview/REVIEW_FRAME_OPUS.md) `f8e725a1f`: §§1–2 including the optimizer and exceptional contacts; §3 pin and exponent bookkeeping, (8) union loss, majorant mean and unit replacement; §4 and selected §5 sieve uses, not the full §5 algebra. Replayed (5) through height 60 at three primes and (3)'s arithmetic at `p=1144081` (not the sublevel claim).
+* [B](../../data/z136/xreview/REVIEW_FRAME_OPUSB.md) `29240a98a`: §§1–2,4–5 line by line, including (14)–(15); §3 interfaces and exponent consistency only. Replayed (3) at nine primes, 90 short X/S cases per face, 168 S lifts, identities on 270 solutions and (5) at 179 labels. Neither review re-proved the inherited analytic inputs or five-slot theorem, checked §3 end to end (in particular the divisor moments and (10)), realized the asymptotic sieve or audited priority.
 
 Triage: BARRIER-SCOPED (compare z126 WILD, z127 WILD, z133 CONTRARY, z135 LOGJAM).
 
@@ -25,14 +28,14 @@ Brackets use least positive residues. A negative q at D zero or one pays by the 
 
     X=(p+k)/4,          pS=p(k+1)/4,          pY=p(pk+1)/4.                (2)
 
-Here `k>0`, `k≡3 (4)`, `p∤k`, with **no** upper bound. An exit means a positive solution for `4/p` containing that denominator. Equivalently two positive integers of product dividing `pX,pS,Y`, respectively, add to zero mod k: subtract the displayed reciprocal and reduce the ratio of the two remaining denominators. Conversely if `ab|N, k|a+b`, then `k/N` splits with denominators `N(a+b)/(ka), N(a+b)/(kb)`. This is the ordinary test, not a subgroup or repetition test. For S the p-letter is necessary by size.
+Here `k>0`, `k≡3 (4)`, `p∤k`, with **no** upper bound. An exit means a positive solution for `4/p` containing that denominator. Equivalently two positive integers of product dividing `N=pX,pS,Y`, respectively, add to zero mod k. This needs `(k,N)=1`, true on all three faces since `p∤k` and `4X=p+k, 4S=k+1, 4Y=pk+1`. Subtract the displayed reciprocal and reduce the ratio of the two remaining denominators. Conversely if `ab|N, k|a+b`, then `k/N` splits with denominators `N(a+b)/(ka), N(a+b)/(kb)`. This is the ordinary test, not a subgroup or repetition test. For S the p-letter is necessary by size.
 
 A large label need not be expensive to specify. Put
 
     h(q)=min {max(|a|,b): q≡a/b (p), a∈ℤ, b>0, p∤b},
     E(q)=(1+D(q))(1+log h(q))³.
 
-**Theorem.** Fix `0<β<λ<1/3` and `0<δ<1−3λ`. For arbitrarily large primes `p≡1 (840)` with a boundary ★ solution, there is a prime `f≡11 (20)`, `log f ∼ (log p)^λ`, with
+**Theorem.** Fix `0<β<λ<1/3` and `0<δ<1−3λ`. For arbitrarily large primes `p≡1 (2520)` with a boundary ★ solution (`p=4CV−1−V` from (6)), there is a prime `f≡11 (20)`, `log f ∼ (log p)^λ`, with
 
     p+5=6 f W,            W≡11 (20).
 
@@ -42,7 +45,7 @@ The **complete** negative sublevel `E(q)≤(log p)^(1−δ)` is
     D         4     2     3     4     4     2     3     4
     h         f    2f    3f    6f    6f    3f    2f     f.               (3)
 
-In particular `2f` is the unique global optimizer, also if only even labels are allowed. Take any k as in (2) satisfying
+In particular `2f` is the unique global optimizer, also if only even labels are allowed. Take **every positive lift** `k≡3 (4)`, `p∤k`, satisfying
 
     k ≡ ±(a/b) f^z mod p,      1≤a,b≤exp((log p)^β),
     z∈ℤ,             0<|z|≤(log p)^(1−λ)/log log p.                      (4)
@@ -62,7 +65,7 @@ The pair and the eight shapes at price five come from [z127 WILD §2](../z127/WI
 
 ## 2. A small determinant at a small *signed* height
 
-Here p is prescribed. Write `d=D(q)`. If `h=h(q)` and `100(d+1)h⁴<p`, every reduced representative of that height is **positive**, and one of the following necessary congruences holds. A row is indexed by the indicated data; n is its period. In the last two rows the variables refer to (1).
+Here p is prescribed. Write `d=D(q)`. If `h=h(q)` and `100(d+1)h⁴<p`, the reduced representative of that height (unique since `2h²<p`) is **positive**, and one of the following necessary congruences holds. A row is indexed by the indicated data; n is its period. In the last two rows the variables refer to (1).
 
     A: n=q≤h,   r | dn+1,             p≡−r mod n;
     B: n=u≤h,   s | n+d,              p≡−1/s mod n;
@@ -83,7 +86,7 @@ Forbid (5) for `0≤d≤H`, using the individual variable cutoff `T_d=exp(2(H/(d
 For `f|n`, discard atoms incompatible with the pin. The following exceptional contacts may be **left out** of the exclusion list, since every actual trial in them is either impossible or in (3):
 
 * A with `r=5`. Then `q|p+5`, so `q=f m, m|6`.
-* B with `v=(u+d)/s=5d`. Here `d>0` and `ru=d(p+5)`. Write `5s−1=i f`, so `u=d i f`, `i|6W` and `i≡4 (5)`; impossible since `i≤T`.
+* B with `v=(u+d)/s=5d`. Here `d>0` and `ru=d(p+5)`. Write `5s−1=i f`, so `u=d i f`, `i|6W` and `i≡4 (5)`. Since `i≤u≤T_d≤T` and W has no prime ≤T, `i|6`, impossible modulo five.
 * C with `f|v, r=5`. Now `v=f m, m|6`, so `q=6W/m`.
 * C with `f|r, v=5d`. Again `d>0`, so `r|p+5` by coprimality with d. Then `r=f m, m|6`, but `5|v|p+r` forces `m≡4 (5)`.
 
@@ -97,7 +100,7 @@ Write `β<γ<λ`, `B=exp(L^γ)`, `I=⌈2 L^(1−λ)/log L⌉`. Fix a prime `g≡
 
     p≡1 mod lcm(840,9),     p≡−5 mod f,      p≡−1 mod g.                (6)
 
-The g pin gives ★: `p=4C V−1−V`, `C=(g+1)/4, V=(p+1)/g`, with denominators `CV,pC,pCV`. It also gives an even negative `q=2g<p` with **unweighted** determinant zero by reciprocity. To ensure the property of W, add `p≢−5 mod l` at every prime `7≤l≤T` other than f, and `p≢−5 mod f²`. At 2,3,5 the desired valuations are already fixed. As in §2.1 forbid the remaining (5) atoms, always with the negative sign filter.
+The g pin gives ★: `p=4C V−1−V`, `C=(g+1)/4, V=(p+1)/g`, with denominators `CV,pC,pCV`. It also gives an even negative `q=2g<p` with **unweighted** determinant zero by reciprocity. The ★ solution's own X and two S labels have residues `(g+1)/g`, g and `1/g` modulo p, all outside (4): their reduced heights are at least g, whereas (12) has height at most `B f^I<g` and cross-products are `o(p)`. The 9 in (6) forces `3∥p+5`, and the 8 forces `2∥p+5`. To ensure the property of W, add `p≢−5 mod l` at every prime `7≤l≤T` other than f, and `p≢−5 mod f²`. At 2,3,5 the desired valuations are already fixed. As in §2.1 forbid the remaining (5) atoms, always with the negative sign filter.
 
 Here are the estimates needed on this family. They are relative estimates, with the *same* density on both sides. On unbounded dyads there is a further fixed progression through (6) of modulus `M=f g M₀=N^{o(1)}`, with M₀ supported through `Y=L^K` for a large fixed K. Let `θ=N^{−o(1)}` be the probability of avoiding all remaining atoms on the uniform unit fibre, and `𝒫` the primes in this progression meeting the avoidances in the dyad. Then
 
@@ -122,7 +125,7 @@ First take only f-free tests, including the single-prime tests above b. Here and
 
     ∑_{P⁺(n)≤2V} N_n^a / n ≪ H^a V^{o(1)}      (V≥b/2)
 
-for every fixed integer `a≥1`. This follows from the moment bounds by summing norms over d, first through `log n≤log³(2V)` and then on doubling log ranges by Cauchy with the Rankin harmonic tail `≪(log(2V))^C exp(−log n_min/log(2V))` on each range. Here `P⁺` is largest prime factor. Thus BYPASS §4's a-copy potential on whole prime coordinates applies: for sufficiently large fixed `a>32/δ` its initial tail above b is `≪∑_{V} H^a V^{1−a+o(1)}=o(1)` over doubling V starting at b. In that proof the extra fixed divisor powers are absorbed by Cauchy with smooth harmonic moments.
+for every fixed integer `a≥1`. This follows from the moment bounds by summing norms over d, first through `log n≤log³(2V)` and then on doubling log ranges by Cauchy with the Rankin harmonic tail `≪(log(2V))^C exp(−log n_min/log(2V))` on each range. Here `P⁺` is largest prime factor. Thus BYPASS §4's a-copy potential on whole prime coordinates applies: for sufficiently large fixed `a>32/δ` its initial tail above b is `≪∑_{V} H^a V^{1−a+o(1)}=o(1)` over doubling V starting at b. Explicitly, the additional factor `τ(n)^c` for fixed c in the potential sum costs at most `(∑ N_n^{2a}/n)^{1/2}(∑ τ(n)^{2c}/n)^{1/2} ≪ H^a V^{o(1)}` for the weighted sum `∑ N_n^a τ(n)^c/n`, with every sum over `P⁺(n)≤2V`; the second moment factor is polylogarithmic in V by Euler products.
 
 Draw independent Haar square units through b, conditioned at each on (6) where relevant and on avoiding the single-prime `−5` tests there. These are possible (at `l≥11` remove at most one of `(l−1)/2` residues). The probability of any unit class mod m on those primes is `≪8^{ω(m)}/φ(m)` with an absolute constant, including the 9 condition. This is the bound required in the potential proof; all small (5) tests already miss by sign. Condition on initial potential ≤1, costing a bounded factor. Continue uniformly on the retained sets of BYPASS §4 up to Y, without prescribing further signs. This gives a path avoiding every f-free test supported there, still with
 
@@ -187,7 +190,7 @@ Indeed `(m,A)=1`, and the sum of `1/m` over the indicated m is `O(L/f)`. By Cauc
 
     X: A+V≡0  or  A+pV≡0 (k);        Y: A+V≡0 (k).
 
-Modulo f, `4ADV≡−5` on X and `≡1` on Y. In the first congruence one may eliminate either A or V, obtaining `4D V²` or `4D A²` congruent to 5 on X or −1 on Y. In the second one has `A≡5V`, and the two eliminations give `4D V²≡−1, 4D A²≡−25`. The equality `A=5V` is impossible: `k|p+5` since V is a unit at k, so `i=1` since `f∤W`, and then `m|6W` and `m≡1 (4)` force `m=1`; but `5∤p+f`. Thus in each case the **two smaller factors** x,y satisfy a unit congruence mod f with at most two choices of either given the other, and `max(x,y)≫ f^(1/3)`. Indeed in the quadratic tests no exact equality with the right side is possible. Their harmonic cost is `≪L² f^(−1/3)` by summing first over the larger. There are finitely many orderings.
+Modulo f, `4ADV≡−5` on X and `≡1` on Y. In the first congruence one may eliminate either A or V, obtaining `4D V²` or `4D A²` congruent to 5 on X or −1 on Y. In the second one has `A≡5V`, and the two eliminations give `4D V²≡−1, 4D A²≡−25`. The equality `A=5V` is impossible: `k|p+5` since V is a unit at k, so `i=1` since `f∤W`, and then `m|6W` and `m≡1 (4)` force `m=1`; but `5∤p+f`. Thus in each case the **two smaller factors** x,y satisfy a unit congruence mod f with at most two choices of either given the other, and `max(x,y)≫ f^(1/3)`. Indeed if D is largest use `A≡−V` or `A≡5V` with `A≠5V`, giving `max(A,V)≥f/6`. In the quadratic tests no exact equality with the right side is possible (5 is not a multiple of four; −1 and −25 are negative). Their harmonic cost is `≪L² f^(−1/3)` by summing first over the larger. There are finitely many orderings.
 
 For fixed x,y require `4xy|p+k` or `4xy|pk+1`. The first gives a class mod `4xy`; so does the second since k must be a unit there. Neither form is divisible by f or g by (6) and size. By (8) the gcd loss in (7) is at most `f^.01`. Since `xy≤N^{2/3+o(1)}`, the resulting cost over all short k is
 
@@ -195,7 +198,7 @@ For fixed x,y require `4xy|p+k` or `4xy|pk+1`. The first gives a class mod `4xy`
 
 by Cauchy with the harmonic moments of `4^{ω(xy)}`. This proves both full exclusions, using no primality of the remaining factors.
 
-For S write `4DAV=k+1`, `k|pV+A`. At `i≥2` there are `F^{o(1)}` triples by the divisor bound. Each prescribes p mod k. Since `(M,k)≤fm`, (7) costs `≪ P₀ f F^{−1+o(1)}+N^{o(1)}` for each m,F, negligible even after summation. At `i=1` the exact equality `A=5V` is ruled out as before with `5∤f+1`. Thus `max(A,V)≥f/6`, and the other factor times D is `O(B)`. But `4D V²≡1/5` or `4D A²≡5 mod f`, respectively, is impossible for that smaller factor by size and integrality.
+For S write `4DAV=k+1`, `k|pV+A`. At `i≥2` there are `F^{o(1)}` triples by the divisor bound. Each prescribes p mod k. Since `(M,k)≤fm`, (7) costs `≪ P₀ f F^{−1+o(1)}+N^{o(1)}` for each m,F, negligible even after summation. At `i=1` the equality `A=5V` again implies `k|p+5`, hence `m|6`, `m≡1 (4)` and `m=1`; then `5∤f+1` rules it out. Thus `max(A,V)≥f/6`, and the other factor times D is `O(B)`. But `4D V²≡1/5` or `4D A²≡5 mod f`, respectively, is impossible for that smaller factor by size and integrality.
 
 ## 5. All remaining lifts, without an upper bound on k
 
@@ -204,7 +207,7 @@ Use the elementary split of [ALLOY §2](../z135/ALLOY.md), with notation changed
     II: D U V, p D U t, p D V t;       4D U V=p+e;
      I: D U t,   D V t, p D U V;       4D U V=p e+1.                     (14)
 
-In this section D is the common gcd, **not** the determinant. The three letters `U,V,t` are pairwise coprime. All three and D are units mod p: in II `p/4<DUV<p/2` by the reciprocals and `t≤U+V≤UV+1`; in I use the equation and the p-free legs. For completeness, clearing denominators gives one or two p-multiples. In II write the two as `p G U,p G V`, and x for the third. Then `e=4x−p`, `e G UV=x(U+V)`, and `(e,x)=1`, giving `x=D U V, G=D t`. In I write the two p-free slots as `G U,G V` and the other as `p x`. Now `p|4x−1`, and `e=(4x−1)/p` gives the same cancellation. In particular `e≡3 (4)` in both. All presentations with `p∤k`, allowing exchange, are
+In this section D is the common gcd, **not** the determinant; h in §§5.1–5.2 is a signed integer quotient, not the height function. The three letters `U,V,t` are pairwise coprime. All three and D are units mod p: in II `p/4<DUV<p/2` by the reciprocals and `t≤U+V≤UV+1`; in I use the equation and the p-free legs. For completeness, clearing denominators gives one or two p-multiples. In II write the two as `p G U,p G V`, and x for the third. Then `e=4x−p`, `e G UV=x(U+V)`, and `(e,x)=1`, giving `x=D U V, G=D t`. In I write the two p-free slots as `G U,G V` and the other as `p x`. Now `p|4x−1`, and `e=(4x−1)/p` gives the same cancellation. In particular `e≡3 (4)` in both. All presentations with `p∤k`, allowing exchange, are
 
     X-II: k=e;            S-II: k=4D U t−1 ≡ U/V (p);
     Y-I:  k=e;            X-I:  k=4D U t−p ≡ t/V (p).
@@ -217,7 +220,7 @@ On X, order `U≤V`; then `D U t≤2DUV/k=N^{o(1)}`. We have `k<p`, `α=N^{o(1)}
 
     p=(4D t U−1) k−4D U².
 
-Substituting `Q k=α p+C` and comparing the coefficient of p (all other terms are `N^{o(1)}`) gives `α=1, Q=4D t U−1, C=4D U²` by coprimality. But `Q≤B` makes C too small for (12); `f|Q` would require `C≡5 (f)` since `p≡−5`, impossible for a multiple of four at `C≤B`.
+Substituting `Q k=α p+C` and comparing the coefficient of p (all other terms are `N^{o(1)}`) gives `α=1, Q=4D t U−1, C=4D U²` by coprimality. But `Q≤B` gives `C=4DU²≤4(DU)²≤4B²<f`, too small for (12); `f|Q` would require `C≡5 (f)` since `p≡−5`, impossible for a multiple of four at `C≤B`.
 
 On S exchange the legs and invert the residue if necessary, so `U≥V`. It suffices to exclude `U/V≡C/Q (p)` with either sign as in (12), irrespective of the size of the exchanged label. If equality holds over the rationals, `U=C, V=Q`. Then `e≡5 (f)` and `et=m F+n`, `1≤m,n≤B`, with n the smaller of C,Q. For `i≥2` there are `F^{o(1)}` choices for e at fixed m,n,F. Each requires `p≡−e (F)`, so by (7) the same total exclusion as on S in §4 applies. For `i=1`, since `e≡3 (4)`, `e≥f+5`, so `t≤2B` and `5t≡n (f)` forces `5t=n`. Now `t|m f` and `(t,m f)=1`, so `t=1`, `e=m f+5`. This gives
 
@@ -289,7 +292,7 @@ Otherwise `1≤α≤N^{.05+o(1)}`. As in CROSS (4),
 
 If the right side is zero then `j|Q`, `C=α j+Q/j≥2√Q`, and `Q U=α t j`. Thus `Q=b≤B`, `C=a F`, `U=α`, `t=Q/j` by coprimality (`(α,Q)=1`, `(U,t)=1`). For each `j|b` the integer `α=(C−Q/j)/j` is fixed and at least `F/(2B)`. We require `α|p+j`. Since `j≡3 (4)` it is neither 1 nor 5, so f and g do not divide `p+j` by (6). By (8) the gcd loss in (7) is at most `f^.01`. Since `2^{ω(α)}≤F^{o(1)}`, summing over (12) and these j costs `≪P₀ f^{−.99+o(1)}+N^{o(1)}`.
 
-For nonzero right side, fix (12) and α. Through `j≤N^{2/3}` (15) leaves only `N^{o(1)}` divisor choices for `D,U` per j, then determines t and p using `p=4D t U−j`. For larger j one has `D t²≤N^{1/3+o(1)}`. Fix such `D,t`; put `G=α D`, `l=G t²−Q`. Then
+For nonzero right side, fix (12) and α. Through `j≤N^{2/3}` (15) leaves only `N^{o(1)}` divisor choices for `D,U` per j, then determines t and p using `p=4D t U−j`. This costs `N^{2/3+.05+o(1)}` including the choices of α and (12). For larger j one has `D t²≤N^{1/3+o(1)}`. Fix such `D,t`; put `G=α D`, `l=G t²−Q`. Then
 
     G(V−U)²=l k²+C k−α.
 
