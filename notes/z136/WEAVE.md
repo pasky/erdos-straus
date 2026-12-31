@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At a prescribed prime an integral VEER minus path paying **and covering its last debt** compresses to two individually funded roots (possibly a repeat). Without that last condition, for arbitrarily large n there are primes `p≡1 (840)` and a common label R where **both X and Y** pay with n roots but neither pays with fewer, even trying all rational reserves, all individually funded roots, both global signs and repetitions. The preliminary lifts can all be unrestricted minima. A separate rational version can even protect a terminal divisor.
+Result: At a prescribed prime an integral VEER minus path paying **and covering its last debt** compresses to two individually funded roots (possibly a repeat). Without that last condition, even at `ω(R)=3` the shortest paying path can require arbitrarily many roots on **both X and Y**, against all rational reserves, individually funded roots, both global signs and repetitions. At a common R the two outcomes can also be opposite despite matching signs and all three-root incidence counts. The preliminary lifts can all be unrestricted minima; a separate rational version can even protect a terminal divisor.
 
 Label: PROVED, elementary in §§1–2 and relative in §§3–5 to CRT, Bertrand, Linnik, Siegel–Walfisz and the elementary [TOLL](../z135/TOLL.md) §4 joint lock. No effectivity or priority claim.
 
@@ -59,24 +59,26 @@ Thus the interest of unrestricted re-entry for **integral** roots is in getting 
 
 ## 3. Simultaneous separation theorem
 
-Fix `n≥4` divisible by four. In either version below, for unbounded squarefree R with `ω(R)=n−1` there exist primes `p≡1 (840)`, `R≍(log p)^1000`, with the following simultaneous properties on the **full** X and Y rows, separately at that same R:
+Fix `n≥8` divisible by four. Prescribe hit or miss independently on X and Y. In either version below, for unbounded squarefree R with **`ω(R)=3`** there exist primes `p≡1 (840)`, `R≍(log p)^1000`, with the following simultaneous properties on the **full** X and Y rows, separately at that same R:
 
-* Z is squarefree. There is a prime `M|N`, `M≢−1 mod R`, and a decreasing path of n roots in (1), all `>1`, `r_1²<M`. Every other edge starting with the first gives global minus, paid on N. Its ratio P is the **only** payment on Z up to inversion. All n roots are needed in any minus product of root ratios from (1), even allowing repetitions, arbitrary exponents on the ratios and any rational reserve. Some prime with just one slot in N occurs in `n/4` separate runs in the path. In particular arbitrarily many excess entries at a single prime are possible, not a bound for the numerical size of the running product divided by D.
+* Z is squarefree. There is a prime `M|N`, `M≢−1 mod R`, and a decreasing path of n roots in (1), all `>1`, `r_1²<M`. On both rows every other edge starting with the first gives global minus. The two paths even have the same residues and the same **three-root incidence tables**: on the primes occurring in at least one path root on that row, the joint counts of each signed valuation pattern at any ≤3 specified indices agree. Some prime with just one slot in N occurs in `n/4` separate runs in the path (unbounded excess entries, not a claim about the numerical size of the running product divided by D).
+* On a hit row the alternating product P pays on N and is the **only** payment on Z up to inversion. All n distinct roots are needed in any paying minus product of root ratios from (1), even allowing repetitions, arbitrary exponents on the ratios and any rational reserve. On a miss row there is **no** payment on Z.
 * No (2) works, except two copies of 1. Nor does any multiway **plus** recombination `r² P_+/J` with `P_+≡1` formed from ratios in the same family (1) at reserve J, except the all-unit case. On the third face S, budget `p(R+1)/4`, there is no payment at all at this R.
-* **Integral version.** All n roots are odd integers and are debts at n distinct direct levels, each an unrestricted level minimum. Each of these preliminary lifts credits every debt in the path. The final payment does **not** credit the last debt.
-* **Rational version** (different inputs). The n roots are genuine fractions. The payment protects `B(r_n)` in the strong sense `B(r_n) V|N`, `P=V/U>1`. This is a divisorial condition, **not** a path of CHARGE lifts.
+* **Integral version.** All n roots are odd integers and are debts at n distinct direct levels, each an unrestricted level minimum. Each of these preliminary lifts credits every debt in the path. On a hit the final payment does **not** credit the last debt.
+* **Rational version** (different inputs). The n roots are genuine fractions. On a hit the payment protects `B(r_n)` in the sense `B(r_n) V|N`, `P=V/U>1`. This is a divisorial condition, **not** a path of CHARGE lifts.
 
 The proof uses the cofactor deletion idea of [HELIX](../z135/HELIX.md) §§3–4. Here we must delete on both rows including the p-letter on X, prescribe a unique net dependence and still rule out **overlapping** rational pairs.
 
 ### 3.1 The planted factors
 
-Write `σ_i=(−1)^{i+1}`, `1≤i≤n`. Use the sets
+Write `σ_i=(−1)^{i+1}`, `1≤i≤n`. Call a set balanced if `Σ_{i∈S}σ_i=0`. Take the following **indexed** tags, keeping duplicates separate:
 
-    {i,i+1},  1≤i≤n−2;         S₀={i : i≡1,2 mod 4},
+* Every balanced pair, every balanced four-set, and `S₀={i : i≡1,2 mod 4}`.
+* Eight switches `S={5,6}∪A`, with A the subsets of `{1,2,3,4}` of **odd** size for a hit and **even** size for a miss.
 
-ignoring a duplicate. Each S omits n and has `Σ_{i∈S}σ_i=0`. Give each S a different fixed prime `u_S>7`, and take one further fixed prime `c₀>7` distinct from those. Let L be 840 times the product of all these fixed primes. Use `R≡3 (8)` and `R≡1` at every odd prime of L, with `n−1` distinct prime factors larger than L (choose `n−2` primes `1 mod L` and vary the last in the required class). Let `ε_i` have minus sign just at the ith prime of R for `i<n`, and `ε_n=1`. Thus `∏ε_i=−1` globally.
+Give each tag a different fixed prime `l_S>7`, matching the eight switches in any order across rows, and take one further fixed prime `c₀>7` distinct from those. Put `u_S=l_S` except on the switches, where `u_S=l_S^{60/|S|}` so `u_S^{|S|}` is identical on the two rows. Let L be 840 times the product of all these fixed primes. Use `R≡3 (8)` and `R≡1` at every odd prime of L, with three distinct prime factors larger than L (choose two primes `1 mod L` and vary the last in the required class). Partition the odd indices into two classes of odd size each and do the same for the even indices, using the same partition on the two rows. Use four sign vectors `ε_i` constant on these four classes, one each of `−++`, `+−+`, `++−`, `+++` at the primes of R. Thus `∏ε_i=−1` globally.
 
-The following choices are made twice, once per row with **disjoint** primes. Put `δ_i=τ_S=1` in the integral version. In the rational version take `δ_i=−1` for even `i<n` and `+1` otherwise, `τ_{ {i,i+1} }=σ_i` and `τ_{S₀}=1`. Choose primes `g_i,q_S,M` all above R with
+The following choices are made twice, once per row with **disjoint** primes. Put `δ_i=τ_S=1` in the integral version. In the rational version take `δ_i=−1` for even `i<n` and `+1` otherwise, `τ_{ {i,i+1} }=σ_i` for the balanced pairs with `1≤i≤n−2`, and all other `τ_S=1`. Choose primes `g_i,q_S,M` all above R with
 
     z_S:=q_S^{τ_S} ≡ u_S,       v_i:=g_i^{δ_i} ≡ 3 ε_i ∏_{S∋i} u_S       (mod R),
     T=3^{n−1} ∏_S u_S^{|S|},          M ≡ −T² mod R,     M ≡ 3 mod 4.
@@ -85,13 +87,13 @@ Write
 
     F=M ∏_i g_i ∏_S q_S,          r_i=∏_{j≠i} v_j ∏_{S∋i} z_S.
 
-Then `r_i≡−T ε_i` and `F mod R` is a **fixed positive rational** `F_*` supported on `3,u_S`: the minus in M cancels `∏ ε_i`. We may require `r_1>…>r_n>1`, `g_n>∏_{i<n} g_i`, `M>r_1²`, with all the primes `R^{O_n(1)}`. For the integral case choose the tags first and then take each g sufficiently larger than all previous choices. For the rational case first take `g_1,…,g_{n−1}` with each exceeding the product of all previous ones, so `r_n>1`. Choose the extra tag at `S₀` if not duplicated. Take the tags `{i,i+1}` with even i in **increasing** i, each sufficiently large, and those with odd i in **decreasing** i, each sufficiently large. Indeed in `r_i/r_{i+1}` for `i≤n−2` the only consecutive-pair tags left have indices `i−1,i+1` when present. For odd i the tag of index `i+1` prevails upstairs, for even i that of index `i−1`. Now choose `g_n` large enough for `r_{n−1}>r_n` and the product condition; no earlier comparison changes. Each root has a denominator, even after omitting one g with negative digit (for `n=4`, `r_2` uses the negative tag `{2,3}`). Lastly choose M. All lower bounds can be imposed by the reduced digit 1 at an auxiliary prime just larger than the bound, by Bertrand, CRT and Linnik; there are only boundedly many polynomial requirements at fixed n.
+Then `r_i≡−T ε_i` and `F mod R` is a **fixed positive rational** `F_*` supported on `3,u_S`: the minus in M cancels `∏ ε_i`. We may require `r_1>…>r_n>1`, `g_n>∏_{i<n} g_i`, `M>r_1²`, with all the primes `R^{O_n(1)}`. For the integral case choose the tags first and then take each g sufficiently larger than all previous choices. For the rational case first take `g_1,…,g_{n−1}` with each exceeding the product of all previous ones, so `r_n>1`. Choose the tags other than the pairs `{i,i+1}`, `i≤n−2`. Among these remaining pairs take those with even i in **increasing** i, each sufficiently large, and those with odd i in **decreasing** i, each sufficiently large. Indeed in `r_i/r_{i+1}` for `i≤n−2` the only still adjustable pair tags have indices `i−1,i+1` when present. For odd i the tag of index `i+1` prevails upstairs, for even i that of index `i−1`. Now choose `g_n` large enough for `r_{n−1}>r_n` and the product condition; no earlier comparison changes. Each root has a denominator, even after omitting one g with negative digit. Lastly choose M. All lower bounds can be imposed by the reduced digit 1 at an auxiliary prime just larger than the bound, by Bertrand, CRT and Linnik; there are only boundedly many polynomial requirements at fixed n.
 
-At any p placing F on the respective shift, (1) holds. The selected product is
+At any p placing F on the respective shift, (1) holds, and `M≢−1` for large R since `T>1` is fixed. The selected product is
 
-    P=∏ r_i^{σ_i}=∏ v_i^{−σ_i} ≡ −1,           B(P)=∏ g_i,
+    P=∏ r_i^{σ_i}=∏ v_i^{−σ_i} ∏ z_S^{Σ_{i∈S}σ_i} ≡ −1.
 
-because the tags balance. `B(r_n)=∏_{i<n}g_i`. In the integral case `V=∏_{i even}g_i`; in the rational case `V=g_n`. This gives the asserted credit distinction once Z is squarefree. The factor `q_{S₀}` has precisely the claimed runs.
+Only the switches have possibly nonzero exponents among tags. Their exponents are `±1` on a hit, but include 2 on a miss. In the integral case V contains every even-index g; in the rational case it uses only `g_n` among the g's. As no switch touches n, this gives the asserted credit distinction once Z is squarefree. The factor `q_{S₀}` has precisely the claimed runs. And the switches have identical joint counts at any three indices: at least one of the four variable membership bits is unspecified, so exactly half the assignments at the free bits have each parity. All other signed incidence columns agree by construction.
 
 ## 4. Fitting the full words at both shifts
 
@@ -134,14 +136,21 @@ For a remaining word constant on C, square out the signs again. The fixed positi
 
     W=M^e ∏ v_i^{d_i} ∏ z_S^{f_S},                |e|, |d_i|, |f_S| ≤ 2.
 
-The `3,u_S` exponents and the original **unsquared** signs give exactly
+The `3,l_S` exponents and the original **unsquared** signs give exactly
 
     Σ d_i + 2(n−1)e = 0,          f_S + Σ_{i∈S} d_i + 2|S|e = 0,
-    d_i+e odd for i<n, hence also for i=n by the first equation.
+    e + Σ_{i∈C} d_i odd for each of the four index classes C.
 
-Here `|e|=2` is impossible by size. At `e=−1` the `d_i` are all 2 except one 0, so W is `r_i²/M` at that omitted index. At `e=1` take inverses. At `e=0` the `d_i` are balanced signs and `f_S` even. A **payment** requires all digits of absolute value at most one, so only this last case with `f_S=0` works. Consecutive-pair tags force alternation through index `n−1` and balance fixes the last digit, yielding just P and its inverse.
+Indeed the last rule follows at the three classes carrying minus signs, and then at the fourth by the first equation. Here `|e|=2` is impossible by size.
 
-For a root at reserve J, squarefreeness and (1) mean every word digit `2ν_l(r)−ν_l(J)` determines both valuations uniquely. In the case `e=0` each signed g-digit fixes a digit of J (up to the known orientation of v), and all tag digits are already determined. Thus **each such J supports only one root**, whose repeat cannot pay unless it is 1. The only other nonempty families are therefore exactly the displayed n roots at M and their inverses at `1/M`. In those families a plus payment would have nonzero M-digit, impossible. In any product of ratios with global minus, the sign coordinate at i forces odd multiplicity at i for **each** `i<n`; the exponents sum to zero, so the nth must also be odd. In fact to equal P or its inverse the exponents have to be `±(σ_1,…,σ_n)` up to a global sign, by the g-digits. This proves noncompression on the full budgets, not only on the planted alphabet.
+**Payments.** All digits must have absolute value at most one, so `e=0`. There are nonzero d's in each class, hence at least two of each sign since they sum to zero. No +1 occurs in both parities of index, since their balanced pair would give `f_S=−2`. Similarly for −1. Both parities are used, so up to inversion the nonzero digits are `σ_i`. There are equally many zero positions in each parity. If two or more, two positive positions padded by two opposite-parity zero positions give an impossible four-set tag. If exactly one in each parity, its class would have an even number of nonzeros (each class has odd size). Thus all digits are `σ_i` up to global reversal, and all tags are determined. This leaves just P and its inverse, affordable exactly on a hit.
+
+**All roots.** For a root at reserve J, squarefreeness and (1) mean every word digit `2ν_l(r)−ν_l(J)` determines both valuations uniquely. Conversely J specifies *which* digits are odd and their signed values, in particular e. Fix J.
+
+* At `e=0`, in each index parity some d is odd. For each even **digit** `d_i` choose an odd digit `d_j` of opposite **index parity**. Its pair tag has `f_S=−d_i−d_j` odd, hence known from J; so `d_i` is determined too. This gives at most one word.
+* At `e=−1`, the deficits `2−d_i` sum to two. Two deficits of one fix the whole pattern by the known odd positions. Otherwise all g-digits are even, giving all 2 except one 0, so W is `r_i²/M` at that omitted index. Here `J=M`. At `e=1` take inverses.
+
+Thus the only families with more than one root are exactly the displayed n roots at M and their inverses at `1/M`. A singleton family has no minus product; its plus payment would require `B(r²/J)|Z`, which in the squarefree budget under (1) forces `r=1`. In the two larger families a plus payment would have nonzero M-digit, impossible. Finally in a paying product of ratios the exponents sum to zero and the only possible result is P or its inverse. Looking at the g-digits forces those exponents to be `±(σ_1,…,σ_n)` up to one global sign. This proves noncompression on the full budgets, not only on the planted alphabet.
 
 On S an opposite ratio not using p is impossible since two positive terms of product at most `(R+1)/4` have sum below R. With p oriented upstairs, write `p≡4F_*c₀=d/e′ mod R` for **fixed positive** integers d and e′. We would need `d a+e′ b=kR` with `4hab=R+1`, all positive integers. Here k is bounded. If b is the smaller term it is `O(√R)` and `(4khb−d)a=k+e′ b` forces a to be `O_n(√R)` as well, impossible; likewise in the reverse order.
 
