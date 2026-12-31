@@ -2,13 +2,15 @@
 
 ## §0
 
-Result: At almost all primes `p≡1 (8)` every **global** minimizer of the Y discriminant parameter D is closer to balance by arbitrary log powers than any payment or even **one arm** of any disjoint paying pair, allowing a complete change of labels, reserve and face. There are many low-D launches in different fields; even their least labels at those coefficients exceed `p⁵`. Relative to Dirichlet GRH the separation is by a power of p. At `200929` even an overlapping pair that pays cannot keep one arm as balanced as a global minimizer.
+Result: At almost all primes `p≡1 (8)` every **global** minimizer of the Y discriminant parameter D is closer to balance by arbitrary log powers than any payment or even **one arm** of any disjoint paying pair, allowing a complete change of labels, reserve and face.
 
-Label: PROVED rel. Pell's theorem, quadratic reciprocity, Burgess for cube-free moduli, Siegel–Walfisz, Vaughan's prime exponential-sum bound, divisor bounds, [ALLOY](../z135/ALLOY.md) §§1–4, [OFFSET](../z135/OFFSET.md) §§1–4 and [PORCH](PORCH.md) §4 (`a02d66486`); power version additionally rel. Dirichlet GRH (Lean checks reported, unrefereed; [LIT_SCOUT](../z84/LIT_SCOUT.md) §2). §6 computer-assisted (integer Python and the continued-fraction theorem for Pell, author replay only). No effective onset or priority claim.
+Label: PROVED rel. Pell's theorem, quadratic reciprocity, Burgess for cube-free moduli, Siegel–Walfisz, Vaughan's prime exponential-sum bound, divisor bounds, Mertens, fixed-progression PNT, [PORCH](PORCH.md) §§1,4 (`a02d66486`) and the proofs of [ALLOY](../z135/ALLOY.md) §§1–4 (`ee4ccfe63`) and [OFFSET](../z135/OFFSET.md) §§1–4 (`9900ebd3d`). Each of the latter two had one internal hostile Opus review (their §0; no check of ALLOY §4's explicit constants/log powers, no numerical replay of OFFSET). Power version additionally rel. the classical AP prime number theorem under Dirichlet GRH: [LIT_SCOUT](../z84/LIT_SCOUT.md) §2 reports Sutherland's 2026-11-27 statement and kernel checks of the Alpöge–Claude Lean proof of GRH for Dirichlet L-functions, unrefereed, **not** a formalization of the AP estimate or this deduction. No effective onset or priority claim.
+
+§6 CERTIFIED (integer Python, trial division and the continued-fraction theorem for Pell). All three reviewers ran the inline script at `4d71b5b98`; B and C independently checked the Pell cutoff, all X/S rows by direct scans, Y by the proved map with direct scans only for `R<60000` (B) and `R<40000` (C), and all doubled-word counts. The author replayed the updated exact minimum check below.
 
 Scope: A counterexample family to descent in this parameter, **not** to descent in the label R, the overspend, or an arbitrary height. A pointwise sufficient condition for launches, not for ES. The estimates over inputs only disprove a method; they do not supply a solution at a prescribed prime.
 
-Review: none.
+Review: Internal hostile cross-lab Opus on `4d71b5b98`, all ACCEPT-WITH-FIXES. [A](../../data/z136/xreview/REVIEW_UNBIND_OPUS.md) `24e9f11d7`: §§1–4 line by line, §5 counts and zero families, §6 logic and replay. [B](../../data/z136/xreview/REVIEW_UNBIND_OPUSB.md) `f744ce458`: §§1–2,5–6, §§3–4 exponents, uniformity and local factors. [C](../../data/z136/xreview/REVIEW_UNBIND_OPUSC.md) `4d5f38cf2`: §§1–6 including §§3–5 line by line. All three replayed §2 on the F4 examples; B,C checked the tuple-level exclusion uses in the imported proofs. No full re-audit of the imported box counts, PORCH, external inputs or priority; post-review edits not separately audited.
 
 Triage: BARRIER-SCOPED.
 
@@ -34,16 +36,18 @@ For a doubled word on Y put `d=(U+V)/R, E=N²/(UV)`. Vary **everything**, includ
 
     D = 4Ed²−p² = (p+1/R)²/(1−j(w)²) − p² > p² j(w)².                 (1)
 
-This is exactly D of [CONE](CONE.md) §1 (`21d84f90d`), measuring distance above the lower boundary of the indefinite cone. It is an integer; the minimum exists by PORCH §1. It is not necessarily a proper height, since the label can grow at fixed D. We test escape even by just the resulting **real** balance j, defined on all three faces.
+A **launch at D** means any Y doubled word with this value of (1), over **all** R. This is exactly D of [CONE](CONE.md) §1 (`21d84f90d`), measuring distance above the lower boundary of the indefinite cone. It is an integer; the minimum exists by PORCH §1. It is not necessarily a proper height, since the label can grow at fixed D. We test escape even by just the resulting **real** balance j, defined on all three faces.
+
+Notation is local: H below is an interval scale, not CONE's reserve; T is an operator in §3 and a cutoff in §5. C in §2 is a Pell factor, `C(p)` a correlation, and C in log exponents a variable absolute constant. Factor letters, especially a, are reset within calculations; P,Q in §6's code are continued-fraction variables.
 
 **Theorem.** Write `P<p≤2P`, `L=log P`. For any `A>0` and any sufficiently large fixed `b≥b₀(A)`, put `K=L^b`, `H=P²/K⁴`. Off `O_{A,b}(P/L^A)` inputs the following hold together:
 
-1. On Y at `d=1` there are `≫H/L²` distinct **prime** E with launches at `H≤D≤2H`. They give distinct quadratic fields `ℚ(√(ED))`. For each E in this supply **every** launch at the same D has `R>p⁵` (`Ed²` is then prime so d is forced to be one). Not even an individually funded pair `B(r)B(M)|N, B(s)B(M)|N` of the stated global sign with `r≠s, rs≠M` exists at those R, for *any* reserve, by PORCH §4.
+1. On Y at `d=1` there are `≫H/L²` distinct **prime** E with launches at primes `H≤D≤2H`. They give distinct quadratic fields `ℚ(√(ED))`. This supply is **after** §2's deletion of `O(P^(3/2+o(1)))` coefficients per p from §4's prime pairs. For each surviving E **every** launch at the same D has `R>p⁵` (`Ed²` is then prime so d is forced to be one). Not even an individually funded pair `B(r)B(M)|N, B(s)B(M)|N` of the stated global sign with `r≠s, rs≠M` exists at those R, for *any* reserve, by PORCH §4.
 2. **Every** payment on **any** of X,Y,S has `j(w)>1/K`. Even for **each** arm of every disjoint pair, `j>1/K`, allowing repetitions, the rational 1 and the dual case `rs=M`.
 
 Relative to Dirichlet GRH both conclusions hold at `K=P^(1/40000)` off `O(P^(1−η))` inputs for some absolute `η>0`. Taking `A>1`, the exceptional bounds also leave infinitely many soluble primes in each hard class: for example impose additionally `p≡−1 mod 11` in a fixed class, use the fixed-progression PNT and take `V=(p+1)/11, R=V+1, N=V(p+11)/4` on Y, `w=V`. This even gives the disjoint pair `r=V/2,s=1/2,M=N/V`.
 
-In particular **every** global minimizer in (1) has `j≤√2/K²`, but a payment after arbitrary changes needs `j>1/K`. Within Y the increase required in D is a factor `>K²/2`. Even for overlapping pairs *whose indicated output actually pays*, both arms cannot have `j≤1/(2K)`: the log of the output is half the sum or difference of the two log arms, and j is increasing in absolute log. We do not exclude an arbitrary overlapping pair with one low arm and one expensive arm at a different label.
+In particular **every** global minimizer in (1) has `j≤√2/K²`, but a payment after arbitrary changes needs `j>1/K`. Within Y the increase required in D is a factor `>K²/2`. Even for overlapping pairs *whose indicated output actually pays*, both arms cannot have `j≤1/K`: the log of the output is half the sum or difference of the two log arms, and j is increasing in absolute log. In general we do not exclude an overlapping paying pair with one arm as balanced as a minimizer and the other unbalanced, both at the pair's own label.
 
 **Screens.** F1: the requirement `(D/p)=−1` below is impossible at an odd unit square. At a square all primes of N have positive Jacobi sign at R by reciprocity and the supplement at two; not even a doubled word results. F2: the orientation uses four in (1) and §2; no payment is inferred, including at the eight-controls 131,241. F3: no composite transfer at 4545. F4: examples `(p,D,E)=(409,331,41903),(2521,1867,1589327),(3361,331,2824163)` satisfy the prime clause below (trial division and Euler's criterion), with no ★, López or fixed-field requirement. No distance from squares restriction is needed.
 
@@ -81,7 +85,7 @@ Then
 
 **Proof.** Bound the sixth power by `tr((T*T)³)`, with `T*` the adjoint. Expand along the six shifts. For a closed path, three prime squares sum to the other three. There are `O(P^(4+o(1)))` such ordered tuples: fix three on one side and one on the other, then use the two-square divisor bound on the positive remainder. Those with a repetition cost `O(P^(3+o(1)))`: cancel an opposite pair or fix a repeated side and one entry of the other side. Their contribution is `O(P^(5+o(1)))` using the trivial length bound.
 
-For six distinct primes the constraints on the starting n intersect in an interval. Each factor is the Legendre symbol of `n+t_i` at its prime `p_i`, for a fixed integer shift. CRT makes the product one translate of the primitive quadratic character of cube-free conductor `m=∏p_i≍P⁶`. Burgess with parameter 4 bounds its interval sum by
+For six distinct primes the constraints on the starting n intersect in an interval. Each factor is the Legendre symbol of `n+t_i` at its prime `p_i`, for a fixed integer shift. Since the primes are distinct, `m=∏p_i≍P⁶` is squarefree and the product character primitive (each local component is nontrivial); CRT makes the product one translate of that character. We use the **cube-free** version of Burgess at parameter 4 (Burgess, *On character sums and L-series II*, Proc. LMS 13 (1963), 524–536; Iwaniec–Kowalski Thm 12.6; the general-modulus range through parameter 3 would not suffice). It bounds the interval sum by
 
     ≪_ε (8P²)^(3/4) m^(5/64+ε) ≪_ε P^(2−1/32+6ε).
 
@@ -95,7 +99,7 @@ Let `Cχ(p)` insert `(D/p)` in this sum. Use `f(4E)=Λ(E)` on the indicated clas
 
     ∑_p |Cχ(p)| ≤ P^(2−1/192+o(1)) √H ≤ P H P^(−.004)                 (3)
 
-for large P in both regimes. Thus the twisting step has a power saving unconditionally. We still need the untwisted lower bound at these same inputs.
+for large P in both regimes. Indeed the two norms are `≪P√L, ≪√(HL)` and the relative bound is `P^(−1/192+o(1)) K²`. For the stated `.004` saving it suffices that `H≥P^1.9976` (`K²≤P^.0012`); the power choice gives `H=P^1.9999`. Thus the twisting step has a power saving unconditionally. We still need the untwisted lower bound at these same inputs.
 
 ## 4. The untwisted correlation
 
@@ -104,16 +108,16 @@ Here are details to specify exactly how much uniformity in p and in the length H
     F(α)=∑_{E≤2P², E≡3 (4)} Λ(E) e(4Eα),
     G(α)=∑_{H≤D≤2H} Λ(D) e(−Dα).
 
-The `p²` coefficient of FG is `C(p)` for all p of interest. Take `Q=L^J` with J sufficiently large depending on A,b; in the power version take `Q=P^.01`. Use disjoint major arcs about reduced `a/q, 1≤q≤Q`, of radius `Q/H`. On the complement,
+The `p²` coefficient of FG is `C(p)` for all p of interest. Take `Q=L^J` choosing J after A,b and then the Siegel–Walfisz saving B after J,b; in the power version take `Q=P^.01`. Use major arcs about reduced `a/q, 1≤q≤Q`, of radius `Q/H`; they are disjoint since `2Q/H<Q^(−2)`. On the complement,
 
     sup |G| ≪ H Q^(−1/2) L^C
 
-with an absolute log exponent C, by Dirichlet approximation with denominator bound `⌈H/Q⌉` and Vaughan's classical bound `(H/√q + H^(4/5) + √(Hq)) log⁴(2H)` for the two initial sums. Indeed the approximant has denominator `>Q` and error at most its inverse square. For `W=∑ c_p e(−p²α)` we have `‖W‖₄≪P^(1/2)L^C`: bound the energy by the second moment of the two-square count, using `∑_{n≤8P²} τ(n)²≪ P² L³`. Applying Hölder to W,F,G with exponents 4,2,4, and using Parseval for F,G, yields
+with an absolute log exponent C, by Dirichlet approximation with denominator bound `⌈H/Q⌉` and Vaughan's classical bound `(H/√q + H^(4/5) + √(Hq)) log⁴(2H)` at both endpoints with the **same** approximant. Indeed its denominator satisfies `Q<q≤⌈H/Q⌉`, its error is at most the inverse square of q, and `Q≤H^(2/5)`. For `W=∑ c_p e(−p²α)` we have `‖W‖₄≪P^(1/2)L^C`: bound the energy by the second moment of the two-square count, using `∑_{n≤8P²} τ(n)²≪ P² L³`. Applying Hölder to W,F,G with exponents 4,2,4, and using Parseval for F,G, yields
 
     ∑_p |minor coefficient at p²| ≪ P^(3/2) H^(3/4) Q^(−1/4) L^C
                                   = P H (K⁴/Q)^(1/4) L^C.             (4)
 
-C may increase. We again choose phases, so these are absolute errors; (4) is `≪PH/L^A` for suitable J and `≪P H P^(−.002)` in the power version.
+C may increase. We again choose phases, so these are absolute errors; (4) is `≪PH/L^A` for `J>4b+4(A+C)` and `≪P H P^(−.002)` in the power version (`K Q^(−1/4)=P^(−.002475)`).
 
 **Major arcs.** For `α=a/q+β` the main approximations are
 
@@ -124,7 +128,7 @@ In the log case the errors are `≪_{B,J,b} P²/L^B` for any fixed B by Siegel�
 
     ≪ Q P L² (1+Q P²/H) ≪ P^1.022.
 
-Thus substituting both approximations in the coefficient integral costs `o(H)` uniformly: the measure is `O(Q³/H)` and the individual sums are `O(P² L)`; in the log case choose B after J,b.
+Thus substituting both approximations in the coefficient integral costs `o(H)` uniformly: the measure is `O(Q³/H)` and the individual sums are `O(P² L)`. This gives relative error `≪Q³K⁸L^(1−B)` in the log case (take `B>3J+8b+1`) and `≪P^(−.947)` in the power case.
 
 In the sum over numerators, only squarefree q contribute. For `q=q₀` or `2q₀` with q₀ odd squarefree, the multiplier of the F integral is `μ(q₀)/(2φ(q₀))` by CRT. The sum of `e(−p²a/q)` is `μ(q)` since `p>Q`. Thus either denominator contributes `μ(q₀)/(2φ(q₀)²)` times the same integral. The coefficient sum tends by absolute convergence to
 
@@ -136,7 +140,7 @@ By (3)–(4) and Markov, off the stated exceptional set `(C(p)−Cχ(p))/2≫H`.
 
 ## 5. No balanced payment or arm, even elsewhere
 
-We prove that all the failures of part 2 together cost `≪ P L^C K^(−c₀)` for some absolute `C,c₀>0`, enough in both versions. None of the following counts assumes that a particular E or D was used.
+We prove that all the failures of part 2 together cost `≪ P L^C K^(−c₀)` for an absolute C and `c₀=2·10⁻⁶`, from OFFSET's `T^(−.0002)` with `T=K^(1/100)`. The quantitative result is very weak: `b₀(A)=500000(A+C+1)` suffices with C unspecified; in the power version the saving before log losses is `5·10⁻¹¹`, so one may take `η=4·10⁻¹¹`. None of the following counts assumes that a particular E or D was used.
 
 **Payments.** Order the reduced terms as `U<V` (equality cannot pay). Balance `j≤1/K` implies `1≤Δ=V−U≪U/K`. On X and S a payment using p has larger term at least p and smaller term at most `Z/p≤p/2`, impossible. On S without p even `U+V≤(R+1)/4+1<R`. On X without p write `Z/p=GUV≤P`. At fixed `U,V,G` there are at most `τ(U+V)` possible R, each fixing p. For `W≤U<2W` sum over `Δ≪W/K` and `G≤P/W²`; at fixed Δ the sum of `τ(2U+Δ)` costs `O(W L)`. This gives `O(P L²/K)` after summing dyads.
 
@@ -158,9 +162,18 @@ with `l=0` on Y. Such an assignment is possible prime by prime. On X replace the
 
     v=4^l ∏ y_i^(i+l),      v≡−1 (R),       v≠1.
 
-Balance gives `|v−1|≪1/K` since `4N/p=1+R/p` on X. Clearing the denominator yields a nonzero integer, so some active variable (nonzero exponent) is `≫K^(1/20)` as the total absolute degree is at most 20. Box dyadically. At fixed R, l and other variables, this variable at scale W has `O(1+W/K)` choices by the length of the interval for its nonzero power. The volume is `O(PT)` and the tuple fixes p. Summing costs `≪P T² L^C K^(−1/20)`.
+Balance gives `|v−1|≪1/K` since `4N/p=1+R/p` on X. Clearing the denominator yields a nonzero integer, so some active variable (nonzero exponent) is `≫K^(1/20)`: each side of the monomial fraction has degree at most 10 by summing the positive or negative parts of `i+l`, with constant factor at most `4^|l|≤16`. Box dyadically. At fixed R, l and other variables, this variable at scale W has `O(1+W/K)` choices by the length of the interval for its nonzero power. The volume is `O(PT)` and the tuple fixes p. Summing costs `≪P T² L^C K^(−1/20)`.
 
-**Large labels, the two nonzero eliminations.** For a disjoint pair, an equal root already gives an arm that pays, as does `rs=M` by the minus output. On S only equal roots are possible (ALLOY §1). For `R>T` on X,Y use the **proofs**, not just the statements, of ALLOY §4 and OFFSET §§2–4. In their seven variables write `N=abcdefh`, `r=a/b,s=c/d,M=e/f` apart from the one p on X, now reusing letters locally. The proofs bound the possible p for all distinct-root tuples **other than the following zero eliminations**, even on a row admitting another exceptional construction. On X the cost is `≪P L^C T^(−1/3)`; on Y sum OFFSET (2) over dyads for `≪P L^C T^(−.0002)`. The exceptions are up to swapping roots or inverting both and M, which preserves the two j-values up to swap:
+**Large labels.** For a disjoint pair, an equal root already gives an arm that pays, as does `rs=M` by the minus output. On S only equal roots are possible: ALLOY §1's argument does not use its ban on the root 1. Indeed M must spend p by the Jacobi sign, so `B(r/s)≤(R+1)/4`, too small for a nonzero sum or difference of the terms divisible by R.
+
+**Packet lemma (proof-level import).** For `R>T` on X,Y write `N=abcdefh`, `r=a/b,s=c/d,M=e/f` apart from the one p on X, now reusing letters locally. Count primes admitting **some** disjoint distinct-root tuple outside the following exceptional packets, even if its row admits an escape by a different tuple. Allow swapping roots and inverting both together with M; this preserves the two j-values up to swap. Put `r≡σs (R)`. The bounds and packets are:
+
+* X: `≪P L^C T^(−1/3)`, except `σ=−1`, p in the numerator of M or r, `h=v²,d=1,c=2aev`.
+* Y: `≪P L^C T^(−.0002)`, except `σ=−1`, `h=v²,c=1,d=2vfb`.
+
+**Proof.** Use the proofs, not just the row-wise statements, at the pins in §0. In ALLOY §4 bullets 2–3, the only potentially vanishing elimination in either p-placement is `4a²d⁴e²h+σc²`. Its zero gives exactly the X packet by `(c,d)=1`. In bullet 1 distinctness suffices for the cross difference, and the other-root square sum is positive. As in §1 of ALLOY, §4 does not need its exclusion of the rational root 1: the nonzero multiples still force a large active variable, possibly on the other root. In OFFSET §2 the only possible table zero up to the symmetries is the `a,e` entry `4hf²b²c⁴+σd²`, giving the Y packet by `(c,d)=1`. The other exclusion, `J=0` in OFFSET §4, forces `σ=−1,u=0` there and reduces to `d²=4hf²b²c⁴`, the same packet. No other step of the box counts drops a tuple on account of an escape anywhere on its row. Thus the nonzero elimination estimates apply tuple by tuple to bound the number of inputs, without asserting a bound on the number of tuples per input. On Y sum OFFSET (2) geometrically over dyads `T≤Q≪P²` since the output pays and `R≤p²+1` by OFFSET §2. ∎
+
+**The remaining packets.**
 
 * On X the vanishing binomial is `4a²d⁴e²h−c²`, giving `h=v²,d=1,c=2aev` with positive integer v. Set `A₀=a²efv²`, `V=2bev`, so `N=A₀V`. If M carries p in its numerator, then `R|V+1` and the arms are `4A₀/(p V²), 4A₀/p`. Here `V≥4`: V=2 would give `R=3` and `p≡5 mod 8`. Thus `4A₀/p<2/V≤1/2`. If r carries p in its numerator the arms are `4A₀p²/V²,4A₀`, both at least four. These are all the X zeros.
 * On Y the zero of the `a,e` deletion in OFFSET §2 gives `h=v²,c=1,d=2vfb` with v positive integral; the zero of J in §4 there implies this same deletion up to the symmetries. Put `V=2vfa, A₀=v²b²ef`, so `N=A₀V` and `R|V+1`. The arms are `V²/(4A₀), 1/(4A₀)`. The second cannot be balanced. Write `V=j₀R−1, 4A₀=k₀R−1` with positive integers `j₀,k₀`, possible by `4N≡1`. Then
@@ -177,7 +190,7 @@ At `p=200929≡169 mod 840` the least D over **all** Y doubled words is **43**. 
 
 Every minimizer has `R>p⁵`. Since `Ed²` in (1) is forced to be this prime E, `d=1`. Put `v=|U−V|` and `z=(DR−p)/(2E)=2R−2pN/E`, integral since `E|N²`. Then `Ez²−Dv²=1` by expansion, so `x=2Ez²−1, y=2|z|v` give `x²−EDy²=1`. If `R≤p⁵`, then `|z|≤86p³`, `x<p⁹`. But the first 84 simple continued-fraction convergents of `√(ED)` have no norm +1 and already exceed that bound on x. This rules out even a nondual pair individually funded there by PORCH §4.
 
-More strongly, on **any row with a payment** on the three faces, **every** doubled word has `j>1/160`, compared with `√43/p` or less at every minimizer. This includes every arm of a pair paying there, even when funded separately. An actual distinct disjoint pair exists: `R=2831` on Y, `V=(p+1)/71=2830`, `r=V/2,s=1/2,M=N/V` as in §1.
+More strongly, on **any row with a payment** on the three faces, **every** doubled word has `j>1/160`, compared with `√43/p` or less at every minimizer. The attained minimum on those rows is `7949/1197625≈0.006637` (X, `R=143`, `U=594838,V=602787`), only about 6% above `1/160`. This includes every arm of a pair paying there, even when funded separately. An actual distinct disjoint pair exists: `R=2831` on Y, `V=(p+1)/71=2830`, `r=V/2,s=1/2,M=N/V` as in §1.
 
 For completeness of the replay, enumerate all X rows with a payment `a/t` or `pa/t` up to inversion, `Gat=(p+k)/4`. The first gives Type II, hence its two S labels by ALLOY §2; the second gives Type I. Conversely every paid S row is obtained from Type II, since the p-free part of its budget `(R+1)/4` alone cannot pay. A paid Y row gives `N=GUV`, `U<V`, `U+V=tR`; then
 
@@ -220,6 +233,7 @@ def words(n,d=2):
         for i in range(1,2*t+1):
             yield a*d**i,b
             yield a,b*d**i
+attained=False
 for F in (X,Y,S):
     count=0
     for R in F:
@@ -227,8 +241,10 @@ for F in (X,Y,S):
         for a,b in words(Z):
             if a>=b or (a+b)%R: continue
             count+=1
-            assert 160*(b-a)>b+a
+            assert 1197625*(b-a)>=7949*(b+a)
+            if F is X and (R,a,b)==(143,594838,602787): attained=True
     print(len(F),count)  # (48,471), (37,336), (23,43)
+assert attained and 160*7949>1197625
 ```
 
 **Remaining gap.** The single-prime clause of §2 asks for one simultaneous prime and cut condition (even requiring two primes is a shifted-prime problem). Sections 3–4 deliberately leave exceptions. But curing that analytic gap alone would not give the requested exit: at the primes in the theorem the entire low-D region misses even after changing the reserve and field. A drop in **label** R that permits a large increase in D, or a method that does not require either arm to stay balanced, remains open. There is no proof or disproof of ordinary ES here.
