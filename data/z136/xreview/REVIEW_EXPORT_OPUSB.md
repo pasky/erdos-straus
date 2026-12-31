@@ -1,0 +1,19 @@
+# z136 export audit B (Claude Opus 5.5, independent hostile, reading only)
+
+Pin audited: `0c5751906` (diff `42766c8a3..0c5751906` of `STATUS.md`, `WAVES.md`, `FRONTIER.md` and `OPERATIONS.md`), checked against the §0 blocks and targeted extracts of the `notes/z136/*.md` notes at that pin.
+
+**Verdict: ACCEPT-WITH-FIXES.** I found no serious problem. Nothing claims ES, eventual ES or an exceptional-set gain. The conditional rows name BP Cor. 1.4, with its unrefereed deduction from empty-boundary rational Vojta, as their hypothesis. Sketch-level analytic steps are flagged for NECK, FRAME §3, CARRY and LOOSEN, and Dickson, HU and GRH branches are flagged too. STATUS is at exactly 250 lines and the WAVES entry is 8 lines, so both are within cap. The HOLLOW B1/§4 item 8 text matches HOLLOW A–C and D. LENS, PORCH, CONE, BILATERAL, CUBE, JUNCTION, UNBIND, WEAVE, LIFT, ODD, WRAP, LATTICE, GAUGE and DIAGONAL match their §0 statements; for LIFT, the "two units" exception is the trivial existing payment. The Yan 10²¹ report is labelled external EVIDENCE.
+
+## Required fixes (all minor)
+1. **FRONTIER §6, "Negative continued fractions", SPRING.** The export drops the note's key counterweight. On the **same** primes, one sign-preserving rescaling by an actual divisor takes `2q,3q` straight to a length-three exit (SPRING Result, §5). Add that, and say that the §6 Dickson trap is on **separate** primes. As written, the dictionary reads as a stronger trap than the note supports.
+2. **STATUS §1B "Supported words".** Add "uniformly in p", "ineffective" and "no priority claim", following the THROAT §0 Label and Scope and PRIORITY's "no novelty or public-priority assertion".
+3. **WAVES z136, first "+" line.** `PRIORITY.md` §1 supports THROAT §§1–4 (the M/L count) as a BP corollary. Its §0 says the no-cap result in THROAT §§6–8 is **not** proved there. Cite PRIORITY for priority screening only, or say "§§1–4".
+4. **FRONTIER B2, SHELTER §5 sentence.** Add `R≡3 (4)`, `R<p` and "large p≡1 (4)". Make the bound per fixed η: outside `O(T^{1−η/2})` labels. Note that the nonvacuity, i.e. the count of eligible prime labels, is additionally relative to Dirichlet GRH and asserted on X and S only, not Y.
+5. **FRONTIER §6, AGGREGATE.** Add "at selected hard primes (p chosen last)". **ISOLATE:** the source has all three faces missing on one negative label, so "both X,Y" understates it; say "all three faces".
+6. **FRONTIER §6, COBRA.** The fractional all-six-slot miss is a single CERTIFIED instance under the **enlarged** test (`p=1074483481`, COBRA §1). Label it as such.
+7. **FRONTIER §6, TWINE.** Reword to say that no paying Y row has a prime with `q^v∥N`, `v≥2` and `ord_R(q)≤3v+1`. Sharpness is attainment at `3v+2` together with the order drop, not a matching lower bound.
+8. **Triage coverage.** REACH, NETWORK, FOLD, LAND and BRANCH are BARRIER-SCOPED in their §0 but appear only in WAVES. WAVES says "smaller-input transfers" and points to FRONTIER §6, yet none of them has a §6 or B1 line there. Merge them into the existing lines: REACH and NETWORK into B1 smaller-input, FOLD and LAND into the static or inverse-class line, and BRANCH into Overlap. If that is not done, drop the FRONTIER pointer.
+9. **WAVES.** FOLD (two pairs force Type II) is a positive sufficient criterion, but it sits on a "−" line. Move it or reword it.
+
+## Scope and nonchecks
+Reading only. I did not re-prove any proof or inherited input, and did not audit BP, Vojta, Hu, the GRH formalization or any priority question. I did not read the 90 xreview reports or check their count against their content, beyond counting files (90). I ran no computations. I did not verify the quota numbers in OPERATIONS or the push pins. I did not check any FRONTIER text outside the diff for consistency, apart from the sections cited. The 'Export review pending' line was ignored as instructed.
