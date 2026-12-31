@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: The two single-root exchanges close in the eight-term G₂ Y-system; changing the divisor at fixed C has an exact additive payment test, very few choices at `C ≫ p²`, and a no-repair range even inside the sharp interval for paid C.
+Result: The G₂ cycle closes; for each fixed `δ,ε>0` and all sufficiently large primes `p≡1 (4)`, each `C≥δp²` has ≤2 states (≤4 values of k), each `C≥(1/(∛12−1)+ε)p²` has ≤1 (≤2 k), and if the former C supports payment then every hit there has `min(4k,16T³/k) ≫_δ √(pℓ)`.
 
-Label: PROVED elementary (including reciprocity) except for Dirichlet for progressions, Siegel for the two-state bound, Roth for the no-repair bounds, fixed-AP PNT and Linnik for §6. Internal, no priority claim.
+Label: PROVED (rel. Elsholtz–Tao Prop. 2.3 for Type I, Dirichlet, fixed-AP PNT, Linnik, Siegel's integral-point theorem, Roth). The §4 two-state threshold `p₀(δ)` and §5 implied constants are ineffective here. Internal, no priority claim.
 
 Scope: At a prescribed prime this tests **all** `k|T³` at the chosen C, and payment by the corresponding oriented word itself. Not exclusion of a different C, other words at the Y label, or other routes to ES. Neither a universal integral Y root nor ES is proved.
 
-Review: none.
+Review: Cross-lab [Opus A](../../data/z136/xreview/REVIEW_CUBE_OPUS.md) `9178777cc` and [Opus B](../../data/z136/xreview/REVIEW_CUBE_OPUSB.md) `a8877fc8d`, both ACCEPT-WITH-FIXES on `1746c2ec6`. A checked §§0–6 by hand, B §§1–6 (cycle algebra, not provenance of the moves); both checked Siegel and Roth steps, symbolically verified §4 relabelling and independently replayed §§1–3 on 381 hits each at `p=5,13,17,29,37,41` (A: `3≤C<p³//2+p²`, B: `C≤min(p³,30000)`, all eligible C and k). Both replayed 3361, §3 attainment (A two primes, B four), §6 first family (A three primes, B six, including complete k tests there), and §6 CRT examples (A J=2, B J=3). See A's appendix for scripts and B §1 for coverage. No priority or explicit threshold audit; these edits not separately reviewed.
 
 Triage: BARRIER-SCOPED. STATUS delta: none.
 
@@ -20,7 +20,7 @@ By [BILATERAL](BILATERAL.md) §1 this is exactly supply of one integral root on 
 
     C = p d + 4z,           d|T,           z|(T/d)².                 (2)
 
-This is *not* needed just to get (1). In particular arbitrarily many genuinely asymmetric hits can coexist without (2). The question of changing k is substantive: at `p=3361, C=588279, T=2971150`, both `k=875` and `k=16T³/7062848` work (the second is interpreted by the formulas in §1); see §3 for the exact check and a payment. We will not assume a covering by such coincidences.
+This is *not* needed just to get (1). In particular arbitrarily many genuinely asymmetric hits can coexist without (2). Separately, changing k can matter: at `p=3361, C=588279, T=2971150`, both `k=875` (divides `T²`, not genuinely asymmetric) and `k=16T³/7062848` work; see §3 for the exact check and a payment. We will not assume a covering by such coincidences.
 
 The director and JUNCTION communicated the two `4F+1,16g+1` projections; the director also found both Vieta relations independently. I give the cyclic form, the arithmetic guard and what *other* k can accomplish. Compare [HPARITY](../z116/HPARITY.md) §2 for rank-one four-term rectangles with a **different** distribution of p.
 
@@ -44,7 +44,7 @@ Thus `CR,p³R` integral imply R integral, then `R≡3 mod 4`. In particular
 
     Y_{i−1}Y_i=1+Z_i,          Z_i Z_{i+1}=(1+Y_i)³.                (5)
 
-For the latter expand the product and substitute the former twice. These are the rank-two G₂ Y-system relations; no periodicity theorem is needed. The entries are positive (`Z₂,Z₃` by construction, `Z₁,Z₀` by the products). Given any consecutive two in `…,Z_i,Y_i,Z_{i+1},Y_{i+1},…`, (5) determines its neighbors in both directions. Thus even without checking which intermediate orientations are legal, iterated exchanges in (5) cannot escape this eight-term list.
+For the latter expand the product and substitute the former twice. These are the rank-two G₂ Y-system relations; no periodicity theorem is needed. The entries are positive (`Z₂,Z₃` by construction, `Z₁,Z₀` by the products). Given any consecutive two in `…,Z_i,Y_i,Z_{i+1},Y_{i+1},…`, (5) determines its neighbors in both directions. Thus even without checking which intermediate orientations are legal, iterated exchanges in (5) cannot escape this eight-term list. Only `Y₂` has p-valuation `−2`, so a new reading at the same prime must keep C and can at most interchange K and K′. This reversal gives an eligible `k′=4T³/k` exactly when `4|k`.
 
 In particular
 
@@ -78,7 +78,7 @@ Also `(eab,cd)=(hcd,ab)=1`. By substitution in (3) and (7),
 
 For example `BR−1=4(xR−N)` and `bR=a+h c²` by (7); `d B=e b²+p²c` and `d+pc=eab` give the third identity by expanding `BC−p³`. Interchange the two directions for the others.
 
-Thus `k=λh d³, T³/k=λ e b³/4, F=λh c³, g=λ e a³/4`. The divisibility guard on k is **`4|λe`**: if b is odd this follows immediately, while for b even we have c,d odd, h odd, so `4|e`. In particular g is integral. Conversely, primitive p-unit data as in (7) with `4|λe` give (1) with these formulas: `pR=4λac−1` is divisible by p by (7), and `(6)` implies positivity of `B,B′,C` (each term strictly less than 4). Then (8) applies. In particular swapping the two directions preserves the unguarded rectangle but need not preserve the oriented hit.
+Thus `k=λh d³, T³/k=λ e b³/4, F=λh c³, g=λ e a³/4`. The divisibility guard is **`k|T³ ⇔ 4|λe b³ ⇔ 4|λe`**: for b even we have c,d odd, h odd, so `4|e` is forced. In particular g is integral. Conversely, primitive p-unit data as in (7) with `4|λe` give (1) with these formulas: `pR=4λac−1` is divisible by p by (7), and `(6)` implies positivity of `B,B′,C` (each term strictly less than 4). Then (8) applies. In particular swapping the two directions preserves the unguarded rectangle but need not preserve the oriented hit.
 
 Since `F|N³`, the reduced numerator of `w=F/N` divides `N²` and its denominator divides N. The word pays iff **`F|N²`**, directly by valuations. In (7) this is `4c|e a²`, i.e.
 
@@ -92,7 +92,7 @@ Indeed c is coprime to `ea`, and if a is even then c,d,h are odd. Likewise `k|T�
 
 Here `z|(T/d)²`. Conversely (2) forces `d≡3 mod 4`; with `X=(p+d)/4` we have `T=pX+z`, hence `z|X²` as `(z,p)=1`. Write `X=Dab, z=Db²` using `a/b=X/z` in lowest terms (if `j=(X,z)` then `b|j` and `D=j/b`). Now `T=D b(pa+b)` and `(d,X)=1` imply `d|pa+b`. Take `c=1, e=4D, h=(pa+b)/d`. All are p-units because `p∤T X`. This gives the guarded rectangle and (9). ∎
 
-The payment is Type I. There is no gain in first forcing all of (2) by assumption; its use below is to exclude repairs at (1), including changes of R.
+**Some C supports payment iff p has a Type I solution.** The paid triple has exactly one p-multiple. Conversely, [Elsholtz–Tao, Prop. 2.3](../../sources/elsholtz-tao-1107.1010.pdf) (also [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §2 Thm 1(I)) supplies `4Dabh=p(a+h)+b` with `p∤b` (their `(a,b,c,d)` is our `(a,h,b,D)`). Reducing mod p gives `p∤Dah`. Set `d=4Dab−p`, positive since `hd=pa+b`. Then `C=pd+4Db²` is `3 mod 4` and prime to p, and `T=Db(pa+b)=Dbhd` gives (2) with `z=Db²`. No pairwise coprimality is needed for this implication. Thus (2) at a specified C tests one part of the Type I parametrization, not a weaker global existence problem.
 
 ## 3. Sharp scale of C at payment
 
@@ -100,7 +100,7 @@ Every prime of T has Jacobi + at C by `−C≡p²` there and reciprocity (if T i
 
     B=4Dhb−p,        Bd=p²+4z,             b=p(a+h)/(4Dah−1).       (10)
 
-These follow from (7). For the six hard classes, `ℓ≥11`, we have the sharp bounds
+These follow from (7). The bounds below hold on all six hard classes (`ℓ≥11`); sharpness is for their union, with attainment shown on `p≡1 mod 840, p≡8 mod 11` only:
 
     3p+44 ≤ 3p+4ℓ ≤ C ≤ p³/3+(p+3)³/132 = (15/44+o(1))p³.           (11)
 
@@ -122,7 +122,7 @@ since `m≤(p²+C)^(3/2)` and `R≥3`. Every m is a multiple of four congruent t
 
     C ≥ (1/(∛12−1)+ε)p².
 
-**Two-state theorem.** For every fixed `δ>0`, at every sufficiently large such prime, `C≥δp²` has at most **two** states. If two occur along an unbounded sequence, the smaller m has `R→∞`; after taking a subsequence, for fixed positive n and fixed `r≡3 mod 4` we have
+**Two-state theorem.** For every fixed `δ>0` and every prime `p≡1 (4)` above an ineffective `p₀(δ)`, each `C≥δp²` has at most **two** states (at most four k). If two occur along an unbounded sequence, the smaller m has `R→∞`; after taking a subsequence, for fixed positive n and fixed `r≡3 mod 4` we have
 
     C/p² → 1/(∛(4nr)−1),       m_large−m_small=4n C,       R(m_large) = r.
 
@@ -147,7 +147,7 @@ So the cubic is geometrically irreducible. Siegel's theorem on integral points a
 
 Thus an extreme hit costs more than just its own lack of payment in (12): it can make the square shift unusable. This theorem does not require the Siegel argument in §4.
 
-**Proof.** It suffices to consider arbitrarily large p; at fixed p, paid C is bounded by (10). Work at `C≥p^(27/14)` so `u≤1+p^(1/14)`. In the first result take `m≤√(pℓ)` (otherwise done); in the second take `m≤M₀`. By (12) the given m is strictly smaller than the paid state `m_*`, for which we use (9)–(10) and the notation R. The large-C uniqueness of §4 allows `C≤p²`, so `u≥2`. With n a positive integer write
+**Proof.** It suffices to consider arbitrarily large p; at fixed p, paid C is bounded by (11) in the hard classes, and in general by the same calculation using `D≥ℓ≥2` in (10). Work at `C≥p^(27/14)` so `u≤1+p^(1/14)`. In the first result take `m≤√(pℓ)` (otherwise done); in the second take `m≤M₀`. By (12) the given m is strictly smaller than the paid state `m_*`, for which we use (9)–(10) and the notation R. The two different states force `C<(1/(∛12−1)+ε)p²<p²` by §4 for fixed small ε and large p, so `u≥2`. With n a positive integer write
 
     m_*=m+4nC,    Q=(p³+m_*)/C,    P=1+pR,    H=RQ−1,    s=4nR.
 
@@ -185,7 +185,7 @@ with constants depending on the bound for m, impossible as `R≪u≪p^(1/14)`. T
 
 ## 6. Actual hits on unusable shifts
 
-**Inside the payment scale.** Take primes `p≡1 mod 840, p≡10 mod 19`. Put `C=(p²−4p+16)/19`, integral and `7 mod 8`. Then `p³+64=(p+4)19C`; `T` is even, so `k=T³/4` works by `K′=64` and inversion. For large p, `m=64`, `k∤T²`, and `C∼p²/19` is inside the bounds (11). By §5 *no* k pays there. One can impose `p≡8 mod 11` in addition, so both extremal payments of §3 are present elsewhere. These primes exist by Dirichlet.
+**Inside the payment scale.** Take primes `p≡1 mod 840, p≡10 mod 19`. Put `C=(p²−4p+16)/19`, integral and `7 mod 8`. Then `p³+64=(p+4)19C`; `T` is even, so `k=T³/4` works by `K′=64` and inversion. For all sufficiently large p in this progression, `m=64`, `k∤T²`, and `C∼p²/19` is inside the bounds (11). By §5 *no* k pays there (64 is a cube, so the exceptional case needs no Roth). As a cross-check, infinitely many second states would force `nr=2000` in §4, impossible as all odd divisors of 2000 are `1 mod 4` whereas `r≡3 mod 4`. One can impose `p≡8 mod 11` in addition, ensuring solubility by the §3 Type I identities at both extrema elsewhere. These primes exist by Dirichlet.
 
 **Many genuinely asymmetric choices.** For each fixed `A>0` there are arbitrarily large soluble hard primes with
 
@@ -194,6 +194,6 @@ with constants depending on the bound for m, impossible as `R≪u≪p^(1/14)`. T
 
 but no k pays there. One can instead have `C≥p^η` and any prescribed fixed number of such choices, for some η depending on that number.
 
-Take J growing, C prime `11 mod 12` of size `≍ J^A`, and an auxiliary prime between `2J` and `5J` different from C (fixed-AP PNT or ordinary PNT as appropriate). Take J distinct primes `q_i≡1 mod C` larger than 840 and `≪_A J^{O_A(1)}`, using J distinct nonzero classes at the auxiliary prime and Linnik. By reciprocity `−C` is a square at each `q_i`. Prescribe a root of `p²+C` modulo each `q_i`, **not** lifting it to a root modulo `q_i²`. Also take `p³≡−4 mod C` (cubing is a bijection), `p≡1 mod 840, p≡8 mod 11`; take C larger than 11 and avoid 11 among the auxiliary divisors. These conditions are compatible by CRT. Linnik gives a prime `p` with `log p≪_A J log J`. Conversely `∏ q_i|T` and every `q_i>C` give `log p≫_A J log J`, so `C<3p`. Each `k=∏q_i^{e_i}` with `0≤e_i≤3` and at least one digit 3 now works in (1) and fails to divide `T²`, giving `4^J−3^J` choices. The cutoff (11) applies even to the other divisors. For the power claim, fix sufficiently large `J≥4` first, let C increase, and keep the auxiliary prime fixed. The same proof gives `C<p≤C^{O_J(1)}`.
+Take J growing, C prime `11 mod 12` of size `≍ J^A`, and an auxiliary prime between `2J` and `5J` different from C (fixed-AP PNT or ordinary PNT as appropriate). Take J distinct primes `q_i≡1 mod C` larger than 840 and `≪_A J^{O_A(1)}`, using J distinct nonzero classes at the auxiliary prime and Linnik. By reciprocity `−C` is a square at each `q_i`. Prescribe a root of `p²+C` modulo each `q_i`, **not** lifting it to a root modulo `q_i²`. Also take `p³≡−4 mod C` (cubing is a bijection), `p≡1 mod 840, p≡8 mod 11`; take C larger than 11 and avoid 11 among the auxiliary divisors. These conditions are compatible by CRT. Linnik gives a prime `p` with `log p≪_A J log J`. Conversely `∏ q_i|T` and every `q_i>C` give `log p≫_A J log J`, so `C<3p`. Each `k=∏q_i^{e_i}` with `0≤e_i≤3` and at least one digit 3 now works in (1) and fails to divide `T²`, giving `4^J−3^J` choices. Here *all* k fail to pay simply because `C<3p+4ℓ` by construction and (11), not by the inside-scale obstruction of §5. Solubility follows from §3 at the different shift `3p+44`. For the power claim, fix sufficiently large `J≥4` first, let C increase, and keep the auxiliary prime fixed. The same proof gives `C<p≤C^{O_J(1)}`.
 
-**Screens and gap.** F1: the sign `(p/C)=−1` excludes odd unit squares. F2: the dyadic guard uses four, not eight; no common evenness is forced and no solution at `8/131,8/241` follows. F3: no prediction on composite zeros such as 4545. F4: neither ★, a fixed field nor a particular direct window is required at 409,2521,3361. No distance-from-square assumption is used. The chosen progressions in §6 are controls, not evidence for a prescribed prime. I cannot force even (1) for every hard p: folding both arms leaves exactly the positive rectangle with (7) and the guard, not a way to manufacture its factors. Even a supply theorem would need either (2) at some non-excluded C or a move beyond these exchanges and same-C changes.
+**Screens and gap.** F1: the sign `(p/C)=−1` excludes odd unit squares. F2: the dyadic guard uses four, not eight; no common evenness is forced and no solution at `8/131,8/241` follows. F3: no prediction on composite zeros such as 4545. F4: neither ★, a fixed field nor a particular direct window is required at 409,2521,3361. No distance-from-square assumption is used. The chosen progressions in §6 are controls, not evidence for a prescribed prime. I cannot force even (1) for every hard p: folding both arms leaves exactly the positive rectangle with (7) and the guard, not a way to manufacture its factors. Supplying (2) somewhere is exactly Type I existence by §2. The restrictions on which C can pay do not settle that question, nor do they exclude other moves.
