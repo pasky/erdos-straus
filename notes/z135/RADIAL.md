@@ -2,13 +2,18 @@
 
 ## §0
 
-Result: For **distinct integral** roots, the largest R has order in prime probability `L³/w` for prime R, `L³` for arbitrary R with a common orientation, and `L³w` including mixed signs; `L=log P, w=log L`. Repetitions defeat all three upper cutoffs.
+Result: For **distinct integral** roots, the largest R giving a payment by (1) has quantile order `L³/w` for prime R and `L³` for arbitrary R with `s≡±r (R)`; allowing mixed signs gives order `L³w` for **candidates**, which need not pay. Here `L=log P, w=log L`; repetitions defeat all three upper cutoffs.
 
-Label: PROVED rel. PNT in fixed progressions, Siegel–Walfisz, Brun–Titchmarsh (BT), Bombieri–Vinogradov (BV), Mertens, divisor bounds, quadratic ideal factorization and reciprocity. Payment and interpretation at unrestricted minima use [VEER](../z134/VEER.md) §§1–4 with [HINGE](../z132/HINGE.md) §2 and [PUSH](../z132/PUSH.md) §1. Ineffective. No priority claim.
+Label: PROVED. Upper bounds (§§2–3) effective rel. Brun–Titchmarsh (BT), Mertens, Chebyshev, divisor bounds and quadratic ideal factorization (also fixed-modulus PNT at 8 or 840 to normalize counts). Lower bounds (§§4–6) and §7’s growing-prime-R repeats ineffective rel. PNT in fixed progressions, Siegel–Walfisz, BT, Bombieri–Vinogradov (BV), Mertens and divisor bounds. The other §7 limits are qualitative via CRT and fixed-progression PNT. Reciprocity for F1. Only the payment and level-minimum interpretations, not the counts, use [VEER](../z134/VEER.md) §§1–4 with [HINGE](../z132/HINGE.md) §2 and [PUSH](../z132/PUSH.md) §1. No priority claim.
+
+The lower bounds are numerically vacuous here: the `P^.001` tags and ineffective Siegel–Walfisz constants give no checked finite range. In §5.2 the savings of about `.19` and `.39` in the exponent of L face root-count losses `L^{O(1/log w)}`.
 
 Scope: Each X or Y **integer** budget `Mrs | N`, at primes `p≡1 (8)` in `(P,2P]`, hence also within each hard class. Upper bounds simultaneously over all shifts, not just a menu. A mixed pair need not pay. No p-letter in X, no signed fractions, no obstruction to general ES and **no prescribed-prime supply**.
 
-Review: none.
+Review: Independent hostile cross-lab Opus reviews, both ACCEPT-WITH-FIXES at `e464a87e8`.
+* [A](../../data/z135/xreview/REVIEW_RADIAL_OPUS.md) `561aaee31`: §0, §1 upper assertions and path interface, §§2–3 and §7 by hand, not §§4–6. Replays included 1,061 exact payments, X/Y eliminations, (5), eight repeat examples and bounded scale samples.
+* [B](../../data/z135/xreview/REVIEW_RADIAL_OPUSB.md) `8c114b28f`: §0, §1 lower assertions and path interface, §§4–6 by hand, not §§2–3 or §7. Replayed color spans, moment and truncation exponents, tag budget and local comparison.
+* Both checked the exit identities and minimum hypotheses, not a fresh audit of VEER/HINGE/PUSH internals. Neither verified asymptotic scales numerically or checked priority. These post-review clarifications were not separately audited.
 
 Triage: BARRIER-SCOPED (distinct-pair strategies requiring larger R); not an ES record.
 
@@ -41,7 +46,7 @@ Use natural logarithms. In each row separately, put `r<s` in (1). The maximum el
 |`s≡±r (R)`, R arbitrary|`L³`|
 |arbitrary R and signs|`L³ w`|
 
-**Order** means: for every `η>0`, some fixed `K>1` puts the maximum in `[T/K,KT]` outside a fraction `≤η` of the indicated primes for all sufficiently large P. Not an asymptotic ratio. The upper assertions require no further hypotheses in (1). In particular only `O(P^{1−10^−6})` primes have a distinct pair with `R≥P^.01` even in the last row.
+**Quantile order** means: for every `η>0`, some fixed `K=K(η)>1` puts the maximum in `[T/K,KT]` outside a fraction `≤η` of the indicated primes for all sufficiently large P. This is neither an asymptotic ratio nor supply at every prime. The upper assertions require no further hypotheses in (1). In particular only `O(P^{1−10^−6})` primes have a distinct pair with `R≥P^.01` even in the last row.
 
 For the lower assertions one can require `s≡r (R)` in the first two lines, and `s≢±r (R)` in the last. One can also require all of
 
@@ -50,9 +55,9 @@ For the lower assertions one can require `s≡r (R)` in the first two lines, and
     P^.001 < r ≤ P^.0025,     P^.004 < s ≤ P^.0055,   P^.02 < M ≤ P^.0305,
     G_y=(M+y²)/(4R) squarefree and coprime to R for y=r,s.               (2)
 
-In particular `M≢−1 (R)` (no direct hit by the block M), the two roots do not pay by being opposite, and neither can be spent twice. This does not exclude hits by proper divisors or other letters. These are simultaneous actual divisibilities, not lower bounds on a count with free factor labels.
+The power conditions say exactly that `r²≡s²≡−M` has multiplicative order greater than four modulo R, ruling out orders 2–4 as well as a direct hit `M≡−1`. The roots are not opposite. Neither can be spent twice: `r²∤N` and `s²∤N` by the exact valuations. This does not exclude hits by proper divisors or other letters. These are simultaneous actual divisibilities, not lower bounds on a count with free factor labels.
 
-**Path interpretation of the first two lines.** Use `m=M, d=4N/M, y₁=s,y₂=r, e=1` in VEER §§2,4. The debts are odd, `s²<M`, `d(M−s²)>2v` for `v=R,1` respectively, and `sr|N/M` funds the cut. In X, HINGE §2 applies with `h=1,v=R` and these `G_y`. In Y, `(G_y,y)=1` by `(M,y)=1`, and no prime of y divides `d/4` twice, so PUSH §1 gives both costs y; its size check is as in VEER §4 since `M<p^.06`. Thus these are actual unrestricted level minima. The last transfer uses `rs<M`, credit `N/M` covering r. Both strict drops `s→r→1` are by powers of p. They are **selected together with** the payment; nothing is proved about continuing a supplied path. The last line of the table is a count of candidates, not a payment assertion.
+**Path interpretation of the first two lines.** Use `m=M, d=4N/M, y₁=s,y₂=r, e=1` in VEER §§2,4. The debts are odd, `s²<M`, `d(M−s²)>2v` for `v=R,1` respectively, and `sr|N/M` funds the cut. In X, HINGE §2 applies with `h=1,v=R` and these `G_y`. In Y, `(G_y,y)=1` by `(M,y)=1`, and no prime of y divides `d/4` twice, so PUSH §1 gives both costs y; its size check is as in VEER §4 since `M<p^.06`. Thus these are actual unrestricted level minima. The last transfer uses `rs<M`, credit `N/M` covering r. Both strict **debt** drops `s→r→1` have ratio at least `P^.001` by (2). They are **selected together with** the payment; nothing is proved about continuing a supplied path. The last line of the table is a count of candidates, not a payment assertion.
 
 ## 2. Upper bound: all the way through unbounded Y
 
@@ -82,7 +87,7 @@ For fixed `t,u` use Dirichlet approximation to `α=√(u/t)` with `1≤k≤Q^.25
 
     s−r | (u−t)(4A j⁴+(k−h)⁴).                                      (5)
 
-Indeed `R|4Ar³s+1` by eliminating M, and `(s−r)(s+r)=(u−t)R`; reduce first modulo `s−r` after multiplying by `u−t`, then use `j≡(k−h)r`. The dividend in (5) never vanishes. Given `A,t,u,j`, choose `s−r` up to divisors; now r and s are fixed, then R and M. The count is `≪P^{1+o(1)} Q^{.004+.253−.976/3}`. This proves the claimed power exception including mixed signs; the corner would be absent if `s≡±r` since then `s≥R/2`.
+Indeed `R|4Ar³s+1` by eliminating M, and `(s−r)(s+r)=(u−t)R`; reduce first modulo `s−r` after multiplying by `u−t`, then use `j≡(k−h)r`. The dividend in (5) never vanishes. Given `A,t,u,j`, choose `s−r` up to divisors; now r and s are fixed, then R and M. Use `A≪P/M≪P Q^(−.976/3)` from (4) and the lower bound on M, not just `A<Q^.01`. The count is `≪P^{1+o(1)} Q^{.004+.253−.976/3}`. This proves the claimed power exception including mixed signs; the corner would be absent if `s≡±r` since then `s≥R/2`.
 
 ## 3. Upper bound at smaller Q
 
@@ -110,7 +115,7 @@ In Y fix the two smallest, recover R up to `Q^{o(1)}` choices if both are small.
 
 With only one large variable, the same bound holds with exponent `−1/2+o(1)`, and `O(log³(2Q))` boxes suffice. In Y fix the two smallest and use the second-largest scale `≫√Q` as in (3). In X with W=A fix the two smallest of F and use the largest `≫√Q`; with W in F fix the other two of F, A free.
 
-Divide by `P/L` and sum dyadically from `H≥T` through `P^.01`. The irregular contribution is `o(1)` even at `H=L³/w`. By (6), PNT and `∑_{R≤x} 2^{ω(R)}≤∑_{R≤x}τ(R)≪x log(2x)`, the regular contribution is
+Divide by `P/L` and sum dyadically from `H≥T` through `P^.01`. The irregular contribution is `o(1)` even at `H=L³/w`. By (6), Chebyshev’s upper bound for prime R and `∑_{R≤x} 2^{ω(R)}≤∑_{R≤x}τ(R)≪x log(2x)`, the regular contribution is
 
     ≪ L³ f(H)/H,       f(H)=1/log H,  1,  log H
 
@@ -118,7 +123,7 @@ respectively. This and §2 give all upper assertions.
 
 ## 4. Lower test: labels, prime slots and three final tags
 
-We show that lowering the cutoffs by any factor tending to infinity cannot give a positive proportion of failures of the indicated search **above** the lowered cutoff. This includes the prime and common-orientation tests which pay. It does not imply that these tests suffice at every prime.
+We show that lowering the cutoffs by any factor tending to infinity cannot give a positive proportion of failures of the indicated search **above** the lowered cutoff. This includes the prime and `s≡±r (R)` tests which pay. It does not imply that these tests suffice at every prime.
 
 Fix `K>1`, `Q=T/K`. Use labels `(R,σ)` with `Q<R≤2Q`, `R≡3 (4)`, `φ(R)≥cR` for a sufficiently small absolute `c>0`, and `σ²≡1 (R)`. For the three lines respectively use
 
@@ -142,7 +147,7 @@ Use primes l in these intervals, omitting divisors of R. Assign each active prim
 1. At most `4.05w` **active** primes in I, including unused ones.
 2. At most `√w` **used** primes in `I₀∪I₂`, with their product at most `P^.0002`.
 
-Thus `r₀s₀M₀≤P^.0005` for large P. Assign three more distinct active prime tags
+The used primes in I contribute at most `Z^(4.05w)=P^(4.05/w)`. Thus `r₀s₀M₀≤P^(.0002+4.05/w)≤P^.0005` for large P. Assign three more distinct active prime tags
 
     a∈(P^.001,P^.002],    b∈(P^.004,P^.005],    q∈(P^.02,P^.03],
     r=a r₀,                  s=b s₀,                  M=q M₀.
@@ -167,9 +172,9 @@ Give each permitted completed coloring weight `c₀/(φ(R)² C)≤1`, with C fro
 
 Let `F_R=∏_{B<l≤P^δ, l∤R}(1+3/l)` over primes, F the same product without the exclusion. Then `F≍_{B,δ}L³`, `F_R≍ F` with absolute comparison by `φ(R)/R≥c`. By (9) the mean per label is
 
-    μ_R = (c₀/φ(R)²) F_R (1+O(δ)+o(1)).                              (10)
+    1−15000δ−o(1) ≤ μ_R / ((c₀/φ(R)²) F_R) ≤ 1.                       (10)
 
-Indeed `F_R` is the expected number of preliminary colorings without the caps. Weighting by this number makes activity independent with probabilities `4/(l+3)`, and use has probability `3/(l+3)`. In I the mean activity count is `4w+O(log w)` with variance `O(w)`. The mean use count outside I is `O_{B,δ}(log w)`. The expected log product of those used primes is `≤3δ L+O(1)` by Mertens. Chebyshev and Markov give the two caps with the indicated loss, the constant on δ absolute. Hence, for sufficiently small δ,
+Indeed `F_R` is the expected number of preliminary colorings without the caps. Weighting by this number makes activity independent with probabilities `4/(l+3)`, and use has probability `3/(l+3)`. In I the mean activity count is `4w+O(log w)` with variance `O(w)`. The mean use count outside I is `O_{B,δ}(log w)`. The expected log product of those used primes is `≤3δ L+O(1)` by Mertens. Markov at `.0002 L` costs at most `15000δ+o(1)`; the two count restrictions cost `o(1)` by Chebyshev and Markov. Dropping all caps gives the upper bound. The condition `δ<10^−5` is only a ceiling: we take δ arbitrarily small for the requested miss fraction, then fix it before P grows. Hence, for sufficiently small δ,
 
     μ=𝔼 T_* ≍ J F / Q² ≍_{B,δ} K.                                     (11)
 
