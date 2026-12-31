@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: A p-free doubled-budget word is private on each moving face; a collision **between** X and Y at coprime labels forces an actual Type I payment by Vieta descent. Nevertheless at selected soluble hard primes, `(log p)^{1−o(1)}` negative prime labels can miss on **all three actual faces**, even with a common prime reserve per moving face and almost every pair sharing a unique one-copy repair on X and likewise Y; every repair and reserve prime itself misses even with doubled budgets.
+Result: A p-free doubled-budget word is private on each moving face; a collision **between** X and Y at coprime labels forces an actual Type I payment by Vieta descent. Nevertheless at selected soluble primes in the hard class `p≡1 mod 840`, `(log p)^{1−o(1)}` negative prime labels can miss on **all three actual faces**, even with a common prime reserve per moving face and almost every pair sharing a unique one-copy repair on X and likewise Y; every repair and reserve prime itself misses even with doubled budgets.
 
-Label: PROVED elementary §1 (output as in [z134 VEER](../z134/VEER.md) §6); finite countertest at 649321 CERTIFIED (inline Python, one author's divisor-set check; no independent replay yet); §§2–6 PROVED relative to Dirichlet GRH and the classical GRH prime-count estimate in progressions (verification report as in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed), PNT in fixed progressions, CRT, quadratic reciprocity, the ordinary divisor and totient bounds, cyclicity at primes and elementary finite geometry. No priority claim.
+Label: PROVED elementary §1 (output as in [z134 VEER](../z134/VEER.md) §6); finite countertest at 649321 CERTIFIED (inline Python; independent Opus replay of all six slots using the same engine, not a second implementation, [review §2 item 1](../../data/z135/xreview/REVIEW_BRACE_OPUS.md)); §§2–6 CONDITIONAL on GRH for Dirichlet L-functions (verification report as in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed), using the classical GRH prime-count estimate in progressions, PNT in fixed progressions, CRT, quadratic reciprocity, the ordinary divisor and totient bounds, cyclicity at primes and elementary finite geometry. No priority claim.
 
 Scope: At **one prescribed prime**, §1 constrains what joint failure can look like; no supply. The construction chooses p **last** and rules out an inference from shared actual costs, full generation, near-tight local load and testing the repair labels themselves. Not a whole interval, not a closed graph under arbitrary prime divisors, not a counterexample to ES. The word used for repair may vary at every row.
 
-Review: none.
+Review: Internal hostile cross-lab [Opus 5.5](../../data/z135/xreview/REVIEW_BRACE_OPUS.md) `fda64adb2` on `e8f791111`, ACCEPT-WITH-FIXES. All main deductions §§1–6 by hand (orders of magnitude in §§4–6); replayed 649321 including the common word and separate ★, 291,733 reduced descent words (1,348 coprime cross-pairs), and incidence on PG(2,2) and PG(2,3) with the digit ranges in review §2. No end-to-end array instance, explicit constants, independent VEER (8) or GRH literature audit, review of SS8/ANCHOR comparisons or priority check. These clarifications not separately reviewed.
 
 Triage: METHOD-CX.
 
@@ -21,13 +21,15 @@ STATUS delta: none.
 |F3 composites|Prime p supplies a single letter; no conclusion for 4545.|
 |F4 restricted|No restricted assertion at 409,2521,3361. A separate ★ is planted, not inferred.|
 
+**Notation by section.** X, Y, S name faces throughout, except that S paired with R in §1 is a second label and Y in §6’s size estimates is a real parameter. `B(w)` is always cost. In §1’s descent B is a squarefree part, F the sum of numerator and denominator, D a divisor of N, u the quotient `jt/S`, U the factor j and H the residual numerator `(RS−1)/4`. These letters reset after §1: D is the root budget `Z/M`, B the incidence matrix in §3 and (7), `u_j` private primes, U and H scales in §§4–6, and F the tail `N/P`. Only in ★ notation do u and B denote the two outer parameters.
+
 ## 1. At the prescribed prime: exit, polarity and privacy
 
 Let `p≡1 (8)` be prime. Use `1<R<p` (Y also allows `R≥p`), `R≡3 (4)`, and positive rationals w in lowest terms, of cost `B(a/b)=ab`. The budgets Z are
 
     X: p N, N=(p+R)/4;     Y: N=(pR+1)/4;     S: p(R+1)/4.
 
-**Exit.** One `w≡−1 mod R` with `B(w)|Z` pays, without a credit guard. Indeed `R/Z=4/p−1/x` with `x=N,pN,Z` respectively; the remaining two denominators are `Z(1+w)/R,Z(1+1/w)/R`. Conversely any split of `R/Z` into `1/y+1/z` gives `(Ry−Z)(Rz−Z)=Z²`, both factors positive, so `w=(Ry−Z)/Z` works. Call `w≡−1` with `B(w)|Z²` a doubled word. The missing input is just one such word without excess: we do not even assume that doubled words exist. For a VEER root `r²≡−M`, `B(M)B(r)|Z`, the ratio `r²/M` is a doubled word. Define the **repair set**, with no frequency or ordering restriction, by
+**Exit.** We have `(R,Z)=1` on X and S since `R<p`, and on Y for every allowed R. One `w≡−1 mod R` with `B(w)|Z` pays, without a credit guard. Indeed `R/Z=4/p−1/x` with `x=N,pN,Z` respectively; the remaining two denominators are `Z(1+w)/R,Z(1+1/w)/R`. Conversely any split of `R/Z` into `1/y+1/z` gives `(Ry−Z)(Rz−Z)=Z²`, both factors positive, so `w=(Ry−Z)/Z` works: it is `−1 mod R` and each absolute prime valuation is at most that of Z. Call `w≡−1` with `B(w)|Z²` a doubled word. The missing input is just one such word without excess: we do not even assume that doubled words exist. For a VEER root `r²≡−M`, `B(M)B(r)|Z`, the ratio `r²/M` is a doubled word. Define the **repair set**, with no frequency or ordering restriction, by
 
     E(Z,R) = {q prime dividing Z : some w≡−1 mod R has B(w)|q Z}.
 
@@ -35,7 +37,7 @@ We use this at misses; the extra copy is not part of a payment. For the collisio
 
 **Polarity.** Under failure at p no negative prime q (`(q/p)=−1`) can divide both moving budgets at the same R. Otherwise `q|N_X,N_Y` (p does not divide `N_Y`), so `p²≡1 mod q`. By reciprocity q must be `3 mod 4` and `p≡−1 mod q`, giving payment at S with label `q≤N_X<p`. More generally, if R and q are both negative primes `3 mod 4`, then `q|N_X` or `q|N_Y` at R precludes R in **either** moving budget at q: `(q/R)=(−R/q)=(p/q)=−1` (for Y use the inverse), whereas `(R/q)=+1`. For the reverse claim take `q<p`.
 
-**Theorem (whole word, not just a large factor).** On X or Y separately, the *same* enlarged word cannot occur at two distinct labels. Between X at R and Y at S, if `(R,S)=1`, even one common enlarged word forces an actual payment, **at both those slots in the same triple**. More generally the latter assertion holds if the sum of numerator and denominator is divisible by `RS`, and that version is an equivalence (below). In particular under failure at p each **unenlarged** p-free doubled word occurs at most once in the union of X and Y over prime labels: at the same prime label R the word's negative Jacobi sign requires a common negative prime, excluded by polarity. Indeed `(q/R)=(q/p)` for odd q dividing either N by reciprocity, also for 2 since its occurrence requires `R≡7 mod 8`. This supplements [SS8 Lemma 2.3](../../SYNTHESIS_SPARKS8.md), even for words built entirely of small primes. It does **not** make a repair prime private.
+**Theorem (whole word, not just a large factor).** The two descents are unconditional, allow composite labels and do not assume failure at p. On X or Y separately, the *same* enlarged word cannot occur at two distinct labels. Between X at R and Y at S, if `(R,S)=1`, even one common enlarged word forces an actual payment, **at both those slots in the same triple**. More generally the latter assertion holds if the sum of numerator and denominator is divisible by `RS`, and that version is an equivalence (below). Only the following consequence uses failure, polarity and prime labels: under failure at p each **unenlarged** p-free doubled word occurs at most once in the union of X and Y over prime labels: at the same prime label R the word's negative Jacobi sign requires a common negative prime, excluded by polarity. Indeed `(q/R)=(q/p)` for odd q dividing either N by reciprocity, also for 2 since its occurrence requires `R≡7 mod 8`. This supplements [SS8 Lemma 2.3](../../SYNTHESIS_SPARKS8.md), even for words built entirely of small primes. It does **not** make a repair prime private.
 
 **Proof.** In lowest terms write `w=A P²/(B Q²)`, with A,B squarefree. Put `C=ABPQ`, `F=A P²+B Q²`. Thus `C|2N` at either occurrence, and each label divides F and is coprime to `4C`. Use `D=C/(C,2)` so `D|N`, and `κ=4D/C∈{2,4}`. For the unenlarged test one can instead take `D=C, κ=4` throughout. We use S below as a second label, not a face.
 
@@ -105,7 +107,7 @@ Use the **same M for all** R in `𝓡` on a given face: `M=M_X` on X and `M=M_Y`
 
     ∑_{l|D prime} (𝔼 |v_l(r)|)²/v_l(D)  =  (h²+1)/n  =  1+o(1).      (1)
 
-Thus high overlap between rows need not force a common concentration prime. For example, on X average the displayed uniform laws equally over rows. The probability of each designated q is now `h/(nt)`; the only other primes used are private, one per root. The sum of **squared pooled** probabilities is `h²/(nt)+1/(n|𝓡|)=o(1)`, even though the rowwise threshold is met everywhere. For misses on the tested rows there is no pooled version of VEER (8) with these probabilities and a fixed positive lower bound.
+Thus high overlap between rows need not force a common concentration prime. For example, on X average the displayed uniform laws equally over rows. The probability of each designated q is now `h/(nt)`; the only other primes used are private, one per root. The sum of **squared pooled** probabilities is `h²/(nt)+1/(n|𝓡|)=o(1)`, even though the rowwise threshold is met everywhere. For misses on the tested rows there is no pooled version of VEER (8) with these probabilities, pooled capacities `d_l=1` on the union of the root supports and a fixed positive lower bound.
 
 ## 3. Arithmetic pattern and consequences
 
