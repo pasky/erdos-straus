@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At a prescribed prime, §1 gives paired payments on X and S, and classifies two slots in one triple at the same R; absent the classical `p+1` hit, the shared primes have positive sign, forcing a private negative prime on **each** side of the Y sign test. Even allowing one unrestricted piece and any bounded extra cost, simultaneous misses of the overlap tests at **all** `R<p` occur at soluble hard primes under affine Dickson (§4).
+Result: At a prescribed prime, §1 gives paired payments on X and S, and classifies two slots in one triple at the same R; absent the classical `p+1` hit, the shared primes have positive sign, forcing a private negative prime on **each** side of the Y sign test. Under affine Dickson, for every fixed positive integer H there are arbitrarily large primes `p≡1 (840)` with (★) and least nonresidue `>H` simultaneously missing the overlap tests at **all** `R<p`, even allowing one unrestricted piece and extra cost H (§4).
 
 Result: Unconditionally, except for an explicit classical fold, off `O_ε(P^{1−ε/20})` primes per dyad every payment at every `R<p` using a product `m≥P^ε` of two pieces in §1 needs `m/(m,D)>P^{ε/100}` for that product. Here D is the shared inventory **at that R**, `0<ε≤1/10`. No sign or primality hypothesis on the extra factors.
 
@@ -10,7 +10,7 @@ Label: PROVED elementary (§§1–3, including the exit); CONDITIONAL on qualita
 
 Scope: A necessary cost for reusing actual valuations with at most one unrestricted piece, not an obstruction to two unrestricted pieces, to unrelated labels, or to ES. The exceptional set can contain a prescribed prime. No lower bound for payments at every prime.
 
-Review: none.
+Review: Internal hostile cross-lab [Claude Opus](../../data/z135/xreview/REVIEW_SPLIT_OPUS.md) `5d62f342f`, ACCEPT-WITH-FIXES (exposition) on `f5a0ead89..a4f02f9de`. Hand-checked §§1–3 including exponents, §4 exclusion and construction's local conditions; stripped-system admissibility in outline only, `R≥p` Y extension spot-checked only. Replayed the 76441 and 1009 examples, gcd formula at primes `1 mod 8` below 1200, splitting and signs on 11 primes 17–257, two-slot tests at primes `1 mod 8` below 3000, fold at 17. No numerical §2 asymptotic test, audit of cited notes or priority check. These fixes not separately reviewed.
 
 Triage: BARRIER-SCOPED (same-label sharing).
 
@@ -40,7 +40,7 @@ For the [VEER §6](../z134/VEER.md) faces take the following **positive integer*
 |Y|y|py|`R ∣ a+b`|`(x,y)`|
 |S|s|ps|`R ∣ pa+b`|`(x,s)`|
 
-Indeed the reduced remainders after subtracting the indicated reciprocal are `R/N` with `N=px,y,ps` on X,Y,S respectively. Splitting requires and suffices that `uv|N`, `R|u+v`: reduce the ratio of the two remaining denominators to `u:v`, or use the denominators `(N/v)(u+v)/R,(N/u)(u+v)/R`. On S the p-letter is compulsory (`u+v≤s+1<R` otherwise). These are the classical tests, cf. [PIVOTS §4](../z129/PIVOTS.md), [LAST §1](../z132/LAST.md).
+Indeed the reduced remainders after subtracting the indicated reciprocal are `R/N` with `N=px,y,ps` on X,Y,S respectively. Here `(R,N)=1`: `R<p` is coprime to p, and modulo R we have `4x≡p`, `4y≡4s≡1`. Splitting requires and suffices that `uv|N`, `R|u+v`: for necessity reduce the ratio of the two remaining denominators to `u:v` and use `(R,N)=1`; conversely use the denominators `(N/v)(u+v)/R,(N/u)(u+v)/R`. On S the p-letter is compulsory (`u+v≤s+1<R` otherwise). These are the classical tests, cf. [PIVOTS §4](../z129/PIVOTS.md), [LAST §1](../z132/LAST.md).
 
 For **each** `m∈{ab,ac,bc}` measure
 
@@ -158,7 +158,7 @@ Here `eR=4a²c+1`, `A₁ B C≍P`. First take `M≤P^.9`. Fix a,b and `d|m`, and
 
 Indeed after fixing e the combined modulus for R is `lcm(a²,d)≥a²b/(Q(a,b))`. No primitivity assumption is needed. Each pair fixes c,p. We have `EF≪P A₁/B` and `F≫√(M/Q)`. Summed over a,b, the constant and product terms cost `≲M+P Q²/M`, since `∑_{a≍A₁,b≍B}(a,b)≲A₁ B` by summing common divisors.
 
-For the linear terms, if `A₁<M^{1/4}`, use the second bound: `F≪P/√M`, `A₁ B E/A₁²≪P/F`. Otherwise keep the terms with `FQ(a,b)/(a²b)` and `E/a²` and take the smaller of `EQ/a,FQ/(ab)` on the rest. The sum then costs
+For the linear terms, if `A₁<M^{1/4}`, use the second bound: `F≪EF≪P A₁/B≍P A₁²/M≤P/√M` since `ab=m` and `E≥1`, and `A₁ B E/A₁²≪P/F`. Otherwise keep the terms with `FQ(a,b)/(a²b)` and `E/a²` and take the smaller of `EQ/a,FQ/(ab)` on the rest. The sum then costs
 
     ≲ P Q/A₁ + P√(Q/M) + Q√(P A₁),
 
@@ -174,8 +174,8 @@ Choose `c≪P^.1`, `g≤Q`, `|j|≪P^.6 Q^{3/2}` and apply the spacing rule at `
 
 Here `D=(A,s)`; in particular `p≡1 mod 4d`. Write `Rt=pa+b`. The following counts are independent of §2 except for its conventions.
 
-* `m=ac`: `pa=4mbt−t−b`. Set `u=min(b,t)`, `v=max(b,t)`. Then `uv≪P/c` and `u+v+a=4d j` with j positive. In particular `a | q u v−j`, so `a | q u²+j` since `q d=m`. To bound j when `a` dominates, note that `q=ac/d`: if `a>2v`, then `a<4dj<2a` implies `4cj−q` is a positive integer and `u+v=(d/c)(4cj−q)≥d/c`, with `c≤q` since `4dj<2a` forces `a>2d`. Thus always `j≪Q²v/d`. For fixed c,u,q, `j≪Q³P/(M c u)` and then a has only divisor choices; v,p follow up to order. The total is `≲Q⁴P/M`.
-* `m=ab`: `pa=4mct−t−b`. Again `a+b+t=4dj` with `a|qct−j`, hence `a|qcb+j`. Here `t≪P/(bc)` and `t≫d/Q`: if both a,b exceed q then `a+b≤2d`; otherwise for the smaller `w≤q` we have `t=(4wj−q)d/w−w≥d/q−q`, since the integer coefficient is positive and `d≫P^ε/Q`. Hence `j≪Q²t/d` by `a+b≤m+1`. Fix b,c,q and `j≪Q³P/(M b c)` and then a by divisors, again costing `≲Q⁴P/M`.
+* `m=ac`: `pa=4mbt−t−b`. Set `u=min(b,t)`, `v=max(b,t)`. Then `uv≪P/c` and `u+v+a=4d j` with j positive. Indeed `4mbt−(p−1)a=4dj`, so `j=qbt−a(p−1)/(4d)` and `a | q u v−j`. Also `a|t+b` from `pa=4mbt−t−b` and `a|m`, so `v≡−u mod a` gives `a | q u²+j`. To bound j when `a` dominates, note that `q=ac/d`: if `a>2v`, then `a<4dj<2a` implies `4cj−q` is a positive integer and `u+v=(d/c)(4cj−q)≥d/c`, with `c≤q` since `4dj<2a` forces `a>2d`. Thus always `j≪Q²v/d`. For fixed c,u,q, `j≪Q³P/(M c u)` and then a has only divisor choices; v,p follow up to order. The total is `≲Q⁴P/M`.
+* `m=ab`: `pa=4mct−t−b`. Again `a+b+t=4dj` with `4mct−(p−1)a=4dj`, so `j=qct−a(p−1)/(4d)` and `a|qct−j`. As `a|m`, the equation for pa gives `a|t+b`, hence `a|qcb+j`. Here `t≪P/(bc)` and `t≫d/Q`: if both a,b exceed q then `a+b≤2d`; otherwise for the smaller `w≤q` we have `t=(4wj−q)d/w−w≥d/q−q`, since the integer coefficient is positive and `d≫P^ε/Q`. Hence `j≪Q²t/d` by `a+b≤m+1`. Fix b,c,q and `j≪Q³P/(M b c)` and then a by divisors, again costing `≲Q⁴P/M`.
 * `m=bc`: `R=4ma−1`, `Rk=p+4mb`, `k≡−1 mod 4d`. For `M≤P^.9` fix m, `b|m`, `d|m`. From `k≥3d`, `a≪P/(md)+b/d`. Each a costs at most `O(1+P/(mad))` choices of k and p follows. This costs `≲Q(P/M+M)`. For `M>P^.9` we have `a≪Q`, `k=4dj−1`, `j≪Q`. Then
 
       0 < 4daj−b = a+(p+4dj−1)/(4m) ≪ Q+P^.1.
@@ -218,6 +218,6 @@ If `q≤H`, every prime of m has positive χ and `m≤J`. The sign conclusions o
 |S, `m=ac`|`4map+1`|
 |S, `m=bc`|`p+4mb`|
 
-These follow by multiplying the row test by `4m` where needed. This contradiction proves (5).
+These follow by multiplying the row test by `4m` where needed. This contradiction proves (5). In particular the planted (★) triple `TVC, pVC, pTC` pays X-II at `R=T+V<p` with `(a,b,c)=(T,V,C)`. For sufficiently large p every pair product is at least `T>B>420H`, consistent with (5).
 
 **Remaining question (Assessment).** The forced negative prime in §1 on Y is private on that label even if there are many roots of the chosen square congruence. A positive argument needs a residue match involving genuinely separate pieces on examples like (5), not merely enrichment of the shared valuations. None of the counts over p implies a miss or a hit at a specified prime. In particular neither the classical fold nor the exchanged pair (3) establishes supply at primes surviving their hypotheses.
