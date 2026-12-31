@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: Conditional on fixed-list Hardy–Littlewood for affine prime tuples, even at first active price **five**, no fixed bound on negative continued-fraction length suffices in the search of §1. One may start at **every** shift through an arbitrary fixed price, pool the prime factors of all learned labels and their proper prefix continuants with arbitrary reuse, and try all three full denominator tests even at fixed rational rescalings of the labels, **feeding all their prime factors back into the pool**. The examples have ★ elsewhere.
+Result: Conditional on fixed-list Hardy–Littlewood for affine prime tuples, even at first active price **five**, no fixed bound on negative continued-fraction length suffices in the search of §1. One may start at **every** shift through an arbitrary fixed price, pool the prime factors of all learned labels and their proper prefix continuants with arbitrary reuse, and try all three full denominator tests even at fixed rational rescalings of the labels, **feeding all their prime factors back into the pool**. The constructed primes are ES-soluble through a planted ★ at the shift `p+u₀` of price `u₀>T`. This is a method barrier, not evidence against ES.
 
-Label: CONDITIONAL on (HL) in §1, relative also to the classical upper-bound sieve in fixed dimension, quadratic reciprocity, the divisor bound, quadratic ideal factorization and unit theorem, Dirichlet, and the elementary continued-fraction results of [OPEN](../z132/OPEN.md) §§1–3, [Z68_SIGN](../../Z68_SIGN.md) §2 and [DEDEKIND_ES](../../DEDEKIND_ES.md) §4. The finiteness argument in §2 is unconditional. The corollary after §7 uses only qualitative Dickson in place of (HL), for arbitrary fixed length with bounded exponents and without Y.
+Label: CONDITIONAL on (HL) in §1, relative also to the classical upper-bound sieve in fixed dimension, quadratic reciprocity, the divisor bound, quadratic ideal factorization and unit theorem, Dirichlet, and the elementary continued-fraction results of [OPEN](../z132/OPEN.md) §§1–3, [Z68_SIGN](../../Z68_SIGN.md) §2 and [DEDEKIND_ES](../../DEDEKIND_ES.md) §4. The finiteness argument in §2 is unconditional. The Corollary in §7 uses only qualitative Dickson in place of (HL), for arbitrary fixed length with bounded exponents and without Y.
 
 Result (§8, **different primes**): For any fixed finite polynomial menu without a negative rational root, the initial factor pool can miss **every** bounded-length negative label, even adjoining arbitrarily many preselected shifts `p−Q` with distinct large negative prime divisors. For affine menus even one such large prime in the level blocks both X and S with every other factor free. No Y exclusion there.
 
@@ -12,7 +12,7 @@ Label: PROVED §8, relative to Bombieri–Vinogradov, PNT in fixed progressions,
 
 Scope: Soluble primes chosen **after** the fixed bounds. Only labels of bounded length are admitted to trigger new factorizations; their rescalings need not meet that bound. The finiteness in §2 and the quadratic-divisor estimate in §7 are independent of (HL). No uniformity in the bounds, no obstruction to all inductions, and no proof or disproof of ordinary ES. Internal comparison only, no priority claim.
 
-Review: none.
+Review: One independent hostile cross-lab [Opus review](../../data/z135/xreview/REVIEW_LOGJAM_OPUS.md), `780e8bea8` on `74588319a`, **ACCEPT-WITH-FIXES**. Hand checks of §§1–8 including the Dickson corollary, feedback and sieve exponents; OPEN §§1–3 read. Independent replay of 3,198 pure words, initial lengths, 20,000 digit monotonicity checks and pure-level X/S tests (204 large-W tests with no hits; two small-W hits outside the threshold argument). The reviewer only spot-checked §5 item 2's gcd bounds and did not verify the exact `E_L`, the external payment and continuant inputs listed in the review, or (HL) frequencies; mixed levels and split S checked by hand only. Presentation fixes below not re-audited. §8 remains internal; a second review is owed before any upgrade beyond that.
 
 Triage: BARRIER-SCOPED (merge the conditional result with z132 OPEN; §8 is a separate initial-pool test).
 
@@ -104,7 +104,7 @@ Apply the finite union bound first, then let its cutoff tend to infinity. Thus w
 
 ## 4. The primes and the alphabet
 
-Here and in §§5–6 we use the elementary polynomial shapes in OPEN §3, which require no length cutoff in their derivation. For each dictionary word its label Q has shape
+Throughout §§4–6 take `W≥W₀` and `Z≥Z₀(W)`, with W₀ depending on the dictionary, its rescalings, the fixed contents and all earlier fixed choices through N; in particular both primes must exceed the numerator and denominator bounds for the finitely many nonzero fixed rational comparisons in §6. We use the elementary polynomial shapes in OPEN §3, which require no length cutoff in their derivation. For each dictionary word its label Q has shape
 
     Q = α p + β W   or   α p + β Z,        α≥0, β>0,
 
@@ -136,7 +136,7 @@ For this purpose all the Z-step estimates on **relative losses** in §5 also all
 
 For now omit the quadratic list. We may ignore p itself, and the large residual primes of `pk+1` for `k=tW` since each exceeds p for large W. Other nonconstant primes have sizes comparable to W, Z or `WZ`, with fixed comparison constants. The W-size ones are W and values `λW+c, c>0`, up to the fixed normalization already absorbed into the coefficients. Likewise for Z. The last kind, apart from the residual primes of the initial shifts, has shape `αp+βR+c`, `R=W,Z`, `α,β>0, c≥0`: the positive c case comes from a nonsplit `k+1`. All products below are multiplied by an arbitrary S-supported positive integer s. We take W large and Z sufficiently large after W; S-supported integers alone have positive sign. A residual prime of an initial shift `ap+b` with `b≠5a` has positive sign too and size comparable to p, so cannot form part of a negative label in this alphabet.
 
-**A single pure factor, `sZ` or `sW`.** These are the delicate cases: simply deleting residues uniformly modulo s after matching a long initial segment of the profile would be wrong. For `s≤s₀` use §2. For `s>s₀` put `g,C,f,n` as in (4). There is a fixed `η>0` depending only on L, for example `1/(2E_L)`, such that only `n≥s^η` need be considered, for large enough `s₀`. For `sZ`, use (4) in the interchanged order, since `s<6W` and Z can be arbitrarily large after W. For `sW`, if `n<s^η` then `s≤6N n` bounds s in terms of N alone; choose W large enough for (4) to apply also here. The primes relevant to `C₀` in that argument belong to S.
+**A single pure factor, `sZ` or `sW`.** These are the delicate cases: simply deleting residues uniformly modulo s after matching a long initial segment of the profile would be wrong. For `s≤s₀` use §2. For `s>s₀` put `g,C,f,n` as in (4). There is a fixed `η>0` depending only on L, for example `1/(2E_L)`, such that only `n≥s^η` need be considered, for large enough `s₀`. For `sZ`, use (4) in the interchanged order, since `s<6W` and Z can be arbitrarily large after W. For `sW`, if `n<s^η` then `s≤6N n` gives `s≤(6N)^{1/(1−η)}`. Taking W sufficiently large in terms of N gives `W>5C` throughout this range, so (4) applies and yields `s≤c_L n^{E_L}≤c_L√s` with `c_L` independent of N. Thus `s≤c_L²≤s₀`, a contradiction. The primes relevant to `C₀` in that argument belong to S.
 
 * For `sZ`, in the **W choice**, the fraction `t/C`, `t=[−f W]_C` (zero allowed), must be in F by §2. In the progression parameter it runs through a grid of size `C/(C,f N)=n/(n,f)≥n/6`.
 * For `sW`, in the **Z choice**, the first remainder `r=[−p]_{sW}` must have `r/(sW)∈F`, by deleting the first HJ digit. The grid has size `s/(s,6N)=n`, whether or not `W>5C`.
@@ -171,7 +171,7 @@ If one variable takes the large factor, let λ be its fixed positive rational co
 Modulo k the variable R is free and `p=−βR/α`. For X the dividend reduces to p. Thus `x+y` is a nonzero polynomial in p with positive coefficients, and likewise `px+y`. For S with nonsplit `k+1`, `px+y` is again nonzero. For the only split S case write `k=(p+jR)/5`, `j=5β`, necessarily integral j since `5k−p=jR` and R is prime. Put `F=6R′+j`, so `k+1=RF/5` and `F=5/R` modulo k. The condition `y=jRx` in this quotient forces the exponents of R in the two monomials to differ by one. With at most one copy each of R and F across both sides, the only options are:
 
 * x is constant, `y=jRx`. Then `20j x²|6R′+j`, so `j|6` and `5|6R′+j`. But `R′≡1 mod 5` and no divisor of 6 is 4 modulo 5.
-* y is constant, `x=yF/(5j)`. Then `4y²|jR` by the budget, while `j|6y` by integrality of x and primality of the large R′. The first requires `ν₂(j)≥2+2ν₂(y)`, the second `ν₂(j)≤1+ν₂(y)`.
+* y is constant, `x=yF/(5j)`. Then `4y²|jR` by the budget, while `j|6y` since `5j|yF` and `gcd(j,F)=gcd(j,6R′)|6` for the large prime R′. The first requires `ν₂(j)≥2+2ν₂(y)`, the second `ν₂(j)≤1+ν₂(y)`.
 
 **Remaining Y.** For fixed W all remaining levels (including `tZ`) have
 
@@ -233,7 +233,7 @@ Indeed delete all `pk+1` requirements. In §5 take `s₀` beyond every S-support
 
 One way to break the premise of §1 is to feed in factors of `ap−b` instead. For example `χ(p−Q)=−1` at a negative prime Q, so a negative prime divisor is **guaranteed** and may be much larger than Q. There is a reason for the sign of the intercept in the original problem: for the other sign, or even a fairly general fixed menu, the short-ratio obstruction needs **no** prime-tuples conjecture. This section does not require the prime-factor model of §§2–6.
 
-**Theorem.** Fix a finite list of nonzero integer polynomials without negative rational roots, and fixed positive integers B,L,J. For any J distinct sufficiently large primes `Q_j` add all `X−Q_j` to the list. Write `F` for the resulting product. There are constants `δ>0, C>0` and `≫ P/(log P)^C` primes `P<p≤2P` for all large P, `p≡1 mod 840`, with ★, satisfying all of the following.
+**Theorem.** Fix a finite list of nonzero integer polynomials without negative rational roots, and fixed positive integers B,L,J. For any J distinct sufficiently large primes `Q_j` add all `X−Q_j` to the list. Write `F` for the resulting product, `D=deg F`. The threshold for the `Q_j` may depend on the original menu and B,L,J. There are constants `δ>0, C=D+1` depending only on D and `≫ P/(log P)^C` primes `P<p≤2P` for all large P, `p≡1 mod 840`, with ★, satisfying all of the following. The implied constant and threshold for P may depend on the original menu, B,L,J, the chosen `Q_j` and the auxiliary ★ prime f below.
 
 * Every `Q_j` is negative. All primes ≤B are positive in χ, and every negative prime divisor of `F(p)` exceeds `P^δ`. In particular each `p−Q_j` has such a divisor and these are different between shifts.
 * No negative `1<d<p` supported on the primes ≤B and the prime factors of `F(p)` has `HJ(p/d)` of length ≤L. Arbitrary powers and arbitrary mixing are allowed.
