@@ -2,21 +2,15 @@
 
 ## §0
 
-Result: Retaining a large complementary divisor in **any** in-range p-free slot forces the explicit Type II family (2) except on (1); at static payments the entire polylog-smooth divisor alphabet of the first shift has at most (7) choices, and even with no planted alphabet RECUR's three-prime template fails on most inputs.
+Result: (a) §§1–4: retaining a large complementary divisor in an in-range p-free slot forces (2) except on (1), the first shift at static payments obeys (7) off a sparse set of primes, and even without a planted alphabet RECUR's three-prime template fails on most inputs; (b) §§5–6: an alphabet smaller than RECUR §§1,4's (`τ(P)=2^J=L^o(1)`, just below the almost-all bound (7)) covers all odd moduli through Y even after any `≤c_ε J` deletions, and any prescribed `h≤T^γ` coprime to `P Q U₀` can be imposed as `h²∥E`, `h∥C` on `≥T^(1−2α)` fresh rows.
 
-Label: PROVED §1 relative only to the elementary divisor bound (the finite guard is elementary); §§2–4 additionally relative to PNT in fixed progressions, Mertens, Brun–Titchmarsh (BT) and Shiu's theorem on nonnegative multiplicative functions in progressions (only `τ(n²)` on a full dyad, modulus at most its length to exponent .02).
+Label: PROVED §1 relative only to the elementary divisor bound (the finite guard is elementary); §§2–4 additionally relative to PNT in fixed progressions, Mertens, Brun–Titchmarsh (BT) and Shiu's theorem on nonnegative multiplicative functions in progressions (`τ(n²)` on a full dyad, modulus at most its length to exponent .02). **Only §1.1**, improving (1) to `TW X^o(1)`, is CONDITIONAL on [HU](../z108/HU.md) §4 Extension S for k=3,6 (there conditional on Hu Thm 2.1, rational-point truncated Vojta, and Hu's unrefereed deduction of Thm 2.2; no reliance on a formalization match). §5 combinatorics PROVED elementary; prime implementation and §6 PROVED relative to Lean-checked Dirichlet GRH and its classical character prime estimate (external checks reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deduction not formalized), also §6 relative to Mertens, reciprocity, the elementary divisor bound, van der Corput differencing, the second derivative test and Erdős–Turán. The repeated-root convention is from [ALLOY](../z135/ALLOY.md) §1; §6 proves its supply independently of [RECUR](../z135/RECUR.md) §2, whose review was still owed at the cited z135 version.
 
-Extension: In §1.1 the exception bound improves to `TW X^o(1)` **CONDITIONAL** on [HU](../z108/HU.md) §4 Extension S for k=3,6 (signed all-numerators count; there conditional on Hu Thm 2.1, rational-point truncated Vojta, and Hu's unrefereed deduction of Thm 2.2). No reliance on a formalization match. No other claim uses this input.
+Scope: §§1–4: a pointwise finite test and exceptional-set upper bounds on a method. §§5–6: rows (14)–(15) only at each sufficiently large prescribed prime `p≡1 (8)`, asymptotic in `log log p`, relative to the stated GRH input. One may re-prescribe an eligible divisor of an observed D, but no state carries over and the remaining large-prime part of E and new D are uncontrolled. No iteration, ES supply or priority claim.
 
-Scope: At prescribed primes for the finite test; the exceptional-set upper bound tests a method, **not** a prescribed-prime ES supply. No priority claim.
+Review: Cross-lab Opus, all ACCEPT-WITH-FIXES. [A](../../data/z136/xreview/REVIEW_SQUARE_OPUS.md) `29a38324c` on `8d0be388c`: older §§0–4 by hand, bounded replays including 280,175 slot tests. [B](../../data/z136/xreview/REVIEW_SQUARE_OPUSB.md) `2746217f7` on `7a1dec541`: A-fix ledger, §0 changes, strengthened §1 and §1.1 relative to Extension S as stated, §6 exit algebra by hand; §5 and §6 supply at sketch level, 225,563 slot tests and 1,994 §6 rows. [C](../../data/z136/xreview/REVIEW_SQUARE_OPUSC.md) `8345e8058` on `7a1dec541`: §§5–6 and corresponding §0 lines by hand, §1 identities through (5) with bound; 308 toy rows without the short window, 600 valuation lifts and a small-J sanity check. Not independent proofs of imported results, the repeated-root semantics or numerical tests of asymptotic supply. Subsequent fixes not separately audited.
 
-Result: §§5–6 at a prescribed prime give a smaller alphabet covering **all odd** moduli up to nearly its divisor count simultaneously, even after losing a small fixed fraction of letters. On less restricted projections a divisor h of the old residual denominator can be transferred at full valuations to both new integral slots, absorbing `h²` with just h in C. The new denominator need not decrease.
-
-Label: §5 combinatorics PROVED elementary; prime implementation and §6 PROVED relative to Dirichlet GRH and its classical character prime estimate (external Lean checks reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; transfer not formalized), also §6 relative to Mertens, reciprocity, the elementary divisor bound, van der Corput differencing, the second derivative test and Erdős–Turán.
-
-Review: Cross-lab [Opus A](../../data/z136/xreview/REVIEW_SQUARE_OPUS.md) `29a38324c`, ACCEPT-WITH-FIXES on the **older §§0–4** at `8d0be388c`. Hand audit and bounded replays (including 280,175 slot tests); not the repeated-q semantics or analytic input proofs. Wording fixes, strengthened §1 (identity (5), (1)), §1.1 and §§5–6 not covered.
-
-Triage: BARRIER-SCOPED.
+Triage: BARRIER-SCOPED §§1–4; NULL §§5–6.
 
 STATUS delta: none.
 
@@ -83,7 +77,7 @@ For [RECUR](../z135/RECUR.md) (2)–(3) take `V=4q²E`, `S=s`, `H=(s+E)/4`. Here
 
 ### 1.1. Conditional full product range
 
-Under Extension S in §0 replace (1) by `≪_K TW X^o(1)`. Thus **every** fixed power margin `TW≤X^(1−ε)` suffices for a power saving, including `T=W=X^(1/2−ε)`. As in [PRUNE](../z135/PRUNE.md) §2, S counts, at fixed denominator N (not necessarily reduced), signed unit-fraction tuples summing to **any** nonzero integer numerator over N, with no vanishing nonempty subsum: `≪_{k,η}N^η` tuples for each fixed η>0. Fix the normalized H,V in the preceding proof.
+Under Extension S in §0 replace (1) by `≪_K TW X^o(1)`. Thus **every** fixed power margin `TW≤X^(1−ε)` suffices for a power saving, including `T=W=X^(1/2−ε)`. As in [PRUNE](../z135/PRUNE.md) §2, S counts, at fixed denominator N (not necessarily reduced), **ordered** signed unit-fraction tuples, **repeated entries allowed**, summing to any nonzero integer numerator over N, with no vanishing nonempty subsum: `≪_{k,η}N^η` tuples for each fixed η>0. Fix the normalized H,V in the preceding proof.
 
 In II,
 
@@ -95,7 +89,7 @@ In I put `u=n v`. Equation (4) and `x=mH=G d v` give
 
     G/(V H²) = 4/(u j) − 1/(V H d j) − 1/(H d u).
 
-Count the 4 as **four identical terms**. Again the pair products recover u,j,d including the sign of j, and factoring u gives n,v; G is the numerator. Any cancellation needs one or both of `u,Vj` to sum to `l V H d`, `1≤l≤3`. In the first singleton case `j(lG d²+1)=(4−l)H d`, in the second `u(lG d²+1)=(4−l)V H d`. Thus `lG d²+1` divides `(4−l)V H` in either case by coprimality with d, giving divisor-many choices for G,d and then both u,j. In the combined case `G u j=(4−l)V H²`, again divisor-many possibilities, d fixed by the sum. All nondegenerate cases are counted by S at `N=V H²`. Hence `X^o(1)` exceptional inputs per H,V, as claimed. ∎
+Count the 4 as **four identical terms**. The pair products recover the positive integers u,j,d, and factoring u gives n,v; G is the numerator. Any cancellation needs one or both of `u,Vj` to sum to `l V H d`, `1≤l≤3`. In the first singleton case `j(lG d²+1)=(4−l)H d`, in the second `u(lG d²+1)=(4−l)V H d`. Thus `lG d²+1` divides `(4−l)V H` in either case by coprimality with d, giving divisor-many choices for G,d and then both u,j. In the combined case `G u j=(4−l)V H²`, again divisor-many possibilities, d fixed by the sum. All nondegenerate cases are counted by S at `N=V H²`. Hence `X^o(1)` exceptional inputs per H,V, as claimed. ∎
 
 ## 2. A static sparsity bound including every wrap
 
@@ -167,18 +161,18 @@ Here p is prescribed. Use `L=log p`, `w=log L`, `0<ε<1/4` fixed, and set
 
     J=⌊(3−ε) w/log w⌋,         Y=2^((1−ε)J).
 
-We take the repeated root `q=2`, `W=64`, `U=16W`. At every sufficiently large prime `p≡1 (8)` there are J distinct primes in `[L^12,L^24]`, all `1 mod U` and positive in quadratic character at p, with product P such that
+We take the repeated root `q=2`, `W₀=64`, `U₀=16W₀`. At every sufficiently large prime `p≡1 (8)` there are J distinct primes in `[L^12,L^24]`, all `1 mod U₀` and positive in quadratic character at p, with product P such that
 
     {d mod b : d|P} = (ℤ/b)^×           for every odd b≤Y.           (13)
 
-Thus `2^J` actual divisors cover all units up to `2^((1−ε)J)` with the **same** alphabet. Even after deleting **any** `≤c_ε J` primes from the divisor choices, for a sufficiently small fixed `c_ε>0`, (13) still holds. The choices apply after seeing the residual b, not one d for all b. This is close on the logarithmic scale to the *necessary upper cutoff* (7); it does not assert attainability of that cutoff **at a paid label**. The combinatorics works for any `J→∞` with `2^J=L^o(1)` here.
+Thus `2^J` actual divisors cover all units up to `2^((1−ε)J)` with the **same** alphabet. Even after deleting **any** `≤c_ε J` primes from the divisor choices, for a sufficiently small fixed `c_ε>0`, (13) still holds. The choices apply after seeing the residual b, not one d for all b. For this J, `P=exp(O(w²/log w))=T^o(1)` on the scales of §6, **not** `L^o(1)`; `τ(P)=2^J=L^o(1)`. Compare the **almost-all** upper cutoff (7) for sufficiently large `K₀`: the logarithms of the divisor counts are close, but this does not assert attainability **at a paid label** or give an upper cutoff at any prescribed p. The combinatorics works for any `J→∞` with `2^J=L^o(1)` here. The single-group prototype is Erdős–Rényi (1965), *Probabilistic methods in group theory*. The point here is uniformity across moduli and deletions, with no priority claim.
 
-**Proof.** Sample the primes independently from the allowed set, with probabilities proportional to their reciprocals. For fixed odd b≤Y the probability of any unit class modulo b is `(1+o(1))/φ(b)` uniformly. Indeed the count up to R in this interval in the CRT class modulo `bU` with prescribed sign has main term `Li(R)/(2φ(bU))` and error `O(√R log²(p bU R))` by Dirichlet GRH, twisting by a nonprincipal character at p. Partial summation gives harmonic mass `(log 2)/(2φ(bU))+O(L^(−4))` for that class. Repetition has probability `O(J²/L^12)`. We prove that the probability of any failure in (13) is `o(1)`. Orders of all groups below are at most Y. No independence across b is assumed.
+**Proof.** Sample the primes independently from the allowed set, with probabilities proportional to their reciprocals. For fixed odd b≤Y the probability of any unit class modulo b is `(1+o(1))/φ(b)` uniformly. Indeed the count up to R in this interval in the CRT class modulo `bU₀` with prescribed sign has main term `Li(R)/(2φ(bU₀))` and error `O(√R log²(p bU₀ R))` by Dirichlet GRH, twisting by a nonprincipal character at p. Partial summation gives harmonic mass `(log 2)/(2φ(bU₀))+O(L^(−4))` for that class. Repetition has probability `O(J²/L^12)`. We prove that the probability of any failure in (13) is `o(1)`. Orders of all groups below are at most Y. No independence across b is assumed.
 
 For `G=(ℤ/b)^×`, `g=|G|`, expose generators successively; the set A of subset products grows by `A←A∪A x` at generator x, starting at `{1}`. Write `n=⌊(1−ε/2)J⌋`; take a sufficiently small constant `c=c(ε)>0` and `D=⌈1/c⌉`. With probability `1−o(1)`, simultaneously for every b, the first n generators satisfy both:
 
 1. Even after deleting any `≤D` positions, their subset products have size `≥c g`.
-2. For every subgroup H of index `≤D`, a sublist of `≤D` positions already has subset products covering `G/H`.
+2. For every subgroup H₀ of index `≤D`, a sublist of `≤D` positions already has subset products covering `G/H₀`.
 
 For 1, while `|A|<c g` the probability that `|A∩Ax|>η|A|` is `≤2c/η` by averaging, for a small fixed `η=η(ε)>0`. Choose η with `(1−5ε/8) log₂(2−η)>1−ε`. Unless at least `ε J/8` of the retained steps have such large intersection, the growth before reaching density c would exceed g (for large J). For each deletion and b the failure probability is at most `2^J (2c/η)^(ε J/8)` by successive conditioning. This beats `Y J^D` by choosing c small enough **before** sending J to infinity.
 
@@ -186,11 +180,11 @@ For 2 it suffices that every proper subgroup of index `≤D` misses more than D 
 
 Now condition on the good first n. For any subsequent A of density between c and `1−c`, the set
 
-    E={x∈G : |Ax∖A|≤γ g},           γ=c³/8,
+    E₀={x∈G : |Ax∖A|≤γ₀ g},           γ₀=c³/8,
 
-has size `<c g`. Otherwise let H be generated by E, of index `≤D`. Every element of H is a product of at most `3/c` elements of E: E is symmetric, contains the identity, and translates of E at every third vertex of a shortest word path are disjoint. Thus `|Ah∖A|≤3γ g/c` for every `h∈H`. However reserve the positions of 2 for H, and apply 1 to the remaining early positions. Some H-coset has density at least c in their product set. Translating by the reserved products shows that **every** H-coset has density at least c in A. The average of `|Ah∖A|` on H is therefore at least `c|G∖A|≥c² g`, by counting separately in each coset, a contradiction.
+has size `<c g`. Otherwise let H₀ be generated by E₀, of index `≤D`. Every element of H₀ is a product of at most `3/c` elements of E₀: E₀ is symmetric, contains the identity, and translates of E₀ at every third vertex of a shortest word path are disjoint. Thus `|Ah∖A|≤3γ₀ g/c` for every `h∈H₀`. However reserve the positions of 2 for H₀, and apply 1 to the remaining early positions. Some H₀-coset has density at least c in their product set. Translating by the reserved products shows that **every** H₀-coset has density at least c in A. The average of `|Ah∖A|` on H₀ is therefore at least `c|G∖A|≥c² g`, by counting separately in each coset, a contradiction.
 
-Hence in the next `m=⌊ε J/4⌋` steps the chance of not reaching density `>1−c` is at most `2^m (2c)^(m−⌈1/γ⌉)` per b: all but boundedly many steps must be small. After reaching that density, the expected missing size contracts by a factor at most `2c` per step, by averaging the intersection of the old complement with a random translate. In the last at least m steps the probability of any missing element is at most `Y(2c)^m` per b. Choose c small enough also for both estimates summed over b. In fact the coverage failure probability before the distinctness check is `≤exp(−c′_ε J)` for some `c′_ε>0`. To include arbitrary deletions, apply this result with `ε/2` on each sublist of size `J−⌊c_ε J⌋`, so its cutoff is at least Y. Their number is `≤exp(O(c_ε log(1/c_ε))J)`, covered by the exponential saving for small enough `c_ε`. Finally insist on distinct primes. ∎
+Hence in the next `m₀=⌊ε J/4⌋` steps the chance of not reaching density `>1−c` is at most `2^m₀ (2c)^(m₀−⌈1/γ₀⌉)` per b: all but boundedly many steps must be small. After reaching that density, the expected missing size contracts by a factor at most `2c` per step, by averaging the intersection of the old complement with a random translate. In the last at least m₀ steps the probability of any missing element is at most `Y(2c)^m₀` per b. Choose c small enough also for both estimates summed over b. In fact the coverage failure probability before the distinctness check is `≤exp(−c′_ε J)` for some `c′_ε>0`. To include arbitrary deletions, apply this result with `ε/2` on each sublist of size `J−⌊c_ε J⌋`, so its cutoff is at least Y. Their number is `≤exp(O(c_ε log(1/c_ε))J)`, covered by the exponential saving for small enough `c_ε`. Finally insist on distinct primes. ∎
 
 ## 6. Projection with a square charged only once
 
@@ -200,13 +194,13 @@ Fix `0<δ₁<δ₂<1/4`. There are `α>0`, `γ=α/100` depending only on these e
 
 The cofactor letters outside P need not be primes. Use positive integers `t,M,E` with
 
-    T<t≤4T,     P|t,     t≡−1 mod U,       (t/p)=−1,
-    p+16 E=t M,     0<M−p/t≤T^(−α),      E≡1 mod W.               (14)
+    T<t≤4T,     P|t,     t≡−1 mod U₀,       (t/p)=−1,
+    p+16 E=t M,     0<M−p/t≤T^(−α),      E≡1 mod W₀.              (14)
 
 For **every** `t₀ mod Q` a unit and `e₀ mod Q` arbitrary, there are `≥T^(1−2α)` distinct t in (14) with `t≡t₀, E≡e₀ mod Q`. The following three uses of this supply keep different quantifiers:
 
 * For **any** (14), **after** seeing E, every `b|B(E)`, `b≤Y`, can separately be paid for by a divisor `d|P`: choose `d≡−t mod b` by (13), since `(t,E)=1` (and E is odd). Then `s=t/d`, `C=(s+1)/4` satisfy `b|C`. In particular `B(E)≤Y` gives **payment**, with `a=4E` the first representative. The same applies if `B(E)` itself is large but the product modulo it happens to hit.
-* For any **one** `d|P`, even one selected from the digits `t₀,e₀`, and coprime positive `h,j` with `h j≤T^γ`, `(h j,P Q U)=1`, one may impose in addition to those digits
+* For any **one** `d|P`, even one selected from the digits `t₀,e₀`, and coprime positive `h,j` with `h j≤T^γ`, `(h j,P Q U₀)=1`, one may impose in addition to those digits
 
       h∥(t+d),    h²∥E,        (j,t+d)=1,    j∥E.                  (15)
 
@@ -216,17 +210,19 @@ For **every** `t₀ mod Q` a unit and `e₀ mod Q` arbitrary, there are `≥T^(1
       4/p = 1/(pC) + 1/x₀ + a/(p C x₀),
       den(p C x₀/a) = D = E/gcd(E,C²)  |  E/(b²h²).
 
-  Indeed `(m,E)=1`, `4|C`, and `C x₀=m C²−a C`; the reciprocal identity uses `4C−s=1`. Thus **either** this pays **or** every prime dividing D is `>Y` and
+  Indeed `4C−s=1` gives `x₀=mC−a` and hence `s x₀−pC=a`; the denominator formula uses `(m,E)=(p,E)=1`, `4|C` and `C x₀=m C²−a C`. Thus **either** this pays **or** every prime dividing D is `>Y` and
 
       1<D≤T^(1−α)/(4 h² Y^(2−2ε)).                               (16)
 
   Moreover `h∥C`, `h∥x₀`, `(h,D)=1`, whereas `(j,C x₀)=1` and `j∥D`, by (15) and `x₀=m C−a`.
 
-**Actual transfer at this p.** Given any row as in the example with `D>1`, take *any* `h′|D` with `h′≤T^γ`. Then `(h′,P Q U)=1` since `D|E`, `(E,t)=1` and (16) holds with no small primes. There are `≥T^(1−2α)` receiving rows, even keeping `T,P,b,t₀,d`, with `h′` in (15) instead of h, `j′=1`, and new `e₀=b²(h′)² mod Q`. The new slots `pC′,x₀′` contain **exactly** the requested valuations at every prime of `h′`, and `D′` is coprime to `h′`. Thus unless already paid or faced with a prime `>T^(γ/2)` in D, one can transfer the entire D if `D≤T^γ`, otherwise a divisor in `[T^(γ/2),T^γ]` (multiply prime occurrences up to the first crossing). This moves the prime factors of the **reduced** denominator, not merely the designated atoms of the initial congruences. It does **not** keep the numerical old slots, and (16) with `h′` in place of h does not always make `D′<D`.
+**Re-prescription of an observed residual divisor.** For a row as in the example with `D>1`, any `h′|D` with `h′≤T^γ` satisfies `(h′,P Q U₀)=1` since `D|E`, `(E,t)=1` and D has no small primes. But (15) supplies `≥T^(1−2α)` fresh rows for **every** `h′≤T^γ` coprime to `P Q U₀`, independently of `h′|D`. Keep `T,P,b,t₀,d`, drop the old h, and prescribe `h′,j′=1,e₀′=b²(h′)² mod Q`. At each prime `r|h′`, this imposes `ν_r(C′)=ν_r(x₀′)=ν_r(h′)`, `ν_r(E′)=2ν_r(h′)` (not necessarily the old `ν_r(E)`), and `r∤D′`. For instance `r³∥E`, `r∥C` gives `r∥D`, but prescribing `h′=r` gives `r²∥E′`. The old h could also be included in the prescription if `h h′≤T^γ` since `(h,D)=1`. No numerical slot or state carries over, D′ need not decrease, and there is no iteration.
 
-In every case `a=4E≤T^(1−α)<s`, since `P=T^o(1)`. For **all** d the projection of RECUR remains real: s has negative symbol at p; `R=E(m+16)<p`, `x=(p+R)/4=m(s+E)/4` and `16m|x`. Indeed `R≪p T^(−α)P+T^(1−α)`; `s+E≡0 mod 64`. Two copies of 2 and reserve `m/4` cost `16m`, with `4≡−m/4 mod m+16`. This pays the projected ratio `16/m≡−1 mod m+16`, **not** modulo R when `E>1`. We do not require `−p` to be a square at every prime of s: that condition is unnecessary for the static exit with nonsquare E, and the prescribed digits above are not asserting it.
+If `D≤T^γ` one can prescribe all of D. If D is larger but has no prime above `T^(γ/2)`, multiplying prime occurrences to the first crossing gives a divisor in `[T^(γ/2),T^γ]`. A prime `>T^γ` cannot itself be prescribed. **Assessment:** for a random integer of size near the upper scale in (16), such a large prime would be typical and full re-prescription atypical; no distribution result for the actual D at p is claimed.
 
-**Proof of supply.** This adapts the discrepancy calculation of [RECUR](../z135/RECUR.md) §2; details are given to avoid dependence on its provisional analytic claim. It suffices to impose (15), allowing `h=j=1`. Here `log Q=O(Y log Y)=L^o(1)`, and `A=U Q (h j)³≤T^(4γ)` for large p. Fix lifts modulo `(h j)³` for `t,E` satisfying (15), with t a unit there: for instance `(t,E)≡(h−d,h²) mod h³` and `(t,E)≡(d,j) mod j³`. Then (14)'s t-congruence, this lift and `t₀` prescribe one unit class for t modulo A. With t in that class, (14)'s prescription on E, the E-lift and `e₀` are exactly one class for M modulo A: solve `tM≡p+16E mod A` with E specified modulo `A/16`.
+In every case `a=4E≤T^(1−α)<s`, since `P=T^o(1)`. For **all** d, s has negative symbol at p; `R₀=E(m+16)<p`, `x=(p+R₀)/4=m(s+E)/4` and `16m|x`. Indeed `R₀≪p T^(−α)P+T^(1−α)`; `s+E≡0 mod 64`. In the terminology of [VEER](../z134/VEER.md) §6 and [ALLOY](../z135/ALLOY.md) §1, two copies of 2 and reserve `m/4` cost `2·2·4m=16m` since m is odd, with `4≡−m/4 mod m+16`. This gives the projected ratio `16/m≡−1 mod m+16`, **not** modulo R₀ when `E>1`. We do not require `−p` to be a square at every prime of s: that condition is unnecessary for the static exit with nonsquare E, and the prescribed digits above are not asserting it.
+
+**Proof of supply.** This adapts the discrepancy calculation of [RECUR](../z135/RECUR.md) §2; details are given to avoid dependence on its provisional analytic claim. It suffices to impose (15), allowing `h=j=1`. Here `log Q=O(Y log Y)=L^o(1)`, and `A=U₀ Q (h j)³≤T^(4γ)` for large p. Fix lifts modulo `(h j)³` for `t,E` satisfying (15), with t a unit there: for instance `(t,E)≡(h−d,h²) mod h³` and `(t,E)≡(d,j) mod j³`. Then (14)'s t-congruence, this lift and `t₀` prescribe one unit class for t modulo A. With t in that class, (14)'s prescription on E, the E-lift and `e₀` are exactly one class for M modulo A: solve `tM≡p+16E mod A` with E specified modulo `A/16`.
 
 Use `t=P y z` with `Z=(T/P)^(1/2)`, `Z<y,z≤2Z` integers. Take z in class 1 modulo A and positive in quadratic character at p; take y in the required unit class modulo A and negative (`P` is a unit at A). Each pool has size `≫ Z/A` when γ is sufficiently small. Indeed count integers `u r` in the interval with `u≤Z^(1/4)`, `(u,A)=1`, r prime in the required class and sign given u. Such r is unique as the large prime of `ur`. The same GRH estimate as in §5 gives `≫ Z/(u φ(A) log Z)` primes per u since `A≤Z^.02`, `Z≥T^.49`. Sum using `∑_{u≤Z^(1/4),(u,A)=1}1/u≫(φ(A)/A) log Z` by complete blocks modulo A. These are dense pools, **not** three prescribed prime dyads.
 
@@ -234,11 +230,11 @@ For clarity choose all exponents below with `4γ<.005`. For `1≤l≤T^.01` and 
 
     |∑_{y,z} c_y d_z exp(2πi l p/(A P y z))| ≪ Z² T^(−β)             (17)
 
-for some `β>0` depending only on `δ₁,δ₂`. Apply Cauchy in y, complete its interval and expand. The diagonal costs `O(Z³)` in the square. For unequal `z,z′` the remaining y sum has phase `B/y` in turns with
+for some `β>0` depending only on `δ₁,δ₂`. Apply Cauchy in y, complete its interval and expand. The diagonal costs `O(Z³)` in the square. For unequal `z,z′` the remaining y sum has phase `Λ/y` in turns with
 
-    F=|B|/Z ≍ l p |z−z′|/(A T Z),      Z≤F≤Z^O_{δ₁}(1).
+    F=|Λ|/Z ≍ l p |z−z′|/(A T Z),      Z≤F≤Z^O_{δ₁}(1).
 
-This gives a uniform power saving over Z. Indeed at `Z^.5≤F≤Z^1.5` use the second derivative estimate `≪√F+Z/√F`. For larger F difference with shifts `j≤⌊√Z⌋` by van der Corput's inequality, bounding shifts below `Z^.25` trivially. Each remaining difference replaces F by `F j/Z` in the derivative estimates: the new second derivative after i steps is comparable in magnitude to `F Z^(−2)∏_{k≤i}(j_k/Z)` by integrating the `(i+2)`nd derivative of the original phase, of constant sign. Until the first entry into `≤Z^1.5` this takes boundedly many differences and leaves scale `≥Z^.5`; each application loses at most a fixed fraction of the saving after the square root. This proves (17).
+This gives a uniform power saving over Z. Indeed at `Z^.5≤F≤Z^1.5` use the second derivative estimate `≪√F+Z/√F`. For larger F difference with shifts `λ≤⌊√Z⌋` by van der Corput's inequality, bounding shifts below `Z^.25` trivially. Each remaining difference replaces F by `F λ/Z` in the derivative estimates: the new second derivative after i steps is comparable in magnitude to `F Z^(−2)∏_{k≤i}(λ_k/Z)` by integrating the `(i+2)`nd derivative of the original phase, of constant sign. Until the first entry into `≤Z^1.5` this takes boundedly many differences and leaves scale `≥Z^.5`; each application loses at most a fixed fraction of the saving after the square root. This proves (17).
 
 Now choose `0<α<min(.001,β/10)` and `γ=α/100`. Over the `N₀≫Z²/A²` pairs use Erdős–Turán on `p/(t A)` with cutoff `⌊T^(4α)⌋`. To have the prescribed M just above `p/t` requires one interval on the circle of length `T^(−α)/A`. The count is
 
@@ -246,4 +242,4 @@ Now choose `0<α<min(.001,β/10)` and `γ=α/100`. Over the `N₀≫Z²/A²` pai
 
 The error is smaller than the main term by a power. Since `P=T^o(1)` and `A≤T^(4γ)`, the main term is `≥T^(1−α−12γ−o(1))`. A given t costs at most `τ(t)=T^o(1)` pairs, proving the count. ∎
 
-**Gap.** The alphabet now works at all small residual moduli, not just on a quotient or at prescribed primes individually. But (15) conditions only the *digits* of E, and (16) can still have a large unprescribed divisor. For example at `j=1`, prescribing `e₀=b²h² mod Q` does not force the integer equality `E=b²h²`, even if `bh≡1 mod W`. Neither the abundance of projections nor the large-cofactor inverse forces the full residual divisor to be absorbed on one of them. ES remains open.
+**Gap.** The alphabet now works at all small residual moduli, not just on a quotient or at prescribed primes individually. But (15) conditions only the *digits* of E, and (16) can still have a large unprescribed divisor. For example at `j=1`, prescribing `e₀=b²h² mod Q` does not force the integer equality `E=b²h²`, even if `bh≡1 mod W₀`. Neither the abundance of projections nor the large-cofactor inverse forces the full residual divisor to be absorbed on one of them. ES remains open.
