@@ -2,17 +2,17 @@
 
 ## §0
 
-Result: For a [LOOP](../z133/LOOP.md) packet at a prescribed prime, let `d≠0` be its signed error. To repair it by changing the first denominator, both p-slots and the carry, either the input first denominator **already pays with one input p-slot**, or `p ≪ H⁵ d²`, where H is the maximum change in the two p-slots **after removing p**. No bound on the change of first denominator. At unit error the `1/5` scale is attained on a quintic family of prime inputs conditional on Schinzel H, with **no** payment retaining any of the three slots and no Type II payment even in the original inverse class. Unconditionally, the latter two exclusions coexist with unit-error repair by power-sublinear changes on infinitely many hard primes of least nonresidue `≫log p` (§6; not at the sharp exponent).
+Result: For a [LOOP](../z133/LOOP.md) packet at a prescribed prime, let `d≠0` be its signed error. To repair it by changing the first denominator, both p-slots and the carry, either the input first denominator **already pays with one input p-slot**, or `p ≪ H⁵ d²`, where H is the maximum change in the two p-slots **after removing p**. No bound on the change of first denominator. At every prime of §5’s quintic family the unit-error repair has `H≍p^(1/5)` and the old inverse class is barren. Asymptotic `1/5` sharpness is **CONDITIONAL on Bunyakovsky** for that single quintic; to exclude even a payment retaining X alone at the sharp scale we use **two-polynomial Schinzel H**. Unconditionally, both exclusions coexist with unit-error repair by power-sublinear changes on infinitely many hard primes of least nonresidue `≫log p` (§6; not at the sharp exponent).
 
-Label: PROVED elementary, including the pointwise test, bound and boundary alternatives (§§1–4), using the classical ET identities and LOOP §§1–2 (as rederived below); §5 also quadratic reciprocity, and **CONDITIONAL on Schinzel H** only for infinitude with the sharp exponent and the slot exclusions; §6 PROVED relative to Linnik's least prime theorem, the elementary Chebyshev bound, CRT and quadratic reciprocity. Individual checks by trial division and the displayed divisor-box replay. No priority claim.
+Label: PROVED elementary, including the pointwise test, bound and boundary alternatives (§§1–4), using the classical ET identities and LOOP §§1–2 (as rederived below); §5 also quadratic reciprocity, with the two infinitude claims CONDITIONAL as above; no sharpness claim for the d-dependence; §6 PROVED relative to Linnik's least prime theorem, the elementary Chebyshev bound, CRT and quadratic reciprocity. Individual checks by trial division and the displayed divisor-box replay. No priority claim.
 
 Scope: Actual positive triples `x,pA,pB` (Type II); the error is in the reciprocal sum, not a negative denominator. Not a bound on moving from a packet to Type I, changing residues with arbitrary p-lifts, or using unrelated denominators. No supply at an arbitrary p, and no ES proof.
 
-Review: none (author checks only).
+Review: independent cross-lab [Opus](../../data/z135/xreview/REVIEW_DELTA_OPUS.md) `3fb699904` on `1e7dade9d`, **ACCEPT-WITH-FIXES**. Hand audit §§1–6 including (5), both boundary orders and the CRT/Linnik deduction; symbolic checks of (1), (2) and (6). Replays: §2 example, §5 t=1…29 and polynomial tests, inline and independent first-slot exclusion at both examples, §6 at c=141,1191 with sample v. Not all §4 constants, §2 divisor-bound bookkeeping, full-range §5 positivity/remainder checks beyond t=29 (asymptotics only), numerical CRT/Linnik supply, priority or consistency with prior notes. Post-review edits not separately audited.
 
 Triage: BARRIER-SCOPED (merge with LOOP/TURN); STATUS delta: none.
 
-**Exit first.** At the fixed p one may look for an input packet and an integer displacement passing (2) below. This gives an integral triple there, not a sign test. Even moving **all** slots, an error `±1` and a tiny displacement of the two p-slots leave only a refactorization at the **old** carry (§2) unless one of the slots already pays. At the boundary §5 gives an actual repair changing the carry by five, not requiring a funded dependence at the old shift. I cannot force this, or any of the boundary configurations, at a prescribed general prime.
+**Exit first.** At the fixed p one may look for an input packet and an integer displacement passing (2) below. This gives an integral triple there, not a sign test. We exclude `w=0` trivially: then X itself pays. Even moving **all** slots, an error `±1` and a tiny displacement of the two p-slots leave only a refactorization at the **old** carry (§2) unless one of the slots already pays. At the boundary §5 gives an actual repair changing the carry by five, not requiring a funded dependence at the old shift. I cannot force this, or any of the boundary configurations, at a prescribed general prime.
 
 **Comparison.** The turns of LOOP §§1–3 and [TURN](../z134/TURN.md) use retention of an actual p-slot, not displacement of both. TURN can exit its inverse class at a proper divisor; [PLAIN](../z134/PLAIN.md) §1 rules out many positive lifts in the original class. [RELEASE](../z133/RELEASE.md) §2 requires a retained slot and small heights in a square-debt lift, [STITCH](../z134/STITCH.md) §2 large common divisors with two shifts. Here neither overlap nor a common factor is required. The carry is `(nm−1)/(4p)`, not the coefficient D of the ET triple. The change of inverse labels is **additive in the actual integers**, not cyclic distance modulo p.
 
@@ -30,7 +30,7 @@ Fix a prime `p≡1 (4)`. Use **primes on symbols for the input**, unprimed symbo
     k′=4X−p,   n′=4A′−1,   m′=4B′−1,   n′m′=1+4pF′,
     d=XF′−A′B′,   4d=k′F′−A′−B′,   E′=k′A′−X,   E′F′=A′²+n′d.      (1)
 
-Require positive integers `X,A′,B′,F′,E′,k′B′−X`. The last notation means the B′-analogue of E′ is positive. The reciprocal error `4/p−1/X−1/(pA′)−1/(pB′)` is `d/(XA′B′)`. We use `d≠0`. The optional mark is `(n′/p)=−1`; §§1–4 do not need it.
+Require positive integers `X,A′,B′,F′,E′,k′B′−X`. The last notation means the B′-analogue of E′ is positive. The inverse congruence `n′m′≡1 mod p` follows from (1), so both labels are units modulo p. The reciprocal error `4/p−1/X−1/(pA′)−1/(pB′)` is `d/(XA′B′)`. We use `d≠0`. The optional mark is `(n′/p)=−1`; §§1–4 do not need it.
 
 For any integers u,v with `A=A′−u>0, B=B′−v>0` and `A≤B` after ordering, test
 
@@ -50,12 +50,12 @@ This is the NF1 divisor `n≡−1 mod 4ac`, now at the output ([TRYHARD](../z113
 
 Take `H=max(|u|,|v|)≥1` and require `w≠0`. At `q=0`, exactly the following factorizations can work:
 
-    n=g s,  m=t r,  n′=g r,  m′=t s,  (r,s)=1,
-    r−s=4h≠0,   u=g h,  v=−t h,  w F′=d+(g−t)h/4.                  (4)
+    n=g₀ s₀,  m=t₀ r₀,  n′=g₀ r₀,  m′=t₀ s₀,  (r₀,s₀)=1,
+    r₀−s₀=4h₀≠0,   u=g₀ h₀,  v=−t₀ h₀,  w F′=d+(g₀−t₀)h₀/4.       (4)
 
-Use positive factors, require `n,m≡3 mod 4` and integral w with `X>w`; order as needed. This is (2) on taking `g=(n,n′)` and using `nm=n′m′`. In particular `F′≤|d|+H/2`. For `|d|=1`, among `p≤P` the union with `H≤Y` costs `O_ε(P^(1/2) Y^(3/2+ε))` possible integers for `Y≥1`. Indeed choose `1≤|h|≤Y, g,t≤Y/|h|`; F′ divides the nonzero integer on the right, with `O_ε(Y^(ε/2))` choices by the divisor bound. Then `min(r,s)≪√(PY/(g t))` fixes the pair and p. Sum with `∑_{g,t≤Y/|h|} (g t)^(−1/2)≪Y/|h|`. This count only tests the scope of the method.
+Use positive factors, require `n,m≡3 mod 4` and integral w with `X>w`; order as needed. This is (2) on taking `g₀=(n,n′)` and using `nm=n′m′`. In particular `F′≤|d|+H/2`. For `|d|=1`, among `p≤P` the union with `H≤Y` costs `O_ε(P^(1/2) Y^(3/2+ε))` possible integers for `Y≥1`. Indeed choose `1≤|h₀|≤Y, g₀,t₀≤Y/|h₀|`; F′ divides the nonzero integer on the right, with `O_ε(Y^(ε/2))` choices by the divisor bound. Then `min(r₀,s₀)≪√(PY/(g₀ t₀))` fixes the pair and p. Sum with `∑_{g₀,t₀≤Y/|h₀|} (g₀ t₀)^(−1/2)≪Y/|h₀|` and `∑_{1≤|h₀|≤Y} 1/|h₀|≪_ε Y^(ε/2)`. This count only tests the scope of the method.
 
-For instance at `p=569209` take `(g,t,s,r)=(13,1,835,839)`, `F′=4, d=1`. The input `(X,A′,B′)=(142486,2727,209)` gives `(x,A,B)=(142485,2714,210)` before ordering. Both labels are marked by (1) and reciprocity since F′ is a square. The old X does not pay (§5 replay). The proof below requires a **change** of carry.
+For instance at `p=569209` take `(g₀,t₀,s₀,r₀)=(13,1,835,839)`, `F′=4, d=1`. The input `(X,A′,B′)=(142486,2727,209)` gives `(x,A,B)=(142485,2714,210)` before ordering. Both labels are marked by (1) and reciprocity since F′ is a square. The old X does not pay (§5 replay). The proof below requires a **change** of carry.
 
 ## 3. Changed carry: pointwise rigidity
 
@@ -65,11 +65,11 @@ For instance at `p=569209` take `(g,t,s,r)=(13,1,835,839)`, `F′=4, d=1`. The i
 
 with an absolute constant, unless `X,pA′` already pay together in a Type II triple. In fact the exception needed in the proof keeps `E′=E` and changes `B′` by a multiple of p. There is no upper bound on `|w|` in this theorem.
 
-**Nonlinear terms.** Assume `p>8H²`, so `uv≠0` by the inverse congruences and `q≠0`. Put
+**Nonlinear terms.** Assume `H<p`, since otherwise (5) is trivial. This suffices for `uv≠0`: if either displacement vanishes, (2) and `p∤n′m′` force the other to vanish modulo p, hence identically, contrary to `q≠0`. Put
 
     j=q a−u c,      r=q n−4u F=4D c j−q,       h=4D a j−u.
 
-Here r,h are signed and unrelated to (4). Expansion gives
+Here r,h are signed. Expansion gives
 
     p r=u+v n n′,          k r=h+v n′,          h c=a r+j,
     (w r+u v) F′=d r−D j².                                         (6)
@@ -80,7 +80,7 @@ Indeed `p q=u m+v n′`; multiply by n and use `nm=1+4pF`. Then `n k=p+4D a²` g
 
     p R ≪ H A².                                                       (7)
 
-From `p q=u m+v n+4uv`, `p>2Dab` and `4H²/p<1/2`, we have `1≤|q|≤8H c/a=8H F/A`, hence `A≤8H F`. As `|w|≥1`, the error identity gives
+Eventually `p>8H²`. From `p q=u m+v n+4uv`, `p>2Dab` and `4H²/p<1/2`, we have `1≤|q|≤8H c/a=8H F/A`, hence `A≤8H F`. As `|w|≥1`, the error identity gives
 
     F ≤ F′+|q| ≤ |d|+H/2+|q|(1+k/4) ≪ |d|+H b/a.
 
@@ -136,7 +136,7 @@ Indeed `r=8c²+20c+5`, `uv=4−8r` and both sides of (9) equal 25. Thus
     a=(16c²+2c−5)/5,      k=(32c²+12c−169)/5,     b=c k−a,
     p=4ab−k,      X=ab+8,      F′=c²−5.                              (11)
 
-These are integer polynomials in t. All required entries are positive (`a>16`, `b>a`, `d=1` gives positivity at both ends by (1)); `k≡7 mod 8` and `a,b` have opposite parity, so `p≡1 mod 8`. At any prime p obtained, (2) moves **all three slots**, with `p≍H⁵`. The old carry F′ does not divide `A′B′`, indeed their gcd is 1. The input is marked: write `F′=4f`, f odd. Reciprocity gives `(n′/p)=−(F′/n′)=−(−n′/f)`. Since
+These are integer polynomials in t. All required entries are positive (`a>16`, `b>a`, `d=1` gives positivity at both ends by (1)); `k≡7 mod 8` and `a,b` have opposite parity, so `p≡1 mod 8`. At any prime p obtained, (2) moves **all three slots**, with `p≍H⁵`. The old carry F′ is coprime to `A′B′`: whenever `|d|=1`, a prime common to F′ and A′ divides `n′d=±(4A′−1)` by (1), impossible; likewise for B′. The input is marked: write `F′=4f`, f odd. Reciprocity gives `(n′/p)=−(F′/n′)=−(−n′/f)`. Since
 
     5(−n′−(c+2)²)=−(64c+13)(c²−5),
 
@@ -147,11 +147,12 @@ and `5∤f`, this is −1. In particular squaring a residue class has not been u
 At `A′` any payment has positive factors of `A′²` congruent to `E′,F′` respectively modulo `n′`, by (1); one is at most A′. But `F′<n′` does not divide `A′²` by (1), and the least positive remainder of E′ is **larger** than A′. Indeed
 
     E′=(8t+5/2)n′−320t²−124t−13/2,
-    n′=12800t³+11680t²+2872t+139,
+    A′=3200t³+2920t²+718t+35,   n′=12800t³+11680t²+2872t+139,
+    E′−(8t+2)n′=6400t³+5520t²+1312t+63,
 
-so the remainder after subtracting `(8t+2)n′` is in `(A′,n′)`. At `B′` we have `B′>F′²` by (11). The new carry must be `F′+l m′` for an integer `l≥0`, dividing `B′²`. Again `l=0` is impossible by (1); for `l>0`, `l<B′` and `F′+l m′` divides `(F′−l)²`, which is smaller than `l m′`. Thus `l=F′`, implying `4B′F′|B′²`, also impossible. This is the short-lift test of [PLAIN](../z134/PLAIN.md) §1 at the larger slot.
+so the last remainder lies in `(A′,n′)` coefficient by coefficient. At `B′` we have `B′>F′²` by (11). The new carry must be `F′+l m′` for an integer `l≥0`, dividing `B′²`. Again `l=0` is impossible by (1); for `l>0`, `l<B′` and `F′+l m′` divides `(F′−l)²`, which is smaller than `l m′`. Thus `l=F′`, implying `4B′F′|B′²`, also impossible. This is the short-lift test of [PLAIN](../z134/PLAIN.md) §1 at the larger slot.
 
-**Even the old first slot can miss both types.** Conditionally on Schinzel H, infinitely many `t≡91 mod 840` give primes p and `L=X/2` simultaneously. Here `p≡1, L≡379 mod 840`. For irreducibility both quintics in t have irreducible reduction modulo 17: their monic reductions, respectively, are
+**Two distinct infinitude claims.** The preceding inverse-class exclusion is unconditional at every prime in (11): the exception in (5) is impossible. Thus for unit error the exponent `1/5` is sharp **conditionally on Bunyakovsky for the single quintic p(t)** (use `p(91+840z)` for sharpness within `1 mod 840`). Separately, conditionally on two-polynomial Schinzel H, infinitely many `t≡91 mod 840` give primes p and `L=X/2` simultaneously; this will rule out retaining even X alone. Here `p≡1, L≡379 mod 840`. Both quintics in t have irreducible reduction modulo 17: their monic reductions, respectively, are
 
     t⁵−7t⁴+t³−5t²+4t−6,          t⁵−7t⁴+t³−6t²+4t−4.
 
@@ -164,7 +165,7 @@ This excludes factors of degrees 1 and 2. Substitution `t=91+840z` preserves irr
 
 To keep X one must split `k′/(pX)`, `k′=k+32=(8t+3)(80t+21)`. Since `(k′,pX)=1`, writing the two denominators as a common factor times coprime legs forces their product **after removing the common factor** to divide pX, and their sum to be 0 modulo k′. Thus some `p^i 2^j₀ L^l` with exponents in `{−1,0,1}` must be −1 modulo k′ (here `j₀` denotes the exponent of 2). But modulo `8t+3`, `L≡p/8` and `p≡79` by evaluating the integer polynomial at `t=−3/8`. None of the finitely many fixed positive rationals `79^(i+l) 2^(j₀−3l)` can be −1 modulo this growing integer for large t. This rules out keeping X even by I. In particular the `1/5` exponent in (5) for unit error cannot be increased on the no-retention population under this prime hypothesis.
 
-**Single-prime checks, not using H.** At `t=28`, `p=148693283954209≡169 mod 840` is prime and X also misses. The replay below checks primality and the entire signed divisor box on pX for this example and §2's smaller one; hand identities above supply the repairs. Use `uv run --offline --no-project python -B`.
+**Single-prime checks, unconditional.** At `t=28`, `p=148693283954209≡169 mod 840` is prime and X also misses. The replay below checks primality and the entire signed divisor box on pX for this example and §2's smaller one; hand identities above supply the repairs. Use `uv run --offline --no-project python -B`.
 
 ```python
 from math import isqrt, prod
@@ -181,7 +182,7 @@ for p,X,fac in [(148693283954209,37173321116864,[(2,6),(41,1),(353,1),(2887,1),(
 
 ## 6. A second escape, without a prime-values conjecture
 
-**Proposition.** Infinitely many primes `p≡1 mod 840` of least nonresidue `≫log p` admit a marked packet at error `+1` with **no** ES solution retaining any slot, and with no Type II solution even in the old inverse class, but a successful (2) with `q≠0` and `|u|,|v|,|w|≪p^(1−1/(4L))` for an absolute Linnik exponent `L≥1`. This uses `S=0` away from the boundary. Like §5 the prime **is constructed**.
+**Proposition.** Infinitely many primes `p≡1 mod 840` of least nonresidue `≫log p` admit a marked packet at error `+1` with **no** ES solution retaining any slot, and with no Type II solution even in the old inverse class, but a successful (2) with `q≠0` and `|u|,|v|,|w|≪p^(1−1/(4λ))` for an absolute Linnik exponent `λ≥1`. This uses `S=0` away from the boundary. Like §5 the prime **is constructed**.
 
 Use a large odd c. Set
 
@@ -204,6 +205,6 @@ Indeed `q a=uc+1`, `r=4c−q=1`, (9) holds, `k q=4+u+v+4uv F′` and `n k−4a²
 
     p≡1 mod W,       p≡u−2 n n′ mod c⁷ n n′.
 
-These agree at 3 and are reduced: `u−2 n n′≡−56 mod c` and `(c,56)=1`. Hence `p≪(W c⁷ n n′)^L≪c^(12L)`; `v=(p−u)/(n n′)≡−2 mod c⁷` is at least `c⁷−2` by positivity of p. Now `|w|=uv≪p/c³`, giving the claimed changes, and all primes through Y have positive symbol at p with `log p≪log W≪Y`. ∎
+These agree at 3 and are reduced: `u−2 n n′≡−56 mod c` and `(c,56)=1`. Hence `p≪(W c⁷ n n′)^λ≪c^(12λ)`; `v=(p−u)/(n n′)≡−2 mod c⁷` is at least `c⁷−2` by positivity of p. Now `|w|=uv≪p/c³`, giving the claimed changes, and all primes through Y have positive symbol at p with `log p≪log W≪Y`. ∎
 
 **Gap.** At a prescribed prime this repair needs (2), or in (10) the given p must be obtained exactly. A sign alone does not furnish the arithmetic relation on u,v. The families choose p last; their examples and prime supplies are not a reverse existence theorem. I have no general refit or change of type.
