@@ -1,0 +1,130 @@
+# LADDER — a height bound for two funded rational roots
+
+## §0
+
+Result: For distinct rational roots on Y related by one global sign, the label is `R≪p^(13/9)` unless the roots multiply to the reserve **over ℚ**; above `C p^(3/2)` that exception pays by a nonunit repeated pair on X at `f≪√p`. The original Y label is `o(p²)` for distinct roots, but can be `≍p²` for repetitions.
+
+Label: PROVED elementary for the `13/9` bound and X transfer; also Dirichlet for the repetitions family and Siegel's integral point theorem for `o(p²)`. §5's further power saving is CONDITIONAL on (V) there.
+
+Scope: At a prescribed prime, incoming debt one, arbitrary positive rational reserves and roots, actual whole product budget, and **one global sign** (automatic for prime-power R). No assertion for a pair in different local orientations, and no supply of even one pair. No priority claim.
+
+Review: none.
+
+Triage: BARRIER-SCOPED (long inverse labels).
+
+STATUS delta: none.
+
+|Screen|Check|
+|---|---|
+|F1 odd squares|As in [VEER](../z134/VEER.md) §§4,6, at a unit square every prime of the Y budget has positive Jacobi sign at R, whereas the reserve must have negative sign. No statement about scaling a solution.|
+|F2 numerator eight|The shifts, direct level and returned denominators use four. No forced divisibility by eight and no prediction at 131,241.|
+|F3 composite zeros|The input is prime. Nothing predicts a Type II hit at 4545 or a restricted hit at any composite.|
+|F4 restricted primes|No ★, López or single-field claim at 409,2521,3361. The repeated-pair examples choose p last.|
+
+**Exit and gap.** For a given prime `p≡1 (8)` choose `R>0`, `R≡3 (4)`, and put `N=(pR+1)/4`. Write `B(a/b)=ab` in lowest terms. The sufficient input is
+
+    r²≡s²≡−M,    r≡σs (mod R),    σ∈{1,−1},    B(r) B(s) B(M) | N,       (1)
+
+with `r,s,M` positive rationals. The opposite ratio `rs/M` for σ positive or `r/s` for σ negative pays by VEER §6. This is not a test of generation, a requirement of short roots, or a necessary condition for ES. We bound how late such a pair can occur even if obtained via a long detour. In particular unrestricted Dirichlet supply of R cannot itself give unrestricted shots with two funded representatives. No estimate over p, near-square exclusion or collision of factors on different shifts is used.
+
+## 1. Orientation
+
+Write `r=a/b, s=c/d, M=h/j` in lowest terms, `H=hj`, and put
+
+    m=ad,   n=bc,    i=jac,   l=hbd,    4N=4THmn=4Til=pR+1.
+
+Here T is a positive integer. Thus `m≡σn, i≡−σl mod R`. Swapping the roots exchanges m,n only; inverting the roots and M exchanges both pairs. We can and do take `m≥n, i≥l`. For distinct roots `m>n`; if also `rs≠M` then `i>l`. In that case put
+
+    t=(m−σn)/R,         u=(i+σl)/R,
+    f=(4TH n²−σ)/R,     g=(4T l²+σ)/R.                                   (2)
+
+All are positive integers by the congruences, and
+
+    p = 4TH n t + σ f = 4T l u − σ g.                                     (3)
+
+In particular the payment itself has a **direct** description: for σ negative take `(G,U,V,v,k)=(TH,n,m,t,f)` and for σ positive take `(T,l,i,u,g)`. Then
+
+    4GUV=pR+1,  U+V=vR,   k=(4GU²+1)/R=4GUv−p,   0<k<p.                  (4)
+
+The strict upper bound follows from `4GU(V−U)>2`. These identities do not require U,V coprime. They yield `4/p=1/(GUv)+1/(pGUV)+1/(GVv)` and `k|pU+v`. In particular `R≪p²/(G v² k)` since `p+k=4GUv<2p`. This much works for **all** (1), including the equalities excluded from (2): the paid pair has unequal terms because its sum is divisible by the odd modulus R, prime to both terms. Compare [LAST](../z132/LAST.md) §3 for (4). The extra nonzero pair of (2) is what improves the height.
+
+## 2. Two nonzero quotients
+
+**Theorem.** Under (1), `r≠s`, `rs≠M`,
+
+    R ≪ p + p^(13/9) / T^(3/5).                                          (5)
+
+This applies also if one root is the rational number 1. For a prime power R, equality of squares of units forces one of the two global signs by oddness. No primality of R is otherwise needed.
+
+**Proof.** It suffices to take `R≥100p`. In both pairs the larger entry is at least `R/2`; hence `n≤(pR+1)/(2THR)`, `l≤(pR+1)/(2TR)`. By (2) both f and g are at most `p/10`. Put
+
+    A=Ht²,   B=u²,   W=min(A,B),   F=p²/(TR),   S=f+g,   D=σ(Bg−Af).
+
+Here B is an integer variable, not the cost function. Squaring (3) gives
+
+    (p−σ f)²=4T A(fR+σ),    (p+σ g)²=4T B(gR−σ).
+
+Consequently
+
+    Af ≍ Bg ≍ F,     S ≍ F/W,      A+B ≪ F,
+    4TR D=S(2p+σ(g−f))+4T(A+B),     D ≍ F²/(pW).                          (6)
+
+For the last comparison `T(A+B)≪p²/R≪p`; in particular `D≥1`, `W≪F²/p`.
+
+Eliminating R from the squares gives
+
+    D p²−2fg(A+B)p + σfg(Bf−Ag)−4T AB S=0.
+
+Completing the square and using `(Bg+Af)²−D²=4ABfg` gives the integer gap
+
+    U=S(Bg+Af),      Z=2Dp−2fg(A+B),
+    U²−Z²=S D(S D−16T AB).                                                (7)
+
+Thus `S|(U−|Z|)²` since `S|U`. Moreover
+
+    |U−|Z|| ≤ D(S D+16T AB)/(Bg+Af) ≪ D²/W + T D W,                       (8)
+
+using `AB≪FW`. A nonzero gap therefore forces
+
+    F/W ≪ F⁸/(p⁴W⁶) + T² F⁴/p².
+
+Either `F⁷≫p⁴W⁵` or `T²F³W≫p²`. In the first case `R≪p^(10/7)/T`; in the second `T² F⁵≫p³` by (6), so `R≪p^(7/5)/T^(3/5)`.
+
+The gap **can** vanish. Then `S D=16T AB`. Exchange `(A,f)` with `(B,g)` and change σ to its negative if needed, so `A=W≤B`. This preserves D and all estimates. Now `Dg≪T W²` by (6) and the equality, and
+
+    B(16T A²−Dg)=D(A g−σD).
+
+The coefficient of B cannot vanish: simultaneous vanishing forces `D=A g` and `g²=16T A`, impossible since both f,g are odd. Thus `B≪D(A g+D)≪T W³+D²`. Since `S≍F/W` we have
+
+    F ≪ T W² B / D ≪ T² W⁵/D + T W² D.
+
+By (6) this requires `F³≪p T² W⁶` or `p≪T W F`. In the former, `W≪F²/p` gives `T² F⁹≫p⁵`, whence `R≪p^(13/9)/T^(7/9)`. In the latter `T F³≫p²` gives `R≪p^(4/3)/T^(2/3)`. This proves (5). ∎
+
+For the zero gap algebra take `p=233, R=343, r=37, s=10/9, M=3, T=2`. Indeed `37·9+10=343`, `37²+3=4·343`, `10²+3·9²=343`, `4·2·3·37·10·9=233·343+1`. Then `t=u=1`, `f=7,g=17`, `A=3,B=1`, `S=24,D=4`, and `SD=16TAB`. This illustrates the identity, not the large-R range of the proof.
+
+## 3. Exact equality over the rationals
+
+Suppose `r≠s` but `rs=M`; necessarily `σ=−1`. Now `u=0`. Write
+
+    x=(a,d),      y=(b,c),     A=(a/x)(d/x),     B=(b/y)(c/y).
+
+The fraction `rs=(a/x)(c/y)/((b/y)(d/x))` is reduced, using the two original coprimalities as well. Thus `H=AB`, `m=A x²`, `n=B y²` and `N=T(Hxy)²`. In particular this exception is not just a mixed choice of signs. Formulas (4) with `G=TH, U=n, V=m, v=t, k=f` still hold, and give
+
+    tR=A x²+B y²,     p+f=4TH B t y²,       fR=4TH B² y⁴+1,
+    R ≪ p²/(T H t² f),      A f x²=4T A B³ t y⁴−B f y²+t.                 (9)
+
+**Reduction to a repeated X pair.** For `R>C p^(3/2)` with C absolute sufficiently large, (5) has already excluded all other distinct pairs. Here `f≪√p` by (9), and `y>1`: otherwise `B≪√p` since `H≥B` and `p+f<2p`, and `R=(B(p+f)/t+1)/f≪p^(3/2)`. Take on X at f
+
+    M′=t/(pB),          r′=s′=y.
+
+Indeed `f|p B y²+t` by (4), and `B(M′) y²` divides `p (p+f)/4=p TH B t y²`. The units at f follow from `p+f=4TH B t y²` and `0<f<p`; also `f≡3 (4)`. This pair pays via `p B y²/t` on X. It gives the same triple (4), not a new independent solution. Neither distinctness nor primality of the modulus is required on X. The change of label is available **after** funding, not from a square class.
+
+**Unconditional original-label bound.** For distinct roots even this branch has `R=o(p²)` as p grows. Otherwise (9) fixes `T,A,B,t,f` along an unbounded subsequence. The even quartic on its right has four distinct roots: t is positive, and `B²(f²−16T A B t²)` is nonzero by oddness of f. Thus the equation for x,y is a smooth affine curve of genus one (degree-two cover branched at four points). Siegel's integral point theorem makes its integral solutions finite, contradicting `p+f=4TH B t y²`. This argument alone gives no explicit exponent gap.
+
+## 4. Repetition cannot be ignored
+
+The `O(p²)` height in (4) is attained in order for Y when repetitions are allowed, even with nonunit roots. Take arbitrarily large prime `p≡1 mod 840`, `p≡−3 mod 44·13²` by CRT and Dirichlet. Put
+
+    U=(p+3)/44,    R=(44U²+1)/3,    V=R−U.
+
+Here `U≡2 mod 3`, so R is integral and `R≡3 (4)`; `4·11 U V=pR+1` and `(U,V)=1`. Then `R∼p²/132` and `r=s=13`, `M=13² V/U` meet (1) since `13²|U` and `V≡−U mod R`. This is just the general repeat from a paid ratio containing a square factor. There is no prime-power assertion about R here, nor a lower bound for the **least** successful label.
