@@ -4,7 +4,9 @@
 
 Result: For each sufficiently large prescribed prime least nonresidue ℓ, the first negative layer from 1 can have depth `z ≍ ℓ^{1/(1+ρ)}` (`ζ(ρ)=2`), with exponentially many eligible negative vertices and all three slots empty throughout the ball; at the activating parent the actual divisor ratios miss **only** −1.
 
-Label: CONDITIONAL on the quantitative Hardy–Littlewood prime-tuples hypothesis for finite affine systems (§2); also Dirichlet, quadratic reciprocity, the divisor bound and elementary quadratic ideal theory. §1 and the counting bound in §3 are PROVED (for the mixed edge decoder using DEDEKIND_ES §4).
+Extension (§7): The same conclusions at the same depth even with both `y|p+x` and `y|px+1` as arrows, on a separate prime family. The constant numerator of a reduced affine vertex cannot increase when following a split quadratic to a moving child.
+
+Label: CONDITIONAL on the quantitative Hardy–Littlewood prime-tuples hypothesis for finite affine systems (§2); also Dirichlet, quadratic reciprocity, the divisor bound and elementary quadratic ideal theory. §7 uses Schinzel H up to degree two and the affine hypothesis just for `W,4W−1`; no Pell count there. §1 and the counting bound in §3 are PROVED (for the mixed edge decoder using DEDEKIND_ES §4).
 
 Scope: Infinitely many soluble primes per ℓ. The graph takes every divisor below p of `p+x` from the current x, without a color restriction. All three slots at visited levels are tested, not all used to generate edges. No obstruction to other roots, later layers, or unrooted forcing. No ES proof or disproof.
 
@@ -133,7 +135,63 @@ Negative Δ is impossible for large x. For Δ zero there are only finitely many 
 
 has `T^{o(1)}` possibilities for x. Indeed all quantities are polynomial in T; for a square coefficient factor the difference of squares. Otherwise in the full quadratic integer ring the principal ideal of the associated element divides the nonzero right side, giving at most its divisor count squared in possibilities. Each allows `O(log T)` generators in the indicated range, since both conjugate magnitudes lie between reciprocal polynomial and polynomial bounds and real quadratic unit growth is uniformly bounded away from 1. Summing over `O(√T log T)` pairs and the fixed finite list gives the claimed deletion. This proves §2.
 
-## 7. Scope and remaining gap
+## 7. Including the inverse arrows
+
+**Variant.** Add every arrow `x→y` with `y|px+1`, still `1≤x,y<p`. This includes, e.g., every divisor below p of either dynamic inventory `X_x,Y_x` at eligible x. The static inventory is still only tested for payment. Assume Schinzel H for finite admissible lists of distinct nonproportional irreducible integer polynomials of degree ≤2, positive leading coefficients, and retain the prime-tuple assumption on the two forms for W and z. On a separate family of primes all conclusions of §2 hold for this **larger ball**, still with `z ≍ ℓ^{1/(1+ρ)}`. The two-cycle decoder of §1 is only for the original arrows; in the variant the cycles through the first negative layer exhibited in §5 still use those arrows. We prove the variant, including the inverse-slot exclusion, without any estimate for the number of simultaneous prime values in Schinzel H.
+
+### 7.1 The larger regular list
+
+Take z as before, allowing a smaller absolute c. Generate a formal tree from 1 to depth z. Write `x=(A p+B)/D` in lowest terms, `0≤A<D`, `B>0`, `h=(A+B)/D` integral; thus `(A,D)=1`. For the direct arrows take the constant resets and (3), omitting all outgoing **direct** arrows at the constant z as before. For inverse arrows, normalize `px+1` as `(h+1)` times one or two polynomials with value 1 at `p=1`. Request prime values for these polynomials. Here are all cases:
+
+* At constant b the polynomial is `(b p+1)/(b+1)`; apart from divisors of `b+1` the only child is that prime itself, since twice it exceeds p.
+* At a nonconstant x, if `A p²+B p+D` is irreducible, the single polynomial is `(px+1)/(h+1)`. It grows quadratically so only divisors of `h+1` are children.
+* Otherwise choose positive integers `u+v=B, uv=A D` by the discriminant. The normalized factors are `(u p+D)/(u+D)` and `(v p+D)/(v+D)`, counted with multiplicity. Their product exceeds p eventually. Besides divisors of `h+1` the only children are one of the two factors times `d|h+1` with slope `<1` (slope 1 also exceeds the vertex bound because the constant term is positive).
+
+Heights increase by at most one. Nonconstant entries always lose at least one unit against the upper bound `h≤j+1` at depth j: the first nonconstant step cannot attain that increase. Thus the first arrival at z still needs `z−1` steps and has only the constant path. These assertions concern all sufficiently large specializations; a nonconstant formula cannot then equal a small constant.
+
+**Split step.** For the factor from u put `u=a f, D=b f, (a,b)=1`; then `v=b c, A=a c`. We have
+
+    h+1=(a+b)(f+c)/(b f),       b | f+c,       f | a+b.
+
+Indeed `(f,c)=1` by `(A,D)=1`. Write `s=(a+b)/f, t=(f+c)/b`. At a moving child with multiplier d the new coefficients are
+
+    (A′,B′,D′)=(d a/L,d b/L,(a+b)/L),    L=(d,a+b).
+
+Since `d|st`, `d/L|t`, giving `B′≤b t=f+c≤a f+b c=B`. Also `D′|f s`, so every prime of `D′` divides D or `h+1`. The other factor is symmetric. This is the reason repeated arbitrary choices of the quadratic branch cause no blowup in the constant numerator.
+
+On direct moving steps B also cannot increase after reduction. Hence `B≤z+1` throughout. If `D>2(z+1)` then `h=1`, `A>D/2`, and `B²<4AD`: no inverse split is possible. By the denominator property every D has prime factors ≤`z+1`.
+
+**Cost of the last split.** The count of distinct formulas is still `O(z^{1+ρ})`. In fact take all possible split parents, not just reachable ones, with `H≤h<2H` dyadic. Swap u,v if needed so that `a/b≤c/f` (this exchanges `(a,b)` with `(c,f)`). We have
+
+    ac<bf,   h=a/b+c/f+ac/(bf),   a<b,   h/3≤c/f≤h,   af+bc≤z+1.
+
+Indeed `ac/(bf)≤c/f` since `a<b`. In particular `f≤a+b<2b`, `b≤f+c≤4c`, so `b≪√z`, `H≤3c/f<3b/a≪√z`, `bfH≪z`. On dyadic scales `b≍L, f≍F`, count choices in order:
+
+* `a≪L/H`, `f≍F`;
+* `b≡−a mod f`: `O(L/F)` choices since `F≪L`;
+* `c≡−f mod b`, `c≪FH`: `O(FH/L)` choices since `L≪FH`.
+
+This costs `O(LF)=O(z/H)` per box. Each parent supplies `z^{o(1)}` split-child choices by the divisor bound. From each child of height ≤`2H+1` there are `O(z H^ρ)` possible suffixes of direct moving steps by §3 (delete the dyadic tail and bound the remaining product by `O(H)`). Thus all suffixes after a **last** split since the last constant cost at most `z^{2+o(1)} (√z)^{ρ−1}=o(z^{1+ρ})`. Without such a split there is just the original direct list, or one inverse step from a constant to height one followed by a dyadic tail (`O(z²)` possibilities). This covers arbitrary alternations without counting the histories of each split parent.
+
+### 7.2 Avoiding unintended marker activations
+
+Apply item 1 of §4 to the new regular list and require the normalized inverse factors above at every regular node of depth `<z` and at every eligible last-layer node. At ℓ, in addition to the constraints of type (4) and those for the small constants, exclude zeros of `A p²+B p+D` on the regular list and of `p²+z p+4`. This still costs `O(z^{1+ρ})` digits, permissible for small c. The normalizing denominators are units there: on a split, `D≤2(z+1)` and `u,v≤z+1`.
+
+At the `R_i` the direct forms have no zero at `p=−z` as rational polynomials except at the omitted z: for a nonconstant entry `B=z(A+D)` would give `h>z`, impossible. The inverse polynomials require some care. At `p=−z` a zero would imply `z|D` and `B=A z+D/z`. In particular `B≤z+1` would force `A=1, D=z, B=z+1`, giving nonintegral `h=(z+2)/z`. For constants `1−zb` never vanishes. Thus all required regular polynomials are nonzero at `−z`, and likewise at `−(4z+3)` by size. Choose the `R_i` and U larger than all relevant nonzero regular numerators and denominators as in §4. Program them as before, with the following extra precaution for the moving inverse slots.
+
+For a moving child in (5) let `S=R/r`, so `D=4S` and `x=(p+z)/(4S)`. Request also primality of
+
+    (p²+z p+4S)/(4 S(W+S)) = Y_x/G,   G=(W+S)/4.
+
+Here G is an integer since `S≡1 mod 4`. The discriminant `z²−16S` is negative for `S>1` and strictly between consecutive squares for `S=1` and large z. At ordinary primes the value at `p=1` is the unit `1/S`; at ℓ use `S≡1` and the extra excluded digit. At U evaluate at `−(4z+3)` and enlarge U if needed. No `R_i` divides `W+S`: if `R_i∤S` the residue of S is a product of earlier primes, too small. When `R_i∤S`, the numerator at `−z` is `4S`, a unit at `R_i`. When `R_i|S`, vary the prescription of §4 to `p≡−z+c_i R_i mod R_i²` with a nonzero digit `c_i`. After dividing the numerator by `R_i` its residue is `−z c_i+4S/R_i`, so at most one further digit per S is lost. We may choose every `R_i>2^M+2` in advance; none of the earlier tests needed a specific nonzero digit.
+
+All other forms of §4 are retained. The congruence and primitive-polynomial argument there applies, using now twice the list length as small-prime cutoff and including primes dividing any leading coefficient numerator. An invertible affine change of variable preserves irreducibility over the rationals. Schinzel H gives simultaneous prime values for infinitely many p.
+
+### 7.3 Exits still missed
+
+The formal tree accounts for every actual path until it takes a direct arrow out of the constant z, by the prime factorizations above. Every regular reached vertex has positive sign: the direct argument is unchanged, and on inverse arrows the single normalized tail is positive in character since `px+1≡1 mod p`; each split tail has residue `D/(u+D)` or `D/(v+D)` modulo p, of positive sign by the bounds in §7.2 and leastness of ℓ. Thus not only direct and static but also inverse payments fail at all eligible regular vertices (with the direct exception z handled in §4). On the children (5) the constant and moving direct/static checks of §5 still apply. The only remaining inverse check has `Y_x=G Q` with Q the new prime. Modulo x we have `4G Q≡1`. Any opposite divisor pair reduces to `u+v≡0` or `4G u+v≡0 mod x`, with `u,v|G`, by cancelling a shared Q and clearing the unit denominator. This is impossible for large p since G is fixed and x grows. Hence all three slots still miss through depth z, proving the variant.
+
+## 8. Scope and remaining gap
 
 F1: The initial negative requires a nontrivial unit character, absent for odd squares. F2: The mixed two-cycle decoder is specifically the four-numerator sign theorem; (1) tests 4, not 8. No assertion for `8/131,8/241` or the even-C subline of ★. F3: The graph arguments use primality, for example to get a positive predecessor below every `m>1` in range. No inference at 105 or 4545. F4: No universal restricted-line conclusion; the ★ in §4 is deliberately planted. For contrast, the following paths actually pay at the indicated small primes (substitute in §1; in each case `u=1`):
 
