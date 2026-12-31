@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: At one prescribed prime, the plus recombination of VEER with the actual reduced edge product funded always converts to a disjoint signed pair, possibly with a unit root. The minus recombination need not. On **the entire Y shift** even a pair of unrestricted minima can pay via one common factor while no disjoint signed pair exists except two units. In the long-root version this separation occurs at a positive lower relative density of hard primes. Outside a small set the only large-R payments by paths within the re-entry allowance of §2 are long Y minus pairs of a specific Type I gcd shape.
+Result: At one prescribed prime, the plus recombination of a strictly decreasing VEER path with its reduced edge product funded in D always converts to a disjoint signed pair with at least one root different from 1. Minus need not, although every payment w gives the trivial pair `r=s=1, J=w`. On **the entire Y shift** even a pair of unrestricted minima can pay via one common factor while no disjoint signed pair exists except two units. The long-root separation occurs at a positive lower relative density among primes `p≡1 (840)` (the exhibited primes all have `11|p+1` and are soluble). Outside a small set the only large-R payments by paths within the re-entry allowance of §2 are long Y minus pairs of a specific Type I gcd shape.
 
 Label: PROVED. §1 elementary with the [VEER](../z134/VEER.md) §§1–2,6 dictionary, §2 elementary with divisor bounds, §§3–5 also relative to PNT in fixed progressions, Linnik and Siegel–Walfisz (§4), Bombieri–Vinogradov (§5), and for the unrestricted minima in §4 [PUSH](../z132/PUSH.md) §1 via VEER §4. No effective onset, priority claim or external review.
 
 Scope: Distinct positive integral roots individually dividing the same residual budget, with arbitrary sharing. Separation from **rational** disjoint pairs, any reserve, on Y only. The large-R exclusions do not apply to small R or all long mixed paths with unrestricted re-entry. No forced supply at an arbitrary prime and no ES conclusion.
 
-Review: none.
+Review: Internal hostile cross-lab [Opus 5.5](../../data/z135/xreview/REVIEW_HELIX_OPUS.md) `d2670ac73`, ACCEPT-WITH-FIXES on `41453efd9`. §§1–5 by hand including the VEER §4 interface, divisor moments, progression and sieve bookkeeping. Scratch replays: 5,586 valuation cases and 131 rational samples for (1); full word and pair enumeration on eight §5 inputs outside the size regime; §4 at R=211,1051 including examples with extra words and nontrivial pairs before deletion. No asymptotic replay, independent proof of SW/BV/Linnik or of PUSH/HINGE minimality, LIULIFT citation audit beyond the sign, SEED/GRAFT or X p-letter comparison check, or priority check. These fixes not separately reviewed.
 
 Triage: BARRIER-SCOPED / METHOD-CX.
 
@@ -40,7 +40,7 @@ Both squares are `−M′ mod R`, and
 
 In fact `h|U` proves the cost identity. At a prime write `m,y,u,v,n` for the valuations of `M,r,U,V,N`. We have `m+u+v≤n`. The left product costs `|m−2(y−u)₊|+u+v`; this exceeds n exactly when `2y+v−u−m>n`, since the positive-sign branch of the absolute value cannot overrun. That is exactly the right-hand failure, since `2y+v−u−m≥−n`.
 
-Thus **even using cancellations in T**, plus yields a disjoint signed pair on this same budget, possibly the trivial case of a unit root (`M′` then already pays). The payment itself, hence any credit it protected by orientation, is unchanged. This does **not** reserve the credit separately in (1). Minus would also give a disjoint pair by the same conversion if the auxiliary `+1` word `r²P/M` fitted, using `s′/r′` rather than `r′s′/M′` for the payment. The auxiliary expense is not required for minus. Sections 3–5 show the distinction persists even if all other divisors are tried.
+Every payment w trivially yields the disjoint pair `r=s=1, J=w` of (8). The distinction is that **even using cancellations in T**, plus on a strictly decreasing path gives a disjoint signed pair with `s′=hP>1`: each selected edge exceeds 1 and at least one is selected. If `r′=1` then `M′` already pays, but the pair is still not two units. The payment itself, hence any credit it protected by orientation, is unchanged. This does **not** reserve the credit separately in (1). Minus would also give a disjoint pair by the same conversion if the auxiliary `+1` word `r²P/M` fitted, using `s′/r′` rather than `r′s′/M′` for the payment. The auxiliary expense is not required for minus. Sections 3–5 show the distinction persists even if all other divisors are tried.
 
 For nested `r_{i+1}|r_i` there is an additional shortcut. If j is the last selected edge and `r=r_{j+1}`, then P is an integer and `rP|r₁`. Thus `rP,r` are already a single pair in D giving the very same recombination, and minus simply uses the divisor P. In plus the unit in (1) is automatic. This targets ratios actually inside D. [SEED](../z133/SEED.md) §7 nests divisors on `4g′p+B²` but its debts need not divide the residuals and the product of its shift coordinates is even; [GRAFT](../z133/GRAFT.md) §§1–2 changes the divisor on `p+b²/(4g)` with even shift. Neither supplies the requisite roots on X or Y by nesting alone.
 
@@ -73,7 +73,7 @@ On Y also `4gabMc≡1 mod R`. Hence
 
     R | 16M⁴ c²−g²,     g ≡ −4M²c (a/b) mod R.                    (6)
 
-The congruence follows by multiplying the shift by g and substituting `g²b²≡−M`. A zero first dividend gives exactly (3). Otherwise `max(g,M,c) ≫ R^(1/6)`.
+The congruence follows by multiplying the shift by g and substituting `g²b²≡−M`. A zero first dividend gives exactly (3), impossible for `a≡b mod R` since R is odd and b a unit. Otherwise `max(g,M,c) ≫ R^(1/6)`.
 
 Here are the dyadic counting details. On X fix `g,b,M,c`: R divides the second dividend in (5), and a has `≤2^ω(R)` classes. On Y leave a and one further variable free. For each choice the fixed variables give a **nonzero** dividend divisible by R:
 
@@ -96,7 +96,7 @@ For `K≤R<2K` each free side of size V therefore saves `min(K,V)` up to constan
 
 by (5), giving `c>R^(.5+ε)` to leave free alongside a. All these Y cases have free-side saving at least `≫ K^(1+ε)` before root-class loss. This also bounds K by `O_ε(X₀^(1/ε))` from the volume; all sides are polynomially bounded. Sum the boxes, enlarging the absolute log exponent, and the geometric K tail to obtain (2). ∎
 
-The exceptions here are upper counts of primes where the method could work, not a prime-density guarantee for a proposed counterexample. In particular choosing H a sufficiently high log power makes (2) negligible among hard primes. The following two constructions check that neither the distinction between the signs nor the exception (3) is formal.
+The exceptions here are upper counts of primes where the method could work, not a prime-density guarantee for a proposed counterexample. In particular choosing H a sufficiently high log power makes (2) negligible among primes in each Mordell-hard class modulo 840. The following two constructions check that neither the distinction between the signs nor the exception (3) is formal.
 
 ## 3. Separating overlap from disjoint pairs on the whole shift
 
@@ -104,7 +104,7 @@ On Y the two families below have
 
     N=MgabC,    (a,b)=1,      R|a+b,     (ga)² ≡ (gb)² ≡ −M mod R. (7)
 
-Thus `ga,gb` pay at once with `W₂=gab|D`, but `g²ab∤D`; their common factor cancels. In each family the following stronger assertions hold:
+Thus `ga,gb` pay at once with `W₂=gab|D`, but `g²ab∤D`; their common factor cancels. The following stronger assertions apply only to the **retained** inputs in each construction, after the coprimality and squarefreeness restrictions and the deletion (10), with R sufficiently large for the clearing arguments. They are not claims about the CRT classes alone:
 
 * Across **all** choices of integral reserve `J|N`, the only positive integral roots `r|N/J`, `r²≡−J mod R` are precisely `ga,gb` at `J=M`.
 * Even with arbitrary positive rational reserves and roots, the disjoint test
@@ -139,7 +139,7 @@ Here
 
     C ≡ 2^(−2) 3^(−3) 5^(−4) mod R.
 
-In (10), if all other groups were `<R^.01`, both sides after substitution and clearing the bounded powers of 2,3,5 and the negative group exponents would be of absolute size `O(R^.16)<R/2`. Equality over the integers is impossible for a nonconstant word by pairwise coprimality and avoidance of 2,3,5. Thus (10) applies with `Y≍X₀R/F`; it is `o(X₀/(F log X₀))` since `R=(log X₀)^1000`. Keep any remaining p.
+In (10), if all other groups were `<R^.01`, both sides after substitution and clearing the bounded powers of 2,3,5 and the negative group exponents would be of absolute size `O(R^.16)<R/2`. Equality over the integers is impossible for a nonconstant word by pairwise coprimality and avoidance of 2,3,5. Thus (10) applies with `Y≍X₀R/F`; it is `o(X₀/(F log X₀))` since `R=(log X₀)^1000`. Keep any remaining p, taking R beyond an absolute threshold so that the clearing above is valid (in particular `2⁴3¹²5¹⁶ R^.16 < R/2`). At small R the CRT conditions can allow extra words and nontrivial pairs; see the review §1.
 
 For a constant exponent h on C the same clearing gives an exact signed identity on 2,3,5. The 2-exponent forces `h=0`. With `e_i` the exponents in W of the four other primes, each of absolute value at most two, the remaining tests are
 
@@ -165,7 +165,7 @@ Set
 
     R=(4A a²+1)/f,     p=4A a t−f,     b=tR−a,       N=Aab.
 
-Here `4A≡−2 (23)` and `2·14²≡1 (23)`, so R is integral; `R≡7 (8)`. We have `pR+1=4N` and (7) with `C=1`. For each a choose one class of t modulo `L=2·105·11` by requiring t even, `t≡1 (11)` and `p≡1 (105)`. Thus `p≡1 (840)` and these p form one reduced class modulo `4AaL` (`p≡−23` at 11 and a). The number b is prime to 2,3,5,7,11: at 11 it is `1−2`, and at 3,5,7 use `4Aa f b≡4Aa²+1+f` and the selected classes. It is also prime to R.
+Here `4A≡−2 (23)` and `2·14²≡1 (23)`, so R is integral; `R≡7 (8)`. We have `pR+1=4N` and (7) with `C=1` (swap a,b for the ordering in (3), since here `b>a` in the indicated dyad). For each a choose one class of t modulo `L=2·105·11` by requiring t even, `t≡1 (11)` and `p≡1 (105)`. Thus `p≡1 (840)` and these p form one reduced class modulo `4AaL` (`p≡−23` at 11 and a). The number b is prime to 2,3,5,7,11: at 11 it is `1−2`, and at 3,5,7 use `4Aa f b≡4Aa²+1+f` and the selected classes. It is also prime to R.
 
 **Prime count.** Sum over a, counting `X₀<p≤2X₀`. Bombieri–Vinogradov gives main count `≫X₀/log X₀` by `Σ_a 1/a ≫ 1` from fixed-progression PNT. Discard `a|b` at cost `O(Σ_a (X₀/a²+1))` by the t progression. For `7<q≤(log X₀)³` prime to `11R`, `q²|b` imposes one further reduced progression modulo `4AaLq²`: the t step is a unit at q, and `pR≡−1 mod q²`. The main fractions `1/φ(q²)` sum to less than `1/7`. Both uses of Bombieri–Vinogradov have moduli `≤X₀^.04` eventually and bounded multiplicity (a is larger than all the small q and recovered from the modulus), so errors are negligible. Larger squares in b cost
 
@@ -179,7 +179,7 @@ For constant exponent `e_b` on all of b write `e_2,e_M,e_a` for the other expone
 
     2e_2=4(e_a+e_b),    2e_M=3(e_a+e_b).
 
-Thus `e_a+e_b=2j`, `|j|≤1`. Substitution in the **unsquared** word gives `e_b+j` odd, so again exactly the list (11) contains every W. The canonical `a/b` or inverse forces J to use a and all of b by the squarefree digits there, with r using neither. Elsewhere the required zero digit forces `ν(J)=2ν(r)`; in (8) two canonical words then need at least four copies of any prime used by a root, impossible since N is cubefree. Each noncanonical word forces the entire 2-budget of two copies onto r (digit `±4`), so the second word would have to be canonical, impossible since the noncanonical word needs a or b on r. For integral r,J only digit `+4` can occur on 2 in a noncanonical word, and `2ν_M(r)−ν_M(J)=3`, `ν_M(r)+ν_M(J)≤3` then force `ν_M(r)=2,ν_M(J)=1`. This verifies both parts of §3 here too.
+Thus `e_a+e_b=2j`, `|j|≤1`. Substitution in the **unsquared** word gives `e_b+j` odd, so again exactly the list (11) contains every W. The canonical `a/b` or inverse forces J to use a and all of b by the squarefree digits there, with r using neither. Elsewhere the required zero digit forces `ν(J)=2ν(r)=2ν(s)` for two canonical words, so (8) costs `4|ν(r)|` at each such prime. This forces `ν(r)=ν(s)=0`: N is fourth-power-free, **not** cubefree, since `N=2²·11³·a·b`, with a prime and b squarefree, coprime to one another and to 22. In particular the available exponents are 2 at 2, 3 at 11 and at most 1 elsewhere. Each noncanonical word forces the entire 2-budget of two copies onto r (digit `±4`), so the second word would have to be canonical, impossible since the noncanonical word needs a or b on r. For integral r,J only digit `+4` can occur on 2 in a noncanonical word, and `2ν_M(r)−ν_M(J)=3`, `ν_M(r)+ν_M(J)≤3` then force `ν_M(r)=2,ν_M(J)=1`. This verifies both parts of §3 here too.
 
 Each p has `O(1)` possible a because `a|p+23`, so the prime count proves the claimed density. These soluble primes even have `11|p+1`; we have not rescued an input known to resist easier tests.
 
