@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: The subpower bound of [THROAT](THROAT.md) §§6–8 extends to the inputs of §3 (including odd n with all prime factors 1 mod 4), even allowing support and congruence exceptions as in §1. The resulting linear dependence on a bound for the product of two residual roots is sharp up to subpower factors (§4).
+Result: The subpower bound of [THROAT](THROAT.md) §§6–8 extends to the inputs of §3 (including odd n with all prime factors 1 mod 4), even allowing support and congruence exceptions as in §1. The resulting linear dependence on a bound for the product of two residual roots is sharp up to subpower factors (§4). At any polynomial dyadic scale in the direct range, finite minimum root products are almost always of order the label up to subpower factors (§5).
 
-Label: CONDITIONAL on Barreto–Price (BP) Corollary 1.4, including their unrefereed deduction from the empty-boundary rational Vojta inequality over ℚ; relative also to THROAT §§6–8 at `25c551dd9` for the surface, local polynomial calculation and height argument, to [SWITCH](../z87/SWITCH.md) §2, elementary divisor bounds and quadratic reciprocity. The lower examples in §4 are PROVED independently of BP, using Dirichlet for infinitely many primes and additionally Dirichlet GRH only for uniformity at every large hard prime. No independent audit of BP or the underlying height conjecture; no priority claim.
+Label: CONDITIONAL on Barreto–Price (BP) Corollary 1.4, including their unrefereed deduction from the empty-boundary rational Vojta inequality over ℚ; relative also to THROAT §§6–8 at `25c551dd9` for the surface, local polynomial calculation and height argument, to [SWITCH](../z87/SWITCH.md) §2, elementary divisor bounds and quadratic reciprocity. The lower examples in §4 are PROVED independently of BP, using Dirichlet for infinitely many primes and additionally Dirichlet GRH only for uniformity at every large hard prime. §5 feasibility and upper prices PROVED elementary, lower prices CONDITIONAL on (3), count of eligible prime labels additionally relative to Dirichlet GRH. No independent audit of BP or the underlying height conjecture; no priority claim.
 
 Scope: Uniform **upper** bounds, not a way to pay, not finiteness at unbounded height, not unrestricted n. We count words, not all possible root/reserve decompositions. Our denominator hypothesis holds in particular when n has only prime factors `1 mod 4`, including all hard primes.
 
@@ -99,3 +99,20 @@ Choose `Y/2<r≤Y`, `4|r`, `r²≡−p mod l` (soluble by reciprocity), with no 
     4/p = 1/X + l/(pX) + r²/(pX).
 
 These are distinct direct slots with reduced numerators `1,r²`. Thus the exponent of Y in (3) cannot be lowered, even with one integral unit fraction in the remainder. This is a lower bound for **unpaid** splits; it says nothing about whether one can take `r=s=1`.
+
+## 5. The price at each label
+
+For positive reduced `R/Z`, R odd, let `P(R,Z)` be the minimum product of the square roots of the two reduced numerators among all splits into positive rationals with both numerators squares. Use infinity for the empty set. Thus `P=1` is the actual two-unit test. Write `R=λ₀ M` with `λ₀` a square and M squarefree, not necessarily coprime to `λ₀`. Then
+
+    P<∞  iff  there is g|Z with −g a unit square modulo M.
+    If finite, P ≤ R · 10^{1+ω(RZ)}.                                (4)
+
+Compare [BYPASS](../z133/BYPASS.md) §§1–2,5 for necessity in the split dictionary and the prime least-nonresidue upper example; (4) gives a uniform converse even with square factors and a large Z.
+
+Indeed in §4 the two reduced numerators are `λ u/(u,Z)` and `λ v/(v,Z)`; the terms after λ are coprime. Thus λ must be square and divides `λ₀`. Write `u=e i², v=f j²` with `ef|Z`. Modulo M we have `e i²+f j²≡0`, with i,j units by reduction, so take `g=ef`. Conversely choose one root class `r₀` of `g r₀²≡−1 mod M`. We want `r≡r₀ mod M` positive, coprime to Z, with `(R,gr²+1)=M`. On writing `r=r₀+Mh`, primes of Z forbid one class of h each. At a prime q of M with `q²|R` forbid the single class giving a zero modulo `q²` (the root is simple). At primes of R outside M forbid at most two classes giving a zero modulo q. These primes are odd, so there is always room. For `k=ω(RZ)`, inclusion-exclusion in the first `10^{k+1}` nonnegative h counts at least `10^{k+1}3^{−k}−3^k>0` choices by CRT, taking `1≤r₀≤M` (also for M=1). The ratio `u/v=gr²/1` then gives the two reduced numerators `λ₀ r², λ₀`, as required. This proves (4).
+
+**Consequence at a prescribed prime, conditional on BP.** Take any sufficiently large prime `p≡1 (4)`, numerator four, and any fixed `0<δ<1, 0<η<1`. At each of the three faces with `p^δ≤T≤p/2`, `T<R≤2T`, `R≡3 (4)`, `R<p`, the polynomial budgets Z are `p(p+R)/4` (X), `p(R+1)/4` (S), `(pR+1)/4` (Y). With at most `O_{δ,η}(T^{1−η/2})` exceptional R, each minimum is either infinite or
+
+    T^{1−η} < P(R,Z) ≤ T^{1+η}.
+
+For the upper side use (4) and `ω(RZ)≪log p/log log p`; for the lower side each label identifies a separate first denominator on that face, so take `H=4p³`, `Y=T^{1−η}` in (3) and exponent sufficiently small depending on δ,η. This does not exclude sparse labels with cost one. The finite alternative is nonvacuous: additionally relative to Dirichlet GRH, there are `≫_δ T/log T` prime R in each such dyad with `R≡3 (4), (p/R)=−1`, by the same prime-character estimate as in §4. On both X and S take `g=p` in (4), so on a proportion tending to one of **these prime labels** the estimate holds simultaneously on X and S. On Y we do not assert this supply. The average here is only over labels, never over the prescribed prime.
