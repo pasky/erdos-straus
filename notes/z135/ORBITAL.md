@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: For each sufficiently large prescribed prime least nonresidue ℓ, the first negative layer from 1 can have depth `z ≍ ℓ^{1/(1+ρ)}` (`ζ(ρ)=2`), with exponentially many eligible negative vertices and all three slots empty throughout the ball; at the activating parent the actual divisor ratios miss **only** −1.
+Result: For each sufficiently large prescribed prime least nonresidue ℓ, the first negative layer from 1 can have depth `z ≍ ℓ^{1/(1+ρ)}` (`ζ(ρ)=2`; achievable, not claimed optimal), with exponentially many eligible negative vertices and all three slots empty throughout the ball; at the activating parent the divisor ratios of `X_z` (equivalently `p X_z`) miss **only** −1.
 
 Extension (§7): The same conclusions at the same depth even with both `y|p+x` and `y|px+1` as arrows, on a separate prime family. The constant numerator of a reduced affine vertex cannot increase when following a split quadratic to a moving child.
 
@@ -10,7 +10,7 @@ Label: CONDITIONAL on the quantitative Hardy–Littlewood prime-tuples hypothesi
 
 Scope: Infinitely many soluble primes per ℓ. The graph takes every divisor below p of `p+x` from the current x, without a color restriction. All three slots at visited levels are tested, not all used to generate edges. No obstruction to other roots, later layers, or unrooted forcing. No ES proof or disproof.
 
-Review: none.
+Review: Cross-lab hostile [Opus 5.5](../../data/z135/xreview/REVIEW_ORBITAL_OPUS.md), `241a4c657`, ACCEPT-WITH-FIXES on `169125c80` (base `189688fc7`, §7 extension `169125c80`). Checked §§1–7 and §8’s table by hand, line by line. R1–5: exponent boxes for all 14 eligible W below 700, ordered-factor count for integer `T<1500`, symbolic §6 identities and sampled §7 split algebra, formal trees at `z=11,43,59`, all four §8 rows. No recheck of the DEDEKIND_ES decoder, z122 WILD beyond restated arguments, other comparisons, priority or Lean; no numerical instance of the conditional construction. F1–7 addressed here; edits not re-audited.
 
 Triage: BARRIER-SCOPED / METHOD-CX.
 
@@ -38,9 +38,9 @@ Assume that any fixed admissible list of k distinct nonproportional integer affi
 
 * `d=z`; the only parent in `B_{z−1}` sending an edge to a negative is z, reached by `1→2→…→z`. At least `2^{(1/4−o(1))z}` different negative children are eligible, all on shortest mixed cycles through 1.
 * The divisors of `X_z` occupy exactly half the units modulo z; their ratios occupy **every unit except −1**. Both assertions remain true with `p X_z` instead. There are `(1/4+o(1))z` distinct negative primes in `X_z`.
-* Every slot (1) at every eligible `x∈B_z` misses. Yet p has a (★) solution.
+* Every slot (1) at every eligible `x∈B_z` misses. Yet p has a (★) solution, where ★ is the `c=1` Type II line `p=4uBC−u−B` ([FRONTIER §2.1](../../FRONTIER.md)).
 
-The asymptotics in z are as ℓ grows; the infinitude in p is after ℓ is fixed. Neither the location of the **unrooted** shortest mixed cycle nor the smallest successful denominator is optimized here.
+The asymptotics in z are as ℓ grows; the infinitude in p is after ℓ is fixed. This achievable depth comes from the ℓ-digit budget against `O(z^{1+ρ})` formal entries. The general upper bound here is only `d<ℓ` in (2); whether d can reach `ℓ^{1−o(1)}` is open. Neither the location of the **unrooted** shortest mixed cycle nor the smallest successful denominator is optimized here.
 
 ## 3. Counting the complete affine list
 
@@ -83,7 +83,7 @@ Prescribe p as in (4), `p≡−v mod U`, and `p≡−z+R_i mod R_i²` for each i
 
 Use a single arithmetic progression, to enough precision at all denominator primes and all primes through the number of forms to make the forms integral and units at these primes, with all prescribed congruences. At larger primes outside this modulus there are fewer forbidden residues than the prime (the slopes are positive; include all primes dividing any slope numerator in the modulus too). The resulting integer forms are primitive: primes in the modulus see units, the others nonzero slopes. Discard duplicates. Thus §2 supplies `≫ T/(log T)^K` candidate p of size `≍T` for fixed parameters, K the final list length. We shall discard `O(T^{1/2+o(1)})` values in §6. All implicit constants hereafter may depend on the fixed data.
 
-These primes have the required least nonresidue by reciprocity. They are soluble: `p+v=U j`, `U=4tv−1`, giving `p=4tvj−v−j` (denominators `tvj,ptj,ptv`). Also `P≡1 mod 4` and `P≡λ^{−M} mod z`. Each `χ(R_i)=(−z/R_i)=(R_i/z)=−1`. Thus `X_z=W R P` has M or `M+1` negative primes. Its divisor exponents to base λ modulo z run over
+These primes have the required least nonresidue by reciprocity. They are soluble: `p+v=U j`, `U=4tv−1`, giving `p=4tvj−v−j`, i.e. ★ with `(u,B,C)=(v,j,t)` (denominators `tvj,ptj,ptv`). Also `P≡1 mod 4` and `P≡λ^{−M} mod z`. Each `χ(R_i)=(−z/R_i)=(R_i/z)=−1`. Thus `X_z=W R P` has M or `M+1` negative primes. Its divisor exponents to base λ modulo z run over
 
     [0,M]+{0,−M}+{0,g}=[−M,M+g].
 
@@ -111,7 +111,7 @@ by cancelling the common factors and interchanging the sides if necessary. We ha
 
     c=−(−z)^e Z(0),    Z(0)=−z/4 or 1/4
 
-when Z is written as an affine function of x. The denominators are units modulo x because `(x,4z)=1`. None is integral. From `Z=O_D(x)`, J lies on one of finitely many lines `J=c+t x`, where t has bounded magnitude and bounded denominator. On any line occurring infinitely often, J is nonconstant and proportional to Z: after clearing denominators the determinant of their affine coefficients has square divisible by an unbounded integer (use `J|Z²`). But then `J/Z=−(−z)^e` is positive and ≤1, so it is `1/z`. This would give `z|Z`, i.e. `D≡−1 mod z` since `p≡1 mod z`. That is impossible: `D≡λ^{i−g}` with `0≤i≤M`, and `|i−g|<N/2`. This excludes those slots for large p.
+when Z is written as an affine function of x. The denominators are units modulo x because `(x,4z)=1`. None is integral. From `Z=O_D(x)`, J lies on one of finitely many lines `J=c+t x`, where t has bounded magnitude and bounded denominator. On any line occurring infinitely often, J is nonconstant and proportional to Z: writing `Z=αx+β`, we have `δ=tβ−αc=tZ−αJ`. Clearing fixed denominators, `J|Z²` implies `J|(mδ)²` for fixed m with `mt,mα` integral, so `δ=0` as J grows. But then `J/Z=−(−z)^e` is positive and ≤1, so it is `1/z`. This would give `z|Z`, i.e. `D≡−1 mod z` since `p≡1 mod z`. That is impossible: `D≡λ^{i−g}` with `0≤i≤M`, and `|i−g|<N/2`. This excludes those slots for large p.
 
 ## 6. The moving inverse slot
 
@@ -159,7 +159,7 @@ Indeed `(f,c)=1` by `(A,D)=1`. Write `s=(a+b)/f, t=(f+c)/b`. At a moving child w
 
 Since `d|st`, `d/L|t`, giving `B′≤b t=f+c≤a f+b c=B`. Also `D′|f s`, so every prime of `D′` divides D or `h+1`. The other factor is symmetric. This is the reason repeated arbitrary choices of the quadratic branch cause no blowup in the constant numerator.
 
-On direct moving steps B also cannot increase after reduction. Hence `B≤z+1` throughout. If `D>2(z+1)` then `h=1`, `A>D/2`, and `B²<4AD`: no inverse split is possible. By the denominator property every D has prime factors ≤`z+1`.
+On direct moving steps B also cannot increase after reduction. Hence `B≤z+1` throughout. If `D>2(z+1)` then `h=1`, `A>D/2`, and `B²<4AD`: no inverse split is possible. By the denominator property every D has prime factors ≤`z+2<ℓ`, allowing even §3’s overcount from the constant `z+1`.
 
 **Cost of the last split.** The count of distinct formulas is still `O(z^{1+ρ})`. In fact take all possible split parents, not just reachable ones, with `H≤h<2H` dyadic. Swap u,v if needed so that `a/b≤c/f` (this exchanges `(a,b)` with `(c,f)`). We have
 
@@ -183,7 +183,7 @@ For a moving child in (5) let `S=R/r`, so `D=4S` and `x=(p+z)/(4S)`. Request als
 
     (p²+z p+4S)/(4 S(W+S)) = Y_x/G,   G=(W+S)/4.
 
-Here G is an integer since `S≡1 mod 4`. The discriminant `z²−16S` is negative for `S>1` and strictly between consecutive squares for `S=1` and large z. At ordinary primes the value at `p=1` is the unit `1/S`; at ℓ use `S≡1` and the extra excluded digit. At U evaluate at `−(4z+3)` and enlarge U if needed. No `R_i` divides `W+S`: if `R_i∤S` the residue of S is a product of earlier primes, too small. When `R_i∤S`, the numerator at `−z` is `4S`, a unit at `R_i`. When `R_i|S`, vary the prescription of §4 to `p≡−z+c_i R_i mod R_i²` with a nonzero digit `c_i`. After dividing the numerator by `R_i` its residue is `−z c_i+4S/R_i`, so at most one further digit per S is lost. We may choose every `R_i>2^M+2` in advance; none of the earlier tests needed a specific nonzero digit.
+Here G is an integer since `S≡1 mod 4`. The discriminant `z²−16S` is negative for `S>1` and strictly between consecutive squares for `S=1` and large z. At ordinary primes the value at `p=1` is the unit `1/S`; at ℓ use `S≡1` and the extra excluded digit. At U evaluate at `−(4z+3)` and enlarge U if needed. No `R_i` divides `W+S`: if `R_i|S` then `W+S≡W mod R_i`; otherwise the residue of S is a product of earlier primes, too small. When `R_i∤S`, the numerator at `−z` is `4S`, a unit at `R_i`. When `R_i|S`, vary the prescription of §4 to `p≡−z+c_i R_i mod R_i²` with a nonzero digit `c_i`. After dividing the numerator by `R_i` its residue is `−z c_i+4S/R_i`, so at most one further digit per S is lost. We may choose every `R_i>2^M+2` in advance; none of the earlier tests needed a specific nonzero digit.
 
 All other forms of §4 are retained. The congruence and primitive-polynomial argument there applies, using now twice the list length as small-prime cutoff and including primes dividing any leading coefficient numerator. An invertible affine change of variable preserves irreducibility over the rationals. Schinzel H gives simultaneous prime values for infinitely many p.
 
