@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: Paying dependences on disjoint rational roots compress to pairs. S adds only repeats, mixed X has a distinct-root branch with a power tail off it, and on Type II triples with sufficiently small static label the exact test is **repeat or even one-leg**. Both success and failure can occur at the same hard prime.
+Result: Paying dependences on disjoint rational roots compress to pairs. S pays only repeats. On X at `R≥T` outside (4), distinct pairs occur at `≪P(log(2P))^C/T^(1/3)` primes `P<p≤2P` (§4); see [OFFSET](OFFSET.md) §1 for the separate Y bound. On Type II triples with smaller static label `m=4AUt−1` (the S shift) satisfying `p≥(m+1)^7`, the exact §5 list-output test is **repeat or even one-leg** (`U=1`, V even, the even branch of López A). Both success and failure can occur at the same hard prime.
 
 Label: PROVED elementary (§§1–6, §4 also Mertens' estimate); §7 additionally relative to PNT in fixed progressions and Brun–Titchmarsh. No priority claim.
 
-Scope: At a prime `p≡1 (8)`, [VEER](../z134/VEER.md) §6 with incoming `b=1`, arbitrary rational M and roots, actual product budget. Not overlapping paths, not a bare pair with independent signs, not the fractional inequality. Repetitions allowed, the rational 1 forbidden as a root. No supply at every prime.
+Scope: At a prime `p≡1 (8)`, [VEER](../z134/VEER.md) §6 with incoming `b=1`, positive rational M and roots, actual product budget. Only dependence outputs (§5), not arbitrary spending of leftover letters, overlapping paths, a bare pair with independent signs, or the fractional inequality. Repetitions allowed, the rational 1 forbidden as a root; residues `±1` and `M≡−1` allowed. No supply at every prime.
 
-Review: none.
+Review: Internal hostile cross-lab [Opus](../../data/z135/xreview/REVIEW_ALLOY_OPUS.md) `29adc0ad2`, ACCEPT-WITH-FIXES at `12eacb0d3`. Hand audit §§1–7; independent scratch replay of the repeat and letter tests on 2,572 triples (1,015 non-repeat) at all 86 primes `p≡1 (8)` through 2,593, 12 targeted §6 cases, three §7 primes, §§1,3 controls and 1,229 S pairs below 1,500. No check of §4's explicit constants/log powers, the CRUX comparison, priority or the underlying VEER, DEDEKIND, OFFSET and standard analytic inputs. OFFSET §1 interface read at `332125421`; [separate review](../../data/z135/xreview/REVIEW_OFFSET_OPUS.md) `d0cbf452d`, current OFFSET pointer `9900ebd3d`. Post-review clarifications not separately re-audited.
 
 Triage: BARRIER-SCOPED (with a positive exception to distinct-pair rarity).
 
@@ -69,11 +69,20 @@ Here L is `3 mod 4`, and `U,V,t` are pairwise coprime. To see completeness, clea
 
 Equivalently the integer `A(UVt)²` is not fourth-power-free. In fact prime roots alone suffice for this part. This criterion does not impose `M≢−1`.
 
-*Proof.* At a fixed payment w, `M=r²/w`. At q let `z=ν_q(Z)`, `l=|ν_q(w)|`. For a root spending j positive slots at q the minimum cost, choosing the sign, is `2j+|2j−l|=max(l,4j−l)`. Thus a repeat is possible iff some q has `z+l≥4`; choose w or its reciprocal to take `r=q`. The p-letter cannot qualify. At X-II or Y-I the paying ratio in (3) is `U/V` at R=L; the budget away from p is `AUV`. At X-I the ratio is `pU/t`, budget `AUt`, and at S-II the ratio is `U/(pt)`, budget `AUt`, allowing the other leg whenever in range. These are exactly the dictionaries from (2) by VEER §6: taking the reduced ratio fixes the two exposed coprime factors and leaves A. Thus `z+l≤α+2β` at each `q≠p`, and equality is available there: if necessary to expose t, use the smaller U in X-I or S-II. Indeed the extra shifts are respectively
+*Proof.* At a fixed payment w, `M=r²/w`. At q let `z=ν_q(Z)`, `l=|ν_q(w)|`. For a root spending j positive slots at q the minimum cost, choosing the sign, is `2j+|2j−l|=max(l,4j−l)`. Thus a repeat is possible iff some q has `z+l≥4`; choose w or its reciprocal to take `r=q`. The p-letter cannot qualify. Here are **all** presentations up to inverting w, with `W∈{U,V}` and the range in §1 enforced:
+
+|presentation|R|w|Z away from p|
+|---|---|---|---|
+|X-II|L|`U/V`|`AUV`|
+|Y-I|L|`U/V`|`AUV`|
+|X-I|`4AWt−p`|`pW/t`|`AWt`|
+|S-II|`4AWt−1`|`W/(pt)`|`AWt`|
+
+These follow in both directions from (2) by VEER §6: taking the reduced ratio fixes the two exposed coprime factors and leaves A. The receiving slot is the unique p-free slot in X-II, the unique p-multiple in Y-I, either in-range p-free slot in X-I, or either in-range p-multiple in S-II. Thus `z+l≤α+2β` at each `q≠p`; equality is attained for primes of U and V by X-II or Y-I, for primes of t by S-II or X-I with `W=U`, and for other primes away from p in every presentation. Indeed with `W=U` the shifts in X-I and S-II are respectively
 
     4AUt−p=(4AU²+1)/L < p,         4AUt−1=(p+4AU²)/L < p.
 
-The first uses `4AU(V−U)>2`, the second `4AU²<p+L` and `L≥3`. The formulas give the required opposite residues directly. ∎
+The first uses `4AU(V−U)>2`, the second `4AU²<p+L` and `L≥3`. With `W=V` the X-I shift exceeds p, while the S-II shift is included only if below p. The formulas give the required opposite residues directly. ∎
 
 ## 3. A distinct mixed pair with no rarity requirement
 
@@ -109,7 +118,7 @@ There can be overlap. This is a sufficient family, not a necessity statement for
 
     ≪ P (log(2P))^C / T^(1/3)
 
-for an absolute C. We exclude (4) only at that R. No primality of R or integrality of M is needed. The loss is deliberately not optimized.
+for an absolute C. Here distinct means `r≠s` as rationals and the budget requires `B(r)B(s)B(M)|px`. We exclude (4) only at that R. No primality of R or integrality of M is needed. Compared with the prime count, the bound is nontrivial only once `T^(1/3)≫(log P)^(C+1)`; C is not computed.
 
 **Proof.** Write `x=abcdefh`, `r=a/b, s=c/d, M=e/f` apart from the one p, which may be unused. If used, by swapping the roots and inverting both roots and M together if needed, insert p in the numerator of M or r. Each displayed ratio is reduced. All variables and 2 are units modulo R. Below congruences are modulo R and `σ=±1`.
 
@@ -131,13 +140,13 @@ for some absolute J: remove the `O_K(1)` prime factors larger than Y and group t
 
 ## 5. Exact test on a given ET witness
 
-Here **output** of a list means using VEER §6's dependence itself: multiply evenly many selected roots with exponents `±1` summing to zero for a minus product, or summing to two and divide by M for a plus product. These are precisely the exponent counts in its telescoping constructions after zeros are removed. A witness obtained by spending unrelated leftover letters instead is not the output being classified. Either orientation of the final ratio gives the same triple.
+Here **output** of a list means using VEER §6's dependence itself: multiply evenly many selected roots with exponents `±1` summing to zero for a minus product, or summing to two and divide by M for a plus product. These are precisely the exponent counts in its telescoping constructions after zeros are removed. A witness obtained by spending unrelated leftover letters instead is not the output being classified. Either orientation of the final ratio gives the same triple. Repeats include the two-term plus output `r²/M`. As in (1), roots may be `±1` modulo R but may not equal 1 as rationals. If that trivial root were allowed, **every** presentation would qualify by `r=s=1`, `M=1/w`.
 
 **A pair suffices even for a specified output w.** In the minus case split off a factor r of exponent +1 and take `s=r/w` as the complementary signed product. It has `s≡−r` and is disjoint from r in the budget sense. If necessary invert the expression for w by reversing the exponent signs. Should every split give `s=1`, the m positive-exponent roots were all w and the m negative-exponent roots all `1/w`, implying `w=w^(2m)`, impossible. In the plus case write `E=Mw`; there are `m+1` positive and `m−1` negative exponents. Split off a positive-exponent root r and use `s=E/r`, so `s≡r`. If no such split works, all positive-exponent roots equal E, which is not 1, and the product of the negative-exponent roots is `E^m`. This requires `m≥2` and spends at least `2m+1≥5` slots at any prime of `B(E)`. By §2 a repeat then pays w (possibly changing M). This refinement concerns (1) without an extra ban on `M≡−1`.
 
 **Letter test.** Check the repeat criterion first. If it fails on the triple, try each of its allowed face presentations in §2. At one presentation take the reduced paying ratio w, with slack `C=Z/B(w)`. For clarity, on X-II the slack is **pA**; on the other presentations it is A. By the failed repeat test we have `z+l≤3` at every prime in the notation of §2. In particular w uses each of its letters `q^{ν_q(w)}` only once. The presentation is obtainable iff either of the following holds.
 
-1. **Equal sign.** Make two nonempty products r,s using disjoint subsets of the letters of w in their given directions. In forming them one may additionally use each `q²|C` (q prime) once with either direction on either side, or once on each side in opposite directions. Require `r≡s (R)`. Nonemptiness refers to the final products.
+1. **Equal sign.** Make two nonempty products r,s using disjoint subsets of the letters of w in their given directions. In forming them one may additionally use each prime q with `q²|C` and `q∤B(w)` once with either direction on either side, or once on each side in opposite directions. Require `r≡s (R)`. Nonemptiness refers to the final products.
 2. **Opposite sign.** Split the letters as `w=u v` with both products nonempty. Require `−u²` modulo R among the ratios of divisors of C. There is also the endpoint alternative: C itself funds a repeat, i.e. `B(c)² B(M)|C`, `c²≡−M`, `c≠1` for some c,M. This alternative can be omitted when testing for existence of **any** payable triple at p, since its repeat already pays one by §2.
 
 Indeed in 1 take `M=rs/w`. At q put `i=ν_q(r), j=ν_q(s), n=ν_q(w)`. The condition is `|i|+|j|+|i+j−n|≤z`. For `n=±1`, `z≤2` forces the left side to be 1 by parity, giving exactly the directed rule. For `n=0`, `z≤3` forces it to be at most 2, giving exactly the additional rule. In 2 use `r/s=w`; at a prime of w there is no room for overlap since `z≤2`. Elsewhere the root exponents agree. Thus `r=cu, s=c/v`, with `B(c)²B(M)|C`. If both u,v are nonempty we may replace M by `M/c²` and c by 1. If either is empty then `c≠1` and `c²≡−M`. Conversely the endpoint uses `r=cw,s=c` and the other case uses `r=u,s=1/v`. The ratio-of-divisors condition is exactly `B(M)|C` after reduction. All these operations preserve the required output. ∎
@@ -146,11 +155,11 @@ Thus to test existence across **all** solutions one needs no separate search ove
 
 ## 6. A pointwise short-label dichotomy for Type II
 
-**Theorem.** For a Type II triple in (3) put `m=4AUt−1`, the smaller static label. If
+**Theorem.** For a Type II triple in (3) put `m=4AUt−1`, the smaller static label (the S-II shift with `W=U`). If
 
     L > 28 A⁴ U⁶ t²,       in particular if p ≥ (m+1)^7,              (5)
 
-then the triple is obtainable as a list output iff
+then the triple is obtainable as a list output in the sense of §5 (VEER §6 dependence output, not a witness obtained by spending leftover letters) iff
 
 * `A(UVt)²` is divisible by a fourth power of a prime, **or**
 * `U=1` and V is even.
@@ -181,7 +190,7 @@ Consequently both k and l are below `4DU²t²`, and `R≤28A⁴U⁶t²`, a contr
 
 ## 7. Both outcomes together on hard primes
 
-There is a positive lower relative density of primes `p≡1 (840)` with **two** Type II triples in the range of (5), neither admitting repeats: one is paid by a distinct disjoint pair, the other by no disjoint list. In particular the linear scale in the exception to §4 is real even on witnesses without repeats, and not every ET witness can serve as the terminal payment.
+There is a positive lower relative density of primes `p≡1 (840)` with **two** Type II triples in the range of (5), neither admitting repeats: one is paid by a distinct disjoint pair, the other by no disjoint list. This concerns only list outputs in the sense of §5 (VEER §6 dependence outputs, not witnesses obtained by spending leftover letters). In particular the linear scale in the exception to §4 is real even on witnesses without repeats, and not every ET witness can serve as that terminal payment.
 
 Take
 
