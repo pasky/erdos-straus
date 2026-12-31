@@ -8,7 +8,7 @@ Label: PROVED elementary (§§1–5; finite examples by trial division and displ
 
 Scope: At a prescribed prime, one actual VEER face at a time. The unconditional exits have **input hypotheses on that face**, not guaranteed by sign or subgroup information. No ES conclusion for arbitrary p.
 
-Review: none.
+Review: **Cross-lab review owed** at `5a89ae4bf`. The author’s labels above are provisional. Preserved at z135 close when the Claude usage meter was unavailable near the review ceiling. No promoted result depends on this note.
 
 Triage: NULL (sufficient tests, no supply at a prescribed prime).
 

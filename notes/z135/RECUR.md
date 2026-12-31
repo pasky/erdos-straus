@@ -10,7 +10,7 @@ Label: PROVED §§1–4 relative to Dirichlet GRH (external Lean checks reported
 
 Scope: Only a projected hit on X, not a hit modulo the whole label. Actual payment under the extra test in §1. No supply of that test, no ES conclusion at all primes or all large primes.
 
-Review: none.
+Review: **Cross-lab review owed** at `8a02db753`. The author’s labels above are provisional. Preserved at z135 close when the Claude usage meter was unavailable near the review ceiling. No promoted result depends on this note.
 
 Triage: NULL (prescribed-p partial, not a record).
 

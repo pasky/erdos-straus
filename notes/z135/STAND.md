@@ -8,7 +8,7 @@ Label: PROVED rel. PNT and Mertens, quadratic reciprocity, elementary planar red
 
 Scope: `p≡1 (8)` prime, `0<ε≤1/2` fixed, ℓ sufficiently large depending on ε. The estimates are uniform in p, not statements for almost all p. The numerators need not be squares or linked, and need not be one. No proof of ES or eventual ES.
 
-Review: none.
+Review: **Cross-lab review owed** at `852a2f3f5`. The author’s labels above are provisional. Preserved at z135 close when the Claude usage meter was unavailable near the review ceiling. No promoted result depends on this note.
 
 Triage: NULL for ES; pointwise partial on the restricted packet search, with actual cancellation and boundedly many unfunded prime factors (§4).
 

@@ -8,7 +8,7 @@ Label: PROVED elementary (trial division for the finite checks). No priority cla
 
 Scope: One actual divisor budget at a time. The initial subgroups in §4 are forced at p, the subsequent demands are not. No claim of ES at every prime.
 
-Review: none.
+Review: **Cross-lab review owed** at `0e70aeb61`. The author’s labels above are provisional. Preserved at z135 close when the Claude usage meter was unavailable near the review ceiling. No promoted result depends on this note.
 
 Triage: NULL (positive exits with unforced hypotheses).
 
