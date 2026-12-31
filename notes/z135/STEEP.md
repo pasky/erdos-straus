@@ -2,13 +2,15 @@
 
 ## §0
 
-Result: Infinitely often at soluble hard primes, **simultaneously on every linked X and Y prime-power shift**, no two distinct integral roots are funded at any integral M; at arbitrary polylogarithmic-height rational M not even one integral and one rational root are jointly funded, repeats allowed. The remaining two-rational test at such M is confined to a narrow range of R (§1).
+Result: For each fixed `b≥2`, infinitely often at soluble primes `p≡1 (840)` with large least quadratic nonresidue ℓ as below, **simultaneously on every linked X and Y prime-power shift**, no two distinct integral roots are funded at any integral M; at rational `B(M)≤L^b` not even one integral and one rational root are jointly funded, repeats allowed. The remaining two-rational test at such M is confined to the polylogarithmic window `L^1.03<R<L^2.7`, `L=log X` for `X<p≤2X` (§1).
 
 Label: PROVED rel. Dirichlet GRH (as in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; external Lean verification reported there, unrefereed; transfer not formalized), the classical GRH prime number theorem in progressions, PNT, quadratic reciprocity, CRT, elementary divisor bounds, Mertens, Selberg upper-bound sieve and Shiu's theorem (forms specified below). Internal, no priority or effective onset claim.
 
-Scope: Method obstruction, **not ES failure**. Two positive reduced ratios with disjoint costs in the sense of divisibility, not necessarily coprime to one another; both global signs, X with or without the p-letter. No exclusion of all payments on linked shifts, of arbitrary M with both roots rational at all heights, or of shifts not linked to the least nonresidue. Precise exceptions for repeats below. No lower bound at an input assumed insoluble.
+Scope: Method obstruction, **not ES failure**. For one prescribed prime `10^−5 L≤ℓ≤2·10^−5 L` the population with that least nonresidue occupies relative proportion `∼2^{−(π(ℓ)−4)}=X^−o(1)` among primes `1 mod 840` in the dyad (§2); this tends to zero. No typical-prime or bounded-ℓ inference: the factor `1/ℓ≍1/L` is essential at the four-slot boundary. Two positive reduced ratios with disjoint costs in the sense of divisibility, not necessarily coprime to one another; both global signs, X with or without the p-letter. No exclusion of all payments on linked shifts, or of arbitrary M with both roots rational at all heights. For unlinked shifts only the tail specified in §1 applies. Precise exceptions for repeats below. No lower bound at an input assumed insoluble.
 
-Review: pending.
+Purely asymptotic: the §5 saddle estimate is `O_b((log log X)^−.01)` (hence also `O_b((log log log X)^−.01)`); the Rankin step in (12) uses `(log Q)^.0001` eventually dominating even `10³ log log Q`. No finite-range consequence or numerical test of the onset.
+
+Review: Hostile cross-lab [Opus](../../data/z135/xreview/REVIEW_STEEP_OPUS.md) `7773a5805` on `64db28e9c`, ACCEPT-WITH-FIXES. Hand audit §§1–6 including payments, population, weighted counts, rank tables, Hölder, four-slot saddle, repeats and tail; symbolic check of the corner identities and exponent arithmetic including §7's bound. Shiu/Selberg at hypothesis level, sieve remainder and GRH errors at order-of-magnitude level; Y large triples by collinearity, not every basis choice, X reduction by symmetry not independently checked. No recheck of source-note references, ★ convention, Lean-GRH provenance or finite census. These scope and §6 fixes not separately reviewed.
 
 Triage: BARRIER-SCOPED (the prime-shift proposal in [VEER](../z134/VEER.md) §§6–7 with an extra least-nonresidue link).
 
@@ -16,7 +18,7 @@ STATUS delta: none.
 
 |Screen|Check|
 |---|---|
-|F1 odd squares|The negative sign at ℓ cannot be imposed at a unit square.|
+|F1 odd squares|The population requires `(p/ℓ)=−1`; replacing p by an odd square gives symbol 0 or +1, so the linked-square argument does not start.|
 |F2 numerator eight|Division by four in both shifted integers and the separately planted ★ use numerator four. No transport to 8/131 or 8/241.|
 |F3 composite zeros|The sampling and X-letter argument are for primes, not 4545.|
 |F4 restricted controls|No universal ★, López or single-field claim at 409,2521,3361. Solubility of the counterexamples to a method is imposed separately.|
@@ -49,6 +51,8 @@ Among primes `X<p≤2X`, `p≡1 (840)` with this least nonresidue, a proportion 
 
    This includes `M=ℓ` and all adaptations of M within the bound, whether or not they spend ℓ. In particular, even a repeated integral root (the single-root double-cost test) fails here.
 3. For unrestricted rational `M,r,s` with `r≠s`, (1) requires `R>L^1.0001`.
+
+Items 1–2 hold even without the link when `R>L^K`, `K=100000(b+1)`: §6 then excludes the indicated pairs altogether. The link is used for the smaller shifts; item 3 is only an exclusion through `L^1.0001` for linked shifts and needs no §6.
 
 These are exclusions of *pairs*. A single divisor representing a root, at single cost, is a different target. At unrestricted M one must not drop `r≠s`: for example a direct hit `M≡−1` always gives the repeated root 1. The proof does not exclude repetitions of nonunits there either. The X assertion includes the p-letter anywhere allowed by the stated shapes, positive or negative exponent in a ratio; it does not split p. No conclusion for arbitrary composite R with mixed local signs.
 
@@ -256,7 +260,15 @@ Use dyadic boxes of the seven slots (a slot fixed to 1 costs 1), with sizes also
 * I with p absent: the three sets `AG, CG, EG` and expressions of §4. With p in A: `AG, CE` of §4. With p in C: `CG, E, A` respectively use `E²+A`, `4AC²G−ε`, `4C²E²G+ε`. Swap for p in E.
 * Small M with p absent: each root axis together with G, using the other root equation. With p in C by inversion and swapping: the three sets and expressions in §4.
 
-Thus R costs `Q^o(1)` here. Some nonzero column has size `≫Q^.3`: without p use a root equation `BC²+AD²` (or `C²+A` in I); with p in C use the other root equation; with p in A in I use `C−εE`. The expressions are nonzero multiples of R, and the indicated variables other than the fixed small coefficients have nonzero columns. Save `≫Q^.3` at such a column. This handles X.
+Explicitly let S be the slots of size `>Q`. We must save on a **nonzero** column omitted from the expression fixing R. If S contains a nonzero column, take any listed set containing S, and save on that column in S. In particular with p in A in I this uses `C−εE` for `S⊆AG`, but `4A²G+ε` for `S⊆CE`. The cost of choosing R is `Q^o(1)` and the saving is `≫Q`.
+
+Otherwise S is empty or consists only of a zero column. First locate a nonzero column of size `≫Q^.3` by a divisibility, then **use a different expression** omitting both that column and S to choose R:
+
+* I without p: `S⊆G`. Take the larger of C,A by `R|C²+A`. If C, fix R from `E²+A`; if A, from `C−εE`.
+* I with p in A: S is empty. Take the larger of C,E by `R|C−εE`, and fix R from `4A²G+ε`. With p in C: S is empty. Take the larger of E,A by `R|E²+A`; if E fix R from `4AC²G−ε`, if A from `4C²E²G+ε`. Interchange the roots for p in E.
+* Small M without p: `S⊆G`. Take the larger of C,D by `R|BC²+AD²`, and fix R from `BE²+AF²`. With p in C: `S⊆D`. Take the larger of E,F by `R|BE²+AF²`. If E fix R from `4AB C²F²G−ε`, if F from `4B² C²E²G+ε`. To reach this case, exchange the roots if p occurs in the second, and invert both roots and M if p occurs in the denominator of the first; this preserves cost, sign and `AB≤T`.
+
+The locating expressions are nonzero multiples of R, using distinctness in I and the bound on A,B in small M. Thus the sizes claimed follow. The second expressions use only sizes `≤Q`, so R costs `Q^o(1)` and the saved factor is `≫Q^.3`. This handles X.
 
 **Y, I.** If at least three slots exceed Q then their columns have rank three by §4; save `Q³` and sum R. Otherwise omit the largest two slots and use §4's table; R costs `Q^o(1)`. The larger size is `≫Q` by `C−εE` (take C larger), the second `≫√Q` by `A+E²`. The saving is `≫Q^1.5`.
 
