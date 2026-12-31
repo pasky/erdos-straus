@@ -11,6 +11,17 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84, z99 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z135 (2026-12-31 UTC): forcing the two roots — 28 Astra lanes + director OFFSET and EVERY
+* + **Internal RECORD** (`notes/z135/`; PROVED rel. each §0 unless noted). At infinitely many ★-soluble primes 1 mod 840 **every** denominator in every solution needs a prime other than p above `exp((log p)^κ)`, ≥2 distinct per triple, for any fixed `0<κ<1/4` (`EVERY.md`). Jointly `MESHES.md` A: `min_{hit ET m≤p} P⁺(m)=H_ES(p)=f`, retaining both BYPASS exponents but fewer prescribed signs; see STATUS §1D.
+* + `ALLOY.md` compresses paying disjoint VEER dependences on roots other than 1 to one globally equal/opposite pair; nontrivial repeats iff the triple meets the fourth-power test. `HELIX.md`: plus compresses with the stated budget, minus can strictly benefit from overlap. `BRACE.md` §1 pays from a shared enlarged word at coprime X,Y labels.
+* + `COSTS.md`: mixed-reserve and cycle tests; `AXLE.md` funds a repeated 2 given its triple-product congruence and cost. `QUOTIENT.md`, `WEDGE.md`: exact overrun exchanges. Sufficient on their actual inputs, not forced.
+* ? **Assessment, unreviewed** `STAND.md`, `RECUR.md`: candidate short linear remainders and projected repetition; `DEVIATE.md`, `CIRCULATE.md`: further graph and quotient tests. No upgrade or main conclusion relies on these.
+* − `TANDEM.md` CERTIFIED (two Python engines): 2521 and 295201 refute specific prime-power versions. `STEEP.md` (rel. Dirichlet GRH) defeats distinct integral pairs with integral M on **all** least-nonresidue-linked prime powers at some soluble inputs; even `M=ℓ` needs two distinct genuine fractions. `RADIAL.md` locates the maximum prime R for distinct integral pairs on its original budgets **in prime probability**, not pointwise.
+* − `RANKS.md`, `ALLOY.md`, `OFFSET.md`, `LADDER.md`: large-shift sparsity, exceptions and height bounds. `COSTS.md`, `COLLIDE.md`, `MINUS.md`, `BRACE.md`: generation, coverage, or shared one-copy repairs need not yield the sought hit or pair (different scopes; FRONTIER §6).
+* − `FERRY.md`, `TOLL.md`, `SPLIT.md`, `PRUNE.md`, `DELTA.md`, `FRESH.md` restrict path, retention and repair strategies. `MESHES.md` B obstructs smooth tags plus one unsplit cofactor. `ARCADE.md`: joint test moments can hide high minima; `ORBITAL.md`, `LOGJAM.md`: conditional graph traps (FRONTIER §§4,6).
+* → Seek a repeated or overlapping hit, or use genuinely large factors beyond one predetermined shift. ES open. No exceptional-set gain.
+* R 30 notes, 29 scoped specialist Opus reports (`data/z135/xreview/`, pins in notes) covering 26 notes. Four audits above and export audit owed: Claude meter HTTP 429 near weekly ceiling. No external refereeing.
+
 ### z134 (2026-12-30 UTC): forcing the last divisor — 10 Astra lanes + director COMPANION
 * + **PROVED relative to each §0** unless stated (`notes/z134/`, internal). At sufficiently large hard p put `L=log p, w=log L`. The pointwise exits below need actual divisors at that p. None supplies them universally.
 * + `VEER.md` §§1–6: on one repeated shift, `ω(R)` funded cuts of §2 suffice for payment covering the last debt. A miss bounds the number of root ratios fitting the joint valuation budget. Long paths on unrelated shifts do not meet this test.
