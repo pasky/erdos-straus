@@ -128,3 +128,23 @@ The `O(p²)` height in (4) is attained in order for Y when repetitions are allow
     U=(p+3)/44,    R=(44U²+1)/3,    V=R−U.
 
 Here `U≡2 mod 3`, so R is integral and `R≡3 (4)`; `4·11 U V=pR+1` and `(U,V)=1`. Then `R∼p²/132` and `r=s=13`, `M=13² V/U` meet (1) since `13²|U` and `V≡−U mod R`. This is just the general repeat from a paid ratio containing a square factor. There is no prime-power assertion about R here, nor a lower bound for the **least** successful label.
+
+## 5. A further original-label bound, conditional
+
+Assume (V) as in [z116 VOJTAINV](../z116/VOJTAINV.md) §4: for smooth projective varieties over ℚ and reduced SNC boundary, outside a proper closed set the log canonical height on rational points is at most the once-truncated finite count plus ε times a big height and `O_ε(1)`. We use its informal form there (Lean checks reported, unrefereed; no audit of statement match or counting conventions here), only on projective spaces in dimensions one and two. Then for some absolute `δ>0`, **all distinct** pairs in (1) satisfy `R≪p^(2−δ)` even at the original label. There is no numerical value of δ in this argument.
+
+Otherwise take a sequence of (9) with `p→∞`, `R=p^(2−o(1))`. All of `T,H,A,B,t,f` are `p^o(1)`, and `y=p^(1/2+o(1)), x=p^(1+o(1))`. In the projective plane use
+
+    [X:Y:Z]=[4T A B³ t y⁴ : t : B f y²],        X+Y−Z=A f x².
+
+The coordinate lines and the fourth line `X+Y−Z=0` have simple normal crossings and log canonical class a line. The height is `(2+o(1)) log p` by `X/Y=4TH B² y⁴`, but the truncated count is at most `log(4TH t f x y)=(3/2+o(1)) log p`. Thus (V), say at ε=1/10 with hyperplane height, puts an infinite subsequence on a fixed geometrically integral curve (discard isolated points and intersections of distinct conjugate components).
+
+On its projective normalization the rational function `q=XY/Z²=4TH t²/f²` must be constant: its height is `o(log p)`, whereas any nonconstant function on a fixed smooth projective curve has height comparable up to bounded terms with a positive-degree height, by ampleness. Here the plane height pulls back to one, and we omit the finitely many singular points. This argument uses a subpower height, **not** that a coordinate with prime numerator must have degree one.
+
+Now set `v=X/Z−1=p/f`. The four-point boundary on the projective v-line consisting of infinity, `−1`, and the roots of `v(v+1)+q` is reduced: `q>0` and `q≠1/4` by odd f. Its log canonical degree is two. We have height `log p`, as `0<f<p`, and
+
+    v+1=4TH B t y²/f,          v(v+1)+q=4TH A t x²/f.
+
+Thus outside fixed bad primes the truncated count again costs at most `log(4TH t f x y)`. Applying (V) at ε=1/10 contradicts unbounded height, proving the conditional statement.
+
+**What remains.** Neither the two-quotient calculation nor this height argument constructs an opposite pair from below. For instance, imposing `R≡−1/p mod 4B(M)` at arbitrary size can buy the reserve, but fixed rational representatives already require `R|j a²+h b²`; varying both representatives under the actual disjoint budget still leaves (5), (9) or the repeated-pair ceiling (4). A prescribed prime needs one paid choice inside those ranges, not simply unboundedly many auxiliary primes.
