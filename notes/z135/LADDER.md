@@ -2,9 +2,11 @@
 
 ## §0
 
-Result: For distinct rational roots on Y related by one global sign, the label is `R≪p^(13/9)` unless the roots multiply to the reserve **over ℚ**; above `C p^(3/2)` that exception pays by a nonunit repeated pair on X at `f≪√p`. The original Y label is `o(p²)` for distinct roots, but can be `≍p²` for repetitions.
+Result: For distinct rational roots on Y related by one global sign, the label is `R≪p^(13/9)` unless the roots multiply to the reserve **over ℚ**; above `C p^(3/2)` that exception pays by a repeated root greater than one on X at `f≪√p`. The original Y label is `o(p²)` for distinct roots, but can be `≍p²` for repetitions.
 
-Label: PROVED elementary for the `13/9` bound and X transfer; also Dirichlet for the repetitions family and Siegel's integral point theorem for `o(p²)`. §5's further power saving is CONDITIONAL on (V) there.
+Further result (§6): At that same p any single funded Y root extends to arbitrarily late one-root labels with fixed reserve, fixed unspent budget, fixed norm quotient and unbounded prime support on both sides of the root. None of those sufficiently late labels pays even by a different ratio.
+
+Label: PROVED elementary for the `13/9` bound and X transfer; also Dirichlet for the repetitions family, Siegel's integral point theorem for `o(p²)` and Pell's theorem in §6. §5's further power saving is CONDITIONAL on (V) there.
 
 Scope: At a prescribed prime, incoming debt one, arbitrary positive rational reserves and roots, actual whole product budget, and **one global sign** (automatic for prime-power R). No assertion for a pair in different local orientations, and no supply of even one pair. No priority claim.
 
@@ -21,9 +23,9 @@ STATUS delta: none.
 |F3 composite zeros|The input is prime. Nothing predicts a Type II hit at 4545 or a restricted hit at any composite.|
 |F4 restricted primes|No ★, López or single-field claim at 409,2521,3361. The repeated-pair examples choose p last.|
 
-**Exit and gap.** For a given prime `p≡1 (8)` choose `R>0`, `R≡3 (4)`, and put `N=(pR+1)/4`. Write `B(a/b)=ab` in lowest terms. The sufficient input is
+**Exit and gap.** For a given prime `p≡1 (8)` choose `R>0`, `R≡3 (4)`, and put `N=(pR+1)/4`. Write `𝔅(a/b)=ab` in lowest terms. The sufficient input is
 
-    r²≡s²≡−M,    r≡σs (mod R),    σ∈{1,−1},    B(r) B(s) B(M) | N,       (1)
+    r²≡s²≡−M,    r≡σs (mod R),    σ∈{1,−1},    𝔅(r) 𝔅(s) 𝔅(M) | N,       (1)
 
 with `r,s,M` positive rationals. The opposite ratio `rs/M` for σ positive or `r/s` for σ negative pays by VEER §6. This is not a test of generation, a requirement of short roots, or a necessary condition for ES. We bound how late such a pair can occur even if obtained via a long detour. In particular unrestricted Dirichlet supply of R cannot itself give unrestricted shots with two funded representatives. No estimate over p, near-square exclusion or collision of factors on different shifts is used.
 
@@ -60,7 +62,7 @@ This applies also if one root is the rational number 1. For a prime power R, equ
 
     A=Ht²,   B=u²,   W=min(A,B),   F=p²/(TR),   S=f+g,   D=σ(Bg−Af).
 
-Here B is an integer variable, not the cost function. Squaring (3) gives
+Squaring (3) gives
 
     (p−σ f)²=4T A(fR+σ),    (p+σ g)²=4T B(gR−σ).
 
@@ -113,17 +115,19 @@ The fraction `rs=(a/x)(c/y)/((b/y)(d/x))` is reduced, using the two original cop
     tR=A x²+B y²,     p+f=4TH B t y²,       fR=4TH B² y⁴+1,
     R ≪ p²/(T H t² f),      A f x²=4T A B³ t y⁴−B f y²+t.                 (9)
 
+**Repeat on Y itself.** In this branch `R>p` forces `x>1`: otherwise `R<2A/t` whereas `p>2TH B t y²≥2A t` by `f<p`. Take both roots equal to x and the reserve `n/A`. Indeed `x²≡−n/A` and `x² 𝔅(n/A)` divides `mn`. Thus if **no** repeated pair with root greater than one fits Y at the same R for **any** reserve, (5) bounds every distinct hit there (up to enlarging its constant). The reserve may change.
+
 **Reduction to a repeated X pair.** For `R>C p^(3/2)` with C absolute sufficiently large, (5) has already excluded all other distinct pairs. Here `f≪√p` by (9), and `y>1`: otherwise `B≪√p` since `H≥B` and `p+f<2p`, and `R=(B(p+f)/t+1)/f≪p^(3/2)`. Take on X at f
 
     M′=t/(pB),          r′=s′=y.
 
-Indeed `f|p B y²+t` by (4), and `B(M′) y²` divides `p (p+f)/4=p TH B t y²`. The units at f follow from `p+f=4TH B t y²` and `0<f<p`; also `f≡3 (4)`. This pair pays via `p B y²/t` on X. It gives the same triple (4), not a new independent solution. Neither distinctness nor primality of the modulus is required on X. The change of label is available **after** funding, not from a square class.
+Indeed `f|p B y²+t` by (4), and `𝔅(M′) y²` divides `p (p+f)/4=p TH B t y²`. The units at f follow from `p+f=4TH B t y²` and `0<f<p`; also `f≡3 (4)`. This pair pays via `p B y²/t` on X. It gives the same triple (4), not a new independent solution. Neither distinctness nor primality of the modulus is required on X. The change of label is available **after** funding, not from a square class.
 
 **Unconditional original-label bound.** For distinct roots even this branch has `R=o(p²)` as p grows. Otherwise (9) fixes `T,A,B,t,f` along an unbounded subsequence. The even quartic on its right has four distinct roots: t is positive, and `B²(f²−16T A B t²)` is nonzero by oddness of f. Thus the equation for x,y is a smooth affine curve of genus one (degree-two cover branched at four points). Siegel's integral point theorem makes its integral solutions finite, contradicting `p+f=4TH B t y²`. This argument alone gives no explicit exponent gap.
 
 ## 4. Repetition cannot be ignored
 
-The `O(p²)` height in (4) is attained in order for Y when repetitions are allowed, even with nonunit roots. Take arbitrarily large prime `p≡1 mod 840`, `p≡−3 mod 44·13²` by CRT and Dirichlet. Put
+The `O(p²)` height in (4) is attained in order for Y when repetitions are allowed, even with roots greater than one. Take arbitrarily large prime `p≡1 mod 840`, `p≡−3 mod 44·13²` by CRT and Dirichlet. Put
 
     U=(p+3)/44,    R=(44U²+1)/3,    V=R−U.
 
@@ -147,4 +151,31 @@ Now set `v=X/Z−1=p/f`. The four-point boundary on the projective v-line consis
 
 Thus outside fixed bad primes the truncated count again costs at most `log(4TH t f x y)`. Applying (V) at ε=1/10 contradicts unbounded height, proving the conditional statement.
 
-**What remains.** Neither the two-quotient calculation nor this height argument constructs an opposite pair from below. For instance, imposing `R≡−1/p mod 4B(M)` at arbitrary size can buy the reserve, but fixed rational representatives already require `R|j a²+h b²`; varying both representatives under the actual disjoint budget still leaves (5), (9) or the repeated-pair ceiling (4). A prescribed prime needs one paid choice inside those ranges, not simply unboundedly many auxiliary primes.
+## 6. One funded root can climb indefinitely at fixed p
+
+Suppose only one root is supplied on Y: `r=a/b`, `M=h/j` reduced, `r²≡−M mod R`, `S H a b=N`, `H=hj`, S a positive integer. Put `d=(j a²+h b²)/R`. Fix **any** positive integer modulus C. There are arbitrarily large labels `R′` with one such root `a′/b′` and the **same** `p,M,S,d`, satisfying
+
+    R | R′,    (R′,a′,b′) ≡ (R,a,b) mod C.
+
+In fact one can iterate with strict increases preserving the exact valuations at all old prime factors of `R,a,b`, gaining at least one new prime in each of the three integers at each step. This makes no primality assertion for `R′`. Even allowing a fresh reserve and a different factorization, there is **no** Y payment at sufficiently late labels: (4) gives an absolute `O(p²)` ceiling for any opposite ratio within budget. For a second root `c/e` alongside the displayed one with the same M already `ce|S` forces `R′≤jc²+h e²≤(h+j)S²`.
+
+**Proof.** The seed gives
+
+    Q(a,b)=p j a²−4S H d a b+p h b²=−d.
+
+Hence `Δ=(2S H d)²−p²H` is positive. Also H is not a square since `−M` is square modulo `R≡3 (4)` and H represents the same class as M modulo squares. At any prime of odd valuation in H the valuation of Δ is the same, since `p∤H` by `H|N`. Thus Δ is nonsquare. With
+
+    J = [[2S H d, −p h], [p j, −2S H d]],
+
+we have `J²=ΔI`. For a positive integral Pell unit `z+w√Δ>1` of norm one, `zI+wJ` has determinant one and preserves Q by expansion. Take powers congruent to I modulo `C p R` (finite group). Acting on the seed, they preserve primitivity and positivity: real powers given by `z=cosh θ`, `w=sinh θ/√Δ` give a path, and negative Q forces both entries nonzero of like sign. Both entries tend to infinity along these powers: the expanding eigenprojection is nonzero since eigenlines are isotropic; its two components are nonzero since neither coordinate axis is isotropic.
+
+Then `R′=(4S H a′b′−1)/p` is integral and congruent to R modulo `C R`; it is `3 mod 4`. The invariant Q gives `j a′²+h b′²=d R′`, so the new root is funded. Enlarge C at each iteration by powers of all old primes strictly exceeding their valuations in the three integers. This proves the iterative version.
+
+For example at `p=2521, R=71`, one can start with `r=4, M=339, S=33` (`d=5`), although even the initial label does not pay. Indeed `N=2²·3²·11·113`; multiplying `{1,2,4}`, `{1,3,9}`, `{1,11}`, `{1,113}` gives the centered divisor residues
+
+    −35,−34,−32,−31,−30,−29,−27,−25,−16,−15,−10,−5,
+    1,2,3,4,6,7,9,11,12,13,18,21,22,23,26,28,33
+
+with no opposite pair. No assertion about other labels is needed.
+
+**What remains.** Neither the two-quotient calculation nor this height argument constructs an opposite pair from below. For instance, imposing `R≡−1/p mod 4𝔅(M)` at arbitrary size can buy the reserve, but fixed rational representatives already require `R|j a²+h b²`; varying both representatives under the actual disjoint budget still leaves (5), (9) or the repeated-pair ceiling (4). A prescribed prime needs one paid choice inside those ranges, not simply unboundedly many auxiliary primes.
