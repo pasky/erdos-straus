@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At each sufficiently large prescribed prime, one can fund two copies of a prescribed q on X and pay modulo a divisor larger than `p^(1−δ)` up to a constant, simultaneously on exponentially many (in `log p/log log p`) labels with **the same missing factor**. A high-power static test for the whole family reduces, on its first representative, to one divisor of an explicit smooth integer P in one residue modulo the square-root cost of that factor. Even corrections using the other representatives admit a short description.
+Result: At each sufficiently large prescribed prime, one can fund two copies of a prescribed q on X and pay modulo a divisor larger than `p^(1−δ)` up to a constant, simultaneously on exponentially many (in `log p/log log p`) labels with **the same missing factor**. A high-power static test for the whole family reduces, on its first representative, to one divisor of an explicit smooth integer P in one residue modulo the square-root cost of that factor. If `e>1`, at most one d per t can pass (4); for `e=1` it is automatic. Even corrections using the other representatives admit a short description.
 
 Extension (§4): The alignment can impose a prescribed square `h²` in the missing factor and `h|C` simultaneously at exponentially many labels for `q^b h≤exp(c_δ log p/log log p)`, or at one label per t through a small fixed power of p.
 
-Label: PROVED §§1–4 relative to Dirichlet GRH (external Lean checks reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; transfer not formalized), the classical GRH prime-character estimate, reciprocity, van der Corput differencing and second-derivative test, Erdős–Turán and the dimension-one linear sieve. Exit algebra elementary, using [VEER](../z134/VEER.md) §6. Internal, no priority claim.
+Label: PROVED §3 elementary; §§1–2,4 relative to Dirichlet GRH (external Lean checks reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; using its classical prime-character estimate, an unformalized explicit-formula consequence), reciprocity, van der Corput differencing and second-derivative test, Erdős–Turán and the dimension-one linear sieve. Exit algebra elementary, using [VEER](../z134/VEER.md) §6. Internal, no priority claim.
 
 Scope: Only a projected hit on X, not a hit modulo the whole label. Actual payment under the extra test in §1. No supply of that test, no ES conclusion at all primes or all large primes.
 
-Review: **Cross-lab review owed** at `8a02db753`. The author’s labels above are provisional. Preserved at z135 close when the Claude usage meter was unavailable near the review ceiling. No promoted result depends on this note.
+Review: Independent hostile cross-lab [Opus ACCEPT-WITH-FIXES](../../data/z135/xreview/REVIEW_RECUR_OPUS.md) `a6b7f92ab` on `8a02db753`. Hand audit and sample replays as specified there; wording fixes not separately audited.
 
 Triage: NULL (prescribed-p partial, not a record).
 
@@ -46,7 +46,7 @@ All divisors d of P give the following simultaneously, at the same M,E (but M,E 
     D=m+4q²,  R=E D,      x=(p+R)/4=m(s+E)/4.                            (3)
 
 * `s` has negative symbol at p and `−p` is a unit square modulo s; in particular **E is a square modulo s**. `a<s` is the least positive representative of `−p/4`.
-* `D≡R≡3 (4)`, `D≥p/(24T)`, `R<p`. At X with budget `p x` one has `q^b|x` and **two actual copies of q** with reserve `J=m/4`: `q² B(J)|x`, `J≡−q² mod D`. The ratio `4q²/m` hits −1 modulo D, but modulo R **only if E=1**, since `m+4q²=D`. Except for `O_δ(1)` divisors d, `(D,e)=1`. In particular for `h=1` these omitted prime powers are separate CRT components, not just unaccounted lifts. This is not a payment at X with D as label: the budget belongs to R.
+* `D≡R≡3 (4)`, `D≥p/(24T)`, `R<p`. At X with budget `p x` one has `q^b|x` and **two actual copies of q** with reserve `J=m/4`: `q² B(J)|x`, `J≡−q² mod D`. The ratio `4q²/m` hits −1 modulo D, but modulo R **only if E=1**, since `m+4q²=D`. Except for at most `ω(e)≤4/α` divisors d, `(D,e)=1`. In particular for `h=1` these omitted prime powers are separate CRT components, not just unaccounted lifts. This is not a payment at X with D as label: the budget belongs to R.
 * At the true static label s, **one** d suffices if
 
       d ≡ −t mod B₀,         B₀=∏_{r|e prime} r^ceil(v_r(e)/2).           (4)
@@ -87,9 +87,9 @@ After Cauchy in y and completing its interval, equal z cost `O(X³)` in the squa
 
     F=|A|/X ≍ l p |z−z'|/(U n T X),      X ≤ F ≤ X^{O_δ(1)}.
 
-Indeed `p=T^{1/δ}`, `T^.32≤X≤T^(1/3)`. There is a power saving over X uniformly for every such sum. For completeness, if `X^.5≤F≤X^1.5` use the second derivative estimate `≪√F+X/√F`. For larger F difference with shifts up to `⌊√X⌋` by van der Corput's inequality, bounding shifts below `X^.25` trivially (a power-small fraction). Each remaining shift j replaces F by `F j/X` in the derivative estimates. More precisely, after i differences the second derivative has size comparable to `F X^(−2) ∏_{r≤i}(j_r/X)` on the intersected interval by integrating the `(i+2)`nd derivative of `A/y`, of constant sign. Stop when the updated size first drops to `≤X^1.5`, hence still `≥X^.5`. The number of differences is bounded in terms of δ, each step retaining a fixed power saving after the square root. This proves (7).
+Indeed `p=T^{1/δ}`, `T^.32≤X≤T^(1/3)`. There is a power saving over X uniformly for every such sum. For completeness, if `X^.5≤F≤X^1.5` use the second derivative estimate `≪√F+X/√F`. For larger F difference with shifts up to `⌊√X⌋` by van der Corput's inequality, bounding shifts below `X^.25` trivially (a power-small fraction). Each remaining shift j replaces F by `F j/X` in the derivative estimates. More precisely, after i differences the second derivative has size comparable to `F X^(−2) ∏_{r≤i}(j_r/X)` on the intersected interval by integrating the `(i+2)`nd derivative of `A/y`, of constant sign. For each shift tuple separately stop when the updated size first drops to `≤X^1.5`, hence still `≥X^.5`. The number of differences is bounded in terms of δ, each step retaining a fixed power saving after the square root. This proves (7).
 
-Choose α sufficiently small, say `0<α<min(.001,γ/20)`. Split y,z into classes modulo n for each w. On each pair the required residue of M modulo `U n` is fixed. Apply Erdős–Turán to the fractional parts of `p/(t U n)` with cutoff `⌊T^(4α)⌋`; the target has length `Δ/(U n)`. Summing the zero-frequency error costs `O(N T^(−4α))`. By (7) the other errors together are `≪X³ n² T^(−γ) log T`. This gives (6) without any assumption of independence between p and its own character values.
+Choose α sufficiently small, say `0<α<min(.001,γ/20)`. Split y,z into classes modulo n for each w. On each pair the required residue of M modulo `U n` is fixed. Apply Erdős–Turán to the fractional parts of `p/(t U n)` with cutoff `⌊T^(4α)⌋`; the target has length `Δ/(U n)`. Summing the Erdős–Turán cutoff error costs `O(N T^(−4α))`. By (7) the other errors together are `≪X³ n² T^(−γ) log T`. This gives (6) without any assumption of independence between p and its own character values.
 
 Apply the ordinary lower linear sieve at level `T^α` with prime limit `T^(α/4)` (ratio four) to e from (5), omitting primes of UP. Local densities `1/r` elsewhere satisfy the dimension-one upper product bound by Mertens, uniformly on deleting primes. The surviving main lower bound is `≫ N Δ/(U log T)`; the remainders in (6) cost `O(T^(1−2α))`. Since `P≤T^(α/8)` and U is polylogarithmic this proves the claimed count. Each M is unique in its interval. Finally `s≥6T/P`, `D=(p+4a)/s+4q²`, `R=E D≪p T^(−α)P+T^(1−α)<p`. Since `s+E≡0 mod W`, the divisibilities of x in §1 follow, with `m≡3 mod 4` and `(m,q)=1` from (2).
 

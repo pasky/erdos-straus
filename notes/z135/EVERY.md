@@ -10,7 +10,7 @@ Scope: A necessary cost in **ordinary denominators**, not just the period of a r
 
 Review: Internal hostile cross-lab Opus [A](../../data/z135/xreview/REVIEW_EVERY_OPUS.md) `2ffc88e3a` and [B](../../data/z135/xreview/REVIEW_EVERY_OPUSB.md) `6778879d9`, both ACCEPT-WITH-FIXES on `f82b9d467`, §§1–5 including shifted probes, the balanced lattice estimate and all-slot deductions. A checked 4490 decompositions, Gauss reduction and four small residue-class counts; B checked 159 triples. No numerical asymptotic checks or re-proof of MESHES/SCARCITY internals. MESHES A was unreviewed **as written at the cited draft pin**; it has since passed separate reviews [A](../../data/z135/xreview/REVIEW_MESHES_OPUS.md) and [B](../../data/z135/xreview/REVIEW_MESHES_OPUSB.md) (full A and transfer/probe interfaces respectively, see MESHES §0). Here we modify it by choosing the pins by averaging and adding probes in step 5. Wording and notation fixes not separately re-audited.
 
-Triage: RECORD candidate, cross-review owed.
+Triage: RECORD (clause in the joint row, two internal cross-lab reviews; priority unchecked).
 
 STATUS delta: in the joint period/height row add “At the selected primes of that row every denominator of every solution needs a prime other than p above `exp((log p)^κ)`, at least two such primes per triple (z135 EVERY §§1–5, PROVED rel. MESHES A and §0).”
 

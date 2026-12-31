@@ -8,13 +8,13 @@ Label: PROVED elementary (trial division for the finite checks). No priority cla
 
 Scope: One actual divisor budget at a time. The initial subgroups in §4 are forced at p, the subsequent demands are not. No claim of ES at every prime.
 
-Review: **Cross-lab review owed** at `0e70aeb61`. The author’s labels above are provisional. Preserved at z135 close when the Claude usage meter was unavailable near the review ceiling. No promoted result depends on this note.
+Review: Independent hostile cross-lab [Opus ACCEPT-WITH-FIXES](../../data/z135/xreview/REVIEW_CIRCULATE_OPUS.md) `c0309cc4e` on `0e70aeb61`. Hand audit §§0–6, both numerical examples fully checked and sample residue tests for (1) and §5; no checks of OFFSET or priority. Scope and wording fixes not separately audited.
 
 Triage: NULL (positive exits with unforced hypotheses).
 
 STATUS delta: none.
 
-**Exit first.** On any of the budgets below, find a funded subgroup as in §1 (possibly empty expenditure), and **one** cycle as in §2 with a nontrivial edge and with projected order below `2^k−1` or total product outside P. Alternatively, in the odd quotient of §3 even one fully represented active orbit with a duplicate suffices. Section 4 forces a starting subgroup on both moving faces at certain shifts. It also shows why the shifts themselves cannot be the whole proof.
+**Exit first.** On any of the budgets below, find a funded subgroup as in §1 (possibly empty expenditure), and **one** cycle as in §2 with a nontrivial edge and with projected order below `2^k−1` or total product outside P. Alternatively, in the odd quotient of §3 even one fully represented active orbit with a duplicate suffices. Section 4 forces a starting subgroup on both moving faces at certain shifts. It also shows why the listed X,Y shifts alone cannot be the whole proof.
 
 ## 1. Spending a common reserve only once
 
@@ -44,7 +44,7 @@ Suppose unused disjoint blocks `a₀,…,a_{k−1}`, `k≥1`, cyclically indexed
 
     e_i = a_{i+1}/a_i² ∈ H     in G.
 
-An edge is **active** if `e_i∉P`. This gives an actual reserve for `a_i` from the target and the old slots when `k≥2`: multiply `a_{i+1}` by `−1/e_i` from the dictionary to get `−a_i²`. Different edges can call on the same old slots. Even the inactive edges matter: a single active edge suffices for the theorem.
+An edge is **active** if `e_i∉P`. An active edge funds a reserve for `a_i` when `k≥2`: multiply `a_{i+1}` by `−1/e_i` from the dictionary to get `−a_i²`. Different edges can call on the same old slots. Every edge must have `e_i∈H`, but a single active edge suffices for the theorem.
 
 **Theorem.** Under a miss, `∏a_i∈P`. If any edge is active then
 
@@ -74,11 +74,11 @@ For the following orbit version assume `G/H` odd (automatic for prime-power R). 
 
 ## 4. Initial supplies at the prescribed p
 
-**Cubic.** If `p+1` has a prime `l≡3 (4)`, ES already holds: in (★) take `u=1`, `B=2l`, `C=(p+1+B)/(4B)` (use `p≡1 (8)`). Otherwise take any `q>1` dividing `p+1`. Then `q≡1 (4)` or `q≡2 (8)`. Set
+**Cubic.** If `p+1` has a prime `l≡3 (4)`, ES already holds: in (★), `4uBC−u−B=p` (FRONTIER §2.1), take `u=1`, `B=2l`, `C=(p+1+B)/(4B)` (use `p≡1 (8)` and `l≡3 (4)`); then `4/p=1/(BC)+1/(pBC)+1/(pC)`. Otherwise take any `q>1` dividing `p+1`. Then `q≡1 (4)` or `q≡2 (8)`. Set
 
     R=q²+q+1,          P=⟨q⟩,          H=±P.
 
-Here `R≡3 (4)`, `ord_R(q)=3`, and `q|Z` in Y, also in X if `R<p`. For the odd part use `p≡−1, R≡1 mod q`; for even q use `R≡7 (8)` so the factor 2 survives division by four. Spend F=q. The three words `1,q,1/q` supply P, precisely `H∖(−P)`. Thus in Y with `q>4` and `G/H` odd (e.g. R prime), §3's local successor hypothesis suffices for payment: it would put `4∈P`, impossible since `1,q,q²` are distinct least positive residues. In X the necessary condition for a miss under that hypothesis is `p²/4∈P`. Even without odd quotient, by (2), **one** cycle of ordinary products with an active edge and `4∈H′` suffices in Y at `q>4`.
+Here `R≡3 (4)`, `ord_R(q)=3`, and `q|Z` in Y, also in X if `R<p`. For the odd part use `p≡−1, R≡1 mod q`; for even q use `R≡7 (8)` so the factor 2 survives division by four. Spend F=q. The three words `1,q,1/q` supply P, precisely `H∖(−P)`. Thus in Y with `q>4` (equivalently `q≠2` here) and `G/H` odd (e.g. R prime), §3's local successor hypothesis suffices for payment: it would put `4∈P`, impossible since `1,q,q²` are distinct least positive residues. In X the necessary condition for a miss under that hypothesis is `p²/4∈P`. Even without odd quotient, by (2), **one** cycle of ordinary products with an active edge and `4∈H′` suffices in Y at `q>4`.
 
 **Dyadic.** For `3≤j≤2v₂(p−1)−3`, set `R=2^j−1`, and use X in range or Y. With `a=⌈(j−1)/2⌉` one has `a+2≤min(j,v₂(p−1))`; thus `F=2^a|Z`. Its signed powers cover `P=⟨2⟩` of order j, with `H=±P` (Jacobi of 2 is positive). This also works in S at every j≥3 in range, by the explicit budget. At j=3 any negative remaining slot pays immediately since `H=G`. At larger j this need not be full coverage.
 
@@ -86,7 +86,7 @@ Here `R≡3 (4)`, `ord_R(q)=3`, and `q|Z` in Y, also in X if `R<p`. For the odd 
 
 There is no ordinary cycle `a_{i+1}≡−a_i²` of length ≥2 on any disjoint signed blocks here. Each block needs one of the only negative slots, 22 and 17, so length must be two. Each residue must then be in `{30,26,6}` by cubing. After inverting both blocks if necessary, the block not using 19 must be `22·2^t` or `17·2^t`, `−2≤t≤2`. The corresponding lists are `(21,11,22,13,26)` and `(12,24,17,3,6)`; either consumes both twos. The other block, up to inversion, is therefore in `(24,22,15)` or `(27,17,13)` by varying the exponent of 19. None works.
 
-**Failure of these particular X,Y supplies as a universal menu.** At `p=12601≡1 (840)`, `p+1=2m`, `m=6301` prime (both primes by trial division through 112). The displayed X,Y dyadic range is just j=3. At `R=7`, also the q=2 cubic shift, X and Y have only positive Jacobi slots: `(p+7)/4=16·197`, `(7p+1)/4=4·37·149`, `p≡1 (7)`. The other cubic shifts q=m and `2m` exceed p. In Y at q=m write `Z=mF`, `F=(2R−m−1)/4<R−1`. No signed ratio from F alone reaches `−1`: the two terms sum to at most `F+1`. Using m would require a ratio `U/V≡−m`, `UV|F`, after inversion if needed. Write `U+mV=tR`. Then `V≥m`: otherwise `U+mV≤F/V+mV`, whose maximum on `[1,m−1]` is at an endpoint, both values below R. Now `U≤F/m<m`, and `t≤(F+mF)/R<m`. Reducing modulo m gives `U=t`, hence `V=t(m+1)`; but `m+1∤4F≡2 mod (m+1)`. For q=2m, `Z=2m³`, `R=4m²+2m+1`. No ratio reaches −1: after omitting factors or inversion the residues to test are `m^i`, `2m^i` or `m^i/2`, `0≤i≤3`. For `i≤1` this is clear by size, while `4m²≡−2m−1`, `8m³≡1 mod R` give the others directly.
+**Failure of these particular X,Y supplies as a universal menu.** At `p=12601≡1 (840)`, `p+1=2m`, `m=6301` prime (both primes by trial division through 112). S pays at `R=31` since `2p≡−1 (31)` and `2p|8p`; this example concerns X,Y only. The displayed X,Y dyadic range is just j=3. At `R=7`, also the q=2 cubic shift, X and Y have only positive Jacobi slots: `(p+7)/4=16·197`, `(7p+1)/4=4·37·149`, `p≡1 (7)`. The other cubic shifts q=m and `2m` exceed p. In Y at q=m write `Z=mF`, `F=(2R−m−1)/4<R−1`. No signed ratio from F alone reaches `−1`: the two terms sum to at most `F+1`. Using m would require a ratio `U/V≡−m`, `UV|F`, after inversion if needed. Write `U+mV=tR`. Then `V≥m`: otherwise `U+mV≤F/V+mV`, whose maximum on `[1,m−1]` is at an endpoint, both values below R. Now `U≤F/m<m`, and `t≤(F+mF)/R<m`. Reducing modulo m gives `U=t`, hence `V=t(m+1)`; but `m+1∤4F≡2 mod (m+1)`. For q=2m, `Z=2m³`, `R=4m²+2m+1`. No ratio reaches −1: after omitting factors or inversion the residues to test are `m^i`, `2m^i` or `m^i/2`, `0≤i≤3`. For `i≤1` this is clear by size, while `4m²≡−2m−1`, `8m³≡1 mod R` give the others directly.
 
 ## 5. Even a split slot can break a projected cycle
 
@@ -100,7 +100,7 @@ Each of b,c can still be spent once. It must agree modulo P with **every** lift 
 
 Thus if `H=±P` with P Jacobi-positive, **any positive-sign slot among the originally unused ones with residue in `H′∖P` forces payment**, even inside a block: all the cycle blocks have negative sign, and outside the cycle apply §1. For example take a cubic seed `q≡5 (8)` on Y with odd `G/H`. A projected cycle of **signed** blocks with all edges active and `4∈H′` pays: 2 is an unspent positive-sign slot before the cycle, lies in H′ by odd quotient order, and is not in P. Unlike (2), here inversion within a block is allowed.
 
-**Ordinary cycles.** As in [COSTS](COSTS.md) §3, put `K_i=⟨−a₀⟩` on each ordinary cycle. On a miss these inject as a direct product K for pairwise disjoint cycles: by §2 starting empty each cycle realizes both signs of every nonidentity element of its `K_i`, so a nontrivial kernel tuple lets one sign flip pay. In particular two disjoint cycles pay for prime-power R because each order `2^k−1` is divisible by 3. Any signed subproduct of outside slots lying in `±K` must be 1. Apply the split test with all other cycles spent first (`H=±∏_{j≠i}K_j`, `P={1}`; these supply the required dictionary by the sign rule). Thus even inside a cycle a split in `±K` must leave one factor equal to 1.
+**Ordinary cycles.** As in [COSTS](COSTS.md) §3, put `K_i=⟨−a₀⟩` on each ordinary cycle. On a miss these inject as a direct product K for pairwise disjoint cycles: by §2 starting empty each cycle realizes both signs of every nonidentity element of its `K_i`, so a nontrivial kernel tuple lets one sign flip pay. In particular two disjoint cycles pay for prime-power R because each order `2^k−1` is divisible by 3 (k even on a miss by §2). Any signed subproduct of outside slots lying in `±K` must be 1. Apply the split test with all other cycles spent first (`H=±∏_{j≠i}K_j`, `P={1}`; these supply the required dictionary by the sign rule). Thus even inside a cycle a split in `±K` must leave one factor equal to 1.
 
 A Jacobi-positive slot with nonidentity residue in K is therefore impossible, whether outside or inside a cycle, since each ordinary cycle block is Jacobi-negative. In particular at `R≡7 (8)` all three budgets are even, so `2∈K` forces payment. On X the same holds if `p∈K` and `p≢1 mod R`. For prime-power R with `φ(R)/2=2^k−1`, k even, a k-cycle always pays: (1) would make its odd subgroup the full square subgroup, and `R=r^e`, e odd, gives `r−1≡φ(R)≡6 mod 8`, hence `R≡7 (8)` and `2∈K`.
 

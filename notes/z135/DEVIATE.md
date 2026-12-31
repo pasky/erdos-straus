@@ -8,7 +8,7 @@ Label: PROVED elementary (§§1–5; finite examples by trial division and displ
 
 Scope: At a prescribed prime, one actual VEER face at a time. The unconditional exits have **input hypotheses on that face**, not guaranteed by sign or subgroup information. No ES conclusion for arbitrary p.
 
-Review: **Cross-lab review owed** at `5a89ae4bf`. The author’s labels above are provisional. Preserved at z135 close when the Claude usage meter was unavailable near the review ceiling. No promoted result depends on this note.
+Review: Independent hostile cross-lab [Opus ACCEPT-WITH-FIXES](../../data/z135/xreview/REVIEW_DEVIATE_OPUS.md) `07346ce42` on `5a89ae4bf`. Hand audit §§0–5, all three numeric examples and sample graph tests (review §2); no independent audit of VEER, COSTS or F2–4. Wording fixes not separately audited.
 
 Triage: NULL (sufficient tests, no supply at a prescribed prime).
 
@@ -22,7 +22,7 @@ STATUS delta: none.
 |Y|`(pR+1)/4`|`pZ`|any R|
 |S|`p(R+1)/4`|`Z`|`R<p`|
 
-For a positive rational w let `B(w)` be numerator times denominator in lowest terms. A hit means `w≡−1 mod R` with `B(w)|Z`. This pays: `4/p−1/x=R/Z` and the other slots are `Z(1+w)/R,Z(1+1/w)/R`, both positive integers ([VEER](../z134/VEER.md) §6). Even a subbudget suffices. No credit, order of denominators, or prior descent is required.
+The `R<p` convention on X,S ensures the p-card is a unit modulo R, since `(p,R)=1`; the group argument only needs that coprimality. For a positive rational w let `B(w)` be numerator times denominator in lowest terms. A hit means `w≡−1 mod R` with `B(w)|Z`. This pays: `4/p−1/x=R/Z` and the other slots are `Z(1+w)/R,Z(1+1/w)/R`, both positive integers ([VEER](../z134/VEER.md) §6). Even a subbudget suffices. No credit, order of denominators, or prior descent is required.
 
 For instance, on **even X with prime-power R**, write each prime occurrence of Z on its own card. If for every card i there are one or two other distinct cards whose product is minus its square modulo R, draw arrows to them. **One strongly connected choice suffices.** The product spent on behalf of i may use cards needed by any number of other heads. Alternatively a **partial matching** suffices at this X: select heads including p but leaving one 2-card out. If their reserves of arbitrary lengths partition Z, each avoiding its own head and with p and that 2 in different reserves, this pays. These are joint statements about actual primes in Z, not about congruences having roots. Sections 3–4 prove them, with other exits not requiring strong connectivity or prime-power R. I do not know how at the given p to secure this supply or even one violation of the more flexible §1 bound.
 
@@ -39,7 +39,7 @@ Take positive rational blocks `r_1,…,r_n` with `E ∏ B(r_i) | Z` for some pos
 
     M = a ∏_{j≠i} r_j^{s_j} ≡ −r_i²,     B(a)|E,     s_j ∈ {0,±1}.     (1)
 
-Write `s_i=0`. Only **one** chosen a need be funded in a collision. A **positive** row has all `s_j≥0`; blocks can themselves be fractions. The support rule below also works for a positive row using just parts of the indicated blocks with valuations conforming to their signs, by the same divisibility check.
+Write `s_i=0`. Only **one** chosen a need be funded in a collision. A **positive** row has all `s_j≥0`; blocks can themselves be fractions.
 
 Suppose two binary words x,y have the same product in Q. Set `d=x−y`, `P=∏ r_j^{d_j}`. Under a miss `P≡1`. If `d_i≠0` and a row at i has `s_j d_i d_j≤0` for every j, then
 
@@ -79,7 +79,7 @@ Use all ternary words in the r's. In a collision in H, a difference digit `±2` 
 
 Now select one positive row per head, **exactly** a product of one or two other blocks, no external a. Write A for the zero-one adjacency matrix and `L=2I−A`. A one-target row is deficient. Assume each vertex can reach a deficient row, allowing a path of length zero.
 
-**Theorem.** A strongly connected component (SCC) with a vertex having both arrows inside that component forces a hit. For any R a miss implies
+**Theorem.** With one positive row per head (`a=1`, one or two distinct other blocks), every vertex reaching a deficient row, a strongly connected component (SCC) with a vertex having both arrows inside that component forces a hit. For any R a miss implies
 
     |H| = det L = #{acyclic induced subsets}
          = 2^b ∏_C (2^{|C|}−1),                                      (4)
@@ -92,7 +92,7 @@ Start with independent fair one-arrow choices and change vertices one at a time 
 
 For prime-power R, Q has odd order, hence `b=0`. In any forward-closed piece every nonidentity element of its generated subgroup modulo sign has **both lifts** funded there: by equality in (4) use a nonempty acyclic subset, then flip a sink of that subset by (1). For a cycle C, multiplying its rows shows that the product on C projects into the subgroup of its strict downstream components: every internal letter occurs once as a target. If nonidentity it pays by the downstream inverse with the right sign, using no C slot twice. Otherwise it must be `+1` on a miss. ∎
 
-**Full budgets.** Take every ordinary prime occurrence of Z as one block. Under the reachability hypothesis and at prime-power R this always pays in Y: otherwise `Z≡1≡1/4`, forcing `R=3`, where even one negative reserve is itself a hit. It also pays in X when `2|Z`: otherwise `p²≡4Z≡4`, hence `p≡±2`. Opposite cards pay directly. Equal cards `r_i≡r_j` also pay: use `r_i r_j/M_i`, cancelling j if already in the reserve. Here p and 2 are separate occurrences. No assertion about an arbitrary unsupplied cofactor is implicit.
+**Full budgets.** Take each prime occurrence of Z, with multiplicity, as one block. Under the reachability hypothesis and at prime-power R this always pays in Y: otherwise `Z≡1≡1/4`, forcing `R=3`, where even one negative reserve is itself a hit. It also pays in X when `2|Z`: otherwise `p²≡4Z≡4`, hence `p≡±2`. Opposite cards pay directly. Equal cards `r_i≡r_j` also pay: use `r_i r_j/M_i`, cancelling j if already in the reserve. Here p and 2 are separate occurrences. No assertion about an arbitrary unsupplied cofactor is implicit.
 
 ## 4. A closed component
 
@@ -141,7 +141,7 @@ in reals. Add a constant to t so its fractional parts x lie in `[0,1−1/n]` by 
 
     e = d − Lᵀ⌊t⌋ = Lᵀ x + (k/n) 1
 
-is integral with digits `0,±1`, since each coordinate is strictly between `−2` and 2. Its positive support is nonempty and acyclic. Indeed at `e_j=1` the sum of the two predecessor fractions is `2x_j−1+k/n≤x_j`; both are strictly below `x_j`, since equality in the bound requires `k=1, x_j=1−1/n`, possible after this cut only for equally spaced points. Flip a sink of the positive support as in §1 (negative digits cannot block). Thus the class of d has both lifts funded, proving injectivity at k zero and the coset statement at k one, also by inversion. The floor is only used to construct e; the integer rows subtracted are **not** spent in addition to e.
+is integral with digits `0,±1`, since each coordinate is strictly between `−2` and 2. Its positive support is nonempty and acyclic. Indeed at `e_j=1` the sum of the two predecessor fractions is `2x_j−1+k/n≤x_j`; both are strictly below `x_j`, since equality in the bound requires `k=1, x_j=1−1/n`, possible after this cut only for equally spaced points. Those are pairwise distinct, so a predecessor `a≠j` cannot have `x_a=x_j`. Flip a sink of the positive support as in §1 (negative digits cannot block). Thus the class of d has both lifts funded, proving injectivity at k zero and the coset statement at k one, also by inversion. The floor is only used to construct e; the integer rows subtracted are **not** spent in addition to e.
 
 For example at prime-power R one extra head with two targets in this component pays, as do two extra heads with one target each in it. Indeed the class of the extra head, respectively of their product, squares into `r_1²H₀`; since Q has odd order it belongs to `r_1 H₀`. The two lifts of its inverse give the payment. The lone incoming arrow in the X check of §4 can therefore be genuinely short by one.
 

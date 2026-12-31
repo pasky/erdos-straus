@@ -4,13 +4,13 @@
 
 Result: At a prescribed prime with growing least nonresidue ℓ, one negative static label Q divisible by ℓ admits positive packets with two ordinary remaining numerators `≤ℓ^(1−δ), ≤ℓ^ε`, `δ ≫ ε³`, product `≤Q`, even after allocating a prescribed small factor of the static budget. The corresponding rescaled lattice has a short basis in **both** directions.
 
-Label: PROVED rel. PNT and Mertens, quadratic reciprocity, elementary planar reduction and Fourier orthogonality (§§1–4); §5 also Legendre's continued fraction criterion and the divisor bound. Internal, no priority claim.
+Label: PROVED rel. PNT and Mertens, quadratic reciprocity, elementary planar (Gauss–Hermite) reduction, Bonferroni sieve and Fourier orthogonality (§§1–4); §5 also Legendre's continued fraction criterion and the divisor bound. Internal, no priority claim.
 
-Scope: `p≡1 (8)` prime, `0<ε≤1/2` fixed, ℓ sufficiently large depending on ε. The estimates are uniform in p, not statements for almost all p. The numerators need not be squares or linked, and need not be one. No proof of ES or eventual ES.
+Scope: `p≡1 (8)` prime, `0<ε≤1/2` fixed, ℓ sufficiently large depending on ε (no claim for bounded ℓ); the product bound alone does not improve the trivial packet of §1. The estimates are uniform in p, not statements for almost all p. The numerators need not be squares or linked, and need not be one. No proof of ES or eventual ES.
 
-Review: **Cross-lab review owed** at `852a2f3f5`. The author’s labels above are provisional. Preserved at z135 close when the Claude usage meter was unavailable near the review ceiling. No promoted result depends on this note.
+Review: Independent hostile cross-lab [Opus ACCEPT-WITH-FIXES](../../data/z135/xreview/REVIEW_STAND_OPUS.md) `14c506b28` on `852a2f3f5`. Hand audit §§1–5, sample checks as specified in the report §2; no prior-art or asymptotic numerical verification. Wording fixes not separately audited.
 
-Triage: NULL for ES; pointwise partial on the restricted packet search, with actual cancellation and boundedly many unfunded prime factors (§4).
+Triage: NULL.
 
 STATUS delta: none.
 
@@ -44,9 +44,9 @@ We will use this supply with one excluded integer `R`, `0<|R|≤q²`. Put
 
     X=q^(1/(2j−1/2)),    α=2/(2j−1/2)<.36 ε.
 
-There are primes `s,t∈[X,2X]`, neither dividing `6LR`, and an integer e divisible by L such that
+There are primes `σ,τ∈[X,2X]`, neither dividing `6LR`, and an integer e divisible by L such that
 
-    d=st,     q | 4de−1,     0<e≤q^(1−21δ).                       (4)
+    d=στ,     q | 4de−1,     0<e≤q^(1−21δ).                       (4)
 
 In particular `Q/q≤4d q^(−21δ)`, and `d≤4q^α`. We use high moments of a bilinear reciprocal sum; compare the root-set argument of [SELLING §3](../z114/SELLING.md). This is not a claim about a new general Kloosterman estimate.
 
@@ -101,13 +101,13 @@ pairs in the half-box of (3) such that `(du,v)=1` and the last two terms of (1) 
 
 with `(y,z)=1`, `(yz,CQ)=1`, and **all** prime factors of `yz` in `(q^(cδ), q)` for an absolute `c>0`. Thus there are only `O_ε(1)` remaining prime factors, with multiplicity, all residues at p. This is a next step that can be forced: one can pay an arbitrary prescribed `AB≤q^δ` by taking `L=AB`, or prepay L and decide its allocation later. It does not preserve any previous packet's label or either numerator. The two large terms y,z in this sifted supply are deliberately **not** one.
 
-**Proof.** The above estimate for `D′` gives the stated room above `q^(ε/2)`. On any sublattice of index r in Λ, the half-box count is
+**Proof.** The above estimate for `D′` gives the stated room above `q^(ε/2)`. On any sublattice of index I in Λ, the half-box count is
 
-    1/(4rD′) + O(1+1/λ′).                                             (7)
+    1/(4ID′) + O(1+1/λ′).                                             (7)
 
-Indeed, for its own shortest length l, slice in that direction at spacing `rD′/l`. Counting on each line costs an error `O(1)` and there are `O(1+l/(rD′))` lines. Replacing the sum of slice lengths by an integral costs `O(1/l)` in the count by bounded variation (the width function is concave on the projection). Use `l²≪rD′` as in §3 and `l≥λ′`.
+Indeed, for its own shortest length l, slice in that direction at spacing `ID′/l`. Counting on each line costs an error `O(1)` and there are `O(1+l/(ID′))` lines. Replacing the sum of slice lengths by an integral costs `O(1/l)` in the count by bounded variation (the width function is concave on the projection). Use `l²≪ID′` as in §3 and `l≥λ′`.
 
-For primes r forbid `r|yz`. The density on Λ is `g(r)=2/r−1/r²` for `r∤Q` and `1/r` otherwise. Indeed the allowed lattice coordinates y,z before this deletion run over the whole plane mod r or over one line with both coefficients units, respectively, and the reductions are independent between primes by CRT. For the latter case one can lift arbitrarily along the line by taking y first and solving for z modulo Q. Thus for squarefree w the joint forbidden conditions at its prime factors count
+Hereafter r denotes a prime, not a vector coordinate. For primes r forbid `r|yz`. The density on Λ is `g(r)=2/r−1/r²` for `r∤Q` and `1/r` otherwise. Indeed the allowed lattice coordinates y,z before this deletion run over the whole plane mod r or over one line with both coefficients units, respectively, and the reductions are independent between primes by CRT. For the latter case one can lift arbitrarily along the line by taking y first and solving for z modulo Q. Thus for squarefree w the joint forbidden conditions at its prime factors count
 
     (4D′)⁻¹ ∏_{r|w} g(r) + O(3^ω(w) (1+1/λ′))
 
@@ -123,13 +123,13 @@ Remove factors `r>Z` of `C Q` from yz by the union bound with (7); there are `O_
 
     0<t/Q−w/v=u/(Qv)≤e/(Qv²)<1/(2v²),
 
-and use Legendre's criterion (allow `0/1`). Moreover if `u<u′` for two such candidate vectors, then `uv′<e` and `u′v−uv′≥Q` by the congruence and distinctness. Thus `u′/u` and `v/v′` are both `>Q/e≥3d`; equal first coordinates force identical vectors since `v,v′≤e<Q`. Consequently at the **lifted** coefficient (4) there are only `O_ε(1)` candidates even before the divisibility test. This is for the indicated primitive pairs; neither another choice of d nor all other labels are being bounded. The separate large supply (6) is outside the product cutoff even before sifting, since `uv>UV/4>e` in its box. The positive shortening at `A=B=1` gets `uv≤Q`, not `uv|e` or even `uv≤e`, and primitivity in the lattice does not guarantee `(du,v)=1`.
+and use Legendre's criterion (allow `0/1`). Moreover if `u<u′` for two such candidate vectors, then `uv′<e` and `u′v−uv′≥Q` by the congruence and distinctness. Thus `u′/u` and `v/v′` are both `>Q/e≥3d`; equal first coordinates force identical vectors since `v,v′≤e<Q`. Consequently at the **lifted** coefficient (4) there are only `O_ε(1)` candidates even before the divisibility test. This constant bound uses §3’s **lifted** label (`d≥q^α`); for `Q₀` the same spacing gives only `O(log q)` candidates. This is for the indicated primitive pairs; neither another choice of d nor all other labels are being bounded. The separate large supply (6) is outside the product cutoff even before sifting, since `uv>UV/4>e` in its box. The positive shortening at `A=B=1` gets `uv≤Q`, not `uv|e` or even `uv≤e`, and primitivity in the lattice does not guarantee `(du,v)=1`.
 
 One could instead put `L=lcm(1,…,J)` with `J=⌊(δ/2) log q⌋` by PNT. Any coprime `u,v≤J` on that label would pay. More generally the elementary exit `uv|e, (du,v)=1` does **not** need such a cutoff. Even (3) for all its congruence requests is short of forcing it: `D=Q/(UV)` becomes `Q/J²≫1` if one shrinks both sides to J, and the desired arbitrary divisor pairs of e number only `q^o(1)` by the divisor bound. Sifting away unpaid small primes is not sifting away **all** unpaid primes. I do not have a descent from the bounded number of remaining prime factors to zero. The residue signs of their individual primes at p do not provide such a descent either.
 
 * F1: (2) uses the negative sign of the least nonresidue; the corresponding Jacobi condition is impossible at an odd unit square. This is not a scaling assertion.
 * F2: the displayed budget is `(Q+1)/4`, not `(Q+1)/8`. At `p=241`, `Q=11,d=1,e=3,u=v=1,h=22` pays with odd denominator `723`. No 8 conclusion there or at `131` (outside the class).
-* F3: the field sign, the least-nonresidue comparison and coprimality steps use prime p; there is no prediction for the composite zeros such as 4545.
-* F4: at 409 the negative-label packet `Q=7,d=1,e=2,u=1,v=2,h=117` pays without ★. At 3361 the static `Q=11,d=1,e=3` has `u=5,v=1,h=306` but no primitive paid pair: `p≡6 mod 11` rules out `(1,1),(3,1),(1,3)`. At 2521 the same test fails with `p≡2 mod 11`. These small controls illustrate the exit, not the asymptotic construction or a negative conclusion on other labels.
+* F3: the field sign, the least-nonresidue comparison and coprimality steps use prime p; there is no prediction for composites.
+* F4: at 409 the negative-label packet `Q=7,d=1,e=2,u=1,v=2,h=117` pays without ★ (`p=4uBC−u−B`, FRONTIER §2.1). At 3361 the static `Q=11,d=1,e=3` has `u=5,v=1,h=306` but no primitive paid pair: `p≡6 mod 11` rules out `(1,1),(3,1),(1,3)`. At 2521 the same test fails with `p≡2 mod 11`. These small controls illustrate the exit, not the asymptotic construction or a negative conclusion on other labels.
 
 The only averaging in the forcing argument is over free choices at this p. There is no main term for ordinary solutions here, no use of equidistribution in the input prime, and no assertion that a large family of small linear numerators or a finite profile solves the tied divisor problem. No exclusion for p near squares is required.
