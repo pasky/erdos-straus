@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: The subpower bound of [THROAT](THROAT.md) §§6–8 extends to the inputs of §3 (including odd n with all prime factors 1 mod 4), even allowing support and congruence exceptions as in §1. The resulting linear dependence on a bound for the product of two residual roots is sharp up to subpower factors (§4). At any polynomial dyadic scale in the direct range, finite minimum root products are almost always of order the label up to subpower factors (§5).
+Result: The subpower bound of [THROAT](THROAT.md) §§6–8 extends to the inputs of §3 (including odd n with all prime factors 1 mod 4), even allowing support and congruence exceptions as in §1. The resulting linear dependence on a bound Y for the product of two residual roots is sharp up to subpower factors throughout `H^δ≤Y≤H` for any fixed `0<δ<1` (§4). At any polynomial dyadic scale in the direct range, finite minimum root products are almost always of order the label up to subpower factors (§5).
 
-Label: CONDITIONAL on Barreto–Price (BP) Corollary 1.4, including their unrefereed deduction from the empty-boundary rational Vojta inequality over ℚ; relative also to THROAT §§6–8 at `25c551dd9` for the surface, local polynomial calculation and height argument, to [SWITCH](../z87/SWITCH.md) §2, elementary divisor bounds and quadratic reciprocity. The lower examples in §4 are PROVED independently of BP, using Dirichlet for infinitely many primes and additionally Dirichlet GRH only for uniformity at every large hard prime. §5 feasibility and upper prices PROVED elementary, lower prices CONDITIONAL on (3), count of eligible prime labels additionally relative to Dirichlet GRH. No independent audit of BP or the underlying height conjecture; no priority claim.
+Label: CONDITIONAL on Barreto–Price (BP) Corollary 1.4, including their unrefereed deduction from the empty-boundary rational Vojta inequality over ℚ; relative also to THROAT §§6–8 at `25c551dd9` for the surface, local polynomial calculation and height argument, to [SWITCH](../z87/SWITCH.md) §2, elementary divisor bounds and quadratic reciprocity. The lower examples in §4 are PROVED independently of BP, using the PNT, ideal factorization in imaginary quadratic fields, Dirichlet for infinitely many primes and additionally Dirichlet GRH only for uniformity at every large prime `1 mod 8`. §5 feasibility and upper prices PROVED elementary, lower prices CONDITIONAL on (S), count of eligible prime labels additionally relative to Dirichlet GRH. No independent audit of BP or the underlying height conjecture; no priority claim.
 
 Scope: Uniform **upper** bounds, not a way to pay, not finiteness at unbounded height, not unrestricted n. We count words, not all possible root/reserve decompositions. Our denominator hypothesis holds in particular when n has only prime factors `1 mod 4`, including all hard primes.
 
 Review: none.
 
-Triage: RECORD candidate only as an extension to the conditional upper side of THROAT; no separate row.
+Triage: RECORD candidate only as an extension to the conditional upper side of THROAT (§§1–4), with sharpness and §5 for context; no separate row.
 
 STATUS delta: if reviewed, add “also at odd n with all prime factors 1 mod 4, with exceptions as specified (SHELTER §§1–3)” to that clause.
 
@@ -82,7 +82,7 @@ This applies to the bounded-height linked packets of THROAT §6, by its elementa
 
 At fixed odd `n≤H`, over **all** `4|m`, `n<mX≤H`, with the same restriction on `b=n/(n,mX)`, count all ordered pairs of positive rational summands of `m/n−1/X` whose two ordinary numerators in lowest terms are squares `r²,s²`, with `rs≤Y≤H`. No height restriction on the two summands is needed. The count of tuples (including m,X) is
 
-    ≪_ε Y H^ε.                                                       (3)
+    ≪_ε Y H^ε.                                                       (S)
 
 In particular this bounds the number of first slots at a given prime and numerator that admit such a completion. There is no linkage requirement. Compare [BYPASS](../z133/BYPASS.md) §§1–5 on the first *possible* price in a prefix at selected soluble primes; we instead give a uniform upper count.
 
@@ -90,15 +90,26 @@ Write the ratio of the two terms as `w=u/v` in lowest terms. Then they are `Ru/(
 
     (rs)² = λ² uv/(uv,Z),     λ=R/(R,u+v),
 
-as in [CARRY](CARRY.md) §2. Hence `uv≤H² Z≤H⁴`. Outside the primes of n and rs we have `l∤b`, `l|uv ⇒ l|Z ⇒ l|a`, and at primes of `a−b` there, the full prime power in R divides `u+v`. Also if `4∥a`, Z is odd, so `v₂(w)≡v₂(uv)≡0 mod 2` by the displayed identity. Apply (2) with height `H⁴`, exception product ≤Y outside the primes of n, and a sufficiently small exponent; as before there are `H^{o(1)}` splittings of `nx` and the ratio determines both summands. This proves (3). In fact the proof only needs the product of ordinary numerators to be a square of root at most Y.
+as in [CARRY](CARRY.md) §2. Hence `uv≤H² Z≤H⁴`. Outside the primes of n and rs we have `l∤b`, `l|uv ⇒ l|Z ⇒ l|a`, and at primes of `a−b` there, the full prime power in R divides `u+v`. Also if `4∥a`, Z is odd, so `v₂(w)≡v₂(uv)≡0 mod 2` by the displayed identity. Apply (2) with height `H⁴`, exception product ≤Y outside the primes of n, and a sufficiently small exponent; as before there are `H^{o(1)}` splittings of `nx` and the ratio determines both summands. This proves (S). In fact the proof only needs the product of ordinary numerators to be a square of root at most Y.
 
-**Sharpness.** For any fixed `0<δ<1/2` take `n=p≡1 (840)`, `m=4`, `H=2p`, `Y=p^δ`. At every large such prime, relative to Dirichlet GRH, take a prime `l≡3 (8)` with `(p/l)=−1` and `l≤(log p)^8`. This follows by the GRH prime-character estimate as in [RECUR](../z135/RECUR.md) §2 (the negative half of the progression `3 mod 8` by reciprocity and twisting by the nonprincipal character at p). Alternatively take `l=11` at primes `p≡6 (11)` in the indicated hard class; this gives unconditional examples at arbitrarily large p by CRT and Dirichlet.
+**Sharpness.** Take `n=p≡1 (8)`, `m=4`, `H=2p`. At every large such prime, relative to Dirichlet GRH, take a prime `l≡3 (8)` with `(p/l)=−1` and `l≤(log p)^8`. This follows by the GRH prime-character estimate as in [RECUR](../z135/RECUR.md) §2 (the negative half of the progression `3 mod 8` by reciprocity and twisting by the nonprincipal character at p). Alternatively take `l=11` at primes `p≡6 (11)` in the more restrictive class `1 mod 840`; this gives unconditional examples at arbitrarily large p by CRT and Dirichlet.
 
-Choose `Y/2<r≤Y`, `4|r`, `r²≡−p mod l` (soluble by reciprocity), with no odd prime divisor of `p+l` dividing r. There are `Y p^{−o(1)}` such r: in one progression modulo `4l` coprime to the odd part of `p+l`, inclusion-exclusion has error `O(τ(p+l))` and main term `Y/(8l)` times the totient ratio of that odd part. Now `R=r²+l<p`, `X=(p+R)/4` is odd and divisible by l, and `(r,pX)=1`. We have
+First, for `Y=p^δ` with `0<δ<1/2`, choose `Y/2<r≤Y`, `4|r`, `r²≡−p mod l` (soluble by reciprocity), with no odd prime divisor of `p+l` dividing r. There are `Y p^{−o(1)}` such r: in one progression modulo `4l` coprime to the odd part of `p+l`, inclusion-exclusion has error `O(τ(p+l))` and main term `Y/(8l)` times the totient ratio of that odd part. Now `R=r²+l<p`, `X=(p+R)/4` is odd and divisible by l, and `(r,pX)=1`. We have
 
     4/p = 1/X + l/(pX) + r²/(pX).
 
-These are distinct direct slots with reduced numerators `1,r²`. Thus the exponent of Y in (3) cannot be lowered, even with one integral unit fraction in the remainder. This is a lower bound for **unpaid** splits; it says nothing about whether one can take `r=s=1`.
+These are distinct direct slots with reduced numerators `1,r²`. Thus the exponent of Y in (S) cannot be lowered, even with one unit fraction in the remainder.
+
+**Full scale by using both squares.** For any fixed `0<δ<1` now take `H^δ≤Y≤H`. Set `D=√(Y/l)/2`. Choose a prime `D/2<s≤D` and an integer `D/4<r≤D/2` in one fixed class `r≡0 (4), r²≡−p (l)`, requiring
+
+    gcd(r,oddpart(p+l s²))=1,      s∤p+r².
+
+For each such s (in particular `s>l` for large p) inclusion-exclusion as above gives `D p^{−o(1)}` choices of r coprime to this odd part, and the final veto deletes at most two values since the interval is shorter than s. By the prime number theorem this gives `Y p^{−o(1)}` pairs. Now
+
+    R = r²+l s² ≤ (1+1/(4l)) Y/4 < p,      X=(p+R)/4,
+    4/p = 1/X + r²/(pX) + l s²/(pX).
+
+Again X is odd and divisible by l; `rs<Y`, `(rs,pX)=1`, and the reduced numerators are `r²,s²`. Even **distinct X** number `Y p^{−o(1)}`: at a common R the algebraic integers `r+s√(−l)` have norm R. In the maximal order there are at most `τ(R)` ideals of that norm by unique factorization of ideals (at most `e+1` choices at each prime power of exponent e), and at most six generators per principal ideal. This is a lower bound for **unpaid** splits; it says nothing about whether one can take `r=s=1`.
 
 ## 5. The price at each label
 
@@ -115,4 +126,4 @@ Indeed in §4 the two reduced numerators are `λ u/(u,Z)` and `λ v/(v,Z)`; the 
 
     T^{1−η} < P(R,Z) ≤ T^{1+η}.
 
-For the upper side use (4) and `ω(RZ)≪log p/log log p`; for the lower side each label identifies a separate first denominator on that face, so take `H=4p³`, `Y=T^{1−η}` in (3) and exponent sufficiently small depending on δ,η. This does not exclude sparse labels with cost one. The finite alternative is nonvacuous: additionally relative to Dirichlet GRH, there are `≫_δ T/log T` prime R in each such dyad with `R≡3 (4), (p/R)=−1`, by the same prime-character estimate as in §4. On both X and S take `g=p` in (4), so on a proportion tending to one of **these prime labels** the estimate holds simultaneously on X and S. On Y we do not assert this supply. The average here is only over labels, never over the prescribed prime.
+For the upper side use (4) and `ω(RZ)≪log p/log log p`; for the lower side each label identifies a separate first denominator on that face, so take `H=4p³`, `Y=T^{1−η}` in (S) and exponent sufficiently small depending on δ,η. This does not exclude sparse labels with cost one. The finite alternative is nonvacuous: additionally relative to Dirichlet GRH, there are `≫_δ T/log T` prime R in each such dyad with `R≡3 (4), (p/R)=−1`, by the same prime-character estimate as in §4. On both X and S take `g=p` in (4), so on a proportion tending to one of **these prime labels** the estimate holds simultaneously on X and S. On Y we do not assert this supply. The average here is only over labels, never over the prescribed prime.
