@@ -6,9 +6,9 @@ Result: For `p≡1 (4)` prime, `4|m`, `p=a m+b` with `a,b>0`, the minimum s acro
 
 Label: PROVED elementary, Dirichlet for nonemptiness via the [PORCH](PORCH.md) recurrence. No priority claim.
 
-Scope: Unrestricted positive labels, fields, reserves and grades. A barrier to a numerator-uniform implication from actual doubled words to even one-sided funding, **not** to a four-specific proof. Not a lower bound above 1 at numerator four, and not a solution of ES.
+Scope: No restrictions on positive R and reduced U,V beyond the divisibilities below. A barrier to a numerator-uniform implication from actual doubled words to even one-sided funding, **not** to a four-specific proof. Not a lower bound above 1 at numerator four, and not a solution of ES.
 
-Review: none.
+Review: Independent cross-lab [Opus 5.5](../../data/z136/xreview/REVIEW_JUNCTION_OPUS.md), `a5eab4190` on `5be3f9a26`, ACCEPT-WITH-FIXES. Hand review of §§0–3 including the asymptotic argument and corollary; symbolic replay of 19 identities; independent checks of 5,014 words in both orientations for the report’s 13 primes, `4|m<4p`, `p∤m`, `N<4000`, plus 72 recurrence chains, both eight-controls and the finite odd-square screen (report §2). No numerical test of the asymptotic estimate, audit of CONE/PORCH/CUBE beyond the rederived parts, F3–4 replay or priority check. Domain, wording and pointer fixes not separately reviewed.
 
 Triage: BARRIER-SCOPED. STATUS delta: none.
 
@@ -16,19 +16,19 @@ Triage: BARRIER-SCOPED. STATUS delta: none.
 
 ## 1. Two projections at one prime
 
-Here are the exact price and the two cubic branches (the `mF+1` branch communicated by the director). For an orientation put `G=N²w`. Then
+The algebra of §1 works for **any odd prime `p∤m`**, still with `4|m`; §§2–3 require `p≡1 (4)`. Here are the exact price and the two cubic branches (the `mF+1` branch communicated by the director). For an orientation put `G=N²w`. Then
 
     G|N⁴,    Rq=1+m²G,    X=(p+q)/m,    N=RX−mG.
 
 Thus `G|X⁴` and the oriented overspend is `G/(G,N³)=G/(G,X³)`. Indeed the valuation of G is `2v_l(N)+v_l(w)`, and `(R,G)=1` gives `(X,G)=(N,G)`; also `q≡−p mod m`. Conversely every `q>0`, `X=(p+q)/m` integral, `G|X⁴` with `q|1+m²G` gives precisely such a word at `R=(1+m²G)/q`: the same identity recovers N and the gcd. There is **no** `q<p` restriction. In particular with `s|X, g|(X/s)³` one can try `G=s⁴g`; this gives price dividing s, and every G has this representation at its exact price, prime by prime. At price 1, payment further requires `N|G`.
 
-Equivalently, at price 1 take `F=N/w`. Now `F|N³` and `RB=1+m F`, `x=(p+B)/m`, `N=Rx−F`. This is again reversible: take `F|x³` with `B|1+m F`, then `F|N³` and `w=N/F` works. Payment here is exactly `F|x²` since `(N,F)=(x,F)`. The two projections need not use the same direct label. For the closure of the single-hit exchanges at four see [CUBE](CUBE.md) §§1–2.
+Equivalently, at price 1 take `F=N/w`. Now `F|N³` and `RB=1+m F`, `x=(p+B)/m`, `N=Rx−F`. This is again reversible: take `F|x³` with `B|1+m F`, then `F|N³` and `w=N/F` works. Payment here is exactly `F|x²` since `(N,F)=(x,F)`. The two projections need not use the same direct label. For the closure of the single-hit exchanges at four with `p≡1 (4)` see [z136 CUBE](CUBE.md) §§1–2, `1746c2ec6`.
 
-**A limit on switching.** Suppose one q gives both cubic hits `F,G|X³`. If `F∤X²`, one cannot pay on X by any Laurent monomial with integer exponents of the form
+**A limit on switching.** Suppose one q gives both cubic hits `F,G|X³` and `p∤q` (equivalently `p∤X`). If `F∤X²`, the reduced numerator times denominator does not divide `pX` for any Laurent monomial with integer exponents of the form
 
     p^j X^(−j) F^i G^k,        j=i+2k ∈ {0,±1},     i+k odd.
 
-These are the combinations using `p≡mX`, `m F≡m²G≡−1 mod q` with formal cancellation of the m powers and one p-letter at most (take `p∤q` for X). At a prime of exponents `A=v_l(F)>2v_l(X)=2d`, `B=v_l(G)≤3d`, the exponent is `j(A−d)+k(B−2A)`. For `j=0`, k is odd and `2A−B>d`. Up to inversion the other case is `j=1`, k even. For `k≤0` the exponent exceeds d, and for `k≥2` it is at most `2B−3A−d<−d`. Thus the reduced numerator times denominator does not divide `pX`. Other residue relations are not excluded. Even simultaneous hits occur at both eight-controls: `(p,q,X,F,G)=(131,5,17,17³,1),(241,7,31,31³,31³)` with `m=8`.
+These are the combinations using `p≡mX`, `m F≡m²G≡−1 mod q` with formal cancellation of the m powers and one p-letter at most. At a prime `l|X`, necessarily different from p, with exponents `A=v_l(F)>2v_l(X)=2d`, `B=v_l(G)≤3d`, the exponent is `j(A−d)+k(B−2A)`. For `j=0`, k is odd and `2A−B>d`. Up to inversion the other case is `j=1`, k even. For `k≤0` the exponent exceeds d, and for `k≥2` it is at most `2B−3A−d<−d`. Thus the reduced numerator times denominator does not divide `pX`. Other residue relations are not excluded. Even simultaneous hits occur at both eight-controls: `(p,q,X,F,G)=(131,5,17,17³,1),(241,7,31,31³,31³)` with `m=8`. The first, `131≡3 (4)`, is outside the domain of §§2–3.
 
 ## 2. Nonemptiness and the common equations
 
@@ -58,7 +58,7 @@ Multiply first by `m D f u`, or by `m² D² f t²` and cancel p in the congruenc
 
 ## 3. Short remainder obstruction
 
-**Theorem.** For positive integers a,b with `p=a m+b`, put `H=a b s`. Every (1) satisfies `p ≪ H^40` with an absolute constant.
+**Theorem.** For positive integers a,b with `p=a m+b`, put `H=a b s`. Every (1) satisfies `p ≪ H^40` with an absolute constant. The ordering `s≤r` is not needed in the proof, so the estimate applies to either overspend.
 
 **Proof.** We may assume `p` larger than a sufficiently large absolute constant times `H^40`; all bounds below are absolute. Thus `m≍p/a`. First remove two edges as in CONE, now using the short remainder to obtain contradictions.
 
