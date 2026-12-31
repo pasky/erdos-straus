@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: A common p-free involution `a/b>1` on X and Y at coprime labels pays both slots even with mixed signs (§1). But on a positive lower relative density of soluble primes `p≡1 (840)` **no** p-free mixed involution `a/b>1` in a moving budget can pay as the final ratio anywhere, even after multiplying by any positive ratio of cost `≤(ab)^.001` coprime to the original label, unless the correction **already flips the entire plus block** there (§§2–5). For actual mixed pairs on both faces at once, §6 gives growing exclusions even without that coprimality.
+Result: A common p-free involution `a/b>1` on X and Y at coprime labels gives an ES solution containing both slots even with mixed signs (§1). On a positive lower relative density of soluble primes `p≡1 (840)`, a p-free mixed involution `a/b>1` in a moving budget can pay as the final ratio after multiplication by a reduced positive `m/n` with `mn≤(ab)^.001` only if **`R₊|m+n` or `R₊|n`** (§§2–5). Coprimality with R excludes the second alternative. For actual mixed pairs on both faces at once, §6 gives growing exclusions without that coprimality.
 
-Label: PROVED elementary, also divisor bounds, quadratic reciprocity, Brun–Titchmarsh and fixed-modulus PNT for the obstruction. The Pell flip in §1 is the opposite parity of [ALLOY §1](../z135/ALLOY.md); compare the different common **negative** word test of [BRACE §1](../z135/BRACE.md). §6 additionally relative to [RADIAL §§1,4–6](../z135/RADIAL.md), including Siegel–Walfisz, Bombieri–Vinogradov, Mertens and the fixed-AP PNT. No priority or effective onset claim.
+Label: §§1–5 PROVED elementary, also divisor bounds, quadratic reciprocity, Brun–Titchmarsh and fixed-modulus PNT for the obstruction. §6 PROVED rel. cross-reviewed [RADIAL §§1,4–6](../z135/RADIAL.md), including Siegel–Walfisz, Bombieri–Vinogradov, Mertens and the fixed-AP PNT; the new label restriction is audited here at sketch level only. Ineffective in §6; no priority or effective onset claim.
 
 Scope: At prescribed prime p the exit is sufficient, **not supplied**. The obstruction varies p only to disprove uniform method assertions; it tests arbitrary new labels (including Y above p), all prime valuations, not just intact root blocks. §5 also excludes the §1 crossing on these primes, with a partial-cost version for marked ratios, and excludes all disjoint mixed pairs on the static face. It does not exclude other ratios at either label. No assertion for an original ratio using the p-letter, nor a denial of mixed pairs themselves. ES open.
 
-Review: none.
+Review: Independent hostile cross-lab Opus [A](../../data/z136/xreview/REVIEW_INTERLOCK_OPUS.md) `67d81fc68` and [B](../../data/z136/xreview/REVIEW_INTERLOCK_OPUSB.md) `5e51d838a`, both ACCEPT-WITH-FIXES on `a572d5c3a`. Both checked §§1–5 by hand, replayed the crossing example, selected symbolic identities and finite Y height tests; A also searched the two descents and B checked the sign veto on ten small primes. In §6 A checked the reduction, restricted label count, monotonicity and final size test; B also checked the RADIAL interface estimate by estimate as a sketch. Neither re-audited RADIAL internals, density asymptotics numerically, effective constants or priority. Both flagged the §1 height error; these fixes have not been separately re-audited.
 
 Triage: BARRIER-SCOPED.
 
@@ -33,13 +33,15 @@ Take p prime `1 mod 8`. At a positive label `R≡3 mod 4` use the following slot
 
 For a reduced positive ratio `w=a/b` let `B(w)=ab`. The remaining fraction `R/Z` splits at `Z(1+w)/R,Z(1+1/w)/R` when `w≡−1 mod R` and `ab|Z`; call that a payment. An involution here means `w²≡1 mod R` (identity allowed), **mixed** if `w≢±1`. Write `R=R₊R₋` according to the signs of w at the exact prime powers. For `r²≡s²≡−M`, `r/s` and `rs/M` are involutions with opposite signs at every prime power. Both fit if `B(M)B(r)B(s)|Z`. We can also use them separately whenever the reduced ratio fits, allowing overlap.
 
+The Pell flip below is the opposite parity of [ALLOY §1](../z135/ALLOY.md); compare the different common **negative** word test of [BRACE §1](../z135/BRACE.md).
+
 **Crossing theorem.** Suppose `a>b`, `(a,b)=1`, `ab|N_X(R),N_Y(S)` and
 
     RS | a²−b².                                                     (1)
 
 In particular (1) follows from involutions at two coprime labels. Then `a²−b²=RS`, and **one solution contains both slots**. No sign needs to be global. E.g. `a=4097,b=64,R=111,S=151183` gives `RS=16781313=4033·4161`, with **both** orientations mixed. Take `p=4·50·ab−111=52441489≡289 mod 840` (prime by trial division through 7242).
 
-*Proof.* Write `RS=1+k ab` since `4ab` divides both `p+R` and `pS+1`; `k=4j>0`. Put `a²−b²=t(k ab+ε)` with `ε=1`. For either sign, `t<a/3` since `kab+ε≥3a`. Put `c=a−ktb`, so `ac=b²+εt`. Thus `c≥0` (an integer greater than `−1/3`) and `c<b` since `b²/a≤b−1/2`. If positive, descend to the coprime pair `(b,c)` with `b²−c²=t(kbc−ε)`. At zero `ε=−1,t=b²`, hence `b=t=1` by coprimality. Each flip preserves the two coordinates modulo k up to exchange; at termination one is `k`. Thus `k|ab`. Put `H=(RS−1)/4=j ab`, so `H|(ab)²`. Subtracting the reciprocals of the two slots from `4/p` leaves `H/(N_X(R) N_Y(S))`, a unit fraction. ∎
+*Proof.* Write `RS=1+k ab` since `4ab` divides both `p+R` and `pS+1`; `k=4j>0`. Put `a²−b²=t(k ab+ε)` with `ε=1`. For either sign, `t<a/3` since `kab+ε≥3a`. Put `c=a−ktb`, so `ac=b²+εt`. Thus `c≥0` (an integer greater than `−1/3`) and `c<b` since `b²/a≤b−1/2`. If positive, descend to the coprime pair `(b,c)` with `b²−c²=t(kbc−ε)`. At zero `ε=−1,t=b²`, hence `b=t=1` by coprimality. Each flip preserves the two coordinates modulo k up to exchange; at termination one is `k`. Thus `k|ab`. Put `G=(RS−1)/4=j ab`, so `G|(ab)²`. Subtracting the reciprocals of the two slots from `4/p` leaves `G/(N_X(R) N_Y(S))`, a unit fraction. ∎
 
 **A same-face contrast.** On X alone or Y alone one cannot have a mixed w at R and `w≡−1 mod S`, both with `ab|N`. Indeed `R≠S`, `S≤a+b≤2ab` and `R−S=k ab` for `4|k`, so `k≥4`. With `t=(a²−b²)/R` one has `S|kt` by reducing modulo S; put `u=kt/S`. Then
 
@@ -47,19 +49,19 @@ In particular (1) follows from involutions at two coprime labels. Then `a²−b�
 
 initially with `ε=1`. For either sign `a²−b²≥u S ab/2`, so `a>u S b/2`. Set `c=a−u S b`; then `ac=b²+ε(u/k)S²` and `S|c+b`. If `c≥b`, necessarily `ε=1`, and `c²−b²=(u/k)S(S−kbc)` forces `S≥kbc>c+b`, impossible. If `c=0`, `S|b` is impossible. If `c<0`, then `y=−c<2S/(kb)` and `y²−b²=(u/k)S(kby−S)`. If `y>b`, then `S|y−b` contradicts `y<S`; if `y≤b`, then `S≥kby`, contradicting `S|y−b` unless `y=b`, which gives `S=kb²` even. Thus `0<c<b`; replacing `(a,b)` by `(b,c)` preserves (2) with the other sign, impossible by descent.
 
-**Pointwise height check on Y.** In fact any two oppositely signed involutions w,z there, `B(w),B(z)` individually dividing N, require `R≪p²`, even if neither pays. Put `D=4N=pR+1`. The numbers `Dw,D/w,Dz,D/z` are positive multiples of four; write the smaller member in each pair as `x,y` respectively, ordered `x≤y`. Their sum with the two larger members satisfies
+**Pointwise height check on Y (corrected).** I withdraw the side claim `R≪p²` in `a572d5c3a`: the bound lost a factor in the term `xD²/(yR²)`. Nothing else uses it. Any two oppositely signed involutions w,z there, `B(w),B(z)` individually dividing N, require `R≪p⁴`, even if neither pays. Put `D=4N=pR+1`. The numbers `Dw,D/w,Dz,D/z` are positive multiples of four; write the smaller member in each pair as `x,y` respectively, ordered `x≤y`. Their sum with the two larger members satisfies
 
     x+y+D²/x+D²/y=4hR²,       h a positive integer.
 
-Indeed at each `q^e∥R`, `x≡σD,y≡−σD` for one sign; `x+D²/x−2σD=(x−σD)²/x` vanishes modulo `q^(2e)` and similarly with the other sign. Thus `x≤D²/R²≪p²`. If `R≫p²` with sufficiently large constant, `y≥R/2` by `R|x+y`. But then the positive integer
+Indeed at each `q^e∥R`, `x≡σD,y≡−σD` for one sign; `x+D²/x−2σD=(x−σD)²/x` vanishes modulo `q^(2e)` and similarly with the other sign. Thus `x≤D²/R²≪p²`. Unless `R≤2x` (already sufficient), `R/2≤y≤D` by `R|x+y`. Hence `y+D²/y≤D+2D²/R≪p²R`. The positive integer
 
-    4hx−p²=(2pR+1+x²+x(y+D²/y))/R² ≪ p²/R+p⁴/R²
+    4hx−p²=(2pR+1+x²+x(y+D²/y))/R² ≪ p/R+p⁴/R²+p⁴/R ≪ p⁴/R
 
-is too small. This does not assume disjoint expenditure of w and z, but funding r and s separately need not fund both involutions.
+is at least one, proving the corrected bound. This does not assume disjoint expenditure of w and z, but funding r and s separately need not fund both involutions.
 
 ## 2. A near transfer must correct the plus side
 
-**Theorem.** A positive lower relative density of primes `p≡1 (840)` have ★ and simultaneously the following property (also the exclusions at the end of §5). Take **any** X or Y label R, and a mixed `a/b` as above, `a>b`, `ab|N` (not `pN`). Take positive coprime m,n with
+**Theorem.** A positive lower proportion within primes `p≡1 (840)` on dyads `(P,2P]` have ★ ([FRONTIER §2.1](../../FRONTIER.md), `4uBC−u−B=p`) and simultaneously the following property (also the exclusions at the end of §5). Take **any** X or Y label R, and a mixed `a/b` as above, `a>b`, `ab|N` (not `pN`). Take positive coprime m,n with
 
     mn ≤ (ab)^.001.
 
@@ -73,7 +75,7 @@ In particular there is no exact transfer, even at a proper divisor of the negati
 
     D=tR,      A=hS,       d=T/gcd(T,N′),        d≤mn,                  (4)
 
-where `N′` is the new row N. Indeed `S|A` even before cancellation. For each prime the decrease in absolute valuation from w to w′ is bounded by the absolute valuation of `m/n`. Since `p∤T`, the p-letter cannot help preserve a factor of T. Thus `d|mn`. Also `R∤A`, since otherwise `R₊|m+n` by reducing modulo `R₊`; similarly `R₊∤A`. In particular `R≠S`. All counts below overcount (4), not just coprime labels, and use no primality of R or S.
+where `N′` is the new row N. Indeed `S|A` even before cancellation. For each prime the decrease in absolute valuation from w to w′ is bounded by the absolute valuation of `m/n`. Since `p∤T`, the p-letter cannot help preserve a factor of T. Thus `d|mn`. Since `A≡(m+n)b mod R₊` and `(b,R₊)=1`, `R₊∤m+n` means exactly `R₊∤A`, so also `R∤A`. In particular `R≠S`. All counts below overcount (4), not just coprime labels, and use no primality of R or S.
 
 Fix `P<p≤2P` and dyads `U≤T<2U`. Write `H=(2U)^.001`. All of `a,b,R,S,h,t,m,n,d` are polynomially bounded in U, `m,n,d≤H`, `b<√(2U)`. Losses `U^o(1)` are uniform for divisors of nonzero integers of these sizes. For each tuple `(a,b,R,S,m,n,d)` the source condition restricts p to **one** class modulo `4T` (in Y, `pR≡−1`, and R is a unit). We need not charge another congruence for the target. For a static target, `4T|d(S+1)`, hence `S≥4T/d−1`, `bh≪H²` and `a|d(bn+h)` by multiplying by h. This bounds T absolutely (`T≪H⁶`), so in the dyadic analysis below take the target moving.
 
@@ -121,7 +123,7 @@ Here
 
     S≪ H³ b,        c ≪ H b³/U + H⁵,
 
-by (5). For `b≤U^.4` sum the latter bound, costing `≪H U^.6+H⁵ U^.4` up to divisor losses. For larger b, count k,t directly using `kt≪H U/b²`, costing `≪H U^.6 log(2U)` in sum. To see the remaining choices, observe that
+Indeed `S≤m(nc+dmb)≤3H³b` by (5), and `c=db²/a+dtS/a≤Hb³/U+d²S/(kb)` since `kt<da/b`. For `b≤U^.4` sum the latter bound, costing `≪H U^.6+H⁵ U^.4` up to divisor losses. For larger b, count k,t directly using `kt≪H U/b²`, costing `≪H U^.6 log(2U)` in sum. To see the remaining choices, observe that
 
     S | m² [d(n²−m²)+k t m n] .                                     (6)
 
@@ -173,17 +175,17 @@ There are only `H^(4+o(1))` choices of b,k,l before (8), allowing an extra log p
 
 ## 5. Realizing the veto at soluble primes
 
-Fix a large constant Y₀. Among primes `p≡1 (840)` on `(P,2P]`, require `(p/q)=+1` for every prime `7<q≤Y₀`. This defines a proportion tending to `δ=2^(−#{7<q≤Y₀})` by fixed-modulus PNT. Within this population a proportion `≫1/log Y₀` also have `p≡−1 mod f` for some prime `f≡3 (4)` in `(Y₀,2Y₀]`, by the same theorem and CRT (`1−∏_f(1−1/(f−1))`). Such primes have ★ using `1,(p+1)/f,(f+1)/4` in that order. Take P sufficiently large after Y₀ throughout.
+Fix a large constant Z₀. Among primes `p≡1 (840)` on `(P,2P]`, require `(p/q)=+1` for every prime `7<q≤Z₀`. This defines a proportion tending to `δ=2^(−#{7<q≤Z₀})` by fixed-modulus PNT. Within this population a proportion `≫1/log Z₀` also have `p≡−1 mod f` for some prime `f≡3 (4)` in `(Z₀,2Z₀]`, by the same theorem and CRT (`1−∏_f(1−1/(f−1))`). Such primes have ★ using `(u,B,C)=(1,(p+1)/f,(f+1)/4)`. Take P sufficiently large after Z₀ throughout.
 
-All bounded-U cases are excluded through `U≤Y₀^.9`. Indeed the correction cannot use p, and at a payment on a moving face every odd `q|B(w′)` satisfies `(q/S)=(p/q)` by reciprocity and the row equation. The prime 2 can occur only for `S≡7 mod 8`. All these signs are positive since `B(w′)≤2U H≤Y₀`, whereas `w′≡−1` gives Jacobi sign negative. The static face instead has only positive signs on the primes of N for every S by the same calculation with 1 in place of p. This also explains the odd-square screen.
+All bounded-U cases are excluded through `U≤Z₀^.9`. Indeed the correction cannot use p, and at a payment on a moving face every odd `q|B(w′)` satisfies `(q/S)=(p/q)` by reciprocity and the row equation. The prime 2 can occur only for `S≡7 mod 8`. All these signs are positive since `B(w′)≤2U H≤Z₀`, whereas `w′≡−1` gives Jacobi sign negative. The static face instead has only positive signs on the primes of N for every S by the same calculation with 1 in place of p. This also explains the odd-square screen.
 
-For `Y₀^.9<U≤P^.4` count each tuple by its one input class modulo `4T` intersected with this population. The proportion within the population is
+For `Z₀^.9<U≤P^.4` count each tuple by its one input class modulo `4T` intersected with this population. The proportion within the population is
 
     ≪ 2^ω(T) / φ(4T) = U^(−1+o(1)).
 
-Indeed use Brun–Titchmarsh on the joint modulus, `≤P^.5` eventually, then sum the compatible CRT classes: the loss at each shared sign prime is at most two, and 840 costs a constant. Thus §§3–4 give total cost `o(1/log Y₀)` as Y₀ grows, by geometric summation (e.g. use `U^.93` for all tuple counts and `U^−.99` per tuple).
+Indeed use Brun–Titchmarsh on the joint modulus, `≤P^.5` eventually, then sum the compatible CRT classes: at a shared sign prime `q` a prescribed unit digit has conditional probability 0 or `2/(q−1)` instead of `1/(q−1)`, and any extra digits cost the usual powers of `1/q`. The fixed 840 costs a constant. Thus §§3–4 give total cost `o(1/log Z₀)` as Z₀ grows, by geometric summation (e.g. use `U^.93` for all tuple counts and `U^−.99` per tuple).
 
-Above `P^.4` count all integers in each class, at most `O(P/U+1)`. The first part sums to `o(P/log P)`. For the second, §3 has `U≪P^(1/.999)`; §4 has `U≪P^(1.5/.993)+P^(1/.969)`. With the separate counts `U^(.91+o(1)),U^(.61+o(1))` this costs `O(P^.94)` for large P. Thus for sufficiently large fixed Y₀ a positive proportion remains. This proves §2 without estimating the unknown number of ES failures.
+Above `P^.4` count all integers in each class, at most `O(P/U+1)`. The first part sums to `o(P/log P)`. For the second, §3 has `U≪P^(1/.999)`; §4 has `U≪P^(1.5/.993)+P^(1/.969)`. With the separate counts `U^(.91+o(1)),U^(.61+o(1))` this costs `O(P^.94)` for large P. Thus for sufficiently large fixed Z₀ a positive proportion remains. This proves §2 without estimating the unknown number of ES failures.
 
 **The crossing alternative can fail simultaneously.** On the same population after further deletions within the preceding bounds, (1) with its two actual budgets never occurs. In fact exclude the following near crossing:
 
@@ -201,6 +203,6 @@ Indeed, for `T≥P^.001` the exception to (3) costs `o(P/log P)` on `(P,2P]` by 
 
 Here are details on the only modification to that lower test. In [RADIAL §4](../z135/RADIAL.md), `Q=(log P)³ log log P/K`, K fixed before P grows. Retain only labels whose **two sign blocks** both exceed `Q^α`, with `γ/3<α<1/2` fixed. The required label count `J≍_α Q log Q` in (8) persists. Indeed take odd d between `Q^α` and `Q^β`, `α<β<1/2`, as one block, and the other block `e∈(Q/d,2Q/d]`, `e≡−d mod 4`, coprime to d. There are `Q φ(d)/(4d²)+O(τ(d))` choices by inclusion-exclusion. The sum has order `Q log Q` by `φ(d)/d=∑_{s|d} μ(s)/s` and harmonic summation, and the `φ(de)≥c de` filter keeps this order for sufficiently small `c=c(α,β)` by the weighted bound just after (8).
 
-The estimates (9)–(10) there are uniform on the retained labels, giving (11) up to constants depending also on α,β. The distinct-shift excess after (12) keeps its bound `O_{α,β}(1/B)+o(1)` by positivity and the constant-factor restriction of J; the same-shift upper counts only decrease, retaining the diagonal bound by the new mean. The §6 transfer error bounds there majorize the restricted lists as well. Thus as there, for any desired small miss fraction choose B large, the small sieve parameter sufficiently small and K sufficiently large, then P large. Apply separately on the two faces and use a union bound. Both plus blocks now exceed `(log p)^γ+1` eventually, since the two involutions exchange the blocks. Neither alternative of (3) is possible for such a correction. This proves the assertion.
+This changes RADIAL’s absolute c to `c(α,β)`; the comparisons involving `φ(R)/R` in (9), (10) and the averaging of (12) now allow constants depending on α,β. The estimates (9)–(10) there remain uniform on the retained labels, giving (11) with that convention. The distinct-shift excess after (12) keeps its bound `O_{α,β}(1/B)+o(1)` by positivity and the constant-factor restriction of J; the same-shift upper counts only decrease, retaining the diagonal bound by the new mean. The §6 transfer error bounds there majorize the restricted lists as well. Thus as there, for any desired small miss fraction choose B large, the small sieve parameter sufficiently small and K sufficiently large, then P large. Apply separately on the two faces and use a union bound. Both plus blocks now exceed `(log p)^γ+1` eventually, since the two involutions exchange the blocks. Neither alternative of (3) is possible for such a correction. This proves the assertion.
 
 **Gap.** Neither having many labels nor knowing all local signs supplies a ratio on the two actual budgets of §1. The veto leaves large multiplicative changes and the two explicit plus-block exceptions, as well as solutions entirely unrelated to these involutions.
