@@ -4,7 +4,7 @@
 
 Result: At each sufficiently large prescribed prime, many projections with the same missing factor E admit a common new row spending E, then arbitrarily many **fixed** further strict drops spending the preceding ordinary numerator. The direct minima are exact even over all two-rational splits. Simultaneously, short static slots spending any of those numerators cannot finish.
 
-Label: PROVED §§1–5 relative to Dirichlet GRH for the launch (external Lean checks reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; transfer not formalized), the classical GRH prime-character estimate, reciprocity, Mertens, the fixed-dimensional fundamental lemma, van der Corput differencing and second-derivative test, Erdős–Turán–Koksma, the divisor bound and Shiu's theorem. Internal, no priority claim.
+Label: PROVED §§1–5 relative to Dirichlet GRH for the launch (external Lean checks reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; transfer not formalized), the classical GRH prime-character estimate, reciprocity, Mertens, the fixed-dimensional fundamental lemma, van der Corput differencing and second-derivative test, Erdős–Turán–Koksma, the divisor bound and Shiu's theorem. Individual illustration in §5 EVIDENCE (exact arithmetic, one engine). Internal, no priority claim.
 
 Scope: `p≡1 mod 8` prime. Product of **ordinary** reduced numerators at a fixed direct slot, not the square-debt minimum of [CHARGE](../z129/CHARGE.md), not a minimum over slots. The terminal charges still grow as powers of p. No ES conclusion.
 
@@ -14,7 +14,7 @@ Triage: NULL (prescribed-p partial and a restriction on finishing it).
 
 STATUS delta: none.
 
-**Actual exit.** For positive `a,H,m,c` with `a|H` and
+**Actual exit.** For positive integers `a,H,m,c` with `a|H` the first line implies the second:
 
     p+a c=(4H−1)m,
     4/p = 1/(mH) + 1/(pH) + c/[p m(H/a)].                       (1)
@@ -53,7 +53,7 @@ Two ways of continuing at the **same p**:
 
        n/(2Δ)<c<2n/Δ,    c≡1 mod W,    (c,H)=1.                    (4)
 
-   Read c as the next n. At each step `P(mH)=c`, and the companion projected slot `m(4H−1+c)/4` has `P=c²` with the same funded repeat as in (3). The labels `4H−1` need not have prescribed signs. In particular these are whole transfers of ordinary numerators; we do **not** square c in (1).
+   Read c as the next n. At each step `P(mH)=c`, and the companion projected slot `m(4H−1+c)/4` has `P=c²` with the same funded repeat as in (3). No sign is prescribed on the labels `4H−1`; neither `−p` square there nor `(m+a,c)=1` is promised in these further steps. In particular these are whole transfers of ordinary numerators; we do **not** square c in (1).
 2. Use the actual common cofactor. Put `V=aE`, `n=4V−t`. There is a common row
 
        4/p = 1/(m₀ V) + 1/(p m₀) + n/(p V),     P(m₀ V)=n.        (5)
@@ -64,12 +64,12 @@ There are at least `X/L^C` distinct initial E permitting both routes in the loga
 
 ## 2. What the slots actually allow
 
-Write `p=s m−V`, `x=mH`, `u=4H−s>0`, `k=u m+V`. Suppose `s,V,H,u≤p^.05` and `0<k<p`. Every split at x of product `≤p^.10` is one of
+With positive integer parameters write `p=s m−V`, `x=mH`, `u=4H−s>0`, `k=u m+V`. Suppose `s,V,H,u≤p^.05` and `0<k<p`. Every split at x of product `≤p^.10` is one of
 
     u/(pH) + V/(p mH),                      (A)
-    u/(sH) + 4V/(p s m).                    (B)
+    u/(s m H) + 4V/(p s m).                  (B)
 
-Both identities follow by subtraction. For necessity put `Z=p x`, so the remainder `k/Z` is reduced. If the reduced ratio of the two summands is `i/j`, the summands are `ki/[Z(i+j)]` and `kj/[Z(i+j)]`. Their product cost is exactly
+Indeed `u p+4V H=s(u m+V)`. For necessity put `Z=p x`, so the remainder `k/Z` is reduced. If the reduced ratio of the two summands is `i/j`, the summands are `ki/[Z(i+j)]` and `kj/[Z(i+j)]`. Their product cost is exactly
 
     λ² · ij/(ij,Z),      λ=k/(k,i+j).                              (6)
 
@@ -79,7 +79,7 @@ Indeed `ij` is coprime to `i+j`, and k to Z. Since `p∤x`, at most one copy of 
 
 Thus `l|α b+d`, `l>p^.90`, `J₀≤p^.10`, `x/l≤p^.10`, `u x≡−V H mod l`. For `α=1`, `d≥l/2`, so `F b²≤(2J₀ x/l)²`. Multiplication by `u F b` gives `l|u F b²−J₀ V H`. The dividend is smaller than l in absolute value, hence zero, giving `b/d=V/(u m)` as in (A).
 
-For `α=p`, `l|u d−4V H b`. If nonzero, either `d≥l/(2u)` or `b≥l/(8V H)`. The first gives `F b²≤(2u J₀ x/l)²`, impossible since `l|4F b²+J₀` by multiplying `p b+d` by `F b` and using `4x≡p`. The second gives `F d²≤(8V H J₀ x/l)²`, impossible since `l|4u² F d²+16J₀ V² H²` by multiplying by `4u² F d`. Both positive dividends are `O(p^.70)`. Thus `p b/d=p u/(4V H)` as in (B). This guard, in the spirit of [OPPOSITE](../z134/OPPOSITE.md) §1 and [FRESH](../z135/FRESH.md) §§1–2, allows missing parts of the modulus **and** arbitrarily placed ordinary overrun factors in the same split.
+For `α=p`, `l|u d−4V H b`. If nonzero, either `d≥l/(2u)` or `b≥l/(8V H)`. The first gives `F b²≤(2u J₀ x/l)²`, impossible since `l|4F b²+J₀` by multiplying `p b+d` by `F b` and using `4x≡p`. The second gives `F d²≤(8V H J₀ x/l)²`, impossible since `l|4u² F d²+16J₀ V² H²` by multiplying by `4u² F d`. Both positive dividends are `O(p^.70)`. In these guard calculations p is sufficiently large, e.g. `p^.20>300`. Thus `p b/d=p u/(4V H)` as in (B). This guard, in the spirit of [OPPOSITE](../z134/OPPOSITE.md) §1 and [FRESH](../z135/FRESH.md) §§1–2, allows missing parts of the modulus **and** arbitrarily placed ordinary overrun factors in the same split.
 
 For (2)–(3) take `V=aE`. We will ensure `(E,H)=1`. Also `(E,H*)=1` since `(V,s m)=1`, and `a|H,H*`. Taking `u=1,E` respectively gives (A) with the claimed reduced numerators. In (B) the second numerator is exactly `4V` since `s m` is odd and coprime to V. At `u=E` the first numerator is E too. This proves both locks, and identically those in route 1 with c replacing E. At (5) take `m=m₀,s=t,H=V,u=n`; `(n,V)=1` gives (A) as stated and (B) is more expensive. All uses have the required size margins by taking `δ<.01`, `ω<.01`: `k<p` follows from `u m+V<s m−V`, since `u<s/2` and `m≫V` for large p. For the projected repeats, `q²` times the reduced numerator-denominator product of `m/4` equals `am`, and `m/4≡−q² mod m+a`.
 
@@ -92,3 +92,135 @@ integers `H≤Y` where a split at `pH` has product `≤Z`. Indeed use (6) at `k=
     H=F b d,        4F b d−1 | λ(α b r+d w).
 
 There are `O(Z log(2Z))` choices of `λ,r,w`. Fix the two smaller of `F,b,d`, of product `≤Y^(2/3)`. If F is missing recover the modulus by divisors of the displayed right side; if d or b is missing multiply it by `4F b` or `4F d` and replace `4F b d` by 1. In all cases the positive dividend is of polynomial size in p and determining the modulus determines H. This proves (7). For `N<n≤2N`, `p^{δ/2}≤N≤2T`, take `Y=(2N)^(4/3)`, `Z=(2N)^(1/12)` and charge at most `τ(H)` incoming divisors n. Thus only `N^(35/36+o(1))` n fail the desired exclusion. There is no average over p.
+
+## 3. The common launch and the shorter remainder
+
+The following proof works for every fixed `0<δ<.01`, with `ω>0` sufficiently small depending on δ. Its logarithmic loss exponent depends only on B,q. Use either `N=X/Δ` or `N=X T^(−ω)`.
+
+**Reciprocal estimate used here and below.** On an interval of length at most `O(Y)` let a smooth phase f in turns satisfy derivative bounds `|f^(i)|≍F Y^(−i)` with constant sign at each order `i≥2` up to a sufficiently large fixed order depending on K. For `Y≤F≤Y^K` we use a bound `O(Y^(1−κ))` on the sum of `e(f)=exp(2πi f)` over integers of any subinterval, with `κ=κ(K)>0`. Indeed for `Y^.5≤F≤Y^1.5` use the second derivative estimate `O(√F+Y/√F)`. At larger F apply van der Corput's inequality with shifts through `⌊√Y⌋` (zero extension to the ambient interval); shifts below `Y^.25` cost only a power-small fraction. Each other difference of step j replaces F by `F j/Y` by integration on the intersected intervals, decreasing the needed derivative order by one. Stop on first crossing `Y^1.5`, still above `Y^.5`. There are boundedly many square roots to take. Fixed comparison constants and constant multiples in the lengths cause no change to the saving exponent.
+
+**Small factors and split primes.** Use primes `≡1 mod U` that have positive Legendre symbol at p for all of the following except y. For y use `−1 mod U` and negative symbol. These prime sets have log-weighted count `length/(2φ(U))+O_U(√D log²(pD))` on subintervals of `[D,2D]` by Dirichlet GRH: the sign twist remains nonprincipal by ramification at p. Take
+
+* y in `(√T,1.1√T]`, z in `(2√T,2.1√T]`, and `t=y z`;
+* r in `(T^ω,2T^ω]`;
+* A a product of `j₀=⌈(B+2)log L/log 2⌉` distinct such primes between `L^10` and `exp(√L)`.
+
+Thus `A=T^o(1)` and `∑_A 1/A≥L^(−C₀)` for some `C₀=C₀(B,q)` independent of δ. Indeed the reciprocal mass of the prime set is `≫_U log L` by partial summation; each successive choice loses at most `j₀/L^10` from that mass, then divide by `j₀!`. Also `∑_r 1/r≫_{δ,ω,U}1/L`.
+
+For fixed A,r seek `m₀=A r M`, with
+
+    m₀≡−p−a mod U,
+    1/4 + .14 N/T < m₀−p/t ≤ 1/4 + .18 N/T.                     (8)
+
+Then `V=t m₀−p=aE`, `E≡1 mod W`, `X<E≤2X`, and `N<n=4V−t≤2N`. The two bounds for n use `2T<t<2.4T`. Require also that M and E have no prime factor `≤T^λ₀` for a fixed sufficiently small `λ₀>0`.
+
+**Discrepancy and sieve.** For positive `l,b≤T^.01` with `U A r b≤T^.03`, and arbitrary 1-bounded weights on the two prime intervals (allow zeros),
+
+    |∑_{y,z} α_y β_z e(l p/(U A r b y z))| ≪ T^(1−σ₀)            (9)
+
+for some `σ₀=σ₀(δ)>0`. Cauchy in y, completing the y interval, gives diagonal `O(T^1.5)` in the square. For unequal `z,z′` the remaining y sum has amplitude `F≍ l p |z−z′|/(U A r b T^1.5)` between `√T` and `T^{O_δ(1)}`. Apply the reciprocal estimate with `Y=√T`.
+
+Take `0<ω<min(.001,σ₀/100)`. For squarefree `b≤T^ω` prime to U, impose `b|ME`. At each prime of b outside `Ar` this permits two disjoint classes of M, one zero, the other `p/(Art)`; on `Ar` it permits only zero. Indeed E there is a unit. Write `g(b)` for the multiplicative density with these local values `2/l` or `1/l` at primes l. The primes of U need not be sieved. For each pair of residue classes y,z modulo b, each M-test is one class of `m₀ mod U A r b` including (8), also at primes dividing A or r. Put `N₀=#{(y,z)}≍T/L²` before (8). Then the count with `b|ME` in (8) is
+
+    N₀ · (.04 N/T)/(U A r) · g(b) + O(T^(1−5ω)).                 (10)
+
+Indeed apply Erdős–Turán to `p/(U A r b t)` at cutoff `⌊T^(8ω)⌋`. For each class the interval length is `.04 N/(T U A r b)`. Over the `≤2^ω(b)` tests (here `ω(b)` counts distinct primes), the rounding error sums to `O(2^ω(b) N₀ T^(−8ω))`, and the other frequencies cost `O(b² 2^ω(b) T^(1−σ₀) log T)` by (9). The divisor bound gives (10).
+
+Use the lower fundamental lemma of the sieve up to `T^λ₀` at level `T^ω`, choosing `0<λ₀<ω` sufficiently small. The dimension-two upper product condition follows from Mertens since the deleted primes are odd and `g(l)≤2/l`; the main product is `≫1/L²`. For each A,r the remaining number is `≫ N/(A r L⁴)` since the summed error `O(T^(1−4ω))` is smaller. Hence the number of tuples is `≫ N/L^{C₀+5}`.
+
+**Multiplicity.** Either E or n separately determines the tuple up to bounded multiplicity (depending on the fixed scales). Indeed t divides respectively `p+aE` or `4p+n=t(4m₀−1)`. It is a product of two primes `>√T`, giving boundedly many options. Then `m₀` follows, and A is recovered exactly from its prime factors in the A interval by roughness of M. There are boundedly many possible r in `m₀`. No independence or privacy of the other prime factors is needed.
+
+For `d|A`, take
+
+    j=r A/d,      s=j t,      m=d M.
+
+These satisfy (2) by reciprocity and the prime choices, simultaneously for at least `L^(B+2)` divisors. Each prime of E exceeds A, so it divides `s+1` for at most one d (use `d(s+1)=r A t+d`), and likewise `m+a` for at most one d. Remove `O_{λ₀}(1)` such d. This gives `(E,H)=1` and `(m+a,E)=1` in (3). Finally delete the tuples admitting even one of the undesired cheap static splits at `H=(s+1)/4`. In (7) take `Y=T^(1+ω+o(1))`, `Z=(2X)^(1/12)`. Each such H determines E since `s|p+aE` and `0<aE<s`. By the multiplicity just proved the deletion costs `≤T^(3/4+2ω/3+o(1))=o(N/L^{C₀+5})`. This supplies (2)–(5) before the further steps, with (5) using the common factorization rather than the static test at any selected s.
+
+## 4. Spending an ordinary numerator
+
+**Transfer lemma.** Given a fixed `D>0`, take δ sufficiently small depending on D. Uniformly at `p^{δ/2}≤N≤2T`, except for `O(N/L^D)` integers `N<n≤2N`, there are `≫√L/log L` choices
+
+    H=n h,    U|h,    h≤N^γ,    τ(h)≤L³,
+    N′<c≤2N′,    N′=N/Δ,    c≡1 mod W,    (c,H)=1,
+    p+a c=(4H−1)m,                                                 (11)
+
+with fixed `0<γ<.01`. These are choices of h, not necessarily different c's. This lemma needs no GRH, no sign on `4H−1`, and no assumption on how the input n was made. It permits a set of bad n, handled later. The passage to ordinary numerators makes the next test linear: no square-root location or shifted-character correlation estimate is used.
+
+### 4.1 Counts and a truncation
+
+Take an even integer `j>4D+8` and `0<δ<1/(10j)`. Use all h in the first line of (11). Write `s_h=4hn−1`. A candidate m lies in
+
+    ( (p+a N′)/s_h, (p+2a N′)/s_h ],
+
+an interval of length below one. Since `s_h≡−1 mod U`, it supplies the required c before coprimality iff `m≡−p−a mod U`. For `r|hn`, `(r,U)=1`, imposing `r|c` adds `m≡−p mod r`, giving a single class `b_r mod U r`. Let `I_{h,r}` be its count (zero or one), and put
+
+    P_{h,r}=N′/(W r s_h).
+
+The full comparison sum for inclusion-exclusion is
+
+    ∑_h P_{h,1} ∏_{l|hn, l prime, l∤U}(1−1/l) ≫ √L/log L.       (12)
+
+Indeed `∑1/h≫log N` on the chosen list: the omitted large-divisor-count terms cost `O((log N)²/L³)` by harmonic summation. The product is `≫1/log L` by Mertens through L, larger primes costing a bounded factor since `hn≤2N^(1+γ)`.
+
+Truncate both the indicators and comparison terms in the Möbius expansion at `r≤R=N^η`, with η small depending on δ,j. The omitted comparison terms cost `o(1)` for each n, by the divisor bound. For the indicators there is **no** omitted term for all but `O(N^(1−η₁))` n with some `η₁>0` if γ is sufficiently small depending on η,δ. Indeed write `hn=b r`. Such a term implies that the integer `(p+m)/r` differs from
+
+    4bp/(4br−1)
+
+by at most `O(1/r)`, since `br>N`. For fixed b and `R₀<r≤2R₀`, `R₀≥R`, the number of possibilities is `O(R₀^(1−η₂))` with fixed `η₂>0` independent of `γ≤.01`. Apply Erdős–Turán up to `⌊R₀^.01⌋` and §3's reciprocal estimate with `Y=R₀`, amplitude comparable to `l p/R₀` at frequency l, between Y and `Y^{O_{δ,η}(1)}`. Here `R₀≤2N^(1+γ)`. Sum over `b≤2N^(1+γ)/R₀`, allowing `τ(br)=N^o(1)` splittings into n,h, then over dyads. Taking `γ<ηη₂/4` suffices.
+
+### 4.2 A high moment without a shift-independence assumption
+
+Define
+
+    S_h(n)= ∑_{r|hn, r≤R, (r,U)=1} μ(r)( I_{h,r}−P_{h,r} ).
+
+For fixed n the comparison model independently for each h replaces `p/s_h` by a uniform real modulo `U lcm{r:r|hn, r≤R, (r,U)=1}` in the m interval (retaining the two endpoint increments). Then `I_{h,r}` has mean `P_{h,r}`. A nonempty product of indicators at the same h has mean `P_{h,1}/lcm(r_i)`: the interval contains at most one integer and the classes are compatible. In particular S_h has mean zero. For fixed `2≤i≤j` its i-th moment in absolute value is
+
+    ≪_j P_{h,1} ∏_{l|nh, l prime}(1+(2^i−1)/l)
+      ≪_j P_{h,1} (log L)^{O_j(1)}.
+
+Expand the centered factors: every term is bounded by `P_{h,1}/lcm(r₁,…,r_i)` since omitted indicators contribute factors `P_{h,1}/r`. Sum over squarefree r's; use Mertens as in (12). In the j-th moment of `∑ S_h` each distinct h must occur at least twice, so since `∑ P_{h,1}≪√L`, the model bound is `L^(j/4+o(1))`.
+
+**Comparison to actual n.** For sufficiently small η,γ the actual sum of the j-th powers over `N<n≤2N` differs from the sum of those model moments by `O(N^(1−η₃))` for some `η₃>0`. To see this, fix the h,r indices of an expanded term, and restrict to the common progression `r|hn` for every index, i.e. multiples of the lcm of `r/(r,h)` of step `d≤N^(jη)`. For each distinct h let `R_h` be the lcm of its r-indices in the term. The indicators depend on the torus coordinates
+
+    p/[U R_h (4hn−1)] mod 1.
+
+At the same h the joint event of the retained indicators is an interval condition modulo the corresponding sub-lcm times U. At full coordinate scale it is a union of at most `R_h` circular intervals (split at zero as needed). Its measure is exactly the comparison probability. The endpoints and the weights `P_{h,r}` vary with derivative `O(1/N)` or smaller in n after the constant class translations.
+
+We detail uniform discrepancy for these coordinates on arbitrary subintervals of the progression. A nonzero frequency vector `|l_h|≤N^.01` gives the phase
+
+    p ∑_h l_h/[U R_h (4hn−1)] = p ∑_{i≥1} b_i n^(−i),
+    b_i=∑_h l_h/[U R_h (4h)^i].
+
+The first nonzero `b_i` occurs by `i≤j` by the Vandermonde determinant on distinct `1/(4h)`. Its absolute value is at least `1/(U ∏_h [R_h (4h)^i]) ≫_{j,q} N^(−jη−j²γ)` by clearing denominators, and all coefficients are `O_j(N^.01)`. Assume `jη+j²γ<.1`. Then the first term dominates even after any bounded number of differentiations (the remaining differentiated series loses another factor N, up to fixed constants and the coefficient bounds). In the progression index use §3 with `Y=N/d` and amplitude `p |b_i| N^(−i)`, between Y and `Y^{O_δ(1)}` by the choice of δ. This gives a power saving uniform for all η,γ satisfying this restriction. Erdős–Turán–Koksma now gives absolute count error `O(N^(1−ξ))` per box on every subinterval for some fixed `ξ>0` independent of these two small parameters.
+
+For moving endpoints split the n-range into `O(N^(ξ/3))` intervals, decreasing ξ if necessary. Freeze endpoints and weights on each, bracketing the intervals by enlarging and shrinking by `O(N^(−ξ/3))`. The total count error per expanded term is `O_j(N^(1−ξ/3+jη))`, since the number of component boxes is at most `O_j(∏ R_h)≤O_j(N^(jη))`; the same volume errors apply to the model. There are `O_j(N^{j(γ+η)})` terms. First take η small in terms of ξ,j, then γ still smaller, also satisfying §4.1. This proves the claimed comparison.
+
+Thus the actual j-th moment averaged over n is `≤L^(j/4+o(1))`. A loss of half (12) costs `O(N L^(−j/4+o(1)))` n, which proves (11) together with the truncation. All averaging is over free choices at this p.
+
+## 5. Iteration and the missing last move
+
+A power of log in the **unweighted** arrival count is important here. Use `C₀` from §3, take `A₀>C₀+10`, `A_{i+1}=4A_i+24` through `i=J−1`. Use §4 with `D>A_J+2` and take δ accordingly, then the small ω of §3. Start with any of the scales X, `X/Δ`, `X T^(−ω)` in §1 and divide by Δ at each step. These finitely many scales all lie in the range of §4.
+
+At scale N of step i we may exclude `O(N/L^{A_i})` integers n and ensure J−i further steps with the static exclusions throughout. Prove this backwards, using (7) for the final step. At step `i<J` delete the static exceptions, the failures of (11) and `τ(n)>L^{A_i+3}` (the latter cost `O(N/L^{A_i+2})` by summation). For any proposed c at the next scale `N′=N/Δ`, the number of incoming choices still allowed is at most
+
+    τ(p+a c) L^{A_i+6}.
+
+Indeed `4nh−1|p+a c` determines `nh` once the divisor is fixed, and `τ(nh)≤τ(n)τ(h)`. On this interval `∑_c τ(p+a c)²≪_{δ,q}N′ L³` by Shiu, *A Brun–Titchmarsh theorem for multiplicative functions*, Thm 1, applied even to the full interval containing `p+a c`: its length is `≫p^{δ/2}`, `τ²` is nonnegative multiplicative of subpower growth with `τ(l^j)²≤4^j` at prime powers, and Mertens gives the log exponent three. By Cauchy the choices landing on the next excluded set cost at most
+
+    O(N′ L^{A_i+6+3/2−A_{i+1}/2}) = o(N/L^{A_i}).
+
+Delete even every n with such a choice. This proves the induction. In (11) we have `a|H`, `(c,H)=1`, `U n|H` and `H≤n^1.01`, giving (1),(4) and the two exact prices from §2. Distinct h give distinct direct slots here: at the same slot the unique minimum would have the same **one** integral companion `pH` since `c>1`.
+
+In §3 for `N=X/Δ` these deletions at E and n together lose `O(X/L^{A₀})` tuples by bounded multiplicity, negligible. For `N=X T^(−ω)` use only the deletion at n, costing `O(N/L^{A₀})`. This proves §1.
+
+**Individual arithmetic illustration (EVIDENCE, not an asymptotic-scale instance).** Take
+
+    p = 75252903491035716761291254612665100420455 · 2^896 + 1,
+    q=2,   E=1281281,   t=81997823,   j=61441 or 65537,   n=4161.
+
+Here `p≡1 mod 840` is Proth prime (`11^((p−1)/2)≡−1 mod p`); the three j,t prime factors can be checked by trial division and `−p` is a unit square at each. Use `s=jt`, `m=(p+16E)/s` in (3). For (5), `4·16E−t=4161`. From E directly take `H=4096E, c=769` in (1), or from 4161 take `H=4096·4161, c=257`; `m=(p+16c)/(4H−1)` is integral in each. The four (3) slots, the common (5) slot and both pairs at the new H pass the §2 guard; checked the two splits at each by Python `Fraction`.
+
+For each `b∈{1281281,4161,769,257}` the static lower bound holds through `H³≤b⁴, b|H`; at the two `H=(jt+1)/4` use `b=E`. Recheck: for each H and each `1≤r≤3` with `r^12≤b`, set `s=4H−1` and let D be the unit residues of all divisors of `rH` modulo s. In all 377 tests D is disjoint from both `−D` and `−pD` (Python trial division and sets). By (6), `λ≥2` is too expensive; at `λ=1` a cheap split would violate one of those disjointness tests. This is not a test of the size ranges of (4), multiplicities or distribution estimates.
+
+**Gap.** The product minimum over *all* direct slots is already at most two (`x=(p+3)/4`, split `3/(px)` as `1/(px)+2/(px)`). These are drops between minima on specified slots, not a way to decrease that global minimum. In (11) the comparison mass for a c-interval of length Y is of order at most `Y log N/N`; at unit length it tends to zero. Substituting `c=1` in our fixed-a continuation even requires `4hn−1|p+a`. The small-price exclusion (7) blocks more than this one continuation on the selected n, but not larger H, other slots, or a method that releases n. Nothing here rules out actual integral solutions on unrelated labels or forces one.
