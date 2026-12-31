@@ -2,17 +2,19 @@
 
 ## §0
 
-Result: For arbitrarily large **fixed** prime least nonresidues q there are ★-soluble hard primes p tending to infinity on which, at signed rational height `≤(log p)^c` for any preassigned `0<c<5/3`, all HJ labels of length ≤4 are reductions of one fixed finite set; its negative part consists of exactly **eight** rationals, all length four (§§1–5). This obstructs monitored walks for unlimited time, including sign changes, yet on the **same primes** a single sign-preserving rescaling by an actual divisor takes each of `2q,3q` directly to a length-three exit (§5). A converse for bounded-height confinement after arbitrary one-step rescalings on this profile is in §6.
+Result: For arbitrarily large **fixed** prime least nonresidues `q≡11 (20)` selected as in §4 (asymptotic, with exceptions; no explicit q certified), there are ★-soluble primes `p≡1 (840)` tending to infinity on which, at signed rational height `≤(log p)^c` for any preassigned `0<c<5/3`, all HJ labels of length ≤4 are reductions of one fixed finite set; its negative part consists of exactly **eight** rationals, all length four (§§1–5). This obstructs monitored walks for unlimited time, including sign changes, yet on the **same primes** a single sign-preserving rescaling by an actual divisor takes each of `2q,3q` directly to a length-three exit (§5). A converse for bounded-height confinement after arbitrary one-step rescalings on this profile is in §6.
 
-Label: **PROVED rel.** quadratic reciprocity, the divisor bound, quadratic ideal factorization and unit theorem, fixed-AP PNT, and [z79 WILD_ES §§8,9.2–3](../z79/WILD_ES.md) (finite local-lemma/energy minorant, clean scales via Landau–Page, classical Dirichlet zero-free region, Montgomery density and the smoothed explicit formula). The one-digit norm argument adapts [z126 WILD §3](../z126/WILD.md). No computation or prime-tuples input for this result.
+Label: **PROVED rel.** quadratic reciprocity, the divisor bound, quadratic ideal factorization and unit theorem, fixed-AP PNT, and [z79 WILD_ES §§8,9.2–3](../z79/WILD_ES.md) (internal, cross-reviewed, unrefereed; finite local-lemma/energy minorant, clean scales via Landau–Page, classical Dirichlet zero-free region, Montgomery density and the smoothed explicit formula). The one-digit norm argument adapts [z126 WILD §3](../z126/WILD.md). No computation or prime-tuples input for this result.
 
-Extensions (separate sequences allowed): **CONDITIONAL on HU** of §1, simultaneous for every fixed length ceiling and every fixed power of log p. **CONDITIONAL on qualitative affine Dickson**, a related finite-set obstruction allowing all divisors of affine forms, in particular unrestricted multipliers in the rescaling moves of [Z68_SIGN §2](../../Z68_SIGN.md) including their reverses, still in both signs. With Dickson alone ceiling four; with HU too every fixed ceiling (§6). No power-log range claimed for the Dickson extension. The extra arbitrary-completion exclusion in §6 uses also [z126 WILD §§2–5](../z126/WILD.md) (digit lemma, including Z66_UCOVER, Elsholtz–Tao counting, the divisor bound and quadratic ideal estimates), Elsholtz–Tao Prop. 1.9 in the form of [Cited Theorem ET19](../../paper/es-coverings-note.tex), and Dirichlet.
+Extensions (separate sequences allowed): **CONDITIONAL on HU** of §1, simultaneous for every fixed length ceiling and every fixed power of log p. **CONDITIONAL on qualitative affine Dickson**, a related finite-set obstruction allowing all divisors of affine forms, in particular unrestricted multipliers in the rescaling moves of [Z68_SIGN §2](../../Z68_SIGN.md) including their reverses, still in both signs. With Dickson alone ceiling four; with HU too every fixed ceiling (§6). The one-step equivalence at the start of §6 is elementary, with neither hypothesis. No power-log range claimed for the Dickson extension. The extra arbitrary-completion exclusion in §6 requires a further selection of q and π and uses also [z126 WILD §§2–5](../z126/WILD.md) (internal, unrefereed digit lemma, including Z66_UCOVER, Elsholtz–Tao counting, the divisor bound and quadratic ideal estimates), Elsholtz–Tao Prop. 1.9 in the form of [Cited Theorem ET19](../../paper/es-coverings-note.tex), and Dirichlet.
 
 Scope: The target is a negative HJ label of length ≤3, sufficient for ordinary ES. The obstructions apply to the searches stated, not arbitrary height jumps, unrestricted unmonitored computation, or other ES exits. The primes are selected, not arbitrary. **No proof or disproof of ES.** No priority claim.
 
-Review: none.
+Review: Two independent hostile cross-lab Opus reviews of `7ebb6db1c`, both **ACCEPT-WITH-FIXES**. [A](../../data/z136/xreview/REVIEW_SPRING_OPUS.md) `d80728572` checked §§1–5, the main §6 steps and polynomial-h argument, not the detailed reverse move or the rest of the completion exclusion; replayed three prime windows and escapes and the §4.2 tuple census for `q<20800`. [B](../../data/z136/xreview/REVIEW_SPRING_OPUSB.md) `d09b163f2` checked §§2–6 including the reverse move (completion exclusion: logic only), with numerical §1 exit, §2 length, level-one mark and escape checks. Both checked the z79 interface, not its proofs; neither reverified HU, the z126 digit lemma or ET19. Corrections below, including §4.2, not separately audited.
 
 Triage: BARRIER-SCOPED.
+
+Proposed FRONTIER §6 (merge with monitored-walk limitations): z136 [SPRING](SPRING.md) §§1–5, PROVED rel. §0: at selected soluble primes both signs through HJ length four and signed height `(log p)^c`, `0<c<5/3`, stay in a fixed finite set with no negative short exit, yet one actual divisor rescaling exits; §6 traps unrestricted rescalings on separate primes CONDITIONAL on affine Dickson (each fixed length ceiling additionally on HU).
 
 STATUS delta: none.
 
@@ -24,7 +26,7 @@ Let `p≡1 (840)` be prime. A label `a∈{1,…,p−1}` has sign `(a/p)`, length
 
 A negative label of length ≤3 suffices. At length two it gives a negative divisor of `p+1`; at length three `p=tuv−u−v`, and one of `u,v,t,tu−1,tv−1` is divisible by four; use [DEDEKIND_ES §4](../../DEDEKIND_ES.md). This uses all five slots, not a particular family. In particular no passage to eight is valid. Write ★ for `p=4duv−u−v`, with denominators `duv,pdu,pdv`.
 
-**Theorem A.** For arbitrarily large primes `q≡11 (20)`, and each fixed `0<c<5/3`, there are primes p as above with least positive quadratic nonresidue q, tending to infinity, satisfying ★, with the following property. The labels of length ≤4 of signed rational height `≤(log p)^c` are exactly the reductions of a finite set `S₄` of positive rationals independent of p. Each keeps its length and sign along the sequence. Its negative members are exactly
+**Theorem A.** For every sufficiently large prime `q≡11 (20)` outside the §4 level-one exceptional set (`O(X^{.98+o(1)})` exceptions in `(X,2X]`), and each fixed `0<c<5/3`, there are primes p as above with least positive quadratic nonresidue q, tending to infinity, satisfying ★, with the following property. The labels of length ≤4 of signed rational height `≤(log p)^c` are exactly the reductions of a finite set `S₄` of positive rationals independent of p. Each keeps its length and sign along the sequence. Its negative members are exactly
 
     2q,  3q,  2q/5,  3q/5   and their reciprocals,                    (1)
 
@@ -90,7 +92,7 @@ In particular E,F are positive. As `g h d≥2`,
 
     t ≤ 2N₂(h+N₁g)/(ghd).
 
-When `N₁g≤h`, this gives `gdt≤4N₂`, `BE≤2(Ng/t+1)≪Ng/t`, hence `BE(dt)²(gt)≪N³`. When `N₁g>h` we have `hdt≤4N`. If also `t≤N₂ h`, then `BF≤4Nh/t`, hence `BF(dt)²(ht)≪N³`. Otherwise `g F<2t`: if `t≤N^{3/5}`, then `(gt)F<2N^{6/5}`, and if not then `hd≤4N^{2/5}`.
+When `N₁g≤h`, this gives `gdt≤4N₂`, `BE=(h+N₁g)(Ng+t)/(ht)≪Ng/t`, hence `BE(dt)²(gt)≪N³`. When `N₁g>h` we have `hdt≤4N`. If also `t≤N₂ h`, then `BF=(h+N₁g)(N₂h+t)/(gt)≪Nh/t`, hence `BF(dt)²(ht)≪N³`. Otherwise `g F<2t`: if `t≤N^{3/5}`, then `(gt)F<2N^{6/5}`, and if not then `hd≤4N^{2/5}`.
 
 In each case one of `B,E,F,dt,gt,ht,hd` is `≪N^{3/5}`. Fix it. B gives the product `ghd`, E or F a triple product, dt fixes `EF` after splitting, gt or ht uses respectively `Eh` or `Fg` in (6). For hd use
 
@@ -102,7 +104,7 @@ Each leaves `O_ε(N^ε)` choices by the ordinary divisor bound, including splitt
 
     a+b=c e,      d a b = N+e,      F=c d a−1,  F′=c d b−1.         (7)
 
-Here `e` is a positive integer. The number is `≪_ε N^{2/5+ε}`. Indeed `dab≪N`: order `a≤b`; `cda≥2` since `bF=Nc+a`, and `N≥dab/2−a` suffices for `b≥4`, the rest being immediate. Then `e²(ad)(ac)(cd)=(a+b)² a²d²≪N²`. Fix the smallest of `e,ad,ac,cd` and use `dab=N+e`, `eF=N+da²`, `bF=Nc+a`, `FF′=Ndc²+1` respectively, splitting products as necessary. This argument counts all tuples, not just actual unit-fraction solutions.
+Here `e` is a positive integer. The number is `≪_ε N^{2/5+ε}`. Indeed `dab≪N`: order `a≤b`; `cda≥2` since `bF=Nc+a`, and `N≥dab/2−a` suffices for `b≥4`; for `b≤3`, use `dab=N+e≤N+6`. Then `e²(ad)(ac)(cd)=(a+b)² a²d²≪N²`. Fix the smallest of `e,ad,ac,cd` and use `dab=N+e`, `eF=N+da²`, `bF=Nc+a`, `FF′=Ndc²+1` respectively, splitting products as necessary. This argument counts all tuples, not just actual unit-fraction solutions.
 
 For the remaining single arm take `V=1`, `U=N B`, `U/y=[[v,t,u]]`, so `y=tu−1`, `U=tuv−u−v`. Then `B|tu` and `B|u+v`. Put `j=(B,u)`, `B=j c`, `u=j a`, `v=j b`, `t=c D`. This gives (7) with `d=jD` and `F=y`. Splitting d recovers the mark at divisor cost. This finishes the bound.
 
@@ -110,11 +112,11 @@ For the remaining single arm take `V=1`, `U=N B`, `U/y=[[v,t,u]]`, so `y=tu−1`
 
 ## 4. The first digit and the full profile
 
-We show that for all large q as above outside `O(X^{.98+o(1)})` exceptions in `(X,2X]`, **at level `Q=q`** the only marks of length ≤4 are (1). Here we have `z≡−5 mod q` and do not yet choose the higher digits.
+We show that for all large q as above outside `O(X^{.98+o(1)})` exceptions in `(X,2X]`, **at level `Q=q`** the only marks of length ≤4 are (1). Here we have `z≡−5 mod q` and do not yet choose the higher digits. The saving is only `X^{.02−o(1)}` against X. The claim is not uniform over all q: e.g. the extra negative level-one marks `U/V=279/7` at `q=31` and `3479/29` at `q=71` have `x=1` and respectively `y=14,174` in (2) (`V|U+1`, `Vy≡5 mod q`, `Vy≡−1 mod U/q`, `U=20y−1`). Thus (3) gives length four regardless of the higher digits. See the two §0 reviews for additional exceptions.
 
 ### 4.1. The tuples (7)
 
-When `N₁=q,N₂=1` in I, or in the single length-three arm of II with `N=q`, the respective conditions `V|π+U` or `U|π+y` give `F≡5 mod q`. Order the two outer variables `a≤b` temporarily; by `FF′≡1 mod q` this leaves `F≡5` or `1/5`. We have `e(F−1)≤2q` from `eF=q+da²≤2q+e`. Thus with `S=(4q+1)/5`, the possibilities are `5,q+5,S,S+q`.
+When `N₁=q,N₂=1` in I, or in the single length-three arm of II with `N=q`, the respective conditions `V|π+U` or `U|π+y` give `F≡5 mod q`. Order the two outer variables `a≤b` temporarily; swapping them exchanges F and F′, so by `FF′≡1 mod q` this leaves `F≡5` or `1/5`. We have `e(F−1)≤2q` from `eF=q+da²≤2q+e`. Thus with `S=(4q+1)/5`, the possibilities are `5,q+5,S,S+q`.
 
 * At `q+5` we get `e=1`, `da²=5`, incompatible with `cda=q+6`.
 * At `S,S+q` use `j=4,9` respectively. Then `jda²=(je−5)F+1`, so `da|6−je`. This nonzero number is bounded as e is bounded. But the right side of the equation for `jda²` is unbounded in absolute value.
@@ -139,7 +141,7 @@ If `βxe=αw`, then `e|αq`, so `e|α`. Also `αy=x(αq/e+β)` gives `x|α`. At 
 
     n=(βxe−αw)/q ≠ 0,    x(βe−nDw)=αw−ne ≠ 0.
 
-For the last nonzero assertion, equality would imply `β=nDw`, `αw=ne`. At `β=1` this gives `D=w=n=1,e=5`, `x=q+5`, `5y=qx+1`, impossible modulo five. At `β=5` then `n|w` forces `n=1`, `e=w=1` or 5, `q=5x−w`, also impossible.
+For the last nonzero assertion, equality would imply `βe=nDw` and `αw=ne`. Thus `n>0` and `n²D=αβ=5`, forcing `n=1,D=5`. At `β=1` we get `e=5w`, hence `q=xDw−e=5w(x−1)`, impossible. At `β=5` we get `e=w`, hence `q=e(5x−1)`. Since q is prime and `5x−1>1`, we have `e=1`, giving `q≡4 mod 5`, again impossible.
 
 Count admissible q in `(X,2X]`.
 
@@ -155,7 +157,7 @@ This completes the level-one assertion. Fixed-AP PNT leaves arbitrarily large q.
 
 ### 4.3. Closing all levels
 
-At each `Q=q^k`, the number of possible marks of length ≤4 before imposing the q-adic match is `≪ Q^{3/5+o(1)}` by §3 with Q on either side. Each costs at most `q/Q` on our first-digit cylinder. Thus removing **all levels `k≥3`**, even and odd, costs `o(1)` as q grows (`1−3·2/5<0`). Take q sufficiently large and fix a second digit leaving positive measure after removal, also requiring `z≢−5 mod q²` (extra cost `1/q`). Levels zero and two give finite lists, independent of all remaining choices of z, and have positive sign. This proves the claimed finite-set and sign properties at the profile. For A one may still sample z within the remaining set, with probability `O_q(1/Q)` for any specified residue modulo Q. For B take a single z in this set satisfying the probability-one conclusions of §2. We can also require z not rational, in either case.
+At each `Q=q^k`, the number of possible marks of length ≤4 before imposing the q-adic match is `≪ Q^{3/5+o(1)}` by §3 with Q on either side. Each costs at most `q/Q` on our first-digit cylinder. Thus removing **all levels `k≥3`**, even and odd, costs `o(1)` as q grows (`1−3·2/5<0`). Take q sufficiently large and fix a second digit leaving positive measure after removal, also requiring `z≢−5 mod q²` (extra cost `1/q`). Levels zero and two give finite lists, independent of all remaining choices of z, and have positive sign. For nonexceptional q and z retained by this higher-digit avoidance, the negative part of `S₄` is therefore exactly (1); we make no such assertion for arbitrary lifts of the first digit. The asymptotic removal bound supplies no numerical threshold here; no explicit q is certified for the full construction. For A one may still sample z within the remaining set, with probability `O_q(1/Q)` for any specified residue modulo Q. For B take a single z in this set satisfying the probability-one conclusions of §2. We can also require z not rational, in either case.
 
 ## 5. From a profile to primes with a height gap
 
@@ -172,7 +174,7 @@ For the remaining independent uniform unit digits, give each surviving atom weig
 **A.** Each of U,V can contain at most one prime >Y, to exponent one. Orient as in §3.
 
 * With two large primes, say `ℓ|V,r|U`, we are in I. At given ℓ,r there are at most `T^{1+o(1)}/r` marks: choose U divisible by r, then `y|U+1`, and the part of V outside ℓ,q divides `U+1`. The q-power takes logarithmically many choices. Summing with weight `O(1/(ℓr))` costs `T^{1−σ+o(1)}` in total, `T^{1−2σ+o(1)}` at any one prime, whether fixed as ℓ or r.
-* With just one large prime ℓ, for each Q ignore the q-digit match momentarily. By §3 there are `≪(Qℓ)^{3/5+o(1)}` marks, allowing all placements of these factors. In expectation over z, restoring this match costs `O_q(1/Q)`. Thus the total expected weight is `≪_q T^{3/5+o(1)}` after summing Q and ℓ. One choice has at most twice this bound. This uses the fixed second digit and fixed `S₄` of §4.3 throughout.
+* With just one large prime ℓ, for each Q ignore the q-digit match momentarily. By §3 there are `≪(Qℓ)^{3/5+o(1)}` marks, allowing all placements of these factors. In expectation over z, restoring this match costs `O_q(1/Q)`. Thus the total expected weight is `≪_q T^{3/5+o(1)}` after summing Q and ℓ. One choice has at most twice this bound. In A that choice of z may depend on T: its first two digits and avoidance of all levels `k≥3` at length ≤4 are common, so `S₄` stays fixed. In B the whole z is fixed.
 * The one-prime **loads** are small deterministically. In the single length-three arm case `Qℓ≤T`, so §3 II costs `T^{2/5+o(1)}/ℓ` in load including all q-powers. In I with `ℓ|U` choose U, and then `y` and the part of V away from q among divisors of `U+1`; load `≤T^{1+o(1)}/ℓ²`. In I with `ℓ|V` and `Q|V`, `Qℓ≤T` gives load `≤T^{3/5+o(1)}/ℓ` by §3. Finally take `ℓ|V,Q|U`. At `Q≤T^{2/5}`, §3 gives load at most `T^{6/25+o(1)}ℓ^{−2/5}`. At larger Q there are `≤T/Q` choices of U, then `V/ℓ,y|U+1`, so the load is at most `T^{3/5+o(1)}/ℓ`. All these are `o(1)` for `σ>3/5`.
 
 **Transfer interface.** Apply [z79 WILD_ES §9.2](../z79/WILD_ES.md) with its log scale `log(2T²)`. Each event is a single prefix cylinder, each absolute modulus ≤`T²`, and their number is at most `T⁴` by counting quadruples. The loads just proved are below `(3/4)log β≤1/4` eventually. That argument gives an avoidance minorant of positive mean μ, mean absolute value `≤1.03μ` and log level `O(log T (log T+S))` on the free digits. The use of `(2T²)` ensures its count and level bounds even for repeated events. Append a fresh prime `f≡7 (8)` between `2T²` and `4T²`, with `p≡−2 mod f`. This plants ★ with `u=2,d=(f+1)/8,v=(p+2)/f` for `p>2f`. Also append distinct primes `d₂≡7 (20), d₃≡3 (20)` in `(5T²,10T²)`, with `p≡−5` at both. These fixed-at-transfer conditions all use fresh primes.
@@ -192,7 +194,7 @@ Its sign is negative since `(dᵢ/p)=(−5/dᵢ)=+1`. The height is A itself: `p
 1. All one-step neighbors of `2q,3q` by [Z68_SIGN Lemma 2](../../Z68_SIGN.md), either direction, either sign, **of length ≤4**, have bounded signed rational height uniformly along the sequence.
 2. R is prime eventually.
 
-In fact if `R=d e` with d,e both tending to infinity along a subsequence (automatic for any nontrivial factorizations here), at least one of `A=2qd,3qd` is not 1 mod 5, and neither is zero there. This is an allowed endpoint rescaling since `p+5=6qde`. At residues `2,3,4 mod 5` the length of `A/5` is at most three. But `A` has unbounded signed height: for any bounded positive denominator V, `AV→∞` and `AV/p→0`. Conversely if R is prime the only unbounded digit of either start is the first, `3R` or `2R`. All its divisors reduce to a fixed finite set of rationals since `R≡5/(6q) mod p`. This covers forward moves. In a reverse move the multiplier k divides the current left or right arm continuant X, and `X/k` must exceed its adjacent continuant `X′` (delete the digit next to the cut). A right arm is bounded. A nonempty left arm is either just the first digit or has `X/X′` at most its last digit, bounded. This proves the equivalence. Therefore even this **finite-height confinement**, not mere failure of the search, would produce infinitely many simultaneous primes `R,6qR−5`.
+In fact if `R=d e` with d,e both tending to infinity along a subsequence (automatic for any nontrivial factorizations here), at least one of `A=2qd,3qd` is not 1 mod 5, and neither is zero there. This is an allowed endpoint rescaling since `p+5=6qde` and the required `gcd(d,5)=1` holds eventually (`5∤R`). At residues `2,3,4 mod 5` the length of `A/5` is at most three. But `A` has unbounded signed height: for any bounded positive denominator V, `AV→∞` and `AV/p→0`. Conversely if R is prime the only unbounded digit of either start is the first, `3R` or `2R`. All its divisors reduce to a fixed finite set of rationals since `R≡5/(6q) mod p`. This covers forward moves. In a reverse move the multiplier k divides the current left or right arm continuant X, and `X/k` must exceed its adjacent continuant `X′` (delete the digit next to the cut). A right arm is bounded. A nonempty left arm is either just the first digit or has `X/X′` at most its last digit, bounded. This proves the equivalence. Therefore even this **finite-height confinement**, not mere failure of the search, would produce infinitely many simultaneous primes `R,6qR−5`.
 
 **Theorem C (conditional on qualitative Dickson).** Fix q from A. There is a sequence of ★-soluble primes `p≡1 (840)` with least nonresidue q on which the following search misses the negative length-≤3 target. Each fixed finite menu is defeated eventually. Use length ceiling L=4, or under HU additionally allow **any fixed L≥4** on the same sequence.
 
