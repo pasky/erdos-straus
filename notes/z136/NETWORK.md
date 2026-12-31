@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At one prescribed prime, pool the new large-prime valuations of all the short X and Y rows of many smaller primes sampled even from adaptive pins. With high probability **no payment on any X without the p-letter or on any Y** can use a nonempty subproduct plus the allowed small supplement. Of seven ET period tests only I1 can survive this restriction, and only using **one** new prime. Conversely, by choosing the smaller prime deliberately one can expose any preassigned moderate product in a genuine paying pair, even with full two-coordinate coverage.
+Result: At one prescribed prime, pool the new large-prime valuations of all the short X and Y rows of many smaller primes sampled even from adaptive pins. With high probability **no payment on any X without the p-letter or on any Y** can use a nonempty subproduct plus the allowed small supplement. Of seven ET period tests only I1 can survive this restriction, and only using **one** new prime. Conversely, by choosing the smaller prime deliberately one can expose any preassigned moderate product in a genuine paying pair, even with full two-coordinate coverage. For the unweighted return there is a sampling threshold in terms of the least necessary largest prime (matching up to subpowers on the family in §5).
 
 Label: PROVED rel. Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), its classical progression PNT and least-nonresidue bound, Mertens, reciprocity, Elsholtz–Tao (ET) Thm 1.1 and Prop. 1.7, elementary divisor bounds, geometry of numbers and quadratic ideal theory. §5's **additional** LENS comparison uses [LENS](LENS.md) §§1–4 at `9718ff758` (pending review) with a change of trial band. No priority claim or effective onset.
 
@@ -33,7 +33,7 @@ It suffices that a single positive reduced ratio `u/v` have
 
 Indeed with `d=N/(uv)`, `c=(u+v)/R` the denominators are `(N,pcdu,pcdv)` or `(pN,cdu,cdv)` respectively. X also admits the test `R|pu+v`, `uv|N`, giving `(N,pcdu,cdv)` with `c=(pu+v)/R`. For a ratio w let `B(w)` be numerator times denominator in lowest terms. On a prime-power R the LENS pair `r²≡s²≡−M`, `B(M)B(r)B(s)|N` pays (1) via `r/s` or `rs/M` according as `r≡−s` or `r≡s`. Only the cost **after** cancellation has to survive if one transports the final ratio. See [VEER §6](../z134/VEER.md), [ALLOY §§1–2](../z135/ALLOY.md).
 
-Here is the exact valuation accounting for keeping R. For a smaller prime `p′≡1 (8)`, take R coprime to both primes. At any prime q, common exponent in the two row integers is
+Here is the exact valuation accounting for keeping R. For a smaller prime `p′≡1 (4)`, take R coprime to both primes. At any prime q, common exponent in the two row integers is
 
     min(ν_q(N′), ν_q((p′−p)/4))      on the same face,
     min(ν_q(N′), ν_q((pp′−1)/4))     on opposite faces.                (2)
@@ -59,10 +59,10 @@ Use `P<p≤4P`, `L=log P`, and write
 
     Y=exp(L^.02),       H=Y^.0001,       J=exp(L^.01).
 
-Take `0<η<.1` fixed. At most J times, sample a prime `p_i∈(P/2,P]` as follows (equivalently one may use `(P,2P]` when `p>2P`).
+One may replace J throughout by any larger `J=Y^o(1)`. Take `0<η<.1` fixed. At most J times, sample a prime `p_i∈(P/2,P]` as follows (equivalently one may use `(P,2P]` when `p>2P`).
 
 * Before the draw, choose any reduced pin modulo `W_i≤P^(1/2−η)` and at most J primitive integral affine forms `At+B`, `(A,B)=1`. All choices may depend on p and the entire previous history. Sample uniformly among the primes in the pin, or in **any** subset of them of relative size at least `1/J` specified before this draw.
-* Take the lcm of all the nonzero absolute values of the specified forms there, retaining only prime powers on primes `q>Y`, `q∤W_i`. Call the result `Z_i`. For example take the input, `p_i−p`, `p_i p−1`, and **all** `p_i+R, R p_i+1` through any fixed power of L. On these rows all large-prime occurrences across X and Y are retained: a shared prime would divide a difference of labels or `RS−1`, impossible by size. Unpinned powers count at their full valuations. A deliberate pin of q before the draw is not a new random purchase of q.
+* Take the lcm of all the nonzero absolute values of the specified forms there, retaining only prime powers on primes `q>Y`, `q∤W_i`. Call the result `Z_i`. For example take the input, `p_i−p`, `p_i p−1`, and **all** `p_i+R, R p_i+1` through any fixed power of L. On these X and Y rows with labels `3 mod 4` all unpinned large-prime occurrences are retained: a shared prime would divide a difference of labels or `RS−1`, impossible by size. Unpinned powers count at their full valuations. A deliberate pin of q before the draw is not a new random purchase of q.
 * Test **all** periods
 
       m=h n,       1≤h≤H,       n=∏ n_i>1,       n_i|Z_i.              (3)
@@ -139,7 +139,7 @@ We show that the fraction of `(u,v)` on these dyads admitting (6) is `≪V^(−1
 
     i=(f′−f)/T,       j=(e′−e)/T,        B | i+p²j.                   (9)
 
-Indeed `B|ei+fj` by (8), and use (6). The number of possible difference vectors is `O(EF/T²)=O(V²/d)`. For `U≥V^(3/2)` a nonzero difference has `i+p²j≠0`: `|i|≪V²`, and `V^(5/2)≤UV≤a≪p²`. Thus there are only `U^o(1)` possible u per such difference, by the divisor observation.
+Indeed `B|ei+fj` by (8), and use (6). The number of possible difference vectors, even over the u-dyad, is `O(EF/T²)=O(V²/d)` since T varies by at most a factor two. For `U≥V^(3/2)` a nonzero difference has `i+p²j≠0`: `|i|≪V²`, and `V^(5/2)≤UV≤a≪p²`. Thus there are only `U^o(1)` possible u per such difference, by the divisor observation.
 
 * For `U≥V³` discard every u with two different v. This costs a fraction `O(V² U^(−1+o(1)))`. The rest cost at most `1/V`.
 * For `V^(3/2)≤U<V³`, upon fixing the difference and u there are `≤V^(1+o(1))` ordered pairs of solutions: choose v, then a divisor of `4dB²v²+1≤V^O(1)`, then v′ is determined. Thus if `l_u` counts admissible v, `∑ l_u(l_u−1)≤V^(3+o(1))`. Cauchy gives `∑ l_u≪ U + √U V^(3/2+o(1))` as required.
@@ -187,6 +187,20 @@ There are `P^(1−o(1))/(W F)` or more smaller primes `p′∈(P,2P]` in the pin
 Indeed, put `g` a primitive root at R. For each of the two ratios choose one numerator prime and one denominator prime `≡1 mod R`, and additional numerator primes `≡g^(2^j) mod R` for `0≤j≤⌈log₂ R⌉` (here base 2). Choose `1+⌈log L⌉` disjoint copies of this list; all primes distinct outside WF in `(Y²,2Y²]`, possible by the GRH progression estimate. These cost `P^o(1)` in total product T. One intact copy after the deletions gives arbitrary residues by binary expansion, compensating for the prescribed factor. Require `FT|N′`. This is one reduced class modulo `WFT≤P^(1/2−η/3)` together with the pin, because the new primes exceed R and are odd. GRH gives `≫P/(WFT L)` primes. For each `q|FT` a higher exponent specifies a single class at modulus `WFTq`, costing an additional relative fraction `O(L/q+L WFT/P)` by counting integers. Their sum is negligible. The link automatically contributes ℓ. This proves the assertions including the lower count. Under the LENS hypotheses one can additionally require its preceding many-label conclusion by applying it on the **enlarged** pin before removing the higher exponents. The constructed label itself does not rely on LENS.
 
 Thus any proposed moderate fresh subproduct can be exposed even inside the roots of **one** genuine smaller-input payment. Counting all these suppliers while allowing choice after seeing which product is needed is quite different from sampling, even adaptively. At the same label (2) still charges each power on return. For example a preselected F dividing the target row does survive; no condition on the other newly bought primes follows from it.
+
+### Sampling cost of a return
+
+Use the LENS hypotheses at the start of this section with a **fixed** initial pin W, `840ℓ|W`, `W≤P^(1/2−η)`. Fix either donor face and **one** linked prime R in the indicated label interval. Take `Y<Q≤P^(η/2)`. With probability `1−o(1)`, in `⌈Q L³⌉` independent draws from this pin **every** `Y<q≤Q` prime outside W is available in at least `100L` draws, actually spent in an opposite-root pair at this R. Each such pair can have all four entries nontrivial. Thus every product `n≤P^20` supported on these primes is purchasable, one prime occurrence per donor if desired, by greedy selection of distinct draws. This is for each request separately.
+
+Indeed, for one such q refine the pin by `q|N′`, costing a fraction `≫1/q` by the GRH progression estimate. On the enlarged pin `Wq≤P^(1/2−η/2)`, **for this one R**, the trial band above gives full two-coordinate coverage with probability `≥2/L` eventually: the single-label estimate of LENS §3 with λ as above is `L^(−D_.95(x)+o(1))`, `D_.95(x)<.87`. To see the transfer in that invocation, take one test in the subset expansion there: the bound `≤(1+3^m) binom(|S|,m)` for the omitted terms with `m=⌈C₀ log L⌉` has digit mean `≪L^−3` for large fixed `C₀` since the mark mean is `O(log L)`. Both truncation and majorant involve `P^o(1)` terms/classes at moduli `≤Wq P^o(1)`, so the relative GRH error is `≤P^(−η/2+o(1))`. The trial primes omit q. Discarding `q²|N′` costs `O(L/q+L Wq/P)=o(1/L)` conditionally. Insert q in the numerator of the first fraction, requesting residues `ψ/q,−ψ` from the coverage, `ψ²≡−ℓ (R)`. This gives the pair and uses q in the final ratio. One may require the many-label conclusion as well by its exponentially small conditional exceptions in the enlarged pin. Hence the expected number of draws per q is `≫L²`; a binomial lower tail and a union bound over `≤P` choices prove the assertion. This counts **draws**, consistent with §2; they are also distinct primes with probability `1−o(1)` by the size of the pin population.
+
+For an exact interpretation define `Q_*(p,W)` as the least `P⁺(n)` on returns (1) at p with `4uv=h n`, `1≤h≤H`, `n>1` fresh, `(n,W)=1`; take infinity on an empty set. When `Q_*≤P^(η/2)` the preceding sample with `Q=Q_*` supplies such a payment with high probability. Conversely for **any** number K of draws obeying the per-draw rules in §2 and `W|W_i`, the probability of any such funded return is at most
+
+    ≪ K f(p) L² J² / Q_* .                                           (12)
+
+Here still `Q_*≤P^(η/2)`. Indeed any success needs a purchased prime `q≥Q_*` dividing a denominator of a solution at p, since `uv|N` there. All target triples together give at most `O(f(p)L)` candidates by their polynomial heights. Each costs `O(L J²(1/q+W_i/P))` per draw. No size cutoff is needed for (12).
+
+**Calibration.** At `W=840ℓ`, take any compatible class with `p≡1 (840)` and `(p/ℓ)=−1`. On `≫P/(W L log Y)` target primes in this class, `Y<Q_*≤2Y` and `f(p)≤L^8`, so the necessary and sufficient sample counts for success probability at least `1/2` agree to `Y^o(1)`. Indeed for primes `Y<q≤2Y`, `q≡−1 (3)`, ask for `q|p+3`. These give (1) at the **target** label 3, with `u=q,v=1`. Their reciprocal mass is `≍1/log Y` by fixed-class PNT. The GRH progression count with one and two such primes adjoined gives union proportion `≫1/log Y` by Bonferroni (`P^o(1)` classes); discard the larger f by ET Thm 1.1. The target label need not be linked. These targets are explicitly soluble; the threshold concerns fresh payments under this sampling rule, not the complexity of ES or the need for any samples in an unrestricted proof.
 
 ## 6. One unsplit cofactor, and the gap
 
