@@ -129,3 +129,113 @@ with a bounded change of the `O(1/q)` in f on the remaining variables. Here are 
     ≪ [φ(R) log U]^−1 exp(∑_{q≤2U} g(q)/q).
 
 This is the comparable-length form of P. Shiu, *A Brun–Titchmarsh theorem for multiplicative functions*, Thm 1; `R≤U^.3` and the nonnegative multiplicative functions satisfy uniform `g(q^j)≤C^j, g(n)≪_η n^η` by bounded prime-power values. Since `φ(R)≫R`, Mertens and summation of `(log U)^(θ−1)` over dyads through `O(X L^K)` give (7) times `∏_{q|m′} exp(O(1/q))`. Absorb this into `f₁(m′)` and repeat at most six times. The classes are fixed before these sums, so enlarging ranges incurs no independence assumption. This proves (5).
+
+## 4. Rank and nonzero short relations
+
+The following bookkeeping also serves for larger R. At fixed R use the two monomial equations `r²/M=s²/M=−1`. Before p insertion their exponent columns are
+
+    A:(−1,−1), B:(1,1), C:(2,0), D:(−2,0), E:(0,2), F:(0,−2), G:(0,0).
+
+In Y adjoin a 1 to every column for the product constraint. In X if p is used add its slot's vector to every vector, from `p≡4N`. Constants, including any removed ℓ, are units. Write k for the rank on the m long slots minus ρ. There are at most `O(R^(m−k−ρ))` choices of the classes in (5): fix all but a maximal independent set of columns, and eliminate by a nonzero minor. Each residual bounded nonzero power has boundedly many preimages in the cyclic units of the odd prime power R. This argument also applies to any subset of slots, and if all its sizes exceed R saves a factor `≫R^(k+ρ)` over counting integers in dyadic ranges at that R.
+
+Use three configurations:
+
+* I: integral distinct roots, integral M; `B=D=F=1`.
+* II: `AB≤T` and one root integral or reciprocal integral. By simultaneous inversion and swapping the roots take `D=1` and r integral. Neither A nor B can be long; p, if used, is in C, E or F.
+* III: all seven slots, either `AB≤T` (at most five long) or general (distinct roots required in the latter).
+
+The counts can drop coprimalities except for units at R. The only required global distinction is that `r≠s` in I and in unrestricted III. For each dyad `Q≤R<2Q` we use the following rules:
+
+* `m≥4` gives `k=2`. For `m=3` either `k=2`, or **R divides a nonzero expression in the short slots** and `k=1`.
+* `m=2` gives `k≥1`. In I and in `AB≤T` (II or III), if `k=1` we again have a nonzero short expression.
+* `m=1` gives `k≥0`; if `k=0` we have a nonzero short expression in every configuration.
+
+Here and below a short expression does not use any of the long variables, even via p. It may use ε; we sum over the two signs.
+
+**Three long.** The collinear triples in the displayed plane are exactly `ABG, CDG, EFG, CEB, DFA` (none extends to four). Y loses a rank only on these triples. X loses it only there, with the additional condition that the translated line pass through zero. The first three then have respective short expressions
+
+    CF−εDE,      BE²+AF²,      BC²+AD².
+
+In X the p-letter is absent or on the same axis. In the first case A,B long requires unrestricted III, so the first expression is nonzero. For `CEB, DFA` the expressions are respectively
+
+    4A²D²F²G+ε,      4B²C²E²G+ε.
+
+Indeed `rs/M≡−ε`. In Y use `4N≡1`; in X the translation forces the p-letter into `A,D,F` or `B,C,E` respectively, giving the same expressions by substitution. The factor 4 precludes zero. For one long, rank loss `k=0` in X requires no p and long G, or p in the opposite slot to the long one (`A,B` or `C,D` or `E,F`). In either face use the other root equation if a root slot is long, either root equation for G, and `CF−εDE` if a coefficient slot is long. In the last case the actual roots are distinct and p is not in them.
+
+**Two long, Y.** In I we have `C≡εE`, `A≡−E²`, `4A²G≡−ε`. In II and III with small M use (4) and `CF≡εDE`, `BC²≡−AD²`, `BE²≡−AF²`. For each omitted pair in the left column the right column is a nonzero multiple of R:
+
+|I|expression|`AB≤T`|expression|
+|---|---|---|---|
+|C,E|`4A²G+ε`|C,D|`BE²+AF²`|
+|C,A|`4GE⁴+ε`|E,F|`BC²+AD²`|
+|E,A|`4GC⁴+ε`|C,E|`4A²D²F²G+ε`|
+|C,G|`E²+A`|D,F|`4B²C²E²G+ε`|
+|E,G|`C²+A`|C,F|`4AB D²E²G−ε`|
+|A,G|`C−εE`|D,E|`4AB C²F²G−ε`|
+| | |G and one root slot|other root equation|
+
+**Two long, X.** For I, with no p, the rank-one pairs are G and one of A,C,E; use `C−εE` for A, the other root equation for C,E. With p in A, the pairs are `A,G` and `C,E`; use `C−εE` and `4A²G+ε`. With p in C (or symmetrically in E), only `C,G` have rank one; use `E²+A`. For small M without p the rank-one sets lie on one root axis including G, so use the other root equation. With p, by inversion and swapping take p in C, and use the full diagram even if a slot is 1. The translated directions give exactly the maximal rank-one sets
+
+    C,D,G ;   D,E ;   D,F .
+
+Use respectively `BE²+AF²`, `4AB C²F²G−ε`, `4B² C²E²G+ε`, by `r/s≡4AB C²F²G` and `BE²≡−AF²`. This proves the rules. The rank statements alone for two long in unrestricted III follow from distinctness of the plane points (at most one zero after translation).
+
+## 5. Counting the short shifts
+
+When `R≤L^K` is restricted to divisors of a nonzero short expression, at fixed short slots it has `L^o(1)` choices, by the divisor bound for an integer polynomially bounded in L. Using (5) with both weights 1 and summing the short slots by the harmonic bound, the total expected count in a dyad is then
+
+    ≪ L^(m−1+o(1)) / (ℓ Q^k).                                     (8)
+
+This immediately handles `m=1,k=0` and `m=2,k=1` when the short expression is available. If k is larger no short expression is needed for `m=1` (use `O(Q)` moduli). For `m=3,k=1` we will use weighting as well as (8)'s short restriction.
+
+**Hölder bound.** For `m≥2`, choose `0<u<1`, and initially take `θ₀=θ=m^(u−1)`. Let `I_R` be the event of at least one of the factorizations in the chosen configuration and long/short pattern, with some given slot marked for ℓ. Apply Hölder to the weighted count in (5) and to the moment of `v(d)^(−u/(1−u))`, both on `ℓ|N`. This bounds `Pr(I_R)` by the first expectation to power u times the second to power `1−u`, since a hit has count at least one. For the second expectation use
+
+    (m^u)^ω(d) ≤ ∑_{n₁⋯n_m=d} θ^ω(d).
+
+Indeed allocating whole prime powers gives `m^ω(d)` such terms. Apply (5) with m slots, no root conditions, and `m′≤m` long slots. There are at most `R^(m′−ρ)` choices of long classes (for Y one prescribed product), giving the bound `L^(mθ−1+o(1))/ℓ`. For the first expectation the rank bound instead gives `L^(mθ−1+o(1))/(ℓ R^k)`.
+
+Consequently with `a=log Q/w` the total probability over the dyad is at most
+
+    L^[m^u−2 + a(1−ku) + o(1)].                                    (9)
+
+When a nonzero short expression is available, **subtract `au`** from the exponent: sum both expectations over the dyad *before* Hölder, using only `L^o(1)` choices instead of `O(Q)` in the first. Thus `m=3,k=1` costs a negative power by `u=1/2`. This avoids conditioning a moment of d on a particular small divisor. All powers with fixed negative margin sum over `O_K(w)` dyads. Dyads may be clipped at the endpoints; `1−o(1)≤a≤K`.
+
+* For I and II, the remaining cases have `k=2, m≤4`. At `m≤3` use `u=1/2`. Four is critical and treated below.
+* For III with `AB≤T`, `k=2, m≤5`, use `u=.15` through `a≤1.03+o(1)` and `u=.75` at `a≥2.7−o(1)`. The respective exponents in (9) are at most `5^.15−2+.70·1.03<−.005` and `5^.75−2−.50·2.7<−.006`, up to `o(1)`.
+* For unrestricted III use `u=.014` for `k=2, m≤7`, `a≤1.0001+o(1)`; `7^.014−2+.972·1.0001<−.00028`. At `m=2,k=1` even without a short restriction `u=.5` suffices here.
+
+### The four-long boundary
+
+Take `|u−.5|≤.01` and use
+
+    θ=4^(u−1),     θ₀=6^(u−1).
+
+The distinction at T pays for the **two adaptive coefficient slots** in II. In I there are no short slots, in II at most two, both ≤T. By (5)–(6) the first expectation is
+
+    ≪ (ℓ R²)^−1 L^(4θ−1) w^(6θ₀−4θ) exp((6θ₀−1)J_R).               (10)
+
+Using the two extra short slots as an upper bound when fewer are present is valid up to a constant: `log w+J_R≥−O(1)` by Mertens. For the second expectation allocate prime powers to four slots as before but apply (5) with weights `θ` and **`6^u/4`** on large and small primes respectively. They are in the allowed range. This gives (10) **without** `R^−2`, since `4·6^u/4=6θ₀`. Terms with fewer than four long have a fixed power saving in L (the other losses are at most fixed powers of w) and can be absorbed. Hence Hölder bounds the probability at R by
+
+    ≪ ℓ^−1 R^(−2u) L^(4^u−1) w^(6^u−4^u) exp((6^u−1)J_R).           (11)
+
+**Averaging the sign cost.** Uniformly for `0≤c≤2` on the dyads here,
+
+    ∑_{R prime power ∼Q, R>ℓ} exp(c J_R) ≪ Q w^−.98.               (12)
+
+To see this, first bound the 100th moment over **all integers** R using the same prime sum, allowing zero symbols. For `y=exp((log Q)^.9999)` the primes above y cost `≪(log Q)^.02` by Mertens since `ℓ≤2Q`. For the remaining primes above 400 majorize `exp(100cχ(q)/q)` by `(1+100cχ(q)/q)exp(O(1/q²))`. The finitely many smaller primes cost a constant. Expand the product. For squarefree `1<d≤√Q` the character in R has zero sum on a full period d, so the total absolute rounding cost is at most `∑_{d≤√Q}200^ω(d)≤Q^(.5+o(1))`. The absolute coefficient mass for larger d is bounded by
+
+    Q^(−1/(2 log y)) ∏_{q≤y}(1+200 q^(1/log y)/q) = o(1),
+
+since the negative log grows as a positive power of `log Q` and the positive log is `O(log log y)`. Thus the full moment is `≪Q(log Q)^.02`. Hölder with `O(Q/log Q)` prime powers proves (12), since `log Q≍_K w`.
+
+Put `a₀=log 4`. The exponent `4^u−2+a(1−2u)` vanishes at `u=.5`; its derivative there is `2(a₀−a)` and the second derivative is bounded by 5 in the chosen interval. Taking `u=.5+sgn(a−a₀) min(.01,|a−a₀|/5)` makes it at most `−c_K(a−a₀)²` for some fixed positive `c_K`, by Taylor's formula and `a≤K`. Throughout `6^u−4^u<.47`. By (11)–(12) each dyad therefore costs
+
+    ≪ w^(.47−.98) exp(−c_K w(a−a₀)²).
+
+The a-spacing is `(log 2)/w`, so summing costs `O_K(w^−.01)=o(1)`. This is why the prime-power restriction and the small-prime tilt both matter to the argument.
+
+**Repeats at small M.** To finish the small range of §1(2), if `r=s` then a p-letter in the roots is impossible and `B(r)²|N`. If `B(r)≤Z₀`, at fixed `A,B,C,D≤Z₀` a divisor of `BC²+AD²` supplies R, so only G is long and (8) applies. For larger `B(r)` we use a sparse-square estimate as follows. Write `n=B(r)`, and fix R. For `Z₀<n≤X^.1`, the condition `n²|N` imposes a reduced class of p modulo `n²` (otherwise impossible), since `(R,N)=1`. Counting integers by CRT with W costs at most
+
+    ≪ X Δ · 3^ω(n)/n².
+
+Indeed each prime of W dividing n costs at most a bounded factor 3 relative to uniform at that prime (absorb the fixed 840), and the combined modulus is `≤X^.101`. This also follows by counting the admissible classes of W compatible with the specified class. For `n>X^.1` count integers N up to `O(XL^K)` by the same square divisibility without the CRT, giving `O(X^.9 L^K)` per R. Divide by (3), sum over `R≤L^K`, and use the divisor bound for the convergent tail starting at `Z₀=L^(4K)`; the result is `o(1)`. No control of individual large prime factors of a cofactor has been assumed.
