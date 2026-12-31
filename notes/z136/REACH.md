@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: Fixed lists of Type II answers at **every** smaller prime having one can simultaneously fail to project to p, even with arbitrary real Möbius maps, all slot orders and all point permutations. In a finite range one additional elementary input instead reaches exactly the eligible square classes on the same examples. Label: PROVED rel. §1–§6 (Bombieri–Vinogradov, Brun–Titchmarsh, PNT in fixed progressions, Mertens, quadratic reciprocity and the elementary ES parametrizations).
-Scope: A method obstruction on a positive lower density of soluble primes `p≡1 (840)`, not an ES counterexample or a prescribed-p solution. The lists are fixed before p. They need not be complete outside the specified finite range. No priority claim.
-Review: none
+Result: Fixed Type II lists at every smaller prime having an answer of this type can simultaneously fail **direct** projective transport to p. Off a density-zero subset of these targets, each donor (1) at `q≤H` reaches p via one intermediate solution at some integer `n<p`, `n≡3 (4)`, iff `(qG/p)=−1`. Label: PROVED rel. Bombieri–Vinogradov, Brun–Titchmarsh, PNT in fixed progressions, Mertens, quadratic reciprocity and the elementary ES parametrizations (§§1–6).
+Scope: Positive lower proportion among primes on dyads for each fixed profile of §1, all exhibited targets soluble and `1 mod 840`. Asymptotic, ineffective; no relay rate, no prime requirement on n, no prescribed-p solution or ES counterexample. Lists fixed before p; guaranteed complete for Type II through fixed H, not necessarily beyond. No priority claim.
+Review: cross-model (Opus 5.5, [ACCEPT-WITH-FIXES](../../data/z136/xreview/REVIEW_REACH_OPUS.md), report `2cb99a3fd` on `0477dfea0`). §§0–6 and screens read in full; displayed identities and asymptotic arguments checked by hand. Report §2 gives exact independent finite coverage: cross-ratios at n=3…59, sign at primes `1 mod 4` below 700, I forms below 500, II forms through 31, test (4) on 1,274 donor–target pairs, §6 prime-k relay on 675 eligible primes below `3·10⁶`. No density sweep or numerical check of asymptotic constants. Wording and scope fixes below not re-audited.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -20,15 +20,15 @@ Use the squarefree normalization of Type II at an odd prime q:
 
     (GAB, qGAt, qGBt),    q=4GAB−m,     A+B=tm,     A≤B,      G squarefree.       (1)
 
-Write `D=Gt`. For an absolute fixed exponent J, at each odd q list **all** Type II answers with `D≥log^J(2q)`. If that list is empty, list **all** Type II answers. This rule leaves no prime with a Type II answer unanswered. At 2 allow `(1,2,2)`. For any chosen finite prefix one may insist on **complete** Type II lists there regardless of D.
+Write `D=Gt`. Fix J and H before choosing targets. For every odd prime `q≤H` list **all** Type II answers. At each prime `q>H` list **all** Type II answers with `D≥log^J(2q)`; if none meet that threshold, list **all** Type II answers at q. The list is empty only when no Type II answer exists. At 2 allow `(1,2,2)`. As in [FRONTIER §2.1](../../FRONTIER.md), (★) at q means `q=4uBC−u−B` in positive integers.
 
-**Theorem.** There are absolute `J,B₀` such that, for every fixed `B≥B₀`, every fixed `H≥B` and every prescription of Legendre signs on the primes `B<q≤H`, a positive lower proportion of primes in `(X,2X]` as `X→∞` have all of the following properties:
+**Theorem.** There are absolute `J,Y₀` such that, for every fixed `Y≥Y₀`, every fixed `H≥Y` and every prescription of Legendre signs on the primes `Y<q≤H`, the following properties hold jointly on a set with positive liminf of its proportion among **all primes** in `(X,2X]` as `X→∞`. The lower bound may depend on Y,H and the signs. The theorem is ineffective.
 
-* `p≡1 (840)`, all primes through B are residues, and the prescribed signs hold. There is a (★) solution at p.
+* `p≡1 (840)`, all primes through Y are residues, and the prescribed signs hold. There is a (★) solution at p.
 * No direct move to **any** solution at p from any listed answer at **any** prime `q<p`, even using the complete Type II lists up to H.
-* For **each** answer (1) at `q≤H`, if `(qG/p)=−1`, it reaches p in **two** moves, via a solution at a single integer `n<p`, `n≡3 (4)`. For the positive sign, no number of moves through arbitrary inputs suffices.
+* For **each** answer (1) at `q≤H`, if `(qG/p)=−1`, it reaches p in **two** moves, via a solution at a single integer `n<p`, `n≡3 (4)` (not necessarily prime; n may depend on the answer and p). For the positive sign, no number of moves through arbitrary inputs suffices. The two-move existence follows by deleting a density-zero set for fixed H, without a rate or a claim at any particular small p.
 
-Here the lists above H are substantial: for every fixed C, except at `O_C(Q/log^C Q)` primes in `(Q,2Q]` they include `≫_C log Q` distinct (★) answers even with `D≥Q^{δ_C}`, `δ_C>0` (§4). The direct obstruction is therefore not a choice between just two special witnesses. Conversely the theorem does **not** preclude a favorable answer of small D at a larger q, or using Type I donors, a new target calculation, or multiple moves. In particular with first negative prime `q₀≡3 (4)` above B and `q₀≤H`, every Type II answer at `q₀` is eligible, since `G<q₀`; to see nonvacuity take `G=A=1, B=(q₀+1)/4, t=B+1, m=1` in (1). Here and below the letter B in a tuple is unrelated to the prefix cutoff.
+Here the lists above H are substantial: for every fixed C, except at `O_C(Q/log^C Q)` primes in `(Q,2Q]` they include `≫_C log Q` distinct (★) answers even with `D≥Q^{δ_C}`, `δ_C>0` (§4). The direct obstruction is therefore not a choice between just two special witnesses. Conversely the theorem does **not** preclude a favorable answer of small D at a larger q, or using Type I donors, a new target calculation, or multiple moves. In particular with first negative prime `q₀≡3 (4)` above Y and `q₀≤H`, every Type II answer at `q₀` is eligible, since `G<q₀`; to see nonvacuity take `G=A=1, B=(q₀+1)/4, t=B+1, m=1` in (1).
 
 ## 2. Pointwise exit; one free intermediate input
 
@@ -46,7 +46,7 @@ At any odd prime, the other type, I, has the form
 
     (K a b, K a c, p K b c),      4Kbc=ph+1,       b+c=a h,       K squarefree.       (2)
 
-These are the elementary normal forms of [GEOM_LATTICE §2](../z84/GEOM_LATTICE.md), taking the square part of the common parameter into all three letters. They also follow by removing the prime from its slots and factoring the three pairwise products. The forms work at 3 by the same algebra. In (1), `2GAB≤q<4GAB`, since `m≤A+B≤2AB`; `A,B,t<q` by oddness. The three possible R values there are
+These are the elementary normal forms of [GEOM_LATTICE §2](../z84/GEOM_LATTICE.md), taking the square part of the common parameter into all three letters. They also follow by removing the prime from its slots and factoring the three pairwise products. The forms work at 3 by the same algebra. In (1), `2GAB≤q<4GAB`, since `m≤A+B≤2AB`; `A,B≤AB≤q/2` and `t≤A+B≤AB+1≤q/2+1<q`. The three possible R values there are
 
     qGt²,   GA²/q,   GB²/q.                                           (3)
 
@@ -64,7 +64,7 @@ for some positive k. Indeed `k=4K a t−p` has `kh=N`. Conversely take `h=N/k, a
 
     n=4Ktb−1,      (Kt(t+b), Kb(t+b), nKtb).                          (5)
 
-This is (2)'s identity with letters `a=t+b, b=t, c=b, h=1`, not assuming n prime. Its two integral R values `Kt²,Kb²` give the successive moves. Therefore at a prescribed larger prime **arbitrary intermediates are exactly as powerful as one**, if their size is unrestricted. The condition missing from a positive proof is now exact: one Type I solution with squarefree coefficient in the available `qG` list. Equivalently, (4) with t replaced by a freely chosen positive b. This is still a tied divisor condition, not supplied by the sign. Indeed `p≡1 (4)` requires `(K/p)=−1`: every prime of `k|1+4Kb²` splits for the odd character `χ=(−K/·)` of modulus dividing `4K`, whereas `χ(k)=χ(−p)=−(K/p)`. For `q=2` the listed solution has `K=2`, impossible here.
+This is (2)'s identity with letters `a=t+b, b=t, c=b, h=1`, not assuming n prime. Its two integral R values `Kt²,Kb²` give the successive moves. Therefore at a prescribed larger prime **arbitrary intermediates are exactly as powerful as one**, if their size is unrestricted. The condition missing from a positive proof is now exact: one Type I solution with squarefree coefficient in the available `qG` list. Equivalently, (4) with t replaced by a freely chosen positive b. This is still a tied divisor condition, not supplied by the sign. Indeed `p≡1 (4)` requires `(K/p)=−1`: every prime of `k|1+4Kb²` splits for the odd character `χ=(−K/·)` of modulus dividing `4K`, whereas `χ(k)=χ(−p)=−(K/p)`. For `q=2` the listed solution has `K=2`, impossible at the theorem's `p≡1 (8)`.
 
 ## 3. Direct transfer tail: count before imposing primality of the receiver
 
@@ -72,9 +72,9 @@ This is (2)'s identity with letters `a=t+b, b=t, c=b, h=1`, not assuming n prime
 
     ≪_ε X L^C / V^{1−ε}                                               (6)
 
-for an absolute C and `0<ε<1/2`. We actually need only `p≡1 (4)`. Large source primes cannot simply be handled by the `+1` in counting a progression in (4).
+for an absolute C and `0<ε<1/2`. Large source primes cannot simply be handled by the `+1` in counting a progression in (4).
 
-Work on dyads for `q,G,t,A,m` of sizes `Q,U,T,F,M` respectively, each variable between its size and twice it. In this section B always means the letter in (1). As `tm/2≤B<tm`,
+Work on dyads for `q,G,t,A,m` of sizes `Q,U,T,F,M` respectively, each variable between its size and twice it. As `tm/2≤B<tm`,
 
     Q ≍ U T F M.
 
@@ -113,7 +113,7 @@ Fix C arbitrarily large, `r>C+2` an integer, `Z=Q^{1/(100r)}`. Use primes `Z<l�
 
     d=(l+1)/(4u),     v=(q+u)/l,     q=4duv−u−v.
 
-This is (★). Writing `d=G w²`, G squarefree, gives (1) with `A=wu, B=wv, t=w`; `Gt≥√d≥Z^.4` for large Q. Distinct successful l give distinct answers since the smaller q-multiple is `qdu=q(l+1)/4`.
+This is (★) with `(u,B,C)=(u,v,d)`. Writing `d=G w²`, G squarefree, gives (1) with `A=wu, B=wv, t=w`; `Gt≥√d≥Z^.4` for large Q. Distinct successful l give distinct answers since the smaller q-multiple is `qdu=q(l+1)/4`.
 
 In the uniform integer CRT model the l-events are independent Bernoulli variables (u-classes disjoint for fixed l). Their total mean is
 
@@ -123,26 +123,26 @@ Indeed maximal-endpoint Bombieri–Vinogradov on dyads followed by partial summa
 
 ## 5. All smaller primes at once
 
-First impose `p≡1 (840)` and require every prime through B to be a quadratic residue. For `B<q≤H` impose the prescribed sign, and **also** forbid all residues `−k mod q` in (4) from any Type II answer at q. These exclusions cost `O(q^{2/3+o(1)})` classes. In fact for `G≤q^{1/3}` fix G and `A≤√(q/G)`; `4GtA−1` divides `q+4GA²` by (1), giving `q^{o(1)}` possibilities for t, hence B in (1). For larger G there are `O(q^{2/3} log q)` possible pairs `A,B` by their product, then `t|A+B` fixes G. Finally `τ(N)≤q^{o(1)}`. Thus above an absolute cutoff the allowed set at each such q still contains at least one third of the unit classes. At `q≤B` the sign obstruction applies because every prime of qG is at most B (and at 2 use §2). This proves complete-list blocking through H.
+First impose `p≡1 (840)` and require every prime through Y to be a quadratic residue. For `Y<q≤H` impose the prescribed sign, and **also** forbid all residues `−k mod q` in (4) from any Type II answer at q. These exclusions cost `O(q^{2/3+o(1)})` classes. In fact for `G≤q^{1/3}` fix G and `A≤√(q/G)`; `4GtA−1` divides `q+4GA²` by (1), giving `q^{o(1)}` possibilities for t, hence B in (1). For larger G there are `O(q^{2/3} log q)` possible pairs `A,B` by their product, then `t|A+B` fixes G. Finally `τ(N)≤q^{o(1)}`. Thus above an absolute cutoff the allowed set at each such q still contains at least one third of the unit classes. At `q≤Y` the sign obstruction applies because every prime of qG is at most Y (and at 2 use §2). This proves complete-list blocking through H.
 
 The resulting fixed profile has positive relative density among primes by CRT, reciprocity and the fixed-AP PNT. All subsequent costs are **relative to this profile**. For `H<q≤X^{1/10}`, (4) for a given donor costs at most
 
     ≪ τ(N) · 4^{ω(Gt)} / φ(4qGt) ≪_ε τ(N) (Gt)^ε/(qGt).             (9)
 
-Indeed the modulus of the joint conditions divides the fixed profile modulus times `4qGt≪q²`, so BT supplies an absolute constant relative to the predicted reduced residue density for all sufficiently large X depending on the profile. Conditioning on profile digits at primes of `Gt` loses at most 4 per prime apart from a bounded factor at 840; q itself is unconditioned. The constants in (9) are independent of B,H and the signs.
+Indeed the modulus of the joint conditions divides the fixed profile modulus times `4qGt≪q²`, so BT supplies an absolute constant relative to the predicted reduced residue density for all sufficiently large X depending on the profile. Conditioning on profile digits at primes of `Gt` loses at most 4 per prime apart from a bounded factor at 840; q itself is unconditioned. The constants in (9) are independent of Y,H and the signs.
 
-On a q-dyad of size Q outside E, sum (9) in the boxes of §3 using the same factorization and (7). With `ε=1/8` the result is `≪log^C(2Q) · log^{−3J/4}(2Q)` for some absolute C, since `UT≫log^J(2Q)`. On E we need only `Gt<log^J(2q)`. For each such G,t and all q on the dyad the second moment of `τ(1+4qGt²)` is `≪Q log^C(2Q)` by the linear estimate in §3. Cauchy over E absorbs any fixed log power, even summing over all the polylogarithmically many pairs G,t. Each pair need only be counted once per q, since (4) is unchanged. Choose J large enough that the combined relative cost is `≪log^{−3}(2Q)`; summing from H up costs less than 1/4 for sufficiently large absolute B₀.
+On a q-dyad of size Q outside E, sum (9) in the boxes of §3 using the same factorization and (7). With `ε=1/8` the result is `≪log^C(2Q) · log^{−3J/4}(2Q)` for some absolute C, since `UT≫log^J(2Q)`. On E we need only `Gt<log^J(2q)`. For each such G,t and all q on the dyad the second moment of `τ(1+4qGt²)` is `≪Q log^C(2Q)` by the linear estimate in §3. Cauchy over E absorbs any fixed log power, even summing over all the polylogarithmically many pairs G,t. Each pair need only be counted once per q, since (4) is unchanged. Choose J large enough that the combined relative cost is `≪log^{−3}(2Q)`; summing from H up costs less than 1/4 for sufficiently large absolute Y₀.
 
-For `q>X^{1/10}` the nonfallback lists cost `o(X/log X)` even absolutely, by (6) with `V=(log X/10)^J` and J sufficiently large. On E use `Gt<log^J(2q)` and the same Cauchy bound as above, this time counting target integers per pair by `O((X/Q+1)τ(N))` from (4). This gives `O_J(X/log^3 X)` after summing dyads, negligible in each fixed profile. The order of choices is J, then B₀, then the fixed profile, then X. Thus the claimed direct exclusions leave positive lower density.
+For `q>X^{1/10}` the nonfallback lists cost `o(X/log X)` even absolutely, by (6) with `V=(log X/10)^J` and J sufficiently large. On E use `Gt<log^J(2q)` and the same Cauchy bound as above, this time counting target integers per pair by `O((X/Q+1)τ(N))` from (4). This gives `O_J(X/log^3 X)` after summing dyads, negligible in each fixed profile. The order of choices is J, then Y₀, then the fixed profile, then X. Thus the claimed direct exclusions leave positive lower density.
 
 ## 6. One relay really changes the outcome
 
-For each of the finitely many eligible donors through H put `K=qG`, `a=2t`. For almost every prime p with the required sign, there is a prime `k<p` with
+For each of the finitely many eligible donors (1) through H put `K=qG`, `a=2t`. For almost every prime `p≡1 (4)` with `(K/p)=−1`, there is a prime `H<k<p` with
 
     k≡−p mod 4Ka,       k | p²+4Ka².
 
-Indeed fix a unit class for p modulo `4Ka`. The indicated progression of k has divergent reciprocal prime sum; at each such odd prime `χ(k)=χ(−p)=1` by §2, so the divisibility permits two unit classes for p modulo k. For any finite list of these k the relative miss density inside the original class is `∏(1−2/(k−1))` by fixed-AP PNT. Let the finite list grow after taking the limit; the restriction `k<p` loses nothing. This argument also survives restriction to any fixed positive-density profile, and a finite union of null sets remains null.
+Indeed fix a unit class for p modulo `4Ka` with the indicated sign and congruence modulo 4. The indicated progression of k has divergent reciprocal prime sum. Take only `k>H`, hence coprime to the profile modulus and to `4Ka` by §2. Also, for any prime `k<p` satisfying the congruence, `gcd(k,Ka)=1` since a common factor would divide p. At each such odd k, `χ(k)=χ(−p)=1` by §2, so the divisibility permits two unit classes for p modulo k. For any finite list of distinct such primes k the relative miss density inside the original class, even intersected with a compatible fixed profile, is `∏(1−2/(k−1))` by CRT and fixed-AP PNT. Let the finite list grow after taking the limit; the restriction `k<p` loses nothing. A finite union of null sets remains null. This gives no rate or small-p guarantee: [review §2.6](../../data/z136/xreview/REVIEW_REACH_OPUS.md) found a prime `k<p` for the specified §1 donor at just 16 of 675 eligible test primes below `3·10⁶` (without imposing `k>H`).
 
 Now `b=(p+k)/(4Ka)` is integral and `k|1+4Kb²` by multiplying by `4Ka²` modulo k. Thus (2) holds with `h=(1+4Kb²)/k, c=ah−b>0`; (5) has `n=(p+k)/2−1<p`. Finally almost every prime has (★), already by §4, so intersecting these density-one conclusions with §5 proves the theorem. Neither the finite-list sieve nor the inverse count (6) forces a hit at a prescribed prime.
 
-**Screens.** F1: the strict Type I criterion at an odd square fails by the same odd character in §2 (a common prime of the input and K would divide k, impossible); scaled triples at composite inputs are not excluded. F2: the maps use `4/n`, not an extra all-even condition for `8/n`; no inference for 131, 241, or C-even zeros. F3: prime slot classification is not asserted at composites, in particular 105 or 4545. F4: neither (★) nor a single level is assumed at an individual input such as 409, 2521 or 3361. The proof of abundance in §4 is only for varying donors; the prescribed-p exit in §2 permits arbitrary b and is unsolved. No sign-only inference, fixed-menu positivity, near-square extrapolation or two-sided pointwise estimate is used.
+**Screens** ([FRONTIER §4](../../FRONTIER.md), items 1–3 for F1–F2 and item 14 for the F3–F4 composite and restricted-prime panels). F1: the strict Type I criterion at an odd square fails by the same odd character in §2 (a common prime of the input and K would divide k, impossible); scaled triples at composite inputs are not excluded. F2: the maps use `4/n`, not an extra all-even condition for `8/n`; no inference for 131, 241, or C-even zeros. F3: prime slot classification is not asserted at composites, in particular 105 or 4545. F4: neither (★) nor a single level is assumed at an individual input such as 409, 2521 or 3361. The proof of abundance in §4 is only for varying donors; the prescribed-p exit in §2 permits arbitrary b and is unsolved. No sign-only inference, fixed-menu positivity, near-square extrapolation or two-sided pointwise estimate is used.
