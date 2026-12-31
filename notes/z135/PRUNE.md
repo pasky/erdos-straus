@@ -4,7 +4,7 @@
 
 Result: At `p+V=mD`, `V=4g t²`, `g=1,2`, the drift `k=nD+c` can pay with **at most `m|V−c|` of D anywhere in its denominator lcm** when `c≠V` (§1); for actual retention of D, allowing `log m≤L(t)` has the sharp series test `∑ L(t)/t²` in prime probability (§§4–5).
 
-Result: Even **without** lcm retention, a positive proportion of hard primes jointly defeat all `0<|c|≤V^α`, `α<1/4` (Type I alone `<1/3`), and the convergent side of the series test. CONDITIONAL on truncated Vojta the drift exclusion extends to **every `α<1/2`**. At the square-root scale negative drift already works on a density-one set, even with a sign-capable m at `|c|≤3√V` (§§2–3).
+Result: Even **without** lcm retention, a positive proportion of hard primes jointly defeat all `0<|c|≤V^α`, `α<1/4` (Type I alone `<1/3`), and the convergent side of the series test. For normalized `m≤V^(.5+β)` or `m≥V^(1−β)` with `α+β<.5` the exclusion is unconditional up to this line; in particular this reaches **every `α<1/2` on FUSE subproducts** (§2.4). CONDITIONAL on truncated Vojta it reaches every `α<1/2` for unrestricted m within the cutoff. At the square-root scale negative drift already works on a density-one set, even with a sign-capable m at `|c|≤3√V` (§§2–3).
 
 Label: PROVED relative to [OPPOSITE](../z134/OPPOSITE.md) §1, [COMPANION](../z134/COMPANION.md) §§1–7 (especially (9) with its exceptional set and §7’s large-k count), CRT, quadratic reciprocity, fixed-AP PNT and Mertens, Brun–Titchmarsh, Shiu’s multiplicative mean bound in progressions (Thm 1), divisor bounds and quadratic ideal factorization and units. Only the stated drift upgrade is CONDITIONAL on rational-point truncated Vojta and Hu’s deduction as in [HU](../z108/HU.md) §4 S, unrefereed. Ineffective, internal only; no priority claim.
 
@@ -93,6 +93,18 @@ The right side cannot vanish: `C=1,s=−1` would imply `V=(2d−1)²` by (5). Fo
     4F/V = 1/[d(d+es)] + 1/(deV) − 1/[eV(d+es)].                   (7)
 
 The three pair products determine the positive `d,e,d+es` and hence s. Cancellation needs `es=0` or `d=eV`; the latter in (5) implies `1=4F e² V` since `V+s>0`. Thus HU §4 S allows just `H^o(1)` choices per V. For `M≥H/(16S)` the cost is now `≪H^o(1) S/√H`. For smaller M combine with (6) to get `≪H^o(1) min(√H/M,M S/H)≤H^o(1)√S/H^(1/4)`. Both are summable for `α<1/2`. This finishes §2.
+
+### 2.4 Unconditional square-root boundary for subproducts
+
+For fixed `α,β≥0` with `α+β<1/2`, the same joint exclusion holds **unconditionally** in both types at `1≤|s|≤V^α` for all normalized
+
+    m≤V^(.5+β)     or     m≥V^(1−β).                              (B)
+
+In the first range I is impossible at large V since `m≫nH/S`; in II we have `M≪H^(.5+β)=o(H/S)`, so the Pell bound in §2.3 gives `≪H^{α+β−.5+o(1)}`. In the second range, II costs at most this by the trivial `H^{1/2+o(1)} S` count. In I use the same trivial count per n, `m^{−1+o(1)}≤H^{−1+β+o(1)}` and sum `n^{−1+o(1)}` for `n≤H`, keeping the previous tail for `n>H`. This proves summability without (4) or (7). For **any** lower cutoff `V≥V₀(P)→∞`, the resulting exclusion holds at almost every prime in §0, by the unconditioned tails alone.
+
+This applies to the actual scales of [ANCHOR](../z134/ANCHOR.md) §1, without importing its analytic hypotheses. Indeed take its `X=(log p)^1000`, `X<b<2X`, `t=b/(4g)`, tag product `P_tag=X^o(1)` and prime neighbours `32X/P_tag<q≤64X/P_tag`. For m **any subproduct of tags and neighbours** within §1's cutoff, normalization leaves such a subproduct. Since `V≍X²`, with at most one neighbour left its size is `≤V^(.5+o(1))`; with at least two, `≥V^(1−o(1))`. Thus (B) applies for every fixed `α<1/2`, taking a small positive β. This is a prime-population exclusion, not an incidence estimate conditional on a rare large bank. Extra factors in the middle size range would change the argument.
+
+**At the prescribed p** there is also an absolute count: at most `X^{2α+o(1)}` distinct edges `(b,q)` can pay this way with **q the only neighbour in the normalized m**, even allowing any subproduct of the tags. Indeed I is impossible, `C≪M²/H=X^o(1)` in II, `|s|≪X^{2α}` and (6) leaves only `X^o(1)` pairs `(m,t)` per C,s. Each such pair determines b for fixed g and identifies q (the unique prime factor larger than the entire tag product). This does not count all edges incident to a b with one such payment, nor rule out even a single success.
 
 ## 3. The critical negative drift is different
 
