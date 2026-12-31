@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: At infinitely many soluble hard primes with growing least nonresidue ℓ, **every** signed [FALL](../z133/FALL.md) / [DASH](../z133/DASH.md) shift of §1 misses even with **all** its prime factors available separately. Often even one funded square root is impossible. The standard shifts miss both terminal divisor classes, also with all factors. For the linked samplers specified in §§5–6 even changing the shift arbitrarily through §7's superpolylogarithmic cutoff cannot pay on X/Y/S if the new budget retains almost all of the label, credit **or debt**. All three faces also miss at the label itself.
+Result: At infinitely many soluble hard primes with growing least nonresidue ℓ, **every** signed [FALL](../z133/FALL.md) / [DASH](../z133/DASH.md) shift of §1 misses even with **all** its prime factors available separately. Often even one funded square root is impossible. The standard shifts miss both terminal divisor classes, also with all factors. For the linked samplers specified in §§5–6 even changing the shift arbitrarily through §7's superpolylogarithmic cutoff cannot pay on X/Y/S if the new budget retains almost all of the label, credit **or debt**. At the complementary label itself, the full X/Y/S veto requires the opening (10). For standalone FALL, S misses, while §1 on X/Y only excludes small (1) and forces all three factors of a payment above `B₀` of §2 (see §5).
 
-Label: PROVED relative to the clean-scale prime estimate [z79 WILD_ES](../z79/WILD_ES.md) §8 (4) (Montgomery density, Landau–Page, zero-free region, smoothed explicit formula), Brun–Titchmarsh, PNT in fixed progressions, Mertens, quadratic reciprocity and elementary divisor estimates. No Dickson. Application to the **supply** from the named samplers additionally relative to their §0 inputs, including Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed). [VEER](../z134/VEER.md) §6 used for the payment interpretation. No priority claim.
+Label: PROVED (internal review only) relative to the clean-scale prime estimate [z79 WILD_ES](../z79/WILD_ES.md) §8 (4) (Montgomery density, Landau–Page, zero-free region, smoothed explicit formula), Brun–Titchmarsh, PNT in fixed progressions, Mertens, quadratic reciprocity and elementary divisor estimates (the bounded-block estimate is proved in §5). No Dickson. Application to the **supply** from [FALL §§5–6](../z133/FALL.md) and [DASH §§1–7](../z133/DASH.md) additionally relative to their respective §0 inputs, including [CHARGE §3](../z129/CHARGE.md) for the minimum locks and Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed). [VEER](../z134/VEER.md) §6 used for the payment interpretation and [FALL](../z133/FALL.md) §1 for the seven periods in §6. No priority claim.
 
-Scope: A method obstruction at selected soluble primes `p≡1 (840)`, `log p ≍ ℓ log ℓ`. Neither a lack of solutions at p nor a guarantee that arbitrary primes have any of these misses. The labels and sizes matter. The full veto at the complementary label requires the indicated opening, and the shifted veto requires actual retention as in §§5–6. In particular at the new primes of §2 the adaptive DASH sampler uses its independent branch; with prescribed g the opening used in §§5–7 takes `q=q₀`, not arbitrary q. Only the indicated large-ℓ samplers, not bounded-ℓ compactness.
+Scope: A method obstruction at selected soluble primes `p≡1 (840)`, `log p ≍ ℓ log ℓ`, i.e. `ℓ≍log p/log log p`, with every prime below ℓ a quadratic residue. The linked sampler debts in §1 here are `≫log p`. This defeats universal supply over all sufficiently large ℓ, **not** supply in the smaller-ℓ regimes giving `o(log p)` debts (e.g. `ℓ≤(log p)^{1/5−ε}` for linked FALL or `ℓ≤(log p)^{4/13−ε}` for adaptive DASH). Neither a lack of solutions at p nor a guarantee that arbitrary primes have any of these misses. The labels and sizes matter. The full veto at the complementary label requires the indicated opening, and the shifted veto requires actual retention as in §§5–6. In particular at the new primes of §2 the adaptive DASH sampler uses its independent branch; with prescribed g the opening used in §§5–7 takes `q=q₀`, not arbitrary q. Only the indicated large-ℓ samplers, not bounded-ℓ compactness.
 
-Review: none.
+Review: Internal hostile cross-lab [Opus 5.5](../../data/z135/xreview/REVIEW_FERRY_OPUS.md), `572ffa47e` on `ebb9948f2`, ACCEPT-WITH-FIXES. Line-by-line §§0–5 including sampler interfaces, (10)–(12) and the shared-coordinate and exceptional-class steps; §6 gcd, retention reduction, z compatibility and size losses; §7 scale change and k=1 moment argument. Toy checks of S without p for `R<3000` and sample ★ identities. No reproof of z79 §8 (4) or FALL/DASH supply, no check of §6's seven-period interpretation or §8, no asymptotic numerical test. Author checked §6 against FALL §1 below. Fixes not separately re-audited.
 
 Triage: BARRIER-SCOPED. Suggested FRONTIER §6, merge with FALL/BYPASS: On selected soluble primes, full veto on the signed shifts and standard divisor tests, and with §5's opening even at the complementary label m or on arbitrary X/Y/S shifts through `exp(exp(√(l log l)))` retaining `m/h, H/h` or `z/h` under §§5–7, `h≤exp(.02√l log l)` (`l=log ℓ`).
 
@@ -62,7 +62,11 @@ Use the elementary bounds, with `B₀=ℓ^{10(C+1)}` and `1≤R≤ℓ^{3C+1}`:
     Σ_{n≤P²} f(n)/n ≪ L l,         Σ_{n≤B₀} f(n)/n ≪_C l²,
     Σ_{B₀<n≤P², n≡a (R)} f(n)/n ≪_C L l⁴/R     for (a,R)=1.           (3)
 
-For the first two expand over squarefree divisors supported through ℓ and use Mertens. For the third, the `⌊(log f(n)/log 2)/2⌋` smallest distinct prime factors counted by f have product `d≤√n`. Thus `f(n)≤2∑4^{ω(d)}` over the same divisors with `d≤√n`. On a dyad `n∼X`, each d contributes `O(1/(dR))` before its weight, by CRT and `X≫R²`. Sum over d by Mertens and then the dyads. Thus in this last bound any lower cutoff `≥R²` works.
+For the first two expand over squarefree divisors supported through ℓ and use Mertens. For the third write `f(n)=2^{ω′}` and take `d₀` to be the product of the `⌊ω′/2⌋` smallest counted primes. Then `d₀≤√n` (the remaining counted primes have product at least as large) and
+
+    f(n) ≤ 2·4^{ω(d₀)} = 2 Σ_{d|d₀} 3^{ω(d)}.
+
+Enlarge this sum to all squarefree `d|n`, `d≤√n`, supported through ℓ. On a dyad `n∼X`, each d contributes `O(1/(dR))` before its weight by CRT and `X≫R²`. Sum over d by `∏_{q≤ℓ}(1+3/q)≪l³` from Mertens, and then over the dyads. Thus in this last bound any lower cutoff `≥R²` works.
 
 ## 3. Count words, separating the one large factor which determines p
 
@@ -149,12 +153,18 @@ Split `e=e₁e₂` with `e₁|x, e₂|y`. After substitution the reciprocal weig
 
 For `k=1`, summed over **all** `R≤ℓ^C`, the cost instead is `≤ℓ^{o(1)} (a,n)/(a n)`. Indeed in (8) the other bins are small so there are only `ℓ^{o(1)}` possible R as in §3. In the nonzero-exponent case omit the compatibility test and sum `(R,n)/R` at cost `≤ℓ^{o(1)}` by expanding the gcd over divisors. In both cases the remaining small harmonic sums with `(xy,n)` cost `≤ℓ^{o(1)}` by the same e-split, with no class condition needed. These statements require a,n,v independent of R.
 
+**Bounded-block estimate used below and in §§6–7.** For fixed positive integers J,B, real `T≥2` and `1≤u≤T^J`,
+
+    τ(u)^B ≪_{J,B} Σ_{d|u, d≤T} τ(d)^{(2J+1)B}.
+
+Indeed, list prime factors **with multiplicity**, setting aside the at most J occurrences above T. Greedily group the others into blocks of product at most T, starting a new block exactly when the next occurrence would exceed that cutoff. This splits a power `q^e>T` of `q≤T` if necessary. Adjacent blocks have joint product above T, so there are at most `2J+1` blocks by considering disjoint pairs. Submultiplicativity bounds `τ(u)` by `2^J` times the largest block divisor count raised to `2J+1`; use `d=1` if there is no block. This proves the estimate. A fixed multiplicative constant in `u≪T^J` is absorbed by increasing J.
+
 **Sum over the openings.** The unit class v is fixed by (10), since `(4G,n)=1`; discard any nonunit class. For each fixed B,
 
     Σ_{n,G} τ(n)^B/n ≪_B l^{O_B(1)}/ℓ,
     Σ_{m}   τ(m)^B/m ≤ ℓ^{−1} exp(−.3√l log l)                        (12)
 
-with the bounds and structural restrictions in (10), omitting the p condition. Constants can depend on C. For m use (9) with just `⌊√l⌋` switches; `τ(uv)≤τ(u)τ(v)` and fixed divisor harmonic moments cost only a power of l. For `q₀|n` with small G the first sum follows by taking multiples of `q₀`. For `n=ℓ t`, `t≥ℓ`, the number of G at given n costs `≤τ(ℓ t+1)`. On `T≤t<2T`, `T≥ℓ`, its second moment is `≪T (log(2T))^{O(1)}`. Indeed `ℓ t+1≤3T²`; factor into a bounded number of blocks of product ≤T plus boundedly many single primes above T (greedily, consecutive small blocks have joint product above T). The largest block divisor count raised to a fixed power suffices, so bound the square by `O(∑_{d|ℓ t+1,d≤T} τ(d)^{O(1)})`. Each d permits at most `O(T/d)` choices. Fixed divisor moments here and in the other sums follow from `τ(u)^j≤τ_{2^j}(u)` for integral j and the harmonic divisor sum. Cauchy with the moment of `τ(t)^B` proves (12).
+with the bounds and structural restrictions in (10), omitting the p condition. Constants can depend on C. For m use (9) with just `⌊√l⌋` switches; `τ(uv)≤τ(u)τ(v)` and fixed divisor harmonic moments cost only a power of l. For `q₀|n` with small G the first sum follows by taking multiples of `q₀`. For `n=ℓ t`, `t≥ℓ`, the number of G at given n costs `≤τ(ℓ t+1)`. On `T≤t<2T`, `T≥ℓ`, its second moment is `≪T (log(2T))^{O(1)}`. Indeed `ℓ t+1≤3T²`; by the bounded-block estimate bound the square by `O(∑_{d|ℓ t+1,d≤T} τ(d)^{O(1)})`. Each d permits at most `O(T/d)` choices. Fixed divisor moments here and in the other sums follow from `τ(u)^j≤τ_{2^j}(u)` for integral j and the harmonic divisor sum. Cauchy with the moment of `τ(t)^B` proves (12).
 
 At `R=m`, (11) with `a=1` and (12) suffice since `L≍ℓ l`. In the second case the sum over `h|m` and replacing `1/a` by `h/m` cost at most an extra `τ(m) exp(.02√l log l)`. It remains to justify the R sum when `(a,n)=ℓ`. Then `ℓ|N` and the prescribed class of p modulo n force **one** class of R modulo ℓ in each row. For fixed B the sum `∑_{R≤ℓ^C} τ(R)^B/R` is at most a power of l. Thus except for `O(ℓ/l⁵)` unit classes w modulo ℓ,
 
@@ -187,7 +197,20 @@ The `s=ℓ` loss is recovered from compatibility at the shared coordinate: `λg 
 
 To see this expand the gcd over `e|n, e|z` and write `z=e t`. For `s=1` sum harmonically as usual. For `s=ℓ`, `ℓ∤e` and `e≤n/ℓ`, so `t≥ℓ²`. In one class modulo ℓ on each dyad `T≤t<2T`, `T≥ℓ²`, the sum of `τ(t)^B` is `≪ T l^{O_B(1)}/ℓ`. Use the block proof of (12) at cutoff `√T`; each divisor `d≤√T` contributes `O(T/(dℓ))` possibilities by CRT since the class is a unit. Finally `τ(z)≤τ(e)τ(t)`. This proves the bound. The sum over h costs at most `D₀ τ(z)` as before. Apply (12), absorbing `E D₀`; once again the cost is `o(1/l)` units. ∎
 
-**Direct interpretation.** In [FALL §1](../z133/FALL.md) notation a direct debt-one payment has `x=G a b` with credit `Ga`. Its direct level k gives X; its complementary label `n′` gives S in II (`n′+1=4Gaλ`) or Y in I (`pn′+1=4Gaλ`), whenever the relevant label is `≤ℓ^C`. In fact its denominators are `Gab, pGaλ, pGbλ/α` with `α=1` in II and `α=p` in I, so the receiving slot in the complementary reading is `pGaλ`. The budget in either reading is divisible by the credit. Thus a direct payment giving even the indicated partial credit against the old H or terminal b (the letters here reset after FALL §1) needs **both** labels above `ℓ^C`. Even every applicable seven-chart period then exceeds `ℓ^{C/2}`: I2, I3, II3 contain k; II2 is `n′`; II1 has `k|a+b`; I1 has `k|1+4Ga²`; I4 has `n′|λ+a`, with the latter three bounds at most the square of the corresponding period. This is only about payments with the indicated credit, not all payments at these primes.
+**Direct interpretation (PROVED relative to the preceding vetoes and [FALL §1](../z133/FALL.md)).** Use local letters `G,a,b,λ` from that table, unrelated to the old linked labels. A direct payment at debt one has `x=Gab`, `k=4x−p`, credit `Ga` and `kλ=b+αa` with `α=p` in I, `α=1` in II. Thus its denominators are `Gab, pGaλ, pGbλ/α`. In I write `n′k=1+4Ga²`; multiplying `kλ=b+pa` by `4Ga` gives `4Gaλ=1+pn′`, and then `n′b=λ+a`. In II write `n′=4Gaλ−1`, so `n′k=p+4Ga²`. Both labels are `3 mod 4`. At k the slot x gives X; at `n′` the slot `pGaλ` gives Y in I and S in II. Whenever the corresponding label is `≤ℓ^C`, this is in range and the budget Z is divisible by the credit. Hence if that credit contains one of the excluded partial credits of §§5–6 (against the old m, H or terminal debt, under the respective hypotheses), **both** labels must exceed `ℓ^C`.
+
+For clarity, these are the periods M from the applicable rows of FALL §1 at debt one, with the label bounded by `M²` in each:
+
+|Row|M|Bound|
+|---|---|---|
+|I1|`4Ga`|`k≤1+4Ga²≤M²` by `n′k=1+4Ga²`|
+|I2, I3|`4abk, 4Gbk` respectively|`k≤M`|
+|I4|`4aλ`|`n′≤λ+a≤2aλ` by `n′b=λ+a`|
+|II1|`4ab`|`k≤a+b≤2ab` by `kλ=b+a`|
+|II2|`4Gaλ−1`|`n′=M`|
+|II3|`4Ga k`|`k≤M`|
+
+Thus every applicable period of **that payment** exceeds `ℓ^{C/2}`. This says nothing about other solutions at these primes.
 
 ## 7. Longer changes of shift
 
@@ -203,7 +226,7 @@ For `k=1`, the union still costs `≤ℓ^{o(1)} (a,n)/(an)`. In the nonzero-expo
 
     A t+B u      or      1+A t u²,       1≤A,B≤ℓ^{O_C(1)}
 
-(up to exchange, from the three choices of s). The harmonic sum over `t,u≤V^{10}` weighted by `f(t)f(u)` and the divisor count of this integer costs `ℓ^{o(1)}`. Up through `t,u≤ℓ` this follows pointwise. Otherwise use dyads with larger variable of scale T at least `ℓ/2`. Both integers are `O(T^{O_C(1)})`, so the bounded-block proof in (12) reduces their divisor second moments in this variable to divisors `d≤T` with weights `τ(d)^{O_C(1)}`. For the quadratic expression there are at most `2·2^{ω(d)}` classes (a root requires unit coefficients, with at most four roots on the 2-part). For the linear one there are at most `(A,d)` classes if varying t, or `(B,d)` if varying u; expanding the gcd costs `ℓ^{o(1)}` just as for R above. Thus each second moment is `≤T ℓ^{o(1)}` uniformly. Use Cauchy with `f≤τ` and sum the `O(v₀²)` dyad pairs. This justifies the claimed k=1 bound.
+(up to exchange, from the three choices of s). The harmonic sum over `t,u≤V^{10}` weighted by `f(t)f(u)` and the divisor count of this integer costs `ℓ^{o(1)}`. Up through `t,u≤ℓ` this follows pointwise. Otherwise use dyads with larger variable of scale T at least `ℓ/2`. Both integers are `O(T^{O_C(1)})`, so the bounded-block proof in (12) reduces their divisor second moments in this variable to divisors `d≤T` with weights `τ(d)^{O_C(1)}`. For `1+A t u²` varying u, there are at most `2·2^{ω(d)}` classes (a root requires `At` a unit, with at most four roots on the 2-part). Varying t gives a linear congruence: no solutions if `(Au²,d)>1`, exactly one class otherwise. For the linear one there are at most `(A,d)` classes if varying t, or `(B,d)` if varying u; expanding the gcd costs `ℓ^{o(1)}` just as for R above. Thus each second moment is `≤T ℓ^{o(1)}` uniformly. Use Cauchy with `f≤τ` and sum the `O(v₀²)` dyad pairs. This justifies the claimed k=1 bound.
 
 Finally for S the needed harmonic sums of `τ(R)^B τ(R+1)^B/R` restricted by `d|R` or `d|R+1` cost `≤ℓ^{o(1)}/d` for any `1≤d≤ℓ^C`. Through `R≤4ℓ^{2C}` use pointwise divisor bounds. On larger dyads of scale T, use Cauchy: for the multiple of d extract `τ(d)^B` by submultiplicativity and use ordinary moments, and for its neighbor use the bounded-block argument with cutoff `√T`, as each divisor up to this cutoff costs `O(T/(d·divisor))` by CRT. This gives the stated bound after summation. It treats S for `a|Z` with `a=m/h,H/h` directly. For `a=z/h`, use the same sum with `d|R` after expanding `(R,m)` as in the debt count (the number of z choices still costs `≤D₀ τ(R+1)`). All S losses remain `o(1/l)` units. ∎
 
