@@ -2,13 +2,16 @@
 
 ## §0
 
-Result: The prescribed two-root target fails at **2521** even with the two unit roots allowed, prime powers, and unbounded reciprocal shifts; **295201** defeats two nonunit integral roots even on all three enlarged budgets at prime powers. For distinct integral pairs the reciprocal label is at most `(1/(2√33)+o(1))p` in the hard classes; §4 gives a finite test for the long tail.
+Result: At **2521** the integral two-root target fails on X and Y with `Z=N` (no p-letter), even allowing `r=s=1`, prime powers and unbounded Y shifts; **295201** defeats two nonunit integral roots even on all three enlarged budgets at prime powers. For distinct integral pairs in (1) the Y shift R is at most `(1/(2√33)+o(1))p` in the hard classes; §4 gives a finite test for the long tail.
 
-Label: CERTIFIED §1 (one Python enumeration of the two inputs; no independent replay yet). PROVED §§2–4 (elementary including quadratic reciprocity; the family at the end also uses Chebotarev and standard facts about splitting fields). Internal only; no priority claim.
+Label: CERTIFIED §1’s two prime-power guards, with the exact budgets and root restrictions stated there (two Python engines, coverage below). PROVED §§2–4 (elementary including quadratic reciprocity; the family at the end also uses Chebotarev and standard facts about splitting fields). Internal only; no priority claim.
 
 Scope: At a prime `p≡1 (8)`. Except where specified, `R≡3 (4)` is a **prime power**, and X has no p-letter. The bounds in §§2–4 are for **integers** on X,Y only. The counterexamples concern sufficient tests, not ES or an eventual assertion. No assertion that even two distinct rational roots on the full budgets always exist.
 
-Review: none.
+Review: Internal hostile cross-lab [Opus](../../data/z135/xreview/REVIEW_TANDEM_OPUS.md) `e0ad291d7`, ACCEPT-WITH-FIXES on the note and [author script](../../scripts/z135_tandem.py) at `b25d5c05d`. Hand check §§1–4 including the inversion, replay of the author script, independent Python enumeration (review Appendix A), and exact substitution of all six rescues and both F4 examples. The wording and added script assertions after review were not separately audited.
+
+* At 2521 the reviewer tested `Z=N` directly over prime-power R on X (`R<p`) and Y (complete cap `R≤530881`, from `R≤((p+3)²/4+1)/3` by §1’s inversion). The integral guard includes all prime powers; the nontrivial rational exclusion is for primes only.
+* At 295201 the reviewer tested full X and S for integral roots and X without p for rational roots directly through `R<p`. On Y both engines use the hand-checked inversion for completeness; the reviewer also sieved prime powers directly through `R≤2·10⁶`, recovering all eight paid rows and cross-checking the integral exclusion. The rational Y test used the inversion list. Above `2·10⁶` there is no direct Y scan. No exhaustive certification for R with multiple prime factors, or claim of least examples.
 
 Triage: METHOD-CX (universal supply of two integral roots; not a refutation of [VEER](../z134/VEER.md)).
 
@@ -32,7 +35,7 @@ Then `s≡±r`. In the opposite case `r/s`, and in the equal case `rs/M`, is a r
 
 For positive rational `v=a/b` in lowest terms let `B(v)=ab`; the rational test is `B(M)B(r)B(s)|Z`, with the same congruences as in (1). Full budgets mean [VEER](../z134/VEER.md) §6 with incoming divisor 1: `Z=pX` (using X to denote its N), `Z=Y`, or `Z=p(R+1)/4` on S with `R<p`. A **nonunit root** here just means a positive representative different from the number 1, not a nonunit modulo R.
 
-* `p=2521≡1 (840)`: with `Z=N` in X and Y, (1) has **no solution**, even `r=s=1`. For **prime** R, even rational `M,r,s` fail unless `r=s=1` (then any paid ratio as M works). At X, `R=23`, `N=636`, `M=53`, the root 4 is actually funded once and `4²<53`, but `16∤12=N/M`.
+* `p=2521≡1 (840)`: with `Z=N` in X and Y, (1) has **no integral solution** at any prime-power R, even allowing `r=s=1`. For **prime** R, even rational `M,r,s` fail unless `r=s=1` (then any paid ratio as M works). At X, `R=23`, `N=636`, `M=53`, the root 4 is actually funded once and `4²<53`, but `16∤12=N/M`.
 * `p=295201≡361 (840)`: on the **full** X,Y,S budgets there are no integral `M,r,s` with `r,s>1`, repetitions allowed. With `Z=N` on X,Y there are also no two **distinct** nonunit roots even allowing rational `M,r,s`.
 
 The guards change with the rules. Here are positive rescues, each checkable by substitution; the examples at `R=55,143` explicitly have global equal or opposite roots, not just mixed local signs.
@@ -56,17 +59,17 @@ For each candidate prime-power row, group all actual ratios (or just divisors) b
 
 ## 2. What a repeat costs
 
-On any of the budgets Z, write a paid ratio in lowest terms as `U/V` and `Z=A U V`. For the orientation `r²/M=U/V` of an **integral** repeat, one needs exactly
+On any of the budgets Z, write a paid ratio in lowest terms as `U/V` and `Z=A U V`. For the orientation `r²/M=U/V` of an **integral** repeat, put `d=gcd(r²,M)`. One needs exactly
 
     r²=dU,  M=dV,  d²|A.                                             (2)
 
-Thus the squarefree kernel of U (the product of primes of odd valuation) must have its **square** dividing A, and taking that kernel as d suffices. For a nonunit repeat with `U=1` one instead needs `d>1` a square. Both orientations may be tried. This is different from the rational repeat rule: if `q²|U`, take `r=q, M=q²V/U`, costing just `UV` including both copies of q. Formula (2) follows by coprimality and uses cancellation before pricing the reduced payment, not before pricing the integral pair.
+Thus the squarefree kernel of U (the product of primes of odd valuation) must have its **square** dividing A, and taking that kernel as d suffices. For a nonunit repeat with `U=1` one instead needs `d=r²>1`, so `r⁴|A`. Both orientations may be tried. This is different from the rational repeat rule: if `q²|U`, take `r=q, M=q²V/U`, costing just `UV` including both copies of q. Formula (2) follows by coprimality and uses cancellation before pricing the reduced payment, not before pricing the integral pair.
 
 For the remaining results we return to (1). Write `χ(a)=(a/p)` and let ℓ be the least quadratic nonresidue. For either N and every `a|N`,
 
     χ(a)=(a/R)                                                       (3)
 
-with Jacobi symbol on the right. Indeed at each odd prime `l|N` the p residue is `−R` or `−1/R`, and at 2 divisibility of N implies `R≡7 (8)`. This is also the square screen, with Jacobi on the left at a coprime odd square. On S for the same control each odd prime `l|(R+1)/4` has `(−R/l)=1`, and a factor 2 again requires `R≡7 (8)`. In (1), `χ(M)=−1`, so `M≥ℓ`. For Y **equal** sign, including repeats, also `χ(L)=−1` since `4Y≡1 mod R` and `rs` is square there.
+with Jacobi symbol on the right. Indeed at each odd prime `l|N` the p residue is `−R` or `−1/R`, and at 2 divisibility of N implies `R≡7 (8)`. This is also the square screen, with Jacobi on the left at a coprime odd square. On S for the same control each odd prime `l|(R+1)/4` has `(−R/l)=1`, and a factor 2 again requires `R≡7 (8)`. This only controls the signs at R of those factors, not their χ values; (3) is not asserted on S. In (1), `χ(M)=−1`, so `M≥ℓ`. For Y **equal** sign, including repeats, also `χ(L)=−1` since `4Y≡1 mod R` and `rs` is square there.
 
 For X a distinct pair, ordered `r<s`, satisfies `s≥R/2`, so `LM r<p/R`. Hence
 

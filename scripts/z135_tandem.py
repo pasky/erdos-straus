@@ -3,7 +3,8 @@
 uv run --offline --no-project python -B scripts/z135_tandem.py
 """
 from collections import Counter, defaultdict
-from math import gcd, isqrt
+from fractions import Fraction
+from math import gcd, isqrt, prod
 
 
 def divisors(n):
@@ -70,10 +71,36 @@ def prime_power(q):
     return q == 1
 
 
+def check_examples():
+    # The six rescues, then the two F4 examples. Use exact substitution,
+    # not the prime-power search: two rescues require a global sign check.
+    for p, face, q, m, r, s in (
+        (2521, 'Y', 27, Fraction(1, 11), 7, Fraction(17, 13)),
+        (2521, 'X', 55, 161, 2, 2),
+        (2521, 'pX', 23, 53, 4, 7563),
+        (2521, 'S', 47, 7563, 2, 2),
+        (295201, 'Y', 143, 139, 2, 999),
+        (295201, 'pX', 11, Fraction(1, 73), Fraction(337, 3), 295201),
+        (409, 'Y', 23, 7, 4, 4),
+        (3361, 'Y', 11, 13, 3, 3),
+    ):
+        assert p % 8 == 1 and q % 4 == 3 and (face == 'Y' or q < p)
+        z = {'X': (p + q) // 4, 'pX': p * ((p + q) // 4),
+             'Y': (p * q + 1) // 4, 'S': p * ((q + 1) // 4)}[face]
+        assert z % prod(x.numerator * x.denominator for x in (m, r, s)) == 0
+        assert gcd(z, q) == 1
+        assert (r * r + m).numerator % q == (s * s + m).numerator % q == 0
+        assert (r + s).numerator % q == 0 or (r - s).numerator % q == 0
+
+
 def main():
+    check_examples()
     p = 2521
     assert set(divisors(p)) == {1, p}
-    for face, q, n in active_rows(p, False):
+    rows = active_rows(p, False)
+    assert {q for face, q, _ in rows if face == 'X'} == {23, 31, 55}
+    assert {q for face, q, _ in rows if face == 'Y'} == {15, 27, 35, 83}
+    for face, q, n in rows:
         if not prime_power(q):
             print(face, q, n, 'multiple prime factors: skipped')
             continue
@@ -101,6 +128,7 @@ def main():
             for m, r, s in funded(n, q, False):
                 if r != (1, 1) and s != (1, 1):
                     assert r == s, (face, q, m, r, s)
+    assert len(rows) == 129 and counts == {'X': 21, 'S': 17, 'Y': 8}
     print(p, 'rows:', len(rows), 'prime powers:', counts)
 
 
