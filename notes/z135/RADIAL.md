@@ -50,7 +50,7 @@ For the lower assertions one can require `s≡r (R)` in the first two lines, and
     P^.001 < r ≤ P^.0025,     P^.004 < s ≤ P^.0055,   P^.02 < M ≤ P^.0305,
     G_y=(M+y²)/(4R) squarefree and coprime to R for y=r,s.               (2)
 
-In particular M does not pay by itself, the two roots do not pay by being opposite, and neither can be spent twice. These are simultaneous actual divisibilities, not lower bounds on a count with free factor labels.
+In particular `M≢−1 (R)` (no direct hit by the block M), the two roots do not pay by being opposite, and neither can be spent twice. This does not exclude hits by proper divisors or other letters. These are simultaneous actual divisibilities, not lower bounds on a count with free factor labels.
 
 **Path interpretation of the first two lines.** Use `m=M, d=4N/M, y₁=s,y₂=r, e=1` in VEER §§2,4. The debts are odd, `s²<M`, `d(M−s²)>2v` for `v=R,1` respectively, and `sr|N/M` funds the cut. In X, HINGE §2 applies with `h=1,v=R` and these `G_y`. In Y, `(G_y,y)=1` by `(M,y)=1`, and no prime of y divides `d/4` twice, so PUSH §1 gives both costs y; its size check is as in VEER §4 since `M<p^.06`. Thus these are actual unrestricted level minima. The last transfer uses `rs<M`, credit `N/M` covering r. Both strict drops `s→r→1` are by powers of p. They are **selected together with** the payment; nothing is proved about continuing a supplied path. The last line of the table is a count of candidates, not a payment assertion.
 
@@ -115,3 +115,137 @@ Divide by `P/L` and sum dyadically from `H≥T` through `P^.01`. The irregular c
     ≪ L³ f(H)/H,       f(H)=1/log H,  1,  log H
 
 respectively. This and §2 give all upper assertions.
+
+## 4. Lower test: labels, prime slots and three final tags
+
+We show that lowering the cutoffs by any factor tending to infinity cannot give a positive proportion of failures of the indicated search **above** the lowered cutoff. This includes the prime and common-orientation tests which pay. It does not imply that these tests suffice at every prime.
+
+Fix `K>1`, `Q=T/K`. Use labels `(R,σ)` with `Q<R≤2Q`, `R≡3 (4)`, `φ(R)≥cR` for a sufficiently small absolute `c>0`, and `σ²≡1 (R)`. For the three lines respectively use
+
+* prime R, `σ=1`;
+* all such R, `σ=1`;
+* all such R, every `σ≠±1`.
+
+We impose `s≡σ r`. The label counts J satisfy
+
+    J ≍ Q/log Q,   Q,   Q log Q,                                      (8)
+
+respectively. For the last lower bound sum `2^{ω(R)}=∑_{d|R} μ²(d)` over the progression, already retaining just odd squarefree `d≤√Q`; their reciprocal sum is `≫log Q` by the elementary squarefree count. Subtracting two signs loses `O(Q)`. In each of the last two lines the restriction on φ is harmless: `∑_{R≤2Q} 2^{ω(R)} g(R)≪Q log Q`, by divisor expansion with squarefree coefficients `1+2/(l−1)` at primes l and Mertens; `∑g(R)≪Q` as before. Use PNT for the first line.
+
+For now take p as independent uniform unit digits at each odd prime (up to the squares needed), with `p≡1 (8)`. Call an odd prime l active at R when `l∥N`. This has probability `1/l` if `l∤R`, zero otherwise. For two shifts R,S in the **same row**, simultaneous activity requires `l|R−S` by the two linear forms. Work with fixed large B and fixed `0<δ<10^−5` and put
+
+    Y₀=exp(w²),       Z=P^(1/w²),       I=(Y₀,Z],
+    I₀=(B,Y₀],       I₂=(Z,P^δ].
+
+Use primes l in these intervals, omitting divisors of R. Assign each active prime one of four colors `0,r,s,M`; zero means unused. Inactive primes cannot be used. Write `r₀,s₀,M₀` for the products of the primes assigned to the respective three nonzero colors (empty product 1). Keep the following caps:
+
+1. At most `4.05w` **active** primes in I, including unused ones.
+2. At most `√w` **used** primes in `I₀∪I₂`, with their product at most `P^.0002`.
+
+Thus `r₀s₀M₀≤P^.0005` for large P. Assign three more distinct active prime tags
+
+    a∈(P^.001,P^.002],    b∈(P^.004,P^.005],    q∈(P^.02,P^.03],
+    r=a r₀,                  s=b s₀,                  M=q M₀.
+
+Keep `s≡σ r`, `M≡−r² (R)` and (2). All primality and residue requirements on these tags other than activity are now independent of the p digits.
+
+**Tag mass.** Uniformly in the preliminary coloring, the sum C of `1/(abq)` over these arithmetically permitted tags (before activity) satisfies
+
+    c₀/φ(R)² ≤ C ≪ 1/φ(R)²                                            (9)
+
+for some absolute `c₀>0` and all sufficiently large B, then P sufficiently large depending on the fixed parameters. Indeed choose b first avoiding `s^(2j)≡1 (R)` for `1≤j≤4`. This removes `≤∑_{j=1}^4(2j)^{ω(R)}=Q^{o(1)}` classes, since R is odd. Then a lies in one unit class and `r^(2j)≡s^(2j)`. In these fixed power intervals the reciprocal-prime masses are `≍1` and `≍1/φ(R)` by Siegel–Walfisz and partial summation.
+
+For q the unit class `q M₀≡−r² (R)` is fixed. Impose `q M₀≡3 (8)`, so both `G_y` are odd. At each `l|R` avoid `l|G_r G_s`; at most two of l lifts to the next power are excluded. The resulting product of fractions is bounded below absolutely since `φ(R)/R≥c` and R is odd. At odd `l≤B` not dividing R, avoid `l²|G_y` for each y. At most two of the `l(l−1)` unit classes are excluded. Again the retained product is bounded below absolutely. Combined moduli are `O_B(R²)`, so Siegel–Walfisz gives reciprocal mass `≫1/φ(R)` with an absolute constant before larger squares are screened.
+
+For `B<l≤P^.004`, `l∤R`, a forbidden square requires at most one unit class modulo `l²` per y (or is impossible by `(M₀,y)=1` and the tag sizes). With the class modulo R, BT and partial summation bound the total loss by `≪1/(B φ(R))`. For a dyad `q≍V` the remaining primes l are at most `O(√V P^.00025)` by the size of `q M₀+y²`; counting integers in the classes modulo `l²` alone costs `O(V/P^.004+√V P^.00025)` per dyad, negligible after reciprocal weighting. This proves the lower estimate. The upper estimate just uses the one class for each of a and q. ∎
+
+Give each permitted completed coloring weight `c₀/(φ(R)² C)≤1`, with C from **its own** preliminary coloring and label. This normalization prevents small-prime congruences of the tags from distorting the second moment. Let `T_Rσ` be the total weight of completed colorings, all designated primes actually active, and put `T_* = ∑_{R,σ} T_Rσ`. We are testing `T_*>0`.
+
+## 5. Moments in the digit model
+
+### 5.1. Mean and different shifts
+
+Let `F_R=∏_{B<l≤P^δ, l∤R}(1+3/l)` over primes, F the same product without the exclusion. Then `F≍_{B,δ}L³`, `F_R≍ F` with absolute comparison by `φ(R)/R≥c`. By (9) the mean per label is
+
+    μ_R = (c₀/φ(R)²) F_R (1+O(δ)+o(1)).                              (10)
+
+Indeed `F_R` is the expected number of preliminary colorings without the caps. Weighting by this number makes activity independent with probabilities `4/(l+3)`, and use has probability `3/(l+3)`. In I the mean activity count is `4w+O(log w)` with variance `O(w)`. The mean use count outside I is `O_{B,δ}(log w)`. The expected log product of those used primes is `≤3δ L+O(1)` by Mertens. Chebyshev and Markov give the two caps with the indicated loss, the constant on δ absolute. Hence, for sufficiently small δ,
+
+    μ=𝔼 T_* ≍ J F / Q² ≍_{B,δ} K.                                     (11)
+
+Here and below K is fixed before P grows; the comparisons in (11) are uniform in that choice in the limit since `log Q∼3w`.
+
+For `R≠S`, a completed coloring at each cannot share a tag since the tags exceed `2Q`. Summing the disjoint tag choices costs at most the product in (9) with its normalizations, conditional on the preliminary primes. Drop both preliminary caps. At a shared trial prime l, the expectation of the product of coloring counts `(1+3·1_active)` is at most the product of expectations unless `l|R−S`; even then the ratio is at most `1+9/l`. Thus
+
+    𝔼(T_Rσ T_Sτ) ≤ c₀² F_R F_S / (φ(R)² φ(S)²) · ∏_{l|R−S, l>B}(1+9/l).   (12)
+
+Averaged over distinct R,S with their label multiplicities, the excess of this last product over one is `O(1/B)+o(1)` with absolute constant. To check, expand it over squarefree `d|R−S`, `d>1` supported above B, with weight `9^{ω(d)}/d`. Terms `d>Q^.25` are uniformly `Q^(-.25+o(1))` by the divisor bound. For fixed R and smaller d, the fraction of labels over `S≡R (d)` is `≪1/φ(d)` in the prime case by BT, `≪1/d` in the second, and `≪τ(d)/d` in the third. For the last use `2^{ω(S)}≤τ(S)` and sum over divisors `e≤√(2Q)`: at most `O(Q(e,d)/(ed)+1)` multiples per e, with `∑_{e≤√(2Q)}(e,d)/e≪τ(d) log Q`. Now `∏_{l>B}(1+18/l²)−1≪1/B`. By (10)–(11) the comparison between weighting by `F_R/φ(R)²` and uniform weighting **on this excess** costs only an absolute constant. The sum of (12) is therefore at most
+
+    (1+O(δ+1/B)+o(1)) μ².                                             (13)
+
+### 5.2. Same shift: collisions of colorings
+
+At each prime used in either coloring, record the pair of its color vectors, using
+
+    v₀=(0,0),    v_r=(1,2),    v_s=(−1,0),    v_M=(0,−1).
+
+These are the exponent columns of `r/s≡σ, r²/M≡−1 (R)`. For ordered pairs of completed colorings at the same R, take the dimension h over the rationals of the span of the paired columns **outside I₀**, including the three final tags on each side. Each projection has dimension two by the tags. The following counts are over all R and all signs used in the test.
+
+**Ranks 3 and 4.** For a fixed span, there are at most `D₃=8, D₄=16` allowed color pairs per prime. In a hyperplane, fix one side and solve the nontrivial linear constraint on the other (interchange sides if necessary); no three of the four vectors are collinear. Only constantly many spans arise. Fix the color pattern and choose h independent columns outside `I₀`. Conditional on all other prime labels, the h primes in these columns must occupy at most `Q^{o(1)}` tuples of unit classes modulo R. Indeed take an invertible h-row minor; the adjugate raises each unknown to the same fixed nonzero bounded determinant power up to inversion. Use cyclicity at odd prime powers. This gives a saving `Q^{-h+o(1)}` in the reciprocal sums over these h primes:
+
+* For a selected prime in `I₂` or a tag interval, its weight is `1/l`; BT and partial summation give `≪(1+log w)/φ(R)` in any unit class. There are `O(√w+1)` selected primes outside `I∪I₀`. One can order them within each interval, dividing by the factorial of the number in it, since the colors are summed as well. The unrestricted sums outside I, also in `I₀`, cost `w^{O(1)}` by `∏(1+15/l)` over these intervals. For this upper bound drop all tag and size restrictions except the color pattern, interval membership and the four congruences; pivot positions depend only on the pattern, not the primes.
+* In I enumerate **all n active primes** as ordered lists, dividing by `n!`, allowing the unused pair as well. Their weight is `∏_{l∈I}(1−1/l)` times the product of `1/(l−1)` over the selected n (all `l∈I` exceed R). Here `λ=∑_{l∈I}1/(l−1)=w+O(log w)`, and in any unit class the sum is `≪w/φ(R)` by BT. In the sums one may drop distinctness after applying the class conditions, retaining the original product weights. Thus the same pivot saving holds on top of the bound
+
+      exp(−λ+o(1)) ∑_{n≤4.05w} (D_h λ)^n/n! ≤ L^{κ_h+o(1)},
+      κ_h=−1+4.05 log(e D_h/4.05).
+
+The bound uses the increasing terms up to the cap and Stirling. In particular `κ₃<5.82`, `κ₄<8.63`. Combining the two counts, there are `Q^{1+o(1)}` shift and sign-pair choices, so the total is `≤L^{κ_h+3−3h+o(1)}=o(1)` for each h. A raw untruncated second moment would lose this saving.
+
+**Rank 2.** The span is the graph of an invertible linear map between the two color planes, so supports of used primes outside `I₀` agree. In particular the mandatory tags agree by their disjoint intervals and prescribed colors; the map must be the identity. If the small colors also agree, the label is determined by the coloring (`σ≡s/r`), and the sum of squared weights is at most μ.
+
+Otherwise, write `r_c,s_c,M_c` and their primed versions for products on `I₀` alone. The congruences force
+
+    (r_c/s_c)² ≡ (r_c′/s_c′)²,       r_c²/M_c ≡ (r_c′)²/M_c′     (R).
+
+At least one is not an equality of rationals by unique factorization and distinctness of the color vectors. Clear denominators in that one; R divides a nonzero integer H with `log(2|H|)≪w^(5/2)` by the cap. For each small color pair this leaves at most `Q^.8 L^{o(1)}` choices for R, since
+
+    ∑_{d∣H, d>0} d^(-.8) ≤ ∏_{l|H}(1−l^(-.8))^(-1) ≤ exp(O(1+(log(2|H|))^.2))
+
+by splitting the prime sum at `log(2|H|)` and then multiplying the displayed bound by `(2Q)^.8` to bound the number of divisors in `(Q,2Q]`. The small patterns cost `w^{O(1)}` by the same `∏(1+15/l)` bound. For each surviving R, the identical preliminary colors outside `I₀` cost at most `O(L³)`. Use just the first coloring's tag conditions for another `O(1/φ(R)²)` by (9); even counting all pairs of signs loses only `Q^{o(1)}`. The result `≪Q^{.8−2+o(1)} L³=o(1)` completes the same-shift bound.
+
+Consequently
+
+    𝔼 T_*² ≤ (1+O(δ+1/B)+o(1)) μ² + μ + o(1).                         (14)
+
+## 6. Transfer to prime p
+
+Here the digit experiment is not an independence assumption about actual factors. For both moments enumerate full active sets **only in I**, with their caps and colors; elsewhere enumerate just the used primes (including the tags). At the same R use the same active set in I; for distinct R,S the two sets in I must be disjoint since `l>2Q` there. Require all indicated exact activations, and in I the absence of all remaining activations at the one or two shifts. For distinct R,S an event at one prime already specified active rules out the other shift at that prime; do not test it again.
+
+Use the two Bonferroni truncations around `100w` for the absence test. In the digit model their gap costs `o(1)` in each moment: conditional on the positive tests, the unrestricted remaining elementary sum of order `j=100w+O(1)` is bounded by `(2λ)^j/j!` (same-prime joint activations at distinct shifts vanish in I). Before the absence condition, the total positive mass is at most `L^{22+o(1)}`: `≤L^{6+o(1)}` label pairs, and per prime at most 16 nonempty paired statuses of weight at most `1/l` (including the unused pair when active in I at equal shifts; at distinct shifts in I there are at most eight statuses). This suffices since `100 log(2e/100)<−200`.
+
+Each expanded test is a product of `O(w)` activation indicators with weights bounded by one. Expand `1_{l∥N}=1_{l|N}−1_{l²|N}`. Each surviving intersection is one unit class on including the fixed `1 mod 8` restriction. Its modulus is at most
+
+    8 ( P^{2·(.0375)} Z^{109w} )² < P^.2
+
+for sufficiently large P: each completed product `Mrs≤P^.0375` charges the used primes, and **unused** active primes in I cost at most `Z^{8.1w}` besides `Z^{100w+O(1)}` for the truncation, inside the square. For a given modulus the multiplicity including expansions is `L^{O(1)}`: label pairs cost `L^{6+o(1)}`, every trial prime occurs in the modulus, and each has a bounded list of statuses (including presence or absence-test term, colors and the exponent choices). Use sets rather than ordered lists for this transfer. Thus BV with arbitrarily large fixed logarithmic saving transfers both truncations with `o(1)` error in expectation normalized by `(Li(2P)−Li(P))/4`. Its main terms are exactly the digit probabilities by CRT; normalization by the actual prime count is harmless by fixed-class PNT. The two truncations therefore transfer (11), (14) with additive `o(1)`.
+
+By Cauchy or Chebyshev the prime miss fraction is `O(δ+1/B)+O_{B,δ}(1/K)+o(1)`. Take B large and δ small first, then K large. This proves §1. Restricting to any one of the six hard classes just costs a constant by fixed-class PNT. All lower estimates average over p, not just over choices of tags for a prescribed p.
+
+## 7. Why repetitions change the question
+
+In **both** rows, for any `W(p)→∞`, almost every prime `p≡1 (8)` admits (1) with `r=s=2`, `M≢−1 (R)` and `R≫p/W(p)`. Here R need not be prime.
+
+* X: take a prime `d=16A−1 | p+4`, set `M=(p+4)/d`, `R=M+4`. Then `R≡7 (8)`, `N=4AM` and `R<p` for large p.
+* Y: take `v∈{7,15}` with `16|p+v`, and a prime `u|(p+v)/16` with `u≡−4p (v)`. Set `A=(p+v)/(16u)`, `R=(64A+1)/v`, `M=Ru−4`. The class of u makes R integral, `R≡7 (8)` and `4N=pR+1=16AM`.
+
+In X one may take `d≤W(p)` outside a density-zero set; the same holds for u in Y. For Y first fix the class of p modulo `16v`; the u progression is reduced for large p. For either row use trial primes larger than the fixed moduli. For finitely many trials the limiting probability that none divides the specified form is `∏(1−1/(l−1))` by CRT and PNT in fixed progressions. This tends to zero by divergence of reciprocal primes in a reduced progression. One may replace W by `min(W,√p)` to ensure R grows. In both rows `M≡−4`, which is not `−1` for these large R.
+
+**Prime R, repeats.** Fix any `D>0` and any integer `t>1`. In each row almost every such p admits (1) with `r=s=t`, `M≢−1 (R)` and prime `L^D<R≤2L^D`. Fix a unit class `p≡a mod lcm(8,4t²)` inside the progression, and take primes R in the indicated dyad `Q=L^D`, with `R≡−a` in X and `R≡−1/a` in Y modulo `4t²`. There are `≍_{t,D}Q/w` such R by fixed-class PNT, and `t²|N`.
+
+In the same digit model (now restricted to that fixed class), count `M=l₁l₂q` with three active primes in the respective intervals
+
+    (exp(L^.1),exp(L^.2)],    (exp(L^.3),exp(L^.4)],    (P^.02,P^.03],
+
+requiring `M≡−t² (R)`. All exceed `2Q` and avoid the fixed modulus for large P. The mean per R is `≍w²/Q` by Mertens and Siegel–Walfisz in q; the total mean is `≍w`. Distinct shifts give at most the product of means, since a shared trial prime is impossible. At the same R the diagonal costs its mean. For two distinct triples there are two independent residue tests at reciprocal cost `O(w⁴/Q²)` in total per R: if the q's differ, use their two classes; otherwise `l₁l₂≡l₁′l₂′`, and one prime not shared among these products lies in a fixed class given the others, then q is fixed modulo R. In each of the finitely many overlap patterns use BT and partial summation for the restricted small-interval prime (`≪w/Q`); shared primes are weighted only once. Thus the variance is `O_{t,D}(w)`. Transfer both moments by BV exactly as in §6, now without the caps or truncations: at most six trial primes, squared product modulus `≤P^{.12+o(1)}` times the fixed modulus and multiplicities `L^{O_D(1)}`. Chebyshev proves the assertion. This does not give a near-linear **prime** R.
+
+Even if one insists on **prime R** but permits small shifts, a fixed prime `R≡3 (4)`, `R≥11`, already gives distinct pairs with `M≢−1` at almost all these p. Take three distinct prime factors of N in the classes `2,2,−4` modulo R, using disjoint trial lists of divergent reciprocal mass as above. Conversely neither this argument nor the sharper §1 test controls the thin set of simultaneous small-shift failures. The size obstruction at growing R is for **distinct integral** roots; a repeated root or nonintegral representative cannot be inserted into its divisor elimination without a new argument.
