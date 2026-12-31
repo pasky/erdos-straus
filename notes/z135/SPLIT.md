@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At a prescribed prime, the common part gives paired payments on X and S in §1; absent the classical `p+1` hit, its primes have positive sign, forcing a private negative prime on **each** side of the Y sign test. Even allowing one unrestricted piece and any bounded extra cost, simultaneous misses of the overlap tests at **all** `R<p` occur at soluble hard primes under affine Dickson (§4).
+Result: At a prescribed prime, §1 gives paired payments on X and S, and classifies two slots in one triple at the same R; absent the classical `p+1` hit, the shared primes have positive sign, forcing a private negative prime on **each** side of the Y sign test. Even allowing one unrestricted piece and any bounded extra cost, simultaneous misses of the overlap tests at **all** `R<p` occur at soluble hard primes under affine Dickson (§4).
 
 Result: Unconditionally, except for an explicit classical fold, off `O_ε(P^{1−ε/20})` primes per dyad every payment at every `R<p` using a product `m≥P^ε` of two pieces in §1 needs `m/(m,D)>P^{ε/100}` for that product. Here D is the shared inventory **at that R**, `0<ε≤1/10`. No sign or primality hypothesis on the extra factors.
 
@@ -71,6 +71,18 @@ then `k≡−1 mod 4gu` too. Both R and k are below p: the larger is at most `(p
     guv,   p gut,   p gvt.
 
 It pays S at k; exchange k and R to pay **both faces at each label** (one triple if the labels agree). In fact (3) is exactly the X-II test with `a=u,c=g, ac|(A,s)`: multiply `R|u+v` by `4gu`. Equivalently it is the S test with `b=u,c=g, bc|(A,s)` since `4gu a=R+1` there. For example `p=1009, g=1,u=3, R=11, k=95` gives both triples. This interchange only treats the `p−1` part of the overlap; and taking that whole common part is not required.
+
+**Two slots in the same triple.** Without prescribing a split, take two of the three slots at the same R. The last column is necessary and sufficient for an integral third denominator.
+
+|pair|remaining sum with the indicated H|test|
+|---|---|---|
+|x, ps|`H/(pxs)`, `H=(R²−p)/4`|`H>0`, `H ∣ s²`|
+|x, py|`H/(xy)`, `H=(R²−1)/4`|`H ∣ x²`|
+|ps, py|`H/(psy)`, `H=(pR²−1)/4`|`H ∣ s²`, impossible by size|
+
+Indeed `H=Rs−x`, `pH=Ry−x`, `H=Ry−s` respectively, and H is prime to R (and to p where p remains in the denominator). In the second row necessarily x is even, so `R≡7 (8)` and a prime `3 mod 4` dividing `(R−1)/2` divides x and hence `p+1`.
+
+The first row is precisely the fixed point `k=R` in (3): write `H=gu²` with g squarefree, so `gu|s` and `p≡1 mod 4gu`; conversely in (3) at that fixed point `gu²|s²` even without squarefreeness. It gives e.g. `p=76441, R=279, H=350`, with denominators `19180,5350870,293227676`. The three classical factor tests at `p+1,p+4,4p+1` miss: these are `2·37·1033,5·15289,5·61153` with primes as displayed (trial division through 277 suffices, including primality of p). But `4H≤(R+1)²/4` forces `R≪√p`. For each such R only divisor-many H occur, so this exit alone covers at most `P^{1/2+o(1)}` primes through P.
 
 ## 2. A cost of reusing large valuations
 
