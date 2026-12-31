@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At **each** sufficiently large prescribed prime `p≡1 (8)`, even putting every odd prime through `c log p` on demand into X or Y, there are polynomially many squarefree `R≍p` sharing a large negative prime at which both moving faces span all quadratic signs but **all three actual inventories** miss `−1`, even with log-power extra copies or an arbitrary auxiliary square of small power height. The X and S obstructions use **one and the same** odd character; Y uses a separately chosen one. Across the levels the characters agree on shared components, even while realizing every small pair `d|X, e|Y` of §1 on designated levels.
+Result: At **each** sufficiently large prescribed prime `p≡1 (8)`, even putting every odd prime through `c log p` on demand into X or Y, there are polynomially many squarefree `R≍p` sharing a large negative prime at which both moving faces span all quadratic signs but **all three actual inventories** miss `−1`, even with log-power extra copies or an arbitrary auxiliary square of small power height. The X and S obstructions use **one and the same** odd character; Y uses a separately chosen one. Across the selected levels the characters agree by CRT alone (prescribed at H, trivial on other shared primes), even while realizing every small pair `d|X, e|Y` of §1 on designated levels.
 
-Label: PROVED rel. Dirichlet GRH (external Lean verification reported, unrefereed, [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; classical twisted prime estimate, only §2 below), PNT, Mertens, Brun–Titchmarsh, the upper linear sieve, the prime-modulus Weil bound for Kloosterman sums, quadratic reciprocity and elementary Fourier analysis. No effective onset or priority claim.
+Label: PROVED rel. Dirichlet GRH (external Lean verification reported, unrefereed, [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; deductions not formalized; classical twisted prime estimate, only §2 below), PNT, Mertens, Brun–Titchmarsh, the upper linear sieve, the prime-modulus Weil bound for Kloosterman sums, quadratic reciprocity and elementary Fourier analysis. No effective onset or priority claim.
 
-Scope: A large selected family, **not all R**. No implication of ES failure, or solution, at p. The compatibility is for one choice of row per R, not for combining Y with X at one R. The small-prime choices specify divisibility, not exact valuations or exclusion from the other face.
+Scope: A large selected family of **late** levels `R≍p`, where sparse budgets are expected to miss anyway (§7), **not all R**. No implication of ES failure, or solution, at p. The exclusion (2) holds for **both** inventories at every retained R. Only the lcm-compatibility clause of (3) calls for choosing one row per R; it does not combine Y with X at one R. The small-prime choices specify divisibility, not exact valuations or exclusion from the other face.
 
-Review: none.
+Review: Independent hostile cross-lab [Opus, ACCEPT-WITH-FIXES](../../data/z135/xreview/REVIEW_MINUS_OPUS.md) (`5f5f8918f`) on `15d865c06` (including `2e5fc7d87`). Hand audit of the exit, reciprocity and §§2–6; rederived (8); checked VEER/BYPASS/PHASE interfaces. Replays: residual and Jacobi identities through primes `1 mod 8` below 450, 41 splits at 409 and 2521, kernel constants, sampled large factors and generic misses. Not checked: explicit GRH constants or imprimitive treatment, exact sieve/BT forms beyond shape and ranges, wrap-around details beyond the independent derivation, cited notes beyond interfaces, full asymptotic instances or priority. Post-review fixes not separately audited.
 
-Triage: METHOD-CX.
+Triage: METHOD-CX (proposed merge into the existing late-alignment POWER / PHASE discussion in FRONTIER §6).
 
 STATUS delta: none.
 
@@ -18,10 +18,10 @@ STATUS delta: none.
 
 ## 1. Statement
 
-Fix `K≥1`, put `L=log p`. There is a constant `c=c(K)>0`. Prescribe each odd prime `q≤cL` to either X or Y, in any manner. Fix any prime `p^c<H≤2p^c` with `H≡3 (4)`, `χ_p(H)=−1` (such primes exist). For every sufficiently large p as above there are at least `p^(1−31c)` squarefree `p/2<R<p`, `R≡3 (4)`, divisible by H, with all the following properties.
+Fix `K≥1`, put `L=log p`. There is a constant `c=c(K)>0`. Prescribe each odd prime `q≤cL` to either X or Y, in any manner. Fix any prime `p^c<H≤2p^c` with `H≡3 (4)`, `χ_p(H)=−1` (such primes exist). The negative sign of H is a supply condition and F1 control only; the proof after selecting H does not use it. For every sufficiently large p as above there are at least `p^(1−31c)` squarefree `p/2<R<p`, `R≡3 (4)`, divisible by H, with all the following properties.
 
-* Every prescribed prime divides the prescribed face. There are also two disjoint lists of `⌊cL/log L⌋` primes in `[L^10,2L^10]`, all with `χ_p(q)=−1`, one list dividing X, the other Y, the **same lists throughout**. On **each list separately** the vectors `((q/r))_{r prime | R}` span the whole sign group (signs multiplied componentwise). Thus the sign vector of `−1` is realized by a squarefree product from either list, and the unrestricted generated group contains `−1`: the quotient by that group equals its own squares, hence has odd order.
-* Use either inventory
+* Every prescribed prime divides the prescribed face. There are also two disjoint lists of `⌊cL/log L⌋` primes in `[L^10,2L^10]`, all with `χ_p(q)=−1`, one list dividing X, the other Y, the **same lists throughout**. On **each list separately** the vectors `((q/r))_{r prime | R}` span the whole sign group (signs multiplied componentwise). Thus the sign vector of `−1` is realized by a squarefree product from either list. For each list let G be the subgroup of `(ℤ/R)^×` generated by its primes. Full sign span makes `(ℤ/R)^×/G` equal to its own squares, so that quotient has odd order and `−1∈G`. This is why the exponent cap in (2) is essential.
+* At **each** retained R the following exclusion holds simultaneously for both inventories:
 
       U = p X S      or      U = p Y.                                 (1)
 
@@ -34,7 +34,7 @@ Fix `K≥1`, put `L=log p`. There is a constant `c=c(K)>0`. Prescribe each odd p
 
       ∑_{q prime | U} v_q(U) ‖ψ(q)‖ ≤ L^(−K−1),                        (3)
 
-  where the norm is distance in turns to 1. There is a subfamily of at least `p^c` levels with the following simultaneous version: prescribe the same H-component throughout, and independently choose **either** U at each level. The characters in (3) can be taken from **one character on the lcm** by using its prime components belonging to the respective levels. In particular all their components on overlaps agree. This still gives one common character for X and S at each level where the first choice is made.
+  where the norm is distance in turns to 1. There is a subfamily of at least `p^c` levels with the following simultaneous version: prescribe the same H-component throughout, and independently choose **either** U at each level. The characters in (3) can be taken from **one character on the lcm** by using its prime components belonging to the respective levels. This compatibility uses CRT alone: the components used for approximation away from H have disjoint supports across the chosen levels (§6). It still gives one common character for X and S at each level where the first choice is made.
 
 **Simultaneous divisibility requests.** Keep p and H fixed. Take up to `⌊p^c⌋` requests, with repetitions allowed. A request consists of the assignment through `cL` and two coprime odd positive integers d,e with `de≤p^c`, asking also for `d|X, e|Y`. Require small primes of d,e to be assigned to X,Y respectively. Each request separately has `≥p^(1−31c)` eligible levels. One can give each request its own distinct R with the sign, exclusion and character conclusions above, including the lcm compatibility across the **chosen** levels. The two negative lists may vary between different requests (not between repeats). In particular one family can include **every** coprime odd pair `de≤p^(c/2)` with **every** compatible small-prime assignment: there are `O(p^(c/2)L)·2^π(cL)<p^c` such requests. Thus even a dense collection of true prime signs, and their co-occurrence in every such permitted combination, is compatible with simultaneous misses on these levels. No claim concerns the remaining levels.
 
@@ -137,9 +137,9 @@ In (10) even zero exponents are allowed. The exceptional count is `o(N)`. To see
 
     (6B₀+1)^(100cL/log L+L^.5+1) ≤ p^(δ/50),
 
-and a,b cost `O(p^c L)`. For each choice, `M_*` divides a nonzero integer of log size `O(B₀ L)`: clear denominators and use unique factorization in (9), positivity in (10). This integer has `O(B₀ L)` possible prime factors; choosing at most `1/σ` gives `p^o(1)` possible squarefree `M_*`. Finally enumerate `D≤p^τ`, fixing R since H was fixed. The resulting bound `p^(1−δ/2+δ/50+c+τ+o(1))` is `o(N)`. The calculation does **not** multiply the two T counts.
+and a,b cost `O(p^c L)`. For each choice, `M_*` divides a nonzero integer of log size `O(B₀ L)`: clear denominators and use unique factorization in (9), positivity in (10). This integer has at most `O(B₀/σ)` prime factors above `p^σ`; choosing at most `1/σ` gives `p^o(1)` possible squarefree `M_*`. Finally enumerate `D≤p^τ`, fixing R since H was fixed. The resulting bound `p^(1−δ/2+δ/50+c+τ+o(1))` is `o(N)`. The calculation does **not** multiply the two T counts.
 
-This proves (2): each excluded giant prime has an expression on the residual alphabet modulo R,
+Removing the union of the two exceptional sets proves (2) for **both** inventories at once: each excluded giant prime has an expression on the residual alphabet modulo R,
 
     P_X ≡ p/(X/P_X),      P_S ≡ 1/(S/P_S),      P_Y ≡ 1/(Y/P_Y).      (11)
 
@@ -153,11 +153,13 @@ Use [PHASE](../z122/PHASE.md) §4's elementary character argument. For either al
 
 Its degree is `2B₀−2`, and its mean squared chord error `|1−z|²` is `O(B₀^−2)`: the squared norm of the triangular coefficient sequence of the squared geometric sum is `≍B₀³`, that of its first difference is `2B₀`. The product density therefore has mean 1 on the even characters and gives expected sum of squared chord errors `O(L/B₀²)` there. Some χ gives error `O(√L/B₀)` in turns on every axis. Take `ψ=θχ`, trivial on D. By (11) a giant has error `O(L^(3/2)/B₀)` and `∑ v_q(U)=O(L)`, proving (3).
 
-The retained count `≫N` exceeds `p^(1−31c)` eventually, uniformly per request. For the basic subfamily repeat a single request `⌈p^c⌉` times; in general use the indicated requests, fixing the lists once per distinct request. Greedily take one retained level per request with disjoint `M_*` supports. In the **current** progression each previous selection forbids `O_σ(N/p^σ+1)` levels by counting multiples of the selected private primes: each exceeds `p^σ>A`, and there are at most `1/σ` of them per selection. Even after `⌈p^c⌉` selections this costs `o(N)`. These private primes also divide no D or H. Thus for either choice per level the local components θ, the trivial components and the private choices coexist on the lcm by CRT. This completes the proof.
+The retained count `≫N` exceeds `p^(1−31c)` eventually, uniformly per request. For the basic subfamily repeat a single request `⌈p^c⌉` times; in general use the indicated requests, fixing the lists once per distinct request. Greedily take one retained level per request with disjoint `M_*` supports. In the **current** progression each previous selection forbids `O_σ(N/p^σ+1)` levels by counting multiples of the selected private primes: each exceeds `p^σ>A`, and there are at most `1/σ` of them per selection. Even after `⌈p^c⌉` selections this costs `o(N)`. These private primes also divide no D or H. Thus for either choice per level the local components coexist on the lcm by CRT alone, as in [PHASE](../z122/PHASE.md) §4. The only overlap is at H with prescribed θ and possibly D-primes with trivial character. Even for the dense requests, no two levels have to reconcile any private choices. This completes the proof.
 
 ## 7. Remaining gap and screens
 
-Just **one** favorable R would suffice, possibly well outside these late progressions. They are selected *after* fixing p; their existence shows why even highly correlated actual sign supplies, full sign span on both moving faces and odd-character compatibility on overlaps cannot on their own close the argument. A stronger possible test would require one and the same character for all three faces at a single R. The present elimination would need the product of **both** cofactor counts below the number of available levels, roughly `P_X P_S P_Y>p^(3+ε)` here, whereas (5),(7) force only `>p^(2+2δ)`. Nor is an arbitrary relation mixing Y with X or S a payment. I have no contradiction from simultaneous misses at **all** R.
+Just **one** favorable R would suffice, possibly well outside these late progressions. **Calibration (Assessment):** misses are expected at `R≍p`. With the support cutoff in §5, `Ω(U)=O(L)` counting multiplicity and `ω(U)≪cL/log L` eventually, so even including the `O(p^c L)` square corrections there are only `p^{O(c(K+1))}` words against a modulus of size `≍p`. This is a scale comparison, not an independence assumption: §5 makes the scarcity of hits rigorous on the selected population using (11). The counterexample concerns forcing from the stated sign and character data at these late levels only. It tests no genuine coupling of private components and does not address smaller moduli or all levels together.
+
+A stronger possible test would require one and the same character for all three faces at a single R. The present elimination would need the product of **both** cofactor counts below the number of available levels, roughly `P_X P_S P_Y>p^(3+ε)` here, whereas (5),(7) force only `>p^(2+2δ)`. Nor is an arbitrary relation mixing Y with X or S a payment. I have no contradiction from simultaneous misses at **all** R.
 
 * F1: the negative H and the two lists of actual negative primes use primality and the nontrivial character at p; impossible at a unit square. No exclusion of near-square primes.
 * F2: the stated residual denominators use division by four; this is a family of failures of sufficient tests, not a threshold-free numerator-uniform representation claim at 131 or 241.
