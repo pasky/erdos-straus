@@ -12,6 +12,7 @@ access_utc	bytes	sha256	url
 2026-12-31	42773	4f7e96ae39baf6366f309a678d380dd49f0d3c45fb86662eb806c787fa6bf87c	https://arxiv.org/abs/2609.09204
 2026-12-31	1433921	062abdccf1b3f19409da27fc211f730f01238d045754a060b1869c33caaf2c64	https://math.colgate.edu/~integers/v24/v24.pdf
 2026-12-31	210143	ec833310fef0d639eb3cf316b2ee126b555918de2ad00b9b7d8a96e69c1c8851	https://zenodo.org/records/25677214/files/ERDOS_STRAUS_PAPER_II.md?download=1
+2026-12-31	7653	d4b2f48e148719402cb80b53dc517f9c5a32adefda4c53a95eedd2803a4823b8	https://api.datacite.org/dois/10.5281/zenodo.25677214
 2026-12-31	8652	98c54635acd9c3be49e896ff2c1aa27e431197937543da15c3d0ee581bbf54a7	https://api.datacite.org/dois/10.5281/zenodo.25584325
 2026-12-31	42027	78da4e0dacddef6e1a655b77b095886cfdb9a68237aaf8d9ac81f9a4adb59d0d	https://raw.githubusercontent.com/Algorandius/erdos-straus-weighted/db4a5cf96d85d113159558afb7e8c60cb383c064/sequel.tex
 2026-12-31	41810	1558e6cd405fa37331fbd3ba5a3bac4d4aa85c5c483cc11af8e15b0f1e1352d0	https://raw.githubusercontent.com/Algorandius/erdos-straus-weighted/db4a5cf96d85d113159558afb7e8c60cb383c064/inheritance.tex
