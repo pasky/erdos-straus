@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: For distinct rational roots on Y related by one global sign, the label is `R≪p^(13/9)` unless the roots multiply to the reserve **over ℚ**; above `C p^(3/2)` that exception pays by a repeated root greater than one on X at `f≪√p`. The original Y label is `o(p²)` for distinct roots, but can be `≍p²` for repetitions.
+Result: For distinct rational roots on Y related by one global sign, the label is `R≪p^(13/9)` (the zero-gap branch of §2; `R≪p^(10/7)` for nonzero gap) unless the roots multiply to the reserve **over ℚ**; above `C p^(3/2)` that exception pays by a repeated root greater than one on X at `f≪√p`. The original Y label is `o(p²)` ineffectively by Siegel for distinct roots, but can be `≍p²` for repetitions.
 
 Further result (§6): At that same p any single funded Y root extends to arbitrarily late one-root labels with fixed reserve, fixed unspent budget, fixed norm quotient and unbounded prime support on both sides of the root. None of those sufficiently late labels pays even by a different ratio.
 
-Label: PROVED elementary for the `13/9` bound and X transfer; also Dirichlet for the repetitions family, Siegel's integral point theorem for `o(p²)` and Pell's theorem in §6. §5's further power saving is CONDITIONAL on (V) there.
+Label: PROVED elementary for the `13/9` bound and X transfer; also Dirichlet for the repetitions family, Siegel's integral point theorem for `o(p²)` and Pell's theorem in §6. §5's ineffective power saving is CONDITIONAL on truncated Vojta (V) for four lines in the plane, using also Siegel as in §3.
 
 Scope: At a prescribed prime, incoming debt one, arbitrary positive rational reserves and roots, actual whole product budget, and **one global sign** (automatic for prime-power R). No assertion for a pair in different local orientations, and no supply of even one pair. No priority claim.
 
-Review: none.
+Review: Internal hostile cross-lab [Opus](../../data/z135/xreview/REVIEW_LADDER_OPUS.md), `a3a276cdd` on `8ca826dc3`, ACCEPT-WITH-FIXES. Hand-checked §§1–6 including payment from (4), both gap branches, Siegel and the deduction from (V); replayed §2 at 233, §4 at 2669521 and §6 at 2521 (divisor residues and one Pell step, not the exact congruent power). No re-audit of VEER's screen or conventions beyond the checked divisibilities, VOJTAINV's statement or Lean, or numerical test of (5)'s asymptotics or constant. Post-review fixes including the suggested Siegel ending in §5 not separately audited.
 
 Triage: BARRIER-SCOPED (long inverse labels).
 
@@ -115,7 +115,7 @@ The fraction `rs=(a/x)(c/y)/((b/y)(d/x))` is reduced, using the two original cop
     tR=A x²+B y²,     p+f=4TH B t y²,       fR=4TH B² y⁴+1,
     R ≪ p²/(T H t² f),      A f x²=4T A B³ t y⁴−B f y²+t.                 (9)
 
-**Repeat on Y itself.** In this branch `R>p` forces `x>1`: otherwise `R<2A/t` whereas `p>2TH B t y²≥2A t` by `f<p`. Take both roots equal to x and the reserve `n/A`. Indeed `x²≡−n/A` and `x² 𝔅(n/A)` divides `mn`. Thus if **no** repeated pair with root greater than one fits Y at the same R for **any** reserve, (5) bounds every distinct hit there (up to enlarging its constant). The reserve may change.
+**Repeat on Y itself.** In this branch `R>p` forces `x>1`: otherwise `R<2A/t` whereas `p>2TH B t y²≥2A t` by `f<p`. Take both roots equal to x and the reserve `n/A`. Indeed `x²≡−n/A` and `x² 𝔅(n/A)` divides `mn`. Here `𝔅(n/A)` may be a proper divisor of `nA` since a and c need not be coprime. Thus if **no** repeated pair with root greater than one fits Y at the same R for **any** reserve, (5) bounds every distinct hit there (up to enlarging its constant). The reserve may change.
 
 **Reduction to a repeated X pair.** For `R>C p^(3/2)` with C absolute sufficiently large, (5) has already excluded all other distinct pairs. Here `f≪√p` by (9), and `y>1`: otherwise `B≪√p` since `H≥B` and `p+f<2p`, and `R=(B(p+f)/t+1)/f≪p^(3/2)`. Take on X at f
 
@@ -123,7 +123,7 @@ The fraction `rs=(a/x)(c/y)/((b/y)(d/x))` is reduced, using the two original cop
 
 Indeed `f|p B y²+t` by (4), and `𝔅(M′) y²` divides `p (p+f)/4=p TH B t y²`. The units at f follow from `p+f=4TH B t y²` and `0<f<p`; also `f≡3 (4)`. This pair pays via `p B y²/t` on X. It gives the same triple (4), not a new independent solution. Neither distinctness nor primality of the modulus is required on X. The change of label is available **after** funding, not from a square class.
 
-**Unconditional original-label bound.** For distinct roots even this branch has `R=o(p²)` as p grows. Otherwise (9) fixes `T,A,B,t,f` along an unbounded subsequence. The even quartic on its right has four distinct roots: t is positive, and `B²(f²−16T A B t²)` is nonzero by oddness of f. Thus the equation for x,y is a smooth affine curve of genus one (degree-two cover branched at four points). Siegel's integral point theorem makes its integral solutions finite, contradicting `p+f=4TH B t y²`. This argument alone gives no explicit exponent gap.
+**Unconditional original-label bound.** For distinct roots even this branch has `R=o(p²)` as p grows. Otherwise (9) fixes `T,A,B,t,f` along an unbounded subsequence. The even quartic on its right has four distinct roots: t is positive, and `B²(f²−16T A B t²)` is nonzero by oddness of f. Thus the equation for x,y is a smooth affine curve of genus one (degree-two cover branched at four points). Siegel's integral point theorem makes its integral solutions finite for each such fixed set of coefficients, contradicting `p+f=4TH B t y²`. This is ineffective and alone supplies no exponent gap.
 
 ## 4. Repetition cannot be ignored
 
@@ -135,7 +135,7 @@ Here `U≡2 mod 3`, so R is integral and `R≡3 (4)`; `4·11 U V=pR+1` and `(U,V
 
 ## 5. A further original-label bound, conditional
 
-Assume (V) as in [z116 VOJTAINV](../z116/VOJTAINV.md) §4: for smooth projective varieties over ℚ and reduced SNC boundary, outside a proper closed set the log canonical height on rational points is at most the once-truncated finite count plus ε times a big height and `O_ε(1)`. We use its informal form there (Lean checks reported, unrefereed; no audit of statement match or counting conventions here), only on projective spaces in dimensions one and two. Then for some absolute `δ>0`, **all distinct** pairs in (1) satisfy `R≪p^(2−δ)` even at the original label. There is no numerical value of δ in this argument.
+Assume Vojta's truncated “more general abc” conjecture (V) as in [z116 VOJTAINV](../z116/VOJTAINV.md) §4, **only** on the projective plane over ℚ with the four lines below. Outside a proper closed set the log canonical height on rational points is at most the once-truncated finite count `N^(1)` plus ε times the hyperplane height and `O_ε(1)`. This is a four-term abc inequality allowing exceptional curves. We assume the informal form there (Lean checks reported, unrefereed; no audit of statement match or counting conventions here). Then for some absolute `δ>0`, **all distinct** pairs in (1) satisfy `R≪p^(2−δ)` even at the original label. This is conditional and ineffective; δ is unspecified.
 
 Otherwise take a sequence of (9) with `p→∞`, `R=p^(2−o(1))`. All of `T,H,A,B,t,f` are `p^o(1)`, and `y=p^(1/2+o(1)), x=p^(1+o(1))`. In the projective plane use
 
@@ -143,13 +143,9 @@ Otherwise take a sequence of (9) with `p→∞`, `R=p^(2−o(1))`. All of `T,H,A
 
 The coordinate lines and the fourth line `X+Y−Z=0` have simple normal crossings and log canonical class a line. The height is `(2+o(1)) log p` by `X/Y=4TH B² y⁴`, but the truncated count is at most `log(4TH t f x y)=(3/2+o(1)) log p`. Thus (V), say at ε=1/10 with hyperplane height, puts an infinite subsequence on a fixed geometrically integral curve (discard isolated points and intersections of distinct conjugate components).
 
-On its projective normalization the rational function `q=XY/Z²=4TH t²/f²` must be constant: its height is `o(log p)`, whereas any nonconstant function on a fixed smooth projective curve has height comparable up to bounded terms with a positive-degree height, by ampleness. Here the plane height pulls back to one, and we omit the finitely many singular points. This argument uses a subpower height, **not** that a coordinate with prime numerator must have degree one.
+On its projective normalization the rational function `q=XY/Z²=4TH t²/f²` must be constant: its height is `o(log p)`, whereas any nonconstant function on a fixed smooth projective curve has height comparable up to bounded terms with a positive-degree height, by ampleness. The plane height pulls back to such a height, and we omit the finitely many singular points.
 
-Now set `v=X/Z−1=p/f`. The four-point boundary on the projective v-line consisting of infinity, `−1`, and the roots of `v(v+1)+q` is reduced: `q>0` and `q≠1/4` by odd f. Its log canonical degree is two. We have height `log p`, as `0<f<p`, and
-
-    v+1=4TH B t y²/f,          v(v+1)+q=4TH A t x²/f.
-
-Thus outside fixed bad primes the truncated count again costs at most `log(4TH t f x y)`. Applying (V) at ε=1/10 contradicts unbounded height, proving the conditional statement.
+The fraction `4TH t²/f²` is reduced: `fR=4TH B² y⁴+1` makes f prime to `4TH`, and `(f,t)=1` by `p+f=4TH B t y²` and `0<f<p`. Thus constancy fixes f and `THt²`, leaving only finitely many choices of `T,H,A,B,t,f`. The fixed-coefficient Siegel argument of §3 now gives the contradiction, with no second application of (V).
 
 ## 6. One funded root can climb indefinitely at fixed p
 
@@ -169,7 +165,7 @@ Hence `Δ=(2S H d)²−p²H` is positive. Also H is not a square since `−M` is
 
 we have `J²=ΔI`. For a positive integral Pell unit `z+w√Δ>1` of norm one, `zI+wJ` has determinant one and preserves Q by expansion. Take powers congruent to I modulo `C p R` (finite group). Acting on the seed, they preserve primitivity and positivity: real powers given by `z=cosh θ`, `w=sinh θ/√Δ` give a path, and negative Q forces both entries nonzero of like sign. Both entries tend to infinity along these powers: the expanding eigenprojection is nonzero since eigenlines are isotropic; its two components are nonzero since neither coordinate axis is isotropic.
 
-Then `R′=(4S H a′b′−1)/p` is integral and congruent to R modulo `C R`; it is `3 mod 4`. The invariant Q gives `j a′²+h b′²=d R′`, so the new root is funded. Enlarge C at each iteration by powers of all old primes strictly exceeding their valuations in the three integers. This proves the iterative version.
+Then `R′=(4S H a′b′−1)/p` is integral and congruent to R modulo `C R`. For every C it is `3 mod 4` since `R′−R=4SH(a′b′−ab)/p` and p is odd. The invariant Q gives `j a′²+h b′²=d R′`, so the new root is funded. Enlarge C at each iteration by powers of all old primes strictly exceeding their valuations in the three integers. This proves the iterative version.
 
 For example at `p=2521, R=71`, one can start with `r=4, M=339, S=33` (`d=5`), although even the initial label does not pay. Indeed `N=2²·3²·11·113`; multiplying `{1,2,4}`, `{1,3,9}`, `{1,11}`, `{1,113}` gives the centered divisor residues
 
