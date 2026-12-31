@@ -239,3 +239,53 @@ The a-spacing is `(log 2)/w`, so summing costs `O_K(w^−.01)=o(1)`. This is why
     ≪ X Δ · 3^ω(n)/n².
 
 Indeed each prime of W dividing n costs at most a bounded factor 3 relative to uniform at that prime (absorb the fixed 840), and the combined modulus is `≤X^.101`. This also follows by counting the admissible classes of W compatible with the specified class. For `n>X^.1` count integers N up to `O(XL^K)` by the same square divisibility without the CRT, giving `O(X^.9 L^K)` per R. Divide by (3), sum over `R≤L^K`, and use the divisor bound for the convergent tail starting at `Z₀=L^(4K)`; the result is `o(1)`. No control of individual large prime factors of a cofactor has been assumed.
+
+## 6. The tail: integer boxes and elimination
+
+Here `Q≤R<2Q`, `Q≥L^K/2`. We no longer extract ℓ or even require the link. Treat I and **all** `AB≤T`, including both rational roots, repetitions and either X-letter sign. The expressions of §4 are now in the full slots. We give the details to keep the large-R assertion independent of any classification at unrestricted rational M.
+
+First `R≪X²`. In Y the payment of §1 has `U<V`, `N=A′UV` and `R|4A′U²+1`. Since `4A′U²<4N=pR+1`, the quotient k of `4A′U²+1` by R is at most p. Then `4A′Ut=p+k≤2p`, so `R≤4A′U²+1≤p²+1`. In X the bound is automatic.
+
+Use dyadic boxes of the seven slots (a slot fixed to 1 costs 1), with sizes also denoted by the slot letters in estimates. Their product is `≍XQ^ρ`; `O(L⁷)` boxes suffice per Q. The number of p is bounded by the number of tuples including R. We describe first the **volume savings** ignoring population restrictions. Two devices:
+
+* For a specified R, fixing all but independent columns saves `≫∏min(Q,V)` over volume, V their sizes, by the bounded-minor argument in §4 and `O(1+V/Q)` choices per class. Summing over R costs `O(Q)`.
+* If R divides a nonzero expression in fixed coordinates of sizes `≤Q`, there are instead only `Q^o(1)` choices of R by the divisor bound. This is used **before** freeing the omitted variables. Coefficients `A,B` in the small-M case are `≤T≤Q^.00002` and always fixed for the purpose of elimination there.
+
+**X.** If the columns of sizes `>Q` have rank two, sum over R saving `Q²`. Otherwise in the following list a nonzero expression omits the entire rank-one set (subsets allowed). It also applies when that set contains just a zero column or is empty.
+
+* I with p absent: the three sets `AG, CG, EG` and expressions of §4. With p in A: `AG, CE` of §4. With p in C: `CG, E, A` respectively use `E²+A`, `4AC²G−ε`, `4C²E²G+ε`. Swap for p in E.
+* Small M with p absent: each root axis together with G, using the other root equation. With p in C by inversion and swapping: the three sets and expressions in §4.
+
+Thus R costs `Q^o(1)` here. Some nonzero column has size `≫Q^.3`: without p use a root equation `BC²+AD²` (or `C²+A` in I); with p in C use the other root equation; with p in A in I use `C−εE`. The expressions are nonzero multiples of R, and the indicated variables other than the fixed small coefficients have nonzero columns. Save `≫Q^.3` at such a column. This handles X.
+
+**Y, I.** If at least three slots exceed Q then their columns have rank three by §4; save `Q³` and sum R. Otherwise omit the largest two slots and use §4's table; R costs `Q^o(1)`. The larger size is `≫Q` by `C−εE` (take C larger), the second `≫√Q` by `A+E²`. The saving is `≫Q^1.5`.
+
+**Y, small M.** For three sizes exceeding Q, either use three independent columns or the triple is `CDG` or `EFG`. In the latter cases obtain R from the other root equation in the remaining small slots and save `Q²` on two of the large slots. Four such sizes always give rank three. Now assume at most two exceed Q. Each of `max(C,D),max(E,F)` exceeds `Q^.499` by the root equations for sufficiently large Q. If the two largest sizes among `C,D,E,F,G` have product `≥Q^1.005`, omit them. The small-M table gives `Q^o(1)` choices of R and the saving is `≫Q^1.005` even after clipping both sizes at Q.
+
+**The remaining Y corner.** All five sizes are now `≤Q^.507`. Among the four root slots the product of the smaller entry from each root is `≥Q^.24`: for **any** one entry from each, the table gives a nonzero multiple of R of shape `4G` times their squared product times a coefficient `≤T²`, plus or minus one. Thus the product of the three largest root sizes exceeds `Q^1.11` eventually. Swap the roots and invert both with M if needed to make D the smallest. Put
+
+    nR=BC²+AD²,    iR=CF−εDE,    jR=BCE+εADF.
+
+These are integers, `n>0`, `n,|i|,|j|≤Q^.016` for large Q. Fix A,B,D,G,n,i,j. The linear equations give
+
+    nF=BCi+εDj,        nE=Cj−εADi.
+
+Reduce `4A²D²GF²+ε≡0` after multiplying by `n²` and using `BC²≡−AD²`. We get `S+U C≡0`, where
+
+    S=4A²D⁴G(j²−ABi²)+ε n²,       U=8ε A²B D³G i j.
+
+Hence `R|B S²+A D² U²`. The dividend is positive: if i vanishes then `ε=+1` and `S>0`, if j vanishes then `ε=−1` and `S<0`; otherwise U is nonzero. This gives `Q^o(1)` choices of R, then C from n, and E,F above. The three omitted root sizes cost `Q^(.048+o(1))` instead of `≥Q^1.11`. This argument does not divide by n modulo R or assume the roots distinct.
+
+### Paying for the population restriction
+
+After the modulus count, all the savings just proved give `≪X Q^(−.005+o(1))` per box. For `Q>X^.01` this suffices even against (3) after summing boxes and dyads. For `Q≤X^.01` we explain how to retain a factor Δ at log-power cost. The small corner above is then impossible since a largest slot H is `≫X^.14` by the product. In every remaining count we can leave H to be chosen **last**, in one specified class modulo R or unrestricted: in the full-rank cases with the sum over R choose an independent basis among sizes `>Q` including H if its column is nonzero. In the rank-deficient cases the expression fixing R omits every slot of size `>Q`; choose H as a saved column in X if nonzero, and among the two saved in Y. When the X column is zero, H remains free. In all cases the other saved columns have at most boundedly many class choices jointly with H after fixing R and the remaining slots.
+
+Write P for the product of the other slots. Then in the progression for H the input `p=4PH−R` or `(4PH−1)/R` permutes residues at every prime `7<q≤ℓ` not dividing PR (in Y integrality was already imposed). Counting by CRT with W therefore gains at least the factor expressed by the following upper bound on the new count relative to the old interval bound:
+
+    ≪ Δ · 2^ω(P).
+
+Indeed at most one base prime of R is omitted besides primes of P; the period in H is at most `RW≪H`. For an unrestricted X column one can just count without prescribing a class. To sum the extra weight, use `2^ω(P)≤∏_{V≠H}2^ω(v)` over the other slots v. A saved slot of size `≤Q²` costs only `Q^o(1)` by the divisor bound. A saved larger slot has mean `≪L` in each prescribed unit class by Shiu as in (7), since `R≪V^.5`. Unrestricted slots have the same mean bound by the ordinary divisor sum. The estimates for R fixed by short slots were uniform in those slots. Thus the population count per dyad including boxes is `≪XΔ L^14 Q^(−.005+o(1))`. The definition of K gives `o(|𝒫|)` on summation. This proves §1.
+
+## 7. Remaining exit
+
+On these examples, to use **the forced square `−ℓ` itself** in the disjoint pair test one needs two genuine fractions (both numerators and both denominators greater than one) on one and the same integer in (2). The proof does not rule that out. In fact (9) with five long slots has optimized exponent positive around `a=1.8`: its minimum over `0≤u≤1` is attained at `5^u=3.6/log 5` and exceeds .2. This is a limit of the upper bound, not a predicted lower bound. Conversely a second nonresidue in N or a freely generated root class supplies neither fraction. For the unrestricted-M escape one could instead seek a direct `−1` ratio, permitting a repeated root or changing the link; (1) with unrestricted repeated 1 is just that original payment. The estimates above do not show that the remaining alternatives can be forced at a prescribed prime.
