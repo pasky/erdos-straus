@@ -4,13 +4,13 @@
 
 Result: At a prime `p≡1 (8)`, two different negative inverse pairs in one inverse class at square price at most two force an ordinary Type II solution. All such pairs in the class form a star with at most two leaves. Two leaves occur exactly at ★; a second ordinary payment forces a repeated 2. A single near pair has the exact repair test (4).
 
-Extension (§5): On a positive lower proportion of hard primes all nonempty classes are singletons or ★ stars, yet there are arbitrarily many isolated near pairs of **both** prices and ★ stars of **both** patterns (each prescribed count fixed first). Even the collision of both near prices can pay without **any** disjoint list output.
+Extension (§5, corrected): For each fixed `J,H≥1` a positive lower proportion **relative to primes `p≡1 (840)`** have least quadratic nonresidue `>H`, all nonempty classes singletons or ★ stars, and at least J isolated near pairs of **each** price and J ★ stars of **each** pattern. Even the collision of both near prices can pay without **any** disjoint list output.
 
 Label: PROVED elementary relative to [z131 SMALL](../z131/SMALL.md) §4 (11) and [z135 ALLOY](../z135/ALLOY.md) §2; the word argument adapts [z116 WINDSEMI](../z116/WINDSEMI.md) §§11–13. §5 also uses ALLOY §6, the PNT in fixed progressions, Brun–Titchmarsh (BT) and the divisor bound. Internal only; no priority claim.
 
 Scope: All positive lifts in one inverse class, not arbitrary departures to another class, mixed distortion of the two remaining denominators or Type I. This does not supply two pairs at any prescribed prime. No proof of ES or eventual ES.
 
-Review: none.
+Review: Cross-lab Opus [A](../../data/z136/xreview/REVIEW_FOLD_OPUS.md) `ea43462d8` and [B](../../data/z136/xreview/REVIEW_FOLD_OPUSB.md) `b1d44c436`, both ACCEPT-WITH-FIXES at `94ea0c03e`. Both hand-checked §§1–4 (A rederived (5), B checked its use) and §5, **both found the §5 planting error** documented below. A checked all pairs (1) at the 1,029 primes `1 mod 8` through 40,000, including (4) at both ends, and (8) on 11,648 positive-remainder wraps. B independently checked class structure through 105,000 (2,490 primes), (2),(4) through 30,000, (8) through 4,000, and repeated 2 for two-ordinary classes through 20,000. See reports for §§3,5 example replays. Neither audited the §1 QUOTIENT aside, explicit analytic constants or priority; ALLOY results taken as inputs (B checked §5’s use of ALLOY §6). **Post-review changes, including the §5 repair, await follow-up audit; no promotion.**
 
 Triage: BARRIER-SCOPED (only the specified inverse-class moves; merge with PLAIN or CRUX).
 
@@ -20,7 +20,11 @@ STATUS delta: none.
 
     nm=1+4pd,       (n/p)=−1,       d | 4A².                         (1)
 
-The sign is Legendre; pairs are unordered. Two different pairs in the same class `{n,m} mod p` suffice, even if neither of the supplied pairs pays. No bound on A or B, or factorization of n or m, is required. The exact integer price is `h=d/(d,A²)`, so the least j with `d|j² A²` is 1 or 2 here. Price `h=1` is the ordinary target. As in [z134 PLAIN](../z134/PLAIN.md) §1, `d|A²` is equivalent to `n≡−1 mod 4∏q^ceil(v_q(d)/2)` (product over prime divisors of d). This remains tied to the actual factorization of `1+4pd`. Changing the second slot and allowing positive lifts at both ends is what the proof tests, not the sign alone.
+The sign is Legendre; pairs are unordered. No bound on A or B, or factorization of n or m, is required. The exact integer price is `h=d/(d,A²)`. **(1) already implies `h|4`**, so square price at most two (the least positive j with `d|j² A²` is 1 or 2) is not an extra hypothesis. Price `h=1` is the ordinary target. As in [z134 PLAIN](../z134/PLAIN.md) §1, `d|A²` is equivalent to `n≡−1 mod 4∏q^ceil(v_q(d)/2)` (product over prime divisors of d). This remains tied to the actual factorization of `1+4pd`. Changing the second slot and allowing positive lifts at both ends is what the proof tests, not the sign alone.
+
+> **Theorem (§§1–4).** At a prime `p≡1 (8)`, if two distinct pairs (1) lie in one inverse class `{n,m} mod p`, the class contains the unique centered pair (`A,B<p`), which is ordinary and pays Type II. Joining pairs that share an actual slot gives a star about this center with at most two leaves, two iff the center is ★ (`p=4bUV−U−V`).
+
+Proof map: §1 gives one end below p, §§2–3 settle shared slots and the star criterion, and §4 excludes disconnected pairs wrapping at opposite ends.
 
 |Screen|Check|
 |---|---|
@@ -37,7 +41,7 @@ We call `h=2,4` near and `h=1` ordinary. The price is symmetric: `nB=A+pd` and `
 
 In particular every ordinary pair pays. Conversely every Type II payment gives such a pair with `h=1` by [CRUX](../z133/CRUX.md) §1. The labels are distinct even modulo p, since self-inverse residues `±1` are squares.
 
-Write `A=C u, B=C v, (u,v)=1`. Then `d/h|C²`, and with `G=C²/(d/h)` one has `D=Guv`, `ph=4Guv−G(u+v)/C`. Consequently `G|phC`, `(G,h)=1`. If `p|G`, the first term `ph/D` in the equation multiplied by p is at most 2 or equals 4 (since `h|4` and `D/p` is integral), impossible as `A,B` are positive and distinct. Hence `C=Gt` with t integral. We have
+Write `A=C u, B=C v, (u,v)=1`. Then `d/h|C²`, and with `G=C²/(d/h)` one has `D=Guv`, `ph=4Guv−G(u+v)/C`. Consequently `G|phC`, `(G,h)=1`. If `p|G`, multiplying the identity by p gives `4−1/A−1/B=h/(D/p)`. The left side lies in `(2,4)` for distinct positive A,B, while `h|4` and integral `D/p` force the right side to be at most 2 or equal to 4. Hence `C=Gt` with t integral. We have
 
     A=Gtu,  B=Gtv,  d=hGt²,  w=4G/h,  c=ht,
     u+v=ec,     p=wuv−e,     n=wuc−1,     m=wvc−1.                 (2)
@@ -48,7 +52,7 @@ Here e is a positive integer by the preceding equation, and `u,v,c` are pairwise
 
 Every prime of A has Jacobi symbol + at n by reciprocity and the supplement at 2; at `h=2` the sign condition forces `(2/n)=+1` by `p≡−2Gu² (n)`, so `n≡7 (8)` and A is even. For `h>1`, `G,u,v` are odd. At `h=2`, t is therefore even, and at `h=4`, e is even by (2). For `h=1`, `e≡3 (4)`. In all cases `e+w≡3 (4)`: for even h use `4|c` and `uv≡−1 (4)`.
 
-**Static meaning of the price.** The word at `pA` is `p c/u≡−1 mod n` by (2). It is reduced (`p∤A` by the sign), with product of numerator and denominator `h p t u`; relative to budget `pA` it overdraws exactly h in the sense of [QUOTIENT §1](../z135/QUOTIENT.md). Conversely take such a reduced word, using p once, with overrun `h=2,4` **on the p side** (or `h=1`), at a negative n. Then `h|c`, `tu|A` for `t=c/h`, and `G=A/(tu)` is coprime to h. Taking `v=(pc+u)/n` gives `(u,v)=1` and `u+v=c(4Guv/h−p)`; (2) follows with the stated price. There is no restriction `n<p` here, so all admissible S labels are included. Overdrawing on the other side instead need not leave two integral p-slots and is not included.
+**Static meaning of the price (unreviewed aside, not used in the proof).** The word at `pA` is `p c/u≡−1 mod n` by (2). It is reduced (`p∤A` by the sign), with product of numerator and denominator `h p t u`; relative to budget `pA` it overdraws exactly h in the sense of [QUOTIENT §1](../z135/QUOTIENT.md). Conversely take such a reduced word, using p once, with overrun `h=2,4` **on the p side** (or `h=1`), at a negative n. Then `h|c`, `tu|A` for `t=c/h`, and `G=A/(tu)` is coprime to h. Taking `v=(pc+u)/n` gives `(u,v)=1` and `u+v=c(4Guv/h−p)`; (2) follows with the stated price. There is no restriction `n<p` here, so all admissible S labels are included. Overdrawing on the other side instead need not leave two integral p-slots and is not included.
 
 At least one of A,B is `<p`. Indeed with `u<v`, `A/D=t/v<2/(he)`, while `D=ph/(4−1/A−1/B)<ph/2`. This small end is needed even though both labels may exceed p.
 
@@ -117,66 +121,66 @@ For a near row repairing to an ordinary one the same cost on S is
 
 Thus `4|(t/b)` always gives the repeat; at `h=2` this includes **every odd number of iterations** of (6), since `t/(2b)=u+z/(2b)` changes parity on each step. Other primes can also pay. At a ★ with even endpoint `2 mod 4` the fourth-power-free branch is real: it requires that `UV` be squarefree, b fourth-power-free and `(UV,∏_{q²|b}q)=1`, exactly by ALLOY §2. For example `p=3361,b=5,U=5,V=34` gives a three-row star of this kind. At that p there are repeated roots elsewhere, e.g. Type I `(A,U,V,t)=(17,2,173,25)` in ALLOY (3). A three-row star need not itself yield a repeat.
 
-The two-row cases also go both ways. At `p=141481` the slot `A=180` has partner `B=157420` of price two and ordinary partner 15939, with `(b,U,V,T)=(1,20,1771,9)`, forcing a repeated 2. At `p=1038601` the slot `A=546` has partner `B=1119006` of price four and ordinary partner 80405, with `(b,U,V,T)=(1,42,6185,13)`; here `6185=5·1237`, so no repeat on any face for the ordinary triple. In both examples `T>1` and the ordinary slot x is `bUV`. These are substitutions into (1)–(4) (primalities by trial division through 1020).
+The two-row cases also go both ways. At `p=141481` the slot `A=180` has partner `B=157420` of price two and ordinary partner 15939, with `(b,U,V,T)=(1,20,1771,9)`, forcing both a repeated 2 and a repeated 3. At `p=1038601` the slot `A=546` has partner `B=1119006` of price four and ordinary partner 80405, with `(b,U,V,T)=(1,42,6185,13)`; here `6185=5·1237`, so no repeat on any face for the ordinary triple. In both examples `T>1` and the ordinary slot x is `bUV`. These are substitutions into (1)–(4) (primalities by trial division through 1020).
 
 ## 4. Changing both slots: no disconnected rows in the same class
 
 Here is the remaining part of the proof. If the centered row is present, every other pair shares a slot with it by §1. If not, two different rows sharing a slot were excluded in §3. It remains to exclude **two wraps at opposite ends**. We give details of the extension of WINDSEMI §13 because with dyadic prices the central letter can be odd or 2, the smaller label can exceed p, and the zero-length runs matter.
 
-Write `q_i=4A_i−1` with `1≤A_i<p` for the two different centered labels of such a class (`i=1,2`; write j for the opposite index). Then `q₁q₂=1+4pd₀` with `0<d₀<min(q₁,q₂)`. A row retaining `q_i` has other label `q_j+v_i p`, `v_i=4J_i>0`. In (2) at that end write `a_i` for u to free the letter v, so
+Write `q_i=4A_i−1` with `1≤A_i<p` for the two different centered labels of such a class (`i=1,2`; write j for the opposite index). Then `q₁q₂=1+4pd₀` with `0<d₀<min(q₁,q₂)`. A row retaining `q_i` has other label `q_j+λ_i p`, `λ_i=4J_i>0`. In (2) at that end write `a_i` for u, so
 
     q_i=w_i a_i c_i−1,     p=e_i q_i−w_i a_i²,
-    w_i c_i²=4d₀+v_i q_i,       e_i+w_i≡3 mod 4.
+    w_i c_i²=4d₀+λ_i q_i,       e_i+w_i≡3 mod 4.
 
-Here `a_i,c_i` are coprime. We have `s_i=c_i−v_i a_i>0`: indeed `d₀+J_i q_i|4A_i²` so it divides `(d₀−J_i)²` by reducing `4J_i A_i`. This excludes `J_i>d₀` since `J_i≤4A_i²/q_i<q_i`. Equality would force `4A_i d₀|4A_i²`, giving a centered payment. Hence `w_i c_i s_i=4(d₀−J_i)>0`.
+Here `a_i,c_i` are coprime. We have `s_i=c_i−λ_i a_i>0`: indeed `d₀+J_i q_i|4A_i²` so it divides `(d₀−J_i)²` by reducing `4J_i A_i`. This excludes `J_i>d₀` since `J_i≤4A_i²/q_i<q_i`. Equality would force `4A_i d₀|4A_i²`, giving a centered payment. Hence `w_i c_i s_i=4(d₀−J_i)>0`.
 
 Use the free nonnegative determinant-one words on `L=[[1,0],[1,1]]`, `R=[[1,1],[0,1]]`; uniqueness follows by subtracting the smaller row from the larger. Write τ for letter interchange, `rev` for reversal, and superscript `ᵀ` for matrix transpose (`τ rev`). Let `U_i` carry `(1,1)ᵀ` to `(s_i,a_i)ᵀ` by subtractive Euclid and `W_i=τ(U_i)`. Then
 
     P_i=[[q_i,4d₀],[p,q_j]] = Z_i W_i C_i W_iᵀ,
-    Z_i=L^(e_i−1) R L^(v_i−1),       C_i=R L^(w_i−1) R.              (8)
+    Z_i=L^(e_i−1) R L^(λ_i−1),       C_i=R L^(w_i−1) R.              (8)
 
-Indeed, suppressing i, `V=R^v U` carries `(1,1)` to `(c,a)`, so
+Indeed, suppressing i, `V=R^λ U` carries `(1,1)` to `(c,a)`, so
 
     J Π F = [[wc²,wac−1],[wac+1,wa²]] = V L R^(w−1) L Vᵀ,
 
-where `J=diag(1,−1)` and F exchanges axes. This uses invariance of the skew part under determinant one. Multiply out `P=L^e Π R^(−v)` using `L J R^v=R L^(v−1) F` to get (8). No restriction `s<a` is needed.
+where `J=diag(1,−1)` and F exchanges axes. This uses invariance of the skew part under determinant one. Multiply out `P=L^e Π R^(−λ)` using `L J R^λ=R L^(λ−1) F` to get (8). No restriction `s<a` is needed.
 
-The words P are reversals since reversal exchanges the diagonals. Thus `k=e_i+v_i+w_i` is common by counting L minus R, and so is `r=|W_i|` by length. For `z_i=|Z_i|=e_i+v_i−1, M=z₁+z₂`, let `H_i=(Z_i τ Z_j)^∞`. The prefix of `P_i` of length r is `τ W_j=U_j`; hence by successive prefix substitution `U_j` is the prefix of `H_i` of length r. Likewise `Z_i W_i` begins `H_i` (agrees for its full length). Remove r letters at both ends of `P_i=rev(P_j)`. With `B_i` the length `z_i` segment of `H_i` at offset `m=r mod M` (zero-based), the result is
+The words P are reversals since reversal exchanges the diagonals. Thus `κ=e_i+λ_i+w_i` is common by counting L minus R, and so is `r=|W_i|` by length. For `z_i=|Z_i|=e_i+λ_i−1, M=z₁+z₂`, let `H_i=(Z_i τ Z_j)^∞`. The prefix of `P_i` of length r is `τ W_j=U_j`; hence by successive prefix substitution `U_j` is the prefix of `H_i` of length r. Likewise `Z_i W_i` begins `H_i` (agrees for its full length). Remove r letters at both ends of `P_i=rev(P_j)`. With `B_i` the length `z_i` segment of `H_i` at offset `ρ=r mod M` (zero-based), the result is
 
     B_i C_i = C_j rev(B_j).                                        (9)
 
-**List of offsets.** The two C blocks cannot overlap by more than one letter: each has R only at its ends, and both B blocks are nonempty. An overlap of one forces `w_j=z_i` and `B_i=R L^(z_i−1)` in both directions. The longest L run of `H_i` is at most `max(e_i−1,v_i−1+[e_j=1])`, so `e_i≤1+[e_j=1]` at both indices. Some `e_j=1` is necessary, then `w_j≡2 mod 4` conflicts with `z_i≡e_i−1 mod 4`.
+**List of offsets.** The two C blocks cannot overlap by more than one letter: each has R only at its ends, and both B blocks are nonempty. An overlap of one forces `w_j=z_i` and `B_i=R L^(z_i−1)` in both directions. The longest L run of `H_i` is at most `max(e_i−1,λ_i−1+[e_j=1])`, so `e_i≤1+[e_j=1]` at both indices. Some `e_j=1` is necessary, then `w_j≡2 mod 4` conflicts with `z_i≡e_i−1 mod 4`.
 
 Thus `C_j` occurs entirely in `B_i`. In a period
 
-    L^(e_i−1) R L^(v_i−1) R^(e_j−1) L R^(v_j−1)
+    L^(e_i−1) R L^(λ_i−1) R^(e_j−1) L R^(λ_j−1)
 
-the only possible starts m are as follows (conditions necessary, not sufficient):
+the only possible starts ρ are as follows (conditions necessary, not sufficient):
 
-|case|m|requirement|
+|case|ρ|requirement|
 |---|---|---|
 |A|`M−1`|`w_j=e_i`|
-|B|`e_i−1`|`w_j=v_i`, `e_j>1`|
+|B|`e_i−1`|`w_j=λ_i`, `e_j>1`|
 |C|`z_i+e_j−2`|`w_j=2`, `e_j>1`|
-|D|`z_i≤m≤M−2`|`w_j=1` (a consecutive RR inside `τ Z_j`)|
+|D|`z_i≤ρ≤M−2`|`w_j=1` (a consecutive RR inside `τ Z_j`)|
 
-This lists the gaps between consecutive R’s. If `e_j=1`, the merged gap after the single R in `Z_i` would give `w_j=v_i+1`, impossible since `w_j≡2 mod 4`. A zero gap across the period boundary is included in A.
+This lists the gaps between consecutive R’s. If `e_j=1`, the merged gap after the single R in `Z_i` would give `w_j=λ_i+1`, impossible since `w_j≡2 mod 4`. A zero gap across the period boundary is included in A.
 
-**A at one index** implies A at both. Then `w_j=e_i`, and the common k gives `v₁=v₂=v`. Since `r=tM−1` with `t≥1`,
+**A at one index** implies A at both. Then `w_j=e_i`, and the common κ gives `λ₁=λ₂=λ`. Since `r=μM−1` with `μ≥1`,
 
-    c_i=(1,v)(Z_j τ Z_i)^t (0,1)ᵀ.
+    c_i=(1,λ)(Z_j τ Z_i)^μ (0,1)ᵀ.
 
-Indeed the last R removed from the word for `U_i` replaces the input vector by `(0,1)`. These two sequences have the same trace recurrence by Cayley–Hamilton (interchange i,j by cyclic permutation and τ), and the same values `v, v+e₁e₂v³` at indices 0,1 by multiplication. Thus `c₁=c₂=c`. Both `q_j` and `q_j+vp` are `−1 mod c`, so `c|vp`. Since `c>v`, primality gives `p|c`, contradicting the negative sign of `q_i`.
+Indeed the last R removed from the word for `U_i` replaces the input vector by `(0,1)`. These two sequences have the same trace recurrence by Cayley–Hamilton (interchange i,j by cyclic permutation and τ), and the same values `λ, λ+e₁e₂λ³` at indices 0,1 by multiplication. Thus `c₁=c₂=c`. Both `q_j` and `q_j+λp` are `−1 mod c`, so `c|λp`. Since `c>λ`, primality gives `p|c`, contradicting the negative sign of `q_i`.
 
-**B at one index** cannot be opposite C by their offsets. If B at i is opposite D, then `w_j=v_i, w_i=1` and `k=z_i+w_i+1=z_j+w_j+1` gives `z_j=e_i`, contradicting `m≥z_j`. Thus B must occur twice. The e's are equal to some `e>1`, and `U_i=(Z_j τ Z_i)^t L^(e−1)` for `t≥0`. Modulo e the last factor sends `(1,1)` to `(1,0)`, `τ Z_i` then gives `(0,1)` and `Z_j` returns `(1,0)`. Thus `e|a_i`, impossible since `e c_i` is the sum of two coprime integers one of which is `a_i`.
+**B at one index** cannot be opposite C by their offsets. If B at i is opposite D, then `w_j=λ_i, w_i=1` and `κ=z_i+w_i+1=z_j+w_j+1` gives `z_j=e_i`, contradicting `ρ≥z_j`. Thus B must occur twice. The e's are equal to some `e>1`, and `U_i=(Z_j τ Z_i)^μ L^(e−1)` for `μ≥0`. Modulo e the last factor sends `(1,1)` to `(1,0)`, `τ Z_i` then gives `(0,1)` and `Z_j` returns `(1,0)`. Thus `e|a_i`, impossible since `e c_i` is the sum of two coprime integers one of which is `a_i`.
 
-**C twice** forces the same e and v by equality of the offsets and k, hence identical words and `q₁=q₂`. For C at i opposite D we have `w_j=2,w_i=1`, `e_j≡1 (4), e_j≥5, e_i≡2 (4)` and `z_i=z_j+1`. In (9), `B_i` is `R L R^(v_j−1)` followed by the first `e_j−1` letters of `Z_i`, hence ends in L (since `e_j−1≠e_i`). But `B_j` begins in `τ Z_i` at offset `e_j−1`. From there the initial R run has length either `e_i−e_j` or `z_i−e_j+1=v_j+1` if it begins with RR as required. Neither length is two. So `B_j` begins RRR, conflicting with `B_i RR=C_j rev(B_j)`.
+**C twice** forces the same e and λ by equality of the offsets and κ, hence identical words and `q₁=q₂`. For C at i opposite D we have `w_j=2,w_i=1`, `e_j≡1 (4), e_j≥5, e_i≡2 (4)` and `z_i=z_j+1`. In (9), `B_i` is `R L R^(λ_j−1)` followed by the first `e_j−1` letters of `Z_i`, hence ends in L (since `e_j−1≠e_i`). But `B_j` begins in `τ Z_i` at offset `e_j−1`. From there the initial R run has length either `e_i−e_j` or `z_i−e_j+1=λ_j+1` if it begins with RR as required. Neither length is two. So `B_j` begins RRR, conflicting with `B_i RR=C_j rev(B_j)`.
 
-**D twice.** Now `w_i=1`, `z_i=z` common, `e_i≡2 mod 4`, and `m=z+f`. Since `w_i=4G_i/h_i=1`, `4|c_i`, so `(s_i,a_i)≡(0,1) mod 2`. Each `Z_i` and `τ Z_i` reduces modulo two to F. Thus `U_i=(Z_j τ Z_i)^t Z_j τ(pref_f Z_i)` implies that the length f prefix of `Z_i` sends `(1,1)` to `(0,1)` modulo two. This needs `f≥e_i` and f even, by applying the three runs. Consequently
+**D twice.** Now `w_i=1`, `z_i=z` common, `e_i≡2 mod 4`, and `ρ=z+δ`. Since `w_i=4G_i/h_i=1`, `4|c_i`, so `(s_i,a_i)≡(0,1) mod 2`. Each `Z_i` and `τ Z_i` reduces modulo two to F. Thus `U_i=(Z_j τ Z_i)^μ Z_j τ(pref_δ Z_i)` implies that the length δ prefix of `Z_i` sends `(1,1)` to `(0,1)` modulo two. This needs `δ≥e_i` and δ even, by applying the three runs. Consequently
 
-    B_i=R^(z−f) L^(e_i−1) R L^(f−e_i).
+    B_i=R^(z−δ) L^(e_i−1) R L^(δ−e_i).
 
-Comparing initial R runs in (9) gives `z−f=2+[f=e_j]`, and similarly at j. Since z is odd, both indicators must be one, forcing identical e and v and hence identical labels. This also covers zero last runs. All cases are excluded. ∎
+Comparing initial R runs in (9) gives `z−δ=2+[δ=e_j]`, and similarly at j. Since z is odd, both indicators must be one, forcing identical e and λ and hence identical labels. This also covers zero last runs. All cases are excluded. ∎
 
 ## 5. The exceptional two-row exit can disappear at all heights
 
@@ -192,7 +196,7 @@ For `n≤√P` the conditional relative cost per class is
 
     ≪ 2^ω(n)/φ(n)
 
-with absolute constant for P large in terms of Y. Indeed, with `W=840 ∏_{7<q≤Y} q` over primes, the class cuts the allowed unit digits modulo W by a proportion at most `φ(840) 2^ω(n)/φ((W,n))`. Each surviving progression modulo `lcm(W,n)` has cost `O(P/(φ(lcm(W,n)) log P))` by BT, and the denominator uses the fixed-W PNT. Thus the limsup conditional proportion with any such class is `O(Y^(−2/3+o(1)))` by the divisor bound and dyadic summation. This is the sparse correction idea of [CRUX §4](../z133/CRUX.md), with the whole price-two extension and a square prefix.
+with absolute constant for P large in terms of Y. Indeed, with `W=840 ∏_{7<q≤Y} q` over primes, the class cuts the allowed unit digits modulo W by a proportion at most `φ(840) 2^ω(n)/φ((W,n))`. At each `7<q≤Y` dividing n, only one of `(q−1)/2` allowed digits can survive; even for `q²|n` only the first digit lies in W. Higher powers enter the combined modulus, and the factor `φ(840)` covers the fixed digits. Each surviving progression modulo `lcm(W,n)` has cost `O(P/(φ(lcm(W,n)) log P))` by BT, and the denominator uses the fixed-W PNT. Thus the limsup conditional proportion with any such class is `O(Y^(−2/3+o(1)))` by the divisor bound and dyadic summation. This is the sparse correction idea of [CRUX §4](../z133/CRUX.md), with the whole price-two extension and a square prefix.
 
 For comparison plant `4J` labels, each a different prime n in `(Y,2Y]`, using disjoint fixed subintervals of positive relative length, J per row:
 
@@ -200,14 +204,61 @@ For comparison plant `4J` labels, each a different prime n in `(Y,2Y]`, using di
 |---|---|---|
 |`n≡19 (40)`, `(n+1)/20` squarefree|`−5`|★, `U=5, b=(n+1)/20`|
 |`n≡15 (16)`|`−4`|★, `U=4, b=(n+1)/16`|
-|`n≡−1 (24)`|`−18`|`h=2, G=1, u=3, t=(n+1)/12`|
-|`n≡−1 (24)`|`−9`|`h=4, G=1, u=3, t=(n+1)/12`|
+|`n≡23 or 47 (72)`|`−18`|`h=2, G=1, u=3, t=(n+1)/12`|
+|`n≡23 or 47 (72)`|`−9`|`h=4, G=1, u=3, t=(n+1)/12`|
 
 There are `≫_J Y/log Y` choices per slot by the fixed-progression PNT. For the first row omit `−1 mod 125` at 5 and the single class `−1 mod q²` at each other odd prime q through a large fixed cutoff K, leaving positive proportion bounded below independently of K by the convergent product. From K through `Y^.25` BT loses `O(Y/(K log Y))`, then counting integers through `q≪√Y` loses `O(Y^.75)`; choose K large depending on J.
 
 For each choice the limiting conditional probability is `∏ 1/(n−1)` over the selected labels. Also require `p+5` squarefree. At 2 the prefix is `1 mod 8`, and at 3,5,7 it is `1 mod q`; only at 3 is a further restriction needed, avoiding `4 mod 9`. At each other odd `q≤Y` the relative cost of excluding `p≡−5 mod q²` among the allowed square digits is at most `2/φ(q²)`. Thus the extra condition through Y costs only a bounded factor by CRT and the convergent product. At a chosen prime where `n|p+5` avoid the one extra digit. Require no second eligible prime in any of these subintervals to meet that slot’s p-class. This loses only `O(1/log Y)` relatively by the same PNT at fixed Y and the reciprocal sum. For the squarefree requirement at unselected `q>Y` the loss is `O(1/Y)` relatively by the same BT/trivial split as for the first row, now with `P^.25` as splitting point. Here condition on the prefix and selected digits only, using the fixed planting modulus including the extra powers at those primes, before removing second eligible primes. The disjoint choices give a lower proportion `≫_J (log Y)^(−4J)` before deleting the sparse corrections.
 
-For sufficiently large Y the deletion leaves positive proportion. In the first two rows `V=(p+U)/n` gives ★. In the first, b odd squarefree and V squarefree with `5∤V` exclude every repeat. The smaller static label is n and `p≥(n+1)^7` once P is sufficiently large, so ALLOY §6 excludes every disjoint list output as well (`U=5`, not 1). In the last two rows (2) holds with `e=(p+l u²)/n`, `v=he t−u`, since `p=l u v−e` and `(u,v)=1` by primality and `n≡−1 (3)`. Indeed `e≢0 (3)` here. The labels are negative by reciprocity and `n≡7 (8)`. These pairs have the stated price (`A=tu, d=ht²`), and could only repair at positive depth since `u=3` on the smaller side. Distinct planted labels are below `2Y` so cannot be inverse modulo p for large P. This proves all assertions. ∎
+For sufficiently large Y the deletion leaves positive proportion. In the first two rows `V=(p+U)/n` gives ★. In the first, b odd squarefree and V squarefree with `5∤V` exclude every repeat. The smaller static label is n and `p≥(n+1)^7` once P is sufficiently large, so ALLOY §6 excludes every disjoint list output as well (`U=5`, not 1). In the last two rows both corrected progressions are reduced modulo 72 and still `−1 mod 24`, so t is even, `n≡7 (8)` and the signs are negative by reciprocity. Now `t≡2 or 4 (6)`. With `l=4/h`, put `e=(p+9l)/n`, `v=het−3`; the pin makes e integral and `en≡1 (3)` gives `e≡−1 (3)`. Thus `3∤het`, so `(u,v)=1` at `u=3`. We have `p=l u v−e` and (2) with the true primitive parameters `A=tu, B=tv, d=ht², G=1`. For P large, `v>u`; repair is impossible at **any** depth, since (6) requires `u≡1 (4G)`. Hence each pair is isolated by §§2–4. Distinct planted labels are below `2Y` so cannot be inverse modulo p for large P. This proves all assertions. ∎
+
+> **Erratum (z136, §5 proof at `94ea0c03e`).** Both reviews found that `n≡−1 (24)` alone in the last two rows allows `n≡−1 (72)`, when `3|t`, `3|v` and the purported `u=3` is not primitive. The actual parameters are `G′=9, t′=t/3, u′=1`; since `l|t′`, test (4) pays at depth zero. E.g. at `n=71` the price-2 pair `(18,459990,72)` at `p=453601` and price-4 pair `(18,465102,144)` at `p=229321` are ★ leaves, with ordinary partners 6389 and 6460 respectively. The table now excludes just that progression. The pins on p are unchanged and compatible by CRT: each n is a new prime above Y, and the residue restriction modulo 72 is on n, not p. The two remaining progressions have the same order of prime supply needed for the planting; no change to the theorem or deletion bound.
+
+**Author replay (EVIDENCE, not a re-audit).** Both failed examples, then 30 singleton checks: every prime n through 1000 in the two corrected progressions, both prices, one prime p per test. We enumerate the full class via its two possible small ends (§1). This checks individual plants, not the simultaneous sieve. For the §§3,5 original examples see the two independent replays linked in §0.
+
+```sh
+ulimit -v 850000
+timeout 12s uv run --offline --no-project python -B - <<'PY'
+from math import gcd,isqrt
+
+def prime(n): return n>1 and all(n%j for j in range(2,isqrt(n)+1))
+def sf(n): return all(n%(j*j) for j in range(2,isqrt(n)+1))
+def divisors(n):
+    ds=[1]
+    for q in range(2,isqrt(n)+1):
+        if n%q: continue
+        old=ds[:]; k=1
+        while n%q==0:
+            k*=q; n//=q; ds.extend(k*j for j in old)
+    return ds if n==1 else ds+[n*j for j in ds]
+
+def check(n,h,p):
+    t=(n+1)//12; A=3*t; d=h*t*t; B=(A+p*d)//n
+    assert p%840==1 and prime(p) and (p+36//h)%n==0
+    assert n*B==A+p*d and pow(n,(p-1)//2,p)==p-1 and d//gcd(d,A*A)==h
+    rows=set()
+    for a in (A,B%p):
+        for f in divisors(4*a*a):
+            b,r=divmod(a+p*f,4*a-1)
+            if not r: rows.add((min(a,b),max(a,b),f))
+    assert (A,B,d) in rows
+    if n==71:
+        assert (18,6389 if h==2 else 6460,h//2) in rows and len(rows)==3
+    else:
+        assert gcd(A,B)==t and len(rows)==1 and sf(p+5)
+
+check(71,2,453601); check(71,4,229321)
+N=0
+for n in range(23,1001):
+    if n%72 not in (23,47) or not prime(n): continue
+    for h in (2,4):
+        a=1+840*((-36//h-1)*pow(840,-1,n)%n)
+        p=next(x for x in range(a,10**8,840*n) if x>n and prime(x) and sf(x+5))
+        check(n,h,p); N+=1
+print(N)
+PY
+```
 
 **Finite control (PROVED relative to the ★ zero in [FRONTIER §2.1](../../FRONTIER.md)).** At `p=5569≡529 mod 840` the triples `(A,B,d)=(63,89,4),(84,3724,224)` pass (1) with prices 4 and 2, respectively (sign by §1 in reverse: at `h=4` automatic, and at `h=2` here `n=335≡7 (8)`). Yet **every** nonempty class is a singleton. Indeed ★ is absent, and for positive depth put `x=lGb`. In (6) write `y=t/(lb)`. Starting with `u=y=1`, the successive depths replace `u←u+4xy`, then `y←y+u`. Since `n=4xuy−1<4p` at a shared slot, the only possibilities are first depth `x=1,…,6`, and second depth `x=1`, by monotonicity in x and depth. In that order the lists of residues of `p+a u² mod n` over increasing `a|x` are
 
