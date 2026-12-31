@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: On X even one mixed pair of actual rational roots, with arbitrary overlap, is rare at large R. On Y there are similar exclusions for several list and path budgets. A packing inequality applies pointwise, including at the static face S.
+Result: On X even one mixed pair of actual rational roots, with arbitrary overlap, is rare at large R. Moreover at most primes, every large direct level has at most one unordered ES completion of each type, with an explicit criterion for both. On Y there are exclusions for several list and path budgets. A packing inequality applies pointwise, including at the static face S.
 
 Label: PROVED (elementary, with standard divisor bounds and Mertens; for the interpretation among primes in a fixed class, PNT in progressions).
 
-Scope: Upper bounds on the **availability of the roots**, not on the number of ES solutions. The tail results vary the prime and refute universal strategies requiring these large-R inputs; they do not prove a hit or its absence at a prescribed prime. No exclusion of small R, or of using only one orientation modulo global sign.
+Scope: Upper bounds on **root availability** and, in §5, on **multiplicity at a common direct slot**, not total ES counts. The tail results vary the prime and refute universal strategies requiring these large-R inputs; they do not prove a hit or its absence at a prescribed prime. No exclusion of small R, or of paying with a single root.
 
 Review: none.
 
@@ -26,7 +26,7 @@ For a positive rational `r=u/v` in lowest terms let `B(r)=uv`. An actual `w≡�
 
     r_i² ≡ −M (mod R),          B(M) ∏ B(r_i) | Z.                 (1)
 
-Write `H` for the binary group of local signs at the distinct prime powers of R. A list with dependent affine images of the roots modulo global sign pays (VEER §6): from an even nonempty sublist with sign product `±1`, assign half the roots exponent +1 and half −1. A negative product modulo R pays; for a positive product change one −1 to +1 and divide by M. Thus the dependence can be used without knowing whether the product sign is positive or negative. A **mixed pair** here means two roots whose ratio in H is *not* `±1`. If no pair already pays by this list test, a dependence needs at least four distinct roots. The mixed-pair estimates below require no dependence at all; at X not even the joint cost condition of (1). They apply to any prime powers in R regardless of imbalance or any CRT conditions used to find them.
+Write `H` for the binary group of local signs at the distinct prime powers of R. Normalize by any one root to get elements of H. A list with affinely dependent images in `H/⟨−1⟩` pays (VEER §6): from an even nonempty sublist with normalized sign product `±1`, assign half the original roots exponent +1 and half −1. The signed product then represents this same `±1`. In the negative case it pays; for the positive case change one −1 exponent to +1 and divide by M. Thus the dependence can be used without knowing whether the product sign is positive or negative. A **mixed pair** here means two roots whose ratio in H is *not* `±1`. If no pair already pays by this list test, a dependence needs at least four distinct roots. The mixed-pair estimates below require no dependence at all; at X not even the joint cost condition of (1). They apply to any prime powers in R regardless of imbalance or any CRT conditions used to find them.
 
 **Gap.** Neither a distribution of local signs nor many roots modulo R supplies the actual `r_i`. The estimates do not rule out obtaining roots at small moduli; a cap on R in terms of `log p` does not give a fixed finite menu. No ES conclusion at an arbitrary p.
 
@@ -54,10 +54,10 @@ Consequently four distinct roots under (1) require at least `(R/2)²` in budget.
 
 ## 2. Two counting facts
 
-In the rest, count possible primes `P<p≤2P` using positive integer boxes; R lies in `T≤R<2T` and is at most a fixed power of P in each application. Constants and log exponents are absolute. Dyadically partition the fixed number of integer variables into `[Y,2Y)` with `Y≥1`. This costs only powers of `log(2P)`.
+For the estimates below count possible primes `P<p≤2P` using positive integer boxes; R lies in `T≤R<2T` and is at most a fixed power of P in each application. Constants and log exponents are absolute. Dyadically partition the fixed number of integer variables into `[Y,2Y)` with `Y≥1`. This costs only powers of `log(2P)`.
 
 * A rational `u/v` in lowest terms with `u∼U,v∼V` in a prescribed unit class modulo R has `O(1+UV/R)` choices. Distinct fractions have cross-determinant a nonzero multiple of R, so their spacing is at least `R/(4V²)` in an interval of length at most `2U/V`. In one variable `z∼Y`, a prescribed nonzero bounded power of z in the units costs `≪_ε T^ε(1+Y/T)` choices, by cyclicity at odd prime powers and the divisor bound. For two variables with two prescribed monomials of bounded exponents whose exponent matrix has nonzero determinant, the adjugate prescribes such powers of each separately.
-* Fix a Laurent monomial `F=C ∏ y_j^{d_j}` in the box variables, with nonzero fixed rational C and bounded integer exponents. Count odd divisors R of the cleared `F−1`, only where this difference is nonzero and R is coprime to the variables and the numerator and denominator of C. Averaged over the whole box this costs `≪log^A(2P)` for some absolute A (for any of our bounded templates). To see this, take the largest-scale active variable `y∼Y` and fix the others. If none is active this is immediate. The nonzero cleared value has absolute size `≤(2Y)^D` for fixed D after ignoring inactive variables. Take its part supported on eligible primes. For `Y≥2` there are boundedly many prime factors above Y counted with multiplicity; group the smaller ones greedily into boundedly many blocks of product `≤Y` since two consecutive maximal blocks together exceed Y. Its divisor count is therefore at most a constant times `∑_{d≤Y} τ(d)^K` over eligible divisors d of the value, for fixed K (bound the product of the block counts by a power of their maximum). At d the y condition is a unit power congruence with `≤C_1^{ω(d)}` roots for a fixed `C_1`. Averaging over y costs `≪C_1^{ω(d)}/d`. The sum is log-power by the Euler product and Mertens. Bounded Y is immediate. This argument also allows any bounded finite menu of F and deletions of inputs; the upper count is normalized to the *whole* box.
+* Fix a Laurent monomial `F=C ∏ y_j^{d_j}` in the box variables, with nonzero fixed rational C and bounded integer exponents. Count odd divisors R of the cleared `F−1`, only where this difference is nonzero and R is coprime to the variables and the numerator and denominator of C. Averaged over the whole box this costs `≪log^A(2P)` for some absolute A (for any of our bounded templates). To see this, take the largest-scale active variable `y∼Y` and fix the others. If none is active this is immediate. The nonzero cleared value has absolute size `≤(2Y)^D` for fixed D after ignoring inactive variables. Take its part supported on eligible primes. For `Y≥2` there are boundedly many prime factors above Y counted with multiplicity; group the smaller ones greedily into boundedly many blocks of product `≤Y` since two consecutive maximal blocks together exceed Y. Its divisor count is therefore at most a constant times `∑_{d≤Y} τ(d)^K` over eligible divisors d of the value, for fixed K (bound the product of the block counts by a power of their maximum). At d the y condition is a unit power congruence with `≤C_1^{ω(d)}` roots for a fixed `C_1`. Averaging over y costs `≪C_1^{ω(d)}/d`. The sum is log-power by the Euler product and Mertens. Bounded Y is immediate. The same proof bounds any fixed moment of the eligible divisor count, by increasing K. It also allows any bounded finite menu of F and deletions of inputs; the upper count is normalized to the *whole* box.
 
 ## 3. Mixed X even with arbitrary reuse
 
@@ -105,3 +105,33 @@ Some variable y has size `≥T` at large P since `∏y_e=Z>P T/4` and `T≤P^{1/
 Otherwise its column of exponents in the three monomials is nonzero. After permuting rows let `a_1≠0` in that column. The rational `t_1^{a_2}/t_2^{a_1}` is not 1, has exponents of size at most 18, and is `±1 mod R`. Its reduced numerator or denominator is `≥R/2`. Hence at large T it contains a variable z of size `≥T^{1/3000}`; the y,z columns are independent. Using their cross product as row coefficients and squaring gives a monomial F independent of both variables, 1 mod R but not rationally 1. Count R from the other variables by §2; then the two independent columns give combined saving `≫_ε T^{1+1/3000−ε}` by §2. This suffices. ∎
 
 **Uncovered.** Beyond these regimes on Y the argument does not in general pay the extra T for `Z≍PT`; in particular it leaves arbitrary overlapping, long roots at large R. Nothing forces mixed orientations even if there is an ES payment, and none of these bounds prevent choosing a small R depending on the prime.
+
+## 5. Rigidity at the direct slot, including equal orientations
+
+**Theorem.** For every `B>0` there is C such that, except at `≪_B P/(log P)^B` primes as in §2, the following hold simultaneously on X for all `(log P)^C≤R<p`, `N=(p+R)/4`:
+
+* Up to inversion, there is at most one positive rational t with `B(t)|4N²` and `t≡−1 mod R`. This larger budget itself need not pay.
+* For each positive rational M, all positive rational r with `B(M)B(r)|N`, `r²≡−M mod R` agree up to the involution `r↔M/r`. At most one such r is integral. No distinct such pair `r,r′` has `B(M)B(r)B(r′)|N`. The p-letter is not admitted in this bullet.
+* At most one unordered ES triple of each type contains N. Both occur **iff**
+
+      m|N,      4|m,      R|m+1                                  (3)
+
+  for some m. This concerns the p-free direct slot, not the shared p-multiples of [CRUX](../z133/CRUX.md) §§1–3.
+
+**Proof.** Two multiplicatively independent t's incur the same dyadic bound as §3. Use a constant factor `2^j`, `|j|≤2`, and a digit in `−2,…,2` per prime occurrence of N for each t (the factor covers the extra allowance at 2). Group by the joint digits, hence at most 25 variables. With `B(t_1)≥R−1`, the same search for a large variable and elimination work verbatim: `25·2<500`.
+
+If two t's distinct up to inversion are dependent, orient both above 1. They are positive powers of one primitive rational greater than 1. Its order h modulo R is even, and each exponent is `h/2 mod h`. Thus the larger exponent is at least three. In particular every prime in that t occurs in it to absolute valuation at least three. Let S be the product of the exact prime powers of N of exponent at least two. Every odd prime of t must occur in S, and only 2 can contribute to `B(t)` without being in S, with valuation then at most four. Thus
+
+    R−1 ≤ B(t) ≤ 16 S².
+
+Large squareful parts are rare even after counting all the slots. Indeed the count of `N≤2P` with `S≫√T` is `≪P T^{−1/4}` by summing reciprocal squareful divisors (there are `O(√X)` squareful numbers through X by writing them as `a² b³`). For each N count all choices of t with `B(t)|4N²` and of R dividing the sum of its reduced terms, with `(R,2N)=1`; call this weight W(N). Then
+
+    ∑_{N≤2P} W(N)² ≪ P log^A(2P).
+
+For clarity, as in the direct-slot moment of [SCARCITY](../z128/SCARCITY.md) §§1–2, use the single-t digits above to write `N=∏_{i=−2}^2 y_i`, `t=2^j ∏ y_i^i`. Overcount by all such words. Cauchy at N bounds `W(N)²` by the number of words times the sum over words of squared eligible divisor counts. The word count is at most `5τ(N)^5`. Sum over dyadic word boxes and apply Cauchy again: the fourth moment of the eligible divisor count costs log powers by §2 with `F=−t`, and the mean of `τ(N)^{10}` costs log powers by `τ(N)≤∏τ(y_i)` and the elementary divisor moment bound (sum `τ(n)^k/n` by Euler product). The claims follow since each box has size `O(P)`. The weight counts every relevant R, which fixes p given N. Cauchy on the sparse set now costs `≪P T^{−1/8} log^A(2P)`. This proves the first bullet by summing dyads.
+
+For the second, `t=r²/M` qualifies. Two different roots could therefore only give inverse t's, forcing `rr′=M` as rationals and `r/r′≡−1`. We can retain the deletion above of hits with `S≫√T` (take threshold `√T/8`). If both roots are integers, each divides M, hence each square divides N. But `r+r′≥R` and thus `S≥max(r,r′)≥R/2`. Under the joint cost condition even for rational roots, every prime of `B(M)B(r)B(r′)` occurs at least twice in it, since `rr′=M`. Thus `S≥B(r/r′)≥R−1`, again impossible. Mere individual divisibility for rational roots does not give this last step.
+
+For the last bullet, factoring `(Ry−pN)(Rz−pN)=(pN)²` shows that unordered completions are in bijection with positive `w≡−1 mod R`, `B(w)|pN` up to inversion, by `w=(Ry−pN)/(pN)`. Without a p-letter, `w=a/b`, `ab|N`, gives Type II; with a p-letter orient it as `w=pa/b`, `ab|N`, giving Type I (the factors `a,b` are coprime). Indeed `y=pN(1+w)/R`, `z=pN(1+1/w)/R`. Replace p by `4N`: the resulting t is respectively `a/b` or `4Na/b=4ca²`, `N=cab`, both covered by the first bullet. Within each type the substitution is injective up to inversion, since the second t is always greater than 1. If both types occur, `4ca²|N`, so `4a|b` and `a=1`, giving (3) with `m=4c`. Conversely (3) gives `w=m` and `w=p/(4N/m)` of the two types. ∎
+
+**Example of the distinction.** At `p=601`, `R=55`, `N=m=164`, (3) gives both types, yet the enlarged t-box has only a single hit up to inversion. Indeed `t=2^i 41^j`, `|i|≤6, |j|≤2`; reduction modulo 5 and 11 requires `i≡2 (4)` and `i+3j≡5 (10)` respectively, giving only `±(2,1)` as exponent pairs. This just illustrates the algebra, not the asymptotic cutoff or the Mordell classes.
